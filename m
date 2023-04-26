@@ -1,91 +1,54 @@
-From: "K900" <me@0upti.me>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/43] Merge pull request #227937 from tebowy/patch-2
-Date: Wed, 26 Apr 2023 21:05:23 +0000
-Message-ID: <228399.patch.69c868d63ad8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/43] screen: add patch from CVE-2023-24626
+Date: Wed, 26 Apr 2023 21:05:24 +0000
+Message-ID: <228399.patch.c164cebc7638@nixpkgs.nixlore.dev>
 In-Reply-To: <228399@nixpkgs.nixlore.dev>
 References: <228399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/69c868d63ad8d29d86463fc0efefda930e9733f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/c164cebc76381f37234539c1248581b40b78f93f
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-armcord: 3.1.6 -> 3.1.7
-(cherry picked from commit 716bc884badd59a9f7cd2669a4e463bff3c25013)
+(cherry picked from commit 99c5f3cec1db476bac21b36cda95266b1499e27a)
 ---
- .../instant-messengers/armcord/default.nix    | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ pkgs/tools/misc/screen/default.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/armcord/default.nix b/pkgs/applications/networking/instant-messengers/armcord/default.nix
-index bfe7ca2fcbd8..34e2dd292822 100644
---- a/pkgs/applications/networking/instant-messengers/armcord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/armcord/default.nix
-@@ -4,6 +4,7 @@
- , autoPatchelfHook
- , dpkg
- , makeWrapper
-+, wrapGAppsHook
- , alsa-lib
- , at-spi2-atk
- , at-spi2-core
-@@ -32,11 +33,13 @@
- , systemd
- , xdg-utils
- , xorg
-+, wayland
-+, pipewire
- }:
+diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
+index f9d546a30fe3..5b1e7e232a0a 100644
+--- a/pkgs/tools/misc/screen/default.nix
++++ b/pkgs/tools/misc/screen/default.nix
+@@ -1,4 +1,13 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, ncurses, libxcrypt, utmp, pam ? null }:
++{ lib
++, stdenv
++, fetchurl
++, fetchpatch
++, autoreconfHook
++, ncurses
++, libxcrypt
++, utmp
++, pam ? null
++}:
  
  stdenv.mkDerivation rec {
-   pname = "armcord";
--  version = "3.1.4";
-+  version = "3.1.7";
+   pname = "screen";
+@@ -9,6 +18,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1x1hqy4h47i7hk85f779lkwkm7gkq8h8mxwd0znkh5adpf0m4czr";
+   };
  
-   src =
-     let
-@@ -45,15 +48,17 @@ stdenv.mkDerivation rec {
-       {
-         x86_64-linux = fetchurl {
-           url = "${base}/v${version}/ArmCord_${version}_amd64.deb";
--          sha256 = "sha256-B/zDcW43ChhnAnGL+UEAt/QChxxEpv+yMgO7WsUi84k=";
-+          sha256 = "sha256-c0ejSivQbxpPUQ6P0YUya3q1EJ1yF4RFGur11BMwz3o=";
-         };
-         aarch64-linux = fetchurl {
-           url = "${base}/v${version}/ArmCord_${version}_arm64.deb";
--          sha256 = "sha256-cFmxs7HeF+jxtmZ827bQbRyuXhQx++x5iTIefZ55928=";
-+          sha256 = "sha256-4yqe4eIO4AxsZNYCn99KTBqjQURB+G+gpT0Q17pcEvU=";
-         };
-       }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
--  nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper ];
-+  nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper wrapGAppsHook ];
++  patches = [
++    (fetchpatch {
++      name = "CVE-2023-24626.patch";
++      url = "https://git.savannah.gnu.org/cgit/screen.git/patch/?id=e9ad41bfedb4537a6f0de20f00b27c7739f168f7";
++      stripLen = 1;
++      sha256 = "sha256-NV6Uh4h9AK7kQMHqbxeuhjFEvwQH7OWdu7h8pZCGFog=";
++    })
++  ];
 +
-+  dontWrapGApps = true;
- 
-   buildInputs = [
-     alsa-lib
-@@ -94,6 +99,8 @@ stdenv.mkDerivation rec {
-     xorg.libXScrnSaver
-     xorg.libxshmfence
-     xorg.libXtst
-+    wayland
-+    pipewire
-   ];
- 
-   sourceRoot = ".";
-@@ -109,9 +116,11 @@ stdenv.mkDerivation rec {
- 
-     # Wrap the startup command
-     makeWrapper $out/opt/ArmCord/armcord $out/bin/armcord \
-+      "''${gappsWrapperArgs[@]}" \
-+      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=UseOzonePlatform --enable-features=WebRTCPipeWireCapturer }}" \
-       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}" \
--      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]} \
--      "''${gappsWrapperArgs[@]}"
-+      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
- 
-     # Fix desktop link
-     substituteInPlace $out/share/applications/armcord.desktop \
+   configureFlags= [
+     "--enable-telnet"
+     "--enable-pam"
