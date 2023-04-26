@@ -1,20 +1,15 @@
-From: "dmivankov" <dmivankov@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_5: 5.4.0->5.4.1
-Date: Wed, 26 Apr 2023 12:41:44 +0000
-Message-ID: <227432.c1523355126@nixpkgs.nixlore.dev>
-In-Reply-To: <227432@nixpkgs.nixlore.dev>
-References: <227432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flock: 0.2.3 -> 0.4.0
+Date: Wed, 26 Apr 2023 12:41:59 +0000
+Message-ID: <227221.merged.1682512919@nixpkgs.nixlore.dev>
+In-Reply-To: <227221@nixpkgs.nixlore.dev>
+References: <227221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227432#issuecomment-1523355126
-X-GitHub-Login: dmivankov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227221
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.tensorflow
-@ofborg build python3Packages.tensorflowWithCuda
-@ofborg build envoy
-@ofborg build bazel-watcher
-@ofborg build python3Packages.jaxlib
-@ofborg build python3Packages.jaxlibWithCuda
+Merged into master as 9470be2f044b8ea7adb00fe704c2ddca1fb342c1.
