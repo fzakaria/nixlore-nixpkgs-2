@@ -1,26 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_12_1: init at 12.1.1; cudnn: don't break cudaPackages
-Date: Wed, 26 Apr 2023 20:00:46 +0000
-Message-ID: <227962.c1523973714@nixpkgs.nixlore.dev>
-In-Reply-To: <227962@nixpkgs.nixlore.dev>
-References: <227962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
+Date: Wed, 26 Apr 2023 20:02:02 +0000
+Message-ID: <227914.rc1178339596@nixpkgs.nixlore.dev>
+In-Reply-To: <227914.rc1174987092@nixpkgs.nixlore.dev>
+References: <227914@nixpkgs.nixlore.dev> <227914.rc1174987092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227962#issuecomment-1523973714
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1178339596
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of nixpkgs-review pr ...
+> diff --git a/pkgs/os-specific/linux/trusting-trust/tinycc/default.nix b/pkgs/os-specific/linux/trusting-trust/tinycc/default.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +, mkKaemDerivation
+> +, fetchurl
+> +, callPackage
+> +, mes
+> +}:
+> +let
+> +  version = "unstable-2023-04-20";
+> +  src = builtins.fetchTarball {
 
-I think `nixpkgs-review` won't pick up `cudaPackages_12_1` without `recurseIntoAttrs`. Maybe we can just
-
-```bash
-❯ nix build -L --impure --expr 'with import (builtins.getFlake github:ConnorBaker/nixpkgs/feat/cuda-12_1_1) { config.cudaSupport = true; config.cudaCapabilities = [ "8.6" ]; config.allowUnfree = true; }; cudaPackages'
-error: The tag 11.7 of cuda-samples does not exist
-```
-
-> FYI it looks like this requires the nvidia_x11_latest geforce driver, I checked the tesla driver releases and there hasn't been one for the 530 branch yet
-
-Hm, idk if there's anything we should do
+If you don't want to download a 3rd party nar it might also be possible to fetch every file from raw.githubusercontent.com. It would probably require manually generating the list and wouldn't be super clean though.
