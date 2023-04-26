@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plex: use buildFHSUserEnvBubblewrap
-Date: Wed, 26 Apr 2023 20:19:48 +0000
-Message-ID: <187344.rc1178355091@nixpkgs.nixlore.dev>
-In-Reply-To: <187344.patch.5d2d3ce27960@nixpkgs.nixlore.dev>
-References: <187344@nixpkgs.nixlore.dev> <187344.patch.5d2d3ce27960@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2023 21:27:00 +0000
+Message-ID: <187344.rc1178415606@nixpkgs.nixlore.dev>
+In-Reply-To: <187344.rc1178355091@nixpkgs.nixlore.dev>
+References: <187344@nixpkgs.nixlore.dev> <187344.rc1178355091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187344#discussion_r1178355091
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187344#discussion_r1178415606
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  plex = callPackage ../servers/plex {
 > -    buildFHSUserEnv = buildFHSUserEnvBubblewrap;
 
-@bachp Do you happen to recall why you said that this commit switched Plex to use Bubblewrap, when this line is evidence that it was using Bubblewrap before it?
+@winterqt I think this was the result of rebasing on top #132963
