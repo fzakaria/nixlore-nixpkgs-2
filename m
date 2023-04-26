@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isl: Fix isl 0.20 on riscv due to out of date config.guess
-Date: Wed, 26 Apr 2023 10:16:37 +0000
-Message-ID: <227383.c1523171199@nixpkgs.nixlore.dev>
-In-Reply-To: <227383@nixpkgs.nixlore.dev>
-References: <227383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5Packages.extra-cmake-modules: set bundledir on darwin
+Date: Wed, 26 Apr 2023 10:28:22 +0000
+Message-ID: <227402.merged.1682504902@nixpkgs.nixlore.dev>
+In-Reply-To: <227402@nixpkgs.nixlore.dev>
+References: <227402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227383#issuecomment-1523171199
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227402
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's not an issue.  `stdenv` will be rebuilt regardless due to other changes.
+Merged into staging as 0ee6b9a4a76a942dbe5c41b07aa075a2cfaeee9a.
