@@ -1,40 +1,73 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsMusl.directfb: unbreak
-Date: Wed, 26 Apr 2023 16:20:54 +0000
-Message-ID: <228345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.directfb: unbreak
+Date: Wed, 26 Apr 2023 16:20:55 +0000
+Message-ID: <228345.patch.49b314be38f1@nixpkgs.nixlore.dev>
+In-Reply-To: <228345@nixpkgs.nixlore.dev>
+References: <228345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228345/commits/49b314be38f15abee3314fe95f566ef7e15820e7
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#218274
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228345
-base-commit: db29276f0e4fc9cd67bc228804c42586430ab043
+ .../libraries/directfb/default.nix            | 24 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/directfb/default.nix b/pkgs/development/libraries/directfb/default.nix
+index 6e2b28a46168..e7a7996d91f2 100644
+--- a/pkgs/development/libraries/directfb/default.nix
++++ b/pkgs/development/libraries/directfb/default.nix
+@@ -23,6 +23,16 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/deniskropp/DirectFB/commit/3a236241bbec3f15b012b6f0dbe94353d8094557.patch";
+       sha256 = "0rj3gv0zlb225sqjz04p4yagy4xacf3210aa8vra8i1f0fv0w4kw";
+     })
++
++    # Fixes for build of `pkgsMusl.directfb`; applied everywhere to prevent patchrot
++    (fetchpatch {
++      url = "https://git.alpinelinux.org/aports/plain/community/directfb/0001-directfb-fix-musl-compile.patch?id=f8158258493fc0c3eb5de2302e40f4bc44ecfb09";
++      sha256 = "sha256-hmwzbaXu30ZkAqUn1NmvtlJkM6ctddKcO4hxh+1LSS4=";
++    })
++    (fetchpatch {
++      url = "https://git.alpinelinux.org/aports/plain/community/directfb/0002-Fix-musl-PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP-comp.patch?id=f8158258493fc0c3eb5de2302e40f4bc44ecfb09";
++      sha256 = "sha256-j3+mcP6hV9LKuba1GOdcM1cZfmXuJtRgx4vE484jIns=";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -31,6 +41,12 @@ stdenv.mkDerivation rec {
+     # if switching to cmake then a similar substitution has to be done
+     substituteInPlace src/core/Makefile.am \
+       --replace '`date -u "+%Y-%m-%d %H:%M"`' "`date -u \"+%Y-%m-%d %H:%M\" --date="@''${SOURCE_DATE_EPOCH}"`"
++  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
++    # Specifically patch out two drivers that have build errors with musl libc,
++    # while leaving the rest of the default selection enabled
++    substituteInPlace configure.in \
++      --replace checkfor_lirc={yes,no} \
++      --replace checkfor_matrox={yes,no}
+   '';
+ 
+   nativeBuildInputs = [ autoreconfHook perl pkg-config flux ];
+@@ -53,8 +69,10 @@ stdenv.mkDerivation rec {
+     "--enable-mmx"
+     "--enable-sse"
+     "--with-software"
+-    "--with-smooth-scaling"
+-  ] ++ lib.optional enableX11 "--enable-x11";
++  ]
++    ++ lib.optional (!stdenv.hostPlatform.isMusl) "--with-smooth-scaling"
++    ++ lib.optional enableX11 "--enable-x11"
++  ;
+ 
+   # Disable parallel building as parallel builds fail due to incomplete
+   # depends between autogenerated CoreSlave.h and it's include sites:
+@@ -83,7 +101,5 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.bjornfor ];
+-    broken = stdenv.hostPlatform.isMusl; # Broken at 2022-02-25
+-                                         # See https://github.com/NixOS/nixpkgs/issues/218274
+   };
+ }
