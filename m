@@ -1,43 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smbmap: init at unstable-2023-03-29
-Date: Wed, 26 Apr 2023 17:45:44 +0000
-Message-ID: <228360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smbmap: init at unstable-2023-03-29
+Date: Wed, 26 Apr 2023 17:45:45 +0000
+Message-ID: <228360.patch.58d57ff12a99@nixpkgs.nixlore.dev>
+In-Reply-To: <228360@nixpkgs.nixlore.dev>
+References: <228360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228360/commits/58d57ff12a996958e17964d06b829b51a4ae2c9a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-SMB enumeration tool
-
-https://github.com/ShawnDEvans/smbmap
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228360
-base-commit: 3ffcae9af1c182a0ce83534451f0ef6557a361d9
+ pkgs/tools/security/smbmap/default.nix | 40 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/tools/security/smbmap/default.nix
+
+diff --git a/pkgs/tools/security/smbmap/default.nix b/pkgs/tools/security/smbmap/default.nix
+new file mode 100644
+index 000000000000..a32503083638
+--- /dev/null
++++ b/pkgs/tools/security/smbmap/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "smbmap";
++  version = "unstable-2023-03-29";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "ShawnDEvans";
++    repo = "smbmap";
++    rev = "ce60773320e11b2ecd1ce1b5ab2a62d43d4a4423";
++    hash = "sha256-4DdiICH3B7x8Wr5CcqiuhCHPv6W/5bT5MGdXkyE0OKA=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    impacket
++    pyasn1
++    pycrypto
++    configparser
++    termcolor
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "smbmap"
++  ];
++
++  meta = with lib; {
++    description = "SMB enumeration tool";
++    homepage = "https://github.com/ShawnDEvans/smbmap";
++    changelog = "https://github.com/ShawnDEvans/smbmap/releases/tag/v${version}";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 96a42f49ceed..4ef38d3ef10b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1625,6 +1625,8 @@ with pkgs;
+ 
+   sorted-grep = callPackage ../tools/text/sorted-grep { };
+ 
++  smbmap = callPackage ../tools/security/smbmap { };
++
+   smbscan = callPackage ../tools/security/smbscan { };
+ 
+   spectre-cli = callPackage ../tools/security/spectre-cli { };
