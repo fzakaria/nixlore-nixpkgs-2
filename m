@@ -1,15 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yosys-symbiflow: 2023.02.08 -> 1.20230425 (and libraries uhdm 1.45->1.57, surelog 1.45->1.57)
-Date: Wed, 26 Apr 2023 02:22:32 +0000
-Message-ID: <226388.c1522669571@nixpkgs.nixlore.dev>
-In-Reply-To: <226388@nixpkgs.nixlore.dev>
-References: <226388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcanberra: split headers to "dev" output
+Date: Wed, 26 Apr 2023 06:44:15 +0000
+Message-ID: <226438.merged.1682491455@nixpkgs.nixlore.dev>
+In-Reply-To: <226438@nixpkgs.nixlore.dev>
+References: <226438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226388#issuecomment-1522669571
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226438
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build yosys-symbiflow
+Merged into staging as b2bf2af6413e0dca1a5a18c20440e0db2ff02824.
