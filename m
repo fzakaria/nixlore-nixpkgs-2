@@ -1,42 +1,40 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/43] tailscale: 1.38.4 -> 1.40.0
-Date: Wed, 26 Apr 2023 21:05:33 +0000
-Message-ID: <228399.patch.e9dfcb8f2bfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/43] linux: 4.14.313 -> 4.14.314
+Date: Wed, 26 Apr 2023 21:05:34 +0000
+Message-ID: <228399.patch.468312c4578b@nixpkgs.nixlore.dev>
 In-Reply-To: <228399@nixpkgs.nixlore.dev>
 References: <228399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/e9dfcb8f2bfa9c275165b9cb5e348f7c209e581f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/468312c4578b43d96f8d968db29313c94d4bbba2
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ef6d364b40a2122c917f40034d85b2300eeec69)
+(cherry picked from commit fc490fffe6637d6d928226cf37ac9a34c20790ea)
 ---
- pkgs/servers/tailscale/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 94893b5465e1..fce7a5ad3e73 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index cace5d70357b..44e5559efcf3 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.38.4";
-+  version = "1.40.0";
+ buildLinux (args // rec {
+-  version = "4.14.313";
++  version = "4.14.314";
  
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    hash = "sha256-HjN8VzysxQvx5spXgbgbItH3y1bLbfHO+udNQMuyhAk=";
-+    hash = "sha256-iPf3ams613VHPesbxoBaaw9eav5p781+wEmbJ+15yfY=";
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0k2j856niappvkp9m1wxr87xvbwdzdy03mbcj827kmpjd9gdca76";
++    sha256 = "0lwiykv2ci7lrjvvykbiqavzzizdkf8xxqlybixi9l1as7q02v47";
    };
--  vendorHash = "sha256-LIvaxSo+4LuHUk8DIZ27IaRQwaDnjW6Jwm5AEc/V95A=";
-+  vendorHash = "sha256-lirn07XE3JOS6oiwZBMwxzywkbXHowOJUMWWLrZtccY=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
- 
+ } // (args.argsOverride or {}))
