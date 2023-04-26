@@ -1,28 +1,15 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
-Date: Wed, 26 Apr 2023 15:45:24 +0000
-Message-ID: <227914.rc1178071619@nixpkgs.nixlore.dev>
-In-Reply-To: <227914.patch.d0594d2f4230@nixpkgs.nixlore.dev>
-References: <227914@nixpkgs.nixlore.dev> <227914.patch.d0594d2f4230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 1.13.0 -> 1.14.0
+Date: Wed, 26 Apr 2023 15:47:09 +0000
+Message-ID: <228011.merged.1682524029@nixpkgs.nixlore.dev>
+In-Reply-To: <228011@nixpkgs.nixlore.dev>
+References: <228011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1178071619
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228011
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/trusting-trust/stage0-posix/hex0.nix b/pkgs/os-specific/linux/trusting-trust/stage0-posix/hex0.nix
-> @@ -0,0 +1,14 @@
-> +{ runBareCommand
-> +, system
-> +, bootstrap-seeds-src
-> +}:
-> +let
-> +  throwSystem = throw "Unsupported system: ${system}";
-> +  arch = {
-> +    i686-linux = "x86";
-
-Based on [my experience](https://github.com/roconnor/nixpkgs-bootstrap), this all works on `x86_64-linux` as well.
-
-(edit: Oh I didn't realize that nix already knows it can compile i686 on x86_64.)
+Merged into master as be5f8fa5067cbf5ab1aa1d5d00d94a8ccddd1b6e.
