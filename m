@@ -1,17 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] armcord: 3.1.6 -> 3.1.7
-Date: Wed, 26 Apr 2023 09:46:00 +0000
-Message-ID: <227937.c1523115619@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2023 09:46:05 +0000
+Message-ID: <227937.c1523115749@nixpkgs.nixlore.dev>
 In-Reply-To: <227937@nixpkgs.nixlore.dev>
 References: <227937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227937#issuecomment-1523115619
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227937#issuecomment-1523115749
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, but someone with commit rights would need to use the backport flag.
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-You don't need to be a committer to set the backport label.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-227937-to-release-22.11 origin/release-22.11
+cd .worktree/backport-227937-to-release-22.11
+git checkout -b backport-227937-to-release-22.11
+ancref=$(git merge-base 414e10385a7682218eb123066199dacfc1ed082d 83765a4a84cca6fcd0f64b19941542efe1869f0c)
+git cherry-pick -x $ancref..83765a4a84cca6fcd0f64b19941542efe1869f0c
+```
