@@ -1,31 +1,39 @@
 From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] karax: fa4a2dc -> 5cf360c
-Date: Wed, 26 Apr 2023 06:51:16 +0000
-Message-ID: <228279.patch.e8ff797d86b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nitter: unstable-2023-03-28 -> unstable-2023-04-21
+Date: Wed, 26 Apr 2023 06:51:17 +0000
+Message-ID: <228279.patch.969403c91626@nixpkgs.nixlore.dev>
 In-Reply-To: <228279@nixpkgs.nixlore.dev>
 References: <228279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228279/commits/e8ff797d86b0afd7340f0a0d5244ae24cf6e26b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228279/commits/969403c916267cf01ab5f49398066a9ad9f148b0
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/nim-packages/karax/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/nitter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/nim-packages/karax/default.nix b/pkgs/development/nim-packages/karax/default.nix
-index 8e8f11b228a4..695386826f50 100644
---- a/pkgs/development/nim-packages/karax/default.nix
-+++ b/pkgs/development/nim-packages/karax/default.nix
-@@ -3,6 +3,6 @@
- fetchFromGitHub {
-   owner = "karaxnim";
-   repo = "karax";
--  rev = "fa4a2dc";
--  sha256 = "0xl83jsfb9l8kb0nfan9h5y6v96iz4psng2fx06a0qmig4993408";
-+  rev = "5cf360c";
-+  hash = "sha256-TPwQSqi7ciR6QMklWi/bOJnyzCAT1lZyxW4DTiWTALo=";
- }
+diff --git a/pkgs/servers/nitter/default.nix b/pkgs/servers/nitter/default.nix
+index df468e61d4ff..aceceae83bc0 100644
+--- a/pkgs/servers/nitter/default.nix
++++ b/pkgs/servers/nitter/default.nix
+@@ -7,13 +7,13 @@
+ 
+ nimPackages.buildNimPackage rec {
+   pname = "nitter";
+-  version = "unstable-2023-03-28";
++  version = "unstable-2023-04-21";
+ 
+   src = fetchFromGitHub {
+     owner = "zedeus";
+     repo = "nitter";
+-    rev = "95893eedaa2fb0ca0a0a15257d81b720f7f3eb67";
+-    hash = "sha256-nXa8/d8OFFudA4LWpHiCFhnGmvBw2NXMhHMAD9Sp/vk=";
++    rev = "2254a0728c587ebcec51ff08da0bf145606a629e";
++    hash = "sha256-d4KYBCcYbfvEtOqa1umcXmYsBRvhLgpHVoCUfY0XdXI=";
+   };
+ 
+   patches = [
