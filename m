@@ -1,12 +1,12 @@
 From: "georgewhewell" <georgewhewell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] go-ethereum service: Added option to enable IPC
-Date: Wed, 26 Apr 2023 09:56:15 +0000
-Message-ID: <202679.rc1177640501@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2023 09:56:29 +0000
+Message-ID: <202679.rc1177640773@nixpkgs.nixlore.dev>
 In-Reply-To: <202679@nixpkgs.nixlore.dev>
 References: <202679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202679#discussion_r1177640501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202679#discussion_r1177640773
 X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,10 @@ Content-Transfer-Encoding: 8bit
 >  
 > +      ipc = {
 > +        enable = lib.mkEnableOption (lib.mdDoc "Enables the IPC-RCP server");
+> +        path = mkOption {
+> +          type = types.str;
+> +          default = "geth.icp";
 
 ```suggestion
-        enable = lib.mkEnableOption (lib.mdDoc "Enables the IPC-RPC server");
+          default = "geth.ipc";
 ```
