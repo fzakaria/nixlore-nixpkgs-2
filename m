@@ -1,42 +1,51 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_xen:_mark_EOL_=E2=89=A4_4.15,_add_known_CVEs_in_nix?= =?utf-8?q?pkgs?=
-Date: Wed, 26 Apr 2023 11:38:55 +0000
-Message-ID: <228308@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_xen:_mark_EOL_=E2=89=A4_4.15,_add_known_CVEs_in_nix?= =?utf-8?q?pkgs?=
+Date: Wed, 26 Apr 2023 11:38:56 +0000
+Message-ID: <228308.patch.e8d6be7a4b4f@nixpkgs.nixlore.dev>
+In-Reply-To: <228308@nixpkgs.nixlore.dev>
+References: <228308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228308/commits/e8d6be7a4b4f2db04ac013731260994a48de81d2
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Currently, Xen is very unmaintained, as this is a particularly complex piece of software that touts itself as secure, we are not doing a service to Xen by packaging unsecure piece of their software.
+Currently, Xen is very unmaintained, as this is a particularly complex
+piece of software that touts itself as secure, we are not doing a
+service to Xen by packaging unsecure piece of their software.
 
 Let's be brutally honest about the state of things in nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228308
-base-commit: 7851415cf37f5b3106d04df4d5d4c474feda8752
+ pkgs/applications/virtualization/xen/generic.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/xen/generic.nix b/pkgs/applications/virtualization/xen/generic.nix
+index 8a687d45e28c..dd84f642e32d 100644
+--- a/pkgs/applications/virtualization/xen/generic.nix
++++ b/pkgs/applications/virtualization/xen/generic.nix
+@@ -244,10 +244,21 @@ stdenv.mkDerivation (rec {
+                     + "\nIncludes:\n"
+                     + withXenfiles (name: x: "* ${name}: ${x.meta.description or "(No description)"}.");
+     platforms = [ "x86_64-linux" ];
+-    maintainers = with lib.maintainers; [ eelco oxij ];
++    maintainers = [ ];
+     license = lib.licenses.gpl2;
++    knownVulnerabilities = [
++      # https://www.openwall.com/lists/oss-security/2023/03/21/1
++      # Affects 3.2 (at *least*) - 4.17
++      "CVE-2022-42332"
++      # https://www.openwall.com/lists/oss-security/2023/03/21/2
++      # Affects 4.11 - 4.17
++      "CVE-2022-42333"
++      "CVE-2022-42334"
++      # https://www.openwall.com/lists/oss-security/2023/03/21/3
++      # Affects 4.15 - 4.17
++      "CVE-2022-42331"
+     # https://xenbits.xen.org/docs/unstable/support-matrix.html
+-    knownVulnerabilities = lib.optionals (lib.versionOlder version "4.13") [
++    ] ++ lib.optionals (lib.versionOlder version "4.15") [
+       "This version of Xen has reached its end of life. See https://xenbits.xen.org/docs/unstable/support-matrix.html"
+     ];
+   } // (config.meta or {});
