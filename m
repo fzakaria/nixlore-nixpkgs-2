@@ -1,127 +1,31 @@
 From: "Quentin Smith" <quentin@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] xorg.xorgserver: Restore XQuartz.app's usage of environment variables.
-Date: Wed, 26 Apr 2023 06:27:22 +0000
-Message-ID: <228272.patch.d2cd23b9deec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] xquartz: Copy fonts to avoid ELOOP
+Date: Wed, 26 Apr 2023 06:27:23 +0000
+Message-ID: <228272.patch.77f296ec593b@nixpkgs.nixlore.dev>
 In-Reply-To: <228272@nixpkgs.nixlore.dev>
 References: <228272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228272/commits/d2cd23b9deec83a8c65abf8f2d2ace600922479e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228272/commits/77f296ec593b4e07b5bd3b50f15d48a0c65c0d77
 X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-XQuartz.app needs to be able to find the `startx' from the `xinit'
-package, but it defaults to assuming it is in the same directory as
-the Xquartz binary, which it will never be. This restores a patch that
-uses environment variables to locate `startx', which is what the
-`xquartz' package is expecting to use.
 ---
- .../servers/x11/xorg/darwin/bundle_main.patch | 84 +++++++++++++++++++
- pkgs/servers/x11/xorg/overrides.nix           |  1 +
- 2 files changed, 85 insertions(+)
- create mode 100644 pkgs/servers/x11/xorg/darwin/bundle_main.patch
+ pkgs/servers/x11/xquartz/system-fonts.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/x11/xorg/darwin/bundle_main.patch b/pkgs/servers/x11/xorg/darwin/bundle_main.patch
-new file mode 100644
-index 000000000000..5d4c97d6684c
---- /dev/null
-+++ b/pkgs/servers/x11/xorg/darwin/bundle_main.patch
-@@ -0,0 +1,84 @@
-+This patch makes it possible (and necessary) to specify the default
-+shell, xterm client, and startx script from environment variables. These
-+defaults are used when launching the XQuartz.app, which in turn needs to know
-+how to start the X server. `startx' comes from the `xinit' package,
-+which also has a dependency on `xorg-server', so we can't hardcode
-+sane defaults. If the environment variables are specified, they
-+override any value in the preferences settings.
-+
-+When developing an installable package for XQuartz/XQuartz.app, we'll
-+need to set an `LSEnvironment' entry in the plist for the XQuartz.app.
-+(See stub.patch for more details.).
-+
-+diff --git a/hw/xquartz/mach-startup/bundle-main.c b/hw/xquartz/mach-startup/bundle-main.c
-+index de82e2280..da58a5d44 100644
-+--- a/hw/xquartz/mach-startup/bundle-main.c
-++++ b/hw/xquartz/mach-startup/bundle-main.c
-+@@ -76,8 +76,6 @@ extern int noPanoramiXExtension;
-+ extern Bool noCompositeExtension;
-+ #endif
-+ 
-+-#define DEFAULT_CLIENT X11BINDIR "/xterm"
-+-#define DEFAULT_STARTX X11BINDIR "/startx -- " X11BINDIR "/Xquartz"
-+ #define DEFAULT_SHELL  "/bin/sh"
-+ 
-+ #define _STRINGIZE(s) #s
-+@@ -108,7 +106,7 @@ server_main(int argc, char **argv, char **envp);
-+ static int
-+ execute(const char *command);
-+ static char *
-+-command_from_prefs(const char *key, const char *default_value);
-++command_from_prefs(const char *key, const char *env_name, const char *default_value);
-+ 
-+ static char *pref_app_to_run;
-+ static char *pref_login_shell;
-+@@ -669,14 +667,19 @@ main(int argc, char **argv, char **envp)
-+         pid_t child1, child2;
-+         int status;
-+ 
-+-        pref_app_to_run = command_from_prefs("app_to_run", DEFAULT_CLIENT);
-++        pref_app_to_run = command_from_prefs("app_to_run",
-++                                             "XQUARTZ_DEFAULT_CLIENT",
-++                                             NULL);
-+         assert(pref_app_to_run);
-+ 
-+-        pref_login_shell = command_from_prefs("login_shell", DEFAULT_SHELL);
-++        pref_login_shell = command_from_prefs("login_shell",
-++                                              "XQUARTZ_DEFAULT_SHELL",
-++                                              DEFAULT_SHELL);
-+         assert(pref_login_shell);
-+ 
-+         pref_startx_script = command_from_prefs("startx_script",
-+-                                                DEFAULT_STARTX);
-++                                                "XQUARTZ_DEFAULT_STARTX",
-++                                                NULL);
-+         assert(pref_startx_script);
-+ 
-+         /* Do the fork-twice trick to avoid having to reap zombies */
-+@@ -753,7 +756,7 @@ execute(const char *command)
-+ }
-+ 
-+ static char *
-+-command_from_prefs(const char *key, const char *default_value)
-++command_from_prefs(const char *key, const char *env_name, const char *default_value)
-+ {
-+     char *command = NULL;
-+ 
-+@@ -763,6 +766,17 @@ command_from_prefs(const char *key, const char *default_value)
-+     if (!key)
-+         return NULL;
-+ 
-++    if (env_name != NULL) {
-++        command = getenv(env_name);
-++        if (command != NULL) {
-++            return strdup(command);
-++        }
-++    }
-++
-++    if (!default_value) {
-++        return NULL;
-++    }
-++
-+     cfKey = CFStringCreateWithCString(NULL, key, kCFStringEncodingASCII);
-+ 
-+     if (!cfKey)
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index ad3d3116a04a..2dbacaa7f02a 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -763,6 +763,7 @@ self: super:
-             sha256 = "0zm9g0g1jvy79sgkvy0rjm6ywrdba2xjd1nsnjbxjccckbr6i396";
-             name = "revert-fb-changes-2.patch";
-           })
-+          ./darwin/bundle_main.patch
-           ./darwin/stub.patch
-         ];
- 
+diff --git a/pkgs/servers/x11/xquartz/system-fonts.nix b/pkgs/servers/x11/xquartz/system-fonts.nix
+index db47f8afe015..13670978ec0b 100644
+--- a/pkgs/servers/x11/xquartz/system-fonts.nix
++++ b/pkgs/servers/x11/xquartz/system-fonts.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+     find $fontDirs -type f -o -type l | while read i; do
+       j="''${i##*/}"
+       if ! test -e "$out/share/X11-fonts/''${j}"; then
+-        ln -s "$i" "$out/share/X11-fonts/''${j}";
++        cp "$i" "$out/share/X11-fonts/''${j}";
+       fi;
+     done;
+     cd $out/share/X11-fonts/
