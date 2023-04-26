@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.stravalib: 1.2.0 -> 1.5
-Date: Wed, 26 Apr 2023 11:44:14 +0000
-Message-ID: <228310.patch.3e056980d82f@nixpkgs.nixlore.dev>
-In-Reply-To: <228310@nixpkgs.nixlore.dev>
-References: <228310@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_xen:_mark_EOL_=E2=89=A4_4.15,_add_known_CVEs_in?= =?utf-8?q?_nixpkgs?=
+Date: Wed, 26 Apr 2023 11:46:23 +0000
+Message-ID: <228308.rc1177758252@nixpkgs.nixlore.dev>
+In-Reply-To: <228308.patch.e8d6be7a4b4f@nixpkgs.nixlore.dev>
+References: <228308@nixpkgs.nixlore.dev> <228308.patch.e8d6be7a4b4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228310/commits/3e056980d82fef34f8559eab34f73f40e6abaf54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228308#discussion_r1177758252
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stravalib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/virtualization/xen/generic.nix b/pkgs/applications/virtualization/xen/generic.nix
+> @@ -246,8 +246,19 @@ stdenv.mkDerivation (rec {
+>      platforms = [ "x86_64-linux" ];
+>      maintainers = with lib.maintainers; [ eelco oxij ];
 
-diff --git a/pkgs/development/python-modules/stravalib/default.nix b/pkgs/development/python-modules/stravalib/default.nix
-index b05e147dcaa9..df64dbebab50 100644
---- a/pkgs/development/python-modules/stravalib/default.nix
-+++ b/pkgs/development/python-modules/stravalib/default.nix
-@@ -16,12 +16,12 @@
- 
- buildPythonPackage rec {
-   pname = "stravalib";
--  version = "1.2.0";
-+  version = "1.5";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-P00oxUz0oVQB969c/N2wpKLe09wtvQWPH4DH4EZUaxc=";
-+    hash = "sha256-OEdMRg3KjUrXt/CgJgsUqa/sVFAE0JONNZg5MBKtxmY=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    maintainers = with lib.maintainers; [ ];
+```
+
+The maintainers have been inactive for years.
