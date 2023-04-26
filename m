@@ -1,19 +1,42 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] texlive: fix texlive fonts for xetex
-Date: Wed, 26 Apr 2023 13:07:33 +0000
-Message-ID: <228196.c1523392507@nixpkgs.nixlore.dev>
-In-Reply-To: <228196@nixpkgs.nixlore.dev>
-References: <228196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] termbook: init at 1.4.6
+Date: Wed, 26 Apr 2023 13:08:19 +0000
+Message-ID: <228322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228196#issuecomment-1523392507
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228322
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After digging a bit more into it, I think that it should probably also work for darwin. 
+###### Description of changes
 
-TeXLive's binary distribution builds XeTeX with the font manager provided by Mac OS's native font framework (from `ApplicationServices`), but since we don't provide this as a build input, it [should fall back to using fontconfig](https://github.com/texlive/texlive-source/blob/master/texk/web2c/configure.ac#L137) [in nixpkgs].  
+Adds termbook, a runner for `mdbooks` to keep your documentation tested. It's a standalone application, that uses `mdbook` as a crate, so we let rustPlatform handle that instead of depending on nixpkgs `mdbook`.
 
-It would be great if someone with access to a Mac (@xworld21?) could confirm.
+Could be that it needs `darwin.apple_sdk.frameworks.CoreServices` as *some* other `mdbook`-related packages do, but I personally can't test on darwin due to lack of a machine.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228322
+base-commit: be1e28024612051e1300b1ef7f325831185cad1a
