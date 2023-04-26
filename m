@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.11.6 -> 2.11.15
-Date: Wed, 26 Apr 2023 16:31:03 +0000
-Message-ID: <228298.c1523719823@nixpkgs.nixlore.dev>
-In-Reply-To: <228298@nixpkgs.nixlore.dev>
-References: <228298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: 0.2.0 -> 0.3.0
+Date: Wed, 26 Apr 2023 16:31:58 +0000
+Message-ID: <228331.merged.1682526718@nixpkgs.nixlore.dev>
+In-Reply-To: <228331@nixpkgs.nixlore.dev>
+References: <228331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228298#issuecomment-1523719823
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228331
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged early, as  it seems better to have some build at least, but reviews are certainly still welcome.
+Merged into master as 059148a9d353a743159769fd64aedcc5a77c7847.
