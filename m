@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] license-cli: init at 3.0.0
-Date: Wed, 26 Apr 2023 00:17:48 +0000
-Message-ID: <227566.merged.1682468268@nixpkgs.nixlore.dev>
-In-Reply-To: <227566@nixpkgs.nixlore.dev>
-References: <227566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.tinycss: update meta
+Date: Wed, 26 Apr 2023 06:52:00 +0000
+Message-ID: <227751.merged.1682491920@nixpkgs.nixlore.dev>
+In-Reply-To: <227751@nixpkgs.nixlore.dev>
+References: <227751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227566
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227751
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f3637d7d4a7cb1796d8a59c7980b9741ad584b8.
+Merged into master as 05ba87de7f4a297e7447a18bcd97e09da25ec3c8.
