@@ -1,15 +1,23 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Launch GameScope/Steam session from Display Manager
-Date: Tue, 25 Apr 2023 23:24:42 +0000
-Message-ID: <187507.c1522539063@nixpkgs.nixlore.dev>
-In-Reply-To: <187507@nixpkgs.nixlore.dev>
-References: <187507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: use buildFHSUserEnvBubblewrap
+Date: Wed, 26 Apr 2023 20:19:48 +0000
+Message-ID: <187344.rc1178355091@nixpkgs.nixlore.dev>
+In-Reply-To: <187344.patch.5d2d3ce27960@nixpkgs.nixlore.dev>
+References: <187344@nixpkgs.nixlore.dev> <187344.patch.5d2d3ce27960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187507#issuecomment-1522539063
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187344#discussion_r1178355091
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000, apologies, I didn't realize I applied a formatter to the file, I fixed them all and addressed your other comments. This should be ready to merge. If there are no objections I'll merge in a few days.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9817,9 +9817,8 @@ with pkgs;
+>    inherit (callPackage ../servers/plik { })
+>      plik plikd;
+>  
+> -  plex = callPackage ../servers/plex {
+> -    buildFHSUserEnv = buildFHSUserEnvBubblewrap;
+
+@bachp Do you happen to recall why you said that this commit switched Plex to use Bubblewrap, when this line is evidence that it was using Bubblewrap before it?
