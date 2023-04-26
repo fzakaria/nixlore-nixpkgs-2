@@ -1,39 +1,41 @@
 From: "Danil Suetin" <suetin085@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] doas-sudo-shim: add nixos tests
-Date: Wed, 26 Apr 2023 20:30:00 +0000
-Message-ID: <228387.patch.f99c00cdc7cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] doas: add nixos tests
+Date: Wed, 26 Apr 2023 20:30:01 +0000
+Message-ID: <228387.patch.dddace33df38@nixpkgs.nixlore.dev>
 In-Reply-To: <228387@nixpkgs.nixlore.dev>
 References: <228387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228387/commits/f99c00cdc7cd56aa37d451104979491fc250a976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228387/commits/dddace33df384a6e7a74c7a97326fa12a499eb13
 X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/doas-sudo-shim/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/tools/security/doas/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/security/doas-sudo-shim/default.nix b/pkgs/tools/security/doas-sudo-shim/default.nix
-index 80b913d4cc9e..a0575b59f6d2 100644
---- a/pkgs/tools/security/doas-sudo-shim/default.nix
-+++ b/pkgs/tools/security/doas-sudo-shim/default.nix
-@@ -10,6 +10,7 @@
- , bash
- , makeBinaryWrapper
- , doas-sudo-shim
+diff --git a/pkgs/tools/security/doas/default.nix b/pkgs/tools/security/doas/default.nix
+index ad08cd8056be..ecab24d06471 100644
+--- a/pkgs/tools/security/doas/default.nix
++++ b/pkgs/tools/security/doas/default.nix
+@@ -4,6 +4,7 @@
+ , bison
+ , pam
+ , libxcrypt
 +, nixosTests
- }:
  
- stdenv.mkDerivation rec {
-@@ -41,6 +42,8 @@ stdenv.mkDerivation rec {
-       ${doas-sudo-shim}/bin/sudo -h > $out
-       grep -q "Execute a command as another user using doas(1)" $out
-     '';
+ , withPAM ? true
+ , withTimestamp ? true
+@@ -48,6 +49,10 @@ stdenv.mkDerivation rec {
+     ++ lib.optional withPAM pam
+     ++ lib.optional (!withPAM) libxcrypt;
+ 
++  passthru.tests = {
++    inherit (nixosTests) doas;
++  };
 +
-+    inherit (nixosTests) doas-sudo-shim;
-   };
- 
    meta = with lib; {
+     description = "Executes the given command as another user";
+     homepage = "https://github.com/Duncaen/OpenDoas";
