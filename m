@@ -1,42 +1,48 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-bundle: unstable-2023-03-17 -> 0.6.0
-Date: Wed, 26 Apr 2023 15:08:24 +0000
-Message-ID: <228339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-bundle: unstable-2023-03-17 -> 0.6.0
+Date: Wed, 26 Apr 2023 15:08:25 +0000
+Message-ID: <228339.patch.5441ad01934d@nixpkgs.nixlore.dev>
+In-Reply-To: <228339@nixpkgs.nixlore.dev>
+References: <228339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228339/commits/5441ad01934dcf987ecace5089c3d1aa456adb24
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/burtonageo/cargo-bundle/compare/eb9fe1b0880c7c0e929a93edaddcb0a61cd3f0d4...v0.6.0
-
-###### Description of changes
-
-I can't read
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228339
-base-commit: 7a32a141db568abde9bc389845949dc2a454dfd3
+ pkgs/development/tools/rust/cargo-bundle/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-bundle/default.nix b/pkgs/development/tools/rust/cargo-bundle/default.nix
+index f29d9aba8294..d804f87f6a36 100644
+--- a/pkgs/development/tools/rust/cargo-bundle/default.nix
++++ b/pkgs/development/tools/rust/cargo-bundle/default.nix
+@@ -8,19 +8,18 @@
+ , wayland
+ }:
+ 
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage rec {
+   pname = "cargo-bundle";
+-  # the latest stable release fails to build on darwin
+-  version = "unstable-2023-03-17";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "burtonageo";
+     repo = "cargo-bundle";
+-    rev = "eb9fe1b0880c7c0e929a93edaddcb0a61cd3f0d4";
+-    hash = "sha256-alO+Q9IK5Hz09+TqHWsbjuokxISKQfQTM6QnLlUNydw=";
++    rev = "v${version}";
++    hash = "sha256-MKr6qLWWrU3thBhKpmH8OxIEKvzb0/cwhyLJlE9B8lA=";
+   };
+ 
+-  cargoHash = "sha256-h+QPbwYTJk6dieta/Q+VAhYe8/YH/Nik6gslzUn0YxI=";
++  cargoHash = "sha256-xZewlGRfxndUO43cjiYRw5gQMJgvJ5Iu/RxoQeAOR2k=";
+ 
+   nativeBuildInputs = [
+     pkg-config
