@@ -1,15 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgsMusl.firefox: fix build
-Date: Wed, 26 Apr 2023 13:19:27 +0000
-Message-ID: <198773.c1523410664@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2023 13:23:58 +0000
+Message-ID: <198773.r1401987263@nixpkgs.nixlore.dev>
 In-Reply-To: <198773@nixpkgs.nixlore.dev>
 References: <198773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198773#issuecomment-1523410664
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198773#pullrequestreview-1401987263
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing the build with 9db75affaed5cc15e073e88a76abf6ad1003277a once more
+Approved.
+
+Looks OK, assuming it fixes musl issues.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
