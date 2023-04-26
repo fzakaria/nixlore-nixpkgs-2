@@ -1,39 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python310Packages.pyvex: 9.2.47 -> 9.2.48
-Date: Wed, 26 Apr 2023 06:46:52 +0000
-Message-ID: <228278.patch.a21211f00219@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python310Packages.claripy: 9.2.47 -> 9.2.48
+Date: Wed, 26 Apr 2023 06:46:53 +0000
+Message-ID: <228278.patch.3cf2c43b727f@nixpkgs.nixlore.dev>
 In-Reply-To: <228278@nixpkgs.nixlore.dev>
 References: <228278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228278/commits/a21211f002192541acce8bc645ff8c57fb6374d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228278/commits/3cf2c43b727f57a697ea7e4834d3d80fa3a093f3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvex/default.nix | 4 ++--
+ pkgs/development/python-modules/claripy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index 96c27a9b2218..40b22ec60322 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
+index 9c0da9560ec3..782ba9d35346 100644
+--- a/pkgs/development/python-modules/claripy/default.nix
++++ b/pkgs/development/python-modules/claripy/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "pyvex";
+   pname = "claripy";
 -  version = "9.2.47";
 +  version = "9.2.48";
    format = "pyproject";
  
    disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-X6PV54jP5gSo0kYy9QbJYv2fPdbJEB9D0TwQ55wJNLs=";
-+    hash = "sha256-kdvmybMPtmCAHyXMzgRXdAPns5jN8N6IDGZ5f4rx7do=";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-YleXykwajlGaqcNRrUYK8ttmzOYdVBpjjBi8aGMK75M=";
++    hash = "sha256-rkeshqKlsYA16TyXb4iRTnoTJwoB2kQJcdH/cBrgJng=";
    };
  
    nativeBuildInputs = [
