@@ -1,52 +1,49 @@
 From: "Quentin Smith" <quentin@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] xquartz: Allow extra font directories to be passed
-Date: Wed, 26 Apr 2023 06:27:25 +0000
-Message-ID: <228272.patch.9ae8af51c50d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] xorg.xorgserver: Use substitute in patches instead of postPatch
+Date: Wed, 26 Apr 2023 06:27:26 +0000
+Message-ID: <228272.patch.65601cbb2155@nixpkgs.nixlore.dev>
 In-Reply-To: <228272@nixpkgs.nixlore.dev>
 References: <228272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228272/commits/9ae8af51c50dda225f6a566befcdf33b5578e11d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228272/commits/65601cbb215591061ae37e0cc2d1b27b355f0fec
 X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xquartz/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/servers/x11/xorg/overrides.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/x11/xquartz/default.nix b/pkgs/servers/x11/xquartz/default.nix
-index 3c2cf20eba54..cdb2122a612d 100644
---- a/pkgs/servers/x11/xquartz/default.nix
-+++ b/pkgs/servers/x11/xquartz/default.nix
-@@ -2,6 +2,8 @@
- , quartz-wm, fontconfig, xlsfonts, xfontsel
- , ttf_bitstream_vera, freefont_ttf, liberation_ttf
- , shell ? "${bashInteractive}/bin/bash"
-+, unfreeFonts ? false
-+, extraFontDirs ? []
- }:
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 2dbacaa7f02a..d22155c97a4b 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -1,6 +1,6 @@
+ { abiCompat ? null,
+   callPackage,
+-  lib, stdenv, makeWrapper, fetchurl, fetchpatch, fetchFromGitLab, buildPackages,
++  lib, stdenv, makeWrapper, fetchurl, fetchpatch, fetchFromGitLab, buildPackages, substitute,
+   automake, autoconf, libiconv, libtool, intltool,
+   freetype, tradcpp, fontconfig, meson, ninja, ed, fontforge,
+   libGL, spice-protocol, zlib, libGLU, dbus, libunwind, libdrm, netbsd,
+@@ -764,14 +764,12 @@ self: super:
+             name = "revert-fb-changes-2.patch";
+           })
+           ./darwin/bundle_main.patch
+-          ./darwin/stub.patch
++          (substitute {
++            src = ./darwin/stub.patch;
++            replacements = ["--subst-var-by" "XQUARTZ_APP" "${placeholder "out"}/Applications/XQuartz.app"];
++          })
+         ];
  
- # ------------
-@@ -60,15 +62,16 @@ let
-     sudo launchctl load -w /Library/LaunchDaemons/$daemonName
-   '';
-   fontDirs = [
--    xorg.fontbhlucidatypewriter100dpi
--    xorg.fontbhlucidatypewriter75dpi
-     ttf_bitstream_vera
-     freefont_ttf
-     liberation_ttf
--    xorg.fontbh100dpi
-     xorg.fontmiscmisc
-     xorg.fontcursormisc
--  ];
-+  ] ++ lib.optionals unfreeFonts [
-+    xorg.fontbhlucidatypewriter100dpi
-+    xorg.fontbhlucidatypewriter75dpi
-+    xorg.fontbh100dpi
-+  ] ++ extraFontDirs;
-   fontsConf = makeFontsConf {
-     fontDirectories = fontDirs ++ [
-       "/Library/Fonts"
+-        postPatch = attrs.postPatch + ''
+-          substituteInPlace hw/xquartz/mach-startup/stub.c \
+-            --subst-var-by XQUARTZ_APP "$out/Applications/XQuartz.app"
+-        '';
+-
+         configureFlags = [
+           # note: --enable-xquartz is auto
+           "CPPFLAGS=-I${./darwin/dri}"
