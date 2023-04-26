@@ -1,40 +1,77 @@
-From: "shikanime" <shikanime@users.noreply.github.com>
+From: "William Phetsinorath" <william.phetsinorath@shikanime.studio>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crc: add Microshift
-Date: Wed, 26 Apr 2023 09:10:22 +0000
-Message-ID: <228293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crc: add Microshift
+Date: Wed, 26 Apr 2023 09:10:23 +0000
+Message-ID: <228293.patch.8fd826bb81e2@nixpkgs.nixlore.dev>
+In-Reply-To: <228293@nixpkgs.nixlore.dev>
+References: <228293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228293/commits/8fd826bb81e2207f0d82a1c9e29943085b414f00
 X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#226792 CRC added Microshift support.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228293
-base-commit: 221c270f7c5ac5e14fffaf3a654b68c8f18493df
+ pkgs/applications/networking/cluster/crc/default.nix | 12 +++++++-----
+ pkgs/applications/networking/cluster/crc/update.sh   |  6 ++++++
+ 2 files changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/crc/default.nix b/pkgs/applications/networking/cluster/crc/default.nix
+index 6f975de875db..ca10926204a6 100644
+--- a/pkgs/applications/networking/cluster/crc/default.nix
++++ b/pkgs/applications/networking/cluster/crc/default.nix
+@@ -10,16 +10,17 @@
+ }:
+ 
+ let
+-  openShiftVersion = "4.12.5";
++  openShiftVersion = "4.12.9";
+   okdVersion = "4.12.0-0.okd-2023-02-18-033438";
+-  podmanVersion = "4.3.1";
++  podmanVersion = "4.4.1";
++  microshiftVersion = "4.12.9";
+   writeKey = "cvpHsNcmGCJqVzf6YxrSnVlwFSAZaYtp";
+-  gitHash = "sha256-zk/26cG2Rt3jpbhKgprtq2vx7pIQVi7cPUA90uoQa80=";
++  gitHash = "sha256-T2aRzIRcuSWFJcAV/nDIYY35cdfkWCazz1Ks694MAAI=";
+ in
+ buildGoModule rec {
+-  version = "2.15.0";
++  version = "2.17.0";
+   pname = "crc";
+-  gitCommit = "72256c3cb00ac01519b26658dd5cfb0dd09b37a1";
++  gitCommit = "44e15711937b9bfec4f0447097e3f1fbbfd282ee";
+   modRoot = "cmd/crc";
+ 
+   src = fetchFromGitHub {
+@@ -48,6 +49,7 @@ buildGoModule rec {
+     "-X github.com/crc-org/crc/pkg/crc/version.ocpVersion=${openShiftVersion}"
+     "-X github.com/crc-org/crc/pkg/crc/version.okdVersion=${okdVersion}"
+     "-X github.com/crc-org/crc/pkg/crc/version.podmanVersion=${podmanVersion}"
++    "-X github.com/crc-org/crc/pkg/crc/version.microshiftVersion=${microshiftVersion}"
+     "-X github.com/crc-org/crc/pkg/crc/version.commitSha=${builtins.substring 0 8 gitCommit}"
+     "-X github.com/crc-org/crc/pkg/crc/segment.WriteKey=${writeKey}"
+   ];
+diff --git a/pkgs/applications/networking/cluster/crc/update.sh b/pkgs/applications/networking/cluster/crc/update.sh
+index 6114ee46bc09..d6d8bf21cad4 100755
+--- a/pkgs/applications/networking/cluster/crc/update.sh
++++ b/pkgs/applications/networking/cluster/crc/update.sh
+@@ -40,6 +40,9 @@ OKD_VERSION=$(grep 'OKD_VERSION' ${FILE_MAKEFILE} |
+ PODMAN_VERSION=$(grep 'PODMAN_VERSION' ${FILE_MAKEFILE} |
+     head -n1 | awk '{print $3}')
+ 
++MICROSHIFT_VERSION=$(grep 'MICROSHIFT_VERSION' ${FILE_MAKEFILE} |
++    head -n1 | awk '{print $3}')
++
+ WRITE_KEY=$(grep '$(REPOPATH)/pkg/crc/segment.WriteKey' ${FILE_MAKEFILE} |
+     head -n1 | awk '{print $4}' | sed -e 's/$(REPOPATH)\/pkg\/crc\/segment.WriteKey=//g')
+ 
+@@ -61,5 +64,8 @@ sed -i "s|okdVersion = \".*\"|okdVersion = \"${OKD_VERSION:-}\"|" \
+ sed -i "s|podmanVersion = \".*\"|podmanVersion = \"${PODMAN_VERSION:-}\"|" \
+     ${NIXPKGS_CRC_FOLDER}/default.nix
+ 
++sed -i "s|microshiftVersion = \".*\"|microshiftVersion = \"${MICROSHIFT_VERSION:-}\"|" \
++    ${NIXPKGS_CRC_FOLDER}/default.nix
++
+ sed -i "s|writeKey = \".*\"|writeKey = \"${WRITE_KEY:-}\"|" \
+     ${NIXPKGS_CRC_FOLDER}/default.nix
