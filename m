@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "m-bdf" <m-bdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.directfb: unbreak
-Date: Wed, 26 Apr 2023 17:35:04 +0000
-Message-ID: <228345.c1523806201@nixpkgs.nixlore.dev>
-In-Reply-To: <228345@nixpkgs.nixlore.dev>
-References: <228345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs: add linux_{zen,lxq} to top-level
+Date: Wed, 26 Apr 2023 17:35:08 +0000
+Message-ID: <228164.c1523806256@nixpkgs.nixlore.dev>
+In-Reply-To: <228164@nixpkgs.nixlore.dev>
+References: <228164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228345#issuecomment-1523806201
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228164#issuecomment-1523806256
+X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved the conflict
+Alright, and as moving to aliases means deprecating, it makes no sense to add an alias, so I'm closing this PR.
