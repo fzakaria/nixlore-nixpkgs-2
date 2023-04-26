@@ -1,13 +1,13 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qemu-vm: make it possible to use UEFI without bootloaders
-Date: Wed, 26 Apr 2023 22:43:21 +0000
-Message-ID: <228347.rc1178463196@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2023 22:45:47 +0000
+Message-ID: <228347.rc1178464479@nixpkgs.nixlore.dev>
 In-Reply-To: <228347.rc1178400843@nixpkgs.nixlore.dev>
 References: <228347@nixpkgs.nixlore.dev> <228347.rc1178400843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228347#discussion_r1178463196
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228347#discussion_r1178464479
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          ${if cfg.useBootLoader then
 > +            ''cp ${systemImage}/efi-vars.fd "$NIX_EFI_VARS"''
 
-Ahh right because make-disk-image already manipulates them in `vmTools.runInLinuxVM` and we want the already manipulated ones when we use a disk image in this module. Maybe worth a comment?
+Will add!
