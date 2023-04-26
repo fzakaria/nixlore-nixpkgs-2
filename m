@@ -1,27 +1,27 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/fail2ban: update bantime options
-Date: Wed, 26 Apr 2023 20:09:08 +0000
-Message-ID: <226693.rc1178345881@nixpkgs.nixlore.dev>
-In-Reply-To: <226693.rc1178303193@nixpkgs.nixlore.dev>
-References: <226693@nixpkgs.nixlore.dev> <226693.rc1178303193@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2023 20:09:18 +0000
+Message-ID: <226693.rc1178346016@nixpkgs.nixlore.dev>
+In-Reply-To: <226693.rc1178302977@nixpkgs.nixlore.dev>
+References: <226693@nixpkgs.nixlore.dev> <226693.rc1178302977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1178345881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1178346016
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-> @@ -262,6 +262,14 @@ in
+> @@ -316,15 +324,14 @@ in
 > [...]
-> +        assertion = (cfg.bantime-increment.formula == null || cfg.bantime-increment.multipliers == null);
-> +        message = ''
-> +          Either `bantime-increment.formula` or `bantime-increment.multipliers` must be specified.
-> +        '';
-> +      }
-> +    ];
->  
->      warnings = mkIf (config.networking.firewall.enable == false && config.networking.nftables.enable == false) [
+> +      # Bantime options
+> +      bantime.increment = ${boolToString cfg.bantime-increment.enable}
+> +      ${optionalString (cfg.bantime-increment.rndtime !=null) "bantime.rndtime = ${cfg.bantime-increment.rndtime}"}
+> +      ${optionalString (cfg.bantime-increment.maxtime !=null) "bantime.maxtime = ${cfg.bantime-increment.maxtime}"}
+> +      ${optionalString (cfg.bantime-increment.factor !=null) "bantime.factor = ${cfg.bantime-increment.factor}"}
+> +      ${optionalString (cfg.bantime-increment.formula !=null) "bantime.formula = ${cfg.bantime-increment.formula}"}
+> +      ${optionalString (cfg.bantime-increment.multipliers !=null) "bantime.multipliers = ${cfg.bantime-increment.multipliers}"}
+> +      ${optionalString (cfg.bantime-increment.overalljails !=null) "bantime.overalljails = ${boolToString cfg.bantime-increment.overalljails}"}
 
 Fixed.
