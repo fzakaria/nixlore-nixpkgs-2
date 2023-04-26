@@ -1,63 +1,40 @@
-From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SIGSEGV in digiKam 7.9.0
-Date: Wed, 26 Apr 2023 19:48:04 +0000
-Message-ID: <228380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tempo: 2.0.1 -> 2.1.0
+Date: Wed, 26 Apr 2023 19:49:10 +0000
+Message-ID: <228381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228380
-X-GitHub-Login: ThibaultLemaire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228381
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Diff: https://github.com/grafana/tempo/compare/v2.0.1...v2.1.0
 
-I have recently noticed digiKam crashing. Did a sysupgrade to confirm.
+###### Description of changes
 
-It (at least) crashes when trying to save a face tag, but also simply displaying `--help` or `--version` (which is worrying)
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-```fish
-❯ digikam --version
-digikam 7.9.0
-fish: Job 1, 'digikam --version' terminated by signal SIGSEGV (Address boundary error)
-```
-### Expected behavior
-
-No crash :slightly_smiling_face:
-
-### Additional context
-
-Apparently this has not always been the case, I have two other versions of digiKam 7.9.0 on my system from previous generations, one of which does not segfault:
-```console
-❯ /nix/store/cx88i17h9pf9baigv732znslwsldyxiz-digikam-7.9.0/bin/digikam --version # current
-digikam 7.9.0
-fish: Job 1, '/nix/store/cx88i17h9pf9baigv732…' terminated by signal SIGSEGV (Address boundary error)
-
-❯ /nix/store/056pi3s2samjj065prdgqfcmiffix190-digikam-7.9.0/bin/digikam --version
-digikam 7.9.0
-fish: Job 1, '/nix/store/056pi3s2samjj065prdg…' terminated by signal SIGSEGV (Address boundary error)
-
-❯ /nix/store/c05y2qz0bij8q4z70kqb2b732hd9lr7l-digikam-7.9.0/bin/digikam --version
-digikam 7.9.0
-```
-### Notify maintainers
-
-@Atemu @fabianhjr you have [the last commit which touched this derivation](https://github.com/NixOS/nixpkgs/commit/9bd2506458ea053ccbcde6e622d7cec9993d8f36#diff-bb3b83931cb4e07cdf709889f356a83bd63731c26c558506390671b3c42e68b0L27), which happened post update to 7.9.0
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.25-xanmod1, NixOS, 23.05 (Stoat), 23.05pre477241.c8018361fa1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"home-manager, nixos"`
- - channels(user): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/228380
+GitHub: https://github.com/NixOS/nixpkgs/pull/228381
+base-commit: 23968f4c5dba6a59ec7b54fe2dcaebaccefb8bfe
