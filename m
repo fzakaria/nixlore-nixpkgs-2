@@ -1,40 +1,47 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] foundationdb71: 7.1.26 -> 7.1.30
-Date: Wed, 26 Apr 2023 13:35:34 +0000
-Message-ID: <228323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foundationdb71: 7.1.26 -> 7.1.30
+Date: Wed, 26 Apr 2023 13:35:35 +0000
+Message-ID: <228323.patch.e068055c01bc@nixpkgs.nixlore.dev>
+In-Reply-To: <228323@nixpkgs.nixlore.dev>
+References: <228323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228323/commits/e068055c01bcd5ec630b9f75c7aa999e3b7267d8
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Follow-up of #215336.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228323
-base-commit: be1e28024612051e1300b1ef7f325831185cad1a
+ pkgs/servers/foundationdb/cmake.nix   | 2 ++
+ pkgs/servers/foundationdb/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/foundationdb/cmake.nix b/pkgs/servers/foundationdb/cmake.nix
+index d46502601c2a..6f22fb02a3d0 100644
+--- a/pkgs/servers/foundationdb/cmake.nix
++++ b/pkgs/servers/foundationdb/cmake.nix
+@@ -85,6 +85,8 @@ let
+             "-DOPENSSL_SSL_LIBRARY=${ssl.out}/lib/libssl.so"
+           ];
+ 
++        hardeningDisable = [ "fortify" ];
++
+         env.NIX_CFLAGS_COMPILE = toString [
+           # Needed with GCC 12
+           "-Wno-error=missing-template-keyword"
+diff --git a/pkgs/servers/foundationdb/default.nix b/pkgs/servers/foundationdb/default.nix
+index 9a6faac0562b..5dc25e011011 100644
+--- a/pkgs/servers/foundationdb/default.nix
++++ b/pkgs/servers/foundationdb/default.nix
+@@ -89,8 +89,8 @@ in with builtins; {
+   };
+ 
+   foundationdb71 = cmakeBuild {
+-    version = "7.1.26";
+-    sha256  = "sha256-IVUFC2Z/nJAeKr/TtEiHAo+1HUeZuSZ2birwJtiYZx0=";
++    version = "7.1.30";
++    sha256  = "sha256-dAnAE1m2NZLHgP4QJvURBPcxArXvWWdhqEYwh3tU+tU";
+     boost   = boost178;
+     ssl     = openssl;
+ 
