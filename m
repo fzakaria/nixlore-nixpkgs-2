@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcl, tk: 8.6.11 -> 8.6.13
-Date: Wed, 26 Apr 2023 14:10:51 +0000
-Message-ID: <223377.c1523491042@nixpkgs.nixlore.dev>
-In-Reply-To: <223377@nixpkgs.nixlore.dev>
-References: <223377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qucs-s: 0.0.22 -> 1.0.2
+Date: Wed, 26 Apr 2023 21:30:25 +0000
+Message-ID: <223378.c1524069096@nixpkgs.nixlore.dev>
+In-Reply-To: <223378@nixpkgs.nixlore.dev>
+References: <223378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223377#issuecomment-1523491042
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223378#issuecomment-1524069096
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, stdenv rebuild?  🤞🏽
+Works for me.
+(I used ngspice 37 for testing, as ngspice 38 is still in progress, https://github.com/NixOS/nixpkgs/pull/199545 )
