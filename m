@@ -1,17 +1,15 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qt5.qtbase
-Date: Wed, 26 Apr 2023 19:08:42 +0000
-Message-ID: <228371.c1523914109@nixpkgs.nixlore.dev>
-In-Reply-To: <228371@nixpkgs.nixlore.dev>
-References: <228371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screen: add patch from CVE-2023-24626
+Date: Wed, 26 Apr 2023 19:12:26 +0000
+Message-ID: <228190.merged.1682536346@nixpkgs.nixlore.dev>
+In-Reply-To: <228190@nixpkgs.nixlore.dev>
+References: <228190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228371#issuecomment-1523914109
-X-GitHub-Login: LovingMelody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228190
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not being pulled from the cache (by choice).  It is `qt5.qtbase`
-
-cc: @qknight @tteggel @periklis @bkchr
+Merged into master as e506555f21b3a624e3c7af6c26d1467464107f7e.
