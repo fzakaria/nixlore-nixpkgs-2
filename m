@@ -1,27 +1,29 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] docker_24: init at 24.0.5
-Date: Wed, 26 Apr 2023 13:12:50 +0000
-Message-ID: <225309.rc1177860329@nixpkgs.nixlore.dev>
-In-Reply-To: <225309.patch.1c353c50ff6f@nixpkgs.nixlore.dev>
-References: <225309@nixpkgs.nixlore.dev> <225309.patch.1c353c50ff6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
+Date: Wed, 26 Apr 2023 13:16:02 +0000
+Message-ID: <225513.rc1177864453@nixpkgs.nixlore.dev>
+In-Reply-To: <225513.rc1172365923@nixpkgs.nixlore.dev>
+References: <225513@nixpkgs.nixlore.dev> <225513.rc1172365923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225309#discussion_r1177860329
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#discussion_r1177864453
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-> @@ -274,4 +274,18 @@ rec {
+> diff --git a/pkgs/development/julia-modules/default.nix b/pkgs/development/julia-modules/default.nix
+> @@ -0,0 +1,196 @@
 > [...]
-> +    cliRev = "v${version}";
-> +    cliHash = "sha256-BgD277G42Y6MgFDSTH/1g8xfkU+XuZ7tnkRrHP4JBj0=";
-> +    mobyRev = "v${version}";
-> +    mobyHash = "sha256-BgD277G42Y6MgFDSTH/1g8xfkU+XuZ7tnkRrHP4JBj0=";
-> +    runcRev = "v1.1.4";
-> +    runcHash = "sha256-ougJHW1Z+qZ324P8WpZqawY1QofKnn8WezP7orzRTdA=";
-> +    containerdRev = "v1.6.19";
-> +    containerdHash = lib.fakeHash;
+> +  # entry is augmented with a Nix sha256 hash
+> +  augmentedRegistry = callPackage ./registry.nix {};
+> +
+> +  # Some Julia packages require access to Python. Provide a Nixpkgs version so it
+> +  # doesn't try to install its own.
+> +  pythonToUse = let
+> +    extraPythonPackages = ((callPackage ./extra-python-packages.nix { inherit python3; }).getExtraPythonPackages packageNames);
+> +  in (if extraPythonPackages == [] then python3 else python3.withPackages (ps:
 
-This should be `"sha256-Us7NEv2BngV1Q/Bkuv4XOjVjpqThL0LnIH+yciPG3L8="`
+I think the tricky part is that the combination of a dependency such as `SymPy`, plus a user-provided custom Python which didn't include the `sympy` Python package, would interact to cause a breakage. Whereas doing either one or the other would work fine.
+
+I still need to look into this though.
