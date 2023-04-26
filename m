@@ -1,23 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] UEFI cross: don't overthink it
-Date: Wed, 26 Apr 2023 21:33:27 +0000
-Message-ID: <228374.rc1178420377@nixpkgs.nixlore.dev>
-In-Reply-To: <228374.rc1178335028@nixpkgs.nixlore.dev>
-References: <228374@nixpkgs.nixlore.dev> <228374.rc1178335028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: fix texlive fonts for xetex
+Date: Wed, 26 Apr 2023 21:34:30 +0000
+Message-ID: <228196.r1402853804@nixpkgs.nixlore.dev>
+In-Reply-To: <228196@nixpkgs.nixlore.dev>
+References: <228196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228374#discussion_r1178420377
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228196#pullrequestreview-1402853804
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -520,7 +520,7 @@ stdenv.mkDerivation {
->      ''
->  
->      # TODO: categorize these and figure out a better place for them
-> -    + optionalString hostPlatform.isCygwin ''
-> +    + optionalString (hostPlatform.isCygwin || targetPlatform.isMSVC) ''
+Approved.
 
-I don't think so, because I can cross-build packages for mingw just fine at the moment.
+Cool! I tested this in a pure shell, and XeLaTeX works (Darwin x86-64). Great job. I find the hardcoded values in `makeFontsConf` slightly troubling, but if that's what Nixpkgs uses, then it's right to use it here as well.
+
+However, always on Darwin, I am not able to use Lucida Grande. Probably because we are using fontconfig instead of the native solution, and we may have to improve on that. But this PR is only making things better, so let's start from here.
+
+Reviewed-by: xworld21 <xworld21@users.noreply.github.com>
