@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isl: Fix isl 0.20 on riscv due to out of date config.guess
-Date: Wed, 26 Apr 2023 10:50:51 +0000
-Message-ID: <227383.rc1177701824@nixpkgs.nixlore.dev>
-In-Reply-To: <227383.patch.9472021ccd1d@nixpkgs.nixlore.dev>
-References: <227383@nixpkgs.nixlore.dev> <227383.patch.9472021ccd1d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Change self to finalAttrs
+Date: Wed, 26 Apr 2023 11:00:11 +0000
+Message-ID: <227459.merged.1682506811@nixpkgs.nixlore.dev>
+In-Reply-To: <227459@nixpkgs.nixlore.dev>
+References: <227459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227383#discussion_r1177701824
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227459
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/isl/generic.nix b/pkgs/development/libraries/isl/generic.nix
-> @@ -19,6 +19,7 @@ stdenv.mkDerivation {
->    inherit patches;
->  
->    strictDeps = true;
-> +  nativeBuildInputs = [ autoreconfHook ];
-
-```suggestion
-  # Note: isl is used very early in the bootstrap process, so including
-  # autoreconfHook here as a dependency triggers a lot of extra builds.
-  # So we include it only where needed (old autoconf did not understand RiscV)
-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isRiscV && lib.versionOlder version "0.24" [ autoreconfHook ];
-```
+Merged into master as 61d49c476c32fccc87f9a206c525a43e11e2537b.
