@@ -1,41 +1,42 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-bindgen: 0.64.0 -> 0.65.1
-Date: Wed, 26 Apr 2023 11:28:15 +0000
-Message-ID: <228307.patch.1c17c352f727@nixpkgs.nixlore.dev>
-In-Reply-To: <228307@nixpkgs.nixlore.dev>
-References: <228307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.40.0 -> 2.40.1
+Date: Wed, 26 Apr 2023 11:33:02 +0000
+Message-ID: <228228.c1523264763@nixpkgs.nixlore.dev>
+In-Reply-To: <228228@nixpkgs.nixlore.dev>
+References: <228228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228307/commits/1c17c352f72700a03b36eefbb987fd90f628e62b
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228228#issuecomment-1523264763
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/bindgen/unwrapped.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+build failure is in some python dependency 
 
-diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-index 7a99c448ba7d..7e1d1a1336c1 100644
---- a/pkgs/development/tools/rust/bindgen/unwrapped.nix
-+++ b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-@@ -7,15 +7,15 @@ let
-   rustfmt-nightly = rustfmt.override { asNightly = true; };
- in rustPlatform.buildRustPackage rec {
-   pname = "rust-bindgen-unwrapped";
--  version = "0.64.0";
-+  version = "0.65.1";
- 
-   src = fetchCrate {
-     pname = "bindgen-cli";
-     inherit version;
--    sha256 = "JfR4NDrU86npU+zJ80YKhCn2+hNirzL+0mzLyDHJQjU=";
-+    sha256 = "9JJXQQSbCxTh3fIbVSrc6WAYGivwomkoB8ZIquUNr9o=";
-   };
- 
--  cargoSha256 = "e1Dqv3lA8WeVF/bxBedntk2nCWk9pUs6LkgP3svNI0w=";
-+  cargoSha256 = "Kz6Y+4F9Yu5oKYI9LgZKLh0AkQTwerPS4A758TZrkoc=";
- 
-   buildInputs = [ clang.cc.lib ];
- 
+```
+tests/integration/test_main.py::test_schema_v30 OK
+PASSED
+tests/integration/test_main.py::test_schema_v2 OK
+PASSED
+tests/integration/test_main.py::test_errors_on_missing_description_best PASSED
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+tests/integration/test_main.py::test_errors_on_missing_description_full PASSED
+tests/integration/test_main.py::test_schema_unknown usage: __main__.py
+       [-h]
+       [--errors {best-match,all}]
+       [--schema {2.0,3.0.0,3.1.0,detect}]
+       filename
+__main__.py: error: argument --schema: invalid choice: 'x.x' (choose from '2.0', '3.0.0', '3.1.0', 'detect')
+PASSED
+tests/integration/test_main.py::test_unknown_error 
+PASSED
+tests/integration/test_main.py::test_nonexisting_file No such file: i_dont_exist.yaml
+PASSED
+running install tests
+no Makefile or custom installCheckPhase, doing nothing
+pythonCatchConflictsPhase
+tests/integration/test_main.py::test_schema_stdin OK
+PASSED
+```
