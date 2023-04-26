@@ -1,40 +1,74 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freenet: Reduce closure size
-Date: Wed, 26 Apr 2023 20:25:09 +0000
-Message-ID: <228386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freenet: Reduce closure size
+Date: Wed, 26 Apr 2023 20:25:10 +0000
+Message-ID: <228386.patch.c158c5bc151a@nixpkgs.nixlore.dev>
+In-Reply-To: <228386@nixpkgs.nixlore.dev>
+References: <228386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228386/commits/c158c5bc151aa666e6938dae4bae8043239d2b0f
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 Reduce the closure size from 1.0G to 174.7M.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228386
-base-commit: 1d891c68a24412b716b7336d5080ddcce1431513
+ .../applications/networking/p2p/freenet/default.nix |  4 ++--
+ .../networking/p2p/freenet/freenetWrapper           |  2 +-
+ pkgs/top-level/all-packages.nix                     | 13 +++++++++++++
+ 3 files changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/freenet/default.nix b/pkgs/applications/networking/p2p/freenet/default.nix
+index c7a1a02fc241..8a46b5a476c1 100644
+--- a/pkgs/applications/networking/p2p/freenet/default.nix
++++ b/pkgs/applications/networking/p2p/freenet/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchFromGitHub, jdk, gradle, bash, coreutils
++{ lib, stdenv, fetchurl, fetchFromGitHub, jdk, jre, gradle, bash, coreutils
+ , substituteAll, nixosTests, perl, fetchpatch, writeText }:
+ 
+ let
+@@ -41,7 +41,7 @@ in stdenv.mkDerivation rec {
+ 
+   wrapper = substituteAll {
+     src = ./freenetWrapper;
+-    inherit bash coreutils jdk seednodes;
++    inherit bash coreutils jre seednodes;
+   };
+ 
+   # https://github.com/freenet/fred/blob/next/build-offline.sh
+diff --git a/pkgs/applications/networking/p2p/freenet/freenetWrapper b/pkgs/applications/networking/p2p/freenet/freenetWrapper
+index f8292615de7a..74ff2c62961f 100755
+--- a/pkgs/applications/networking/p2p/freenet/freenetWrapper
++++ b/pkgs/applications/networking/p2p/freenet/freenetWrapper
+@@ -15,4 +15,4 @@ cp -u -- @seednodes@ $FREENET_HOME/seednodes.fref
+ chmod u+rw -- $FREENET_HOME/seednodes.fref
+ 
+ cd -- $FREENET_HOME
+-exec @jdk@/bin/java -Xmx1024M freenet.node.NodeStarter "$@"
++exec @jre@/bin/java -Xmx1024M freenet.node.NodeStarter "$@"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dac8b735a293..2daf308d0642 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30495,6 +30495,19 @@ with pkgs;
+ 
+   freenet = callPackage ../applications/networking/p2p/freenet {
+     gradle = gradle_7;
++    jdk = jdk_headless;
++    # Reduce closure size
++    jre = pkgs.jre_minimal.override {
++      modules = [
++        "java.base"
++        "java.logging"
++        "java.naming"
++        "java.sql"
++        "java.desktop"
++        "java.management"
++      ];
++      jdk = jdk_headless;
++    };
+   };
+ 
+   freeoffice = callPackage ../applications/office/softmaker/freeoffice.nix { };
