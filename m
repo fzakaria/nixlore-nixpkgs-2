@@ -1,38 +1,80 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsMusl.postgresql: fix build
-Date: Wed, 26 Apr 2023 16:33:46 +0000
-Message-ID: <228349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.postgresql: fix build
+Date: Wed, 26 Apr 2023 16:33:47 +0000
+Message-ID: <228349.patch.8d4a81b1851b@nixpkgs.nixlore.dev>
+In-Reply-To: <228349@nixpkgs.nixlore.dev>
+References: <228349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228349/commits/8d4a81b1851be7823e23d26bd02abcfb902d2bef
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228349
-base-commit: d6ef66212ba90dcffb1207ba86d5a85ebf02ecd8
+ pkgs/servers/sql/postgresql/default.nix       | 22 +++++++++++++++++--
+ .../sql/postgresql/locale-binary-path.patch   | 13 +++++++++++
+ 2 files changed, 33 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/servers/sql/postgresql/locale-binary-path.patch
+
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 48b94841548e..669502706fc9 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -2,9 +2,9 @@ let
+ 
+   generic =
+       # dependencies
+-      { stdenv, lib, fetchurl, makeWrapper
++      { stdenv, lib, fetchurl, makeWrapper, fetchpatch
+       , glibc, zlib, readline, openssl, icu, lz4, zstd, systemd, libossp_uuid
+-      , pkg-config, libxml2, tzdata, libkrb5
++      , pkg-config, libxml2, tzdata, libkrb5, substituteAll, darwin
+ 
+       # This is important to obtain a version of `libpq` that does not depend on systemd.
+       , enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd && !stdenv.hostPlatform.isStatic
+@@ -103,6 +103,24 @@ let
+       ./patches/hardcode-pgxs-path.patch
+       ./patches/specify_pkglibdir_at_runtime.patch
+       ./patches/findstring.patch
++
++      (substituteAll {
++        src = ./locale-binary-path.patch;
++        locale = "${if stdenv.isDarwin then darwin.adv_cmds else lib.getBin stdenv.cc.libc}/bin/locale";
++      })
++
++    ] ++ lib.optionals stdenv'.hostPlatform.isMusl [
++      # Fixes for musl libc
++      # These patches are not properly guarded and should NOT be enabled everywhere
++      (fetchpatch {
++        url = "https://git.alpinelinux.org/aports/plain/main/postgresql14/disable-test-collate.icu.utf8.patch?id=56999e6d0265ceff5c5239f85fdd33e146f06cb7";
++        hash = "sha256-pnl+wM3/IUyq5iJzk+h278MDA9R0GQXQX8d4wJcB2z4=";
++      })
++      (fetchpatch {
++        url = "https://git.alpinelinux.org/aports/plain/main/postgresql14/icu-collations-hack.patch?id=56999e6d0265ceff5c5239f85fdd33e146f06cb7";
++        hash = "sha256-Yb6lMBDqeVP/BLMyIr5rmR6OkaVzo68cV/+cL2LOe/M=";
++      })
++
+     ] ++ lib.optionals stdenv'.isLinux [
+       (if atLeast "13" then ./patches/socketdir-in-run-13.patch else ./patches/socketdir-in-run.patch)
+     ];
+diff --git a/pkgs/servers/sql/postgresql/locale-binary-path.patch b/pkgs/servers/sql/postgresql/locale-binary-path.patch
+new file mode 100644
+index 000000000000..08e90bce750c
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/locale-binary-path.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/backend/commands/collationcmds.c b/src/backend/commands/collationcmds.c
++index fcfc02d..d011394 100644
++--- a/src/backend/commands/collationcmds.c
+++++ b/src/backend/commands/collationcmds.c
++@@ -611,7 +611,7 @@ pg_import_system_collations(PG_FUNCTION_ARGS)
++ 		aliases = (CollAliasData *) palloc(maxaliases * sizeof(CollAliasData));
++ 		naliases = 0;
++ 
++-		locale_a_handle = OpenPipeStream("locale -a", "r");
+++		locale_a_handle = OpenPipeStream("@locale@ -a", "r");
++ 		if (locale_a_handle == NULL)
++ 			ereport(ERROR,
++ 					(errcode_for_file_access(),
