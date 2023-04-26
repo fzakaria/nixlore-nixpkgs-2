@@ -1,43 +1,57 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic-rest-server: 0.11.0 -> 0.12.0
-Date: Wed, 26 Apr 2023 20:55:21 +0000
-Message-ID: <228395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic-rest-server: 0.11.0 -> 0.12.0
+Date: Wed, 26 Apr 2023 20:55:22 +0000
+Message-ID: <228395.patch.146823832f09@nixpkgs.nixlore.dev>
+In-Reply-To: <228395@nixpkgs.nixlore.dev>
+References: <228395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228395/commits/146823832f09aef89cc0a16b03b650d7da05b098
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we add a module option to specify `.htpasswd` declaratively?
-
-###### Description of changes
 Diff: https://github.com/restic/rest-server/compare/v0.11.0...v0.12.0
 
 Changelog: https://github.com/restic/rest-server/blob/v0.12.0/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228395
-base-commit: 470e95a193a32b2ab099474e36facb42de7da04d
+ pkgs/tools/backup/restic/rest-server.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/backup/restic/rest-server.nix b/pkgs/tools/backup/restic/rest-server.nix
+index 169b8d74eebe..4eb50aa9de10 100644
+--- a/pkgs/tools/backup/restic/rest-server.nix
++++ b/pkgs/tools/backup/restic/rest-server.nix
+@@ -2,27 +2,19 @@
+ 
+ buildGoModule rec {
+   pname = "restic-rest-server";
+-  version = "0.11.0";
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "restic";
+     repo = "rest-server";
+     rev = "v${version}";
+-    hash = "sha256-ninPODztNzvB2js9cuNAuExQLK/OGOu80ZNW0BPrdds=";
++    hash = "sha256-FnT7AG9na/KdWimUqhcF1QndGdT+Nc8ao5zlSeN/fJ0=";
+   };
+ 
+-  vendorSha256 = "sha256-8x5qYvIX/C5BaewrTNVbIIadL+7XegbRUZiEDWmJM+c=";
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "backport_rest-server_tests_os.TempDir.patch";
+-      url = "https://github.com/restic/rest-server/commit/a87a50ad114bdaddc895413396438df6ea0affbb.patch";
+-      sha256 = "sha256-O6ENxTK2fCVTZZKTFHrvZ+3dT8TbgbIE0o3sYE/RUqc=";
+-    })
+-
+-  ];
++  vendorHash = "sha256-Q0XazJmfmAwR2wXD/RXO6nPiNyWFubBYL3kNFKBRMzc=";
+ 
+   meta = with lib; {
++    changelog = "https://github.com/restic/rest-server/blob/${src.rev}/CHANGELOG.md";
+     description = "A high performance HTTP server that implements restic's REST backend API";
+     homepage = "https://github.com/restic/rest-server";
+     platforms = platforms.unix;
