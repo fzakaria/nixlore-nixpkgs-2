@@ -1,18 +1,26 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fluffychat: 1.10.0 -> 1.11.0, build from source
-Date: Wed, 26 Apr 2023 08:20:29 +0000
-Message-ID: <228282.rc1177516059@nixpkgs.nixlore.dev>
-In-Reply-To: <228282.rc1177455022@nixpkgs.nixlore.dev>
-References: <228282@nixpkgs.nixlore.dev> <228282.rc1177455022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.ge25519: 1.3.0 -> 1.4.0, python311Packages.fe25519: 1.3.0 -> 1.4.0
+Date: Wed, 26 Apr 2023 08:21:52 +0000
+Message-ID: <228276.c1522988085@nixpkgs.nixlore.dev>
+In-Reply-To: <228276@nixpkgs.nixlore.dev>
+References: <228276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228282#discussion_r1177516059
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228276#issuecomment-1522988085
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/package-overrides/default.nix b/pkgs/development/compilers/flutter/package-overrides/default.nix
+Result of `nixpkgs-review pr 228276` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-but it is not directly related to flutter-the-tool.
-todo; get other opinions on this, and may be check for example where python packages are located
+  8 packages built:
+
+- python310Packages.fe25519
+- python310Packages.fe25519.dist
+- python310Packages.ge25519
+- python310Packages.ge25519.dist
+- python311Packages.fe25519
+- python311Packages.fe25519.dist
+- python311Packages.ge25519
+- python311Packages.ge25519.dist
