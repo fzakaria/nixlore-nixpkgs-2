@@ -1,291 +1,41 @@
-From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
+From: "GeorgesAlkhouri" <GeorgesAlkhouri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/mqtt2influxdb: init module
-Date: Wed, 26 Apr 2023 08:38:16 +0000
-Message-ID: <228288.patch.fd3f5471b0c2@nixpkgs.nixlore.dev>
-In-Reply-To: <228288@nixpkgs.nixlore.dev>
-References: <228288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yai: init at 0.6.0
+Date: Wed, 26 Apr 2023 08:40:03 +0000
+Message-ID: <228289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228288/commits/fd3f5471b0c215c8e724d6670272baa166e6eee4
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228289
+X-GitHub-Login: GeorgesAlkhouri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/misc/mqtt2influxdb.nix | 253 ++++++++++++++++++
- 2 files changed, 254 insertions(+)
- create mode 100644 nixos/modules/services/misc/mqtt2influxdb.nix
+###### Description of changes
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index f1a272a9faf3..0f7084230c12 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -666,6 +666,7 @@
-   ./services/misc/mediatomb.nix
-   ./services/misc/metabase.nix
-   ./services/misc/moonraker.nix
-+  ./services/misc/mqtt2influxdb.nix
-   ./services/misc/n8n.nix
-   ./services/misc/nitter.nix
-   ./services/misc/nix-gc.nix
-diff --git a/nixos/modules/services/misc/mqtt2influxdb.nix b/nixos/modules/services/misc/mqtt2influxdb.nix
-new file mode 100644
-index 000000000000..621f51a4e7fd
---- /dev/null
-+++ b/nixos/modules/services/misc/mqtt2influxdb.nix
-@@ -0,0 +1,253 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.mqtt2influxdb;
-+  filterNull = filterAttrsRecursive (n: v: v != null);
-+  configFile = (pkgs.formats.yaml {}).generate "mqtt2influxdb.config.yaml" (
-+    filterNull {
-+      inherit (cfg) mqtt influxdb;
-+      points = map filterNull cfg.points;
-+    }
-+  );
-+
-+  pointType = types.submodule {
-+    options = {
-+      measurement = mkOption {
-+        type = types.str;
-+        description = mdDoc "Name of the measurement";
-+      };
-+      topic = mkOption {
-+        type = types.str;
-+        description = mdDoc "MQTT topic to subscribe to.";
-+      };
-+      fields = mkOption {
-+        type = types.submodule {
-+          options = {
-+            value = mkOption {
-+              type = types.str;
-+              default = "$.payload";
-+              description = mdDoc "Value to be picked up";
-+            };
-+            type = mkOption {
-+              type = with types; nullOr str;
-+              default = null;
-+              description = mdDoc "Type to be picked up";
-+            };
-+          };
-+        };
-+        description = mdDoc "Field selector.";
-+      };
-+      tags = mkOption {
-+        type = with types; attrsOf str;
-+        default = {};
-+        description = mdDoc "Tags applied";
-+      };
-+    };
-+  };
-+
-+  defaultPoints = [
-+    {
-+      measurement = "temperature";
-+      topic = "node/+/thermometer/+/temperature";
-+      fields.value = "$.payload";
-+      tags = {
-+        id = "$.topic[1]";
-+        channel = "$.topic[3]";
-+      };
-+    }
-+    {
-+      measurement = "relative-humidity";
-+      topic = "node/+/hygrometer/+/relative-humidity";
-+      fields.value = "$.payload";
-+      tags = {
-+        id = "$.topic[1]";
-+        channel = "$.topic[3]";
-+      };
-+    }
-+    {
-+      measurement = "illuminance";
-+      topic = "node/+/lux-meter/0:0/illuminance";
-+      fields.value = "$.payload";
-+      tags = {
-+        id = "$.topic[1]";
-+      };
-+    }
-+    {
-+      measurement = "pressure";
-+      topic = "node/+/barometer/0:0/pressure";
-+      fields.value = "$.payload";
-+      tags = {
-+        id = "$.topic[1]";
-+      };
-+    }
-+    {
-+      measurement = "co2";
-+      topic = "node/+/co2-meter/-/concentration";
-+      fields.value = "$.payload";
-+      tags = {
-+        id = "$.topic[1]";
-+      };
-+    }
-+    {
-+      measurement = "voltage";
-+      topic = "node/+/battery/+/voltage";
-+      fields.value = "$.payload";
-+      tags = {
-+        id = "$.topic[1]";
-+      };
-+    }
-+    {
-+      measurement = "button";
-+      topic = "node/+/push-button/+/event-count";
-+      fields.value = "$.payload";
-+      tags = {
-+        id = "$.topic[1]";
-+        channel = "$.topic[3]";
-+      };
-+    }
-+    {
-+      measurement = "tvoc";
-+      topic = "node/+/voc-lp-sensor/0:0/tvoc";
-+      fields.value = "$.payload";
-+      tags = {
-+        id = "$.topic[1]";
-+      };
-+    }
-+  ];
-+in {
-+  options = {
-+    services.mqtt2influxdb = {
-+      enable = mkEnableOption (mdDoc "BigClown MQTT to InfluxDB bridge.");
-+      environmentFiles = mkOption {
-+        type = types.listOf types.path;
-+        default = [];
-+        example = [ "/run/keys/mqtt2influxdb.env" ];
-+        description = mdDoc ''
-+          File to load as environment file. Environment variables from this file
-+          will be interpolated into the config file using envsubst with this
-+          syntax: `$ENVIRONMENT` or `''${VARIABLE}`.
-+          This is useful to avoid putting secrets into the nix store.
-+        '';
-+      };
-+      mqtt = {
-+        host = mkOption {
-+          type = types.str;
-+          default = "127.0.0.1";
-+          description = mdDoc "Host where MQTT server is running.";
-+        };
-+        port = mkOption {
-+          type = types.port;
-+          default = 1883;
-+          description = mdDoc "MQTT server port.";
-+        };
-+        username = mkOption {
-+          type = with types; nullOr str;
-+          default = null;
-+          description = mdDoc "Username used to connect to the MQTT server.";
-+        };
-+        password = mkOption {
-+          type = with types; nullOr str;
-+          default = null;
-+          description = mdDoc ''
-+            MQTT password.
-+
-+            It is highly suggested to use here replacement through
-+            environmentFiles as otherwise the password is put world readable to
-+            the store.
-+          '';
-+        };
-+        cafile = mkOption {
-+          type = with types; nullOr path;
-+          default = null;
-+          description = mdDoc "Certification Authority file for MQTT";
-+        };
-+        certfile = mkOption {
-+          type = with types; nullOr path;
-+          default = null;
-+          description = mdDoc "Certificate file for MQTT";
-+        };
-+        keyfile = mkOption {
-+          type = with types; nullOr path;
-+          default = null;
-+          description = mdDoc "Key file for MQTT";
-+        };
-+      };
-+      influxdb = {
-+        host = mkOption {
-+          type = types.str;
-+          default = "127.0.0.1";
-+          description = mdDoc "Host where InfluxDB server is running.";
-+        };
-+        port = mkOption {
-+          type = types.port;
-+          default = 8086;
-+          description = mdDoc "InfluxDB server port";
-+        };
-+        database = mkOption {
-+          type = types.str;
-+          description = mdDoc "Name of the InfluxDB database.";
-+        };
-+        username = mkOption {
-+          type = with types; nullOr str;
-+          default = null;
-+          description = mdDoc "Username for InfluxDB login.";
-+        };
-+        password = mkOption {
-+          type = with types; nullOr str;
-+          default = null;
-+          description = mdDoc ''
-+            Password for InfluxDB login.
-+
-+            It is highly suggested to use here replacement through
-+            environmentFiles as otherwise the password is put world readable to
-+            the store.
-+            '';
-+        };
-+        ssl = mkOption {
-+          type = types.bool;
-+          default = false;
-+          description = mdDoc "Use SSL to connect to the InfluxDB server.";
-+        };
-+        verify_ssl = mkOption {
-+          type = types.bool;
-+          default = true;
-+          description = mdDoc "Verify SSL certificate when connecting to the InfluxDB server.";
-+        };
-+      };
-+      points = mkOption {
-+        type = types.listOf pointType;
-+        default = defaultPoints;
-+        description = mdDoc "Points to bridge from MQTT to InfluxDB.";
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.bigclown-mqtt2influxdb = let
-+      envConfig = cfg.environmentFiles != [];
-+      finalConfig = if envConfig
-+        then "$RUNTIME_DIRECTORY/mqtt2influxdb.config.yaml"
-+        else configFile;
-+    in {
-+      description = "BigClown MQTT to InfluxDB bridge";
-+      wantedBy = ["multi-user.target"];
-+      wants = mkIf config.services.mosquitto.enable ["mosquitto.service"];
-+      preStart = ''
-+        umask 077
-+        ${pkgs.envsubst}/bin/envsubst -i "${configFile}" -o "${finalConfig}"
-+      '';
-+      serviceConfig = {
-+        EnvironmentFile = cfg.environmentFiles;
-+        ExecStart = "${cfg.package}/bin/mqtt2influxdb -dc ${finalConfig}";
-+        RuntimeDirectory = "mqtt2influxdb";
-+      };
-+    };
-+  };
-+}
+Added a new package for yai.
+> Yai (your AI) is an assistant for your terminal, using [OpenAI ChatGPT](https://chat.openai.com/) to build and run commands for you. You just need to describe them in your everyday language, it will take care or the rest.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228289
+base-commit: 4005b64d8624ce22c2aff7c7067a351e955ea132
