@@ -1,26 +1,19 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: make it possible to use UEFI without bootloaders
-Date: Wed, 26 Apr 2023 22:51:56 +0000
-Message-ID: <228347.rc1178467503@nixpkgs.nixlore.dev>
-In-Reply-To: <228347.rc1178401125@nixpkgs.nixlore.dev>
-References: <228347@nixpkgs.nixlore.dev> <228347.rc1178401125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswan: 5.9.8 -> 5.9.10
+Date: Wed, 26 Apr 2023 22:52:14 +0000
+Message-ID: <228225.r1402953551@nixpkgs.nixlore.dev>
+In-Reply-To: <228225@nixpkgs.nixlore.dev>
+References: <228225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228347#discussion_r1178467503
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228225#pullrequestreview-1402953551
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -169,18 +169,21 @@ let
->        # Create a directory for exchanging data with the VM.
->        mkdir -p "$TMPDIR/xchg"
->  
-> -      ${lib.optionalString cfg.useBootLoader
-> +      ${lib.optionalString cfg.useEFIBoot
->        ''
-> +        # Expose EFI variables, it's useful even when we are not using a bootloader (!).
-> +        # We might always be interested in a UEFI environment even if we directboot, hence
+Approved.
 
-Yes right, completely missed that. Also just booting efi binaries that you somehow get via iPXE is a good use case for that, but then we're not really `direct booting` anymore, are we?
+Looks sensible to me
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
