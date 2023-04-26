@@ -1,72 +1,40 @@
-From: "sandydoo" <hey@sandydoo.me>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/43] python3Packages.binary: init at 1.0.0
-Date: Wed, 26 Apr 2023 21:05:49 +0000
-Message-ID: <228399.patch.f0c4a7cb76eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/43] irssi: 1.4.3 -> 1.4.4
+Date: Wed, 26 Apr 2023 21:05:50 +0000
+Message-ID: <228399.patch.c58a9830b3f3@nixpkgs.nixlore.dev>
 In-Reply-To: <228399@nixpkgs.nixlore.dev>
 References: <228399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/f0c4a7cb76eb7be294fd67fb49839988204d2b0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/c58a9830b3f36d17e5a09e193d8542e60596b2da
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/irssi/irssi/compare/1.4.3...1.4.4
+(cherry picked from commit df41ba7c09ad1e9936d81ad292428ad3359ef344)
 ---
- .../python-modules/binary/default.nix         | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/binary/default.nix
+ pkgs/applications/networking/irc/irssi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/binary/default.nix b/pkgs/development/python-modules/binary/default.nix
-new file mode 100644
-index 000000000000..9311289b7cc2
---- /dev/null
-+++ b/pkgs/development/python-modules/binary/default.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "binary";
-+  version = "1.0.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-bsAQ5Y9zMevIvJY42+bGbWNd5g1YGLByO+9N6tDsKKY=";
-+  };
-+
-+  nativeBuildInputs = [ setuptools ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "binary" "binary.core" ];
-+
-+  meta = with lib; {
-+    description = "Easily convert between binary and SI units (kibibyte, kilobyte, etc.)";
-+    homepage = "https://github.com/ofek/binary";
-+    license = with licenses; [ asl20 mit ];
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d059c29cae93..ad1b45128616 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1221,6 +1221,8 @@ self: super: with self; {
+diff --git a/pkgs/applications/networking/irc/irssi/default.nix b/pkgs/applications/networking/irc/irssi/default.nix
+index f9563313f2fb..523573e3116c 100644
+--- a/pkgs/applications/networking/irc/irssi/default.nix
++++ b/pkgs/applications/networking/irc/irssi/default.nix
+@@ -16,13 +16,13 @@
  
-   bimmer-connected = callPackage ../development/python-modules/bimmer-connected { };
+ stdenv.mkDerivation rec {
+   pname = "irssi";
+-  version = "1.4.3";
++  version = "1.4.4";
  
-+  binary = callPackage ../development/python-modules/binary { };
-+
-   binaryornot = callPackage ../development/python-modules/binaryornot { };
+   src = fetchFromGitHub {
+     owner = "irssi";
+     repo = "irssi";
+     rev = version;
+-    hash = "sha256-wRJp4KfI+2IAJ70XW7+0LR83cRvS/SGq7CpDVuc636Q=";
++    hash = "sha256-a/+9M2zoywZBdOfXHrA4O6Q9W7HJZNTthB/aseUNefA=";
+   };
  
-   bincopy = callPackage ../development/python-modules/bincopy { };
+   nativeBuildInputs = [
