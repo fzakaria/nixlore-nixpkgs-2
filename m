@@ -1,51 +1,31 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor-browser-bundle-bin: fix $HOME trailing backslash
-Date: Wed, 26 Apr 2023 16:37:28 +0000
-Message-ID: <228351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor-browser-bundle-bin: fix $HOME trailing backslash
+Date: Wed, 26 Apr 2023 16:37:29 +0000
+Message-ID: <228351.patch.e2108a650fa5@nixpkgs.nixlore.dev>
+In-Reply-To: <228351@nixpkgs.nixlore.dev>
+References: <228351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228351/commits/e2108a650fa5ee82ecf875cdefa39f1097f55a0c
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-When [users.users.`<name>`.home](https://search.nixos.org/options?channel=unstable&show=users.users.%3Cname%3E.home&from=0&size=50&sort=relevance&type=packages&query=users+home) is set with a trailing slash, e.g. `/home/chadgpt/` tor fails to connect with (BrowserConsole) ~:
-```
-getTorFile: cannot get torrc 
-getTorFile: cannot get tordatadir 
-getTorFile: cannot get toronionauthdir 
-TorProcess: startTor error: Error: Unable to start Tor.
-The torrc file is missing and could not be created.
-TorMonitorService: Tor not running, not starting to monitor it.
-Error: Can't find profile directory.
-NetworkError: Network request failed
-```
-This seems to be remediated when trailing slash is removed if present.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228351
-base-commit: d6b863fd9b7bb962e6f9fdf292419a775e772891
+ .../networking/browsers/tor-browser-bundle-bin/default.nix      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index 2f40a1e73e0c..4af2f0286ded 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -291,7 +291,7 @@ stdenv.mkDerivation rec {
+     export LOCALE_ARCHIVE=${glibcLocales}/lib/locale/locale-archive
+ 
+     # Enter local state directory.
+-    REAL_HOME=\$HOME
++    REAL_HOME=\''${HOME%/}
+     TBB_HOME=\''${TBB_HOME:-''${XDG_DATA_HOME:-\$REAL_HOME/.local/share}/tor-browser}
+     HOME=\$TBB_HOME
+ 
