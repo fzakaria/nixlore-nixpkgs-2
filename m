@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] notmuch: fix darwin build
-Date: Wed, 26 Apr 2023 16:30:10 +0000
-Message-ID: <228318.merged.1682526610@nixpkgs.nixlore.dev>
-In-Reply-To: <228318@nixpkgs.nixlore.dev>
-References: <228318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.11.6 -> 2.11.15
+Date: Wed, 26 Apr 2023 16:30:36 +0000
+Message-ID: <228298.merged.1682526636@nixpkgs.nixlore.dev>
+In-Reply-To: <228298@nixpkgs.nixlore.dev>
+References: <228298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228298
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as fc67ff643de8711d96b6cfd6093691cdf7d517e2.
+Merged into staging-next as 72fb66768e1ea1180b170ebea6ac5ac465e9f568.
