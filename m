@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfy-sh: 2.3.1 -> 2.4.0
-Date: Wed, 26 Apr 2023 23:18:35 +0000
-Message-ID: <228383.merged.1682551115@nixpkgs.nixlore.dev>
-In-Reply-To: <228383@nixpkgs.nixlore.dev>
-References: <228383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-melt: init at 0.1.2
+Date: Wed, 26 Apr 2023 23:21:44 +0000
+Message-ID: <228222.merged.1682551304@nixpkgs.nixlore.dev>
+In-Reply-To: <228222@nixpkgs.nixlore.dev>
+References: <228222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228383
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228222
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 890315e09984858ccc8f32e6565752b15bc91d42.
+Merged into master as 1aa3393fced9720eb7d18888d4a0fce241dd4ff0.
