@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] screen: add patch from CVE-2023-24626
-Date: Wed, 26 Apr 2023 19:51:35 +0000
-Message-ID: <228373.c1523963197@nixpkgs.nixlore.dev>
-In-Reply-To: <228373@nixpkgs.nixlore.dev>
-References: <228373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20230424-1 -> 20230426
+Date: Wed, 26 Apr 2023 19:54:30 +0000
+Message-ID: <228357.merged.1682538870@nixpkgs.nixlore.dev>
+In-Reply-To: <228357@nixpkgs.nixlore.dev>
+References: <228357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228373#issuecomment-1523963197
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228357
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy, macos 10.15, nixos x86_64. `nixosTests.rxe` passes.
+Merged into master as 466e106c09830818a818f0d37c917d61c80f1326.
