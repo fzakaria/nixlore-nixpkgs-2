@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] appflowy: 0.1.2 -> 0.1.3
-Date: Wed, 26 Apr 2023 07:49:48 +0000
-Message-ID: <228195.rc1177479823@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2023 07:51:00 +0000
+Message-ID: <228195.rc1177481207@nixpkgs.nixlore.dev>
 In-Reply-To: <228195.rc1177120257@nixpkgs.nixlore.dev>
 References: <228195@nixpkgs.nixlore.dev> <228195.rc1177120257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228195#discussion_r1177479823
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228195#discussion_r1177481207
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    cd AppFlowy/
 > +    cd AppFlowy_x86_64-unknown-linux-gnu_ubuntu-20.04/AppFlowy/
 
-Did you update the hash?
+No I didn't
