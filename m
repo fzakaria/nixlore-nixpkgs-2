@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-machete: 3.17.0 -> 3.17.1
-Date: Wed, 26 Apr 2023 18:23:14 +0000
-Message-ID: <228344.merged.1682533394@nixpkgs.nixlore.dev>
-In-Reply-To: <228344@nixpkgs.nixlore.dev>
-References: <228344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.76.1 -> 0.79.0
+Date: Wed, 26 Apr 2023 18:24:14 +0000
+Message-ID: <228325.r1402565681@nixpkgs.nixlore.dev>
+In-Reply-To: <228325@nixpkgs.nixlore.dev>
+References: <228325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228344
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228325#pullrequestreview-1402565681
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9db9fdf9c859ac6d520c3b974a9f5391e22cca68.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
