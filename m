@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] GNOME updates 2023-04-24 (staging)
-Date: Wed, 26 Apr 2023 16:43:26 +0000
-Message-ID: <227907.merged.1682527406@nixpkgs.nixlore.dev>
-In-Reply-To: <227907@nixpkgs.nixlore.dev>
-References: <227907@nixpkgs.nixlore.dev>
+Subject: Re: System can not shut down with Plasma on Wayland
+Date: Wed, 26 Apr 2023 17:27:39 +0000
+Message-ID: <228045.c1523797685@nixpkgs.nixlore.dev>
+In-Reply-To: <228045@nixpkgs.nixlore.dev>
+References: <228045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227907
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228045#issuecomment-1523797685
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e058175ba394b70567d7036600e6295569e63e8c.
+Does this happen if you instead start Plasma from a TTY (`startplasma-wayland`)?
+
+If not, then it's probably https://bugs.kde.org/show_bug.cgi?id=445449.
