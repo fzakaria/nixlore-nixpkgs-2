@@ -1,44 +1,68 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rr: encode gdb dep with wrapProgram instead of propagatedBuildInputs
-Date: Wed, 26 Apr 2023 16:59:31 +0000
-Message-ID: <228352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rr: encode gdb dep with wrapProgram instead of propagatedBuildInputs
+Date: Wed, 26 Apr 2023 16:59:32 +0000
+Message-ID: <228352.patch.e8e53c5c8c8d@nixpkgs.nixlore.dev>
+In-Reply-To: <228352@nixpkgs.nixlore.dev>
+References: <228352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228352/commits/e8e53c5c8c8d344899a40bbde09dbb31836c4938
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Except in special wrapper environments like `python3.withPackages`,
+where all "build" dependencies are also runtime dependencies,
+`propagatedBuildInputs` doesn't actually encode runtime dependencies.
 
-Except in special wrapper environments like `python3.withPackages`, where all build dependencies are also runtime dependencies, `propagatedBuildInputs` doesn't actually encode runtime dependencies.
+It's meant to propagate build dependencies to dependants, so the
+dependants don't have to explicitly add them to their `buildInputs`.
 
-It's meant to propagate build dependencies to dependants, so the dependants don't have to explicitly add them to their `buildInputs`.
-
-With `wrapProgram`, you can now run rr without having gdb installed (eg. `nix run nixpkgs#rr replay`).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+With `wrapProgram`, you can now run rr without having gdb
+installed (eg. `nix run nixpkgs#rr replay`).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228352
-base-commit: 3ad4a15a7c23fffaa10921e8fea430f1f1720d3d
+ pkgs/development/tools/analysis/rr/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
+index da180f0d4b7a..94e1d704b275 100644
+--- a/pkgs/development/tools/analysis/rr/default.nix
++++ b/pkgs/development/tools/analysis/rr/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, fetchpatch
+-, cmake, libpfm, zlib, pkg-config, python3Packages, which, procps, gdb, capnproto
++, cmake, pkg-config, which, makeWrapper
++, libpfm, zlib, python3Packages, procps, gdb, capnproto
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -38,11 +39,11 @@ stdenv.mkDerivation rec {
+   # See also https://github.com/NixOS/nixpkgs/pull/110846
+   preConfigure = ''substituteInPlace CMakeLists.txt --replace "-flto" ""'';
+ 
+-  nativeBuildInputs = [ cmake pkg-config which ];
++  nativeBuildInputs = [ cmake pkg-config which makeWrapper ];
+   buildInputs = [
+     libpfm zlib python3Packages.python python3Packages.pexpect procps gdb capnproto
++    libpfm zlib python3Packages.python python3Packages.pexpect procps capnproto
+   ];
+-  propagatedBuildInputs = [ gdb ]; # needs GDB to replay programs at runtime
+   cmakeFlags = [
+     "-Ddisable32bit=ON"
+   ];
+@@ -57,6 +58,14 @@ stdenv.mkDerivation rec {
+ 
+   preCheck = "export HOME=$TMPDIR";
+ 
++  # needs GDB to replay programs at runtime
++  preFixup = ''
++    wrapProgram "$out/bin/rr" \
++      --prefix PATH ":" "${lib.makeBinPath [
++        gdb
++      ]}";
++  '';
++
+   meta = {
+     homepage = "https://rr-project.org/";
+     description = "Records nondeterministic executions and debugs them deterministically";
