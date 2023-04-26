@@ -1,27 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fail2ban: update bantime options
-Date: Wed, 26 Apr 2023 19:35:13 +0000
-Message-ID: <226693.rc1178311809@nixpkgs.nixlore.dev>
-In-Reply-To: <226693.rc1178303753@nixpkgs.nixlore.dev>
-References: <226693@nixpkgs.nixlore.dev> <226693.rc1178303753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] frei0r: 1.7.0 -> 1.8.0, and fix/add cudaSupport
+Date: Wed, 26 Apr 2023 19:36:40 +0000
+Message-ID: <226666.rc1178313238@nixpkgs.nixlore.dev>
+In-Reply-To: <226666.rc1168973380@nixpkgs.nixlore.dev>
+References: <226666@nixpkgs.nixlore.dev> <226666.rc1168973380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1178311809
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226666#discussion_r1178313238
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-> @@ -118,68 +118,68 @@ in
+> diff --git a/pkgs/development/libraries/frei0r/default.nix b/pkgs/development/libraries/frei0r/default.nix
+> @@ -1,26 +1,16 @@
 > [...]
-> -          Allows to use database for searching of previously banned ip's to increase
-> -          a default ban time using special formula, default it is banTime * 1, 2, 4, 8, 16, 32...
-> +          "bantime.increment" allows to use database for searching of previously banned ip's to increase
-> +          a default ban time using special formula, default it is banTime * 1, 2, 4, 8, 16, 32 ...
->          '';
->        };
->  
->        bantime-increment.rndtime = mkOption {
+> -      url = "https://github.com/dyne/frei0r/commit/c0c8eed79fc8abe6c9881a53d7391efb526a3064.patch";
+> -      sha256 = "sha256-qxUAui4EEBEj8M/SoyMUkj//KegMTTT6FTBDC/Chxz4=";
+> -    })
+> -  ];
+> -
+>    nativeBuildInputs = [ cmake pkg-config ];
+> -  buildInputs = [ cairo opencv pcre ];
+> +  buildInputs = [ cairo opencv pcre (lib.optionals cudaSupport [ cudaPackages.cudatoolkit ]) ];
 
-https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1171031885
+Oh, no matter, I just wasn't sure if it's going to work out of the box. It's great to see that it has!
