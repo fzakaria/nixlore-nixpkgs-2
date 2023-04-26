@@ -1,27 +1,23 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fail2ban: update bantime options
-Date: Wed, 26 Apr 2023 20:09:18 +0000
-Message-ID: <226693.rc1178346016@nixpkgs.nixlore.dev>
-In-Reply-To: <226693.rc1178302977@nixpkgs.nixlore.dev>
-References: <226693@nixpkgs.nixlore.dev> <226693.rc1178302977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Emacs deps info
+Date: Wed, 26 Apr 2023 20:09:29 +0000
+Message-ID: <226870.c1523985432@nixpkgs.nixlore.dev>
+In-Reply-To: <226870@nixpkgs.nixlore.dev>
+References: <226870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1178346016
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226870#issuecomment-1523985432
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-> @@ -316,15 +324,14 @@ in
-> [...]
-> +      # Bantime options
-> +      bantime.increment = ${boolToString cfg.bantime-increment.enable}
-> +      ${optionalString (cfg.bantime-increment.rndtime !=null) "bantime.rndtime = ${cfg.bantime-increment.rndtime}"}
-> +      ${optionalString (cfg.bantime-increment.maxtime !=null) "bantime.maxtime = ${cfg.bantime-increment.maxtime}"}
-> +      ${optionalString (cfg.bantime-increment.factor !=null) "bantime.factor = ${cfg.bantime-increment.factor}"}
-> +      ${optionalString (cfg.bantime-increment.formula !=null) "bantime.formula = ${cfg.bantime-increment.formula}"}
-> +      ${optionalString (cfg.bantime-increment.multipliers !=null) "bantime.multipliers = ${cfg.bantime-increment.multipliers}"}
-> +      ${optionalString (cfg.bantime-increment.overalljails !=null) "bantime.overalljails = ${boolToString cfg.bantime-increment.overalljails}"}
+> Without this pr, I can see the info manual of elisp packages, such as dash, in Emacs. So this PR solves the issue that command line tools like info cannot find elisp package info manuals, right? Could you make the motivation of this PR more clear?
 
-Fixed.
+I just wanted to access the info manuals from Emacs. It didn't seem to work so I fixed it with this PR which makes emacs' package info manuals accessible to the whole system.
+
+My main problem was in my own setup and your comment forced me to have another look. Thank you very much @jian-lin!
+
+I don't care about this PR anymore and I'm fine closing it if no one cares about having emacs' packages info manual accessible from outside of Emacs. If someone does, I'm happy to apply @SuperSandro2000's feedback.
+
+What do you think @SuperSandro2000 and @jian-lin?
