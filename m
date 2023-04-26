@@ -1,33 +1,67 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "turlando" <turlando@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.torch-bin: 1.13.1 -> 2.0.0
-Date: Wed, 26 Apr 2023 17:50:29 +0000
-Message-ID: <227420.c1523823956@nixpkgs.nixlore.dev>
-In-Reply-To: <227420@nixpkgs.nixlore.dev>
-References: <227420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slskd: init at 0.17.5
+Date: Wed, 26 Apr 2023 19:01:46 +0000
+Message-ID: <227059.c1523905960@nixpkgs.nixlore.dev>
+In-Reply-To: <227059@nixpkgs.nixlore.dev>
+References: <227059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420#issuecomment-1523823956
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227059#issuecomment-1523905960
+X-GitHub-Login: turlando
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@junjihashimoto I just compared the outputs for both PRs. From what I see, in your PR `.../torch/lib` remains in libcudnn's Runpath:
+I think I managed to build the frontend.
 
-```
-❯ patchelf --print-rpath /nix/store/6byiddxghrj3x41qka8gx9fn8drk0szh-python3.10-torch-2.0.0/lib/python3.10/site-packages/torch/lib/libcudnn.so.8
-/run/opengl-driver/lib:/nix/store/wvm2hvqdbbsp1f11463mrw8nyv678ipm-gcc-12.2.0-lib/lib:/nix/store/6byiddxghrj3x41qka8gx9fn8drk0szh-python3.10-torch-2.0.0/lib/python3.10/site-packages/torch/lib
-```
+As I mentioned in [the issue](https://github.com/NixOS/nixpkgs/issues/220774), [the problem](https://github.com/NixOS/nixpkgs/issues/223964) is that `buildNpmPackage` gets confused when in the `package-lock.json` file the same package occurs multiple times with different hash algorithms. Specifically the offender was the `path-exists` npm package.
 
-On the other hand, in the current PR:
+Moreover I had to pass `--legacy-peer-deps` to npm for reasons I don't (want to) understand.
 
-```
-❯ patchelf --print-rpath /nix/store/phnjh38qgkj15s2ji0bwvw3xa4gqbb2r-python3.10-torch-2.0.0/lib/python3.10/site-packages/torch/lib/libcudnn.so.8
-/run/opengl-driver/lib:/nix/store/g012c53brxmb0if3lpmkjwmxk74hjflh-gcc-12.2.0-lib/lib:/nix/store/5w5qpm9z3iyib615pdih6nvk9spv3jbv-gcc-12.2.0-libgcc/lib
-```
+* `web.nix`
+  ```nix
+  { lib, pkgs, buildNpmPackage, fetchFromGitHub }:
+  
+  let
+    buildNpmPackage' = buildNpmPackage.override { nodejs = pkgs.nodejs-18_x; };
+    version = "0.17.5";
+  
+    src = fetchFromGitHub {
+      owner = "slskd";
+      repo = "slskd";
+      rev = version;
+      sha256 = "sha256-iIM29ZI3M9etbw4yzin+4f4cGHIt5qjIl7uzsTUCBc4=";
+    };
+  in
+  buildNpmPackage' {
+    pname = "slskd-web";
+    version = version;
+    src = "${src}/src/web";
+    patches = [ ./package-lock.patch ];
+    npmFlags = [ "--legacy-peer-deps" ];
+    npmDepsHash = "sha256-vURi36ebdJQofhBlElIH5m6T1b8tsVGAzXCiDYUcSww=";
+    installPhase = ''
+      cp -r build $out
+    '';
+    meta = {
+      license = lib.licenses.agpl3;
+    };
+  }
+  ```
 
-The latter is actually expected because its DT_NEEDED doesn't declare a dependency on anything in `torch/lib`, so autoPatchelf deletes it. I see your PR also uses autoPatchelf for torch-bin though, and I cannot easily explain why it keeps the path there
-
----
-
-But in the end I think we do want dependencies to be explicit. @GaetanLepage I would suggest that we just `patchelf --add-needed` as Connor did in the linked commit (fixes torchvision), and we patch `$out/${python.sitePackages}/triton/compiler.py` to `-Wl,-L/run/opengl-driver/lib` when it tries to link `libcuda.so` (fixes torch.compile), and then we call it a week and merge?
+* `package-lock.patch`
+  ```
+  diff --git a/package-lock.json b/package-lock.json
+  index 5a84fbe7..562051c7 100644
+  --- a/package-lock.json
+  +++ b/package-lock.json
+  @@ -12425,7 +12425,7 @@
+       "node_modules/pkg-up/node_modules/path-exists": {
+         "version": "3.0.0",
+         "resolved": "https://registry.npmjs.org/path-exists/-/path-exists-3.0.0.tgz",
+  -      "integrity": "sha1-zg6+ql94yxiSXqfYENe1mwEP1RU=",
+  +      "integrity": "sha512-bpC7GYwiDYQ4wYLe+FA8lhRjhQCMcQGuSgGGqDkg/QerRWw9CmGRT0iSOVRSZJ29NMLZgIzqaljJ63oaL4NIJQ==",
+         "dev": true,
+         "engines": {
+           "node": ">=4"
+  ```
