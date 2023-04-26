@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] armcord: 3.1.6 -> 3.1.7
-Date: Wed, 26 Apr 2023 09:46:05 +0000
-Message-ID: <227937.c1523115749@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2023 09:46:11 +0000
+Message-ID: <227937.c1523115893@nixpkgs.nixlore.dev>
 In-Reply-To: <227937@nixpkgs.nixlore.dev>
 References: <227937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227937#issuecomment-1523115749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227937#issuecomment-1523115893
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
