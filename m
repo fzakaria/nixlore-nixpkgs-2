@@ -1,26 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: make it possible to use UEFI without bootloaders
-Date: Wed, 26 Apr 2023 21:08:55 +0000
-Message-ID: <228347.rc1178401125@nixpkgs.nixlore.dev>
-In-Reply-To: <228347.patch.6e8248c8b249@nixpkgs.nixlore.dev>
-References: <228347@nixpkgs.nixlore.dev> <228347.patch.6e8248c8b249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcdio: remove musl patch
+Date: Wed, 26 Apr 2023 21:10:46 +0000
+Message-ID: <228392.merged.1682543446@nixpkgs.nixlore.dev>
+In-Reply-To: <228392@nixpkgs.nixlore.dev>
+References: <228392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228347#discussion_r1178401125
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228392
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -169,18 +169,21 @@ let
->        # Create a directory for exchanging data with the VM.
->        mkdir -p "$TMPDIR/xchg"
->  
-> -      ${lib.optionalString cfg.useBootLoader
-> +      ${lib.optionalString cfg.useEFIBoot
->        ''
-> +        # Expose EFI variables, it's useful even when we are not using a bootloader (!).
-> +        # We might always be interested in a UEFI environment even if we directboot, hence
-
-It would be cool if you could add an example of why this is actually useful.
+Merged into master as 46a7383d8779fd894523b8988b6d75e693dc4332.
