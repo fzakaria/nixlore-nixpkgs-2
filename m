@@ -1,17 +1,19 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_signal-desktop:_6.15.0_->_6.16.0;_signal-deskto?= =?utf-8?q?p-beta:_6.16.0-beta.1_=E2=80=A6?=
-Date: Wed, 26 Apr 2023 21:17:54 +0000
-Message-ID: <228257.r1402836691@nixpkgs.nixlore.dev>
-In-Reply-To: <228257@nixpkgs.nixlore.dev>
-References: <228257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/netboot: repair testing
+Date: Wed, 26 Apr 2023 21:18:45 +0000
+Message-ID: <228346.c1524058487@nixpkgs.nixlore.dev>
+In-Reply-To: <228346@nixpkgs.nixlore.dev>
+References: <228346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228257#pullrequestreview-1402836691
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228346#issuecomment-1524058487
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Very cool. Misleading title though. Repairing netboot testing is just a side effect of the change :D
 
-Reviewed-by: equirosa <equirosa@users.noreply.github.com>
+heh, I take any suggestions :)
+
+It's still WIP because I have some semantic issues with the solutions.
