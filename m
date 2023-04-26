@@ -1,77 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/43] clipman: 1.6.1 -> 1.6.2, re-add myself as maintainer, install man-pages
-Date: Wed, 26 Apr 2023 21:05:53 +0000
-Message-ID: <228399.patch.c8be86fe3cbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/43] netbird-ui: 0.16.0 -> 0.17.0
+Date: Wed, 26 Apr 2023 21:05:54 +0000
+Message-ID: <228399.patch.4920bcf95323@nixpkgs.nixlore.dev>
 In-Reply-To: <228399@nixpkgs.nixlore.dev>
 References: <228399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/c8be86fe3cbe3a0e81a4bb4305e768acc80fce4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/4920bcf953235e3eda563d166acb068e2ba8efd0
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/yory8/clipman/releases/tag/v1.6.2
-
-While it's not the ideal tool, it's the closest one to what I want to
-have (clipboard contents being retained after closing a terminal on sway),
-so I guess I'll have to stick to it for now. And since I already
-packaged it, I decided to just become a maintainer again.
-
-There are no functional changes in this release, however the man-page
-got improved. Adapted the package to also install it.
-
-(cherry picked from commit 5a1e93e67ff04bf71d1c215295c8383c93f607c1)
+(cherry picked from commit 7d23cc7c5b6b1991768fbf7ed71de8f0ea3d6308)
 ---
- pkgs/tools/wayland/clipman/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/tools/networking/netbird/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/wayland/clipman/default.nix b/pkgs/tools/wayland/clipman/default.nix
-index d91699ba7295..1382e7d0838d 100644
---- a/pkgs/tools/wayland/clipman/default.nix
-+++ b/pkgs/tools/wayland/clipman/default.nix
-@@ -3,35 +3,39 @@
- , lib
- , wl-clipboard
- , makeWrapper
-+, installShellFiles
- }:
- 
+diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
+index 93ce3a08308a..f746178d46c7 100644
+--- a/pkgs/tools/networking/netbird/default.nix
++++ b/pkgs/tools/networking/netbird/default.nix
+@@ -30,13 +30,13 @@ let
+ in
  buildGoModule rec {
-   pname = "clipman";
--  version = "1.6.1";
-+  version = "1.6.2";
+   pname = "netbird";
+-  version = "0.16.0";
++  version = "0.17.0";
  
    src = fetchFromGitHub {
-     owner = "yory8";
+     owner = "netbirdio";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-aZvtgeaS3xxl5/A/Pwlbu0sI7bw2MONbEIK42IDcMy0=";
-+    sha256 = "sha256-lahya0w1bgcTnpxANxNT2MIWu5yVUdqQl19kQzwUdAw=";
+-    sha256 = "sha256-HtkMwy+8Af69vOz9VYMozOzW/W7CFSXlWR0vLlmYCeY=";
++    sha256 = "sha256-GSLEuelm6BEVF6NApYFJHa9bediRGoi5JotWPzDi+hg=";
    };
  
-   vendorSha256 = "sha256-Z/sVCJz/igPDdeczC6pemLub6X6z4ZGlBwBmRsEnXKI=";
- 
-+  outputs = [ "out" "man" ];
-+
-   doCheck = false;
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
-   postInstall = ''
-     wrapProgram $out/bin/clipman \
-       --prefix PATH : ${lib.makeBinPath [ wl-clipboard ]}
-+    installManPage docs/*.1
-   '';
- 
-   meta = with lib; {
-     homepage = "https://github.com/yory8/clipman";
-     description = "A simple clipboard manager for Wayland";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ ma27 ];
-     platforms = platforms.linux;
-   };
- }
+   vendorHash = "sha256-lag/usfAvpZhWeVe1wB3SJJsTCLcBeh04RvkE803OqQ=";
