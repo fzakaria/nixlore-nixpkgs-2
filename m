@@ -1,56 +1,40 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deepin.deepin-draw: 5.11.7 -> 6.0.5
-Date: Wed, 26 Apr 2023 02:50:32 +0000
-Message-ID: <228249.patch.9d5baf6d6826@nixpkgs.nixlore.dev>
-In-Reply-To: <228249@nixpkgs.nixlore.dev>
-References: <228249@nixpkgs.nixlore.dev>
+Subject: Build failure: rPackages.textshaping on aarch64-darwin
+Date: Wed, 26 Apr 2023 03:00:19 +0000
+Message-ID: <228250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228249/commits/9d5baf6d682675510f29af358c026ae7b8e3cc17
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228250
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/deepin/apps/deepin-draw/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/desktops/deepin/apps/deepin-draw/default.nix b/pkgs/desktops/deepin/apps/deepin-draw/default.nix
-index 7bbe4e0a4027..c07ca9e0b880 100644
---- a/pkgs/desktops/deepin/apps/deepin-draw/default.nix
-+++ b/pkgs/desktops/deepin/apps/deepin-draw/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchFromGitHub
--, fetchpatch
- , cmake
- , qttools
- , pkg-config
-@@ -15,23 +14,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "deepin-draw";
--  version = "5.11.7";
-+  version = "6.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-oryh1b7/78Hp3JclN9vKvfcKRg58nsfGZQvBx6VyJBs";
-+    sha256 = "sha256-WeubXsshN4tUlIwEHTxHXv1L2dvJ2DZ6qtSPyiVtc98=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "chore-use-GNUInstallDirs-in-CmakeLists.patch";
--      url = "https://github.com/linuxdeepin/deepin-draw/commit/dac714fe603e1b77fc39952bfe6949852ee6c2d5.patch";
--      sha256 = "sha256-zajxmKkZJT1lcyvPv/PRPMxcstF69PB1tC50gYKDlWA=";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace com.deepin.Draw.service \
-       --replace "/usr/bin/deepin-draw" "$out/bin/deepin-draw"
+rPackages.textshaping fails to build on aarch64-darwin systems. Consequently, tidyverse won't build
+
+`nix build -f default.nix rPackages.textshaping`
+
+### Build log
+
+```
+...
+** testing if installed package can be loaded from temporary location
+Error: package or namespace load failed for ‘textshaping’ in dyn.load(file, DLLpath = DLLpath, ...):
+ unable to load shared object '/nix/store/hh8yxa21634787qv61iwr2hz0afm4k3w-r-textshaping-0.3.6/library/00LOCK-textshaping/00new/textshaping/libs/textshaping.so':
+  dlopen(/nix/store/hh8yxa21634787qv61iwr2hz0afm4k3w-r-textshaping-0.3.6/library/00LOCK-textshaping/00new/textshaping/libs/textshaping.so, 0x0006): symbol not found in flat namespace '_fribidi_log2vis'
+Error: loading failed
+Execution halted
+ERROR: loading failed
+* removing ‘/nix/store/hh8yxa21634787qv61iwr2hz0afm4k3w-r-textshaping-0.3.6/library/textshaping’
+```
+
+I tried adding fribidi to the buildInputs, but it wasn't enough.
+
+### Notify maintainers
+
+@jbedo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228250
