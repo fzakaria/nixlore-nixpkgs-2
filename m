@@ -1,44 +1,41 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: 2.38.4 -> 2.38.5
-Date: Wed, 26 Apr 2023 20:07:45 +0000
-Message-ID: <228382.patch.6d0762126295@nixpkgs.nixlore.dev>
-In-Reply-To: <228382@nixpkgs.nixlore.dev>
-References: <228382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ntfy-sh: 2.3.1 -> 2.4.0
+Date: Wed, 26 Apr 2023 20:13:42 +0000
+Message-ID: <228383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228382/commits/6d0762126295d79739aa941c56c682212c6f8054
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228383
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-25652, CVE-2023-25815 and CVE-2023-29007.
+Release notes: https://docs.ntfy.sh/releases/#ntfy-server-v240
+Diff: https://github.com/binwiederhier/ntfy/compare/v2.3.1...v2.4.0
 
-Changelog:
-https://raw.githubusercontent.com/git/git/v2.40.1/Documentation/RelNotes/2.30.9.txt
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../version-management/git-and-tools/git/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index cce4ae5ea5b3..21c5d7174e25 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -28,7 +28,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
- 
- let
--  version = "2.38.4";
-+  version = "2.38.5";
-   svn = subversionClient.override { perlBindings = perlSupport; };
-   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
- in
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "cKUKDxzVYT1sil7nqPprLey7bwXZPXzkh6Zwx/gOBIs=";
-+    sha256 = "sha256-8bPTloRUWhlUo6tuEZckBcjrLPFq4GnpbQUC2XhDrqU=";
-   };
- 
-   outputs = [ "out" ] ++ lib.optional withManual "doc";
+GitHub: https://github.com/NixOS/nixpkgs/pull/228383
+base-commit: 9eb24fb9d36a7547e0e0c9358b7a5821528d13f9
