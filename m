@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.ocaml=5Foasis:_0.4.10_=E2=86=92_0?= =?utf-8?q?.4.11?=
-Date: Wed, 26 Apr 2023 09:57:33 +0000
-Message-ID: <227419.merged.1682503053@nixpkgs.nixlore.dev>
-In-Reply-To: <227419@nixpkgs.nixlore.dev>
-References: <227419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isl: Fix isl 0.20 on riscv due to out of date config.guess
+Date: Wed, 26 Apr 2023 10:08:32 +0000
+Message-ID: <227383.c1523156462@nixpkgs.nixlore.dev>
+In-Reply-To: <227383@nixpkgs.nixlore.dev>
+References: <227383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227419
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227383#issuecomment-1523156462
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ed70d5a76d136ecd6e4b4e8eed7102a94254fb6.
+> Can we merge this?
+
+It may have to wait until after the 23.05 release five weeks from now.
+
+This PR triggers a rebuild of every single package in the entirety of nixpkgs.  That is a massive amount of recompiling in order to fix a problem on a platform for which Hydra does not generate binaries -- during a time when those builders are most needed for generating signed binaries.
