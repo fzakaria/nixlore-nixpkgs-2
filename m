@@ -1,25 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 15.10.2 -> 15.11.0
-Date: Wed, 26 Apr 2023 15:34:22 +0000
-Message-ID: <227258.c1523627314@nixpkgs.nixlore.dev>
-In-Reply-To: <227258@nixpkgs.nixlore.dev>
-References: <227258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isl: Fix isl 0.20 on riscv due to out of date config.guess
+Date: Wed, 26 Apr 2023 16:00:26 +0000
+Message-ID: <227383.rc1178093451@nixpkgs.nixlore.dev>
+In-Reply-To: <227383.patch.9472021ccd1d@nixpkgs.nixlore.dev>
+References: <227383@nixpkgs.nixlore.dev> <227383.patch.9472021ccd1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227258#issuecomment-1523627314
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227383#discussion_r1178093451
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/libraries/isl/generic.nix b/pkgs/development/libraries/isl/generic.nix
+> @@ -19,6 +19,10 @@ stdenv.mkDerivation {
+>    inherit patches;
+>  
+>    strictDeps = true;
+> +  # Note: isl is used very early in the bootstrap process, so including
+> +  # autoreconfHook here as a dependency triggers a lot of extra builds.
+> +  # So we include it only where needed (old autoconf did not understand RiscV)
+> +  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isRiscV && lib.versionOlder version "0.24" [ autoreconfHook ];
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-227258-to-release-22.11 origin/release-22.11
-cd .worktree/backport-227258-to-release-22.11
-git checkout -b backport-227258-to-release-22.11
-ancref=$(git merge-base 414e10385a7682218eb123066199dacfc1ed082d 59f1381e35c13691b80c00a8bbd5ad8ca79f2081)
-git cherry-pick -x $ancref..59f1381e35c13691b80c00a8bbd5ad8ca79f2081
-```
+The conditional needs parentheses, as noticed by OfBorg.
