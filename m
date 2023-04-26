@@ -1,53 +1,72 @@
 From: "sandydoo" <hey@sandydoo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/43] datadog-integrations-core: add missing modules and dependencies
-Date: Wed, 26 Apr 2023 21:05:48 +0000
-Message-ID: <228399.patch.0ce9cb64e360@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/43] python3Packages.binary: init at 1.0.0
+Date: Wed, 26 Apr 2023 21:05:49 +0000
+Message-ID: <228399.patch.f0c4a7cb76eb@nixpkgs.nixlore.dev>
 In-Reply-To: <228399@nixpkgs.nixlore.dev>
 References: <228399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/0ce9cb64e36074a6d2c2e5ef6f220705f2f13ab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/f0c4a7cb76eb7be294fd67fb49839988204d2b0d
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22480044f195fc44ebfdceb5eab9a00f605895cd)
 ---
- .../networking/dd-agent/integrations-core.nix     | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../python-modules/binary/default.nix         | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/binary/default.nix
 
-diff --git a/pkgs/tools/networking/dd-agent/integrations-core.nix b/pkgs/tools/networking/dd-agent/integrations-core.nix
-index ca1ffa3f2559..8e0ed84e8a06 100644
---- a/pkgs/tools/networking/dd-agent/integrations-core.nix
-+++ b/pkgs/tools/networking/dd-agent/integrations-core.nix
-@@ -59,7 +59,16 @@ let
-   datadog_checks_base = buildIntegration {
-     pname = "checks-base";
-     sourceRoot = "datadog_checks_base";
+diff --git a/pkgs/development/python-modules/binary/default.nix b/pkgs/development/python-modules/binary/default.nix
+new file mode 100644
+index 000000000000..9311289b7cc2
+--- /dev/null
++++ b/pkgs/development/python-modules/binary/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, pythonOlder
++, setuptools
++}:
 +
-+    # Make setuptools build the 'base' and 'checks' modules.
-+    postPatch = ''
-+      substituteInPlace setup.py \
-+        --replace "from setuptools import setup" "from setuptools import find_packages, setup" \
-+        --replace "packages=['datadog_checks']" "packages=find_packages()"
-+    '';
++buildPythonPackage rec {
++  pname = "binary";
++  version = "1.0.0";
++  format = "pyproject";
 +
-     propagatedBuildInputs = with python.pkgs; [
-+      binary
-       cachetools
-       cryptography
-       immutables
-@@ -76,6 +85,12 @@ let
-       uptime
-       wrapt
-     ];
++  disabled = pythonOlder "3.7";
 +
-+    pythonImportsCheck = [
-+      "datadog_checks.base"
-+      "datadog_checks.base.checks"
-+      "datadog_checks.checks"
-+    ];
-   };
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-bsAQ5Y9zMevIvJY42+bGbWNd5g1YGLByO+9N6tDsKKY=";
++  };
++
++  nativeBuildInputs = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "binary" "binary.core" ];
++
++  meta = with lib; {
++    description = "Easily convert between binary and SI units (kibibyte, kilobyte, etc.)";
++    homepage = "https://github.com/ofek/binary";
++    license = with licenses; [ asl20 mit ];
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d059c29cae93..ad1b45128616 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1221,6 +1221,8 @@ self: super: with self; {
  
-   # Default integrations that should be built:
+   bimmer-connected = callPackage ../development/python-modules/bimmer-connected { };
+ 
++  binary = callPackage ../development/python-modules/binary { };
++
+   binaryornot = callPackage ../development/python-modules/binaryornot { };
+ 
+   bincopy = callPackage ../development/python-modules/bincopy { };
