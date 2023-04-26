@@ -2,14 +2,14 @@ From: "LovingMelody" <LovingMelody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: qt5.qtbase
 Date: Wed, 26 Apr 2023 20:02:26 +0000
-Message-ID: <228371.c1523975936@nixpkgs.nixlore.dev>
+Message-ID: <228371.closed.1682539346@nixpkgs.nixlore.dev>
 In-Reply-To: <228371@nixpkgs.nixlore.dev>
 References: <228371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228371#issuecomment-1523975936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228371
 X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build failure is from editing cflag. Closing.
+Closed.
