@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] activitywatch: init at 0.12.2
-Date: Wed, 26 Apr 2023 18:56:14 +0000
-Message-ID: <202935.rc1178273896@nixpkgs.nixlore.dev>
-In-Reply-To: <202935.patch.96b99eceae25@nixpkgs.nixlore.dev>
-References: <202935@nixpkgs.nixlore.dev> <202935.patch.96b99eceae25@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2023 18:56:24 +0000
+Message-ID: <202935.rc1178274029@nixpkgs.nixlore.dev>
+In-Reply-To: <202935.patch.91f97cae903f@nixpkgs.nixlore.dev>
+References: <202935@nixpkgs.nixlore.dev> <202935.patch.91f97cae903f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202935#discussion_r1178273896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202935#discussion_r1178274029
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/persist-queue/default.nix b/pkgs/development/python-modules/persist-queue/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/python-modules/aw-core/default.nix b/pkgs/development/python-modules/aw-core/default.nix
+> @@ -0,0 +1,69 @@
 > [...]
 > +
+> +  nativeCheckInputs = [ pytest ];
 > +  checkPhase = ''
 > +    runHook preCheck
 > +
-> +    # Don't run MySQL tests, as they require a MySQL server running
-> +    rm persistqueue/tests/test_mysqlqueue.py
-> +
-> +    nose2
+> +    # Fake home folder for tests that write to $HOME
+> +    export HOME="$TMP/fake-test-home"
+> +    pytest tests/
 
-We can't use pytest?
+use pytestCheckHook
