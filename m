@@ -1,19 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.directfb: unbreak
-Date: Wed, 26 Apr 2023 17:32:32 +0000
-Message-ID: <228345.r1402493172@nixpkgs.nixlore.dev>
-In-Reply-To: <228345@nixpkgs.nixlore.dev>
-References: <228345@nixpkgs.nixlore.dev>
+Subject: snakemake should be moved to python-modules and built with buildPythonPackage
+Date: Wed, 26 Apr 2023 17:34:25 +0000
+Message-ID: <228356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228345#pullrequestreview-1402493172
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228356
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+(because it has a Python API)
 
-LGTM. But apparently there's a conflict that needs to be resolved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228356
