@@ -1,19 +1,19 @@
-From: "derekcollison" <derekcollison@users.noreply.github.com>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.9.15 -> 2.9.16
-Date: Wed, 26 Apr 2023 15:25:06 +0000
-Message-ID: <228271.r1402249435@nixpkgs.nixlore.dev>
-In-Reply-To: <228271@nixpkgs.nixlore.dev>
-References: <228271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libglibutil: 1.0.68 -> 1.0.69
+Date: Wed, 26 Apr 2023 15:27:43 +0000
+Message-ID: <228330.r1402254462@nixpkgs.nixlore.dev>
+In-Reply-To: <228330@nixpkgs.nixlore.dev>
+References: <228330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228271#pullrequestreview-1402249435
-X-GitHub-Login: derekcollison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228330#pullrequestreview-1402254462
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Works without problem.
 
-Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>
+Reviewed-by: CajuM <CajuM@users.noreply.github.com>
