@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/43] netbird-ui: 0.16.0 -> 0.17.0
-Date: Wed, 26 Apr 2023 21:05:54 +0000
-Message-ID: <228399.patch.4920bcf95323@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/43] cinnamon.warpinator: 1.2.15 -> 1.4.1
+Date: Wed, 26 Apr 2023 21:05:55 +0000
+Message-ID: <228399.patch.1708c9b169c9@nixpkgs.nixlore.dev>
 In-Reply-To: <228399@nixpkgs.nixlore.dev>
 References: <228399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/4920bcf953235e3eda563d166acb068e2ba8efd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/1708c9b169c999f828300ad69809bdcf7f039d15
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d23cc7c5b6b1991768fbf7ed71de8f0ea3d6308)
+https://github.com/linuxmint/warpinator/compare/1.2.15...1.4.1
+(cherry picked from commit 85c42f95c10194404b410b9a9bdbea36320f3c7c)
 ---
- pkgs/tools/networking/netbird/default.nix | 4 ++--
+ pkgs/desktops/cinnamon/warpinator/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 93ce3a08308a..f746178d46c7 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -30,13 +30,13 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.16.0";
-+  version = "0.17.0";
+diff --git a/pkgs/desktops/cinnamon/warpinator/default.nix b/pkgs/desktops/cinnamon/warpinator/default.nix
+index 2926760fce59..adfb97927160 100644
+--- a/pkgs/desktops/cinnamon/warpinator/default.nix
++++ b/pkgs/desktops/cinnamon/warpinator/default.nix
+@@ -15,7 +15,7 @@
  
-   src = fetchFromGitHub {
-     owner = "netbirdio";
+ python3.pkgs.buildPythonApplication rec  {
+   pname = "warpinator";
+-  version = "1.2.15";
++  version = "1.4.1";
+ 
+   format = "other";
+ 
+@@ -23,7 +23,7 @@ python3.pkgs.buildPythonApplication rec  {
+     owner = "linuxmint";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-HtkMwy+8Af69vOz9VYMozOzW/W7CFSXlWR0vLlmYCeY=";
-+    sha256 = "sha256-GSLEuelm6BEVF6NApYFJHa9bediRGoi5JotWPzDi+hg=";
+     rev = version;
+-    hash = "sha256-WLeJTSf8906CjvJvBWnmFRVV1ngOuIK0V/3qZ82Bx7s=";
++    hash = "sha256-gZ19WVolm8uoDZcX3OgLGkB8nFUPZIwCmKGQop9/xJ8=";
    };
  
-   vendorHash = "sha256-lag/usfAvpZhWeVe1wB3SJJsTCLcBeh04RvkE803OqQ=";
+   nativeBuildInputs = [
