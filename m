@@ -1,29 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serverspec: init at 2.42.2
-Date: Wed, 26 Apr 2023 18:28:09 +0000
-Message-ID: <226890.rc1178248869@nixpkgs.nixlore.dev>
-In-Reply-To: <226890.patch.3dbeca1c7d74@nixpkgs.nixlore.dev>
-References: <226890@nixpkgs.nixlore.dev> <226890.patch.3dbeca1c7d74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinc-client: init at 18.2.7
+Date: Wed, 26 Apr 2023 18:29:11 +0000
+Message-ID: <226898.rc1178249816@nixpkgs.nixlore.dev>
+In-Reply-To: <226898.patch.e0ea2b3e0a93@nixpkgs.nixlore.dev>
+References: <226898@nixpkgs.nixlore.dev> <226898.patch.e0ea2b3e0a93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226890#discussion_r1178248869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226898#discussion_r1178249816
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/serverspec/default.nix b/pkgs/tools/misc/serverspec/default.nix
+> diff --git a/pkgs/tools/misc/cinc-client/default.nix b/pkgs/tools/misc/cinc-client/default.nix
 > @@ -0,0 +1,20 @@
-> [...]
-> +  passthru.updateScript = bundlerUpdateScript "serverspec";
+> +{ lib, ruby, bundlerApp, bundlerUpdateScript }:
 > +
-> +  meta = with lib; {
-> +    description = "RSpec tests for your servers configured by CFEngine, Puppet, Ansible, Itamae or anything else";
-> +    homepage = "https://serverspec.org/";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ dylanmtaylor ];
-> +    platforms = platforms.unix;
+> +bundlerApp {
+> +  pname = "chef-bin";
 
-```suggestion
-```
-that is set by default
+This should match the directory name, cinc-client
