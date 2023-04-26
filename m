@@ -1,19 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: add patch for ppp 2.5.0
-Date: Wed, 26 Apr 2023 12:22:17 +0000
-Message-ID: <228300.r1401867141@nixpkgs.nixlore.dev>
-In-Reply-To: <228300@nixpkgs.nixlore.dev>
-References: <228300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 3.110.0 -> 3.112.6
+Date: Wed, 26 Apr 2023 12:23:26 +0000
+Message-ID: <228238.c1523329205@nixpkgs.nixlore.dev>
+In-Reply-To: <228238@nixpkgs.nixlore.dev>
+References: <228238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228300#pullrequestreview-1401867141
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228238#issuecomment-1523329205
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The patch made it into 1.43.6 :see_no_evil: not quite close enough
-
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+Please prioritize merging #226570 before this one
