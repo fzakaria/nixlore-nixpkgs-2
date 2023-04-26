@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qt5.qtbase
-Date: Wed, 26 Apr 2023 19:51:14 +0000
-Message-ID: <228371.c1523961839@nixpkgs.nixlore.dev>
-In-Reply-To: <228371@nixpkgs.nixlore.dev>
-References: <228371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] screen: add patch from CVE-2023-24626
+Date: Wed, 26 Apr 2023 19:51:35 +0000
+Message-ID: <228373.c1523963197@nixpkgs.nixlore.dev>
+In-Reply-To: <228373@nixpkgs.nixlore.dev>
+References: <228373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228371#issuecomment-1523961839
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228373#issuecomment-1523963197
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect majority of the diff is #226795 merged just hours ago.
+`nixpkgs-review` happy, macos 10.15, nixos x86_64. `nixosTests.rxe` passes.
