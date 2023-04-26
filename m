@@ -1,15 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 0.76.1 -> 0.79.0
-Date: Wed, 26 Apr 2023 20:25:25 +0000
-Message-ID: <228325.merged.1682540725@nixpkgs.nixlore.dev>
-In-Reply-To: <228325@nixpkgs.nixlore.dev>
-References: <228325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-manager: 5.0.1 -> 5.1.1
+Date: Wed, 26 Apr 2023 20:26:25 +0000
+Message-ID: <228372.c1524003324@nixpkgs.nixlore.dev>
+In-Reply-To: <228372@nixpkgs.nixlore.dev>
+References: <228372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228325
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228372#issuecomment-1524003324
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b4bea7eb2bb04f021e724ec9194fee51c7dada6.
+Result of `nixpkgs-review pr 228372` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- yubioath-flutter
+- yubioath-flutter.debug
+
+  3 packages built:
+
+- gen-oath-safe
+- yubikey-manager
+- yubikey-manager.dist
