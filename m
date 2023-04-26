@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zine: 0.13.0 -> 0.14.0
-Date: Tue, 25 Apr 2023 23:05:38 +0000
-Message-ID: <227806.merged.1682463938@nixpkgs.nixlore.dev>
-In-Reply-To: <227806@nixpkgs.nixlore.dev>
-References: <227806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems: strip kernel to avoid reference cycles
+Date: Wed, 26 Apr 2023 01:10:50 +0000
+Message-ID: <228018.c1522621633@nixpkgs.nixlore.dev>
+In-Reply-To: <228018@nixpkgs.nixlore.dev>
+References: <228018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227806
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228018#issuecomment-1522621633
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64a2fcb824b6451a56c3cbced5c180689b8e55f9.
+> It turns out that I can't actually get the PowerPC zImage to boot with kexec. Sorry for the half-baked suggestion... Unfortunately, for reasons that I don't understand, doing the same stripping on `vmlinux` as you're doing for MIPS doesn't seem to be enough to get rid of cyclic references.
+
+MIPS kernels are actually fully ELF-compliant images, so a lot of stuff is easier there.
