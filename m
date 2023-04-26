@@ -1,64 +1,42 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/43] mysql80: 8.0.32 -> 8.0.33
-Date: Wed, 26 Apr 2023 21:05:32 +0000
-Message-ID: <228399.patch.579957ba1752@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/43] tailscale: 1.38.4 -> 1.40.0
+Date: Wed, 26 Apr 2023 21:05:33 +0000
+Message-ID: <228399.patch.e9dfcb8f2bfa@nixpkgs.nixlore.dev>
 In-Reply-To: <228399@nixpkgs.nixlore.dev>
 References: <228399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/579957ba17520541ebd890881fd3c29b379ac491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/e9dfcb8f2bfa9c275165b9cb5e348f7c209e581f
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the following security issues:
-* CVE-2023-0215
-* CVE-2022-43551
-* CVE-2023-21980
-* CVE-2023-21946
-* CVE-2023-21929
-* CVE-2023-21911
-* CVE-2023-21962
-* CVE-2023-21919
-* CVE-2023-21933
-* CVE-2023-21972
-* CVE-2023-21966
-* CVE-2023-21920
-* CVE-2023-21935
-* CVE-2023-21945
-* CVE-2023-21976
-* CVE-2023-21977
-* CVE-2023-21982
-* CVE-2023-21953
-* CVE-2023-21955
-* CVE-2023-21940
-* CVE-2023-21947
-
-Advisory: https://www.oracle.com/security-alerts/cpuapr2023.html#AppendixMSQL
-
-Changelog:
-https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-33.html
-(cherry picked from commit 6b7ac453b4fd553bb0dd6c166fce07d56e2e418a)
+(cherry picked from commit 3ef6d364b40a2122c917f40034d85b2300eeec69)
 ---
- pkgs/servers/sql/mysql/8.0.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/tailscale/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
-index 2958cebfc9fd..1c8722c49e89 100644
---- a/pkgs/servers/sql/mysql/8.0.x.nix
-+++ b/pkgs/servers/sql/mysql/8.0.x.nix
-@@ -6,11 +6,11 @@
- let
- self = stdenv.mkDerivation rec {
-   pname = "mysql";
--  version = "8.0.32";
-+  version = "8.0.33";
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index 94893b5465e1..fce7a5ad3e73 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -2,15 +2,15 @@
  
-   src = fetchurl {
-     url = "https://dev.mysql.com/get/Downloads/MySQL-${self.mysqlVersion}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-Hw2SojeJgkRxbdWB95k1bgc8LaY8Oy5KAeEDLL7VDig=";
-+    hash = "sha256-liAC9dkG9C9AsnejnS25OTEkjB8H/49DEsKI5jgD3RI=";
+ buildGoModule rec {
+   pname = "tailscale";
+-  version = "1.38.4";
++  version = "1.40.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    hash = "sha256-HjN8VzysxQvx5spXgbgbItH3y1bLbfHO+udNQMuyhAk=";
++    hash = "sha256-iPf3ams613VHPesbxoBaaw9eav5p781+wEmbJ+15yfY=";
    };
+-  vendorHash = "sha256-LIvaxSo+4LuHUk8DIZ27IaRQwaDnjW6Jwm5AEc/V95A=";
++  vendorHash = "sha256-lirn07XE3JOS6oiwZBMwxzywkbXHowOJUMWWLrZtccY=";
  
-   nativeBuildInputs = [ bison cmake pkg-config ]
+   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
+ 
