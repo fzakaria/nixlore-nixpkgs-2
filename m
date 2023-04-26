@@ -1,44 +1,267 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] UEFI cross: don't overthink it
-Date: Wed, 26 Apr 2023 19:17:45 +0000
-Message-ID: <228374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] compiler-rt: use -ffreestanding when no libc
+Date: Wed, 26 Apr 2023 19:17:46 +0000
+Message-ID: <228374.patch.82cfc4f106e6@nixpkgs.nixlore.dev>
+In-Reply-To: <228374@nixpkgs.nixlore.dev>
+References: <228374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228374/commits/82cfc4f106e683df87afd8489855f3a8790c252c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#226145 was a good spike at getting UEFI cross compilation to work, but we got bogged down in questions about triples and wrappers.  I've come to the conclusion that actually, we don't need a new triple, as the only place where we want to diverge from normal MSVC Windows is where we need to accomodate not having a libc, and that's not something that triples encode (at least not the GNU-style ones we generally use in Nixpkgs).  (It's a bit surprising, but it's true! For example, Linux's build system just uses either -gnu or -musl for each architecture it supports.)  After that realisation, I started implementing UEFI from scratch, and found it became much simpler.  Here, I've built up to UEFI cross support by just making a bunch of small, common sense changes that improve handling of either Windows, or no-libc.  This is all we need to be able to build the same lanzaboote example package from #226145.
-
-The main goal here is to build Rust programs, but having a Rust compiler means building compiler-rt for the cross system, which demonstrates that with these changes Nixpkgs is also capable of building C/C++ for UEFI.
-
-This is part 1 in a series.  The next part will be configuring Rust in Nixpkgs to build UEFI applications in a way that's compatible with our compiler wrappers.  That work is well under way, but it requires discussing some patches with Rust upstream before it makes sense to integrate it into Nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This fixes building for x86_64-windows with no libc (for UEFI).
+Otherwise, it would try to include a malloc header.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228374
-base-commit: 8ce3ef6b6487c5a41dac69084fca0d017848ef2e
+ pkgs/development/compilers/llvm/10/compiler-rt/default.nix  | 6 ++++--
+ pkgs/development/compilers/llvm/11/compiler-rt/default.nix  | 4 ++--
+ pkgs/development/compilers/llvm/12/compiler-rt/default.nix  | 6 ++++--
+ pkgs/development/compilers/llvm/13/compiler-rt/default.nix  | 6 ++++--
+ pkgs/development/compilers/llvm/14/compiler-rt/default.nix  | 6 ++++--
+ pkgs/development/compilers/llvm/15/compiler-rt/default.nix  | 6 ++++--
+ pkgs/development/compilers/llvm/7/compiler-rt/default.nix   | 6 ++++--
+ pkgs/development/compilers/llvm/8/compiler-rt/default.nix   | 6 ++++--
+ pkgs/development/compilers/llvm/9/compiler-rt/default.nix   | 6 ++++--
+ pkgs/development/compilers/llvm/git/compiler-rt/default.nix | 6 ++++--
+ 10 files changed, 38 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
+index bfff847b6b52..6aed5d219a57 100644
+--- a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
+@@ -40,8 +40,6 @@ stdenv.mkDerivation {
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
+-  ] ++ lib.optionals (useLLVM && !haveLibc) [
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+@@ -90,6 +88,10 @@ stdenv.mkDerivation {
+       --replace "#include <assert.h>" ""
+   '';
+ 
++  preConfigure = lib.optionalString (useLLVM && !haveLibc) ''
++    cmakeFlagsArray+=(-DCMAKE_C_FLAGS="-nodefaultlibs -ffreestanding")
++  '';
++
+   # Hack around weird upsream RPATH bug
+   postInstall = lib.optionalString (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isWasm) ''
+     ln -s "$out/lib"/*/* "$out/lib"
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+index f737d34bb84c..aaea3bf9e0d2 100644
+--- a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+@@ -41,8 +41,6 @@ stdenv.mkDerivation {
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
+-  ] ++ lib.optionals (!haveLibc) [
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM || isNewDarwinBootstrap) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+@@ -75,6 +73,8 @@ stdenv.mkDerivation {
+ 
+   preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     cmakeFlagsArray+=("-DCMAKE_LIPO=$(command -v ${stdenv.cc.targetPrefix}lipo)")
++  '' + lib.optionalString (!haveLibc) ''
++    cmakeFlagsArray+=("-DCMAKE_C_FLAGS=-nodefaultlibs -ffreestanding")
+   '';
+ 
+   # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
+diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+index 2202e2c23c7c..82c190fa0d64 100644
+--- a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+@@ -42,8 +42,6 @@ stdenv.mkDerivation {
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
+-  ] ++ lib.optionals (useLLVM && !haveLibc) [
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+@@ -93,6 +91,10 @@ stdenv.mkDerivation {
+       --replace "#include <assert.h>" ""
+   '';
+ 
++  preConfigure = lib.optionalString (useLLVM && !haveLibc) ''
++    cmakeFlagsArray+=(-DCMAKE_C_FLAGS="-nodefaultlibs -ffreestanding")
++  '';
++
+   # Hack around weird upsream RPATH bug
+   postInstall = lib.optionalString (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isWasm) ''
+     ln -s "$out/lib"/*/* "$out/lib"
+diff --git a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+index 8f7977002920..faa123312bd7 100644
+--- a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+@@ -46,8 +46,6 @@ stdenv.mkDerivation {
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
+-  ] ++ lib.optionals (useLLVM && !haveLibc) [
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+@@ -100,6 +98,10 @@ stdenv.mkDerivation {
+       --replace "#include <assert.h>" ""
+   '';
+ 
++  preConfigure = lib.optionalString (useLLVM && !haveLibc) ''
++    cmakeFlagsArray+=(-DCMAKE_C_FLAGS="-nodefaultlibs -ffreestanding")
++  '';
++
+   # Hack around weird upsream RPATH bug
+   postInstall = lib.optionalString (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isWasm) ''
+     ln -s "$out/lib"/*/* "$out/lib"
+diff --git a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
+index 021eba5a7b63..98ee8135b8fa 100644
+--- a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
+@@ -54,8 +54,6 @@ stdenv.mkDerivation {
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
+-  ] ++ lib.optionals (useLLVM && !haveLibc) [
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+@@ -109,6 +107,10 @@ stdenv.mkDerivation {
+       --replace "#include <assert.h>" ""
+   '';
+ 
++  preConfigure = lib.optionalString (useLLVM && !haveLibc) ''
++    cmakeFlagsArray+=(-DCMAKE_C_FLAGS="-nodefaultlibs -ffreestanding")
++  '';
++
+   # Hack around weird upsream RPATH bug
+   postInstall = lib.optionalString (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isWasm) ''
+     ln -s "$out/lib"/*/* "$out/lib"
+diff --git a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
+index a3f2355c6a0b..d35bc7133fed 100644
+--- a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
+@@ -54,8 +54,6 @@ stdenv.mkDerivation {
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
+-  ] ++ lib.optionals (useLLVM && !haveLibc) [
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+@@ -110,6 +108,10 @@ stdenv.mkDerivation {
+       --replace "#include <assert.h>" ""
+   '';
+ 
++  preConfigure = lib.optionalString (useLLVM && !haveLibc) ''
++    cmakeFlagsArray+=(-DCMAKE_C_FLAGS="-nodefaultlibs -ffreestanding")
++  '';
++
+   # Hack around weird upsream RPATH bug
+   postInstall = lib.optionalString (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isWasm) ''
+     ln -s "$out/lib"/*/* "$out/lib"
+diff --git a/pkgs/development/compilers/llvm/7/compiler-rt/default.nix b/pkgs/development/compilers/llvm/7/compiler-rt/default.nix
+index 4b4c30a43235..a644229ff07c 100644
+--- a/pkgs/development/compilers/llvm/7/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/7/compiler-rt/default.nix
+@@ -38,8 +38,6 @@ stdenv.mkDerivation {
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
+-  ] ++ lib.optionals (useLLVM && !haveLibc) [
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+@@ -84,6 +82,10 @@ stdenv.mkDerivation {
+       --replace "#include <assert.h>" ""
+   '';
+ 
++  preConfigure = lib.optionalString (useLLVM && !haveLibc) ''
++    cmakeFlagsArray+=(-DCMAKE_C_FLAGS="-nodefaultlibs -ffreestanding")
++  '';
++
+   # Hack around weird upsream RPATH bug
+   postInstall = lib.optionalString (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isWasm) ''
+     ln -s "$out/lib"/*/* "$out/lib"
+diff --git a/pkgs/development/compilers/llvm/8/compiler-rt/default.nix b/pkgs/development/compilers/llvm/8/compiler-rt/default.nix
+index 2ac116f68988..80f70ac64a0f 100644
+--- a/pkgs/development/compilers/llvm/8/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/8/compiler-rt/default.nix
+@@ -38,8 +38,6 @@ stdenv.mkDerivation {
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
+-  ] ++ lib.optionals (useLLVM && !haveLibc) [
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+@@ -84,6 +82,10 @@ stdenv.mkDerivation {
+       --replace "#include <assert.h>" ""
+   '';
+ 
++  preConfigure = lib.optionalString (useLLVM && !haveLibc) ''
++    cmakeFlagsArray+=(-DCMAKE_C_FLAGS="-nodefaultlibs -ffreestanding")
++  '';
++
+   # Hack around weird upsream RPATH bug
+   postInstall = lib.optionalString (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isWasm) ''
+     ln -s "$out/lib"/*/* "$out/lib"
+diff --git a/pkgs/development/compilers/llvm/9/compiler-rt/default.nix b/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
+index 083fe6231e13..0398b126ab58 100644
+--- a/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
+@@ -38,8 +38,6 @@ stdenv.mkDerivation {
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
+-  ] ++ lib.optionals (useLLVM && !haveLibc) [
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+@@ -87,6 +85,10 @@ stdenv.mkDerivation {
+       --replace "#include <assert.h>" ""
+   '';
+ 
++  preConfigure = lib.optionalString (useLLVM && !haveLibc) ''
++    cmakeFlagsArray+=(-DCMAKE_C_FLAGS="-nodefaultlibs -ffreestanding")
++  '';
++
+   # Hack around weird upsream RPATH bug
+   postInstall = lib.optionalString (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isWasm) ''
+     ln -s "$out/lib"/*/* "$out/lib"
+diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+index 53c0924a07c5..b20796ab02ab 100644
+--- a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+@@ -54,8 +54,6 @@ stdenv.mkDerivation {
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
+-  ] ++ lib.optionals (useLLVM && !haveLibc) [
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+@@ -71,6 +69,10 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_ENABLE_IOS=OFF"
+   ];
+ 
++  preConfigure = lib.optionalString (useLLVM && !haveLibc) ''
++    cmakeFlagsArray+=(-DCMAKE_C_FLAGS="-nodefaultlibs -ffreestanding")
++  '';
++
+   outputs = [ "out" "dev" ];
+ 
+   patches = [
