@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgsMusl.firefox: fix build
-Date: Wed, 26 Apr 2023 11:04:58 +0000
-Message-ID: <198773.rc1177715288@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2023 11:29:53 +0000
+Message-ID: <198773.rc1177741507@nixpkgs.nixlore.dev>
 In-Reply-To: <198773.rc1161752433@nixpkgs.nixlore.dev>
 References: <198773@nixpkgs.nixlore.dev> <198773.rc1161752433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198773#discussion_r1177715288
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198773#discussion_r1177741507
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      hash = "sha256-fLUYaJwhrC/wF24HkuWn2PHqz7LlAaIZ1HYjRDB2w9A=";
 > +    })
 
-It looks so trivial that I wonder why it isn't upstream in the first place.
+Submitted a bug report: https://bugzilla.mozilla.org/show_bug.cgi?id=1830040
