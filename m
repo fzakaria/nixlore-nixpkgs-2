@@ -1,35 +1,50 @@
-From: "IvanVolosyuk" <IvanVolosyuk@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Using ZFS on desktop with stock kernel is bad experience
-Date: Wed, 26 Apr 2023 08:51:00 +0000
-Message-ID: <169457.c1523028065@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2023 18:33:36 +0000
+Message-ID: <169457.c1523873402@nixpkgs.nixlore.dev>
 In-Reply-To: <169457@nixpkgs.nixlore.dev>
 References: <169457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169457#issuecomment-1523028065
-X-GitHub-Login: IvanVolosyuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169457#issuecomment-1523873402
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-> Every 2.0s: zpool iostat -vl                                                                                                                                               pointalpha: Tue Feb 14 18:09:27 2023
 > 
->                                                        capacity     operations     bandwidth    total_wait     disk_wait    syncq_wait    asyncq_wait  scrub   trim
-> pool                                                 alloc   free   read  write   read  write   read  write   read  write   read  write   read  write   wait   wait
-> ---------------------------------------------------  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----
-> rpool                                                 461G   467G     28     82   535K  4.89M    1ms  163ms  384us  754us  197us     1s    4ms   12ms    2ms      -
->   ata-Samsung_SSD_860_EVO_1TB_S3Z9NB0K403903D-part2   461G   467G     28     82   535K  4.89M    1ms  163ms  384us  754us  197us     1s    4ms   12ms    2ms      -
-> ---------------------------------------------------  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----  -----
->
-```
-163 milliseconds to do the write, when ~1 millisecond the actual drive latency. That's clearly CPU bound. On non-preemptive kernel all of this are running in high priority zfs io threads doing a lot of compression/encryption/checksumming. I wonder, what is the recordsize, compression algorithm, encryption settings for the system? It might be not enough cond_resched() calls in one or more of the corresponding code paths or zfs kernel thread priority is too high for the audio thread to be able to preempt it.
+> 163 milliseconds to do the write, when ~1 millisecond the actual drive latency. That's clearly CPU bound. On non-preemptive kernel all of this are running in high priority zfs io threads doing a lot of compression/encryption/checksumming. I wonder, what is the recordsize, compression algorithm, encryption settings for the system?
 
-Before switching to preemptive kernel I was playing with zfs module parameters like the following with unconsistent level of success:
-
+```console
+ zfs get recordsize,compression,encryption rpool
+NAME   PROPERTY     VALUE           SOURCE
+rpool  recordsize   128K            default
+rpool  compression  zstd            local
+rpool  encryption   off             default
 ```
-spl.spl_taskq_thread_bind=0
-spl.spl_taskq_thread_priority=0
-```
+It is kept on default beside using zfs as compression.
 
-This should be set on the module load I think. Binding the threads may be especially bad for audio as usually only one cpu core handles audio interrupts and if zfs occupies that core and doesn't preempt in time it will cause stuttering.
+> Before switching to preemptive kernel I was playing with zfs module parameters like the following with unconsistent level of success:
+> 
+> ```
+> spl.spl_taskq_thread_bind=0
+> spl.spl_taskq_thread_priority=0
+> ```
+> 
+> This should be set on the module load I think. Binding the threads may be especially bad for audio as usually only one cpu core handles audio interrupts and if zfs occupies that core and doesn't preempt in time it will cause stuttering.
+
+ill try out if that results in a better experience.
+
+
+edit:
+
+Most of my bad UX has been resolved by setting 
+```nix
+udev.extraRules =  ''
+      ACTION=="add|change", KERNEL=="sd[a-z]*[0-9]*|mmcblk[0-9]*p[0-9]*|nvme[0-9]*n[0-9]*p[0-9]*", ENV{ID_FS_TYPE}=="zfs_member", ATTR{../queue/scheduler}="none"
+'';
+```
+Which i found [here](https://github.com/numtide/srvos/blame/3f73940f82e008e47f9181051785bfcdff9d3ad9/nixos/common/zfs.nix#LL14C30-L14C48):
+
+EDIT 2
+The udev change is in nixos since 23.11
