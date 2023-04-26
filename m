@@ -1,88 +1,93 @@
 From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] bcg: init at 1.17.0
-Date: Wed, 26 Apr 2023 08:38:12 +0000
-Message-ID: <228288.patch.b2ed94276b28@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] bcf: init at 1.9.0
+Date: Wed, 26 Apr 2023 08:38:13 +0000
+Message-ID: <228288.patch.c92947c26676@nixpkgs.nixlore.dev>
 In-Reply-To: <228288@nixpkgs.nixlore.dev>
 References: <228288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228288/commits/b2ed94276b282aa7788aaf9ba41c93e74297c2d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228288/commits/c92947c26676732e77b9cab9a5d6120239240636
 X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bcg/default.nix            | 49 +++++++++++++++++++
+ .../python-modules/bcf/default.nix            | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/bcg/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bcf/default.nix
 
-diff --git a/pkgs/development/python-modules/bcg/default.nix b/pkgs/development/python-modules/bcg/default.nix
+diff --git a/pkgs/development/python-modules/bcf/default.nix b/pkgs/development/python-modules/bcf/default.nix
 new file mode 100644
-index 000000000000..ce32e61ff809
+index 000000000000..03b53ca2e6e9
 --- /dev/null
-+++ b/pkgs/development/python-modules/bcg/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/bcf/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, appdirs
 +, click
-+, click-log
-+, paho-mqtt
++, colorama
++, intelhex
++, packaging
 +, pyaml
++, pyftdi
 +, pyserial
++, requests
 +, schema
-+, simplejson
 +}:
 +buildPythonPackage rec {
-+  pname = "bcg";
-+  version = "1.17.0";
++  pname = "bcf";
++  version = "1.9.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "hardwario";
-+    repo = "bch-gateway";
++    repo = "bch-firmware-tool";
 +    rev = "v${version}";
-+    sha256 = "2Yh5MeIv+BIxjoO9GOPqq7xTAFhyBvnxPy7DeO2FrkI=";
++    sha256 = "i28VewTB2XEZSfk0UeCuwB7Z2wz4qPBhzvxJIYkKwJ4=";
 +  };
 +
 +  postPatch = ''
 +    sed -ri 's/@@VERSION@@/${version}/g' \
-+      bcg/__init__.py setup.py
++      bcf/__init__.py setup.py
 +  '';
 +
 +  propagatedBuildInputs = [
 +    appdirs
 +    click
-+    click-log
-+    paho-mqtt
++    colorama
++    intelhex
++    packaging
 +    pyaml
++    pyftdi
 +    pyserial
++    requests
 +    schema
-+    simplejson
 +  ];
 +
-+  pythonImportsCheck = [ "bcg" ];
++  pythonImportsCheck = [ "bcf" ];
++  doCheck = false; # Project provides no tests
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/hardwario/bch-gateway";
-+    description = "HARDWARIO Gateway (Python Application «bcg»)";
++    homepage = "https://github.com/hardwario/bch-firmware-tool";
++    description = "HARDWARIO Firmware Tool";
 +    platforms = platforms.linux;
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ cynerd ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bfb39e4046f0..cb1107c58605 100644
+index cb1107c58605..26eb9cb7616b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -1269,6 +1269,8 @@ self: super: with self; {
  
    bcdoc = callPackage ../development/python-modules/bcdoc { };
  
-+  bcg = callPackage ../development/python-modules/bcg { };
++  bcf = callPackage ../development/python-modules/bcf { };
 +
-   bch = callPackage ../development/python-modules/bch { };
+   bcg = callPackage ../development/python-modules/bcg { };
  
-   bcrypt = if stdenv.hostPlatform.system == "i686-linux" then
+   bch = callPackage ../development/python-modules/bch { };
