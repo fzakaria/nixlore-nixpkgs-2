@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dmivankov" <dmivankov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Change self to finalAttrs
-Date: Wed, 26 Apr 2023 11:00:11 +0000
-Message-ID: <227459.merged.1682506811@nixpkgs.nixlore.dev>
-In-Reply-To: <227459@nixpkgs.nixlore.dev>
-References: <227459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_5: 5.4.0->5.4.1
+Date: Wed, 26 Apr 2023 11:20:02 +0000
+Message-ID: <227432.c1523250086@nixpkgs.nixlore.dev>
+In-Reply-To: <227432@nixpkgs.nixlore.dev>
+References: <227432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227459
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227432#issuecomment-1523250086
+X-GitHub-Login: dmivankov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61d49c476c32fccc87f9a206c525a43e11e2537b.
+@ofborg build python3Packages.tensorflow
+@ofborg build python3Packages.tensorflowWithCuda
+@ofborg build envoy
+@ofborg build bazel-watcher
+@ofborg build python3Packages.jaxlib
