@@ -1,34 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.47 -> 9.2.48
-Date: Wed, 26 Apr 2023 08:41:51 +0000
-Message-ID: <228278.c1523015897@nixpkgs.nixlore.dev>
-In-Reply-To: <228278@nixpkgs.nixlore.dev>
-References: <228278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: 0.1.2 -> 0.1.3
+Date: Wed, 26 Apr 2023 08:42:17 +0000
+Message-ID: <228195.merged.1682498537@nixpkgs.nixlore.dev>
+In-Reply-To: <228195@nixpkgs.nixlore.dev>
+References: <228195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228278#issuecomment-1523015897
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228195
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228278` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- python310Packages.ailment
-- python310Packages.angr
-- python310Packages.angrcli
-- python310Packages.angrop
-- python310Packages.archinfo
-- python310Packages.claripy
-- python310Packages.cle
-- python310Packages.pyvex
-- python311Packages.ailment
-- python311Packages.angr
-- python311Packages.angrcli
-- python311Packages.angrop
-- python311Packages.archinfo
-- python311Packages.claripy
-- python311Packages.cle
-- python311Packages.pyvex
+Merged into master as 37b4a5cf7db9a252a06542ae574f80f533d3479b.
