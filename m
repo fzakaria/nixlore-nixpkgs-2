@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: nightly-2022-12-16 -> nightly-2023-04-10
-Date: Wed, 26 Apr 2023 19:29:32 +0000
-Message-ID: <225831.rc1178306702@nixpkgs.nixlore.dev>
-In-Reply-To: <225831.rc1178229359@nixpkgs.nixlore.dev>
-References: <225831@nixpkgs.nixlore.dev> <225831.rc1178229359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] write-qt-apps-hook.sh: use make-binary-wrapper for significant speedups
+Date: Wed, 26 Apr 2023 21:17:07 +0000
+Message-ID: <225881.c1524057015@nixpkgs.nixlore.dev>
+In-Reply-To: <225881@nixpkgs.nixlore.dev>
+References: <225881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225831#discussion_r1178306702
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225881#issuecomment-1524057015
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/ruffle/unify-dasp-version.patch b/pkgs/applications/emulators/ruffle/unify-dasp-version.patch
-> @@ -0,0 +1,113 @@
-> [...]
-> ++++ b/Cargo.toml
-> +@@ -71,3 +71,6 @@ inherits = "release"
-> + 
-> + [profile.web-wasm-extensions]
-> + inherits = "release"
-> ++
-> ++[patch.crates-io]
-> ++dasp_sample = { git = "https://github.com/RustAudio/dasp", rev = "f05a703" }
+I think tdesktop is broken now?
 
-We should use the full sha because the short sha could become ambiguous in the future which will make github return a 404.
+```
+❄ ❯ objdump -x =telegram-desktop
+objdump: warning: /run/current-system/sw/bin/telegram-desktop has a section extending past end of file
+objdump: /run/current-system/sw/bin/telegram-desktop: file format not recognized
+```
