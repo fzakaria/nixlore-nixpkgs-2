@@ -1,17 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_xen:_mark_EOL_=E2=89=A4_4.15,_add_known_CVEs_in?= =?utf-8?q?_nixpkgs?=
-Date: Wed, 26 Apr 2023 11:40:36 +0000
-Message-ID: <228308.r1401795571@nixpkgs.nixlore.dev>
-In-Reply-To: <228308@nixpkgs.nixlore.dev>
-References: <228308@nixpkgs.nixlore.dev>
+Subject: Package request: QPrompt
+Date: Wed, 26 Apr 2023 11:41:12 +0000
+Message-ID: <228309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228308#pullrequestreview-1401795571
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228309
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Personal teleprompter software for all video creators. Built with ease of use, productivity, control accuracy, and smooth performance in mind. 
+
+**Metadata**
+
+* homepage URL: https://qprompt.app/
+* source URL: https://github.com/Cuperino/QPrompt/releases
+* license: GPL-3.0, CC-BY-4.0 licenses found 
+* platforms: unix, linux, darwin, ...
+
+![img](https://qprompt.app/assets/img/slider-1.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228309
