@@ -1,26 +1,36 @@
 From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] jetbrains: add plugin support
-Date: Wed, 26 Apr 2023 12:35:08 +0000
-Message-ID: <223593.c1523345016@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2023 12:41:23 +0000
+Message-ID: <223593.c1523354702@nixpkgs.nixlore.dev>
 In-Reply-To: <223593@nixpkgs.nixlore.dev>
 References: <223593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223593#issuecomment-1523345016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223593#issuecomment-1523354702
 X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now tried `(jetbrains.plugins.addPlugins jetbrains.pycharm-community [ "github-copilot" ])` and it installed fine for me.
-Just with goland I had an error:
+My own "production" config, that I include, now looks like this:
 
-```
-error: output '/nix/store/8gcs67h63zzivl3f61xqnsg0cmnz3w3z-goland-with-plugins-2023.1' is not allowed to refer to the following paths:
-         /nix/store/cpkvghkpqfx291nkg922jv0n8pqg8qmp-goland-2023.1
-error: 1 dependencies of derivation '/nix/store/vy135pp2ljyyc00kbjpxsdgc5bj1vc0x-goland-with-plugins-2023.1_fish-completions.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/qdc3iqvfsf9lylqg33srxnzal9mpv8ns-man-paths.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/cpzpbzw05i52xyzvnpbb12a4v084niwy-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/axbxfi2lgqjxg9z3rs8psiirymggyvyc-nixos-system-eris-23.05pre476387.6c43a3495a1.drv' failed to build
-make: *** [Makefile:2: rebuild] Error 1
+```nix
+{ config, pkgs, inputs, ... }:
+
+let
+  pr = import
+    (builtins.fetchTarball https://github.com/NixOS/nixpkgs/archive/pull/223593/head.tar.gz)
+    # reuse the current configuration
+    { config = config.nixpkgs.config; };
+in {
+  environment.systemPackages = with pkgs; [
+    # jetbrains.phpstorm
+    (pr.jetbrains.plugins.addPlugins pr.jetbrains.phpstorm [ "github-copilot" ])
+    # jetbrains.clion
+    (pr.jetbrains.plugins.addPlugins pr.jetbrains.clion [ "github-copilot" ])
+    # (pr.jetbrains.plugins.addPlugins pr.jetbrains.pycharm-community [ "github-copilot" ])
+    jetbrains.goland
+    # (pr.jetbrains.plugins.addPlugins pr.jetbrains.goland [ "github-copilot" ])
+  ];
+}
 ```
