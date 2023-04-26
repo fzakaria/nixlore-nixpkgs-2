@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-generate-config: include new device ID for virtio_scsi
-Date: Wed, 19 Apr 2023 17:51:57 +0000
-Message-ID: <123357.c1515137764@nixpkgs.nixlore.dev>
-In-Reply-To: <123357@nixpkgs.nixlore.dev>
-References: <123357@nixpkgs.nixlore.dev>
+Subject: Re: Minimal/bootstrappable Linux stdenv
+Date: Wed, 26 Apr 2023 15:22:44 +0000
+Message-ID: <123095.c1523609064@nixpkgs.nixlore.dev>
+In-Reply-To: <123095@nixpkgs.nixlore.dev>
+References: <123095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123357#issuecomment-1515137764
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123095#issuecomment-1523609064
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #227110
+Guix SD has achieved full source bootstrapping: https://guix.gnu.org/en/blog/2023/the-full-source-bootstrap-building-from-source-all-the-way-down/
