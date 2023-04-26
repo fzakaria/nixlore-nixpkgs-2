@@ -1,35 +1,24 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/setup.sh: Allow `NIX_ATTRS_{JSON,SH}_FILE` to be set correctly by Nix
-Date: Wed, 26 Apr 2023 16:07:52 +0000
-Message-ID: <214937.rc1178101895@nixpkgs.nixlore.dev>
-In-Reply-To: <214937.patch.afef6588e250@nixpkgs.nixlore.dev>
-References: <214937@nixpkgs.nixlore.dev> <214937.patch.afef6588e250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fusesoc: init at 1.12.0
+Date: Wed, 26 Apr 2023 22:55:38 +0000
+Message-ID: <215001.rc1178470363@nixpkgs.nixlore.dev>
+In-Reply-To: <215001.rc1148543956@nixpkgs.nixlore.dev>
+References: <215001@nixpkgs.nixlore.dev> <215001.rc1148543956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214937#discussion_r1178101895
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215001#discussion_r1178470363
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -28,10 +28,16 @@ if [ -n "$__structuredAttrs" ]; then
-> [...]
-> -    # https://github.com/NixOS/nix/issues/6736
-> -    export NIX_ATTRS_JSON_FILE="$NIX_BUILD_TOP/.attrs.json"
-> -    export NIX_ATTRS_SH_FILE="$NIX_BUILD_TOP/.attrs.sh"
-> +
-> +    # $NIX_ATTRS_JSON_FILE pointed to the wrong location in sandbox
-> +    # https://github.com/NixOS/nix/issues/6736; please keep around until the
-> +    # fix reaches *every patch version* that's >= lib/minver.nix
-> +    if ! [[ -e "$NIX_ATTRS_JSON_FILE" ]]; then
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3725,6 +3725,8 @@ self: super: with self; {
+>  
+>    fusepy = callPackage ../development/python-modules/fusepy { };
+>  
+> +  fusesoc = callPackage ../development/python-modules/fusesoc { };
 
-I've been seeing the following error, presumably due to this change:
+A user of the application shouldn't care what version of the language the application is using.  all-packages.nix is the right place for this.
 
-```
-structuredAttrs is enabled
-/nix/store/5s1yg5l36wzgy1dj0vv1ibarc4g7vrdr-stdenv-linux/setup: line 44: NIX_ATTRS_JSON_FILE: unbound variable
-failed with exit code 1
-```
-
-Should this not be `${NIX_ATTRS_JSON_FILE-}` and ditto for `NIX_ATTRS_SH_FILE`?
+[Relevant manual section](https://nixos.org/manual/nixpkgs/unstable/#contributing)
