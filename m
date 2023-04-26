@@ -1,27 +1,19 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] frei0r: 1.7.0 -> 1.8.0, and fix/add cudaSupport
-Date: Wed, 26 Apr 2023 06:16:36 +0000
-Message-ID: <226666.rc1177392532@nixpkgs.nixlore.dev>
-In-Reply-To: <226666.patch.32c0ee74f171@nixpkgs.nixlore.dev>
-References: <226666@nixpkgs.nixlore.dev> <226666.patch.32c0ee74f171@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2023 06:17:36 +0000
+Message-ID: <226666.r1401237162@nixpkgs.nixlore.dev>
+In-Reply-To: <226666@nixpkgs.nixlore.dev>
+References: <226666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226666#discussion_r1177392532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226666#pullrequestreview-1401237162
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/frei0r/default.nix b/pkgs/development/libraries/frei0r/default.nix
-> @@ -1,26 +1,34 @@
-> [...]
-> +, stdenv
-> +, fetchurl
-> +, cairo
-> +, cmake
-> +, opencv
-> +, pcre
-> +, pkg-config
-> +, cudaSupport ? (config.cudaSupport or false) && stdenv.hostPlatform.isx86_64
+Approved.
 
-Why only x86_64? A comment would be nice.
+Diff lgtm, can't comment on the CUDA part.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
