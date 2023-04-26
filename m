@@ -1,15 +1,21 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: drop assert that build is on Linux
-Date: Tue, 25 Apr 2023 12:52:23 +0000
-Message-ID: <221166.closed.1682427143@nixpkgs.nixlore.dev>
-In-Reply-To: <221166@nixpkgs.nixlore.dev>
-References: <221166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygltf: 2.8.3 -> 2.8.8
+Date: Wed, 26 Apr 2023 18:39:04 +0000
+Message-ID: <221168.r1402586675@nixpkgs.nixlore.dev>
+In-Reply-To: <221168@nixpkgs.nixlore.dev>
+References: <221168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221166
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221168#pullrequestreview-1402586675
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Still all good. @wegank can you un-draft & merge this?
+
+EDIT: nvm, draco is actually broken with the latest changes.
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>
