@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2: 2.26.4 -> 2.26.5
-Date: Wed, 26 Apr 2023 14:05:23 +0000
-Message-ID: <226567.merged.1682517923@nixpkgs.nixlore.dev>
-In-Reply-To: <226567@nixpkgs.nixlore.dev>
-References: <226567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: add missing library
+Date: Wed, 26 Apr 2023 14:26:39 +0000
+Message-ID: <226570.merged.1682519199@nixpkgs.nixlore.dev>
+In-Reply-To: <226570@nixpkgs.nixlore.dev>
+References: <226570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226567
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226570
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 887afd30123fc7d7681a042e581e32546c120577.
+Merged into master as f4b9e8d3e649bdf9a78d038e441158b161b383a7.
