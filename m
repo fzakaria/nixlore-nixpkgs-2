@@ -1,40 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Bouke van der Bijl" <i@bou.ke>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/43] irssi: 1.4.3 -> 1.4.4
-Date: Wed, 26 Apr 2023 21:05:50 +0000
-Message-ID: <228399.patch.c58a9830b3f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/43] wasm-bindgen-cli: 0.2.83 -> 0.2.84
+Date: Wed, 26 Apr 2023 21:05:51 +0000
+Message-ID: <228399.patch.27847a0afde7@nixpkgs.nixlore.dev>
 In-Reply-To: <228399@nixpkgs.nixlore.dev>
 References: <228399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/c58a9830b3f36d17e5a09e193d8542e60596b2da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/27847a0afde757bd36a8326318b4839425a10824
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/irssi/irssi/compare/1.4.3...1.4.4
-(cherry picked from commit df41ba7c09ad1e9936d81ad292428ad3359ef344)
+(cherry picked from commit fe776684583f74a7fe4817271fd30e95ffcd50ca)
 ---
- pkgs/applications/networking/irc/irssi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/wasm-bindgen-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/irssi/default.nix b/pkgs/applications/networking/irc/irssi/default.nix
-index f9563313f2fb..523573e3116c 100644
---- a/pkgs/applications/networking/irc/irssi/default.nix
-+++ b/pkgs/applications/networking/irc/irssi/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/development/tools/wasm-bindgen-cli/default.nix b/pkgs/development/tools/wasm-bindgen-cli/default.nix
+index adc088baf217..3b548924578f 100644
+--- a/pkgs/development/tools/wasm-bindgen-cli/default.nix
++++ b/pkgs/development/tools/wasm-bindgen-cli/default.nix
+@@ -12,14 +12,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "irssi";
--  version = "1.4.3";
-+  version = "1.4.4";
+ rustPlatform.buildRustPackage rec {
+   pname = "wasm-bindgen-cli";
+-  version = "0.2.83";
++  version = "0.2.84";
  
-   src = fetchFromGitHub {
-     owner = "irssi";
-     repo = "irssi";
-     rev = version;
--    hash = "sha256-wRJp4KfI+2IAJ70XW7+0LR83cRvS/SGq7CpDVuc636Q=";
-+    hash = "sha256-a/+9M2zoywZBdOfXHrA4O6Q9W7HJZNTthB/aseUNefA=";
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-+PWxeRL5MkIfJtfN3/DjaDlqRgBgWZMa6dBt1Q+lpd0=";
++    sha256 = "sha256-0rK+Yx4/Jy44Fw5VwJ3tG243ZsyOIBBehYU54XP/JGk=";
    };
  
-   nativeBuildInputs = [
+-  cargoSha256 = "sha256-GwLeA6xLt7I+NzRaqjwVpt1pzRex1/snq30DPv4FR+g=";
++  cargoSha256 = "sha256-vcpxcRlW1OKoD64owFF6mkxSqmNrvY+y3Ckn5UwEQ50=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
