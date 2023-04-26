@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc13, gccgo13, gfortran13, gnat13: init at 13.1.0
-Date: Wed, 26 Apr 2023 22:41:35 +0000
-Message-ID: <228388.r1402938123@nixpkgs.nixlore.dev>
-In-Reply-To: <228388@nixpkgs.nixlore.dev>
-References: <228388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: fix texlive fonts for xetex
+Date: Wed, 26 Apr 2023 22:43:21 +0000
+Message-ID: <228196.c1524127941@nixpkgs.nixlore.dev>
+In-Reply-To: <228196@nixpkgs.nixlore.dev>
+References: <228196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228388#pullrequestreview-1402938123
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228196#issuecomment-1524127941
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Bonus points if we have a generic mkTeXLiveTest that takes combined scheme, engine, the content of a TeX file, and compiles (with things like -halt-on-error, -interaction-mode=nonstopmode). There are other tests we can run this way, e.g. hyphenation stuff, I have some of those stashed somewhere.
 
-`gcc13` and `gfortran13` work fine on aarch64-darwin.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+I really like this idea, but not in this PR :).  I have piggy-backed a simple test onto the similar luaotfload-test for now.
