@@ -1,41 +1,53 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] fluffychat: 1.10.0 -> 1.11.0, build from source
-Date: Wed, 26 Apr 2023 07:21:09 +0000
-Message-ID: <228282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] flutter: package-overrides: flutter_secure_storage_linux: init
+Date: Wed, 26 Apr 2023 07:21:10 +0000
+Message-ID: <228282.patch.26e9b52d948e@nixpkgs.nixlore.dev>
+In-Reply-To: <228282@nixpkgs.nixlore.dev>
+References: <228282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228282/commits/26e9b52d948eee3b763ed465a7d72c37a9730645
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This builds Fluffychat from source code instead of patching the prebuilt binary.
-It builds on the infrastructure added in #201027 to configure the build environment for native dependencies.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228282
-base-commit: 60a494b48147e96536b93803c0bbb9394cb95727
+ .../flutter/package-overrides/default.nix       |  1 +
+ .../flutter-secure-storage-linux/default.nix    | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/compilers/flutter/package-overrides/flutter-secure-storage-linux/default.nix
+
+diff --git a/pkgs/development/compilers/flutter/package-overrides/default.nix b/pkgs/development/compilers/flutter/package-overrides/default.nix
+index 4a3fcd1cded0..6541c367bef5 100644
+--- a/pkgs/development/compilers/flutter/package-overrides/default.nix
++++ b/pkgs/development/compilers/flutter/package-overrides/default.nix
+@@ -1,4 +1,5 @@
+ { callPackage }:
+ 
+ {
++  flutter_secure_storage_linux = callPackage ./flutter-secure-storage-linux { };
+ }
+diff --git a/pkgs/development/compilers/flutter/package-overrides/flutter-secure-storage-linux/default.nix b/pkgs/development/compilers/flutter/package-overrides/flutter-secure-storage-linux/default.nix
+new file mode 100644
+index 000000000000..91a61cb6c603
+--- /dev/null
++++ b/pkgs/development/compilers/flutter/package-overrides/flutter-secure-storage-linux/default.nix
+@@ -0,0 +1,17 @@
++{ lib
++, pkg-config
++, libsecret
++, jsoncpp
++}:
++
++{ ... }:
++
++{ nativeBuildInputs ? [ ]
++, buildInputs ? [ ]
++, ...
++}:
++
++{
++  nativeBuildInputs = [ pkg-config ] ++ nativeBuildInputs;
++  buildInputs = [ libsecret jsoncpp ] ++ buildInputs;
++}
