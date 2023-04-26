@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pgadmin: add package option
-Date: Wed, 26 Apr 2023 21:46:31 +0000
-Message-ID: <225946.rc1178429516@nixpkgs.nixlore.dev>
-In-Reply-To: <225946.rc1164744746@nixpkgs.nixlore.dev>
-References: <225946@nixpkgs.nixlore.dev> <225946.rc1164744746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] write-qt-apps-hook.sh: use make-binary-wrapper for significant speedups
+Date: Wed, 26 Apr 2023 21:49:56 +0000
+Message-ID: <225881.c1524087405@nixpkgs.nixlore.dev>
+In-Reply-To: <225881@nixpkgs.nixlore.dev>
+References: <225881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225946#discussion_r1178429516
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225881#issuecomment-1524087405
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/admin/pgadmin.nix b/nixos/modules/services/admin/pgadmin.nix
-> @@ -36,6 +36,13 @@ in
->        default = 5050;
->      };
->  
-> +    package = mkOption {
-
-yes
+Never mind, tdesktop shoots itself in the foot: #228410
