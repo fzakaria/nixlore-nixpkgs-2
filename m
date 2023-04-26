@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armcord: 3.1.6 -> 3.1.7
-Date: Wed, 26 Apr 2023 09:52:10 +0000
-Message-ID: <227937.c1523123981@nixpkgs.nixlore.dev>
-In-Reply-To: <227937@nixpkgs.nixlore.dev>
-References: <227937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] GNOME updates 2023-04-24 (staging)
+Date: Wed, 26 Apr 2023 09:55:22 +0000
+Message-ID: <227907.c1523128086@nixpkgs.nixlore.dev>
+In-Reply-To: <227907@nixpkgs.nixlore.dev>
+References: <227907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227937#issuecomment-1523123981
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227907#issuecomment-1523128086
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I need to be at least member of the org, otherwise I can't touch labels myself
+Note that the [Budgie crash](https://fosstodon.org/@BuddiesOfBudgie/110260790276178594) isn't related to **this** Vala update, I triggered that crash with Vala 0.56.5/6 [yesterday](//github.com/NixOS/nixpkgs/issues/228142#issuecomment-1521998051) and the experience is painful :upside_down_face: 
 
-Yes that's true, but all package maintainers can be members of the org, and it's easy to become a package maintainer.
+Edit: and still crashes on 3a107ed97198ec8632727efb0eabed607629131b.
