@@ -1,93 +1,81 @@
 From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] bcf: init at 1.9.0
-Date: Wed, 26 Apr 2023 08:38:13 +0000
-Message-ID: <228288.patch.c92947c26676@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] mqtt2influxdb: init at 1.5.2
+Date: Wed, 26 Apr 2023 08:38:14 +0000
+Message-ID: <228288.patch.61a503c2fa94@nixpkgs.nixlore.dev>
 In-Reply-To: <228288@nixpkgs.nixlore.dev>
 References: <228288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228288/commits/c92947c26676732e77b9cab9a5d6120239240636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228288/commits/61a503c2fa941f3077ff0d6cd5ad264c592aab3b
 X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bcf/default.nix            | 54 +++++++++++++++++++
+ .../python-modules/mqtt2influxdb/default.nix  | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/bcf/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mqtt2influxdb/default.nix
 
-diff --git a/pkgs/development/python-modules/bcf/default.nix b/pkgs/development/python-modules/bcf/default.nix
+diff --git a/pkgs/development/python-modules/mqtt2influxdb/default.nix b/pkgs/development/python-modules/mqtt2influxdb/default.nix
 new file mode 100644
-index 000000000000..03b53ca2e6e9
+index 000000000000..a2d7fa25fe0d
 --- /dev/null
-+++ b/pkgs/development/python-modules/bcf/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/mqtt2influxdb/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, appdirs
-+, click
-+, colorama
-+, intelhex
-+, packaging
++, influxdb
++, jsonpath-ng
++, paho-mqtt
++, py-expression-eval
 +, pyaml
-+, pyftdi
-+, pyserial
-+, requests
++, pycron
 +, schema
 +}:
 +buildPythonPackage rec {
-+  pname = "bcf";
-+  version = "1.9.0";
++  pname = "mqtt2influxdb";
++  version = "1.5.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "hardwario";
-+    repo = "bch-firmware-tool";
++    repo = "bch-mqtt2influxdb";
 +    rev = "v${version}";
-+    sha256 = "i28VewTB2XEZSfk0UeCuwB7Z2wz4qPBhzvxJIYkKwJ4=";
++    sha256 = "YDgMoxnH4vCCa7b857U6iVBhYLxk8ZjytGziryn24bg=";
 +  };
 +
-+  postPatch = ''
-+    sed -ri 's/@@VERSION@@/${version}/g' \
-+      bcf/__init__.py setup.py
-+  '';
-+
 +  propagatedBuildInputs = [
-+    appdirs
-+    click
-+    colorama
-+    intelhex
-+    packaging
++    influxdb
++    jsonpath-ng
++    paho-mqtt
++    py-expression-eval
 +    pyaml
-+    pyftdi
-+    pyserial
-+    requests
++    pycron
 +    schema
 +  ];
 +
-+  pythonImportsCheck = [ "bcf" ];
-+  doCheck = false; # Project provides no tests
++  pythonImportsCheck = [ "mqtt2influxdb" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/hardwario/bch-firmware-tool";
-+    description = "HARDWARIO Firmware Tool";
++    homepage = "https://github.com/hardwario/bch-mqtt2influxdb";
++    description = "Flexible MQTT to InfluxDB Bridge";
 +    platforms = platforms.linux;
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ cynerd ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb1107c58605..26eb9cb7616b 100644
+index 26eb9cb7616b..96cad68ba5f3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1269,6 +1269,8 @@ self: super: with self; {
+@@ -7760,6 +7760,8 @@ self: super: with self; {
  
-   bcdoc = callPackage ../development/python-modules/bcdoc { };
+   micloud = callPackage ../development/python-modules/micloud { };
  
-+  bcf = callPackage ../development/python-modules/bcf { };
++  mqtt2influxdb = callPackage ../development/python-modules/mqtt2influxdb { };
 +
-   bcg = callPackage ../development/python-modules/bcg { };
+   msgraph-core = callPackage ../development/python-modules/msgraph-core { };
  
-   bch = callPackage ../development/python-modules/bch { };
+   multipart = callPackage ../development/python-modules/multipart { };
