@@ -1,17 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
-Date: Wed, 26 Apr 2023 05:21:06 +0000
-Message-ID: <227914.c1522802021@nixpkgs.nixlore.dev>
-In-Reply-To: <227914@nixpkgs.nixlore.dev>
-References: <227914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdfstudio2022, pdfstudioviewer: 2022.2.2 -> 2022.2.4, unbreak
+Date: Wed, 26 Apr 2023 06:18:39 +0000
+Message-ID: <227978.c1522847527@nixpkgs.nixlore.dev>
+In-Reply-To: <227978@nixpkgs.nixlore.dev>
+References: <227978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#issuecomment-1522802021
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227978#issuecomment-1522847527
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made an attempt at refactoring the meta attribute checking/augmentation so it can be reused outside  `mkDerivation` with 21aaabcc10dfde864fcaa79d5d7c47e3bfd6efb3. ~~I feel the change should be /ok/~~ but would love to hear if anyone has better ideas for implementing it.
-
-EDIT: scratch that ofborg eval fails :(
+Could you make that a revert commit of 756c5ea52573f6ce302daf23f4428e92e539a702?
