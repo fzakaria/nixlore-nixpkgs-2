@@ -1,50 +1,121 @@
-From: "quentinmit" <quentinmit@users.noreply.github.com>
+From: "Quentin Smith" <quentin@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] xquartz, xorg.xorgserver: Fix broken xquartz package
-Date: Wed, 26 Apr 2023 06:27:20 +0000
-Message-ID: <228272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] xorg.xorgserver: Fix Xquartz stub on macOS
+Date: Wed, 26 Apr 2023 06:27:21 +0000
+Message-ID: <228272.patch.f7416d72f65b@nixpkgs.nixlore.dev>
+In-Reply-To: <228272@nixpkgs.nixlore.dev>
+References: <228272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228272/commits/f7416d72f65b563075fc5fdd213e20cf1fef0cb0
 X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The `xquartz` package has bitrotted and no longer works with the current `xorg.xorgserver` package in multiple ways. Paths have changed, a Nix patch has been dropped, etc.
-
-I've done my best to clean up the `xquartz` package and the `xorg.xorgserver` package to be fully functional again.
-
-Note that `xorg.xorgserver`, despite containing an `XQuartz.app`, is not functional on its own because it needs to know the path of `startx` from the `xinit` package. It can't have `xinit` as a dependency because `xinit` depends on `xorgserver`. So you need to build the `xquartz` package which stitches together `xorgserver` and `xinit`.
-
-The `xquartz-install` script that is provided seems very fragile to me; I updated the paths within it, but I haven't tested it because it seems only designed to work with a `~/.nix-profile`. Let me know if you'd rather just have me remove it and leave it up to the user to install appropriate `LaunchAgents` and `LaunchDaemons`. I could also update it to use `$out` instead of `$NIX_LINK`, but I presume the latter was originally done so that the launchd services would not need to be reloaded when the package is upgraded.
-
+Xquartz has been broken since #40574 because the Xquartz binary
+couldn't find the corresponding XQuartz.app. This commit restores an
+earlier patch to use an environment variable to find XQuartz.app, and
+additionally embeds the path to the XQuartz.app's Nix store location
+as a default.
 ---
+ pkgs/servers/x11/xorg/darwin/stub.patch | 61 +++++++++++++++++++++++++
+ pkgs/servers/x11/xorg/overrides.nix     |  9 ++++
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/servers/x11/xorg/darwin/stub.patch
 
-Closes #228042.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/228272
-base-commit: ea924e8ec5776ac1a105da31969aa55478cfef31
+diff --git a/pkgs/servers/x11/xorg/darwin/stub.patch b/pkgs/servers/x11/xorg/darwin/stub.patch
+new file mode 100644
+index 000000000000..0005c3568dff
+--- /dev/null
++++ b/pkgs/servers/x11/xorg/darwin/stub.patch
+@@ -0,0 +1,61 @@
++When the X / Xquartz server initializes, it starts the XQuartz.app and
++hands-off the display FD. To start the XQuartz.app, Xquartz normally uses some
++system calls to get the path of the application by app bundle id, and then
++executes the Contents/MacOS/X11 script contained inside, which in turn executes
++Contents/MacOS/X11.bin (the actual app).
++
++This patch replaces that discovery technique with a simple call to
++`getenv' and a hardcoded default. In order to make Xquartz work if the
++app is moved, we'll need another wrapper that sets the `XQUARTZ_X11'
++environment variable to point to the `X11' script.
++
++diff --git a/hw/xquartz/mach-startup/stub.c b/hw/xquartz/mach-startup/stub.c
++index 83252e805..f1974215b 100644
++--- a/hw/xquartz/mach-startup/stub.c
+++++ b/hw/xquartz/mach-startup/stub.c
++@@ -52,7 +52,6 @@
++ 
++ #include "launchd_fd.h"
++ 
++-static CFURLRef x11appURL;
++ static FSRef x11_appRef;
++ static pid_t x11app_pid = 0;
++ aslclient aslc;
++@@ -60,29 +59,21 @@ aslclient aslc;
++ static void
++ set_x11_path(void)
++ {
++-    OSStatus osstatus = LSFindApplicationForInfo(kLSUnknownCreator, CFSTR(kX11AppBundleId),
++-                                                 nil, &x11_appRef, &x11appURL);
+++    unsigned char *xquartzApp = getenv("XQUARTZ_APP");
+++    if (!xquartzApp) {
+++        xquartzApp = "@XQUARTZ_APP@";
+++    }
+++
+++    OSStatus osstatus = FSPathMakeRef(xquartzApp, &x11_appRef, NULL);
++ 
++     switch (osstatus) {
++     case noErr:
++-        if (x11appURL == NULL) {
++-            asl_log(aslc, NULL, ASL_LEVEL_ERR,
++-                    "Xquartz: Invalid response from LSFindApplicationForInfo(%s)",
++-                    kX11AppBundleId);
++-            exit(1);
++-        }
++         break;
++ 
++-    case kLSApplicationNotFoundErr:
++-        asl_log(aslc, NULL, ASL_LEVEL_ERR,
++-                "Xquartz: Unable to find application for %s",
++-                kX11AppBundleId);
++-        exit(10);
++-
++     default:
++         asl_log(aslc, NULL, ASL_LEVEL_ERR,
++-                "Xquartz: Unable to find application for %s, error code = %d",
++-                kX11AppBundleId, (int)osstatus);
+++                "Xquartz: Unable to find FSRef for %s, error code = %d",
+++                xquartzApp, (int)osstatus);
++         exit(11);
++     }
++ }
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index fe572da71565..ad3d3116a04a 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -763,8 +763,14 @@ self: super:
+             sha256 = "0zm9g0g1jvy79sgkvy0rjm6ywrdba2xjd1nsnjbxjccckbr6i396";
+             name = "revert-fb-changes-2.patch";
+           })
++          ./darwin/stub.patch
+         ];
+ 
++        postPatch = attrs.postPatch + ''
++          substituteInPlace hw/xquartz/mach-startup/stub.c \
++            --subst-var-by XQUARTZ_APP "$out/Applications/XQuartz.app"
++        '';
++
+         configureFlags = [
+           # note: --enable-xquartz is auto
+           "CPPFLAGS=-I${./darwin/dri}"
+@@ -774,6 +780,9 @@ self: super:
+           "--with-apple-applications-dir=\${out}/Applications"
+           "--with-bundle-id-prefix=org.nixos.xquartz"
+           "--with-sha1=CommonCrypto"
++          "--with-xkb-bin-directory=${xorg.xkbcomp}/bin"
++          "--with-xkb-path=${xorg.xkeyboardconfig}/share/X11/xkb"
++          "--with-xkb-output=$out/share/X11/xkb/compiled"
+           "--without-dtrace" # requires Command Line Tools for Xcode
+         ];
+         preConfigure = ''
