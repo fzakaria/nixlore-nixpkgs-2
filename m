@@ -1,40 +1,63 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/bcg: init module, nixos/mqtt2influxdb: init module
-Date: Wed, 26 Apr 2023 08:38:09 +0000
-Message-ID: <228288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] py-expression-eval: init with version 0.3.14
+Date: Wed, 26 Apr 2023 08:38:10 +0000
+Message-ID: <228288.patch.83352e935ed6@nixpkgs.nixlore.dev>
+In-Reply-To: <228288@nixpkgs.nixlore.dev>
+References: <228288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228288/commits/83352e935ed628bc1d9599921fe73a877af8b0d6
 X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add Bigclown (Hardwario) gateway and companion software.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228288
-base-commit: 7f256d7da238cb627ef189d56ed590739f42f13b
+ .../py-expression-eval/default.nix            | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-expression-eval/default.nix
+
+diff --git a/pkgs/development/python-modules/py-expression-eval/default.nix b/pkgs/development/python-modules/py-expression-eval/default.nix
+new file mode 100644
+index 000000000000..6aee63effb34
+--- /dev/null
++++ b/pkgs/development/python-modules/py-expression-eval/default.nix
+@@ -0,0 +1,24 @@
++{ lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++}:
++
++buildPythonPackage rec {
++  pname = "py-expression-eval";
++  version = "0.3.14";
++
++  src = fetchFromGitHub {
++    owner = "axiacore";
++    repo = "py-expression-eval";
++    rev = "v${version}";
++    sha256 = "YxhZd8V6ofphcNdcbBbrT5mc37O9c6W1mfhsvFVC+KM=";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/AxiaCore/py-expression-eval/";
++    description = "Python Mathematical Expression Evaluator";
++    platforms = platforms.linux;
++    license = licenses.mit;
++    maintainers = with maintainers; [ cynerd ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e12b14ef588d..817152fbb793 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7144,6 +7144,8 @@ self: super: with self; {
+ 
+   py-eth-sig-utils = callPackage ../development/python-modules/py-eth-sig-utils { };
+ 
++  py-expression-eval = callPackage ../development/python-modules/py-expression-eval { };
++
+   nwdiag = callPackage ../development/python-modules/nwdiag { };
+ 
+   oasatelematics = callPackage ../development/python-modules/oasatelematics { };
