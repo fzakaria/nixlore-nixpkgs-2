@@ -1,15 +1,15 @@
-From: "milgner" <milgner@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.hygen: init at 6.2.11
-Date: Tue, 25 Apr 2023 17:32:03 +0000
-Message-ID: <218286.closed.1682443923@nixpkgs.nixlore.dev>
-In-Reply-To: <218286@nixpkgs.nixlore.dev>
-References: <218286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pytest-aio: 1.4.1 -> 1.5.0
+Date: Wed, 26 Apr 2023 11:11:42 +0000
+Message-ID: <218326.merged.1682507502@nixpkgs.nixlore.dev>
+In-Reply-To: <218326@nixpkgs.nixlore.dev>
+References: <218326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218286
-X-GitHub-Login: milgner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218326
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 08be96e779854b856f13c33bca09b90f61cedb05.
