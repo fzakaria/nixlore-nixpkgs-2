@@ -1,31 +1,42 @@
 From: "Sebastian Walz" <sivizius@sivizius.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] linux-kernels: linux_mptcp_95 was deprecated in aliases.nix and does not exist in packages anymore. While attribute-missing-errors are aborting, throw can be caught with tryEval.
-Date: Thu, 27 Apr 2023 13:48:06 +0000
-Message-ID: <228530.patch.7f7d14dc56eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] adoptopenjdk-bin/jdk17: Added jdk/jre-openj9 as throw-dummy
+Date: Thu, 27 Apr 2023 13:48:07 +0000
+Message-ID: <228530.patch.6dc2cb72d2f1@nixpkgs.nixlore.dev>
 In-Reply-To: <228530@nixpkgs.nixlore.dev>
 References: <228530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228530/commits/7f7d14dc56eb0d6f495e139ced5c14678b2968c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228530/commits/6dc2cb72d2f102a0e9ea718f0cc421fcb96c58ac
 X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+All other jdk-versions have jdk/jre-openj9 set and mkAdoptopenjdk in pkgs/top-level/java-packages.nix:31 expect it in lines 42–43. In contrast to throw, which can be cought in tryEval, accessing a missing attribute of a set aborts unrecoverable. Another solution would be to handle this in mkAdoptopenjdk.
 ---
- pkgs/top-level/linux-kernels.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/adoptopenjdk-bin/jdk17-darwin.nix | 2 ++
+ pkgs/development/compilers/adoptopenjdk-bin/jdk17-linux.nix  | 2 ++
+ 2 files changed, 4 insertions(+)
 
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 3754c8a004ab..40a92a957a19 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -633,7 +633,7 @@ in {
-     linux_default = packages.linux_6_1;
-     # Update this when adding the newest kernel major version!
-     linux_latest = packages.linux_6_2;
--    linux_mptcp = packages.linux_mptcp_95;
-+    linux_mptcp = throw "'linux_mptcp' has been moved to https://github.com/teto/mptcp-flake";
-     linux_rt_default = packages.linux_rt_5_4;
-     linux_rt_latest = packages.linux_rt_6_1;
-     linux_hardkernel_latest = packages.hardkernel_4_14;
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk17-darwin.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk17-darwin.nix
+index d9309d9ce0b0..37e3d20b8142 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk17-darwin.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk17-darwin.nix
+@@ -6,4 +6,6 @@ in
+ {
+   jdk-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk17.mac.jdk.hotspot; };
+   jre-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk17.mac.jre.hotspot; };
++  jdk-openj9 = throw "openjdk17 on darwin is missing jdk-openj9";
++  jre-openj9 = throw "openjdk17 on darwin is missing jre-openj9";
+ }
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk17-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk17-linux.nix
+index e069a8521d72..ed43438406bc 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk17-linux.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk17-linux.nix
+@@ -7,4 +7,6 @@ in
+ {
+   jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk17.${variant}.jdk.hotspot; };
+   jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk17.${variant}.jre.hotspot; };
++  jdk-openj9 = throw "openjdk17 on linux is missing jdk-openj9";
++  jre-openj9 = throw "openjdk17 on linux is missing jre-openj9";
+ }
