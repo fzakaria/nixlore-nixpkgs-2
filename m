@@ -1,27 +1,27 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pillow: 9.4.0 -> 9.5.0
-Date: Thu, 27 Apr 2023 14:40:54 +0000
-Message-ID: <228493.rc1179266293@nixpkgs.nixlore.dev>
-In-Reply-To: <228493.rc1179003135@nixpkgs.nixlore.dev>
-References: <228493@nixpkgs.nixlore.dev> <228493.rc1179003135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.lenovo-legion: init at 2023-04-02-16-53-51
+Date: Thu, 27 Apr 2023 14:41:44 +0000
+Message-ID: <228506.rc1179267677@nixpkgs.nixlore.dev>
+In-Reply-To: <228506.patch.77a95ebc947a@nixpkgs.nixlore.dev>
+References: <228506@nixpkgs.nixlore.dev> <228506.patch.77a95ebc947a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228493#discussion_r1179266293
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228506#discussion_r1179267677
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-> @@ -12,17 +12,21 @@
+> diff --git a/pkgs/os-specific/linux/lenovo-legion/default.nix b/pkgs/os-specific/linux/lenovo-legion/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
->    src = fetchPypi {
->      pname = "Pillow";
->      inherit version;
-> -    hash = "sha256-ocLXeARI65P7zDeJvzkWqlcg2ULjeUX0BWaAMX8c0j4=";
-> +    hash = "sha256-v1SEedM2cm16Ds6252fhefveN4M65CeUYCYxoHDWMPE=";
->    };
->  
-> +  # Reverts 04cf5e2cfc5dc1676efd9f5c8d605ddfccb0f9ee, which prevents pillow from
+> +    "INSTALLDIR=${placeholder "out"}/lib/modules/${kernel.modDirVersion}"
+> +    "MODDESTDIR=${placeholder "out"}/${kernel.modDirVersion}/kernel/drivers/platform/x86"
+> +    "DKMSDIR=${placeholder "out"}/lib/modules/${kernel.modDirVersion}/misc"
+> +  ];
+> +
+> +  nativeBuildInputs = kernel.moduleBuildDependencies;
+> +
+> +  preBuild = "cd kernel_module";
 
-maybe, I didn't know fetchpatch had a revert argument!
+`sourceRoot` would be more idiomatic.
