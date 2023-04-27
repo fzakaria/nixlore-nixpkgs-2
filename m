@@ -1,27 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tts: 0.13.2 -> 0.13.3
-Date: Wed, 26 Apr 2023 20:49:41 +0000
-Message-ID: <227656.rc1178384584@nixpkgs.nixlore.dev>
-In-Reply-To: <227656.rc1174456035@nixpkgs.nixlore.dev>
-References: <227656@nixpkgs.nixlore.dev> <227656.rc1174456035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib.platforms.loongarch64: init
+Date: Thu, 27 Apr 2023 04:40:03 +0000
+Message-ID: <227560.rc1178616479@nixpkgs.nixlore.dev>
+In-Reply-To: <227560.rc1175763405@nixpkgs.nixlore.dev>
+References: <227560@nixpkgs.nixlore.dev> <227560.rc1175763405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227656#discussion_r1178384584
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227560#discussion_r1178616479
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bnnumerizer/default.nix b/pkgs/development/python-modules/bnnumerizer/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  pname = "bnnumerizer";
-> +  version = "0.0.2";
-> +  format = "setuptools";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-Qd9v0Le1GqTsR3a2ZDzt6+5f0R4zXX1W1KIMCFFeXw0=";
-> +  };
+> diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+> @@ -49,6 +49,8 @@ rec {
+>      isM68k         = { cpu = { family = "m68k"; }; };
+>      isS390         = { cpu = { family = "s390"; }; };
+>      isS390x        = { cpu = { family = "s390"; bits = 64; }; };
+> +    isLoongArch    = { cpu = { family = "loongson"; }; };
+> +    isLoongArch64  = { cpu = { family = "loongson"; bits = 64; }; };
 
-https://github.com/mnansary/bnUnicodeNormalizer/issues/10
+I'm sorry, I seem to have misunderstood about your means.
