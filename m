@@ -1,68 +1,53 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc13, gccgo13, gfortran13, gnat13: init at 13.1.0
-Date: Thu, 27 Apr 2023 09:22:57 +0000
-Message-ID: <228388.c1525243391@nixpkgs.nixlore.dev>
-In-Reply-To: <228388@nixpkgs.nixlore.dev>
-References: <228388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nbdime: 3.1.1 -> 3.2.0, unmark broken
+Date: Thu, 27 Apr 2023 09:23:42 +0000
+Message-ID: <228488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228388#issuecomment-1525243391
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228488
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on:
-- [x] `powerpc64le-linux`
+###### Description of changes
 
-But:
-- Not much luck with cross compiling to just about anything :frowning_face: failures in `libgcc` for `aarch64` and `mips*` hostPlatforms:
+https://github.com/jupyter/nbdime/compare/3.1.1...3.2.0
 
-```
-gcc-aarch64-unknown-linux-gnu> aarch64-unknown-linux-gnu-gcc -O2 -I/nix/store/xgmi380m3z0bq4jjs2yskzmjz50slxjs-glibc-aarch64-unknown-linux-gnu-2.37-8-dev/include -B/nix/store/sv81rcxz0grghyrffjy362c3v14lsd8v-glibc-aarch64-unknown-linux-gnu-2.37-8/lib/ -idirafter /nix/store/xgmi380m3z0bq4jjs2yskzmjz50slxjs-glibc-aarch64-unknown-linux-gnu-2.37-8-dev/include -idirafter /nix/store/dwifmlf7z03dj9axsjm9w7qblyiry939-aarch64-unknown-linux-gnu-stage-final-gcc-12.2.0/lib/gcc/aarch64-unknown-linux-gnu/12.2.0/include-fixed -Wl,-rpath,/nix/store/1sqgwsp628vsrmpz6c7idbrbxp2hn1z0-gcc-aarch64-unknown-linux-gnu-13.1.0-lib/lib -Wl,-L/nix/store/sv81rcxz0grghyrffjy362c3v14lsd8v-glibc-aarch64-unknown-linux-gnu-2.37-8/lib -Wl,-rpath -Wl,/nix/store/sv81rcxz0grghyrffjy362c3v14lsd8v-glibc-aarch64-unknown-linux-gnu-2.37-8/lib -Wl,-dynamic-linker=/nix/store/sv81rcxz0grghyrffjy362c3v14lsd8v-glibc-aarch64-unknown-linux-gnu-2.37-8/lib/ld-linux-aarch64.so.1 --sysroot=/   -O2 -I/nix/store/xgmi380m3z0bq4jjs2yskzmjz50slxjs-glibc-aarch64-unknown-linux-gnu-2.37-8-dev/include -B/nix/store/sv81rcxz0grghyrffjy362c3v14lsd8v-glibc-aarch64-unknown-linux-gnu-2.37-8/lib/ -idirafter /nix/store/xgmi380m3z0bq4jjs2yskzmjz50slxjs-glibc-aarch64-unknown-linux-gnu-2.37-8-dev/include -idirafter /nix/store/dwifmlf7z03dj9axsjm9w7qblyiry939-aarch64-unknown-linux-gnu-stage-final-gcc-12.2.0/lib/gcc/aarch64-unknown-linux-gnu/12.2.0/include-fixed -Wl,-rpath,/nix/store/1sqgwsp628vsrmpz6c7idbrbxp2hn1z0-gcc-aarch64-unknown-linux-gnu-13.1.0-lib/lib -Wl,-L/nix/store/sv81rcxz0grghyrffjy362c3v14lsd8v-glibc-aarch64-unknown-linux-gnu-2.37-8/lib -Wl,-rpath -Wl,/nix/store/sv81rcxz0grghyrffjy362c3v14lsd8v-glibc-aarch64-unknown-linux-gnu-2.37-8/lib -Wl,-dynamic-linker=/nix/store/sv81rcxz0grghyrffjy362c3v14lsd8v-glibc-aarch64-unknown-linux-gnu-2.37-8/lib/ld-linux-aarch64.so.1 -O2  -O2 -I/nix/store/xgmi380m3z0bq4jjs2yskzmjz50slxjs-glibc-aarch64-unknown-linux-gnu-2.37-8-dev/include -B/nix/store/sv81rcxz0grghyrffjy362c3v14lsd8v-glibc-aarch64-unknown-linux-gnu-2.37-8/lib/ -idirafter /nix/store/xgmi380m3z0bq4jjs2yskzmjz50slxjs-glibc-aarch64-unknown-linux-gnu-2.37-8-dev/include -idirafter /nix/store/dwifmlf7z03dj9axsjm9w7qblyiry939-aarch64-unknown-linux-gnu-stage-final-gcc-12.2.0/lib/gcc/aarch64-unknown-linux-gnu/12.2.0/include-fixed -Wl,-rpath,/nix/store/1sqgwsp628vsrmpz6c7idbrbxp2hn1z0-gcc-aarch64-unknown-linux-gnu-13.1.0-lib/lib -Wl,-L/nix/store/sv81rcxz0grghyrffjy362c3v14lsd8v-glibc-aarch64-unknown-linux-gnu-2.37-8/lib -Wl,-rpath -Wl,/nix/store/sv81rcxz0grghyrffjy362c3v14lsd8v-glibc-aarch64-unknown-linux-gnu-2.37-8/lib -Wl,-dynamic-linker=/nix/store/sv81rcxz0grghyrffjy362c3v14lsd8v-glibc-aarch64-unknown-linux-gnu-2.37-8/lib/ld-linux-aarch64.so.1 -DIN_GCC    -W -Wall -Wno-narrowing -Wwrite-strings -Wcast-qual -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition  -isystem ./include  -fPIC -g -DIN_LIBGCC2 -fbuilding-libgcc -fno-stack-protector  -fPIC -I. -I. -I../.././gcc -I../../../gcc-13.1.0/libgcc -I../../../gcc-13.1.0/libgcc/. -I../../../gcc-13.1.0/libgcc/../gcc -I../../../gcc-13.1.0/libgcc/../include  -DHAVE_CC_TLS  -Wno-missing-prototypes -Wno-type-limits  -o floattibf.o -MT floattibf.o -MD -MP -MF floattibf.dep  -c ../../../gcc-13.1.0/libgcc/soft-fp/floattibf.c -fvisibility=hidden -DHIDE_EXPORTS
-gcc-aarch64-unknown-linux-gnu> In file included from ../../../gcc-13.1.0/libgcc/soft-fp/extendbfsf2.c:31:
-gcc-aarch64-unknown-linux-gnu> ../../../gcc-13.1.0/libgcc/soft-fp/brain.h:62:1: error: unable to emulate 'BF'
-gcc-aarch64-unknown-linux-gnu>    62 | typedef float BFtype __attribute__ ((mode (BF)));
-gcc-aarch64-unknown-linux-gnu>       | ^~~~~~~
-gcc-aarch64-unknown-linux-gnu> make[2]: *** [../../../gcc-13.1.0/libgcc/shared-object.mk:14: extendbfsf2.o] Error 1
-gcc-aarch64-unknown-linux-gnu> make[2]: *** Waiting for unfinished jobs....
-gcc-aarch64-unknown-linux-gnu> In file included from ../../../gcc-13.1.0/libgcc/soft-fp/trunctfbf2.c:30:
-gcc-aarch64-unknown-linux-gnu> ../../../gcc-13.1.0/libgcc/soft-fp/brain.h:62:1: error: unable to emulate 'BF'
-gcc-aarch64-unknown-linux-gnu>    62 | typedef float BFtype __attribute__ ((mode (BF)));
-gcc-aarch64-unknown-linux-gnu>       | ^~~~~~~
-gcc-aarch64-unknown-linux-gnu> In file included from ../../../gcc-13.1.0/libgcc/soft-fp/truncsfbf2.c:30:
-gcc-aarch64-unknown-linux-gnu> ../../../gcc-13.1.0/libgcc/soft-fp/brain.h:62:1: error: unable to emulate 'BF'
-gcc-aarch64-unknown-linux-gnu>    62 | typedef float BFtype __attribute__ ((mode (BF)));
-gcc-aarch64-unknown-linux-gnu>       | ^~~~~~~
-gcc-aarch64-unknown-linux-gnu> In file included from ../../../gcc-13.1.0/libgcc/soft-fp/trunchfbf2.c:30:
-gcc-aarch64-unknown-linux-gnu> ../../../gcc-13.1.0/libgcc/soft-fp/brain.h:62:1: error: unable to emulate 'BF'
-gcc-aarch64-unknown-linux-gnu>    62 | typedef float BFtype __attribute__ ((mode (BF)));
-gcc-aarch64-unknown-linux-gnu>       | ^~~~~~~
-gcc-aarch64-unknown-linux-gnu> In file included from ../../../gcc-13.1.0/libgcc/soft-fp/truncdfbf2.c:30:
-gcc-aarch64-unknown-linux-gnu> ../../../gcc-13.1.0/libgcc/soft-fp/brain.h:62:1: error: unable to emulate 'BF'
-gcc-aarch64-unknown-linux-gnu>    62 | typedef float BFtype __attribute__ ((mode (BF)));
-gcc-aarch64-unknown-linux-gnu>       | ^~~~~~~
-gcc-aarch64-unknown-linux-gnu> make[2]: *** [../../../gcc-13.1.0/libgcc/shared-object.mk:14: trunctfbf2.o] Error 1
-gcc-aarch64-unknown-linux-gnu> make[2]: *** [../../../gcc-13.1.0/libgcc/shared-object.mk:14: truncsfbf2.o] Error 1
-gcc-aarch64-unknown-linux-gnu> make[2]: *** [../../../gcc-13.1.0/libgcc/shared-object.mk:14: truncdfbf2.o] Error 1
-gcc-aarch64-unknown-linux-gnu> make[2]: *** [../../../gcc-13.1.0/libgcc/shared-object.mk:14: trunchfbf2.o] Error 1
-gcc-aarch64-unknown-linux-gnu> In file included from ../../../gcc-13.1.0/libgcc/soft-fp/floatdibf.c:30:
-gcc-aarch64-unknown-linux-gnu> ../../../gcc-13.1.0/libgcc/soft-fp/brain.h:62:1: error: unable to emulate 'BF'
-gcc-aarch64-unknown-linux-gnu>    62 | typedef float BFtype __attribute__ ((mode (BF)));
-gcc-aarch64-unknown-linux-gnu>       | ^~~~~~~
-gcc-aarch64-unknown-linux-gnu> In file included from ../../../gcc-13.1.0/libgcc/soft-fp/floatundibf.c:30:
-gcc-aarch64-unknown-linux-gnu> ../../../gcc-13.1.0/libgcc/soft-fp/brain.h:62:1: error: unable to emulate 'BF'
-gcc-aarch64-unknown-linux-gnu>    62 | typedef float BFtype __attribute__ ((mode (BF)));
-gcc-aarch64-unknown-linux-gnu>       | ^~~~~~~
-gcc-aarch64-unknown-linux-gnu> make[2]: *** [../../../gcc-13.1.0/libgcc/shared-object.mk:14: floatdibf.o] Error 1
-gcc-aarch64-unknown-linux-gnu> make[2]: *** [../../../gcc-13.1.0/libgcc/shared-object.mk:14: floatundibf.o] Error 1
-gcc-aarch64-unknown-linux-gnu> In file included from ../../../gcc-13.1.0/libgcc/soft-fp/floattibf.c:30:
-gcc-aarch64-unknown-linux-gnu> ../../../gcc-13.1.0/libgcc/soft-fp/brain.h:62:1: error: unable to emulate 'BF'
-gcc-aarch64-unknown-linux-gnu>    62 | typedef float BFtype __attribute__ ((mode (BF)));
-gcc-aarch64-unknown-linux-gnu>       | ^~~~~~~
-gcc-aarch64-unknown-linux-gnu> make[2]: *** [../../../gcc-13.1.0/libgcc/shared-object.mk:14: floattibf.o] Error 1
-gcc-aarch64-unknown-linux-gnu> make[2]: Leaving directory '/build/build/aarch64-unknown-linux-gnu/libgcc'
-gcc-aarch64-unknown-linux-gnu> make[1]: *** [Makefile:14026: all-target-libgcc] Error 2
-gcc-aarch64-unknown-linux-gnu> make[1]: Leaving directory '/build/build'
-gcc-aarch64-unknown-linux-gnu> make: *** [Makefile:1040: all] Error 2
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-git.dist
+- python310Packages.nbdime
+- python310Packages.nbdime.dist
+- python311Packages.jupyterlab-git
+- python311Packages.jupyterlab-git.dist
+- python311Packages.nbdime
+- python311Packages.nbdime.dist
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228488
+base-commit: 2ed6b1b9f99a42539e3d9cba028cdbbbdfdbea83
