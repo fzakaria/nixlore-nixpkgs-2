@@ -1,34 +1,31 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] kbd: split headers to "dev" output
-Date: Thu, 27 Apr 2023 08:21:18 +0000
-Message-ID: <228476.patch.8604beb4191e@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] fluidsynth: move headers out to "dev" output, mans to "man"
+Date: Thu, 27 Apr 2023 08:21:19 +0000
+Message-ID: <228476.patch.22e6b372f22b@nixpkgs.nixlore.dev>
 In-Reply-To: <228476@nixpkgs.nixlore.dev>
 References: <228476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228476/commits/8604beb4191e31120bb9a4099703995815f9d83d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228476/commits/22e6b372f22b3271663e75ae43cd020bcede24cf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally installation of keyboard tools should not pull in headers
-of pkg-config development files. It's not a big change in closure size
-for thins specific package but changes like this do add up.
 ---
- pkgs/os-specific/linux/kbd/default.nix | 2 ++
+ pkgs/applications/audio/fluidsynth/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kbd/default.nix b/pkgs/os-specific/linux/kbd/default.nix
-index c58a1b8db07e..f4290352c93d 100644
---- a/pkgs/os-specific/linux/kbd/default.nix
-+++ b/pkgs/os-specific/linux/kbd/default.nix
-@@ -23,6 +23,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-zN9FI4emOAlz0pJzY+nLuTn6IGiRWm+Tf/nSRSICRoM=";
+diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
+index df42258700ca..a972cbf6f053 100644
+--- a/pkgs/applications/audio/fluidsynth/default.nix
++++ b/pkgs/applications/audio/fluidsynth/default.nix
+@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
+     sha256 = "05lr9f0q4x1kvgfa3xrfmagpwvijv9m1s316aa9figqlkcc5vv4k";
    };
  
-+  outputs = [ "out" "dev" ];
++  outputs = [ "out" "dev" "man" ];
 +
-   configureFlags = [
-     "--enable-optional-progs"
-     "--enable-libkeymap"
+   nativeBuildInputs = [ buildPackages.stdenv.cc pkg-config cmake ];
+ 
+   buildInputs = [ glib libsndfile libjack2 ]
