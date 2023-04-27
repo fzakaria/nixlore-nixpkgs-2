@@ -1,28 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lib/systems: add UEFI systems for i686, aarch64, x86_64 as examples
-Date: Thu, 27 Apr 2023 10:10:01 +0000
-Message-ID: <226145.rc1178935320@nixpkgs.nixlore.dev>
-In-Reply-To: <226145.patch.619a58beb54e@nixpkgs.nixlore.dev>
-References: <226145@nixpkgs.nixlore.dev> <226145.patch.619a58beb54e@nixpkgs.nixlore.dev>
+Subject: Re: UEFI targets in nixpkgs infrastructure
+Date: Thu, 27 Apr 2023 10:11:06 +0000
+Message-ID: <226291.c1525365316@nixpkgs.nixlore.dev>
+In-Reply-To: <226291@nixpkgs.nixlore.dev>
+References: <226291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226145#discussion_r1178935320
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226291#issuecomment-1525365316
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-> @@ -329,6 +329,16 @@ rec {
-> [...]
-> +      assertions = [
-> +        { assertion = platform: platform.isWindows || platform.isUefi;
-> +          message = ''
-> +            The "COFF" object file format is for Windows or UEFI targets.
-> +          '';
-> +        }
-> +      ];
-> +    };
+> > Please look at the latest approach in #228374
+> 
+> Your comment over there said "read this first" (pointing at this issue), so I did.
+> 
+> I'll copy over my comments.
 
-```suggestion
-```
+Apologies, as it's very recent, we didn't update everything yet.
+
+Though we still don't want GNU-EFI as a solution (but I'm on mobile so I won't expand right now) AFAIK.
