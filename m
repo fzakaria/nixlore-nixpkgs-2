@@ -1,40 +1,46 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "Luke Gorrie" <luke@nuddy.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lisp-modules.kons-9: init from trunk
-Date: Thu, 27 Apr 2023 06:52:08 +0000
-Message-ID: <228464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lisp-modules.kons-9: init from trunk
+Date: Thu, 27 Apr 2023 06:52:09 +0000
+Message-ID: <228464.patch.ae269eca3a6e@nixpkgs.nixlore.dev>
+In-Reply-To: <228464@nixpkgs.nixlore.dev>
+References: <228464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228464/commits/ae269eca3a6e0203ae3480c4d73fb19392a4fc88
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Package the [kons-9](https://github.com/kaveh808/kons-9) 3D IDE as a Lisp package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228464
-base-commit: ee82caae5cd4334d407c91e4e569e097f3210f19
+ pkgs/development/lisp-modules/packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
+index fdb4e0995aee..a2f8a20d3c01 100644
+--- a/pkgs/development/lisp-modules/packages.nix
++++ b/pkgs/development/lisp-modules/packages.nix
+@@ -591,6 +591,23 @@ let
+     lispLibs = with super; [ clim mcclim mcclim-layouts ];
+   };
+ 
++  kons-9 = build-asdf-system rec {
++    pname = "kons-9";
++    version = "trunk";
++    src = pkgs.fetchFromGitHub {
++      owner = "kaveh808";
++      repo = "kons-9";
++      rev = "95ad44fac0566f445c4b7bd040339dcff75ee992";
++      sha256 = "19rl7372j9f1cv2kl55r8vyf4dhcz4way4hkjgysbxzrb1psp17n";
++    };
++    systems = [ "kons-9" "kons-9/testsuite" ];
++    lispLibs = with super; [
++      closer-mop trivial-main-thread trivial-backtrace cffi cl-opengl cl-glu
++      cl-glfw3 cl-paths-ttf zpb-ttf cl-vectors origin clobber
++      org_dot_melusina_dot_confidence
++    ];
++  };
++
+   });
+ 
+ in packages
