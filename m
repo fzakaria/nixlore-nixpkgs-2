@@ -1,48 +1,20 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd randomly starting oneshot timer services when activating
-Date: Thu, 27 Apr 2023 13:41:49 +0000
-Message-ID: <228528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] nixos/grafana-image-renderer: fix setting name
+Date: Thu, 27 Apr 2023 13:44:04 +0000
+Message-ID: <228529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228528
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228529
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Bot-based backport to `release-22.11`, triggered by a label in #224369.
 
-So... this is an odd bug, to say the least.
-
-When activating a configuration, systemd will start a oneshot service that has `startAt` set:
-
-```nix
-systemd.services.x = {
-  serviceConfig = {
-    Type = "oneshot";
-    ExecStart = "...";
-  };
-
-  startAt = "daily";
-};
-```
-
-Notably, the service is not changed in the configuration where it's started, as it's not switch-to-configuration doing the change (if it was, it'd log it). Additionally, it's the *service* being started, the timer isn't triggering it at all according to `systemctl status x.timer`.
-
-systemd's debug logs only show the service being started, and nothing else of value with regards to *why*.
-
-This has happened across systemd versions, and I first noticed it back in August of last year.
-
-@dasJ has noticed the same thing, but is also very unsure as to why this is happening.
-
-I'm opening this issue to signal that this is a thing, and will hopefully find more information at some point. Any help is appreciated.
-
-### Steps to reproduce
-
-1. Make a oneshot service with `startAt`
-2. Switch configurations a bunch
-
-cc @NixOS/systemd
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/228528
+GitHub: https://github.com/NixOS/nixpkgs/pull/228529
+base-commit: d788b37b918f7147a9f5aa56d286b59a736bb471
