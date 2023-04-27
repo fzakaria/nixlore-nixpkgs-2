@@ -1,31 +1,17 @@
-From: "Even Brenden" <evenbrenden@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: Update evenbrenden email
-Date: Thu, 27 Apr 2023 10:55:41 +0000
-Message-ID: <228503.patch.708890261178@nixpkgs.nixlore.dev>
-In-Reply-To: <228503@nixpkgs.nixlore.dev>
-References: <228503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] UEFI cross: don't overthink it
+Date: Thu, 27 Apr 2023 10:57:45 +0000
+Message-ID: <228374.c1525476178@nixpkgs.nixlore.dev>
+In-Reply-To: <228374@nixpkgs.nixlore.dev>
+References: <228374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228503/commits/708890261178939288ed57ebda3f2a2dd03393ff
-X-GitHub-Login: evenbrenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228374#issuecomment-1525476178
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Are you sure that UEFI's calling convention is exactly identical to Windows'? On [ARM it is definitely totally different](https://wiki.osdev.org/UEFI#Calling_Conventions).
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d24939f27b37..f6fe80e2f422 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4859,7 +4859,7 @@
-     name = "Eric Evenchick";
-   };
-   evenbrenden = {
--    email = "evenbrenden@gmail.com";
-+    email = "packages@anythingexternal.com";
-     github = "evenbrenden";
-     githubId = 2512008;
-     name = "Even Brenden";
+I know that [Rust just tells LLVM it's compiling for Windows](https://github.com/rust-lang/rust/pull/56769/files#r241916113), so I was working based on that.  Do you think they're wrong to do that?
