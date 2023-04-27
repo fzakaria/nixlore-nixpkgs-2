@@ -1,47 +1,40 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.timescaledb: 2.10.2 -> 2.10.3
-Date: Thu, 27 Apr 2023 14:34:41 +0000
-Message-ID: <228540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.timescaledb: 2.10.2 -> 2.10.3
+Date: Thu, 27 Apr 2023 14:34:42 +0000
+Message-ID: <228540.patch.93fdc3d5eba2@nixpkgs.nixlore.dev>
+In-Reply-To: <228540@nixpkgs.nixlore.dev>
+References: <228540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228540/commits/93fdc3d5eba25a83889801f365b4f04bbf1a5efb
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/timescale/timescaledb/releases/tag/2.10.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-```
-4 packages failed to build:
-postgresql11JitPackages.timescaledb postgresql11JitPackages.timescaledb-apache postgresql11Packages.timescaledb postgresql11Packages.timescaledb-apache
-
-16 packages built:
-postgresql12JitPackages.timescaledb postgresql12JitPackages.timescaledb-apache postgresql12Packages.timescaledb postgresql12Packages.timescaledb-apache postgresql13JitPackages.timescaledb postgresql13JitPackages.timescaledb-apache postgresql13Packages.timescaledb postgresql13Packages.timescaledb-apache postgresqlJitPackages.timescaledb postgresqlJitPackages.timescaledb-apache postgresql14Packages.timescaledb postgresql14Packages.timescaledb-apache postgresql15JitPackages.timescaledb postgresql15JitPackages.timescaledb-apache postgresql15Packages.timescaledb postgresql15Packages.timescaledb-apache
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228540
-base-commit: f602fe84197a455c44373b5d0fcf6eb18c1c353f
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+index 40387e48a33c..1422fb3f90c2 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+@@ -13,7 +13,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
+-  version = "2.10.2";
++  version = "2.10.3";
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ postgresql openssl libkrb5 ];
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     owner = "timescale";
+     repo = "timescaledb";
+     rev = version;
+-    sha256 = "sha256-CUmSIeIPmUONZYCI0AlXng/1Vhq6t1RC6gvgIYa5A9k=";
++    sha256 = "sha256-gI5zPEg2jKQhK63E2rvPd6laF3dmP52oHg/UMitHifk=";
+   };
+ 
+   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" "-DTAP_CHECKS=OFF" ]
