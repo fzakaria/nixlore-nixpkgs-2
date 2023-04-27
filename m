@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/maddy: Add tls option
-Date: Thu, 27 Apr 2023 10:40:10 +0000
-Message-ID: <227401.c1525439117@nixpkgs.nixlore.dev>
-In-Reply-To: <227401@nixpkgs.nixlore.dev>
-References: <227401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aiac: init at 2.2.0
+Date: Thu, 27 Apr 2023 11:39:21 +0000
+Message-ID: <227228.c1525541398@nixpkgs.nixlore.dev>
+In-Reply-To: <227228@nixpkgs.nixlore.dev>
+References: <227228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227401#issuecomment-1525439117
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227228#issuecomment-1525541398
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @e1mo for reviewing. Integrated the changes :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2144
