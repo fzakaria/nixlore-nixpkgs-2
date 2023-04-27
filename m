@@ -1,22 +1,27 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive: unpack and expose useful tlpkg/ content; run postaction scripts
-Date: Thu, 27 Apr 2023 11:34:46 +0000
-Message-ID: <227803.rc1179019729@nixpkgs.nixlore.dev>
-In-Reply-To: <227803.rc1178530176@nixpkgs.nixlore.dev>
-References: <227803@nixpkgs.nixlore.dev> <227803.rc1178530176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lldap: init at 0.4.3; nixos/lldap: init; nixosTests.lldap: init
+Date: Thu, 27 Apr 2023 12:09:55 +0000
+Message-ID: <227916.rc1179055525@nixpkgs.nixlore.dev>
+In-Reply-To: <227916.patch.5eb2e64d80c6@nixpkgs.nixlore.dev>
+References: <227916@nixpkgs.nixlore.dev> <227916.patch.5eb2e64d80c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227803#discussion_r1179019729
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227916#discussion_r1179055525
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-> @@ -195,7 +209,6 @@ in (buildEnv {
->        rm "$link"
->        makeWrapper "$target" "$link" \
->          --prefix PATH : "${gnused}/bin:${gnugrep}/bin:${coreutils}/bin:$out/bin:${perl}/bin" \
-> -        --prefix PERL5LIB : "$PERL5LIB" \
+> diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    repo = "lldap";
+> +    rev = "v${version}";
+> +    hash = "sha256-FAUTykFh2eGVpx6LrCjV9xWbBPH8pCgAJv3vOXFMFZ4=";
+> +  };
+> +
+> +  # `Cargo.lock` has git dependencies, meaning can't use `cargoHash`
+> +  cargoLock = {
+> +    # 0.4.3 has been tagged before the actual Cargo.lock bump, resulting in an inconsitent lock file.
 
-Now `fmtutil` is wrapped properly and should work in all cases (unless you export a `TEXMFCNF` that points at an incompatible install, but would break a native TeX Live too).
+Did you raise this issue upstream already? This seems like it wouldn't affect only us?
