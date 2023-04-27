@@ -1,32 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotools: don't build getgo
-Date: Thu, 27 Apr 2023 16:38:01 +0000
-Message-ID: <226865.r1404473654@nixpkgs.nixlore.dev>
-In-Reply-To: <226865@nixpkgs.nixlore.dev>
-References: <226865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Emacs deps info
+Date: Thu, 27 Apr 2023 17:06:16 +0000
+Message-ID: <226870.c1526045335@nixpkgs.nixlore.dev>
+In-Reply-To: <226870@nixpkgs.nixlore.dev>
+References: <226870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226865#pullrequestreview-1404473654
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226870#issuecomment-1526045335
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+You're welcome.
 
-I don't quite get, why that binary has to be nuked from `gotools` instead of resolving this issue differently.
-
-Especially, because `snowflake` and `gotools` aren't the only packages having a binary named `server` in their path.
-The collision applies to:
-
-- `gotify-server`
-- `gotools`
-- `haskellPackages.servant-multipart-client`
-- `pykms`
-- `snowflake`
-
-> `# getgo is an experimental go installer which adds generic named server and client binaries to $out/bin`
-
-There is no binary named `client` in `gotools`.
-
-Only `pykms` and `snowflake` do.
+Since current implementation works well for us, I prefer to close this PR.
