@@ -1,23 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: use buildFHSUserEnvBubblewrap
-Date: Wed, 26 Apr 2023 21:27:00 +0000
-Message-ID: <187344.rc1178415606@nixpkgs.nixlore.dev>
-In-Reply-To: <187344.rc1178355091@nixpkgs.nixlore.dev>
-References: <187344@nixpkgs.nixlore.dev> <187344.rc1178355091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Launch GameScope/Steam session from Display Manager
+Date: Thu, 27 Apr 2023 01:02:59 +0000
+Message-ID: <187507.rc1178526893@nixpkgs.nixlore.dev>
+In-Reply-To: <187507.rc1100131776@nixpkgs.nixlore.dev>
+References: <187507@nixpkgs.nixlore.dev> <187507.rc1100131776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187344#discussion_r1178415606
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187507#discussion_r1178526893
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9817,9 +9817,8 @@ with pkgs;
->    inherit (callPackage ../servers/plik { })
->      plik plikd;
->  
-> -  plex = callPackage ../servers/plex {
-> -    buildFHSUserEnv = buildFHSUserEnvBubblewrap;
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -4,18 +4,44 @@ with lib;
+> [...]
+> +    }
+> +  );
+> +
+> +  gamescopeSessionFile = (pkgs.writeTextDir "share/wayland-sessions/steam.desktop" ''
+> +    [Desktop Entry]
+> +    Name=Steam
+> +    Comment=A digital distribution platform
+> +    Exec=${pkgs.writeShellScript "steam-gamescope" ''
 
-@winterqt I think this was the result of rebasing on top #132963
+I added this in the latest rebase.
