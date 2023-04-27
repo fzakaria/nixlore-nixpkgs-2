@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana-image-renderer: 3.6.4 -> 3.7.0
-Date: Thu, 27 Apr 2023 13:49:34 +0000
-Message-ID: <228104.r1404101184@nixpkgs.nixlore.dev>
-In-Reply-To: <228104@nixpkgs.nixlore.dev>
-References: <228104@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gnucash_4.12_=E2=86=92_4.14_(or_5.0)?=
+Date: Thu, 27 Apr 2023 13:55:05 +0000
+Message-ID: <228513.c1525740086@nixpkgs.nixlore.dev>
+In-Reply-To: <228513@nixpkgs.nixlore.dev>
+References: <228513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228104#pullrequestreview-1404101184
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228513#issuecomment-1525740086
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+I tried packaging both 4.14 and 5.0
+- [4.14](https://github.com/NixOS/nixpkgs/compare/master...nevivurn:nixpkgs:update-gnucash-4.14)
+- [5.0](https://github.com/NixOS/nixpkgs/compare/master...nevivurn:nixpkgs:update-gnucash-5.0)
