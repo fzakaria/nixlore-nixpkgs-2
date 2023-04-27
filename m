@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdiff3: 1.10.0 -> 1.10.1
-Date: Thu, 27 Apr 2023 10:00:49 +0000
-Message-ID: <228494.patch.5810bab503be@nixpkgs.nixlore.dev>
-In-Reply-To: <228494@nixpkgs.nixlore.dev>
-References: <228494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Linux kernel updates 2023-04-26
+Date: Thu, 27 Apr 2023 10:02:58 +0000
+Message-ID: <228354.merged.1682589778@nixpkgs.nixlore.dev>
+In-Reply-To: <228354@nixpkgs.nixlore.dev>
+References: <228354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228494/commits/5810bab503be88e17fe3f82f15bdf9e135ca5249
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228354
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/kdiff3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/text/kdiff3/default.nix b/pkgs/tools/text/kdiff3/default.nix
-index b5100570648f..7877d7d8d3d2 100644
---- a/pkgs/tools/text/kdiff3/default.nix
-+++ b/pkgs/tools/text/kdiff3/default.nix
-@@ -14,11 +14,11 @@
- 
- mkDerivation rec {
-   pname = "kdiff3";
--  version = "1.10.0";
-+  version = "1.10.1";
- 
-   src = fetchurl {
-     url = "https://download.kde.org/stable/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-s/l+Gz6BF1VKeljVj48PaT/wMKQrvLcwj7RPhZWM1Ss=";
-+    sha256 = "sha256-IFQ0kw9nU2wgUZFir33fQ1hG4qGhJdegmG9M4n+bM8g=";
-   };
- 
-   buildInputs = [ boost ];
+Merged into master as cdc30af3f6ae575a50e89d19c3190557c026fecf.
