@@ -1,40 +1,38 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <lhongxu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.deepin-camera: 1.4.8 -> 1.4.11
-Date: Thu, 27 Apr 2023 05:14:40 +0000
-Message-ID: <228457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.deepin-camera: 1.4.8 -> 1.4.11
+Date: Thu, 27 Apr 2023 05:14:41 +0000
+Message-ID: <228457.patch.31a5328b2eb6@nixpkgs.nixlore.dev>
+In-Reply-To: <228457@nixpkgs.nixlore.dev>
+References: <228457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228457/commits/31a5328b2eb6275f2285501f011b8a2b310921aa
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/linuxdeepin/deepin-camera/compare/1.4.9...1.4.11
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228457
-base-commit: 8e5047b1f6413669195c6623645173845e1d6bef
+ pkgs/desktops/deepin/apps/deepin-camera/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/deepin/apps/deepin-camera/default.nix b/pkgs/desktops/deepin/apps/deepin-camera/default.nix
+index 4e28ff9a20b1..a80381f041d1 100644
+--- a/pkgs/desktops/deepin/apps/deepin-camera/default.nix
++++ b/pkgs/desktops/deepin/apps/deepin-camera/default.nix
+@@ -22,13 +22,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "deepin-camera";
+-  version = "1.4.8";
++  version = "1.4.11";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-p2RCetx1lgLonXZaC3umE+nDgZnp64o3iR2MgQhbisM=";
++    sha256 = "sha256-GQQFwlJNfdsi0GvDRMIorUnlbXrgbYl9H9aBedOm+ZQ=";
+   };
+ 
+   # QLibrary and dlopen work with LD_LIBRARY_PATH
