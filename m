@@ -1,15 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "thistechguy" <thistechguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aliyun-python-sdk-config: 2.2.7 -> 2.2.8
-Date: Thu, 27 Apr 2023 01:44:59 +0000
-Message-ID: <228397.merged.1682559899@nixpkgs.nixlore.dev>
-In-Reply-To: <228397@nixpkgs.nixlore.dev>
-References: <228397@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_tailscale_1.38.4_=E2=86=92_1.40.0?=
+Date: Thu, 27 Apr 2023 01:59:28 +0000
+Message-ID: <228435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228397
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228435
+X-GitHub-Login: thistechguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31b3ea068d7f0a5ed5bca8342c988c4a35f797d1.
+- Package name: tailscale
+- Latest released version: 1.40.0
+  https://tailscale.com/changelog/
+
+- Current version on the unstable channel: 1.38.4
+- Current version on the stable/release channel: 1.38.4
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@danderson
+@martinbaillie
+@twitchyliquid64
+@06kellyjac
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228435
