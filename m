@@ -1,48 +1,42 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nbdime: 3.1.1 -> 3.2.0, unmark broken
-Date: Thu, 27 Apr 2023 09:23:43 +0000
-Message-ID: <228488.patch.f3db2f8c81e0@nixpkgs.nixlore.dev>
-In-Reply-To: <228488@nixpkgs.nixlore.dev>
-References: <228488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] datadog-integrations-core: add missing modules and dependencies
+Date: Thu, 27 Apr 2023 09:30:43 +0000
+Message-ID: <228489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228488/commits/f3db2f8c81e08737eef11aa1636f3e8349b5c934
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228489
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jupyter/nbdime/compare/3.1.1...3.2.0
----
- pkgs/development/python-modules/nbdime/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/nbdime/default.nix b/pkgs/development/python-modules/nbdime/default.nix
-index 1b8fe804a47c..66621b126cd5 100644
---- a/pkgs/development/python-modules/nbdime/default.nix
-+++ b/pkgs/development/python-modules/nbdime/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "nbdime";
--  version = "3.1.1";
-+  version = "3.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Z3ZzIOlxN09wGhdapZq9OlVHIwOdOfrpCOctFjMNZIs=";
-+    hash = "sha256-5Q0aDPZy4CNW4Q5tPQrqjoYSpTSubhub/VmsO2DEBes=";
-   };
- 
-   nativeBuildInputs = [
-@@ -92,7 +92,5 @@ buildPythonPackage rec {
-     description = "Tools for diffing and merging of Jupyter notebooks.";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ tbenst ];
--    # https://github.com/jupyter/nbdime/issues/645
--    broken = lib.versionAtLeast jupyter-server.version "2";
-   };
- }
+This PR fixes the builds of the Datadog core integrations (part of #222932).
+
+Datadog has switched over to pyproject, so their setuptools config is likely not getting much attention. We're patching setuptools to actually build the `base` and `checks` modules that are required for the integrations to be loaded. We should switch to `pyproject` in the long-term (see https://github.com/NixOS/nixpkgs/issues/222932#issuecomment-1525207268).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228489
+base-commit: 2ed6b1b9f99a42539e3d9cba028cdbbbdfdbea83
