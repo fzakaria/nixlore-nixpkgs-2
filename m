@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloop: rewrite to build native image instead of downloading
-Date: Mon, 24 Apr 2023 19:36:56 +0000
-Message-ID: <203844.closed.1682365016@nixpkgs.nixlore.dev>
-In-Reply-To: <203844@nixpkgs.nixlore.dev>
-References: <203844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lua: change phase of luarocks-move-data hook
+Date: Thu, 27 Apr 2023 20:23:54 +0000
+Message-ID: <203666.c1526375624@nixpkgs.nixlore.dev>
+In-Reply-To: <203666@nixpkgs.nixlore.dev>
+References: <203666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203844
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203666#issuecomment-1526375624
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+sry for delay
