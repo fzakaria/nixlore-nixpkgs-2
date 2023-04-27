@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitter-color-emoji: 14.0.2 -> 14.1.2
-Date: Thu, 27 Apr 2023 11:11:30 +0000
-Message-ID: <223824.merged.1682593890@nixpkgs.nixlore.dev>
-In-Reply-To: <223824@nixpkgs.nixlore.dev>
-References: <223824@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=A6=A6_NixOS_23.05_=E2=80=94_Release_Schedule?=
+Date: Thu, 27 Apr 2023 13:22:48 +0000
+Message-ID: <223562.c1525689387@nixpkgs.nixlore.dev>
+In-Reply-To: <223562@nixpkgs.nixlore.dev>
+References: <223562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223824
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223562#issuecomment-1525689387
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2629e051523b23917d0150fabf6ef51be0ed420.
+May I ask once again for a public iCal or Google-Calender or similar where the schedules milestones will be available? This should be reused for each release, such that after following the calender once, I should see the milestones for all events in my main calendar.
+
+This are important milestones, that shouldn't be hidden in some always changing GH issue.
+
+This issue or a post at the discourse (which I miss as well, this time and the last) are a nice addition to the calendar, though shouldn't be the primary means of publication (in my opinion).
