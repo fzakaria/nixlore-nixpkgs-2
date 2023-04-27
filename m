@@ -1,34 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2023-04-27
-Date: Thu, 27 Apr 2023 08:21:11 +0000
-Message-ID: <228476@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] neovim-unwrapped: add debug output
+Date: Thu, 27 Apr 2023 08:21:12 +0000
+Message-ID: <228476.patch.804dc945940b@nixpkgs.nixlore.dev>
+In-Reply-To: <228476@nixpkgs.nixlore.dev>
+References: <228476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228476/commits/804dc945940ba1bb75994f49d6cd6397b94eb596
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to [23.05 schedule](https://github.com/NixOS/nixpkgs/issues/223562), this this iteration _can't_ contain breaking changes to [Release Critical Packages](https://nixos.github.io/release-wiki/Release-Critical-Packages.html).
-
-##### Helpful links
-
-- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/226795
-- - - 
-##### Mass breakages
-(will be edited based on progress)
-- [x] `mesa`  https://gitlab.freedesktop.org/mesa/mesa/-/issues/8827
-  307c3bdd0f95
-
+would have been valuable for https://github.com/NixOS/nixpkgs/issues/218939
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228476
-base-commit: b87aa622984386d68666ad966270e37a1df8c4c1
+ pkgs/applications/editors/neovim/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index 83d6796e6847..4bf2c9005550 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -132,6 +132,8 @@ in
+       export VIMRUNTIME=$PWD/runtime
+     '';
+ 
++    separateDebugInfo = true;
++
+     meta = with lib; {
+       description = "Vim text editor fork focused on extensibility and agility";
+       longDescription = ''
