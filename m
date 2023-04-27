@@ -1,16 +1,29 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slskd: init at 0.17.5
-Date: Thu, 27 Apr 2023 14:41:48 +0000
-Message-ID: <227059.c1525822371@nixpkgs.nixlore.dev>
-In-Reply-To: <227059@nixpkgs.nixlore.dev>
-References: <227059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass-embedded: init at 1.62.1
+Date: Thu, 27 Apr 2023 14:57:22 +0000
+Message-ID: <227286.rc1179292788@nixpkgs.nixlore.dev>
+In-Reply-To: <227286.patch.b7b2b2ad28d1@nixpkgs.nixlore.dev>
+References: <227286@nixpkgs.nixlore.dev> <227286.patch.b7b2b2ad28d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227059#issuecomment-1525822371
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227286#discussion_r1179292788
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turlando, do you want to be maintainer of this package as well? I would appreciate it, if you feel like it!
-You must first add yourself to the [maintainer list](https://github.com/nixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix). If you give me the relevant information, I can add it in the PR.
+> diff --git a/pkgs/misc/dart-sass-embedded/default.nix b/pkgs/misc/dart-sass-embedded/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "dart-sass-embedded";
+> +  version = "1.62.1";
+> +
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +
+> +  nativeBuildInputs = [ ] ++ lib.optional stdenvNoCC.hostPlatform.isLinux autoPatchelfHook;
+
+```suggestion
+  nativeBuildInputs = lib.optional stdenvNoCC.hostPlatform.isLinux autoPatchelfHook;
+```
