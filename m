@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] libgcrypt: 1.10.1 -> 1.10.2
-Date: Thu, 27 Apr 2023 08:21:34 +0000
-Message-ID: <228476.patch.0f4f1a6f9724@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] tpm2-tss: split headers to "dev" output (and "man" while at it)
+Date: Thu, 27 Apr 2023 08:21:35 +0000
+Message-ID: <228476.patch.5db6008a2d1d@nixpkgs.nixlore.dev>
 In-Reply-To: <228476@nixpkgs.nixlore.dev>
 References: <228476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228476/commits/0f4f1a6f9724a3399fab01c4a93d831016c73bb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228476/commits/5db6008a2d1d00db7596c64e3b6293e5f0bb6281
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libgcrypt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/tpm2-tss/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
-index 56594620963c..8c26651a9218 100644
---- a/pkgs/development/libraries/libgcrypt/default.nix
-+++ b/pkgs/development/libraries/libgcrypt/default.nix
-@@ -15,11 +15,11 @@ assert enableCapabilities -> stdenv.isLinux;
- 
- stdenv.mkDerivation rec {
-   pname = "libgcrypt";
--  version = "1.10.1";
-+  version = "1.10.2";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/libgcrypt/${pname}-${version}.tar.bz2";
--    hash = "sha256-7xSuVGsAhM2EJZ9hpV4Ho4w7U6/A9Ua//O8vAbr/6d4=";
-+    hash = "sha256-O5wCoAS2jCVq3ZlwHeALODrMzPNxd+DWxYKJZkzODAM=";
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+index 61cd2e0b489b..ec17a2d515a0 100644
+--- a/pkgs/development/libraries/tpm2-tss/default.nix
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1jijxnvjcsgz5yw4i9fj7ycdnnz90r3l0zicpwinswrw47ac3yy5";
    };
  
-   outputs = [ "out" "dev" "info" ];
++  outputs = [ "out" "man" "dev" ];
++
+   nativeBuildInputs = [
+     autoreconfHook autoconf-archive pkg-config doxygen perl
+     shadow
