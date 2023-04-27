@@ -1,31 +1,32 @@
-From: "BKSalman" <BKSalman@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ytdlp-gui: init at 0.2.5
-Date: Thu, 27 Apr 2023 11:00:09 +0000
-Message-ID: <224140.rc1178986279@nixpkgs.nixlore.dev>
-In-Reply-To: <224140.rc1176892087@nixpkgs.nixlore.dev>
-References: <224140@nixpkgs.nixlore.dev> <224140.rc1176892087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghcWithPackages: fix dylib path issues of the boot libraries for GHC 9.6.
+Date: Thu, 27 Apr 2023 12:33:18 +0000
+Message-ID: <224542.c1525618124@nixpkgs.nixlore.dev>
+In-Reply-To: <224542@nixpkgs.nixlore.dev>
+References: <224542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224140#discussion_r1178986279
-X-GitHub-Login: BKSalman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224542#issuecomment-1525618124
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ytdlp-gui/default.nix b/pkgs/applications/misc/ytdlp-gui/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    done
-> +    install -Dm644 "$src/data/applications/ytdlp-gui.desktop" -t "$out/share/applications/"
-> +  '';
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/ytdlp-gui \
-> +      --prefix PATH : ${lib.makeBinPath [ pkgs.gnome.zenity pkgs.libsForQt5.kdialog]}\
-> +      --suffix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath buildInputs}
+What is the output of the following patch applied?
 
-> Please take a look at the repo for examples
-
-I've looked at [this](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/backup/ludusavi/default.nix) (it uses "Iced" the same GUI library I'm using, but it's using a different renderer), but it doesn't work, even after adding `vulkan-loader`, and  `vulkan-headers`, probably because `Vulkan` isn't being loaded or something like that, do you have a solution for that?
-
-also, could you please explain the benefit of using `patchelf` over `wrapProgram`?
+```diff
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index 34eb2b71d75..eef7a060bae 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -136,7 +136,8 @@ symlinkJoin {
+     # Clean up the old links that may have been (transitively) included by
+     # symlinkJoin:
+     rm -f $dynamicLinksDir/*
+-    for d in $(grep -Poz "dynamic-library-dirs:\s*\K .+\n" $packageConfDir/*|awk '{print $2}'|sort -u); do
++    # Starting with GHC 9.6 (due to hadrian?) dynamic-library-dirs for boot libraries uses the ''${pkgroot} variable.
++    for d in $(grep -Poz "dynamic-library-dirs:\s*\K .+\n" $packageConfDir/*|awk '{print $2}'|sort -u| tee /dev/stderr | sed -e 's|''${pkgroot}|'"${libDir}|"); do
+       ln -s $d/*.dylib $dynamicLinksDir
+     done
+     for f in $packageConfDir/*.conf; do
+```
