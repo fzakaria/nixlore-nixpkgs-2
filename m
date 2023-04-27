@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amberol: 0.10.0 -> 0.10.1
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-22.11]_signal-desktop:_6.15.0_->_?= =?utf-8?q?6.16.0;_signal-desktop-beta:_6.16.0-beta.1_=E2=80=A6?=
 Date: Thu, 27 Apr 2023 02:12:38 +0000
-Message-ID: <228303.r1403071241@nixpkgs.nixlore.dev>
-In-Reply-To: <228303@nixpkgs.nixlore.dev>
-References: <228303@nixpkgs.nixlore.dev>
+Message-ID: <228436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228303#pullrequestreview-1403071241
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228436
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #228257.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228436
+base-commit: 15b75800dce80225b44f067c9012b09de37dfad2
