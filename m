@@ -1,38 +1,26 @@
 From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: VM fails to boot correctly with additional drives via virtualisation.qemu.drives
-Date: Thu, 27 Apr 2023 12:29:25 +0000
-Message-ID: <228355.c1525613005@nixpkgs.nixlore.dev>
+Date: Thu, 27 Apr 2023 12:32:16 +0000
+Message-ID: <228355.c1525616741@nixpkgs.nixlore.dev>
 In-Reply-To: <228355@nixpkgs.nixlore.dev>
 References: <228355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228355#issuecomment-1525613005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228355#issuecomment-1525616741
 X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you check that `/mnt-root/nix/store/vs51yw4s7xmsqxivap64ry2yfzjhdxji-systemd-253.2/lib/systemd/system-generators/systemd-integritysetup-generator` references (or is) a binary for the correct architecture? `file`, etc. (or even better: try to run the binaries yourself).
-
-The file looks right.
+As an extra data point if I set `mountHostNixStore = false;` (introduced by you recently in https://github.com/NixOS/nixpkgs/commit/0df5257b8217dcbd43b195cc25e9fbc309017487), then there is no store in the image and it fails to boot. Probably this is expected(?).
 
 ```
-/nix/store/vjn0b3lxayixaz41vwvn76dl5f83p1x5-systemd-253.3/lib/systemd/system-generators/systemd-cryptsetup-generator:
-ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /nix/store/2fcdcxfnwz1h8hvbxmggzk0c7vm1j2bn-glibc-2.37-8/lib/ld-linux-aarch64.so.1, for GNU/Linux 3.10.0, not stripped
-```
+stage 2 init script (/mnt-root//nix/store/m1hp72p0m3fmqvp1gxd7gixrp2xdrjjp-nixos-system-nose-23.05.20230426.d6b863f/init) not found
 
-> Does that mean you want to run without the host nix store? In that case, it just makes sense to have a Nix store image or have it baked into your "whole system partition" (enabled by useBootLoader = true;)
+An error occurred in stage 1 of the boot process, which must mount the
+root filesystem on `/mnt-root' and then start stage 2.  Press one
+of the following keys:
 
-Yes, I'd like to keep the store within the image (and have it survive reboots). Unfortunately, I can't build a `useBootLoader = true` image, that results in the following failure.
-
-My configuration has the `darwin.builder` image running and configured as a substituter on the macOS /etc/nix/nix.conf so that it is able to build things requiring a linux builder. Unfortunately this appears to introduce the extra constraint of requiring KVM.
-
-```
-Failed to find a machine for remote build!
-derivation: 26p70ycm60ychxj98pa358yk39fw7z45-nixos-disk-image.drv
-required (system, features): (aarch64-linux, [kvm])
-1 available machines:
-(systems, maxjobs, supportedFeatures, mandatoryFeatures)
-([aarch64-linux], 8, [], [])
-error: a 'aarch64-linux' with features {kvm} is required to build '/nix/store/26p70ycm60ychxj98pa358yk39fw7z45-nixos-disk-image.drv', but I am a 'aarch64-darwin' with features {benchmark, big-parallel, nixos-test}
+  r) to reboot immediately
+  *) to ignore the error and continue
 ```
