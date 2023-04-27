@@ -1,18 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytest-ansible: 2.2.4 -> 3.0.0
-Date: Thu, 27 Apr 2023 10:25:27 +0000
-Message-ID: <228427.c1525402951@nixpkgs.nixlore.dev>
-In-Reply-To: <228427@nixpkgs.nixlore.dev>
-References: <228427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygltf: 2.8.3 -> 2.8.7
+Date: Thu, 27 Apr 2023 10:25:28 +0000
+Message-ID: <228486.merged.1682591128@nixpkgs.nixlore.dev>
+In-Reply-To: <228486@nixpkgs.nixlore.dev>
+References: <228486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228427#issuecomment-1525402951
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228486
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```shell
-4 packages built:
-python310Packages.pytest-ansible python310Packages.pytest-ansible.dist python311Packages.pytest-ansible python311Packages.pytest-ansible.dist
-```
+Merged into master as 4f7b5eff209a72f98a381a289b01ca855c25c6b4.
