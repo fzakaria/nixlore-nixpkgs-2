@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: allow arbitrary parameters in upstream servers
-Date: Thu, 27 Apr 2023 17:26:44 +0000
-Message-ID: <224688.rc1179485426@nixpkgs.nixlore.dev>
-In-Reply-To: <224688.patch.2809915f19bd@nixpkgs.nixlore.dev>
-References: <224688@nixpkgs.nixlore.dev> <224688.patch.2809915f19bd@nixpkgs.nixlore.dev>
+Date: Thu, 27 Apr 2023 17:31:53 +0000
+Message-ID: <224688.rc1179490355@nixpkgs.nixlore.dev>
+In-Reply-To: <224688.rc1179485426@nixpkgs.nixlore.dev>
+References: <224688@nixpkgs.nixlore.dev> <224688.rc1179485426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224688#discussion_r1179485426
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224688#discussion_r1179490355
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        server ${name} ${optionalString server.backup "backup"};
 > +        server ${name} ${optionalString server.backup "backup"} ${optionalString (server.extraOptions != []) "${concatStringsSep " " server.extraOptions}"};
 
-Shouldn't we migrate server.back to this option?
+It can be done. I wanted to do PR with minimal changes, so as not to break existing configurations.
