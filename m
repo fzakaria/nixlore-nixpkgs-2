@@ -1,17 +1,29 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "genofire" <genofire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cve-bin-tool: 3.1.2 -> 3.2
-Date: Tue, 25 Apr 2023 06:46:51 +0000
-Message-ID: <210230.c1521237952@nixpkgs.nixlore.dev>
-In-Reply-To: <210230@nixpkgs.nixlore.dev>
-References: <210230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fluffychat: 1.2.0 -> 1.8.0
+Date: Thu, 27 Apr 2023 00:33:15 +0000
+Message-ID: <210287.rc1178515295@nixpkgs.nixlore.dev>
+In-Reply-To: <210287.patch.9553b8ddf4e1@nixpkgs.nixlore.dev>
+References: <210287@nixpkgs.nixlore.dev> <210287.patch.9553b8ddf4e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210230#issuecomment-1521237952
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210287#discussion_r1178515295
+X-GitHub-Login: genofire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The upstream fix might still take a while. Should we consider pinning `packaging`?
+> diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+> @@ -1,22 +1,28 @@
+> [...]
+>  , makeDesktopItem
+>  }:
+>  
+> -flutter2.mkFlutterApp rec {
+> +flutter.mkFlutterApp rec {
+>    pname = "fluffychat";
+> -  version = "1.2.0";
+> +  version = "1.8.0";
 
-I personally don't have a problem waiting for upstream, but if you have a need for the update then I'm happy to take a patch that pins `packaging` and undraft
+```suggestion
+  version = "1.11.1";
+```
