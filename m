@@ -1,31 +1,38 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iksemel: fix cross compilation
-Date: Thu, 27 Apr 2023 12:25:43 +0000
-Message-ID: <228515.patch.8c3bba4ee995@nixpkgs.nixlore.dev>
-In-Reply-To: <228515@nixpkgs.nixlore.dev>
-References: <228515@nixpkgs.nixlore.dev>
+Subject: Re: VM fails to boot correctly with additional drives via virtualisation.qemu.drives
+Date: Thu, 27 Apr 2023 12:29:25 +0000
+Message-ID: <228355.c1525613005@nixpkgs.nixlore.dev>
+In-Reply-To: <228355@nixpkgs.nixlore.dev>
+References: <228355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228515/commits/8c3bba4ee9950f52722f773bc423889eec05324c
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228355#issuecomment-1525613005
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Can you check that `/mnt-root/nix/store/vs51yw4s7xmsqxivap64ry2yfzjhdxji-systemd-253.2/lib/systemd/system-generators/systemd-integritysetup-generator` references (or is) a binary for the correct architecture? `file`, etc. (or even better: try to run the binaries yourself).
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 82e27448e190..4917e84521de 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31217,7 +31217,7 @@ with pkgs;
-   };
- 
-   iksemel = callPackage ../development/libraries/iksemel {
--    texinfo = texinfo6_7; # Uses @setcontentsaftertitlepage, removed in 6.8.
-+    texinfo = buildPackages.texinfo6_7; # Uses @setcontentsaftertitlepage, removed in 6.8.
-   };
- 
-   avalonia-ilspy = callPackage ../applications/misc/avalonia-ilspy { };
+The file looks right.
+
+```
+/nix/store/vjn0b3lxayixaz41vwvn76dl5f83p1x5-systemd-253.3/lib/systemd/system-generators/systemd-cryptsetup-generator:
+ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /nix/store/2fcdcxfnwz1h8hvbxmggzk0c7vm1j2bn-glibc-2.37-8/lib/ld-linux-aarch64.so.1, for GNU/Linux 3.10.0, not stripped
+```
+
+> Does that mean you want to run without the host nix store? In that case, it just makes sense to have a Nix store image or have it baked into your "whole system partition" (enabled by useBootLoader = true;)
+
+Yes, I'd like to keep the store within the image (and have it survive reboots). Unfortunately, I can't build a `useBootLoader = true` image, that results in the following failure.
+
+My configuration has the `darwin.builder` image running and configured as a substituter on the macOS /etc/nix/nix.conf so that it is able to build things requiring a linux builder. Unfortunately this appears to introduce the extra constraint of requiring KVM.
+
+```
+Failed to find a machine for remote build!
+derivation: 26p70ycm60ychxj98pa358yk39fw7z45-nixos-disk-image.drv
+required (system, features): (aarch64-linux, [kvm])
+1 available machines:
+(systems, maxjobs, supportedFeatures, mandatoryFeatures)
+([aarch64-linux], 8, [], [])
+error: a 'aarch64-linux' with features {kvm} is required to build '/nix/store/26p70ycm60ychxj98pa358yk39fw7z45-nixos-disk-image.drv', but I am a 'aarch64-darwin' with features {benchmark, big-parallel, nixos-test}
+```
