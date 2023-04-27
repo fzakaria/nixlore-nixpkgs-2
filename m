@@ -1,15 +1,15 @@
-From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SIGSEGV in digiKam 7.9.0
-Date: Thu, 27 Apr 2023 18:02:29 +0000
-Message-ID: <228380.c1526110388@nixpkgs.nixlore.dev>
-In-Reply-To: <228380@nixpkgs.nixlore.dev>
-References: <228380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fatsort: 1.6.4.625 -> 1.6.5.640
+Date: Thu, 27 Apr 2023 18:03:24 +0000
+Message-ID: <228329.merged.1682618604@nixpkgs.nixlore.dev>
+In-Reply-To: <228329@nixpkgs.nixlore.dev>
+References: <228329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228380#issuecomment-1526110388
-X-GitHub-Login: ThibaultLemaire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228329
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No crashes (neither face tags nor cli) on ba2f6a3aa27aef45d876758891dae8ad387ea68f
+Merged into master as 5ef980cd220e7a0ff29530d59a8b822c98e2ad41.
