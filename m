@@ -1,62 +1,50 @@
 From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python310Packages.argostranslate: init at 1.8.0
-Date: Thu, 27 Apr 2023 16:55:58 +0000
-Message-ID: <228563.patch.14264600c95f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python310Packages.translatehtml: init at 1.5.2
+Date: Thu, 27 Apr 2023 16:55:59 +0000
+Message-ID: <228563.patch.1f14c223acbe@nixpkgs.nixlore.dev>
 In-Reply-To: <228563@nixpkgs.nixlore.dev>
 References: <228563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228563/commits/14264600c95f39a2a5bad7040990714beb73dea6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228563/commits/1f14c223acbec52a9582676b44465bf30301c341
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/argostranslate/default.nix | 64 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/argostranslate/default.nix
+ .../python-modules/translatehtml/default.nix  | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/translatehtml/default.nix
 
-diff --git a/pkgs/development/python-modules/argostranslate/default.nix b/pkgs/development/python-modules/argostranslate/default.nix
+diff --git a/pkgs/development/python-modules/translatehtml/default.nix b/pkgs/development/python-modules/translatehtml/default.nix
 new file mode 100644
-index 000000000000..8a1cadfb8803
+index 000000000000..c99b8a44a1db
 --- /dev/null
-+++ b/pkgs/development/python-modules/argostranslate/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/translatehtml/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, pytestCheckHook
-+, ctranslate2
-+, ctranslate2-cpp
-+, sentencepiece
-+, stanza
++, argostranslate
++, beautifulsoup4
 +}:
-+let
-+  ctranslate2OneDNN = ctranslate2.override {
-+    ctranslate2-cpp = ctranslate2-cpp.override {
-+      # https://github.com/OpenNMT/CTranslate2/issues/1294
-+      withOneDNN = true;
-+      withOpenblas = false;
-+    };
-+  };
-+in
++
 +buildPythonPackage rec {
-+  pname = "argostranslate";
-+  version = "1.8.0";
++  pname = "translatehtml";
++  version = "1.5.2";
 +
 +  format = "setuptools";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "9b109255d6a2c692c6f3bfbde494d1a27b3d5ed1c1d1d78711cdc1b1e3744c64";
++    sha256 = "6b30ceb8b6f174917e2660caf2d2ccbaa71d8d24c815316edf56b061d678820d";
 +  };
 +
 +  propagatedBuildInputs = [
-+    ctranslate2OneDNN
-+    sentencepiece
-+    stanza
++    argostranslate
++    beautifulsoup4
 +  ];
 +
 +  postPatch = ''
@@ -66,40 +54,30 @@ index 000000000000..8a1cadfb8803
 +      --replace "==" ">="
 +  '';
 +
-+  doCheck = false; # needs network access
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  # required for import check to work
-+  # PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
++  # required for import check to work (argostranslate)
 +  env.HOME = "/tmp";
 +
-+  pythonImportsCheck = [
-+    "argostranslate"
-+    "argostranslate.translate"
-+  ];
++  pythonImportsCheck = [ "translatehtml" ];
++
++  doCheck = false; # no tests
 +
 +  meta = with lib; {
-+    description = "Open-source offline translation library written in Python";
++    description = "Translate HTML using Beautiful Soup and Argos Translate.";
 +    homepage = "https://www.argosopentech.com";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ misuzu ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c3b0ed7c7f88..88f465ac782d 100644
+index 88f465ac782d..7848ab081d39 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -610,6 +610,10 @@ self: super: with self; {
+@@ -12430,6 +12430,8 @@ self: super: with self; {
  
-   argon2-cffi-bindings = callPackage ../development/python-modules/argon2-cffi-bindings { };
+   transitions = callPackage ../development/python-modules/transitions { };
  
-+  argostranslate = callPackage ../development/python-modules/argostranslate {
-+    ctranslate2-cpp = pkgs.ctranslate2;
-+  };
++  translatehtml = callPackage ../development/python-modules/translatehtml { };
 +
-   argparse-addons = callPackage ../development/python-modules/argparse-addons { };
+   translatepy = callPackage ../development/python-modules/translatepy { };
  
-   argparse-dataclass = callPackage ../development/python-modules/argparse-dataclass { };
+   translationstring = callPackage ../development/python-modules/translationstring { };
