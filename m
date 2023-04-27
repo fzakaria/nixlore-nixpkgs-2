@@ -1,17 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfstudio2022, pdfstudioviewer: 2022.2.2 -> 2022.2.4, unbreak
-Date: Thu, 27 Apr 2023 18:28:35 +0000
-Message-ID: <227978.r1404656065@nixpkgs.nixlore.dev>
-In-Reply-To: <227978@nixpkgs.nixlore.dev>
-References: <227978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-wayland: fix cross
+Date: Thu, 27 Apr 2023 19:47:46 +0000
+Message-ID: <227805.r1404776546@nixpkgs.nixlore.dev>
+In-Reply-To: <227805@nixpkgs.nixlore.dev>
+References: <227805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227978#pullrequestreview-1404656065
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227805#pullrequestreview-1404776546
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please follow the commit message guidelines for the update commit.
+Reviewed-by: ghost <ghost@users.noreply.github.com>
