@@ -1,23 +1,29 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unityhub: 3.4.1 -> 3.4.2, add update script
-Date: Thu, 27 Apr 2023 18:56:32 +0000
-Message-ID: <227163.rc1179569348@nixpkgs.nixlore.dev>
-In-Reply-To: <227163.rc1179475434@nixpkgs.nixlore.dev>
-References: <227163@nixpkgs.nixlore.dev> <227163.rc1179475434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.torch-bin: 1.13.1 -> 2.0.0
+Date: Thu, 27 Apr 2023 19:35:34 +0000
+Message-ID: <227420.rc1179602045@nixpkgs.nixlore.dev>
+In-Reply-To: <227420.rc1179502769@nixpkgs.nixlore.dev>
+References: <227420@nixpkgs.nixlore.dev> <227420.rc1179502769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227163#discussion_r1179569348
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420#discussion_r1179602045
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/unityhub/update.sh b/pkgs/development/tools/unityhub/update.sh
-> @@ -0,0 +1,13 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p coreutils curl ripgrep common-updater-scripts
-> +# set -euo pipefail
+> diff --git a/pkgs/development/python-modules/torch/bin.nix b/pkgs/development/python-modules/torch/bin.nix
+> @@ -29,37 +37,62 @@ in buildPythonPackage {
+> [...]
+> -    done
+> +  postFixup = ''
+> +    addAutoPatchelfSearchPath "$out/${python.sitePackages}/torch/lib"
 > +
-> +new_version="$(curl https://hub-dist.unity3d.com/artifactory/hub-debian-prod-local/dists/stable/main/binary-amd64/Packages --silent | rg -o "Version: (\d+\.\d+\.\d+)" -r '$1' | sort -V | tail -n 1)"
+> +    patchelf $out/${python.sitePackages}/torch/lib/libcudnn.so.8 --add-needed libcudnn_cnn_infer.so.8
+> +
+> +    pushd $out/${python.sitePackages}/torch/lib
+> +      LIBNVRTC=`ls libnvrtc-* |grep -v libnvrtc-builtins`
 
-went with sed since doing things with capture groups is easier
+Do you mean smth like
+
+for LIBNVRTC in $(ls ... | grep -v ...)
