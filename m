@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nodejs*: normalise names to better fit other packages
-Date: Thu, 27 Apr 2023 15:10:01 +0000
-Message-ID: <199835.rc1179311106@nixpkgs.nixlore.dev>
-In-Reply-To: <199835.rc1177886413@nixpkgs.nixlore.dev>
-References: <199835@nixpkgs.nixlore.dev> <199835.rc1177886413@nixpkgs.nixlore.dev>
+Date: Thu, 27 Apr 2023 17:32:05 +0000
+Message-ID: <199835.c1526075692@nixpkgs.nixlore.dev>
+In-Reply-To: <199835@nixpkgs.nixlore.dev>
+References: <199835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199835#discussion_r1179311106
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199835#issuecomment-1526075692
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
-> @@ -341,23 +341,16 @@ final: prev: {
-> [...]
-> -          url = "https://github.com/svanderburg/node2nix/commit/375a055041b5ee49ca5fb3f74a58ca197c90c7d5.patch";
-> -          hash = "sha256-uVYrXptJILojeur9s2O+J/f2vyPNCaZMn1GM/NoC5n8=";
-> -        })
-> -        # Needed to fix packages with DOS line-endings after above patch - PR svanderburg/node2nix#314
-> -        (fetchpatch {
-> -          name = "convert-crlf-for-script-bin-files.patch";
-> -          url = "https://github.com/svanderburg/node2nix/commit/91aa511fe7107938b0409a02ab8c457a6de2d8ca.patch";
-> -          hash = "sha256-ISiKYkur/o8enKDzJ8mQndkkSC4yrTNlheqyH+LiXlU=";
+> I'm going to, per usual, emphasize this. I actually don't even have much of an issue with the change, but self-merging things that people are actively looking at it absurdly irritating.
 
-Yeah, that was an error from me. #228545
+Not condoning the actions in this PR, but having PRs open for months is also irritating. Having an unbounded timeline for getting things merged really kills a lot of motivation to do certain things.
+
+Nixpkgs really needs more ways to automate the "fluff" workload (e.g. small version bumps), so that it doesn't just seem like a constant stream of "work debt" for reviewers.
