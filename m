@@ -1,38 +1,53 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python310Packages.cirq: fix build
-Date: Thu, 27 Apr 2023 21:51:47 +0000
-Message-ID: <228604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python310Packages.cirq-core: fix build
+Date: Thu, 27 Apr 2023 21:51:48 +0000
+Message-ID: <228604.patch.14e649ed6f9b@nixpkgs.nixlore.dev>
+In-Reply-To: <228604@nixpkgs.nixlore.dev>
+References: <228604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228604/commits/14e649ed6f9b53d83e6f8970859fea98d0455c00
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228604
-base-commit: d7d3821ab83260e5b9d376b39fa139989c61c978
+ .../python-modules/cirq-core/default.nix            | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
+index c37e60c9ac86..9bc81a09960c 100644
+--- a/pkgs/development/python-modules/cirq-core/default.nix
++++ b/pkgs/development/python-modules/cirq-core/default.nix
+@@ -45,11 +45,20 @@ buildPythonPackage rec {
+ 
+   sourceRoot = "source/${pname}";
+ 
++  patches = [
++    # https://github.com/quantumlib/Cirq/pull/5991
++    (fetchpatch {
++      url = "https://build.opensuse.org/public/source/openSUSE:Factory/python-cirq/cirq-pr5991-np1.24.patch?rev=8";
++      stripLen = 1;
++      hash = "sha256-d2FpaxM1PsPWT9ZM9v2gVrnLCy9zmvkkyAVgo85eL3U=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace requirements.txt \
+       --replace "matplotlib~=3.0" "matplotlib" \
+       --replace "networkx~=2.4" "networkx" \
+-      --replace "numpy~=1.16" "numpy"
++      --replace "numpy>=1.16,<1.24" "numpy"
+   '';
+ 
+   propagatedBuildInputs = [
+@@ -91,6 +100,8 @@ buildPythonPackage rec {
+     "test_metadata_search_path"
+     # Fails due pandas MultiIndex. Maybe issue with pandas version in nix?
+     "test_benchmark_2q_xeb_fidelities"
++    # https://github.com/quantumlib/Cirq/pull/5991
++    "test_json_and_repr_data"
+   ];
+ 
+   meta = with lib; {
