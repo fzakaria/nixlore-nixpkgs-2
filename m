@@ -1,95 +1,65 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "Laurent Canis" <laurent@marigold.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] ocamlModules.linol: init at 2023-04-25
-Date: Thu, 27 Apr 2023 14:32:45 +0000
-Message-ID: <228539.patch.5a6671a07954@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] ocamlPackages.asetmap: init at 0.8.1
+Date: Thu, 27 Apr 2023 14:32:46 +0000
+Message-ID: <228539.patch.529a42037025@nixpkgs.nixlore.dev>
 In-Reply-To: <228539@nixpkgs.nixlore.dev>
 References: <228539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228539/commits/5a6671a079546f07e88c959121d26c3f2ecc1717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228539/commits/529a42037025d13c481f976472b4a78d4b8977fb
 X-GitHub-Login: Marigold-infrabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/linol/default.nix           | 27 +++++++++++++++++++
- pkgs/development/ocaml-modules/linol/lwt.nix  | 19 +++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  4 +++
- 3 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/linol/default.nix
- create mode 100644 pkgs/development/ocaml-modules/linol/lwt.nix
+ .../ocaml-modules/asetmap/default.nix         | 26 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/asetmap/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/linol/default.nix b/pkgs/development/ocaml-modules/linol/default.nix
+diff --git a/pkgs/development/ocaml-modules/asetmap/default.nix b/pkgs/development/ocaml-modules/asetmap/default.nix
 new file mode 100644
-index 000000000000..64aace8851b7
+index 000000000000..976de44959f6
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/linol/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, fetchFromGitHub, buildDunePackage, yojson, logs, lsp, ppx_yojson_conv_lib }:
++++ b/pkgs/development/ocaml-modules/asetmap/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, fetchurl
++, buildDunePackage
++, topkg
++, findlib
++, ocamlbuild
++, ocaml
++}:
 +
-+buildDunePackage
-+rec {
-+  pname = "linol";
-+  version = "2023-04-25";
-+
-+  minimalOCamlVersion = "4.08";
-+  duneVersion = "3";
-+
-+  src = fetchFromGitHub {
-+    owner = "c-cube";
-+    repo = "linol";
-+    # Brings support for newer LSP
-+    rev = "439534e0c5b7a3fbf93ba05fae7d171426153763";
-+    sha256 = "sha256-EW35T7KUc/L1Zy4+oaJOC6mlVpbvhTfnU3NNFGoZAJg=";
++buildDunePackage rec {
++  pname = "asetmap";
++  version = "0.8.1";
++  src = fetchurl {
++    url = "https://github.com/dbuenzli/asetmap/archive/refs/tags/v${version}.tar.gz";
++    sha256 = "051ky0k62xp4inwi6isif56hx5ggazv4jrl7s5lpvn9cj8329frj";
 +  };
 +
-+  propagatedBuildInputs = [ yojson logs lsp ppx_yojson_conv_lib ];
++  strictDeps = true;
 +
-+  meta = with lib; {
-+    description = "LSP server library";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.ulrikstrid ];
-+    homepage = "https://github.com/c-cube/linol";
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/linol/lwt.nix b/pkgs/development/ocaml-modules/linol/lwt.nix
-new file mode 100644
-index 000000000000..b40c3771b6c8
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/linol/lwt.nix
-@@ -0,0 +1,19 @@
-+{ lib, buildDunePackage, linol, jsonrpc, lwt, yojson }:
++  nativeBuildInputs = [ topkg findlib ocamlbuild ocaml ];
++  buildInputs = [ topkg ];
 +
-+buildDunePackage {
-+  pname = "linol-lwt";
-+  inherit (linol) version src;
++  inherit (topkg) buildPhase installPhase;
 +
-+  duneVersion = "3";
-+
-+  propagatedBuildInputs = [
-+    linol
-+    jsonrpc
-+    lwt
-+    yojson
-+  ];
-+
-+  meta = linol.meta // {
-+    description = "LSP server library (with Lwt for concurrency)";
-+  };
++  meta = { inherit (ocaml.meta) platforms; };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 0807005d6878..e3f1451f5882 100644
+index e3f1451f5882..1549097e37bb 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -847,6 +847,10 @@ let
+@@ -40,6 +40,8 @@ let
  
-     linksem = callPackage ../development/ocaml-modules/linksem { };
+     arp = callPackage ../development/ocaml-modules/arp { };
  
-+    linol = callPackage ../development/ocaml-modules/linol { };
++    asetmap = callPackage ../development/ocaml-modules/asetmap { };
 +
-+    linol-lwt = callPackage ../development/ocaml-modules/linol/lwt.nix { };
-+
-     llvm = callPackage ../development/ocaml-modules/llvm {
-       libllvm = pkgs.llvmPackages_10.libllvm;
-     };
+     asn1-combinators = callPackage ../development/ocaml-modules/asn1-combinators { };
+ 
+     astring = callPackage ../development/ocaml-modules/astring { };
