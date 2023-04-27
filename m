@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "sebres" <sebres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/fail2ban: update bantime options
-Date: Thu, 27 Apr 2023 08:57:47 +0000
-Message-ID: <226693.rc1178836449@nixpkgs.nixlore.dev>
+Date: Thu, 27 Apr 2023 10:23:36 +0000
+Message-ID: <226693.rc1178951744@nixpkgs.nixlore.dev>
 In-Reply-To: <226693.rc1178806786@nixpkgs.nixlore.dev>
 References: <226693@nixpkgs.nixlore.dev> <226693.rc1178806786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1178836449
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1178951744
+X-GitHub-Login: sebres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      ${optionalString (cfg.bantime-increment.multipliers != null) "bantime.multipliers = ${cfg.bantime-increment.multipliers}"}
 > +      ${optionalString (cfg.bantime-increment.overalljails != null) "bantime.overalljails = ${boolToString cfg.bantime-increment.overalljails}"}
 
-@sebres the parameters `rndtime`, `maxtime`, `factor`, `formula`, `multipliers` and `overalljails` are only used when `bantime.increment = true` ?
+Yes, basically all parameters prefixed with `bantime.`. 
+So at the moment, because for instance there was a RFE requesting `bantime.rndtime` for the single ban also. Although I'm unsure it is really needed,
