@@ -1,22 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fail2ban: update bantime options
-Date: Thu, 27 Apr 2023 07:20:42 +0000
-Message-ID: <226693.rc1178726678@nixpkgs.nixlore.dev>
-In-Reply-To: <226693.rc1178707399@nixpkgs.nixlore.dev>
-References: <226693@nixpkgs.nixlore.dev> <226693.rc1178707399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-04-18
+Date: Thu, 27 Apr 2023 07:44:30 +0000
+Message-ID: <226795.c1525005509@nixpkgs.nixlore.dev>
+In-Reply-To: <226795@nixpkgs.nixlore.dev>
+References: <226795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1178726678
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226795#issuecomment-1525005509
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -235,6 +235,8 @@ In addition to numerous new and upgraded packages, this release has the followin
-> 
->  - To enable the HTTP3 (QUIC) protocol for a nginx virtual host, set the `quic` attribute on it to true, e.g. `services.nginx.virtualHosts.<name>.quic = true;`.
-> 
-> +- In `services.fail2ban` changed bantime-increment options. Now either `bantime-increment.formula` or `bantime-increment.multipliers` must be specified.
-
-Updated.
+This reached both `nixos-unstable*` channels now.
