@@ -1,54 +1,42 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc: fix fastStdenv breakage from #209870
-Date: Thu, 27 Apr 2023 21:58:05 +0000
-Message-ID: <228606.patch.cfc4c957706e@nixpkgs.nixlore.dev>
-In-Reply-To: <228606@nixpkgs.nixlore.dev>
-References: <228606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.ansible-later: 3.2.2 -> 3.3.1
+Date: Thu, 27 Apr 2023 21:58:06 +0000
+Message-ID: <228607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228606/commits/cfc4c957706ec37c67ed6800148fab6c72f1367d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228607
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently gcc has these `Makefile` targets:
+Diff: https://github.com/thegeeklab/ansible-later/compare/refs/tags/v3.2.2...v3.3.1
 
-- `""`
-- `"bootstrap"`
-- `"profiledbootstrap"`
+Changelog: https://github.com/thegeeklab/ansible-later/releases/tag/v3.3.1
 
-... but no `"profiled"`.  So if you want a profiled compiler, at the
-moment, it should be bootstrapped.
+###### Description of changes
 
-If we ever decide to make the nixpkgs bootstrap use a profiled
-compiler (which at the moment means nondeterminism) a Nix-driven
-profile loop is certainly possible, but would take some work.
+###### Things done
 
-Closes #228597.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/gcc/12/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
-index a3e8faaed460..483ac2024402 100644
---- a/pkgs/development/compilers/gcc/12/default.nix
-+++ b/pkgs/development/compilers/gcc/12/default.nix
-@@ -56,7 +56,7 @@ with builtins;
- 
- let majorVersion = "12";
-     version = "${majorVersion}.2.0";
--    disableBootstrap = !stdenv.hostPlatform.isDarwin;
-+    disableBootstrap = !stdenv.hostPlatform.isDarwin && !profiledCompiler;
- 
-     inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
-@@ -288,6 +288,8 @@ lib.pipe (stdenv.mkDerivation ({
-   targetConfig = if targetPlatform != hostPlatform then targetPlatform.config else null;
- 
-   buildFlags =
-+    # we do not yet have Nix-driven profiling
-+    assert profiledCompiler -> !disableBootstrap;
-     let target =
-           lib.optionalString (profiledCompiler) "profiled" +
-           lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
+GitHub: https://github.com/NixOS/nixpkgs/pull/228607
+base-commit: d7d3821ab83260e5b9d376b39fa139989c61c978
