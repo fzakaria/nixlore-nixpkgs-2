@@ -1,8 +1,8 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: datadog-agent does not include integration/plugins
-Date: Thu, 27 Apr 2023 09:21:28 +0000
-Message-ID: <222932.closed.1682587288@nixpkgs.nixlore.dev>
+Date: Thu, 27 Apr 2023 09:24:38 +0000
+Message-ID: <222932.reopened.1682587478@nixpkgs.nixlore.dev>
 In-Reply-To: <222932@nixpkgs.nixlore.dev>
 References: <222932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
