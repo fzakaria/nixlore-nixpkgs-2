@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mark: 8.9 -> 9.1.4
-Date: Thu, 27 Apr 2023 18:41:17 +0000
-Message-ID: <228480.merged.1682620877@nixpkgs.nixlore.dev>
-In-Reply-To: <228480@nixpkgs.nixlore.dev>
-References: <228480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatext: 1.191.5 -> 1.192.0
+Date: Thu, 27 Apr 2023 18:42:24 +0000
+Message-ID: <228481.merged.1682620944@nixpkgs.nixlore.dev>
+In-Reply-To: <228481@nixpkgs.nixlore.dev>
+References: <228481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228481
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a8d4c215915ff54f32f05b12d0d831347f1f5e8.
+Merged into master as cd6b528a19acc0f57c0be59c96aa7497972b7ce3.
