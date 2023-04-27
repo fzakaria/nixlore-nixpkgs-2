@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcaddy: 0.3.2 -> 0.3.3
-Date: Thu, 27 Apr 2023 02:14:20 +0000
-Message-ID: <228334.merged.1682561660@nixpkgs.nixlore.dev>
-In-Reply-To: <228334@nixpkgs.nixlore.dev>
-References: <228334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-chef: 0.1.56 -> 0.1.59
+Date: Thu, 27 Apr 2023 02:15:19 +0000
+Message-ID: <228317.r1403072754@nixpkgs.nixlore.dev>
+In-Reply-To: <228317@nixpkgs.nixlore.dev>
+References: <228317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228317#pullrequestreview-1403072754
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb6014493724061382ad57c25b87ec874c20177e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
