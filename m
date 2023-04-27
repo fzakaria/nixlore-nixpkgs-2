@@ -1,26 +1,22 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/fail2ban: update bantime options
-Date: Thu, 27 Apr 2023 07:17:07 +0000
-Message-ID: <226693.rc1178723254@nixpkgs.nixlore.dev>
-In-Reply-To: <226693.rc1178710361@nixpkgs.nixlore.dev>
-References: <226693@nixpkgs.nixlore.dev> <226693.rc1178710361@nixpkgs.nixlore.dev>
+Date: Thu, 27 Apr 2023 07:20:42 +0000
+Message-ID: <226693.rc1178726678@nixpkgs.nixlore.dev>
+In-Reply-To: <226693.rc1178707399@nixpkgs.nixlore.dev>
+References: <226693@nixpkgs.nixlore.dev> <226693.rc1178707399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1178723254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1178726678
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-> @@ -201,6 +201,7 @@ in
->            socket    = /run/fail2ban/fail2ban.sock
->            pidfile   = /run/fail2ban/fail2ban.pid
->            dbfile    = /var/lib/fail2ban/fail2ban.sqlite3
-> +          allowipv6 = auto
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -235,6 +235,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+> 
+>  - To enable the HTTP3 (QUIC) protocol for a nginx virtual host, set the `quic` attribute on it to true, e.g. `services.nginx.virtualHosts.<name>.quic = true;`.
+> 
+> +- In `services.fail2ban` changed bantime-increment options. Now either `bantime-increment.formula` or `bantime-increment.multipliers` must be specified.
 
-Removed.
-By default fail2ban displays a warning:
-```
-fail2ban-server[337872]: 2023-04-26 19:42:49,480 fail2ban.configreader   [337872]: WARNING 'allowipv6' not defined in 'Definition'. Using default one: 'auto'
-```
+Updated.
