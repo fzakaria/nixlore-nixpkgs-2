@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] discord-canary: 0.0.150 -> 0.0.151
-Date: Thu, 27 Apr 2023 10:39:15 +0000
-Message-ID: <228500.merged.1682591955@nixpkgs.nixlore.dev>
-In-Reply-To: <228500@nixpkgs.nixlore.dev>
-References: <228500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkSSLCert: 2.64.0 -> 2.66.0
+Date: Thu, 27 Apr 2023 10:39:38 +0000
+Message-ID: <228482.r1403734855@nixpkgs.nixlore.dev>
+In-Reply-To: <228482@nixpkgs.nixlore.dev>
+References: <228482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228500
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228482#pullrequestreview-1403734855
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 9afe9b957b8c8fcf8f955ce2b49fd55cf4d58851.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
