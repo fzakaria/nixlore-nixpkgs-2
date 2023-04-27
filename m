@@ -1,79 +1,66 @@
 From: "Gabriel Fontes" <hi@m7.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/prometheus.exporters.graphite: init
-Date: Thu, 27 Apr 2023 14:49:30 +0000
-Message-ID: <228542.patch.17463c21aad1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/prometheus-exporters: add graphite
+Date: Thu, 27 Apr 2023 14:49:31 +0000
+Message-ID: <228542.patch.cd5fcaa1cffb@nixpkgs.nixlore.dev>
 In-Reply-To: <228542@nixpkgs.nixlore.dev>
 References: <228542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228542/commits/17463c21aad1cfc327636c17f1d191303e984168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228542/commits/cd5fcaa1cffb6a92d1566e723d8ded0926aecd53
 X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/prometheus/exporters.nix       |  1 +
- .../prometheus/exporters/graphite.nix         | 41 +++++++++++++++++++
- 2 files changed, 42 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/graphite.nix
+ nixos/tests/prometheus-exporters.nix          | 23 +++++++++++++++++++
+ .../prometheus/graphite-exporter.nix          |  2 ++
+ 2 files changed, 25 insertions(+)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index fd40dce1410c..235296168934 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -35,6 +35,7 @@ let
-     "dovecot"
-     "fastly"
-     "fritzbox"
-+    "graphite"
-     "influxdb"
-     "ipmi"
-     "json"
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/graphite.nix b/nixos/modules/services/monitoring/prometheus/exporters/graphite.nix
-new file mode 100644
-index 000000000000..34a887104212
---- /dev/null
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/graphite.nix
-@@ -0,0 +1,41 @@
-+{ config, lib, pkgs, options }:
-+
-+let
-+  cfg = config.services.prometheus.exporters.graphite;
-+  format = pkgs.formats.yaml { };
-+in
-+{
-+  port = 9108;
-+  extraOpts = {
-+    graphitePort = lib.mkOption {
-+      type = lib.types.port;
-+      default = 9109;
-+      description = lib.mdDoc ''
-+        Port to use for the graphite server.
-+      '';
-+    };
-+    mappingSettings = lib.mkOption {
-+      type = lib.types.submodule {
-+        freeformType = format.type;
-+        options = { };
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 82d50da63818..43305121b712 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -286,6 +286,29 @@ let
+       '';
+     };
+ 
++    graphite = {
++      exporterConfig = {
++        enable = true;
++        port = 9108;
++        graphitePort = 9109;
++        mappingSettings.mappings = [{
++          match = "test.*.*";
++          name = "testing";
++          labels = {
++            protocol = "$1";
++            author = "$2";
++          };
++        }];
 +      };
-+      default = { };
-+      description = lib.mdDoc ''
-+        Mapping configuration for the exporter, see
-+        <https://github.com/prometheus/graphite_exporter#yaml-config> for
-+        available options.
++      exporterTest = ''
++        wait_for_unit("prometheus-graphite-exporter.service")
++        wait_for_open_port(9108)
++        wait_for_open_port(9109)
++        succeed("echo test.tcp.foo-bar 1234 $(date +%s) | nc -w1 localhost 9109")
++        succeed("curl -sSf http://localhost:9108/metrics | grep 'testing{author=\"foo-bar\",protocol=\"tcp\"} 1234'")
 +      '';
 +    };
-+  };
-+  serviceOpts = {
-+    serviceConfig = {
-+      ExecStart = ''
-+        ${pkgs.prometheus-graphite-exporter}/bin/graphite_exporter \
-+          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
-+          --graphite.listen-address ${cfg.listenAddress}:${toString cfg.graphitePort} \
-+          --graphite.mapping-config ${format.generate "mapping.yml" cfg.mappingSettings} \
-+          ${lib.concatStringsSep " \\\n  " cfg.extraFlags}
-+      '';
-+    };
-+  };
-+}
++
+     influxdb = {
+       exporterConfig = {
+         enable = true;
+diff --git a/pkgs/servers/monitoring/prometheus/graphite-exporter.nix b/pkgs/servers/monitoring/prometheus/graphite-exporter.nix
+index 57ad14bd5870..54ad80228191 100644
+--- a/pkgs/servers/monitoring/prometheus/graphite-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/graphite-exporter.nix
+@@ -25,6 +25,8 @@ buildGoModule rec {
+     buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
+   '';
+ 
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) graphite; };
++
+   meta = {
+     description = "An exporter for metrics exported in the Graphite plaintext protocol";
+     homepage = "https://github.com/prometheus/graphite_exporter";
