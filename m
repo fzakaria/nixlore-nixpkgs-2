@@ -1,15 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc13, gccgo13, gfortran13, gnat13: init at 13.1.0
-Date: Thu, 27 Apr 2023 21:58:50 +0000
-Message-ID: <228388.closed.1682632730@nixpkgs.nixlore.dev>
-In-Reply-To: <228388@nixpkgs.nixlore.dev>
-References: <228388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.node2nix: add wrongly removed patch back
+Date: Thu, 27 Apr 2023 22:06:25 +0000
+Message-ID: <228545.r1404976233@nixpkgs.nixlore.dev>
+In-Reply-To: <228545@nixpkgs.nixlore.dev>
+References: <228545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228388
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228545#pullrequestreview-1404976233
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Awesome, thanks again for fixing this!
+
+(I also meant to submit a PR, but time has been difficult)
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
