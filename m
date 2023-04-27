@@ -1,40 +1,143 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxKernel.packages.lenovo-legion: init at 2023-04-02-16-53-51
-Date: Thu, 27 Apr 2023 11:28:32 +0000
-Message-ID: <228506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxKernel.packages.lenovo-legion: init at 2023-04-02-16-53-51
+Date: Thu, 27 Apr 2023 11:28:33 +0000
+Message-ID: <228506.patch.77a95ebc947a@nixpkgs.nixlore.dev>
+In-Reply-To: <228506@nixpkgs.nixlore.dev>
+References: <228506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228506/commits/77a95ebc947abc73ed410cb0b059a27306093f99
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds a Linux module to control the hardware in Lenovo Legion laptops and a CLI + GUI to interface with this module.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228506
-base-commit: 7be61b7b667e539cfba03a4710faa19939c8b921
+ pkgs/os-specific/linux/lenovo-legion/app.nix  | 48 +++++++++++++++++++
+ .../linux/lenovo-legion/default.nix           | 34 +++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/linux-kernels.nix              |  2 +
+ 4 files changed, 86 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/lenovo-legion/app.nix
+ create mode 100644 pkgs/os-specific/linux/lenovo-legion/default.nix
+
+diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
+new file mode 100644
+index 000000000000..ba189767bca6
+--- /dev/null
++++ b/pkgs/os-specific/linux/lenovo-legion/app.nix
+@@ -0,0 +1,48 @@
++{ lib, fetchFromGitHub, xorg, libsForQt5, wrapQtAppsHook, python3 }:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "lenovo-legion-app";
++  version = "2023-04-02-16-53-51";
++
++  src = fetchFromGitHub {
++    owner = "johnfanv2";
++    repo = "LenovoLegionLinux";
++    rev = "main${version}";
++    sha256 = "sha256-s4JFFmawokdC4qoqNvZDhuJSinhQ3YKSIfAYi79VTTA=";
++  };
++
++  sourceRoot = "source/python/legion_linux";
++
++  nativeBuildInputs = [ wrapQtAppsHook ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pyqt5
++    argcomplete
++    pyyaml
++    xorg.libxcb
++    libsForQt5.qtbase
++  ];
++
++  postInstall = ''
++    cp -r ./{legion.py,legion_cli.py,legion_gui.py} $out/${python3.sitePackages}
++    cp ./legion_logo.png $out/${python3.sitePackages}/legion_logo.png
++
++    rm -rf $out/data
++  '';
++
++  dontWrapQtApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
++
++  meta = {
++    description = "An utility to control Lenovo Legion laptop";
++    homepage = "https://github.com/johnfanv2/LenovoLegionLinux";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.ulrikstrid ];
++    mainProgram = "legion_gui";
++  };
++}
++
+diff --git a/pkgs/os-specific/linux/lenovo-legion/default.nix b/pkgs/os-specific/linux/lenovo-legion/default.nix
+new file mode 100644
+index 000000000000..375b835ac47d
+--- /dev/null
++++ b/pkgs/os-specific/linux/lenovo-legion/default.nix
+@@ -0,0 +1,34 @@
++{ lib, fetchurl, stdenv, kernel, bash, lenovo-legion }:
++
++stdenv.mkDerivation {
++  pname = "lenovo-legion-module";
++  inherit (lenovo-legion) version src;
++
++  sourceRoot = "source/kernel_module";
++
++  hardeningDisable = [ "pic" ];
++
++  preConfigure = ''
++    sed -i -e '/depmod/d' ./Makefile
++  '';
++
++  makeFlags = kernel.makeFlags ++ [
++    "SHELL=bash"
++    "KERNELVERSION=${kernel.modDirVersion}"
++    "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "INSTALLDIR=${placeholder "out"}/lib/modules/${kernel.modDirVersion}/kernel/drivers/platform/x86"
++    "MODDESTDIR=${placeholder "out"}/lib/modules/${kernel.modDirVersion}/kernel/drivers/platform/x86"
++    "DKMSDIR=${placeholder "out"}/lib/modules/${kernel.modDirVersion}/misc"
++  ];
++
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++
++  meta = {
++    description = "Linux kernel module for controlling fan and power in Lenovo Legion laptops";
++    homepage = "https://github.com/johnfanv2/LenovoLegionLinux";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.ulrikstrid ];
++    broken = kernel.kernelOlder "5.15";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 26e08cfb6996..4528f9687a11 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32069,6 +32069,8 @@ with pkgs;
+ 
+   lemonbar-xft = callPackage ../applications/window-managers/lemonbar/xft.nix { };
+ 
++  lenovo-legion = libsForQt5.callPackage ../os-specific/linux/lenovo-legion/app.nix { };
++
+   legitify = callPackage ../development/tools/legitify { };
+ 
+   lens = callPackage ../applications/networking/cluster/lens { };
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index bbaf6f183f69..7e68285707e5 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -386,6 +386,8 @@ in {
+ 
+     kvdo = callPackage ../os-specific/linux/kvdo {};
+ 
++    lenovo-legion-module = callPackage ../os-specific/linux/lenovo-legion { };
++
+     liquidtux = callPackage ../os-specific/linux/liquidtux {};
+ 
+     lkrg = callPackage ../os-specific/linux/lkrg {};
