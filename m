@@ -1,25 +1,40 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] UEFI cross: don't overthink it
-Date: Thu, 27 Apr 2023 10:31:33 +0000
-Message-ID: <228374.c1525416479@nixpkgs.nixlore.dev>
-In-Reply-To: <228374@nixpkgs.nixlore.dev>
-References: <228374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osv-scanner: 1.3.1 -> 1.3.2
+Date: Thu, 27 Apr 2023 10:31:41 +0000
+Message-ID: <228499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228374#issuecomment-1525416479
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228499
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > libc, and that's not something that triples encode (at least not the GNU-style ones
-> 
->     * https://git.savannah.gnu.org/cgit/config.git/tree/config.sub#n1718
-> 
->     * https://git.savannah.gnu.org/cgit/config.git/tree/config.guess#n1161
+###### Description of changes
 
-If you look at a little bit more of my sentence:
+https://github.com/google/osv-scanner/releases/tag/v1.3.2
 
-> **not having a** libc, and that's not something that triples encode
+###### Things done
 
-you'll see that I was not saying "triples don't encode which libc is in use".  I am making a more specific claim, which is that triples do not encode _absence_ of libc.  I looked at the same files you linked to verify I was correct about that.  I think it's strange too, but that's how it is.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228499
+base-commit: 4f7b5eff209a72f98a381a289b01ca855c25c6b4
