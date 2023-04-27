@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea-actions-runner: init
-Date: Thu, 27 Apr 2023 21:06:34 +0000
-Message-ID: <228422.rc1179683386@nixpkgs.nixlore.dev>
-In-Reply-To: <228422.rc1179670376@nixpkgs.nixlore.dev>
-References: <228422@nixpkgs.nixlore.dev> <228422.rc1179670376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] UEFI cross: don't overthink it
+Date: Thu, 27 Apr 2023 21:06:35 +0000
+Message-ID: <228374.r1404883661@nixpkgs.nixlore.dev>
+In-Reply-To: <228374@nixpkgs.nixlore.dev>
+References: <228374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228422#discussion_r1179683386
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228374#pullrequestreview-1404883661
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
-> @@ -0,0 +1,171 @@
-> [...]
-> +  cfg = config.services.gitea-actions-runner;
-> +
-> +  hasDocker = config.virtualisation.docker.enable;
-> +  hasPodman = config.virtualisation.podman.enable;
-> +in
-> +{
-> +  options.services.gitea-actions-runner = with types; {
-> +    package = mkOption {
+Approved.
 
-Sounds good to me.
+Reviewed-by: ghost <ghost@users.noreply.github.com>
