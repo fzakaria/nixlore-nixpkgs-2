@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Merge pull request #226482 from trofi/libuv-dev-output
-Date: Thu, 27 Apr 2023 08:22:19 +0000
-Message-ID: <228476.patch.92abde3062d7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_069/100]_Merge_pull_request_#227471_from_amjoseph-nixpkg?= =?utf-8?q?s/pr/texinfo/limit-ver=E2=80=A6?=
+Date: Thu, 27 Apr 2023 08:22:20 +0000
+Message-ID: <228476.patch.db3ab32a6982@nixpkgs.nixlore.dev>
 In-Reply-To: <228476@nixpkgs.nixlore.dev>
 References: <228476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228476/commits/92abde3062d7a61fb9d3a606a7206006aca313d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228476/commits/db3ab32a6982d2afcbbec29cdd99249753d40aea
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 92abde3062d7a61fb9d3a606a7206006aca313d6 is a merge and has no patch of its own.]
+[nixlore: commit db3ab32a6982d2afcbbec29cdd99249753d40aea is a merge and has no patch of its own.]
