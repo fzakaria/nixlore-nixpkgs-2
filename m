@@ -1,39 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.annoy: 1.17.1 -> 1.17.2
-Date: Thu, 27 Apr 2023 22:10:30 +0000
-Message-ID: <228611.patch.f187ab6ae8fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.annoy: add changelog to meta
+Date: Thu, 27 Apr 2023 22:10:31 +0000
+Message-ID: <228611.patch.0605bc452284@nixpkgs.nixlore.dev>
 In-Reply-To: <228611@nixpkgs.nixlore.dev>
 References: <228611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228611/commits/f187ab6ae8fe445bf09ec3eb6a9253e48d2ce493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228611/commits/0605bc45228425974b33347fa03303e24f1b1d3b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/annoy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/annoy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/annoy/default.nix b/pkgs/development/python-modules/annoy/default.nix
-index da4becc24fcc..98f510c0ec9d 100644
+index 98f510c0ec9d..c7cf3c353b20 100644
 --- a/pkgs/development/python-modules/annoy/default.nix
 +++ b/pkgs/development/python-modules/annoy/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "annoy";
--  version = "1.17.1";
-+  version = "1.17.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vxd9vq+4H2OyrB4SRrHyairMguc7pGY4c00p2CWBIto=";
-+    hash = "sha256-5nv7uDfRMG2kVVyIOGDHshXLMqhk5AAiKS1YR60foLs=";
+@@ -33,6 +33,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Approximate Nearest Neighbors in C++/Python optimized for memory usage and loading/saving to disk";
+     homepage = "https://github.com/spotify/annoy";
++    changelog = "https://github.com/spotify/annoy/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ timokau ];
    };
- 
-   nativeBuildInputs = [
