@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Rotaerk" <Rotaerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: borgbackup unit fails if borg issues any warnings
-Date: Sat, 22 Apr 2023 11:51:28 +0000
-Message-ID: <177733.c1518624466@nixpkgs.nixlore.dev>
-In-Reply-To: <177733@nixpkgs.nixlore.dev>
-References: <177733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
+Date: Thu, 27 Apr 2023 05:57:41 +0000
+Message-ID: <177578.c1524772908@nixpkgs.nixlore.dev>
+In-Reply-To: <177578@nixpkgs.nixlore.dev>
+References: <177578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177733#issuecomment-1518624466
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#issuecomment-1524772908
+X-GitHub-Login: Rotaerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just encountered this again, I would be in favor of your patch @mweinelt which is a OK bandaid solution, I reread https://github.com/borgbackup/borg/issues/6379 and the solution seems to have "individual files retries", uncertain how does it look like in Borgbackup 2+ though.
+Thanks Georges! I'll try to take a look at it this weekend.
