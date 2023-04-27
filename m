@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vgmtools: unstable-2023-01-27 -> unstable-2023-04-17
-Date: Thu, 27 Apr 2023 18:48:45 +0000
-Message-ID: <228517.merged.1682621325@nixpkgs.nixlore.dev>
-In-Reply-To: <228517@nixpkgs.nixlore.dev>
-References: <228517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: remove crimes
+Date: Thu, 27 Apr 2023 18:48:57 +0000
+Message-ID: <228410.c1526164522@nixpkgs.nixlore.dev>
+In-Reply-To: <228410@nixpkgs.nixlore.dev>
+References: <228410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228517
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228410#issuecomment-1526164522
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82a58e3c495fe645730a95cd4ff2e0d39a92c223.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/telegram-fails-to-run-sigsegv-address-boundary-error/27667/2
