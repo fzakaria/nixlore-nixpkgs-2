@@ -1,33 +1,15 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ldtk: add meta.changelog
-Date: Thu, 27 Apr 2023 13:04:30 +0000
-Message-ID: <228521.patch.ebb1fb926ae4@nixpkgs.nixlore.dev>
-In-Reply-To: <228521@nixpkgs.nixlore.dev>
-References: <228521@nixpkgs.nixlore.dev>
+Subject: Re: VM fails to boot correctly with additional drives via virtualisation.qemu.drives
+Date: Thu, 27 Apr 2023 13:06:20 +0000
+Message-ID: <228355.c1525665287@nixpkgs.nixlore.dev>
+In-Reply-To: <228355@nixpkgs.nixlore.dev>
+References: <228355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228521/commits/ebb1fb926ae4db2c07cd3329e8715affa39411b2
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228355#issuecomment-1525665287
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/ldtk/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/ldtk/default.nix b/pkgs/applications/editors/ldtk/default.nix
-index 8d6ec620e5c4..ef21add4b32e 100644
---- a/pkgs/applications/editors/ldtk/default.nix
-+++ b/pkgs/applications/editors/ldtk/default.nix
-@@ -48,8 +48,9 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib; {
--    homepage = "https://ldtk.io/";
-     description = "Modern, lightweight and efficient 2D level editor";
-+    homepage = "https://ldtk.io/";
-+    changelog = "https://github.com/deepnight/ldtk/releases/tag/v${version}";
-     license = licenses.mit;
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ felschr ];
+I note that we have detracted from the original issue as filed, which was that something is going wrong with the nix store. I'm happy to try and help track that down if you see value in it have any other ideas for diagnostics, even though I may not be a user of it (given that `useNixStoreImage = writableStore = true;` renders it a moot point).
