@@ -1,17 +1,24 @@
-From: "cschierig" <cschierig@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] buildFHSEnv: use bubblewrap by default
-Date: Thu, 27 Apr 2023 19:39:11 +0000
-Message-ID: <225748.c1526270540@nixpkgs.nixlore.dev>
-In-Reply-To: <225748@nixpkgs.nixlore.dev>
-References: <225748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.cargoSetupHook: allow all lints
+Date: Thu, 27 Apr 2023 21:53:14 +0000
+Message-ID: <225938.c1526562919@nixpkgs.nixlore.dev>
+In-Reply-To: <225938@nixpkgs.nixlore.dev>
+References: <225938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225748#issuecomment-1526270540
-X-GitHub-Login: cschierig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225938#issuecomment-1526562919
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use `buildFHSUserEnv` to run neovim with my lua config as many of the language servers expect certain executables in certain places. bubblewrap doesnt't seem to be able to access files and directories owned by root. I discovered this when trying to `sudoedit` my nixos config.
+> Is there a way we could disable `#![deny(warnings)]` without disabling the deny-by-default lints @oxalica mentions?
 
- While the fix for now was to just switch to `buildFHSEnvChroot`,in the long term there probably needs to be a way for software which only works in an fhs environment to access files and directories owned by root.
+`--cap-lints=warn` is slightly better than `--cap-lints=allow`, if we do want to ignore them anyway. `--cap-lints=warn` will still print warnings when it needs to, but won't block the complication. 
+
+> Regardless, we definitely shouldn't use RUSTFLAGS to do it, but maybe there's some other way we could do it.
+
+I find this env var: `CARGO_BUILD_RUSTFLAGS='--cap-lints=warn'`
+- It behaves like a virtual `.config/config.toml` with `[build] rustflags =`.
+- It merges with the real `.config/config.toml` .
+- It has lower priority than `RUSTFLAGS` so it can be overridden when necessary.
