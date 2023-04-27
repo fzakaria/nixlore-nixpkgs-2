@@ -1,66 +1,105 @@
 From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python310Packages.morfessor: init at 2.0.6
-Date: Thu, 27 Apr 2023 16:55:57 +0000
-Message-ID: <228563.patch.0d370f3e8b04@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python310Packages.argostranslate: init at 1.8.0
+Date: Thu, 27 Apr 2023 16:55:58 +0000
+Message-ID: <228563.patch.14264600c95f@nixpkgs.nixlore.dev>
 In-Reply-To: <228563@nixpkgs.nixlore.dev>
 References: <228563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228563/commits/0d370f3e8b04ac4102f6ce84ed15863df0609584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228563/commits/14264600c95f39a2a5bad7040990714beb73dea6
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/morfessor/default.nix      | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/morfessor/default.nix
+ .../python-modules/argostranslate/default.nix | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/argostranslate/default.nix
 
-diff --git a/pkgs/development/python-modules/morfessor/default.nix b/pkgs/development/python-modules/morfessor/default.nix
+diff --git a/pkgs/development/python-modules/argostranslate/default.nix b/pkgs/development/python-modules/argostranslate/default.nix
 new file mode 100644
-index 000000000000..5301438d4ecd
+index 000000000000..8a1cadfb8803
 --- /dev/null
-+++ b/pkgs/development/python-modules/morfessor/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/argostranslate/default.nix
+@@ -0,0 +1,64 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, pytestCheckHook
++, ctranslate2
++, ctranslate2-cpp
++, sentencepiece
++, stanza
 +}:
-+
++let
++  ctranslate2OneDNN = ctranslate2.override {
++    ctranslate2-cpp = ctranslate2-cpp.override {
++      # https://github.com/OpenNMT/CTranslate2/issues/1294
++      withOneDNN = true;
++      withOpenblas = false;
++    };
++  };
++in
 +buildPythonPackage rec {
-+  pname = "Morfessor";
-+  version = "2.0.6";
++  pname = "argostranslate";
++  version = "1.8.0";
 +
 +  format = "setuptools";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "bb3beac234341724c5f640f65803071f62373a50dba854d5a398567f9aefbab2";
++    sha256 = "9b109255d6a2c692c6f3bfbde494d1a27b3d5ed1c1d1d78711cdc1b1e3744c64";
 +  };
 +
-+  checkPhase = "python -m unittest -v morfessor/test/*";
++  propagatedBuildInputs = [
++    ctranslate2OneDNN
++    sentencepiece
++    stanza
++  ];
 +
-+  pythonImportsCheck = [ "morfessor" ];
++  postPatch = ''
++    ln -s */requires.txt requirements.txt
++
++    substituteInPlace requirements.txt  \
++      --replace "==" ">="
++  '';
++
++  doCheck = false; # needs network access
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # required for import check to work
++  # PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
++  env.HOME = "/tmp";
++
++  pythonImportsCheck = [
++    "argostranslate"
++    "argostranslate.translate"
++  ];
 +
 +  meta = with lib; {
-+    description = "A tool for unsupervised and semi-supervised morphological segmentation";
-+    homepage = "https://github.com/aalto-speech/morfessor";
-+    license = licenses.bsd2;
++    description = "Open-source offline translation library written in Python";
++    homepage = "https://www.argosopentech.com";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ misuzu ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f377958089a1..c3b0ed7c7f88 100644
+index c3b0ed7c7f88..88f465ac782d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6428,6 +6428,8 @@ self: super: with self; {
+@@ -610,6 +610,10 @@ self: super: with self; {
  
-   moretools = callPackage ../development/python-modules/moretools { };
+   argon2-cffi-bindings = callPackage ../development/python-modules/argon2-cffi-bindings { };
  
-+  morfessor = callPackage ../development/python-modules/morfessor { };
++  argostranslate = callPackage ../development/python-modules/argostranslate {
++    ctranslate2-cpp = pkgs.ctranslate2;
++  };
 +
-   morphys = callPackage ../development/python-modules/morphys { };
+   argparse-addons = callPackage ../development/python-modules/argparse-addons { };
  
-   mortgage = callPackage ../development/python-modules/mortgage { };
+   argparse-dataclass = callPackage ../development/python-modules/argparse-dataclass { };
