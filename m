@@ -1,146 +1,95 @@
-From: "Laurent Canis" <laurent@marigold.dev>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] ocamlPackages.hacl-star: 0.4.5 -> 0.7.0
-Date: Thu, 27 Apr 2023 14:32:44 +0000
-Message-ID: <228539.patch.02cda04c0a15@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] ocamlModules.linol: init at 2023-04-25
+Date: Thu, 27 Apr 2023 14:32:45 +0000
+Message-ID: <228539.patch.5a6671a07954@nixpkgs.nixlore.dev>
 In-Reply-To: <228539@nixpkgs.nixlore.dev>
 References: <228539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228539/commits/02cda04c0a157456f127ed3e924d0511be929d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228539/commits/5a6671a079546f07e88c959121d26c3f2ecc1717
 X-GitHub-Login: Marigold-infrabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/hacl-star/default.nix       | 12 +++--
- .../ocaml-modules/hacl-star/raw.nix           | 50 ++++++++++++++-----
- 2 files changed, 46 insertions(+), 16 deletions(-)
+ .../ocaml-modules/linol/default.nix           | 27 +++++++++++++++++++
+ pkgs/development/ocaml-modules/linol/lwt.nix  | 19 +++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  4 +++
+ 3 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/linol/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/linol/lwt.nix
 
-diff --git a/pkgs/development/ocaml-modules/hacl-star/default.nix b/pkgs/development/ocaml-modules/hacl-star/default.nix
-index 004aa5c9a449..e12454759a35 100644
---- a/pkgs/development/ocaml-modules/hacl-star/default.nix
-+++ b/pkgs/development/ocaml-modules/hacl-star/default.nix
-@@ -1,11 +1,12 @@
--{ lib, buildDunePackage, hacl-star-raw, zarith, cppo }:
-+{ lib, buildDunePackage, hacl-star-raw, zarith, cppo, alcotest, secp256k1-internal, qcheck-core, cstruct }:
+diff --git a/pkgs/development/ocaml-modules/linol/default.nix b/pkgs/development/ocaml-modules/linol/default.nix
+new file mode 100644
+index 000000000000..64aace8851b7
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/linol/default.nix
+@@ -0,0 +1,27 @@
++{ lib, fetchFromGitHub, buildDunePackage, yojson, logs, lsp, ppx_yojson_conv_lib }:
 +
- 
- buildDunePackage {
-   pname = "hacl-star";
- 
-   inherit (hacl-star-raw) version src meta doCheck minimalOCamlVersion;
- 
--  useDune2 = true;
++buildDunePackage
++rec {
++  pname = "linol";
++  version = "2023-04-25";
++
++  minimalOCamlVersion = "4.08";
 +  duneVersion = "3";
- 
-   propagatedBuildInputs = [
-     hacl-star-raw
-@@ -16,5 +17,10 @@ buildDunePackage {
-     cppo
-   ];
- 
--  strictDeps = true;
-+  checkInputs = [
-+    alcotest
-+    secp256k1-internal
-+    qcheck-core
-+    cstruct
++
++  src = fetchFromGitHub {
++    owner = "c-cube";
++    repo = "linol";
++    # Brings support for newer LSP
++    rev = "439534e0c5b7a3fbf93ba05fae7d171426153763";
++    sha256 = "sha256-EW35T7KUc/L1Zy4+oaJOC6mlVpbvhTfnU3NNFGoZAJg=";
++  };
++
++  propagatedBuildInputs = [ yojson logs lsp ppx_yojson_conv_lib ];
++
++  meta = with lib; {
++    description = "LSP server library";
++    license = licenses.mit;
++    maintainers = [ maintainers.ulrikstrid ];
++    homepage = "https://github.com/c-cube/linol";
++  };
++}
+diff --git a/pkgs/development/ocaml-modules/linol/lwt.nix b/pkgs/development/ocaml-modules/linol/lwt.nix
+new file mode 100644
+index 000000000000..b40c3771b6c8
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/linol/lwt.nix
+@@ -0,0 +1,19 @@
++{ lib, buildDunePackage, linol, jsonrpc, lwt, yojson }:
++
++buildDunePackage {
++  pname = "linol-lwt";
++  inherit (linol) version src;
++
++  duneVersion = "3";
++
++  propagatedBuildInputs = [
++    linol
++    jsonrpc
++    lwt
++    yojson
 +  ];
- }
-diff --git a/pkgs/development/ocaml-modules/hacl-star/raw.nix b/pkgs/development/ocaml-modules/hacl-star/raw.nix
-index 3ec895c8e833..ce076ca779ad 100644
---- a/pkgs/development/ocaml-modules/hacl-star/raw.nix
-+++ b/pkgs/development/ocaml-modules/hacl-star/raw.nix
-@@ -1,17 +1,25 @@
--{ lib, which, stdenv, fetchzip, ocaml, findlib, hacl-star, ctypes, cppo }:
--
-+{ lib
-+, which
-+, stdenv
-+, fetchzip
-+, opaline
-+, cmake
-+, ocaml
-+, findlib
-+, hacl-star
-+, ctypes
-+, cppo
-+}:
- stdenv.mkDerivation rec {
-   pname = "ocaml${ocaml.version}-hacl-star-raw";
--  version = "0.4.5";
-+  version = "0.7.0";
- 
-   src = fetchzip {
--    url = "https://github.com/project-everest/hacl-star/releases/download/ocaml-v${version}/hacl-star.${version}.tar.gz";
--    sha256 = "1330vgbf5krlkvifby96kyk13xhmihajk2w5hgf2761jrljmnnrs";
-+    url = "https://github.com/cryspen/hacl-packages/releases/download/ocaml-v${version}/hacl-star.${version}.tar.gz";
-+    sha256 = "sha256-jJtxVYhQgP8ItfLhQ2wcF8RKNRnYhB2j0nR7/YH1NfY=";
-     stripRoot = false;
-   };
- 
--  sourceRoot = "./source/raw";
--
-   minimalOCamlVersion = "4.08";
- 
-   # strictoverflow is disabled because it breaks aarch64-darwin
-@@ -21,18 +29,34 @@ stdenv.mkDerivation rec {
-     patchShebangs ./
-   '';
- 
--  preInstall = ''
--    mkdir -p $OCAMLFIND_DESTDIR/stublibs
-+  buildPhase = ''
-+    runHook preBuild
 +
-+    make -C hacl-star-raw build-c
-+    make -C hacl-star-raw build-bindings
++  meta = linol.meta // {
++    description = "LSP server library (with Lwt for concurrency)";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 0807005d6878..e3f1451f5882 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -847,6 +847,10 @@ let
+ 
+     linksem = callPackage ../development/ocaml-modules/linksem { };
+ 
++    linol = callPackage ../development/ocaml-modules/linol { };
 +
-+    runHook postBuild
-   '';
- 
--  installTargets = "install-hacl-star-raw";
-+  installPhase = ''
-+    runHook preInstall
++    linol-lwt = callPackage ../development/ocaml-modules/linol/lwt.nix { };
 +
-+    echo $OCAMLFIND_DESTDIR
-+    mkdir $out
-+    mkdir -p $OCAMLFIND_DESTDIR/stublibs
-+    make -C hacl-star-raw install
-+
-+    runHook postInstall
-+  '';
- 
-+  dontUseCmakeConfigure = true;
-   dontAddPrefix = true;
-   dontAddStaticConfigureFlags = true;
--  configurePlatforms = [];
-+  createFindlibDestdir = true;
- 
-   nativeBuildInputs = [
-     which
-+    cmake
-     ocaml
-     findlib
-   ];
-@@ -41,7 +65,7 @@ stdenv.mkDerivation rec {
-     ctypes
-   ];
- 
--  nativeCheckInputs = [
-+  checkInputs = [
-     cppo
-   ];
- 
-@@ -50,9 +74,9 @@ stdenv.mkDerivation rec {
-   doCheck = true;
- 
-   meta = {
-+    inherit (ocaml.meta) platforms;
-     description = "Auto-generated low-level OCaml bindings for EverCrypt/HACL*";
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.ulrikstrid ];
--    platforms = ocaml.meta.platforms;
-   };
- }
+     llvm = callPackage ../development/ocaml-modules/llvm {
+       libllvm = pkgs.llvmPackages_10.libllvm;
+     };
