@@ -1,40 +1,85 @@
-From: "Marigold-infrabot" <Marigold-infrabot@users.noreply.github.com>
+From: "Laurent Canis" <laurent@marigold.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] ligo: 0.60.0 -> 0.64.2
-Date: Thu, 27 Apr 2023 14:32:41 +0000
-Message-ID: <228539@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] ocamlPackages.ringo: 0.9 -> 1.0.0
+Date: Thu, 27 Apr 2023 14:32:42 +0000
+Message-ID: <228539.patch.09a21ed0aca1@nixpkgs.nixlore.dev>
+In-Reply-To: <228539@nixpkgs.nixlore.dev>
+References: <228539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228539/commits/09a21ed0aca1b87c8991f7d270603057a71ff564
 X-GitHub-Login: Marigold-infrabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes 
-
-Update ligo version to latest one 
-
-###### Things done 
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228539
-base-commit: 2816ca91e19b935ded8f5b563c1c187d66c9deb1
+ .../development/ocaml-modules/ringo/default.nix |  8 ++------
+ pkgs/development/ocaml-modules/ringo/lwt.nix    | 17 -----------------
+ pkgs/top-level/ocaml-packages.nix               |  1 -
+ 3 files changed, 2 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/ringo/lwt.nix
+
+diff --git a/pkgs/development/ocaml-modules/ringo/default.nix b/pkgs/development/ocaml-modules/ringo/default.nix
+index 87a64beaa50d..f826b03f6aa1 100644
+--- a/pkgs/development/ocaml-modules/ringo/default.nix
++++ b/pkgs/development/ocaml-modules/ringo/default.nix
+@@ -2,22 +2,18 @@
+ 
+ buildDunePackage rec {
+   pname = "ringo";
+-  version = "0.9";
+-
++  version = "1.0.0";
+   src = fetchFromGitLab {
+     owner = "nomadic-labs";
+     repo = "ringo";
+     rev = "v${version}";
+-    sha256 = "sha256-lPb+WrRsmtOow9BX9FW4HoILlsTuuMrVlK0XPcXWZ9U=";
++    sha256 = "sha256-9HW3M27BxrEPbF8cMHwzP8FmJduUInpQQAE2672LOuU=";
+   };
+ 
+   minimalOCamlVersion = "4.05";
+ 
+   doCheck = true;
+ 
+-  # If we just run the test as is it will try to test ringo-lwt
+-  checkPhase = "dune build @test/runtest";
+-
+   meta = {
+     description = "Caches (bounded-size key-value stores) and other bounded-size stores";
+     license = lib.licenses.mit;
+diff --git a/pkgs/development/ocaml-modules/ringo/lwt.nix b/pkgs/development/ocaml-modules/ringo/lwt.nix
+deleted file mode 100644
+index 7fb8fb7054e1..000000000000
+--- a/pkgs/development/ocaml-modules/ringo/lwt.nix
++++ /dev/null
+@@ -1,17 +0,0 @@
+-{ lib, buildDunePackage, ringo, lwt }:
+-
+-buildDunePackage {
+-  pname = "ringo-lwt";
+-  inherit (ringo) version src doCheck;
+-
+-  minimalOCamlVersion = "4.08";
+-
+-  propagatedBuildInputs = [
+-    ringo
+-    lwt
+-  ];
+-
+-  meta = ringo.meta // {
+-    description = "Lwt-wrappers for Ringo caches";
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 06c982d7e5d7..50965dc0ebee 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1452,7 +1452,6 @@ let
+     rfc7748 = callPackage ../development/ocaml-modules/rfc7748 { };
+ 
+     ringo = callPackage ../development/ocaml-modules/ringo { };
+-    ringo-lwt = callPackage ../development/ocaml-modules/ringo/lwt.nix { };
+ 
+     rock = callPackage ../development/ocaml-modules/rock { };
+ 
