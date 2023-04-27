@@ -1,77 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "TheDelus" <TheDelus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apachetomcatscanner: init at 3.5
-Date: Thu, 27 Apr 2023 16:53:00 +0000
-Message-ID: <228561.patch.b57cc76031c2@nixpkgs.nixlore.dev>
-In-Reply-To: <228561@nixpkgs.nixlore.dev>
-References: <228561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] labelImg: 1.8.3 -> 1.8.6
+Date: Thu, 27 Apr 2023 16:54:59 +0000
+Message-ID: <228562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228561/commits/b57cc76031c278380c1aff8357e6e054483e1299
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228562
+X-GitHub-Login: TheDelus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../security/apachetomcatscanner/default.nix  | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/tools/security/apachetomcatscanner/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/security/apachetomcatscanner/default.nix b/pkgs/tools/security/apachetomcatscanner/default.nix
-new file mode 100644
-index 000000000000..13a11808b7dd
---- /dev/null
-+++ b/pkgs/tools/security/apachetomcatscanner/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "apachetomcatscanner";
-+  version = "3.5";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "p0dalirius";
-+    repo = "ApacheTomcatScanner";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-ChVVXUjm6y71iRs64Kv63oiOG1GSqmx6J0YiGtEI0ao=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    requests
-+    sectools
-+    xlsxwriter
-+  ];
-+
-+  # Project has no test
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "apachetomcatscanner"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Tool to scan for Apache Tomcat server vulnerabilities";
-+    homepage = "https://github.com/p0dalirius/ApacheTomcatScanner";
-+    changelog = "https://github.com/p0dalirius/ApacheTomcatScanner/releases/tag/${version}";
-+    license = with licenses; [ gpl2Only ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 96a42f49ceed..c40daf07c24c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1400,6 +1400,8 @@ with pkgs;
- 
-   apache-airflow = with python3.pkgs; toPythonApplication apache-airflow;
- 
-+  apachetomcatscanner = callPackage ../tools/security/apachetomcatscanner { };
-+
-   airsonic = callPackage ../servers/misc/airsonic { };
- 
-   airspy = callPackage ../applications/radio/airspy { };
+Version bump to 1.8.6
+Patches an issue with newer python versions that is already patched upstream but not "released" yet
+See: https://github.com/heartexlabs/labelImg/issues/838
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228562
+base-commit: 76a85de7a731a037f44f1fcc81165c934c66b0a2
