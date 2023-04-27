@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] libgpg-error: 1.46 -> 1.47
-Date: Thu, 27 Apr 2023 08:21:23 +0000
-Message-ID: <228476.patch.b084afd456e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] file: move headers and mans to "dev" and "man" outputs
+Date: Thu, 27 Apr 2023 08:21:24 +0000
+Message-ID: <228476.patch.e86bbf38ce14@nixpkgs.nixlore.dev>
 In-Reply-To: <228476@nixpkgs.nixlore.dev>
 References: <228476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228476/commits/b084afd456e951c3d1b4e56456f14a4cb234f767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228476/commits/e86bbf38ce149ce203882bbca24264ed540fc2a7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libgpg-error/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/file/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
-index d8c5d87b1656..fa3dc1b95b09 100644
---- a/pkgs/development/libraries/libgpg-error/default.nix
-+++ b/pkgs/development/libraries/libgpg-error/default.nix
-@@ -17,11 +17,11 @@
-   };
- in stdenv.mkDerivation (rec {
-   pname = "libgpg-error";
--  version = "1.46";
-+  version = "1.47";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-t+EaZCRrvl7zd0jeQ7JFq9cs/NU8muXn/FylnxyBJo0=";
-+    sha256 = "sha256-njxnCWa5bsx0bCjCxBlUHjvLeH0ac5MPXl9eG8u7m9s=";
+diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+index 35ea4e992d88..45f5ed90577f 100644
+--- a/pkgs/tools/misc/file/default.nix
++++ b/pkgs/tools/misc/file/default.nix
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-N1HH+6jbyDHLjXzIr/IQNUWbjOUVXviwiAon0ChHXzs=";
    };
  
-   postPatch = ''
++  outputs = [ "out" "dev" "man" ];
++
+   patches = [
+     # Backport fix to identification for pyzip files.
+     # Needed for strip-nondeterminism.
