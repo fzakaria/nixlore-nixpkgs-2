@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-init: 23.1.1 -> 23.1.2
-Date: Thu, 27 Apr 2023 13:35:43 +0000
-Message-ID: <228527.patch.4f855640e1e8@nixpkgs.nixlore.dev>
-In-Reply-To: <228527@nixpkgs.nixlore.dev>
-References: <228527@nixpkgs.nixlore.dev>
+Subject: systemd randomly starting oneshot timer services when activating
+Date: Thu, 27 Apr 2023 13:41:49 +0000
+Message-ID: <228528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228527/commits/4f855640e1e8b93e1a9da3d9748d4e2e8e2b274a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228528
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/cloud-init/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
-index 53e6a3a612fe..44b47a2ac6d0 100644
---- a/pkgs/tools/virtualization/cloud-init/default.nix
-+++ b/pkgs/tools/virtualization/cloud-init/default.nix
-@@ -16,14 +16,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "cloud-init";
--  version = "23.1.1";
-+  version = "23.1.2";
-   namePrefix = "";
- 
-   src = fetchFromGitHub {
-     owner = "canonical";
-     repo = "cloud-init";
-     rev = "refs/tags/${version}";
--    hash = "sha256-w1UP7JIt/+6UlASB8kv2Lil+1sMTDIrADoYOT/WtaeE=";
-+    hash = "sha256-tn4flcrf04hVWhqkmK4qDenXcnV93pP+C+8J63b6FXQ=";
-   };
- 
-   patches = [ ./0001-add-nixos-support.patch ./0002-Add-Udhcpc-support.patch ];
+So... this is an odd bug, to say the least.
+
+When activating a configuration, systemd will start a oneshot service that has `startAt` set:
+
+```nix
+systemd.services.x = {
+  serviceConfig = {
+    Type = "oneshot";
+    ExecStart = "...";
+  };
+
+  startAt = "daily";
+};
+```
+
+Notably, the service is not changed in the configuration where it's started, as it's not switch-to-configuration doing the change (if it was, it'd log it). Additionally, it's the *service* being started, the timer isn't triggering it at all according to `systemctl status x.timer`.
+
+systemd's debug logs only show the service being started, and nothing else of value with regards to *why*.
+
+This has happened across systemd versions, and I first noticed it back in August of last year.
+
+@dasJ has noticed the same thing, but is also very unsure as to why this is happening.
+
+I'm opening this issue to signal that this is a thing, and will hopefully find more information at some point. Any help is appreciated.
+
+### Steps to reproduce
+
+1. Make a oneshot service with `startAt`
+2. Switch configurations a bunch
+
+cc @NixOS/systemd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228528
