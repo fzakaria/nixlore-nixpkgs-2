@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saga: 9.0.0 -> 9.0.1
-Date: Thu, 27 Apr 2023 07:29:59 +0000
-Message-ID: <228470.patch.fc1133dc0ddb@nixpkgs.nixlore.dev>
-In-Reply-To: <228470@nixpkgs.nixlore.dev>
-References: <228470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.textshaping: fix build on darwin
+Date: Thu, 27 Apr 2023 07:30:32 +0000
+Message-ID: <228285.r1403373206@nixpkgs.nixlore.dev>
+In-Reply-To: <228285@nixpkgs.nixlore.dev>
+References: <228285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228470/commits/fc1133dc0ddbbf0927abd51903cc7ea391d25794
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228285#pullrequestreview-1403373206
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/saga/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/gis/saga/default.nix b/pkgs/applications/gis/saga/default.nix
-index 734cdccbf45a..2bdd5b75ddb6 100644
---- a/pkgs/applications/gis/saga/default.nix
-+++ b/pkgs/applications/gis/saga/default.nix
-@@ -31,11 +31,11 @@
- 
- mkDerivation rec {
-   pname = "saga";
--  version = "9.0.0";
-+  version = "9.0.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/saga-gis/SAGA%20-%20${lib.versions.major version}/SAGA%20-%20${version}/saga-${version}.tar.gz";
--    sha256 = "sha256-Yi0zYV6RnUy9mx7/jVBXa0POyTqisPqFEFH+BATn2YY=";
-+    sha256 = "sha256-8S8Au+aLwl8X0GbqPPv2Q6EL98KSoT665aILc5vcbpA=";
-   };
- 
-   sourceRoot = "saga-${version}/saga-gis";
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
