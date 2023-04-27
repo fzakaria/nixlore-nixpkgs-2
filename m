@@ -1,17 +1,22 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/fail2ban: update bantime options
-Date: Thu, 27 Apr 2023 06:37:06 +0000
-Message-ID: <226693.c1524857924@nixpkgs.nixlore.dev>
-In-Reply-To: <226693@nixpkgs.nixlore.dev>
-References: <226693@nixpkgs.nixlore.dev>
+Date: Thu, 27 Apr 2023 07:00:12 +0000
+Message-ID: <226693.rc1178707399@nixpkgs.nixlore.dev>
+In-Reply-To: <226693.patch.ae9d65045a67@nixpkgs.nixlore.dev>
+References: <226693@nixpkgs.nixlore.dev> <226693.patch.ae9d65045a67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#issuecomment-1524857924
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1178707399
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you please document the incompatibilities?
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -235,6 +235,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+> 
+>  - To enable the HTTP3 (QUIC) protocol for a nginx virtual host, set the `quic` attribute on it to true, e.g. `services.nginx.virtualHosts.<name>.quic = true;`.
+> 
+> +- In `services.fail2ban` changed bantime-increment options. Now either `bantime-increment.formula` or `bantime-increment.multipliers` must be specified.
 
-Addded.
+You should also mention the bantime-increment options that have a different default.
