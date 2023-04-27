@@ -1,33 +1,15 @@
-From: "thistechguy" <thistechguy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_tailscale_1.38.4_=E2=86=92_1.40.0?=
-Date: Thu, 27 Apr 2023 01:59:28 +0000
-Message-ID: <228435@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_signal-desktop:_6.15.0_->_6.16.0;_signal-deskto?= =?utf-8?q?p-beta:_6.16.0-beta.1_=E2=80=A6?=
+Date: Thu, 27 Apr 2023 02:12:00 +0000
+Message-ID: <228257.merged.1682561520@nixpkgs.nixlore.dev>
+In-Reply-To: <228257@nixpkgs.nixlore.dev>
+References: <228257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228435
-X-GitHub-Login: thistechguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228257
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: tailscale
-- Latest released version: 1.40.0
-  https://tailscale.com/changelog/
-
-- Current version on the unstable channel: 1.38.4
-- Current version on the stable/release channel: 1.38.4
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@danderson
-@martinbaillie
-@twitchyliquid64
-@06kellyjac
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/228435
+Merged into master as 3fafcaf9e3f65f7431352ef65cf35576e477512d.
