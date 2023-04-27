@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_tailscale_1.38.4_=E2=86=92_1.40.0?=
-Date: Thu, 27 Apr 2023 17:44:06 +0000
-Message-ID: <228435.closed.1682617446@nixpkgs.nixlore.dev>
-In-Reply-To: <228435@nixpkgs.nixlore.dev>
-References: <228435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml-server: 1.2023.1 -> 1.2023.6
+Date: Thu, 27 Apr 2023 17:50:33 +0000
+Message-ID: <228432.merged.1682617833@nixpkgs.nixlore.dev>
+In-Reply-To: <228432@nixpkgs.nixlore.dev>
+References: <228432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228435
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228432
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f1f0585640103e29fa5d627b3fe5d49dde24a9c4.
