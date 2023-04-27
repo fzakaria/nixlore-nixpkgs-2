@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] module system: Improve error messages around faulty imports
-Date: Wed, 26 Apr 2023 21:53:41 +0000
-Message-ID: <197547.rc1178434050@nixpkgs.nixlore.dev>
+Date: Thu, 27 Apr 2023 18:23:11 +0000
+Message-ID: <197547.rc1179538396@nixpkgs.nixlore.dev>
 In-Reply-To: <197547.rc1175504111@nixpkgs.nixlore.dev>
 References: <197547@nixpkgs.nixlore.dev> <197547.rc1175504111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1178434050
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1179538396
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +                  # This would be remove in the future, Prefer _module.args option instead.
 > +                  class ? null
 
-Hmm I see, that makes sense.
-
-However I think `_module.*` should only be treated as inputs to the module system evaluation, not outputs. It also doesn't make sense for `_module.args` or `_module.check` to be a property of an evaluated configuration, at most to inspect/replicate how evaluation happened.
-
-How about this: Call the argument and option `expectedClass`, but additionally expose it in the result as `(evalModules ...).class`. Or maybe even better: `.configurationClass`, relating more closely to `._type == "configuration"`.
+I've implemented the `(evalModules _).class` idea, but reverted the rename. Having to explain that these `*Class` names all refer to the same thing is not so great. The role of the class variable can be inferred from context, and since they have to be equal anyway, it doesn't even matter much which is which. Adding qualifiers in front of it unnecessarily eats brain space.
+The `configuration` qualifier (in `configurationClass`) is implied by the `_type`, so I don't think we need to repeat it. It's unlikely to be ambiguous with the domain, and unlikely to conflict with a potential other framework, which should probably also use `_` prefixes for its framework-specific fields.
