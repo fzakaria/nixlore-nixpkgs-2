@@ -1,17 +1,19 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devbox: 0.4.6 -> 0.4.8
-Date: Thu, 27 Apr 2023 16:24:24 +0000
-Message-ID: <228459.r1404452179@nixpkgs.nixlore.dev>
-In-Reply-To: <228459@nixpkgs.nixlore.dev>
-References: <228459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 0.58.6 -> 0.58.7
+Date: Thu, 27 Apr 2023 16:31:00 +0000
+Message-ID: <228551.c1526002268@nixpkgs.nixlore.dev>
+In-Reply-To: <228551@nixpkgs.nixlore.dev>
+References: <228551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228459#pullrequestreview-1404452179
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228551#issuecomment-1526002268
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 228551` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+  1 package built:
+
+- qovery-cli
