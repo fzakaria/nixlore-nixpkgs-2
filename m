@@ -1,38 +1,48 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matio: build with cmake, fixes cross compilation
-Date: Thu, 27 Apr 2023 02:43:08 +0000
-Message-ID: <228438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matio: build with cmake, fixes cross compilation
+Date: Thu, 27 Apr 2023 02:43:09 +0000
+Message-ID: <228438.patch.3c015772bf53@nixpkgs.nixlore.dev>
+In-Reply-To: <228438@nixpkgs.nixlore.dev>
+References: <228438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228438/commits/3c015772bf5396fb0b4e571d9497299cd3477c25
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228438
-base-commit: a7eb77e92150f28b53db5195e9647e977441c6f7
+ pkgs/development/libraries/matio/default.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/matio/default.nix b/pkgs/development/libraries/matio/default.nix
+index a1aee4dd8f51..b53c748e933a 100644
+--- a/pkgs/development/libraries/matio/default.nix
++++ b/pkgs/development/libraries/matio/default.nix
+@@ -1,12 +1,24 @@
+-{ lib, stdenv, fetchurl }:
++{ lib
++, stdenv
++, fetchurl
++, cmake
++}:
++
+ stdenv.mkDerivation rec {
+   pname = "matio";
+   version = "1.5.23";
++
+   src = fetchurl {
+     url = "mirror://sourceforge/matio/${pname}-${version}.tar.gz";
+     sha256 = "sha256-n5Hq5mHfRupTwxGhstz/cgUQlbAjxhLXy/wJQGyfTW4=";
+   };
+ 
++  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = [
++    "-DMATIO_MAT73=OFF" # requires hdf5 with does not cross compile yet
++  ];
++
+   meta = with lib; {
+     description = "A C library for reading and writing Matlab MAT files";
+     homepage = "http://matio.sourceforge.net/";
