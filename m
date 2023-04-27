@@ -1,17 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remove python2 from datadog service
-Date: Thu, 27 Apr 2023 09:11:42 +0000
-Message-ID: <228312.c1525216125@nixpkgs.nixlore.dev>
-In-Reply-To: <228312@nixpkgs.nixlore.dev>
-References: <228312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2023.5 -> 1.2023.6
+Date: Thu, 27 Apr 2023 09:12:04 +0000
+Message-ID: <228475.r1403581149@nixpkgs.nixlore.dev>
+In-Reply-To: <228475@nixpkgs.nixlore.dev>
+References: <228475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228312#issuecomment-1525216125
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228475#pullrequestreview-1403581149
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @sandydoo (according to https://github.com/NixOS/nixpkgs/issues/222932#issuecomment-1525207268 you are THE datadog+nixpkgs expert :) )
+Approved.
 
-EDIT: commit title should be edited when merging
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
