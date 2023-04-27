@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "noahp" <noahp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] write-qt-apps-hook.sh: use make-binary-wrapper for significant speedups
-Date: Thu, 27 Apr 2023 18:48:56 +0000
-Message-ID: <225881.c1526164506@nixpkgs.nixlore.dev>
-In-Reply-To: <225881@nixpkgs.nixlore.dev>
-References: <225881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dtrx: 8.4.0 -> 8.5.0
+Date: Thu, 27 Apr 2023 19:21:23 +0000
+Message-ID: <225953.c1526231473@nixpkgs.nixlore.dev>
+In-Reply-To: <225953@nixpkgs.nixlore.dev>
+References: <225953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225881#issuecomment-1526164506
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225953#issuecomment-1526231473
+X-GitHub-Login: noahp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/telegram-fails-to-run-sigsegv-address-boundary-error/27667/2
+Correct, this was due to setuptools update tripping on a pretty sketchy bit in the dtrx setup.cfg. It's now fixed in dtrx 8.5.1 (also pushed to PyPI):
+https://github.com/dtrx-py/dtrx/releases/tag/8.5.1
