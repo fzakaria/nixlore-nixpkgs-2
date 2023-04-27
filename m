@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pylsqpack: 0.3.16 -> 0.3.17
-Date: Thu, 27 Apr 2023 12:09:16 +0000
-Message-ID: <228512.patch.f13c8704bc25@nixpkgs.nixlore.dev>
-In-Reply-To: <228512@nixpkgs.nixlore.dev>
-References: <228512@nixpkgs.nixlore.dev>
+Subject: Re: VM fails to boot correctly with additional drives via virtualisation.qemu.drives
+Date: Thu, 27 Apr 2023 12:13:34 +0000
+Message-ID: <228355.c1525584969@nixpkgs.nixlore.dev>
+In-Reply-To: <228355@nixpkgs.nixlore.dev>
+References: <228355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228512/commits/f13c8704bc25835b49019e87bba0b52393f3f920
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228355#issuecomment-1525584969
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylsqpack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi there,
 
-diff --git a/pkgs/development/python-modules/pylsqpack/default.nix b/pkgs/development/python-modules/pylsqpack/default.nix
-index 73e54377e66c..3c2eba13d2b9 100644
---- a/pkgs/development/python-modules/pylsqpack/default.nix
-+++ b/pkgs/development/python-modules/pylsqpack/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "pylsqpack";
--  version = "0.3.16";
-+  version = "0.3.17";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-tnps4/aTfYUGgYJ3FL5zCqNhwEnjd1Lj7Z3xHn8jL/s=";
-+    hash = "sha256-LyB3jblW3H5LGop5ci1XpGUMRZl/tlwTUsv4XreqPOI=";
-   };
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+Can you check that `/mnt-root/nix/store/vs51yw4s7xmsqxivap64ry2yfzjhdxji-systemd-253.2/lib/systemd/system-generators/systemd-integritysetup-generator` references (or is) a binary for the correct architecture? `file`, etc. (or even better: try to run the binaries yourself).
+
+> One thing is that nix on the host is very slow with a possible IO/filesystem bottleneck among other things (antivirus I don't have control over?). 
+
+Hm, alright but:
+
+> Within the VM everything is blazing fast. I want to build a VM on the host once and then work more or less within the VM only.
+
+Does that mean you want to run *without* the host nix store? In that case, it just makes sense to have a Nix store image or have it baked into your "whole system partition" (enabled by `useBootLoader = true;`)
