@@ -1,54 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openscenegraph: fix build on darwin
-Date: Thu, 27 Apr 2023 18:11:38 +0000
-Message-ID: <228575.patch.4cdc34959b66@nixpkgs.nixlore.dev>
-In-Reply-To: <228575@nixpkgs.nixlore.dev>
-References: <228575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.latex2mathml: 3.75.2 -> 3.75.3
+Date: Thu, 27 Apr 2023 18:20:54 +0000
+Message-ID: <228576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228575/commits/4cdc34959b66e7613bc246c1557ac4eb91b2ee1c
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228576
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openscenegraph/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                       | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/openscenegraph/default.nix b/pkgs/development/libraries/openscenegraph/default.nix
-index 891c5121b0e7..8fc4539c6687 100644
---- a/pkgs/development/libraries/openscenegraph/default.nix
-+++ b/pkgs/development/libraries/openscenegraph/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchFromGitHub, cmake, pkg-config, doxygen,
-   libX11, libXinerama, libXrandr, libGLU, libGL,
-   glib, ilmbase, libxml2, pcre, zlib,
--  AGL, Carbon, Cocoa, Foundation,
-+  AGL, Accelerate, Carbon, Cocoa, Foundation,
-   boost,
-   jpegSupport ? true, libjpeg,
-   exrSupport ? false, openexr,
-@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optional sdlSupport SDL2
-     ++ lib.optional restSupport asio
-     ++ lib.optionals withExamples [ fltk ]
--    ++ lib.optionals stdenv.isDarwin [ AGL Carbon Cocoa Foundation ]
-+    ++ lib.optionals stdenv.isDarwin [ AGL Accelerate Carbon Cocoa Foundation ]
-     ++ lib.optional (restSupport || colladaSupport) boost
-   ;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 82e27448e190..f122e99aed67 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23064,7 +23064,7 @@ with pkgs;
-   opensaml-cpp = callPackage ../development/libraries/opensaml-cpp { };
- 
-   openscenegraph = callPackage ../development/libraries/openscenegraph {
--    inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Foundation;
-+    inherit (darwin.apple_sdk.frameworks) AGL Accelerate Carbon Cocoa Foundation;
-   };
- 
-   openslide = callPackage ../development/libraries/openslide { };
+https://github.com/roniemartinez/latex2mathml/compare/3.75.2...3.75.3
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228576
+base-commit: bed9cf729a349d907db7d1cb4188a92e09fbfce7
