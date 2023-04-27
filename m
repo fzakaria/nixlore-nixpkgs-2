@@ -1,22 +1,31 @@
-From: "mped-oticon" <mped-oticon@users.noreply.github.com>
+From: "BKSalman" <BKSalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualisation/proxmox-image: fix SIGABRT during image generation
-Date: Thu, 27 Apr 2023 07:08:34 +0000
-Message-ID: <224282.c1524927651@nixpkgs.nixlore.dev>
-In-Reply-To: <224282@nixpkgs.nixlore.dev>
-References: <224282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ytdlp-gui: init at 0.2.5
+Date: Thu, 27 Apr 2023 11:00:09 +0000
+Message-ID: <224140.rc1178986279@nixpkgs.nixlore.dev>
+In-Reply-To: <224140.rc1176892087@nixpkgs.nixlore.dev>
+References: <224140@nixpkgs.nixlore.dev> <224140.rc1176892087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224282#issuecomment-1524927651
-X-GitHub-Login: mped-oticon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224140#discussion_r1178986279
+X-GitHub-Login: BKSalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also get the *errp assert on non-NixOS (and not on NIxOS), but this patch does not fix it for me.
-It seems to me to be a memory initialization-issue in the vma tool itself -- which may be sensitive on the output path.
+> diff --git a/pkgs/applications/misc/ytdlp-gui/default.nix b/pkgs/applications/misc/ytdlp-gui/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    done
+> +    install -Dm644 "$src/data/applications/ytdlp-gui.desktop" -t "$out/share/applications/"
+> +  '';
+> +
+> +  postFixup = ''
+> +    wrapProgram $out/bin/ytdlp-gui \
+> +      --prefix PATH : ${lib.makeBinPath [ pkgs.gnome.zenity pkgs.libsForQt5.kdialog]}\
+> +      --suffix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath buildInputs}
 
-I'm currently trying to enable debug symbols, and using rr and valgrind.
+> Please take a look at the repo for examples
 
-This may also have been fixed in newer QEMU versions:
-https://lists.gnu.org/archive/html/qemu-devel/2021-06/msg02495.html
-Moving to qemu 7.2 and newer patch from proxmox may also fix it.
+I've looked at [this](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/backup/ludusavi/default.nix) (it uses "Iced" the same GUI library I'm using, but it's using a different renderer), but it doesn't work, even after adding `vulkan-loader`, and  `vulkan-headers`, probably because `Vulkan` isn't being loaded or something like that, do you have a solution for that?
+
+also, could you please explain the benefit of using `patchelf` over `wrapProgram`?
