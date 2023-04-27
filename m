@@ -1,68 +1,66 @@
 From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python310Packages.ltpycld2: init at 0.42
-Date: Thu, 27 Apr 2023 16:55:56 +0000
-Message-ID: <228563.patch.e5813d69a2f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python310Packages.morfessor: init at 2.0.6
+Date: Thu, 27 Apr 2023 16:55:57 +0000
+Message-ID: <228563.patch.0d370f3e8b04@nixpkgs.nixlore.dev>
 In-Reply-To: <228563@nixpkgs.nixlore.dev>
 References: <228563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228563/commits/e5813d69a2f62000d45e35beef2aa25d69162f58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228563/commits/0d370f3e8b04ac4102f6ce84ed15863df0609584
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ltpycld2/default.nix       | 29 +++++++++++++++++++
+ .../python-modules/morfessor/default.nix      | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/ltpycld2/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/morfessor/default.nix
 
-diff --git a/pkgs/development/python-modules/ltpycld2/default.nix b/pkgs/development/python-modules/ltpycld2/default.nix
+diff --git a/pkgs/development/python-modules/morfessor/default.nix b/pkgs/development/python-modules/morfessor/default.nix
 new file mode 100644
-index 000000000000..558dab085dd9
+index 000000000000..5301438d4ecd
 --- /dev/null
-+++ b/pkgs/development/python-modules/ltpycld2/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv
-+, lib
++++ b/pkgs/development/python-modules/morfessor/default.nix
+@@ -0,0 +1,27 @@
++{ lib
 +, buildPythonPackage
 +, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "LTpycld2";
-+  version = "0.42";
++  pname = "Morfessor";
++  version = "2.0.6";
 +
 +  format = "setuptools";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "948d0c1ab5518ab4efcbcc3cd73bb29f809f1dfb30f4d2fbd81b175a1ffeb516";
++    sha256 = "bb3beac234341724c5f640f65803071f62373a50dba854d5a398567f9aefbab2";
 +  };
 +
-+  doCheck = false; # completely broken tests
++  checkPhase = "python -m unittest -v morfessor/test/*";
 +
-+  pythonImportsCheck = [ "pycld2" ];
++  pythonImportsCheck = [ "morfessor" ];
 +
 +  meta = with lib; {
-+    description = "Python bindings around Google Chromium's embedded compact language detection library (CLD2)";
-+    homepage = "https://github.com/LibreTranslate/pycld2";
-+    license = licenses.asl20;
++    description = "A tool for unsupervised and semi-supervised morphological segmentation";
++    homepage = "https://github.com/aalto-speech/morfessor";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ misuzu ];
-+    broken = stdenv.isDarwin;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e1fa34835e11..f377958089a1 100644
+index f377958089a1..c3b0ed7c7f88 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5941,6 +5941,8 @@ self: super: with self; {
+@@ -6428,6 +6428,8 @@ self: super: with self; {
  
-   lsprotocol = callPackage ../development/python-modules/lsprotocol { };
+   moretools = callPackage ../development/python-modules/moretools { };
  
-+  ltpycld2 = callPackage ../development/python-modules/ltpycld2 { };
++  morfessor = callPackage ../development/python-modules/morfessor { };
 +
-   luddite = callPackage ../development/python-modules/luddite { };
+   morphys = callPackage ../development/python-modules/morphys { };
  
-   ludios_wpull = callPackage ../development/python-modules/ludios_wpull { };
+   mortgage = callPackage ../development/python-modules/mortgage { };
