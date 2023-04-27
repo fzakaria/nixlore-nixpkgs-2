@@ -1,44 +1,74 @@
-From: "ragingpastry" <ragingpastry@users.noreply.github.com>
+From: "Nick Wilburn" <senior.crepe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zarf: init at 0.26.2
-Date: Thu, 27 Apr 2023 15:47:43 +0000
-Message-ID: <228557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zarf: init at 0.26.2
+Date: Thu, 27 Apr 2023 15:47:44 +0000
+Message-ID: <228557.patch.bc861c066c72@nixpkgs.nixlore.dev>
+In-Reply-To: <228557@nixpkgs.nixlore.dev>
+References: <228557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228557/commits/bc861c066c724f45668f560536db8b0dc018b365
 X-GitHub-Login: ragingpastry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Zarf is a package to help with deploying BigBang to air-gapped Kubernetes. BigBang is an architecture which adheres to the DevSecOps Reference design.
-
-https://github.com/defenseunicorns/zarf
-https://repo1.dso.mil/big-bang/bigbang
-https://software.af.mil/dsop/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228557
-base-commit: 0c29d0e25a417a6cffa170cc4adb5f94e836d0e6
+ .../networking/cluster/zarf/default.nix       | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/zarf/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/zarf/default.nix b/pkgs/applications/networking/cluster/zarf/default.nix
+new file mode 100644
+index 000000000000..8ceacdf1261e
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/zarf/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "zarf";
++  version = "0.26.2";
++
++  src = fetchFromGitHub {
++    owner = "defenseunicorns";
++    repo = "zarf";
++    rev = "v${version}";
++    hash = "sha256-45ZGHw/u0IkDJSlNaNg9At4rvBU9+CVix8Bp58hE6gk=";
++  };
++
++  vendorHash = "sha256-5k2NnQ18bL0v7YHTvw2nz5H5n5DQOmozkUhyf97eKl8=";
++  proxyVendor = true;
++
++  preBuild = ''
++    mkdir -p build/ui
++    touch build/ui/index.html
++  '';
++
++  doCheck = false;
++
++  ldflags = [ "-s" "-w" "-X" "github.com/defenseunicorns/zarf/src/config.CLIVersion=${src.rev}" "-X" "k8s.io/component-base/version.gitVersion=v0.0.0+zarf${src.rev}" "-X" "k8s.io/component-base/version.gitCommit=${src.rev}" "-X" "k8s.io/component-base/version.buildDate=1970-01-01T00:00:00Z" ];
++
++  meta = with lib; {
++    description = "DevSecOps for Air Gap & Limited-Connection Systems. https://zarf.dev";
++    homepage = "https://github.com/defenseunicorns/zarf.git";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ragingpastry ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 17cc6784d66b..6257fa62339f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35237,6 +35237,8 @@ with pkgs;
+ 
+   zammad = callPackage ../applications/networking/misc/zammad { };
+ 
++  zarf = callPackage ../applications/networking/cluster/zarf { };
++
+   zathuraPkgs = callPackage ../applications/misc/zathura { };
+   zathura = zathuraPkgs.zathuraWrapper;
+ 
