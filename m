@@ -1,39 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alephone: fix cross compilation by setting AR in makeFlags
-Date: Thu, 27 Apr 2023 12:35:44 +0000
-Message-ID: <228516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alephone: fix cross compilation by setting AR in makeFlags
+Date: Thu, 27 Apr 2023 12:35:45 +0000
+Message-ID: <228516.patch.e252ea9d0640@nixpkgs.nixlore.dev>
+In-Reply-To: <228516@nixpkgs.nixlore.dev>
+References: <228516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228516/commits/e252ea9d06402a215968c9e5b073d125ed6db072
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] riscv64-linux (cross)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228516
-base-commit: 1a41826ad482ac29375d2f676dae89d22d59124b
+ pkgs/games/alephone/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/games/alephone/default.nix b/pkgs/games/alephone/default.nix
+index 98b21865d7ca..0a88c91e8a84 100644
+--- a/pkgs/games/alephone/default.nix
++++ b/pkgs/games/alephone/default.nix
+@@ -39,6 +39,7 @@ let
+     ];
+ 
+     configureFlags = [ "--with-boost=${boost}" ];
++    makeFlags = [ "AR:=$(AR)" ];
+ 
+     enableParallelBuilding = true;
+ 
