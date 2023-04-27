@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_kubernetes-helmPlugins.helm-secrets_4.2.2_?= =?utf-8?q?=E2=86=92_4.4.2?=
-Date: Thu, 27 Apr 2023 17:40:05 +0000
-Message-ID: <223980.closed.1682617205@nixpkgs.nixlore.dev>
-In-Reply-To: <223980@nixpkgs.nixlore.dev>
-References: <223980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-teleport: init at 0.6.5
+Date: Thu, 27 Apr 2023 18:12:52 +0000
+Message-ID: <223953.merged.1682619172@nixpkgs.nixlore.dev>
+In-Reply-To: <223953@nixpkgs.nixlore.dev>
+References: <223953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223980
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223953
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a735718ba820c2c3a55f29f278cd9ab142a013bb.
