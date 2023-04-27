@@ -1,17 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: PipeWire
-Date: Wed, 26 Apr 2023 13:14:02 +0000
-Message-ID: <220967.c1523402001@nixpkgs.nixlore.dev>
-In-Reply-To: <220967@nixpkgs.nixlore.dev>
-References: <220967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goredo: 1.21.0 -> 1.30.0
+Date: Thu, 27 Apr 2023 11:46:41 +0000
+Message-ID: <220687.c1525549841@nixpkgs.nixlore.dev>
+In-Reply-To: <220687@nixpkgs.nixlore.dev>
+References: <220687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220967#issuecomment-1523402001
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220687#issuecomment-1525549841
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here are some information https://nixos.wiki/wiki/PipeWire
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-That too is outdated (or even wrong).
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2145
