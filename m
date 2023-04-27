@@ -1,44 +1,41 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] matrix-sdk-crypto-nodejs: reintroduce 0.1.0-beta.3
-Date: Thu, 27 Apr 2023 15:38:28 +0000
-Message-ID: <228553.patch.83292811117d@nixpkgs.nixlore.dev>
-In-Reply-To: <228553@nixpkgs.nixlore.dev>
-References: <228553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taskjuggler: 3.6.0 -> 3.7.2
+Date: Thu, 27 Apr 2023 15:38:38 +0000
+Message-ID: <228554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228553/commits/83292811117d8079648988df23419fd01fbec729
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228554
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use in matrix-appservice-slack, matrix-appservice-discord & mjolnir
+###### Description of changes
+
+Made with
+`nix-shell maintainers/scripts/update.nix --argstr package taskjuggler`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../Cargo-beta.3.lock                         | 5564 +++++++++++++++
- .../Cargo-beta.6.lock                         | 6253 +++++++++++++++++
- .../matrix-sdk-crypto-nodejs/Cargo.lock       | 6253 -----------------
- .../matrix-sdk-crypto-nodejs/beta3.nix        |   13 +
- .../matrix-sdk-crypto-nodejs/default.nix      |   66 +-
- .../matrix-sdk-crypto-nodejs/generic.nix      |   60 +
- .../remove-duplicate-dependency.patch         |   55 +
- pkgs/top-level/all-packages.nix               |   13 +-
- 8 files changed, 11963 insertions(+), 6314 deletions(-)
- create mode 100644 pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo-beta.3.lock
- create mode 100644 pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo-beta.6.lock
- delete mode 100644 pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo.lock
- create mode 100644 pkgs/development/libraries/matrix-sdk-crypto-nodejs/beta3.nix
- create mode 100644 pkgs/development/libraries/matrix-sdk-crypto-nodejs/generic.nix
- create mode 100644 pkgs/development/libraries/matrix-sdk-crypto-nodejs/remove-duplicate-dependency.patch
-
-[nixlore: this patch is 454096 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo-beta.3.lock b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo-beta.3.lock
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo-beta.6.lock b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo-beta.6.lock
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo.lock b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo.lock
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/beta3.nix b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/beta3.nix
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/default.nix b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/default.nix
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/generic.nix b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/generic.nix
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/remove-duplicate-dependency.patch b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/remove-duplicate-dependency.patch
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/83292811117d8079648988df23419fd01fbec729.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/228554
+base-commit: 76a85de7a731a037f44f1fcc81165c934c66b0a2
