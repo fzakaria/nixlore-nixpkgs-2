@@ -1,27 +1,37 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] [WIP] File set combinators
-Date: Wed, 26 Apr 2023 22:21:59 +0000
-Message-ID: <222981.rc1178451882@nixpkgs.nixlore.dev>
-In-Reply-To: <222981.patch.80e6630e56e3@nixpkgs.nixlore.dev>
-References: <222981@nixpkgs.nixlore.dev> <222981.patch.80e6630e56e3@nixpkgs.nixlore.dev>
+Subject: Re: datadog-agent does not include integration/plugins
+Date: Thu, 27 Apr 2023 09:08:04 +0000
+Message-ID: <222932.c1525207268@nixpkgs.nixlore.dev>
+In-Reply-To: <222932@nixpkgs.nixlore.dev>
+References: <222932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#discussion_r1178451882
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222932#issuecomment-1525207268
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/functions/fileset.section.md b/doc/functions/fileset.section.md
-> @@ -0,0 +1,130 @@
-> [...]
-> +
-> +A fileset can be used in a derivation build by passing it as a `src` to any `stdenv.mkDerivation`-based builder. It is then necessary to also set `sourceRoot` to the path of the builder entry point.
-> +```nix
-> +stdenv.mkDerivation {
-> +  src = lib.sources.fromFileset {
-> +    # By default "source"
-> +    name = "myProject";
-> +    entryPoint = ./.;
+Looks like setuptools wasn't building the `base` and `checks` modules.
+https://github.com/NixOS/nixpkgs/pull/228478 and https://github.com/sandydoo/nixpkgs/tree/fix/datadog-integrations should fix the integrations.
 
-Not sure what the state of completion here is, but it looks like the interface and the explanation needs more work. Leaving this comment as a reminder, also for myself.
+Datadog is planning on dropping setuptools, so we should switch over to pyproject. The blocker is that there are a number of missing dependencies that aren't on nixpkgs yet, but I've started working on that.
+
+@ketzacoatl, the Docker integration was rewritten in Go and is now built together with the `datadog-agent`. You can enable it with:
+
+```nix
+{
+  services.datadog-agent = {
+    enable = true;
+    package = pkgs.datadog-agent.override {
+      extraTags = [ "docker" ];
+    };
+  };
+}
+```
+
+I have no idea why they're now called `tags` 🤷 
+
+> When configuring the datadog-agent, the standard integrations/plugins (docker, nginx, apache, postgres, etc, etc) should be installed and available to the agent if the agent is configured to use them.
+
+Yeah, we need to rethink how these integrations are enabled. Now that some of them are part of the `datadog-agent`, it's become quite a pain to set up.
