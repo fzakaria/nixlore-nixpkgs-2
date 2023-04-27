@@ -1,50 +1,38 @@
-From: "GrabbenD" <GrabbenD@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [AMDGPU/Mesa] Wrong primary adapter with dual GPU setup?
-Date: Thu, 27 Apr 2023 22:28:32 +0000
-Message-ID: <228586.c1526635572@nixpkgs.nixlore.dev>
-In-Reply-To: <228586@nixpkgs.nixlore.dev>
-References: <228586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-full: fix build on darwin
+Date: Thu, 27 Apr 2023 22:30:22 +0000
+Message-ID: <228614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228586#issuecomment-1526635572
-X-GitHub-Login: GrabbenD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228614
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the GPU (RX 6800 XT) isn't detected any longer (`Device: llvmpipe (LLVM 15.0.7, 256 bits) (0xffffffff)`)?
-```console
-$ nix-shell -p glxinfo --run "glxinfo -B"
-name of display: :0
-display: :0  screen: 0
-direct rendering: Yes
-Extended renderer info (GLX_MESA_query_renderer):
-    Vendor: Mesa (0xffffffff)
-    Device: llvmpipe (LLVM 15.0.7, 256 bits) (0xffffffff)
-    Version: 23.0.3
-    Accelerated: no
-    Video memory: 64222MB
-    Unified memory: yes
-    Preferred profile: core (0x1)
-    Max core profile version: 4.5
-    Max compat profile version: 4.5
-    Max GLES1 profile version: 1.1
-    Max GLES[23] profile version: 3.2
-OpenGL vendor string: Mesa
-OpenGL renderer string: llvmpipe (LLVM 15.0.7, 256 bits)
-OpenGL core profile version string: 4.5 (Core Profile) Mesa 23.0.3
-OpenGL core profile shading language version string: 4.50
-OpenGL core profile context flags: (none)
-OpenGL core profile profile mask: core profile
+###### Description of changes
 
-OpenGL version string: 4.5 (Compatibility Profile) Mesa 23.0.3
-OpenGL shading language version string: 4.50
-OpenGL context flags: (none)
-OpenGL profile mask: compatibility profile
+###### Things done
 
-OpenGL ES profile version string: OpenGL ES 3.2 Mesa 23.0.3
-OpenGL ES profile shading language version string: OpenGL ES GLSL ES 3.20
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Is there a new configuration required to properly use AMDGPU in the unstable channel?
-Not sure who to ping apart from MESA maintainers, @primeos @vcunat
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228614
+base-commit: 715c2121e203732e4d72284ad030625b0759e5ca
