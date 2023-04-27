@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lib/systems: add UEFI systems for i686, aarch64, x86_64 as examples
-Date: Thu, 27 Apr 2023 10:15:39 +0000
-Message-ID: <226145.r1403683064@nixpkgs.nixlore.dev>
-In-Reply-To: <226145@nixpkgs.nixlore.dev>
-References: <226145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: only disable aligned_alloc for darwin build/host/target platforms
+Date: Thu, 27 Apr 2023 16:36:44 +0000
+Message-ID: <226290.c1526009145@nixpkgs.nixlore.dev>
+In-Reply-To: <226290@nixpkgs.nixlore.dev>
+References: <226290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226145#pullrequestreview-1403683064
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226290#issuecomment-1526009145
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please break this up into a minimum of three separate PRs: `lib/systems`, `cc-wrapper`, and everything else.
-
-The `lib/systems` part needs some changes (see below) but is basically feasible.  I have very serious concerns about the `cc-wrapper` approach.
+Time for `staging`, or wait a bit more?
