@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nodejs*: normalise names to better fit other packages
-Date: Wed, 26 Apr 2023 13:31:12 +0000
-Message-ID: <199835.rc1177886413@nixpkgs.nixlore.dev>
-In-Reply-To: <199835.patch.9dc7d17ed874@nixpkgs.nixlore.dev>
-References: <199835@nixpkgs.nixlore.dev> <199835.patch.9dc7d17ed874@nixpkgs.nixlore.dev>
+Date: Thu, 27 Apr 2023 15:10:01 +0000
+Message-ID: <199835.rc1179311106@nixpkgs.nixlore.dev>
+In-Reply-To: <199835.rc1177886413@nixpkgs.nixlore.dev>
+References: <199835@nixpkgs.nixlore.dev> <199835.rc1177886413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199835#discussion_r1177886413
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199835#discussion_r1179311106
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -          url = "https://github.com/svanderburg/node2nix/commit/91aa511fe7107938b0409a02ab8c457a6de2d8ca.patch";
 > -          hash = "sha256-ISiKYkur/o8enKDzJ8mQndkkSC4yrTNlheqyH+LiXlU=";
 
-@SuperSandro2000, was this second patch to node2nix removed intentionally or in error?
-
-It is absolutely still needed
+Yeah, that was an error from me. #228545
