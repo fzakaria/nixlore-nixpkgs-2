@@ -1,67 +1,38 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cc-wrapper should respect positional arguments after end of options
-Date: Thu, 27 Apr 2023 03:32:30 +0000
-Message-ID: <228136.c1524606139@nixpkgs.nixlore.dev>
-In-Reply-To: <228136@nixpkgs.nixlore.dev>
-References: <228136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trunk-io: 1.2.3 -> 1.2.4
+Date: Thu, 27 Apr 2023 03:35:29 +0000
+Message-ID: <228443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228136#issuecomment-1524606139
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228443
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@expipiplus1 Sounds good to me!
+###### Description of changes
 
-I think none of the other loops should need to worry about the extra positional args; as per [this](https://github.com/llvm/llvm-project/commit/ed1d07282cc9d8e4c25d585e03e5c8a1b6f63a74), only files are allowed after `--`. The purity check _may_ wish to inspect these files but IIRC today it doesn't look at bare files unless they're preceded by `-I/` or `-I ` or such:
-https://github.com/NixOS/nixpkgs/blob/3d53723112c6045bd6534ebeb536056fec5a16f8/pkgs/build-support/cc-wrapper/cc-wrapper.sh#L80-L107
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-I threw together a quick patch (untested):
-```patch
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index cf9a351f395..c572e49b1d1 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -33,6 +33,7 @@ cInclude=1
- expandResponseParams "$@"
- linkType=$(checkLinkType "${params[@]}")
- 
-+declare -ag positionalArgs=()
- declare -i n=0
- nParams=${#params[@]}
- while (( "$n" < "$nParams" )); do
-@@ -52,6 +53,16 @@ while (( "$n" < "$nParams" )); do
-                 c++*) isCxx=1 ;;
-             esac
-             ;;
-+        --) # Everything else is positional args!
-+            # See: https://github.com/llvm/llvm-project/commit/ed1d07282cc9d8e4c25d585e03e5c8a1b6f63a74
-+
-+            # Any positional arg (i.e. any argument after `--`) will be
-+            # interpreted as a "non flag" arg:
-+            if [[ -v "params[$n]" ]]; then nonFlagArgs=1; fi
-+
-+            params=("${params[@]:0:$n}")
-+            positionalArgs=("${params[@]:$n}")
-+            ;;
-         -?*) ;;
-         *) nonFlagArgs=1 ;; # Includes a solitary dash (`-`) which signifies standard input; it is not a flag
-     esac
-@@ -205,6 +216,12 @@ if [ "$cc1" = 1 ]; then
-   extraBefore=()
- fi
- 
-+# Finally, if we got any positional args, append them to `extraAfter`
-+# now:
-+if [[ "${#positionalArgs[@]}" -gt 0 ]]; then
-+    extraAfter+=(-- "${positionalArgs[@]}")
-+fi
-+
- # Optionally print debug info.
- if (( "${NIX_DEBUG:-0}" >= 1 )); then
-     # Old bash workaround, see ld-wrapper for explanation.
-```
-I'll try it out/add some cc-wrapper tests/open a PR once I get back to a computer — unless you beat me to it! :slightly_smiling_face:
+GitHub: https://github.com/NixOS/nixpkgs/pull/228443
+base-commit: 8e3b64db39f2aaa14b35ee5376bd6a2e707cadc2
