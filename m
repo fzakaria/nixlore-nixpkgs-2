@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freenet: Reduce closure size
-Date: Thu, 27 Apr 2023 18:40:50 +0000
-Message-ID: <228386.merged.1682620850@nixpkgs.nixlore.dev>
-In-Reply-To: <228386@nixpkgs.nixlore.dev>
-References: <228386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark: 8.9 -> 9.1.4
+Date: Thu, 27 Apr 2023 18:41:04 +0000
+Message-ID: <228480.c1526155246@nixpkgs.nixlore.dev>
+In-Reply-To: <228480@nixpkgs.nixlore.dev>
+References: <228480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228386
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228480#issuecomment-1526155246
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bc608894556b6b4b95a38696b0dd69e86bdfd55.
+Result of `nixpkgs-review pr 228480` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mark
