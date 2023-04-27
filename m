@@ -1,238 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiosqlite: 0.18.0 -> 0.19.0
-Date: Thu, 27 Apr 2023 22:15:23 +0000
-Message-ID: <228605.c1526609779@nixpkgs.nixlore.dev>
-In-Reply-To: <228605@nixpkgs.nixlore.dev>
-References: <228605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dtrx: 8.5.0 -> 8.5.1
+Date: Thu, 27 Apr 2023 22:17:36 +0000
+Message-ID: <228613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228605#issuecomment-1526609779
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228613
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228605` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  45 packages failed to build:
+###### Things done
 
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-- dyndnsc
-- dyndnsc.dist
-- home-assistant-component-tests.hassio
-- home-assistant-component-tests.homeassistant_hardware
-- home-assistant-component-tests.homeassistant_sky_connect
-- home-assistant-component-tests.homeassistant_yellow
-- home-assistant-component-tests.otbr
-- home-assistant-component-tests.zha
-- manim
-- manim.dist
-- python310Packages.json-logging
-- python310Packages.json-logging.dist
-- python310Packages.jupyterlab-git
-- python310Packages.jupyterlab-git.dist
-- python310Packages.orm
-- python310Packages.orm.dist
-- python310Packages.ormar
-- python310Packages.ormar.dist
-- python310Packages.pytest-ansible
-- python310Packages.pytest-ansible.dist
-- python310Packages.strawberry-graphql
-- python310Packages.strawberry-graphql.dist
-- python310Packages.zigpy-znp
-- python310Packages.zigpy-znp.dist
-- python311Packages.django-admin-sortable2
-- python311Packages.django-admin-sortable2.dist
-- python311Packages.django_4
-- python311Packages.django_4.dist
-- python311Packages.json-logging
-- python311Packages.json-logging.dist
-- python311Packages.jupyterlab-git
-- python311Packages.jupyterlab-git.dist
-- python311Packages.orm
-- python311Packages.orm.dist
-- python311Packages.ormar
-- python311Packages.ormar.dist
-- python311Packages.pytest-ansible
-- python311Packages.pytest-ansible.dist
-- python311Packages.sopel
-- python311Packages.sopel.dist
-- python311Packages.strawberry-graphql
-- python311Packages.strawberry-graphql.dist
-- tandoor-recipes
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  172 packages built:
-
-- ansible (python310Packages.ansible-core)
-- ansible-later (python310Packages.ansible-later)
-- ansible-later.dist (python310Packages.ansible-later.dist)
-- ansible-lint (python310Packages.ansible-lint)
-- ansible-lint.dist (python310Packages.ansible-lint.dist)
-- ansible.dist (python310Packages.ansible-core.dist)
-- ansible_2_12
-- ansible_2_12.dist
-- ansible_2_13
-- ansible_2_13.dist
-- chia
-- chia-dev-tools
-- chia-dev-tools.dist
-- chia.dist
-- etebase-server (python310Packages.etebase-server)
-- gallia
-- gallia.dist
-- healthchecks
-- heisenbridge
-- heisenbridge.dist
-- kargo
-- kargo.dist
-- khoj
-- khoj.dist
-- mautrix-facebook
-- mautrix-facebook.dist
-- mautrix-googlechat
-- mautrix-googlechat.dist
-- mautrix-signal
-- mautrix-signal.dist
-- mautrix-telegram
-- mautrix-telegram.dist
-- netbox
-- opsdroid
-- opsdroid.dist
-- paperless-ngx
-- parsedmarc (python310Packages.parsedmarc)
-- parsedmarc.dist (python310Packages.parsedmarc.dist)
-- peering-manager
-- python310Packages.aiosqlite
-- python310Packages.aiosqlite.dist
-- python310Packages.ansible
-- python310Packages.ansible-compat
-- python310Packages.ansible-compat.dist
-- python310Packages.ansible-kernel
-- python310Packages.ansible-kernel.dist
-- python310Packages.ansible-runner
-- python310Packages.ansible-runner.dist
-- python310Packages.ansible.dist
-- python310Packages.aria2p
-- python310Packages.aria2p.dist
-- python310Packages.asyncua
-- python310Packages.asyncua.dist
-- python310Packages.bellows
-- python310Packages.bellows.dist
-- python310Packages.dependency-injector
-- python310Packages.dependency-injector.dist
-- python310Packages.django-admin-sortable2
-- python310Packages.django-admin-sortable2.dist
-- python310Packages.django_4
-- python310Packages.django_4.dist
-- python310Packages.fastapi
-- python310Packages.fastapi-mail
-- python310Packages.fastapi-mail.dist
-- python310Packages.fastapi.dist
-- python310Packages.geoip2
-- python310Packages.geoip2.dist
-- python310Packages.jupyter-server-ydoc
-- python310Packages.jupyter-server-ydoc.dist
-- python310Packages.jupyterlab
-- python310Packages.jupyterlab-lsp
-- python310Packages.jupyterlab-lsp.dist
-- python310Packages.jupyterlab.dist
-- python310Packages.jupytext
-- python310Packages.jupytext.dist
-- python310Packages.mautrix (python310Packages.mautrix-appservice)
-- python310Packages.mautrix.dist (python310Packages.mautrix-appservice.dist)
-- python310Packages.mkdocs-jupyter
-- python310Packages.mkdocs-jupyter.dist
-- python310Packages.mocket
-- python310Packages.mocket.dist
-- python310Packages.slowapi
-- python310Packages.slowapi.dist
-- python310Packages.sopel
-- python310Packages.sopel.dist
-- ttp (python310Packages.ttp)
-- ttp.dist (python310Packages.ttp.dist)
-- python310Packages.ypy-websocket
-- python310Packages.ypy-websocket.dist
-- python310Packages.zha-quirks
-- python310Packages.zha-quirks.dist
-- python310Packages.zigpy
-- python310Packages.zigpy-cc
-- python310Packages.zigpy-cc.dist
-- python310Packages.zigpy-deconz
-- python310Packages.zigpy-deconz.dist
-- python310Packages.zigpy-xbee
-- python310Packages.zigpy-xbee.dist
-- python310Packages.zigpy-zigate
-- python310Packages.zigpy-zigate.dist
-- python310Packages.zigpy.dist
-- python311Packages.aiosqlite
-- python311Packages.aiosqlite.dist
-- python311Packages.ansible
-- python311Packages.ansible-compat
-- python311Packages.ansible-compat.dist
-- python311Packages.ansible-core
-- python311Packages.ansible-core.dist
-- python311Packages.ansible-kernel
-- python311Packages.ansible-kernel.dist
-- python311Packages.ansible-later
-- python311Packages.ansible-later.dist
-- python311Packages.ansible-lint
-- python311Packages.ansible-lint.dist
-- python311Packages.ansible-runner
-- python311Packages.ansible-runner.dist
-- python311Packages.ansible.dist
-- python311Packages.aria2p
-- python311Packages.aria2p.dist
-- python311Packages.asyncua
-- python311Packages.asyncua.dist
-- python311Packages.bellows
-- python311Packages.bellows.dist
-- python311Packages.dependency-injector
-- python311Packages.dependency-injector.dist
-- python311Packages.etebase-server
-- python311Packages.fastapi
-- python311Packages.fastapi-mail
-- python311Packages.fastapi-mail.dist
-- python311Packages.fastapi.dist
-- python311Packages.geoip2
-- python311Packages.geoip2.dist
-- python311Packages.jupyter-server-ydoc
-- python311Packages.jupyter-server-ydoc.dist
-- python311Packages.jupyterlab
-- python311Packages.jupyterlab-lsp
-- python311Packages.jupyterlab-lsp.dist
-- python311Packages.jupyterlab.dist
-- python311Packages.jupytext
-- python311Packages.jupytext.dist
-- python311Packages.mautrix (python311Packages.mautrix-appservice)
-- python311Packages.mautrix.dist (python311Packages.mautrix-appservice.dist)
-- python311Packages.mkdocs-jupyter
-- python311Packages.mkdocs-jupyter.dist
-- python311Packages.mocket
-- python311Packages.mocket.dist
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python311Packages.slowapi
-- python311Packages.slowapi.dist
-- python311Packages.ttp
-- python311Packages.ttp.dist
-- python311Packages.ypy-websocket
-- python311Packages.ypy-websocket.dist
-- python311Packages.zha-quirks
-- python311Packages.zha-quirks.dist
-- python311Packages.zigpy
-- python311Packages.zigpy-zigate
-- python311Packages.zigpy-zigate.dist
-- python311Packages.zigpy-znp
-- python311Packages.zigpy-znp.dist
-- python311Packages.zigpy.dist
-- soco-cli
-- soco-cli.dist
-- spotdl
-- spotdl.dist
-- theharvester
-- theharvester.dist
-- unifi-protect-backup
-- unifi-protect-backup.dist
-- wapiti
-- wapiti.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228613
+base-commit: 66d0200fecc0fdee48dc1b2f3bc0666ef7a85bda
