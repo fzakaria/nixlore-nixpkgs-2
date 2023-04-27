@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CS:GO on steam fails to join game: "VAC was unable to verify your game session"
-Date: Thu, 27 Apr 2023 17:27:33 +0000
-Message-ID: <227791.c1526070534@nixpkgs.nixlore.dev>
-In-Reply-To: <227791@nixpkgs.nixlore.dev>
-References: <227791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2023.4.0 -> 2023.4.1
+Date: Thu, 27 Apr 2023 17:41:24 +0000
+Message-ID: <227885.merged.1682617284@nixpkgs.nixlore.dev>
+In-Reply-To: <227885@nixpkgs.nixlore.dev>
+References: <227885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227791#issuecomment-1526070534
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227885
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This magically solved itself for me 2 days after I gave up on it. Valve things.
-
-90% of the time, this is  the real solution.
+Merged into master as 2a996797079afd7405f1f8276dd315075b988015.
