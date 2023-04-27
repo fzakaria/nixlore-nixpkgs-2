@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Ipu6 continuation
-Date: Wed, 26 Apr 2023 21:37:10 +0000
-Message-ID: <225160.c1524075367@nixpkgs.nixlore.dev>
-In-Reply-To: <225160@nixpkgs.nixlore.dev>
-References: <225160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: alias vendorSha256 to vendorHash
+Date: Thu, 27 Apr 2023 00:00:01 +0000
+Message-ID: <225371.c1524237608@nixpkgs.nixlore.dev>
+In-Reply-To: <225371@nixpkgs.nixlore.dev>
+References: <225371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225160#issuecomment-1524075367
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225371#issuecomment-1524237608
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suspending works for me, and the camera works before and after. Please post feedback in the tracking issue #225743.
+Yeah, to outright remove it is kind of a hassle and really needs to be done with a deprecation over a release cycle.
