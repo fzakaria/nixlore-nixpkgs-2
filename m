@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxKernel.packages.lenovo-legion: init at 2023-04-02-16-53-51
-Date: Thu, 27 Apr 2023 14:42:26 +0000
-Message-ID: <228506.rc1179268906@nixpkgs.nixlore.dev>
+Date: Thu, 27 Apr 2023 14:43:00 +0000
+Message-ID: <228506.rc1179269843@nixpkgs.nixlore.dev>
 In-Reply-To: <228506.patch.77a95ebc947a@nixpkgs.nixlore.dev>
 References: <228506@nixpkgs.nixlore.dev> <228506.patch.77a95ebc947a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228506#discussion_r1179268906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228506#discussion_r1179269843
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,16 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,42 @@
 > [...]
 > +
-> +  preBuild = "cd kernel_module";
+> +    runHook postInstall
+> +  '';
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/platform/x86
-> +    install -p -D -m 444 *.ko $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/platform/x86
+> +  meta = {
+> +    description = "A Linux kernel module for controlling fan and power in Lenovo Legion laptops";
+> +    homepage = "https://github.com/johnfanv2/LenovoLegionLinux";
+> +    license = lib.licenses.gpl2;
 
-Why do we specify the Make variables for this, but then implement it manually here?
+```suggestion
+    license = lib.licenses.gpl2Only;
+```
+
+The non-specific GPL license attrs are deprecated.
