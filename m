@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] UEFI cross: don't overthink it
-Date: Thu, 27 Apr 2023 18:02:06 +0000
-Message-ID: <228374.r1404603260@nixpkgs.nixlore.dev>
-In-Reply-To: <228374@nixpkgs.nixlore.dev>
-References: <228374@nixpkgs.nixlore.dev>
+Subject: Re: SIGSEGV in digiKam 7.9.0
+Date: Thu, 27 Apr 2023 18:02:29 +0000
+Message-ID: <228380.c1526110388@nixpkgs.nixlore.dev>
+In-Reply-To: <228380@nixpkgs.nixlore.dev>
+References: <228380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228374#pullrequestreview-1404603260
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228380#issuecomment-1526110388
+X-GitHub-Login: ThibaultLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looked through commit by commit, and everything looks good!
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+No crashes (neither face tags nor cli) on ba2f6a3aa27aef45d876758891dae8ad387ea68f
