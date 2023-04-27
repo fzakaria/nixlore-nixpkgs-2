@@ -1,65 +1,67 @@
 From: "Laurent Canis" <laurent@marigold.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] ocamlPackages.asetmap: init at 0.8.1
-Date: Thu, 27 Apr 2023 14:32:46 +0000
-Message-ID: <228539.patch.529a42037025@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] ocamlPackages.prometheus: init at 1.2
+Date: Thu, 27 Apr 2023 14:32:47 +0000
+Message-ID: <228539.patch.9460430127f5@nixpkgs.nixlore.dev>
 In-Reply-To: <228539@nixpkgs.nixlore.dev>
 References: <228539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228539/commits/529a42037025d13c481f976472b4a78d4b8977fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228539/commits/9460430127f5b432f833a859031996be43016a93
 X-GitHub-Login: Marigold-infrabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/asetmap/default.nix         | 26 +++++++++++++++++++
+ .../ocaml-modules/prometheus/default.nix      | 28 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/asetmap/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/prometheus/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/asetmap/default.nix b/pkgs/development/ocaml-modules/asetmap/default.nix
+diff --git a/pkgs/development/ocaml-modules/prometheus/default.nix b/pkgs/development/ocaml-modules/prometheus/default.nix
 new file mode 100644
-index 000000000000..976de44959f6
+index 000000000000..2715c50b3edd
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/asetmap/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, fetchurl
-+, buildDunePackage
-+, topkg
-+, findlib
-+, ocamlbuild
-+, ocaml
-+}:
++++ b/pkgs/development/ocaml-modules/prometheus/default.nix
+@@ -0,0 +1,28 @@
++{ lib, fetchurl, buildDunePackage, astring, asetmap, fmt, re, lwt, alcotest }:
 +
 +buildDunePackage rec {
-+  pname = "asetmap";
-+  version = "0.8.1";
++  pname = "prometheus";
++  version = "1.2";
++
 +  src = fetchurl {
-+    url = "https://github.com/dbuenzli/asetmap/archive/refs/tags/v${version}.tar.gz";
-+    sha256 = "051ky0k62xp4inwi6isif56hx5ggazv4jrl7s5lpvn9cj8329frj";
++    url = "https://github.com/mirage/prometheus/releases/download/v${version}/prometheus-${version}.tbz";
++    sha256 = "sha256-g2Q6ApprbecdFANO7i6U/v8dCHVcSkHVg9wVMKtVW8s=";
 +  };
 +
-+  strictDeps = true;
++  duneVersion = "3";
 +
-+  nativeBuildInputs = [ topkg findlib ocamlbuild ocaml ];
-+  buildInputs = [ topkg ];
++  propagatedBuildInputs = [
++    astring
++    asetmap
++    fmt
++    re
++    lwt
++    alcotest
++  ];
 +
-+  inherit (topkg) buildPhase installPhase;
-+
-+  meta = { inherit (ocaml.meta) platforms; };
++  meta = {
++    description = "Client library for Prometheus monitoring";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.ulrikstrid ];
++  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index e3f1451f5882..1549097e37bb 100644
+index 1549097e37bb..28651652e151 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -40,6 +40,8 @@ let
+@@ -1388,6 +1388,8 @@ let
  
-     arp = callPackage ../development/ocaml-modules/arp { };
+     process = callPackage ../development/ocaml-modules/process { };
  
-+    asetmap = callPackage ../development/ocaml-modules/asetmap { };
++    prometheus = callPackage ../development/ocaml-modules/prometheus { };
 +
-     asn1-combinators = callPackage ../development/ocaml-modules/asn1-combinators { };
+     progress = callPackage ../development/ocaml-modules/progress { };
  
-     astring = callPackage ../development/ocaml-modules/astring { };
+     promise_jsoo = callPackage ../development/ocaml-modules/promise_jsoo { };
