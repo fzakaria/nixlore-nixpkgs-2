@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-wifi-hotspot: Fix desktop file path
-Date: Thu, 27 Apr 2023 19:38:13 +0000
-Message-ID: <228375.c1526268424@nixpkgs.nixlore.dev>
-In-Reply-To: <228375@nixpkgs.nixlore.dev>
-References: <228375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] gitlab: 15.10.2 -> 15.11.0
+Date: Thu, 27 Apr 2023 19:59:49 +0000
+Message-ID: <228350.merged.1682625589@nixpkgs.nixlore.dev>
+In-Reply-To: <228350@nixpkgs.nixlore.dev>
+References: <228350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228375#issuecomment-1526268424
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228350
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing :)
+Merged into release-22.11 as 7b09f986c2afc6db5fccc6770a35184bbe11531f.
