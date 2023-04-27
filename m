@@ -1,16 +1,17 @@
-From: "noahp" <noahp@users.noreply.github.com>
+From: "cschierig" <cschierig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dtrx: 8.4.0 -> 8.5.0
-Date: Thu, 27 Apr 2023 19:21:23 +0000
-Message-ID: <225953.c1526231473@nixpkgs.nixlore.dev>
-In-Reply-To: <225953@nixpkgs.nixlore.dev>
-References: <225953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildFHSEnv: use bubblewrap by default
+Date: Thu, 27 Apr 2023 19:39:11 +0000
+Message-ID: <225748.c1526270540@nixpkgs.nixlore.dev>
+In-Reply-To: <225748@nixpkgs.nixlore.dev>
+References: <225748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225953#issuecomment-1526231473
-X-GitHub-Login: noahp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225748#issuecomment-1526270540
+X-GitHub-Login: cschierig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct, this was due to setuptools update tripping on a pretty sketchy bit in the dtrx setup.cfg. It's now fixed in dtrx 8.5.1 (also pushed to PyPI):
-https://github.com/dtrx-py/dtrx/releases/tag/8.5.1
+I use `buildFHSUserEnv` to run neovim with my lua config as many of the language servers expect certain executables in certain places. bubblewrap doesnt't seem to be able to access files and directories owned by root. I discovered this when trying to `sudoedit` my nixos config.
+
+ While the fix for now was to just switch to `buildFHSEnvChroot`,in the long term there probably needs to be a way for software which only works in an fhs environment to access files and directories owned by root.
