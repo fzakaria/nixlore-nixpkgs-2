@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] terraform-providers.google: 4.63.0 -> 4.63.1
-Date: Thu, 27 Apr 2023 03:26:34 +0000
-Message-ID: <228441.patch.6a3aa1f491e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] terraform-providers.google-beta: 4.63.0 -> 4.63.1
+Date: Thu, 27 Apr 2023 03:26:35 +0000
+Message-ID: <228441.patch.5292ceb05bd8@nixpkgs.nixlore.dev>
 In-Reply-To: <228441@nixpkgs.nixlore.dev>
 References: <228441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228441/commits/6a3aa1f491e3e0110dd4ff72cec6eade301c4e81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228441/commits/5292ceb05bd88039aabaca54df4a4968ccd9a7cc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index de7e95f29e25..f832caf16aeb 100644
+index f832caf16aeb..88ee92f3b4dd 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -437,12 +437,12 @@
-     "vendorHash": "sha256-SLFpH7isx4OM2X9bzWYYD4VlejlgckBovOxthg47OOQ="
+@@ -447,12 +447,12 @@
+     "vendorHash": "sha256-Xm1P6P2tMLqjV9QFX6D7koBPzg4umTH6jCQesyt0A/A="
    },
-   "google": {
--    "hash": "sha256-92abTfGWNFQMf8YjOxgKEncdqEdbfAt+3BU0fQaSnGk=",
-+    "hash": "sha256-8uRIvFZsuPyisJMRmqL5zNxea6h1VwxZS+lmmvZslfo=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/google",
+   "google-beta": {
+-    "hash": "sha256-OyaMoySQ7qd8fsxMcetZCUVvxi6nWwVJusNV61DASck=",
++    "hash": "sha256-avE1EnjCItz1NcF0KzsSgUnQABr2D0IC7kLGgIj+j6g=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/google-beta",
      "owner": "hashicorp",
      "proxyVendor": true,
-     "repo": "terraform-provider-google",
+     "repo": "terraform-provider-google-beta",
 -    "rev": "v4.63.0",
 +    "rev": "v4.63.1",
      "spdx": "MPL-2.0",
