@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: fprintd settings
-Date: Mon, 24 Apr 2023 19:30:16 +0000
-Message-ID: <217726.rc1175701111@nixpkgs.nixlore.dev>
-In-Reply-To: <217726.patch.fcb86f699359@nixpkgs.nixlore.dev>
-References: <217726@nixpkgs.nixlore.dev> <217726.patch.fcb86f699359@nixpkgs.nixlore.dev>
+Subject: Re: helmfile does not recognize helm plugins
+Date: Thu, 27 Apr 2023 17:46:07 +0000
+Message-ID: <217768.c1526091749@nixpkgs.nixlore.dev>
+In-Reply-To: <217768@nixpkgs.nixlore.dev>
+References: <217768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217726#discussion_r1175701111
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217768#issuecomment-1526091749
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -881,6 +881,26 @@ in
->  
->      security.pam.enableOTPW = mkEnableOption (lib.mdDoc "the OTPW (one-time password) PAM module");
->  
-> +    security.pam.fprint = {
-> +      maxTries = mkOption {
-> +        type = types.int;
-
-we also have only positive integers. There should also be one that allows to set a range.
+At first glance, I don't like the idea of `wrapHelm` overreaching like that, but I do like `passthru.pluginsDir`. Perhaps we could add `helmPluginsDir ? kubernetes-helm.passthru.pluginsDir` to the helmfile args? Would anyone be willing to open a PR? Admittedly we're still using helmfile 0.145.2 at work, so haven't run into this issue yet, but it will soon be mission-critical for me too, so I'll happily test a PR.
