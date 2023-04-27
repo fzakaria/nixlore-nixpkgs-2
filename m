@@ -1,48 +1,33 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] egl-wayland: Remove includedir from pkg-config file
-Date: Thu, 27 Apr 2023 08:22:41 +0000
-Message-ID: <228476.patch.e2ef5b81fb47@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] timidity: drop unused NIX_LDFLAGS override
+Date: Thu, 27 Apr 2023 08:22:42 +0000
+Message-ID: <228476.patch.7e5cc4d3ce97@nixpkgs.nixlore.dev>
 In-Reply-To: <228476@nixpkgs.nixlore.dev>
 References: <228476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228476/commits/e2ef5b81fb470eded7c53c2863b8dbbb4172c40c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228476/commits/7e5cc4d3ce9721fb3de0cd4535e17d43b06f9b53
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`jack2` detection should Just Work. `diffoscope` shows no difference
+for this change.
 ---
- pkgs/development/libraries/egl-wayland/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/tools/misc/timidity/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/egl-wayland/default.nix b/pkgs/development/libraries/egl-wayland/default.nix
-index fbef69f3cda1..d3ff8a8af0fd 100644
---- a/pkgs/development/libraries/egl-wayland/default.nix
-+++ b/pkgs/development/libraries/egl-wayland/default.nix
-@@ -36,6 +36,12 @@ stdenv.mkDerivation rec {
-     })
+diff --git a/pkgs/tools/misc/timidity/default.nix b/pkgs/tools/misc/timidity/default.nix
+index 1f0e68bb9c07..d9750b438256 100644
+--- a/pkgs/tools/misc/timidity/default.nix
++++ b/pkgs/tools/misc/timidity/default.nix
+@@ -42,8 +42,6 @@ stdenv.mkDerivation rec {
+     "AR=${stdenv.cc.targetPrefix}ar"
    ];
  
-+  postPatch = ''
-+    # Declares an includedir but doesn't install any headers
-+    # CMake's `pkg_check_modules(NAME wayland-eglstream IMPORTED_TARGET)` considers this an error
-+    sed -i -e '/includedir/d' wayland-eglstream.pc.in
-+  '';
-+
-   depsBuildBuild = [
-     pkg-config
-   ];
-@@ -59,12 +65,6 @@ stdenv.mkDerivation rec {
-     eglexternalplatform
-   ];
- 
--  postFixup = ''
--    # Doubled prefix in pc file after postbuild hook replaces includedir prefix variable with dev output path
--    substituteInPlace $dev/lib/pkgconfig/wayland-eglstream.pc \
--      --replace "=$dev/$dev" "=$dev"
--  '';
+-  NIX_LDFLAGS = "-ljack -L${libjack2}/lib";
 -
-   meta = with lib; {
-     description = "The EGLStream-based Wayland external platform";
-     homepage = "https://github.com/NVIDIA/egl-wayland/";
+   instruments = fetchurl {
+     url = "http://www.csee.umbc.edu/pub/midia/instruments.tar.gz";
+     sha256 = "0lsh9l8l5h46z0y8ybsjd4pf6c22n33jsjvapfv3rjlfnasnqw67";
