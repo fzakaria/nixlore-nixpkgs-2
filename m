@@ -1,22 +1,27 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive: unpack and expose useful tlpkg/ content; run postaction scripts
-Date: Thu, 27 Apr 2023 10:50:35 +0000
-Message-ID: <227803.rc1178977115@nixpkgs.nixlore.dev>
-In-Reply-To: <227803.rc1178530176@nixpkgs.nixlore.dev>
-References: <227803@nixpkgs.nixlore.dev> <227803.rc1178530176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
+Date: Thu, 27 Apr 2023 11:27:47 +0000
+Message-ID: <227914.rc1179012347@nixpkgs.nixlore.dev>
+In-Reply-To: <227914.rc1174987092@nixpkgs.nixlore.dev>
+References: <227914@nixpkgs.nixlore.dev> <227914.rc1174987092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227803#discussion_r1178977115
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1179012347
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-> @@ -195,7 +209,6 @@ in (buildEnv {
->        rm "$link"
->        makeWrapper "$target" "$link" \
->          --prefix PATH : "${gnused}/bin:${gnugrep}/bin:${coreutils}/bin:$out/bin:${perl}/bin" \
-> -        --prefix PERL5LIB : "$PERL5LIB" \
+> diff --git a/pkgs/os-specific/linux/trusting-trust/tinycc/default.nix b/pkgs/os-specific/linux/trusting-trust/tinycc/default.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +, mkKaemDerivation
+> +, fetchurl
+> +, callPackage
+> +, mes
+> +}:
+> +let
+> +  version = "unstable-2023-04-20";
+> +  src = builtins.fetchTarball {
 
-Oof, that's because `fmtutil` is not wrapped, because it was patched manually. But we don't need to patch it manually anymore, so this is easy to fix.
+We could upload it to tarballs.nixos.org maybe? That's where our current bootstrap tools live.
