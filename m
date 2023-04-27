@@ -1,23 +1,34 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_12_1: init at 12.1.1; cudnn: don't break cudaPackages
-Date: Wed, 26 Apr 2023 22:20:36 +0000
-Message-ID: <227962.c1524112676@nixpkgs.nixlore.dev>
-In-Reply-To: <227962@nixpkgs.nixlore.dev>
-References: <227962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive: unpack and expose useful tlpkg/ content; run postaction scripts
+Date: Thu, 27 Apr 2023 01:11:09 +0000
+Message-ID: <227803.rc1178530176@nixpkgs.nixlore.dev>
+In-Reply-To: <227803.patch.1623309ee2df@nixpkgs.nixlore.dev>
+References: <227803@nixpkgs.nixlore.dev> <227803.patch.1623309ee2df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227962#issuecomment-1524112676
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227803#discussion_r1178530176
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > FYI it looks like this requires the nvidia_x11_latest geforce driver, I checked the tesla driver releases and there hasn't been one for the 530 branch yet
-> 
-> Hm, idk if there's anything we should do
+> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+> @@ -195,7 +209,6 @@ in (buildEnv {
+>        rm "$link"
+>        makeWrapper "$target" "$link" \
+>          --prefix PATH : "${gnused}/bin:${gnugrep}/bin:${coreutils}/bin:$out/bin:${perl}/bin" \
+> -        --prefix PERL5LIB : "$PERL5LIB" \
 
-Looks like I read the release notes wrong and the production driver should work:
-- The latest `tesla` driver is `525.105.17`, which is above the minimum required driver version for `12.1.x`
-- The development driver bundled with the toolkit is `530.30.02`, which is the beta geforce driver from 2 months ago.
-- The `nvidia_x11_production` driver is `525.116.03`
-- The `nvidia_x11` driver is `530.41.03`
+while playing around with this, I stumbled upon the following behaviour:
+```
+✗ nix-build -A texlive.combined.scheme-full
+/nix/store/swgky9ggf2i46sa4kvxvlxqdnq8p3x4h-texlive-combined-full-2022.20221227
+
+ulli on pumpkin nixpkgs (954019f) [$?] 
+➜ ./result/bin/fmtutil                     
+Can't locate TeXLive/TLUtils.pm in @INC (you may need to install the TeXLive::TLUtils module) (@INC contains: /nix/store/6ljka8irx9j91h4xpy08qz24gkmmkq4w-texlive-combined-2022-texmfroot/tlpkg /nix/store/6ljka8irx9j91h4xpy08qz24gkmmkq4w-texlive-combined-2022-texmfroot/texmf-dist/scripts/texlive /nix/store/m6kc0wg6zii4bcw0fqxmclgy27ph09va-perl-5.36.0/lib/perl5/site_perl/5.36.0/x86_64-linux-thread-multi /nix/store/m6kc0wg6zii4bcw0fqxmclgy27ph09va-perl-5.36.0/lib/perl5/site_perl/5.36.0 /nix/store/m6kc0wg6zii4bcw0fqxmclgy27ph09va-perl-5.36.0/lib/perl5/5.36.0/x86_64-linux-thread-multi /nix/store/m6kc0wg6zii4bcw0fqxmclgy27ph09va-perl-5.36.0/lib/perl5/5.36.0) at ./result/bin/fmtutil line 45.
+BEGIN failed--compilation aborted at ./result/bin/fmtutil line 45.
+```
+
+What happens here is that `fmtutil` populates `@INC` by running `kpsewhich` from PATH. In this case this is the wrong system kpsewhich, which returns the wrong TEXMFROOT which doesn't include `/tlpkg` yet.
+Is it reasonable for software to assume that it's (first) in PATH? Should we support the case where it isn't? (i.e. by prepending $out/bin to $PATH when wrapping (everything) or patching the invocations to use absolute paths)
