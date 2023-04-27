@@ -1,15 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Borg Backup does not auto-compact prunes anymore.
-Date: Tue, 11 Apr 2023 19:14:41 +0000
-Message-ID: <195679.closed.1681240481@nixpkgs.nixlore.dev>
-In-Reply-To: <195679@nixpkgs.nixlore.dev>
-References: <195679@nixpkgs.nixlore.dev>
+Subject: Re: kaleido
+Date: Thu, 27 Apr 2023 06:50:09 +0000
+Message-ID: <195960.c1524886010@nixpkgs.nixlore.dev>
+In-Reply-To: <195960@nixpkgs.nixlore.dev>
+References: <195960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195679
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195960#issuecomment-1524886010
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/guidance-needed-constructing-kaleido-python-package-with-headless-chromium-dependency/27647/1
