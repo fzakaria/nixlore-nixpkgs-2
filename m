@@ -1,15 +1,19 @@
-From: "tlaurion" <tlaurion@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bring gnat6 back
-Date: Thu, 27 Apr 2023 18:05:47 +0000
-Message-ID: <225191.c1526114076@nixpkgs.nixlore.dev>
-In-Reply-To: <225191@nixpkgs.nixlore.dev>
-References: <225191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: tighten platform flags special-case for aarch64-darwin
+Date: Thu, 27 Apr 2023 19:50:24 +0000
+Message-ID: <225328.r1404779893@nixpkgs.nixlore.dev>
+In-Reply-To: <225328@nixpkgs.nixlore.dev>
+References: <225328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191#issuecomment-1526114076
-X-GitHub-Login: tlaurion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225328#pullrequestreview-1404779893
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmlb did you have a time to look at this/rebase?
+Approved.
+
+LGTM!
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
