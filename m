@@ -1,33 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rnote: build cli
-Date: Fri, 28 Apr 2023 20:43:21 +0000
-Message-ID: <228790.patch.4a77f8cad904@nixpkgs.nixlore.dev>
-In-Reply-To: <228790@nixpkgs.nixlore.dev>
-References: <228790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.19.1 -> 1.19.2
+Date: Fri, 28 Apr 2023 20:43:37 +0000
+Message-ID: <228691.r1406583419@nixpkgs.nixlore.dev>
+In-Reply-To: <228691@nixpkgs.nixlore.dev>
+References: <228691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228790/commits/4a77f8cad904e1df22ff45249fd88c1d8d3d907f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228691#pullrequestreview-1406583419
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/rnote/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/graphics/rnote/default.nix b/pkgs/applications/graphics/rnote/default.nix
-index 01d9c653d311..133a72460a85 100644
---- a/pkgs/applications/graphics/rnote/default.nix
-+++ b/pkgs/applications/graphics/rnote/default.nix
-@@ -59,6 +59,10 @@ stdenv.mkDerivation rec {
- 
-   dontUseCmakeConfigure = true;
- 
-+  mesonFlags = [
-+    (lib.mesonBool "cli" true)
-+  ];
-+
-   buildInputs = [
-     glib
-     gstreamer
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
