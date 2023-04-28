@@ -1,42 +1,62 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghcjs: fix build
-Date: Fri, 28 Apr 2023 15:46:52 +0000
-Message-ID: <228749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghcjs: fix build
+Date: Fri, 28 Apr 2023 15:46:53 +0000
+Message-ID: <228749.patch.2cda2bf94c1f@nixpkgs.nixlore.dev>
+In-Reply-To: <228749@nixpkgs.nixlore.dev>
+References: <228749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228749/commits/2cda2bf94c1fa77a7c91c78a49086dca94d6a08a
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/208812
+Apply a patch from upstream `ghcjs/ghcjs/ghc-8.10` (not yet present in
+the obsidiansystems fork we follow) to fix a build failure caused by an
+emscripten update.
 
-Apply a patch from upstream `ghcjs/ghcjs/ghc-8.10` (not yet present in the obsidiansystems fork we follow) to fix a build failure caused by an emscripten update.
-
-As the patch itself modifies patches that are used during configuration (by `makePackages.sh`), it must be applied in the configured source derivation.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As the patch itself modifies patches that are used during configuration
+(by `makePackages.sh`), it must be applied in the configured source derivation.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228749
-base-commit: 1f3c4bf6b40ef3a6fd8f6afe19bc5c7ef0db0b62
+ .../compilers/ghcjs/8.10/configured-ghcjs-src.nix    | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghcjs/8.10/configured-ghcjs-src.nix b/pkgs/development/compilers/ghcjs/8.10/configured-ghcjs-src.nix
+index 4ea2de99fc9a..c9e6d2f09cf7 100644
+--- a/pkgs/development/compilers/ghcjs/8.10/configured-ghcjs-src.nix
++++ b/pkgs/development/compilers/ghcjs/8.10/configured-ghcjs-src.nix
+@@ -5,8 +5,7 @@
+ , gcc
+ , cabal-install
+ , runCommand
+-, lib
+-, stdenv
++, fetchpatch
+ 
+ , ghc
+ , happy
+@@ -28,7 +27,14 @@ runCommand "configured-ghcjs-src" {
+     cabal-install
+     gcc
+   ];
++
+   inherit ghcjsSrc;
++
++  ctimePatch = fetchpatch {
++    name = "ghcjs-base-ctime-64-bit.patch";
++    url = "https://github.com/ghcjs/ghcjs/commit/b7711fbca7c3f43a61f1dba526e6f2a2656ef44c.patch";
++    hash = "sha256-zZ3l8/5gbIGtvu0s2Xl92fEDhkhJ2c2w+5Ql5qkvr3s=";
++  };
+ } ''
+   export HOME=$(pwd)
+   mkdir $HOME/.cabal
+@@ -37,6 +43,8 @@ runCommand "configured-ghcjs-src" {
+   chmod -R +w "$out"
+   cd "$out"
+ 
++  patch -p1 -i "$ctimePatch"
++
+   # TODO: Find a better way to avoid impure version numbers
+   sed -i 's/RELEASE=NO/RELEASE=YES/' ghc/configure.ac
+ 
