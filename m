@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql_jdbc: 8.0.31 -> 8.0.33
-Date: Fri, 28 Apr 2023 12:42:26 +0000
-Message-ID: <228652.merged.1682685746@nixpkgs.nixlore.dev>
-In-Reply-To: <228652@nixpkgs.nixlore.dev>
-References: <228652@nixpkgs.nixlore.dev>
+Subject: Re: Timeshift can't find the .../script.sh to create a snapshot
+Date: Fri, 28 Apr 2023 12:42:49 +0000
+Message-ID: <228728.c1527507883@nixpkgs.nixlore.dev>
+In-Reply-To: <228728@nixpkgs.nixlore.dev>
+References: <228728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228652
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228728#issuecomment-1527507883
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f647912c9e73b6b0b841d4fb8d99b07f1fa52434.
+Yeah I believe only btrfs option works right now, for rsync mode **lots** of things needs to be fixed (either on upstream or by patching).
+
+For example, for the script it executes, I guess the shebang won't work since we [don't have /bin/bash](https://github.com/linuxmint/timeshift/blob/94315c5463b2331f5e506caa4d495d07b76a8bca/src/Utility/TeeJee.Process.vala#LL89C1-L89C1) :upside_down_face:
