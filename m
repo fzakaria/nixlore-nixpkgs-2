@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-integrations-core: add missing modules and dependencies
-Date: Fri, 28 Apr 2023 08:56:04 +0000
-Message-ID: <228489.c1527217862@nixpkgs.nixlore.dev>
-In-Reply-To: <228489@nixpkgs.nixlore.dev>
-References: <228489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.cryptography: don't depend on pytest-benchmark
+Date: Fri, 28 Apr 2023 09:08:43 +0000
+Message-ID: <228439.merged.1682672923@nixpkgs.nixlore.dev>
+In-Reply-To: <228439@nixpkgs.nixlore.dev>
+References: <228439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228489#issuecomment-1527217862
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228439
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #228684
+Merged into staging as 6f72e87e60c1fd284c77c86aac2c033251b58a8c.
