@@ -1,15 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach: Apply musl compat patch up to 114.0
-Date: Fri, 28 Apr 2023 20:14:34 +0000
-Message-ID: <228739.merged.1682712874@nixpkgs.nixlore.dev>
-In-Reply-To: <228739@nixpkgs.nixlore.dev>
-References: <228739@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_Buildbot_3.7.0_=E2=86=92_3.8.0?=
+Date: Fri, 28 Apr 2023 20:16:14 +0000
+Message-ID: <228784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228739
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228784
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17b00c9e559a87eeeef93a5ad12358ff6d08a667.
+- Package name: Buildbot
+- Latest released version: 3.8.0
+
+- Current version on the unstable channel: 3.7.0
+- Current version on the stable/release channel: 3.6.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@ryansydnor @lopsided98
+
+Release notes: https://github.com/buildbot/buildbot/releases/tag/v3.8.0
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228784
