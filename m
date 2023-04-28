@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php80Extensions.swoole: 5.0.1 -> 5.0.3
-Date: Fri, 28 Apr 2023 20:02:42 +0000
-Message-ID: <228776.merged.1682712162@nixpkgs.nixlore.dev>
-In-Reply-To: <228776@nixpkgs.nixlore.dev>
-References: <228776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Iosevka comfy 1.2.0
+Date: Fri, 28 Apr 2023 20:05:32 +0000
+Message-ID: <228724.merged.1682712332@nixpkgs.nixlore.dev>
+In-Reply-To: <228724@nixpkgs.nixlore.dev>
+References: <228724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228776
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228724
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 023e90f6535e4f4c4e76ae1aa1f5f8d2105c8b93.
+Merged into master as e22727d2c01c104a1c1e06c39cfaa8af083d87c7.
