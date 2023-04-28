@@ -1,40 +1,46 @@
-From: "StepBroBD" <Hi@StepBroBD.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raycast: 1.49.3 -> 1.50.0
-Date: Fri, 28 Apr 2023 18:06:52 +0000
-Message-ID: <228765.patch.0fc5fdce8417@nixpkgs.nixlore.dev>
-In-Reply-To: <228765@nixpkgs.nixlore.dev>
-References: <228765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] symfony-cli: 5.5.2 -> 5.5.4
+Date: Fri, 28 Apr 2023 18:07:50 +0000
+Message-ID: <228766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228765/commits/0fc5fdce8417e1b530b81cdf8fcdf91ad53a3f0b
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228766
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR
 
-diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
-index c75f1827f01c..611c15ad4171 100644
---- a/pkgs/os-specific/darwin/raycast/default.nix
-+++ b/pkgs/os-specific/darwin/raycast/default.nix
-@@ -6,7 +6,7 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "raycast";
--  version = "1.49.3";
-+  version = "1.50.0";
- 
-   src = fetchurl {
-     # https://github.com/NixOS/nixpkgs/pull/223495
-@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation rec {
-     # to host GitHub Actions to periodically check for updates
-     # and re-release the `.dmg` file to Internet Archive (https://archive.org/details/raycast)
-     url = "https://archive.org/download/raycast/raycast-${version}.dmg";
--    sha256 = "sha256-Irn99/49fRQg73cX8aKZ72D1o+mDPg44Q1pXAMdXrb0=";
-+    sha256 = "sha256-+LvQDQZjbj/p8VT/af9XwKSKkKd65YzcwrKF9hoXCog=";
-   };
- 
-   dontPatch = true;
+- Update `symfony-cli` from version 5.5.2 to 5.5.4
+
+To test this locally, make sure to remove the directory `~/.symfony5`, before testing.
+
+![image](https://user-images.githubusercontent.com/252042/235223727-9a5ffff1-4e51-4a7c-a770-8a66beb0380f.png)
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228766
+base-commit: 8fcab98a404f23b14d2158884adca1fffe1d21e3
