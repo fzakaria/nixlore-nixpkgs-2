@@ -1,21 +1,56 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs*: normalise names to better fit other packages
-Date: Thu, 27 Apr 2023 17:48:27 +0000
-Message-ID: <199835.c1526094291@nixpkgs.nixlore.dev>
-In-Reply-To: <199835@nixpkgs.nixlore.dev>
-References: <199835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] skytemple: 1.3.10 -> 1.4.7
+Date: Fri, 28 Apr 2023 16:29:59 +0000
+Message-ID: <200020.c1527806241@nixpkgs.nixlore.dev>
+In-Reply-To: <200020@nixpkgs.nixlore.dev>
+References: <200020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199835#issuecomment-1526094291
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020#issuecomment-1527806241
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not condoning the actions in this PR, but having PRs open for months is also irritating.
+Result of `nixpkgs-review pr 200020` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I get it, but the PR was literally reviewed by someone else one day before some pushes + the self-merge. That is not fair, in my opinion.
+  38 packages built:
 
-There are also several other PRs where Sandro hasn't justified why the change is desirable at all, but then he self-merges while everyone else is still confused.
-
-This isn't a one time thing, sadly. It's happened time and time again. I agree that our processes are very, very much not ideal, but if some issues are being caused by a single person rather than a project-wide issue, then it's easier to fix by asking the person in question.
+- python310Packages.explorerscript
+- python310Packages.explorerscript.dist
+- python310Packages.pmdsky-debug-py
+- python310Packages.pmdsky-debug-py.dist
+- python310Packages.py-desmume
+- python310Packages.py-desmume.dist
+- python310Packages.range-typed-integers
+- python310Packages.range-typed-integers.dist
+- python310Packages.skytemple-dtef
+- python310Packages.skytemple-dtef.dist
+- python310Packages.skytemple-files
+- python310Packages.skytemple-files.dist
+- python310Packages.skytemple-rust
+- python310Packages.skytemple-rust.dist
+- python310Packages.skytemple-ssb-debugger
+- python310Packages.skytemple-ssb-debugger.dist
+- python310Packages.tilequant
+- python310Packages.tilequant.dist
+- python311Packages.explorerscript
+- python311Packages.explorerscript.dist
+- python311Packages.pmdsky-debug-py
+- python311Packages.pmdsky-debug-py.dist
+- python311Packages.py-desmume
+- python311Packages.py-desmume.dist
+- python311Packages.range-typed-integers
+- python311Packages.range-typed-integers.dist
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.skytemple-rust
+- python311Packages.skytemple-rust.dist
+- python311Packages.skytemple-ssb-debugger
+- python311Packages.skytemple-ssb-debugger.dist
+- python311Packages.tilequant
+- python311Packages.tilequant.dist
+- skytemple
+- skytemple.dist
