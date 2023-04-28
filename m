@@ -1,27 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.torch-bin: 1.13.1 -> 2.0.0
-Date: Fri, 28 Apr 2023 22:19:28 +0000
-Message-ID: <227420.rc1180854049@nixpkgs.nixlore.dev>
-In-Reply-To: <227420.rc1179502769@nixpkgs.nixlore.dev>
-References: <227420@nixpkgs.nixlore.dev> <227420.rc1179502769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass-embedded: init at 1.62.1
+Date: Fri, 28 Apr 2023 22:33:53 +0000
+Message-ID: <227286.rc1180861618@nixpkgs.nixlore.dev>
+In-Reply-To: <227286.rc1179481396@nixpkgs.nixlore.dev>
+References: <227286@nixpkgs.nixlore.dev> <227286.rc1179481396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420#discussion_r1180854049
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227286#discussion_r1180861618
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/bin.nix b/pkgs/development/python-modules/torch/bin.nix
-> @@ -29,37 +37,62 @@ in buildPythonPackage {
+> diff --git a/pkgs/misc/dart-sass-embedded/default.nix b/pkgs/misc/dart-sass-embedded/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> -    done
-> +  postFixup = ''
-> +    addAutoPatchelfSearchPath "$out/${python.sitePackages}/torch/lib"
+> +  version = "1.62.1";
 > +
-> +    patchelf $out/${python.sitePackages}/torch/lib/libcudnn.so.8 --add-needed libcudnn_cnn_infer.so.8
+> +  dontConfigure = true;
+> +  dontBuild = true;
 > +
-> +    pushd $out/${python.sitePackages}/torch/lib
-> +      LIBNVRTC=`ls libnvrtc-* |grep -v libnvrtc-builtins`
+> +  nativeBuildInputs = lib.optional stdenvNoCC.hostPlatform.isLinux autoPatchelfHook;
+> +
+> +  src = let base = "https://github.com/sass/dart-sass-embedded/releases/download/${version}/sass_embedded-${version}"; in
 
-@SuperSandro2000 I have tried to solve this. Is the current version now fine ?
+It doesn't look like there's an explicit builder for it, but I think it would work to just use the `dart` compiler in a plain stdenv environment with [fetch-dart-deps](https://github.com/NixOS/nixpkgs/blob/b7b2b2ad28d17da94727b364507f772ea9366791/pkgs/build-support/dart/fetch-dart-deps/default.nix) to grab the dependencies.
+
+The build instructions look pretty straightforward: https://github.com/sass/dart-sass#from-source.
+
+I don't think it's the end of the world to patch binaries like this (especially if blocking other things), but building from source would be ideal.
