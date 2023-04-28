@@ -1,15 +1,24 @@
-From: "ostrolucky" <ostrolucky@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: symfony-cli prefers host's PHP binaries over binaries installed by Nix
-Date: Fri, 28 Apr 2023 21:25:07 +0000
-Message-ID: <228735.c1528110970@nixpkgs.nixlore.dev>
-In-Reply-To: <228735@nixpkgs.nixlore.dev>
-References: <228735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkl: {2019.3, 2023.0.0} -> 2023.1.0
+Date: Fri, 28 Apr 2023 21:25:32 +0000
+Message-ID: <228777.c1528111676@nixpkgs.nixlore.dev>
+In-Reply-To: <228777@nixpkgs.nixlore.dev>
+References: <228777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228735#issuecomment-1528110970
-X-GitHub-Login: ostrolucky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228777#issuecomment-1528111676
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know, but this is what they use for discovery of php versions https://github.com/symfony-cli/phpstore. I've not dig depeer than having a brief looks though. And I have to remind that this is about `symfony serve` command. `symfony php` command does look to be honoring $PATH correctly.
+Result of `nixpkgs-review pr 228777` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- febio
+- mkl
+- python310Packages.mkl-service
+- python310Packages.mkl-service.dist
+- python311Packages.mkl-service
+- python311Packages.mkl-service.dist
