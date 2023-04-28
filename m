@@ -1,21 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright-test: init at 1.31.1
-Date: Fri, 28 Apr 2023 13:46:39 +0000
-Message-ID: <227071.c1527591053@nixpkgs.nixlore.dev>
-In-Reply-To: <227071@nixpkgs.nixlore.dev>
-References: <227071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isl: Fix isl 0.20 on riscv due to out of date config.guess
+Date: Fri, 28 Apr 2023 14:18:28 +0000
+Message-ID: <227383.rc1180473003@nixpkgs.nixlore.dev>
+In-Reply-To: <227383.rc1180400503@nixpkgs.nixlore.dev>
+References: <227383@nixpkgs.nixlore.dev> <227383.rc1180400503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227071#issuecomment-1527591053
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227383#discussion_r1180473003
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You have two different versions of @playwright/test. 
+> diff --git a/pkgs/development/libraries/isl/generic.nix b/pkgs/development/libraries/isl/generic.nix
+> @@ -19,6 +19,7 @@ stdenv.mkDerivation {
+>    inherit patches;
+>  
+>    strictDeps = true;
+> +  nativeBuildInputs = lib.optionals (stdenv.hostPlatform.isRiscV && lib.versionOlder version "0.24") [ autoreconfHook ];
 
-Ha I have seen that error at some point. I was told that javascript has a peculiar singleton system based on path that even symlinks could throw off. This package is a port of a package we use internally with success and that shouldn't suffer from the problem. 
-Why is it that the path is a local one ? /home/user/dev/e2e-tests-ng/node_modules/@playwright/test/lib/common/testType.js:76:24
-it should come from the nix store
-
-So maybe it's a plawyright error. Have you tried clearning up NODE_PATH in case it does load an alternative playwright ?
+I don't think it's economical in this case.  Lots of other riscv breakages can be introduced and not found until built for riscv.
