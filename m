@@ -1,88 +1,38 @@
-From: "ostrolucky" <ostrolucky@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: symfony-cli prefers host's PHP binaries over binaries installed by Nix
-Date: Fri, 28 Apr 2023 14:22:49 +0000
-Message-ID: <228735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-public-api: 0.28.0 -> 0.29.0
+Date: Fri, 28 Apr 2023 14:24:58 +0000
+Message-ID: <228736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228735
-X-GitHub-Login: ostrolucky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228736
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Given you have PHP installed on your host and one installed in your Nix shell + symfony-cli, eg. with these packages `[pkgs.php82 pkgs.symfony-cli]`, running `symfony serve` will always prefer PHP installed by host. This is not an issue with Nix per se but symfony-cli, but I suggest here that symfony-cli package should be patched so that this does not happen.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. In Terminal 1
-```
-root@a8c5cfdd65aa:/# echo foo > index.php
-root@a8c5cfdd65aa:/# which php
-/usr/bin/php
-root@a8c5cfdd65aa:/# php -v
-PHP 8.1.2-1ubuntu2.11 (cli) (built: Feb 22 2023 22:56:18) (NTS)
-Copyright (c) The PHP Group
-Zend Engine v4.1.2, Copyright (c) Zend Technologies
-    with Zend OPcache v8.1.2-1ubuntu2.11, Copyright (c), by Zend Technologies
-root@a8c5cfdd65aa:/# nix repl
-Welcome to Nix 2.13.3. Type :? for help.
+###### Things done
 
-nix-repl> :l <nixpkgs>
-
-nix-repl> :u buildEnv {name="reproducer"; paths = [php82 symfony-cli];}
-
-[nix-shell:/]# php -v
-PHP 8.2.5 (cli) (built: Apr 11 2023 16:16:23) (NTS)
-Copyright (c) The PHP Group
-Zend Engine v4.2.5, Copyright (c) Zend Technologies
-    with Zend OPcache v8.2.5, Copyright (c), by Zend Technologies
-
-[nix-shell:/]# which php
-/nix/store/sw4nmv0c60wqd0hrksj2vm2l1384lya8-reproducer/bin/php
-[nix-shell:/]# symfony serve
-
- [OK] Web server listening
-      http://127.0.0.1:8000
-```
-2. In terminal 2
-```
-root@a8c5cfdd65aa:/# curl --head localhost:8000
-HTTP/1.1 200 OK
-Content-Type: text/html; charset=UTF-8
-Date: Fri, 28 Apr 2023 14:15:51 GMT
-Host: localhost:8000
-X-Powered-By: PHP/8.1.2-1ubuntu2.11
-```
-### Expected behavior
-Curl statement should return PHP/8.2.5, as that's the one installed by Nix. Not 8.1.2.
-
-### Additional context
-Current workaround is replacing symfony-cli with
-```nix
-(pkgs.symfony-cli.overrideAttrs (finalAttrs: previousAttrs: {
-    nativeBuildInputs = previousAttrs.nativeBuildInputs ++ [ pkgs.makeWrapper ];
-    # gotta convince symfony-cli to use php binary installed in this project and not system php
-    postInstall = "wrapProgram $out/bin/symfony-cli --set PATH ${php}/bin";
-}))
-```
-which strips out everything $PATH except ${php}/bin
-
-### Notify maintainers
-
-@drupol
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 6.1.26-orbstack-00155-g7f01e11590de, Ubuntu, 22.04.2 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/store/d6yq7lszskxlpx9ijw56l50sgncbn852-source
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/228735
+GitHub: https://github.com/NixOS/nixpkgs/pull/228736
+base-commit: f873350afdb4627f520161cf850007e102287c6c
