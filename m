@@ -1,109 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.phonenumbers: 8.13.8 -> 8.13.11
-Date: Fri, 28 Apr 2023 14:25:15 +0000
-Message-ID: <228701.c1527651531@nixpkgs.nixlore.dev>
-In-Reply-To: <228701@nixpkgs.nixlore.dev>
-References: <228701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-update: 0.17.1 -> 0.17.2
+Date: Fri, 28 Apr 2023 14:27:53 +0000
+Message-ID: <228737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228701#issuecomment-1527651531
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228737
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228701` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://github.com/Mic92/nix-update/compare/0.17.1...0.17.2
 
-  16 packages failed to build:
+Changelog: https://github.com/Mic92/nix-update/releases/tag/0.17.2
 
-- apache-airflow (python310Packages.apache-airflow)
-- apache-airflow.dist (python310Packages.apache-airflow.dist)
-- dvc
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist
-- python310Packages.flask-appbuilder
-- python310Packages.flask-appbuilder.dist
-- python310Packages.sqlalchemy-continuum
-- python310Packages.sqlalchemy-continuum.dist
-- python311Packages.apache-airflow
-- python311Packages.apache-airflow.dist
-- python311Packages.flask-appbuilder
-- python311Packages.flask-appbuilder.dist
-- python311Packages.sqlalchemy-continuum
-- python311Packages.sqlalchemy-continuum.dist
+###### Description of changes
 
-  72 packages built:
+###### Things done
 
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse.dist
-- mautrix-signal
-- mautrix-signal.dist
-- mautrix-telegram
-- mautrix-telegram.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- python310Packages.django-payments
-- python310Packages.django-payments.dist
-- python310Packages.django-phonenumber-field
-- python310Packages.django-phonenumber-field.dist
-- python310Packages.django-two-factor-auth
-- python310Packages.django-two-factor-auth.dist
-- python310Packages.flask-admin
-- python310Packages.flask-admin.dist
-- python310Packages.flask-security-too
-- python310Packages.flask-security-too.dist
-- python310Packages.phonenumbers
-- python310Packages.phonenumbers.dist
-- python310Packages.python-benedict
-- python310Packages.python-benedict.dist
-- python310Packages.sqlalchemy-i18n
-- python310Packages.sqlalchemy-i18n.dist
-- python310Packages.sqlalchemy-utils
-- python310Packages.sqlalchemy-utils.dist
-- python311Packages.django-payments
-- python311Packages.django-payments.dist
-- python311Packages.django-phonenumber-field
-- python311Packages.django-phonenumber-field.dist
-- python311Packages.django-two-factor-auth
-- python311Packages.django-two-factor-auth.dist
-- python311Packages.flask-admin
-- python311Packages.flask-admin.dist
-- python311Packages.phonenumbers
-- python311Packages.phonenumbers.dist
-- python311Packages.python-benedict
-- python311Packages.python-benedict.dist
-- python311Packages.sqlalchemy-i18n
-- python311Packages.sqlalchemy-i18n.dist
-- python311Packages.sqlalchemy-utils
-- python311Packages.sqlalchemy-utils.dist
-- sourcehut.buildsrht
-- sourcehut.buildsrht.dist
-- sourcehut.coresrht
-- sourcehut.coresrht.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
-- sourcehut.hubsrht
-- sourcehut.hubsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.pastesrht
-- sourcehut.pastesrht.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
-- sqlite3-to-mysql
-- sqlite3-to-mysql.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228737
+base-commit: f873350afdb4627f520161cf850007e102287c6c
