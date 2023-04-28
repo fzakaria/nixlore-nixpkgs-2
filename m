@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: serve the status page on localhost servers
-Date: Fri, 28 Apr 2023 08:53:15 +0000
-Message-ID: <228669.c1527214570@nixpkgs.nixlore.dev>
+Date: Fri, 28 Apr 2023 08:53:37 +0000
+Message-ID: <228669.c1527214994@nixpkgs.nixlore.dev>
 In-Reply-To: <228669@nixpkgs.nixlore.dev>
 References: <228669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228669#issuecomment-1527214570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228669#issuecomment-1527214994
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
