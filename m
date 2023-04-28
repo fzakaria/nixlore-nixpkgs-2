@@ -1,46 +1,79 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "gelerum" <gelerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audacity: 3.3.0 -> 3.3.1
-Date: Fri, 28 Apr 2023 12:27:41 +0000
-Message-ID: <228727.patch.76abe35ff1aa@nixpkgs.nixlore.dev>
-In-Reply-To: <228727@nixpkgs.nixlore.dev>
-References: <228727@nixpkgs.nixlore.dev>
+Subject: Timeshift can't find the .../script.sh to create a snapshot
+Date: Fri, 28 Apr 2023 12:28:57 +0000
+Message-ID: <228728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228727/commits/76abe35ff1aa7c8b320f7c7d21b50e4929e6c5f6
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228728
+X-GitHub-Login: gelerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/audacity/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+### Describe the bug
+I can't create a snapshot with timeshift v22.06.5 (both cli util and gui), because it can't find the script `E: AsyncTask.begin()
+E: Failed to execute child process “/root/.temp/zl3YQZyf/2023-04-28_19-17-26/script.sh” (No such file or directory)
+^C0,00% complete (??? remaining)`
 
-diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
-index fcaebc059b1e..a531269bc43c 100644
---- a/pkgs/applications/audio/audacity/default.nix
-+++ b/pkgs/applications/audio/audacity/default.nix
-@@ -61,13 +61,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "audacity";
--  version = "3.3.0";
-+  version = "3.3.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "Audacity-${version}";
--    hash = "sha256-OQX3YFUdK9TR7ZuN2dZc6ZAWaqfftk5VH0qoOwbTAuM=";
-+    hash = "sha256-4L5ggu1izm9kichZBsJHAFq74q59xWGVYC11gy3K9go=";
-   };
- 
-   postPatch = ''
-@@ -150,6 +150,7 @@ stdenv.mkDerivation rec {
-     "-Daudacity_conan_enabled=Off"
-     "-Daudacity_use_ffmpeg=loaded"
-     "-Daudacity_has_vst3=Off"
-+    "-Daudacity_has_crashreports=Off"
- 
-     # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
-     "-DCMAKE_SKIP_BUILD_RPATH=ON"
+```
+(timeshift-gtk:2426): dbind-WARNING **: 19:02:13.384: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+App config loaded: /etc/timeshift/timeshift.json
+Mounted '/dev/dm-0 (nvme0n1p6)' at '/run/timeshift/2426/backup'
+gelerum@pc:~/ > timeshift-launcher 
+
+(timeshift-gtk:3487): dbind-WARNING **: 19:13:48.346: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+[Warning] Deleted invalid lock
+App config loaded: /etc/timeshift/timeshift.json
+Mounted '/dev/dm-0 (nvme0n1p6)' at '/run/timeshift/3487/backup'
+
+(timeshift-gtk:3487): Gtk-WARNING **: 19:13:48.468: Found an icon but could not load it. Most likely gdk-pixbuf does not provide SVG support.
+
+E: Failed to execute child process “/root/.temp/i0PPJTC6/16826840322234039557.sh” (No such file or directory)
+E: Failed to estimate system size
+
+** (timeshift-gtk:3487): CRITICAL **: 19:13:52.348: tee_jee_logging_log_error: assertion 'message != NULL' failed
+
+** (timeshift-gtk:3487): CRITICAL **: 19:13:52.348: tee_jee_logging_log_error: assertion 'message != NULL' failed
+App config saved: /etc/timeshift/timeshift.json
+
+
+------------------------------------------------------------------------------
+Estimating system size...
+E: Failed to execute child process “/root/.temp/i0PPJTC6/16826840321777694812.sh” (No such file or directory)
+E: Failed to estimate system size
+
+** (timeshift-gtk:3487): CRITICAL **: 19:13:52.597: tee_jee_logging_log_error: assertion 'message != NULL' failed
+
+** (timeshift-gtk:3487): CRITICAL **: 19:13:52.597: tee_jee_logging_log_error: assertion 'message != NULL' failed
+App config saved: /etc/timeshift/timeshift.json
+Creating new snapshot...(RSYNC)
+Saving to device: /dev/dm-0, mounted at path: /run/timeshift/3487/backup
+Syncing files with rsync...
+E: AsyncTask.begin()
+E: Failed to execute child process “/root/.temp/i0PPJTC6/2023-04-28_19-13-52/script.sh” (No such file or directory)
+^C0,00% complete (??? remaining)
+```
+
+### Steps To Reproduce
+1. install timeshift package via home-manager or environment.systemPackages
+2. Enable rsync option
+3. Try to create a snapshot via GUI or `timeshift --create`
+
+### Additional context
+I tried timeshift installed via home-manager and via configuration.nix. The same result. 
+
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.108, NixOS, 22.11 (Raccoon), 22.11.3935.60c0f762658`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(gelerum): `""`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228728
