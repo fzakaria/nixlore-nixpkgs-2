@@ -1,48 +1,43 @@
-From: "Chuang Zhu" <git@chuang.cz>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotktrix: unstable-2022-09-29 -> unstable-2023-04-05
-Date: Fri, 28 Apr 2023 05:47:11 +0000
-Message-ID: <228650.patch.323a7261632e@nixpkgs.nixlore.dev>
-In-Reply-To: <228650@nixpkgs.nixlore.dev>
-References: <228650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] powerline-go: 1.22.1 -> 1.23
+Date: Fri, 28 Apr 2023 05:54:16 +0000
+Message-ID: <228651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228650/commits/323a7261632e64241ce0e7a5478a0157566aca1b
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228651
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/gotktrix/default.nix   | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/gotktrix/default.nix b/pkgs/applications/networking/instant-messengers/gotktrix/default.nix
-index edcac9062848..e71d5c020fe6 100644
---- a/pkgs/applications/networking/instant-messengers/gotktrix/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/gotktrix/default.nix
-@@ -5,21 +5,20 @@
- , glib
- , gobject-introspection
- , pkg-config
--, go
- }:
- 
- buildGoModule rec {
-   pname = "gotktrix";
--  version = "unstable-2022-09-29";
-+  version = "unstable-2023-04-05";
- 
-   src = fetchFromGitHub {
-     owner = "diamondburned";
-     repo = pname;
--    rev = "3d9e8ac4810f7cb9d9ead7b4b13ffa6f5da8927f"; # compound
--    sha256 = "sha256-VIV4vSntu3oCIE23f5fiYj8cxcKY1n4M4Xkf0MGhvxI=";
-+    rev = "a8f876a383cc34dac18edddbe22be2dd494b8d0c"; # compound
-+    hash = "sha256-BuiA9UajdMhSrEfaXdu5DZlVhC4GVUdUpQDLMvKGrEk=";
-   };
- 
--  vendorSha256 = "sha256-R55tfTJL/bgNWTgmuBFRxIQleKS9zeDqvfez2VyzqjI=";
-+  vendorHash = "sha256-oo/j6i7slXILqyvj/EHojsyCZzJMGd10PTZaLvI1xoc=";
- 
-   buildInputs = [
-     gtk4
+###### Description of changes
+Update `powerline-go` to the latest release.
+Diff: https://github.com/justjanne/powerline-go/compare/v1.22.1...v1.23
+
+Changelog: https://github.com/justjanne/powerline-go/releases/tag/v1.23
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228651
+base-commit: fb132593f249fec3d6012d913434d59cd3291521
