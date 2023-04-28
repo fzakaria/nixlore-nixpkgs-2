@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ostrolucky" <ostrolucky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.py-synologydsm-api: 2.2.0 -> 2.3.0
-Date: Fri, 28 Apr 2023 21:19:21 +0000
-Message-ID: <228782.c1528106450@nixpkgs.nixlore.dev>
-In-Reply-To: <228782@nixpkgs.nixlore.dev>
-References: <228782@nixpkgs.nixlore.dev>
+Subject: Re: symfony-cli prefers host's PHP binaries over binaries installed by Nix
+Date: Fri, 28 Apr 2023 21:25:07 +0000
+Message-ID: <228735.c1528110970@nixpkgs.nixlore.dev>
+In-Reply-To: <228735@nixpkgs.nixlore.dev>
+References: <228735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228782#issuecomment-1528106450
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228735#issuecomment-1528110970
+X-GitHub-Login: ostrolucky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228782` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.synology_dsm
-- python310Packages.py-synologydsm-api
-- python310Packages.py-synologydsm-api.dist
-- python311Packages.py-synologydsm-api
-- python311Packages.py-synologydsm-api.dist
+I don't know, but this is what they use for discovery of php versions https://github.com/symfony-cli/phpstore. I've not dig depeer than having a brief looks though. And I have to remind that this is about `symfony serve` command. `symfony php` command does look to be honoring $PATH correctly.
