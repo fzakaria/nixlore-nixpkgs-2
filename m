@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql_jdbc: 8.0.31 -> 8.0.33
-Date: Fri, 28 Apr 2023 05:54:24 +0000
-Message-ID: <228652.patch.8a6d7b7ed863@nixpkgs.nixlore.dev>
-In-Reply-To: <228652@nixpkgs.nixlore.dev>
-References: <228652@nixpkgs.nixlore.dev>
+Subject: Re: [AMDGPU/Mesa] Wrong primary adapter with dual GPU setup?
+Date: Fri, 28 Apr 2023 05:59:42 +0000
+Message-ID: <228586.c1527030148@nixpkgs.nixlore.dev>
+In-Reply-To: <228586@nixpkgs.nixlore.dev>
+References: <228586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228652/commits/8a6d7b7ed8637e71b60cf549332781eaad5ca13b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228586#issuecomment-1527030148
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mysql/jdbc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> My Wayland compositor wasn't updated, just unstable channel.
 
-diff --git a/pkgs/servers/sql/mysql/jdbc/default.nix b/pkgs/servers/sql/mysql/jdbc/default.nix
-index a9f7bb8a51c3..e1082480efb6 100644
---- a/pkgs/servers/sql/mysql/jdbc/default.nix
-+++ b/pkgs/servers/sql/mysql/jdbc/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mysql-connector-java";
--  version = "8.0.31";
-+  version = "8.0.33";
- 
-   src = fetchurl {
-     url = "https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-j-${version}.zip";
--    sha256 = "sha256-Wo86n/4mono7YAagI/5Efm/X+2jjpOPaFSCMNAB6btI=";
-+    sha256 = "sha256-k3jft7sM2xrc88mdhltxtm+SZcRAn6B4EvglMyJyX4Y=";
-   };
- 
-   installPhase = ''
+In case you used a different nixpkgs commit for NixOS (providing kernel and /run/opengl-drivers) and for some of the programs (e.g. compositor or anything OpenGL), I'd suggest to first trying to match the versions here again.  I think with mesa >= 23.0 such mismatches are greater risk than before.  _I've been repeating this advice quite a lot._
