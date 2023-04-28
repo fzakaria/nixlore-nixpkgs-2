@@ -1,40 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sandydoo" <hey@sandydoo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.google-cloud-dlp: 3.12.0 -> 3.12.1
-Date: Fri, 28 Apr 2023 08:56:04 +0000
-Message-ID: <228685@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.binary: init at 1.0.0
+Date: Fri, 28 Apr 2023 08:56:05 +0000
+Message-ID: <228684.patch.59168b0d9066@nixpkgs.nixlore.dev>
+In-Reply-To: <228684@nixpkgs.nixlore.dev>
+References: <228684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228685
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228684/commits/59168b0d90661999d293586a85eeb7256b25769d
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-dlp/blob/v3.12.1/CHANGELOG.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228685
-base-commit: 156c2f7152478e3d17ef1fbb7233d2cd2a6f8861
+ .../python-modules/binary/default.nix         | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/binary/default.nix
+
+diff --git a/pkgs/development/python-modules/binary/default.nix b/pkgs/development/python-modules/binary/default.nix
+new file mode 100644
+index 000000000000..9311289b7cc2
+--- /dev/null
++++ b/pkgs/development/python-modules/binary/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, pythonOlder
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "binary";
++  version = "1.0.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-bsAQ5Y9zMevIvJY42+bGbWNd5g1YGLByO+9N6tDsKKY=";
++  };
++
++  nativeBuildInputs = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "binary" "binary.core" ];
++
++  meta = with lib; {
++    description = "Easily convert between binary and SI units (kibibyte, kilobyte, etc.)";
++    homepage = "https://github.com/ofek/binary";
++    license = with licenses; [ asl20 mit ];
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d059c29cae93..ad1b45128616 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1221,6 +1221,8 @@ self: super: with self; {
+ 
+   bimmer-connected = callPackage ../development/python-modules/bimmer-connected { };
+ 
++  binary = callPackage ../development/python-modules/binary { };
++
+   binaryornot = callPackage ../development/python-modules/binaryornot { };
+ 
+   bincopy = callPackage ../development/python-modules/bincopy { };
