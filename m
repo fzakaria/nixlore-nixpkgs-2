@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrabbenD" <GrabbenD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-problem-detector: 0.8.12 -> 0.8.13
-Date: Fri, 28 Apr 2023 00:41:06 +0000
-Message-ID: <228627.patch.80f5b1d792fe@nixpkgs.nixlore.dev>
-In-Reply-To: <228627@nixpkgs.nixlore.dev>
-References: <228627@nixpkgs.nixlore.dev>
+Subject: Re: [AMDGPU/Mesa] Wrong primary adapter with dual GPU setup?
+Date: Fri, 28 Apr 2023 00:43:11 +0000
+Message-ID: <228586.c1526821687@nixpkgs.nixlore.dev>
+In-Reply-To: <228586@nixpkgs.nixlore.dev>
+References: <228586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228627/commits/80f5b1d792febbb25e8fa7e2332b6bc85dfeed9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228586#issuecomment-1526821687
+X-GitHub-Login: GrabbenD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/node-problem-detector/default.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Instructing the host to not use my secondary GPU doesn't do anything:
+```console
+$ nix-shell -p pciutils --run "lspci -Dnn | grep -i NVIDIA"
+0000:0c:00.0 VGA compatible controller [0300]: NVIDIA Corporation GP106 [GeForce GTX 1060 6GB] [10de:1c03] (rev a1)
+0000:0c:00.1 Audio device [0403]: NVIDIA Corporation GP106 High Definition Audio Controller [10de:10f1] (rev a1)
+```
+```nix
+{
+  boot.kernelParams = [
+    "pci-stub.ids=10de:1c03,10de:10f1"
+  ];
+}
+```
 
-diff --git a/pkgs/applications/networking/cluster/node-problem-detector/default.nix b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-index 42a35e5c7f52..f88340f2c7ec 100644
---- a/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-+++ b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "node-problem-detector";
--  version = "0.8.12";
-+  version = "0.8.13";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-FLOkGeGl2tpLCyJxiGubzo+d2fieF/aNfhNJ2nzOtfw=";
-+    sha256 = "sha256-nNi4YahrO4zwqwR90tIpQCAydGdQbfy5PXCifpP/T7Q=";
-   };
- 
--  vendorSha256 = null;
-+  vendorHash = null;
- 
-   doCheck = false;
- 
+Neither this:
+```console
+$ nix-shell -p glxinfo --run "DRI_PRIME=0 glxinfo | grep Device"
+    Device: llvmpipe (LLVM 15.0.7, 256 bits) (0xffffffff)
+```
