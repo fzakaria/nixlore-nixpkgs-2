@@ -1,19 +1,22 @@
-From: "camillemndn" <camillemndn@users.noreply.github.com>
+From: "tennox" <tennox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] overleaf: init at 4.2 & nixos/overleaf: init
-Date: Thu, 27 Apr 2023 09:02:14 +0000
-Message-ID: <216889.r1403553998@nixpkgs.nixlore.dev>
-In-Reply-To: <216889@nixpkgs.nixlore.dev>
-References: <216889@nixpkgs.nixlore.dev>
+Subject: Re: Meteor: Missing shared libraries: libcurl.so.4 & liblzma.so.5
+Date: Fri, 28 Apr 2023 16:48:23 +0000
+Message-ID: <216969.c1527824719@nixpkgs.nixlore.dev>
+In-Reply-To: <216969@nixpkgs.nixlore.dev>
+References: <216969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216889#pullrequestreview-1403553998
-X-GitHub-Login: camillemndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216969#issuecomment-1527824719
+X-GitHub-Login: tennox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package and module are nearly ready, but maybe it should be made more explicit that the Community Edition does not easily allow restricting access to their project compilation folder on the disk, meaning each Overleaf user has basically the same system permissions as the systemd unit user.
+> Adding curl and lzma to
+> 
+> https://github.com/NixOS/nixpkgs/blob/d2c3bf424abb78f3879f5a9f9983e85f1bbaa4aa/pkgs/servers/meteor/default.nix#L82
+> may fix it
 
-One way to prevent this is to use Dockerized images of TeXLive, which I have tested but we cannot require NixOS users to enable Docker, and it also slows the compilation process.
+Thanks for the tip! I've tried it, but it doesn't seem to help - until I figured I also need to add it to the patching script's library path - now it works :tada: 
 
-Maybe there are ways to use systemd for this, but it seems to require patching the source code quite a lot.
+**PR: https://github.com/NixOS/nixpkgs/pull/228755**
