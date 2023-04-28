@@ -1,15 +1,18 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd randomly starting oneshot timer services when activating
-Date: Fri, 28 Apr 2023 15:59:06 +0000
-Message-ID: <228528.c1527771541@nixpkgs.nixlore.dev>
-In-Reply-To: <228528@nixpkgs.nixlore.dev>
-References: <228528@nixpkgs.nixlore.dev>
+Subject: Re: VM fails to boot correctly with additional drives via virtualisation.qemu.drives
+Date: Fri, 28 Apr 2023 16:13:34 +0000
+Message-ID: <228355.c1527789087@nixpkgs.nixlore.dev>
+In-Reply-To: <228355@nixpkgs.nixlore.dev>
+References: <228355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228528#issuecomment-1527771541
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228355#issuecomment-1527789087
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to pin down at what point in a configuration activation this is happening. My bets are on `systemctl daemon-reload`, but I've no clue how to verify that given all the uncertainty surrounding this bug :/
+Two logs for you. Captured with `QEMU_KERNEL_PARAMS='loglevel=10  systemd.log_level=debug systemd.log_target=console boot.trace' USE_TMPDIR=0 TMPDIR=$PWD result/bin/run-nose-vm  &> trace-working.log` and terminating after a manual count of ten with `ctrl-a x`.
+
+* [trace-broken.log](https://github.com/NixOS/nixpkgs/files/11355393/trace.log)
+* [trace-working.log](https://github.com/NixOS/nixpkgs/files/11355394/trace-working.log)
