@@ -1,86 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sonos-websocket: init at 0.1.0
-Date: Fri, 28 Apr 2023 20:42:22 +0000
-Message-ID: <228789.patch.de2da79e222c@nixpkgs.nixlore.dev>
-In-Reply-To: <228789@nixpkgs.nixlore.dev>
-References: <228789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rnote: build cli
+Date: Fri, 28 Apr 2023 20:43:20 +0000
+Message-ID: <228790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228789/commits/de2da79e222c59635c1c2e48e5ead325d9ee3acb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228790
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sonos-websocket/default.nix               | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/sonos-websocket/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/sonos-websocket/default.nix b/pkgs/development/python-modules/sonos-websocket/default.nix
-new file mode 100644
-index 000000000000..195c6cabc327
---- /dev/null
-+++ b/pkgs/development/python-modules/sonos-websocket/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, aiohttp
-+, async-timeout
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "sonos-websocket";
-+  version = "0.1.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "jjlawren";
-+    repo = "sonos-websocket";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-Pb+L+823Clka0IjVMVEx4A0tJsI1IUhrFbx5Jy+xkgg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    async-timeout
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "sonos_websocket"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library to communicate with Sonos devices over websockets";
-+    homepage = "https://github.com/jjlawren/sonos-websocket";
-+    changelog = "https://github.com/jjlawren/sonos-websocket/releases/tag/${version}";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3911f78be3f3..6378c40e170b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11020,6 +11020,8 @@ self: super: with self; {
- 
-   sonarr = callPackage ../development/python-modules/sonarr { };
- 
-+  sonos-websocket = callPackage ../development/python-modules/sonos-websocket { };
-+
-   sopel = callPackage ../development/python-modules/sopel { };
- 
-   sorl_thumbnail = callPackage ../development/python-modules/sorl_thumbnail { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228790
+base-commit: 469dabb5bc73b168809e19615b54dadab441d6b0
