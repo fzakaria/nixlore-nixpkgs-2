@@ -1,31 +1,24 @@
-From: "mped-oticon" <mped-oticon@users.noreply.github.com>
+From: "MaxMatti" <MaxMatti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualisation/proxmox-image: fix SIGABRT during image generation
-Date: Fri, 28 Apr 2023 13:34:31 +0000
-Message-ID: <224282.c1527573143@nixpkgs.nixlore.dev>
-In-Reply-To: <224282@nixpkgs.nixlore.dev>
-References: <224282@nixpkgs.nixlore.dev>
+Subject: Re: sublime text 4: cannot save files that require sudo (gksudo and pkexec not found)
+Date: Fri, 28 Apr 2023 15:26:36 +0000
+Message-ID: <224074.c1527733846@nixpkgs.nixlore.dev>
+In-Reply-To: <224074@nixpkgs.nixlore.dev>
+References: <224074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224282#issuecomment-1527573143
-X-GitHub-Login: mped-oticon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224074#issuecomment-1527733846
+X-GitHub-Login: MaxMatti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ignore my previous reply, it is wrong.
+Your command produced an error (it matched two processes which are plugin_host subprocesses of sublime_text) so I modified it a bit:
 
-It turns out to be vma-writer.c uses O_DIRECT which is incompatible with tmpfs.
-(https://lore.kernel.org/lkml/45A29EC2.8020502@tmr.com/)
-
-Also, going to qemu 7.2.0 didn't fix it.
-(FYI, proxmox's patch does not apply to qemu 7.2.1)
-
-
-Easily tested by writing to /dev/shm which is tmpfs:
+```bash
+$ for i in $(pgrep -f sublime_text); do strings "/proc/$i/environ" | rg '^PATH='; done
+PATH=/run/wrappers/bin:/home/mstaff/.nix-profile/bin:/etc/profiles/per-user/mstaff/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
+PATH=/run/wrappers/bin:/home/mstaff/.nix-profile/bin:/etc/profiles/per-user/mstaff/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
+PATH=/run/wrappers/bin:/home/mstaff/.nix-profile/bin:/etc/profiles/per-user/mstaff/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
 ```
-❯ vma create output.vma -c /nix/store/wv1aszaw5lnb0bjb04c0lsjyi1gd6s31-qemu-server.conf/qemu-server.conf drive-virtio0=/nix/store/a6210h9mh6g9vq4qrjcn706wnz3mg725-proxmox-gitlabrunner-mirroring-1/nixos.img
 
-❯ vma create /dev/shm/output.vma -c /nix/store/wv1aszaw5lnb0bjb04c0lsjyi1gd6s31-qemu-server.conf/qemu-server.conf drive-virtio0=/nix/store/a6210h9mh6g9vq4qrjcn706wnz3mg725-proxmox-gitlabrunner-mirroring-1/nixos.img
-vma: ../util/error.c:59: error_setv: Assertion `*errp == NULL' failed.
-Aborted (core dumped)
-```
+As far as I can tell there are no systemd journal messages produced when trying to save the file (running `journalctl -xe` as user before and after showed me the same messages including timestamps from before I tried saving the file).
