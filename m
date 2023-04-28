@@ -1,27 +1,42 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to use custom filesystems inside a virtual machine with bootloader?
-Date: Fri, 28 Apr 2023 13:45:55 +0000
-Message-ID: <228572.c1527590198@nixpkgs.nixlore.dev>
-In-Reply-To: <228572@nixpkgs.nixlore.dev>
-References: <228572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/qemu-vm: introduce `virtualisation.useDefaultPartitionTable`
+Date: Fri, 28 Apr 2023 13:52:46 +0000
+Message-ID: <228734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228572#issuecomment-1527590198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228734
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey there, original author of the patch which broke your usecase, apologies for this, we tested it over nixpkgs but no one had usecases like yours, so I am discovering it.
+###### Description of changes
 
-My intuition is the following: `make-disk-image` is responsible for that assert error, it has no way to know you want to pass a GPT partition table because you are doing it in a string fashion in the initrd and useDefaultFilesystems pass `none` as partition table.
+Usually, some people want to run with defaultFilesystems = false; but want to change only the partitions, not the partition table.
 
-Obviously, now the semantic question is: should `useDefaultFilesystems = false;` still take care of the *default* partition table?
+This option makes it possible.
 
-If the answer is yes, then we probably want a `useDefaultPartitionTable` option in the future and make it clear that partition table setup is assured by the QEMU test infrastructure, you only have to deal with partitions.
+###### Things done
 
-If the answer is no, I am not really certain what is the best way.
-Clearly, the user would need to provide the system image in that case and fill out all the blanks for the exact usecase they want to have.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-It might be much more complicated because some of them relies on knowledge on what is a closure information is, etc.
-But it would provide maximum flexibility towards those usecases.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228734
+base-commit: f873350afdb4627f520161cf850007e102287c6c
