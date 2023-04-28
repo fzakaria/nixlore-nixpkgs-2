@@ -1,19 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nostr-rs-relay: init at 0.8.9
-Date: Fri, 28 Apr 2023 14:22:21 +0000
-Message-ID: <227946.c1527647809@nixpkgs.nixlore.dev>
-In-Reply-To: <227946@nixpkgs.nixlore.dev>
-References: <227946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imageio: 2.27.0 -> 2.28.0
+Date: Fri, 28 Apr 2023 14:26:56 +0000
+Message-ID: <228004.c1527653635@nixpkgs.nixlore.dev>
+In-Reply-To: <228004@nixpkgs.nixlore.dev>
+References: <228004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227946#issuecomment-1527647809
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228004#issuecomment-1527653635
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- nostr-rs-relay
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2149
