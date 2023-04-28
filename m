@@ -1,17 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug: gnomeExtensions.extension-list - GLib.FileError
-Date: Fri, 28 Apr 2023 17:05:17 +0000
-Message-ID: <228504.c1527842818@nixpkgs.nixlore.dev>
-In-Reply-To: <228504@nixpkgs.nixlore.dev>
-References: <228504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskjuggler: 3.6.0 -> 3.7.2
+Date: Fri, 28 Apr 2023 18:05:46 +0000
+Message-ID: <228554.merged.1682705146@nixpkgs.nixlore.dev>
+In-Reply-To: <228554@nixpkgs.nixlore.dev>
+References: <228554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228504#issuecomment-1527842818
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228554
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue with night-theme-switcher.
-explanation from upstream:
-https://gitlab.com/rmnvgr/nightthemeswitcher-gnome-shell-extension/-/issues/139
+Merged into master as 82ef0bb184e99f13bce7cca60e677cd108491b16.
