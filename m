@@ -1,31 +1,26 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghauri: fix typo in rev
-Date: Fri, 28 Apr 2023 23:13:48 +0000
-Message-ID: <228818.patch.802365a116a0@nixpkgs.nixlore.dev>
-In-Reply-To: <228818@nixpkgs.nixlore.dev>
-References: <228818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discourse: 3.1.0.beta2 -> 3.1.0.beta4, discourseAllPlugins: update all
+Date: Fri, 28 Apr 2023 23:31:35 +0000
+Message-ID: <228716.c1528197833@nixpkgs.nixlore.dev>
+In-Reply-To: <228716@nixpkgs.nixlore.dev>
+References: <228716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228818/commits/802365a116a008e743d2662fca3e9153a24e3779
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228716#issuecomment-1528197833
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ghauri/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 228716` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/ghauri/default.nix b/pkgs/tools/security/ghauri/default.nix
-index 92f1e9e1b0bc..fb230dc68d27 100644
---- a/pkgs/tools/security/ghauri/default.nix
-+++ b/pkgs/tools/security/ghauri/default.nix
-@@ -11,7 +11,7 @@ python3.pkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "r0oth3x49";
-     repo = "ghauri";
--    rev = "refs7tags/${version}";
-+    rev = "refs/tags/${version}";
-     hash = "sha256-WEWiWu8U7DmRjj42BEBXA3CHTyJh2Apz59ImFrmQXEk=";
-   };
- 
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  3 packages built:
+
+- dart-sass-embedded
+- discourse
+- discourseAllPlugins
