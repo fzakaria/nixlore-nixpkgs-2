@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive.combined.scheme-basic: dvilualatex.fmt is no longer reproducible
-Date: Tue, 25 Apr 2023 20:54:24 +0000
-Message-ID: <209449.closed.1682456064@nixpkgs.nixlore.dev>
-In-Reply-To: <209449@nixpkgs.nixlore.dev>
-References: <209449@nixpkgs.nixlore.dev>
+Subject: Re: Lilypond build may need FONTCONFIG configuration
+Date: Fri, 28 Apr 2023 13:57:54 +0000
+Message-ID: <209525.c1527610541@nixpkgs.nixlore.dev>
+In-Reply-To: <209525@nixpkgs.nixlore.dev>
+References: <209525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209449
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209525#issuecomment-1527610541
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for the report. Unfortunately I don't really have a Darwin machine I can test with. Might you be willing and able to open a PR?
