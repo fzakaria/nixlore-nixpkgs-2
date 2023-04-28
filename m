@@ -1,39 +1,51 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] terraform-providers.aws: 4.64.0 -> 4.65.0
-Date: Fri, 28 Apr 2023 03:31:10 +0000
-Message-ID: <228638.patch.a63e24ca4424@nixpkgs.nixlore.dev>
-In-Reply-To: <228638@nixpkgs.nixlore.dev>
-References: <228638@nixpkgs.nixlore.dev>
+Subject: Update request: tracker-miners 3.5.1
+Date: Fri, 28 Apr 2023 03:31:56 +0000
+Message-ID: <228639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228638/commits/a63e24ca4424d6119aebfb3a5ce922287156d5e2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228639
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: tracker-miners
+- Latest released version: 3.5.1
+- Current version on the unstable channel: 3.5.0
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4d15c7d2eec3..a5f9ac3e5fd9 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -110,13 +110,13 @@
-     "vendorHash": null
-   },
-   "aws": {
--    "hash": "sha256-gI53y6/cbgXnWmFqihVPOZEtq4ZbpLtv1dgLiSxnYo4=",
-+    "hash": "sha256-cmE7jJO49CuYdiKjrPaHhNCFoMbT0z4uSnFdC7Fnd9g=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/aws",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-aws",
--    "rev": "v4.64.0",
-+    "rev": "v4.65.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-1eIJCtcrod6MUragxcx2qoTJO9OVbD3n+VErL6xnvmw="
-+    "vendorHash": "sha256-UvbuWjxlou7lwvU5D6DaEXuCFvn8ECTbkNvKGrHwsu8="
-   },
-   "azuread": {
-     "hash": "sha256-YdlH1c2Oeu9wDiZvlzgYhY8CvWCMM3W/ilEkTU3mR1k=",
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+The package update itself is trivial, but I got stuck at addressing [tracker-miners!449](https://gitlab.gnome.org/GNOME/tracker-miners/-/merge_requests/449). There is now a `BTRFS_IOC_INO_LOOKUP` ioctl check [in `meson.build`](https://gitlab.gnome.org/GNOME/tracker-miners/-/blob/3.5.1/meson.build?ref_type=tags#L181) that runs:
+```c
+#include <errno.h>
+#include <fcntl.h>
+#include <sys/ioctl.h>
+#include <linux/btrfs.h>
+
+int main (int argc, char *argv[]) {
+    struct btrfs_ioctl_ino_lookup_args args = { 0, };
+    int fd = open ("/", O_RDONLY);
+    int ret = ioctl (fd, BTRFS_IOC_INO_LOOKUP, &args);
+    return (ret < 0 && errno != ENOTTY) ? 1 : 0;
+}
+```
+The program seems to build fine, but does not exit with 0:
+```
+Checking if "BTRFS_IOC_INO_LOOKUP ioctl is available" runs: NO (1)
+```
+This makes the Btrfs subvolume feature disabled:
+```
+Feature Support:
+    BTRFS subvolumes:                       false
+```
+I am not sure where to get start to enable this since in [tracker-miners#267](https://gitlab.gnome.org/GNOME/tracker-miners/-/issues/267) they decide this will be a hard check on next major bump (well, it should be possible to opt-out but it should be possible [to have it enabled](https://build.opensuse.org/public/build/openSUSE:Factory/standard/x86_64/tracker-miners/_log) I guess).
+
+@jtojnar :see_no_evil:
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228639
