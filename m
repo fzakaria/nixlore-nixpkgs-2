@@ -1,40 +1,37 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isoimagewriter: 0.9.2 -> 1.0.0
-Date: Fri, 28 Apr 2023 12:15:56 +0000
-Message-ID: <228725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isoimagewriter: 0.9.2 -> 1.0.0
+Date: Fri, 28 Apr 2023 12:15:57 +0000
+Message-ID: <228725.patch.7f9b903128af@nixpkgs.nixlore.dev>
+In-Reply-To: <228725@nixpkgs.nixlore.dev>
+References: <228725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228725/commits/7f9b903128af0e0cf0d6093b101b2f1a88e7b78b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Sneaky release with an announcement on the mailing list: https://mail.kde.org/pipermail/distributions/2023-April/001355.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228725
-base-commit: cfe96dbfce8bd62dcd4a8ad62cb79dec140b1a62
+ pkgs/tools/misc/isoimagewriter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/isoimagewriter/default.nix b/pkgs/tools/misc/isoimagewriter/default.nix
+index f84ad03324fd..e7ce4fd79ace 100644
+--- a/pkgs/tools/misc/isoimagewriter/default.nix
++++ b/pkgs/tools/misc/isoimagewriter/default.nix
+@@ -2,11 +2,11 @@
+ karchive, kcoreaddons, kcrash, kiconthemes, kwidgetsaddons, solid, qgpgme }:
+ mkDerivation rec {
+   pname = "isoimagewriter";
+-  version = "0.9.2";
++  version = "1.0.0";
+ 
+   src = fetchurl {
+-    url = "mirror://kde/unstable/${pname}/${version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-c6cHnGVKPOw/cGXlKWsc40/1ZbiUJH/H+XmffE0MQcU=";
++    url = "mirror://kde/stable/${pname}/${version}/${pname}-${version}.tar.xz";
++    hash = "sha256-ppAiMD7Bvra3tPDWjlnkGZ08mGh2fLnrI8bdGZngal0=";
+   };
+ 
+   nativeBuildInputs = [ cmake extra-cmake-modules wrapQtAppsHook ];
