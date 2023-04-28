@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rssguard: 4.3.3 -> 4.3.4
-Date: Fri, 28 Apr 2023 12:39:15 +0000
-Message-ID: <228644.merged.1682685555@nixpkgs.nixlore.dev>
-In-Reply-To: <228644@nixpkgs.nixlore.dev>
-References: <228644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal: 1.20.0 -> 1.20.2
+Date: Fri, 28 Apr 2023 12:41:00 +0000
+Message-ID: <228645.merged.1682685660@nixpkgs.nixlore.dev>
+In-Reply-To: <228645@nixpkgs.nixlore.dev>
+References: <228645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228645
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d0e886fc36c2a506e6755755bfba800fbffebaf.
+Merged into master as 18c29b654f817c055a6009a70c4cf67237c5f8ae.
