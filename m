@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] terraform-providers.spotinst: 1.113.0 -> 1.115.0
-Date: Fri, 28 Apr 2023 03:31:07 +0000
-Message-ID: <228638.patch.c105ce548569@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] terraform-providers.utils: 1.7.1 -> 1.8.0
+Date: Fri, 28 Apr 2023 03:31:08 +0000
+Message-ID: <228638.patch.637265d18ab5@nixpkgs.nixlore.dev>
 In-Reply-To: <228638@nixpkgs.nixlore.dev>
 References: <228638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228638/commits/c105ce548569e6a1711b91f59775630e2031b949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228638/commits/637265d18ab580826f6a4496cae57d0d8b069520
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a04ffa541de9..707c504cc00d 100644
+index 707c504cc00d..baeda9308eeb 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1044,13 +1044,13 @@
-     "vendorHash": "sha256-NO1r/EWLgH1Gogru+qPeZ4sW7FuDENxzNnpLSKstnE8="
+@@ -1171,13 +1171,13 @@
+     "vendorHash": null
    },
-   "spotinst": {
--    "hash": "sha256-A9YPAIVH7kNQSirvxZYr8L1N4W5b/AJwWmatt3b/vBk=",
-+    "hash": "sha256-KC7A7BgGF2erEZKW/hTiveZB0GaCAkzpmkbsF21Ihsg=",
-     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
-     "owner": "spotinst",
-     "repo": "terraform-provider-spotinst",
--    "rev": "v1.113.0",
-+    "rev": "v1.115.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-pN1GVA63sYs52IKkQ/jfeDOzAlH0fN9a9ZCgRjrQ+8E="
-+    "vendorHash": "sha256-6ZxurzzOa/1TXOApQNLFUrY+Ryxc7n+JwZG76JuePGc="
+   "utils": {
+-    "hash": "sha256-nLi6aczJdADzdYNJaZldUOFFjgf3ujDdRrhSCuphIn8=",
++    "hash": "sha256-vxX8r6bbhp/lGeS2GciqAnwetjG3B5qzCLJnTQIWino=",
+     "homepage": "https://registry.terraform.io/providers/cloudposse/utils",
+     "owner": "cloudposse",
+     "repo": "terraform-provider-utils",
+-    "rev": "1.7.1",
++    "rev": "1.8.0",
+     "spdx": "Apache-2.0",
+-    "vendorHash": "sha256-yTcroKTdYv0O8cX80A451I1vjYclVjA8P69fsb0wY/U="
++    "vendorHash": "sha256-bNE5HxOcj0K2vdqWPVECeTojnWz0hF9mw0TnRRBhqkQ="
    },
-   "stackpath": {
-     "hash": "sha256-7KQUddq+M35WYyAIAL8sxBjAaXFcsczBRO1R5HURUZg=",
+   "vault": {
+     "hash": "sha256-oyR9xqEnpt5JoTIe1jgV3aMDxKFdvrDx39UWNc5ECTM=",
