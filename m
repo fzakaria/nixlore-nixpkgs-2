@@ -1,30 +1,30 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyscf: disable test that is numerically slightly off
-Date: Fri, 28 Apr 2023 15:03:14 +0000
-Message-ID: <228744.patch.1b156ab88787@nixpkgs.nixlore.dev>
-In-Reply-To: <228744@nixpkgs.nixlore.dev>
-References: <228744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Iosevka comfy 1.2.0
+Date: Fri, 28 Apr 2023 15:07:17 +0000
+Message-ID: <228724.c1527710203@nixpkgs.nixlore.dev>
+In-Reply-To: <228724@nixpkgs.nixlore.dev>
+References: <228724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228744/commits/1b156ab88787add1e5c5f02732566865eac11dd7
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228724#issuecomment-1527710203
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyscf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 228724` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
-index 55c11fe8f9ef..cc17d141be66 100644
---- a/pkgs/development/python-modules/pyscf/default.nix
-+++ b/pkgs/development/python-modules/pyscf/default.nix
-@@ -83,6 +83,7 @@ buildPythonPackage rec {
-       -e test_finite_diff_uks_eph \
-       -e test_pipek \
-       -e test_n3_cis_ewald \
-+      -e test_veff \
-       -I test_kuccsd_supercell_vs_kpts\.py \
-       -I test_kccsd_ghf\.py \
-       -I test_h_.*\.py \
+  12 packages built:
+
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-motion
+- iosevka-comfy.comfy-motion-duo
+- iosevka-comfy.comfy-motion-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-duo
+- iosevka-comfy.comfy-wide-fixed
+- iosevka-comfy.comfy-wide-motion
+- iosevka-comfy.comfy-wide-motion-duo
+- iosevka-comfy.comfy-wide-motion-fixed
