@@ -1,39 +1,38 @@
-From: "K900" <me@0upti.me>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] path-of-building: 2.28.0 -> 2.29.0
-Date: Fri, 28 Apr 2023 17:24:03 +0000
-Message-ID: <228760.patch.7e6b335400db@nixpkgs.nixlore.dev>
-In-Reply-To: <228760@nixpkgs.nixlore.dev>
-References: <228760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cargo-llvm-cov: 0.5.17 -> 0.5.19
+Date: Fri, 28 Apr 2023 17:28:37 +0000
+Message-ID: <228761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228760/commits/7e6b335400dbd7f57bc76ee653b84a4125df959f
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228761
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/path-of-building/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
-index e83c24e22898..37ead517bda4 100644
---- a/pkgs/games/path-of-building/default.nix
-+++ b/pkgs/games/path-of-building/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchFromGitHub, runCommand, unzip, meson, ninja, pkg-config, qtbase, qttools, wrapQtAppsHook, luajit }:
- let
--  dataVersion = "2.28.0";
-+  dataVersion = "2.29.0";
-   frontendVersion = "unstable-2023-04-09";
- in
- stdenv.mkDerivation {
-@@ -19,7 +19,7 @@ stdenv.mkDerivation {
-       owner = "PathOfBuildingCommunity";
-       repo = "PathOfBuilding";
-       rev = "v${dataVersion}";
--      hash = "sha256-IO6qUE6OcjNibljNzcJQlwji3DZqrBm7cvHedKuAwpM=";
-+      hash = "sha256-uG+Qb50+oG5yd67w2WgnatKpq+/0UA8IfJeJXRKnQXU=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228761
+base-commit: e852acf2f0c2cac713f325f4bf8b51e4615bb241
