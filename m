@@ -1,40 +1,76 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] serf: patch for openssl_3
-Date: Fri, 28 Apr 2023 12:33:24 +0000
-Message-ID: <228729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] serf: patch for openssl_3
+Date: Fri, 28 Apr 2023 12:33:25 +0000
+Message-ID: <228729.patch.4f1ba7a97037@nixpkgs.nixlore.dev>
+In-Reply-To: <228729@nixpkgs.nixlore.dev>
+References: <228729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228729/commits/4f1ba7a97037bd2999caaccda1e094b87c42ecef
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 also affects subversion
-
-See #210452
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228729
-base-commit: aed28926e5b681cd22ad5f6ee61891ebfa93a938
+ pkgs/development/libraries/serf/default.nix | 16 ++++++++++++++--
+ pkgs/top-level/all-packages.nix             |  6 +-----
+ 2 files changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/serf/default.nix b/pkgs/development/libraries/serf/default.nix
+index 4f00e057e3c6..2d46e6f5e0e4 100644
+--- a/pkgs/development/libraries/serf/default.nix
++++ b/pkgs/development/libraries/serf/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchurl, apr, scons, openssl, aprutil, zlib, libkrb5
+-, pkg-config, libiconv }:
++, pkg-config, libiconv
++, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "serf";
+@@ -14,7 +15,18 @@ stdenv.mkDerivation rec {
+   buildInputs = [ apr openssl aprutil zlib libiconv ]
+     ++ lib.optional (!stdenv.isCygwin) libkrb5;
+ 
+-  patches = [ ./scons.patch ];
++  patches = [
++    ./scons.patch
++    # https://issues.apache.org/jira/projects/SERF/issues/SERF-198
++    (fetchpatch {
++      url = "https://issues.apache.org/jira/secure/attachment/13019945/serf.patch";
++      hash = "sha256-3djDGG30R/gq74KJL8OJ/upMh1zDpqtwGylRzN0lXpY=";
++    })
++    (fetchpatch {
++      url = "https://src.fedoraproject.org/rpms/libserf/raw/rawhide/f/libserf-1.3.9-errgetfunc.patch";
++      hash = "sha256-FQJvXOIZ0iItvbbcu4kR88j74M7fOi7C/0NN3o1/ub4=";
++    })
++  ];
+ 
+   prefixKey = "PREFIX=";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24f27bea1bcf..6bb3b698e285 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23647,10 +23647,7 @@ with pkgs;
+ 
+   serd = callPackage ../development/libraries/serd { };
+ 
+-  serf = callPackage ../development/libraries/serf {
+-    openssl = openssl_1_1;
+-    aprutil = aprutil.override { openssl = openssl_1_1; };
+-  };
++  serf = callPackage ../development/libraries/serf { };
+ 
+   sfsexp = callPackage ../development/libraries/sfsexp { };
+ 
+@@ -33964,7 +33961,6 @@ with pkgs;
+     sublime-merge-dev;
+ 
+   inherit (callPackages ../applications/version-management/subversion {
+-    openssl = openssl_1_1;
+     sasl = cyrus_sasl;
+     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   }) subversion;
