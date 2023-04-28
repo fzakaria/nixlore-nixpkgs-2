@@ -1,16 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: 0.28.1 -> 0.29.1
-Date: Fri, 28 Apr 2023 22:59:12 +0000
-Message-ID: <227897.c1528175834@nixpkgs.nixlore.dev>
-In-Reply-To: <227897@nixpkgs.nixlore.dev>
-References: <227897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/deepin: init
+Date: Fri, 28 Apr 2023 23:31:40 +0000
+Message-ID: <227936.rc1180880929@nixpkgs.nixlore.dev>
+In-Reply-To: <227936.patch.d55808c2c05e@nixpkgs.nixlore.dev>
+References: <227936@nixpkgs.nixlore.dev> <227936.patch.d55808c2c05e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227897#issuecomment-1528175834
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227936#discussion_r1180880929
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the build is passing and the changes are fairly straightforward.
-Happy to take care of feedback if this causes any problem.
+> diff --git a/nixos/modules/services/x11/desktop-managers/deepin.nix b/nixos/modules/services/x11/desktop-managers/deepin.nix
+> @@ -0,0 +1,208 @@
+> [...]
+> +        description = lib.mdDoc "List of packages for which gsettings are overridden.";
+> +      };
+> +    };
+> +
+> +    environment.deepin.excludePackages = mkOption {
+> +      default = [ ];
+> +      type = types.listOf types.package;
+> +      description = lib.mdDoc "Which packages pantheon should exclude from the default environment";
+
+Pantheon?
