@@ -1,23 +1,239 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.torch-bin: 1.13.1 -> 2.0.0
-Date: Fri, 28 Apr 2023 05:47:55 +0000
-Message-ID: <227420.rc1179952903@nixpkgs.nixlore.dev>
-In-Reply-To: <227420.rc1179499799@nixpkgs.nixlore.dev>
-References: <227420@nixpkgs.nixlore.dev> <227420.rc1179499799@nixpkgs.nixlore.dev>
+Date: Fri, 28 Apr 2023 06:48:06 +0000
+Message-ID: <227420.c1527071247@nixpkgs.nixlore.dev>
+In-Reply-To: <227420@nixpkgs.nixlore.dev>
+References: <227420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420#discussion_r1179952903
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420#issuecomment-1527071247
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchvision/bin.nix b/pkgs/development/python-modules/torchvision/bin.nix
-> @@ -26,10 +28,17 @@ in buildPythonPackage {
->  
->    src = fetchurl srcs."${stdenv.system}-${pyVerNoDot}" or unsupported;
->  
-> -  disabled = !(isPy37 || isPy38 || isPy39 || isPy310);
-> +  disabled = !(isPy38 || isPy39 || isPy310 || isPy311);
+Result of `nixpkgs-review pr 227420 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed :)
+  14 packages failed to build:
+
+- emscriptenPackages.libxml2
+- emscriptenPackages.libxml2.bin
+- emscriptenPackages.libxml2.dev
+- emscriptenPackages.libxml2.doc
+- emscriptenPackages.xmlmirror
+- emscriptenPackages.xmlmirror.doc
+- faustStk
+- hqplayerd
+- jucipp
+- llvmPackages_rocm.libc
+- llvmPackages_rocm.libc.doc
+- llvmPackages_rocm.libc.info
+- llvmPackages_rocm.libc.man
+- magnetophonDSP.ConstantDetuneChorus
+
+  204 packages built:
+
+- Literate
+- binaryen
+- blender-hip
+- btdu
+- cheesecutter
+- clang-ocl
+- composable_kernel
+- dtools
+- dub
+- emscripten
+- emscriptenPackages.json_c
+- emscriptenPackages.json_c.dev
+- emscriptenPackages.zlib
+- faust
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faustPhysicalModeling
+- faustlive
+- gtkd
+- guitarix
+- halide
+- hip (hip-amd)
+- hip.doc (hip-amd.doc)
+- hip-common
+- hip-nvidia
+- hip-nvidia.doc
+- hipblas
+- hipcc
+- hipcub
+- hipfft
+- hipfort
+- hipify
+- hipsolver
+- hipsparse
+- kapitonov-plugins-pack
+- klee
+- ldc
+- lit (python310Packages.lit)
+- lit.dist (python310Packages.lit.dist)
+- lldb
+- lldb.dev
+- lldb.lib
+- lldb_10
+- lldb_10.dev
+- lldb_10.lib
+- lldb_11
+- lldb_11.dev
+- lldb_11.lib
+- lldb_12
+- lldb_12.dev
+- lldb_12.lib
+- lldb_13
+- lldb_13.dev
+- lldb_13.lib
+- lldb_15
+- lldb_15.dev
+- lldb_15.lib
+- lldb_9
+- lldb_9.dev
+- lldb_9.lib
+- llvmPackages_14.openmp
+- llvmPackages_14.openmp.dev
+- llvmPackages_15.lldb-manpages
+- llvmPackages_15.openmp
+- llvmPackages_15.openmp.dev
+- llvmPackages_rocm.bintools
+- llvmPackages_rocm.bintools-unwrapped
+- llvmPackages_rocm.clang
+- llvmPackages_rocm.clang-tools-extra
+- llvmPackages_rocm.clang-tools-extra.doc
+- llvmPackages_rocm.clang-tools-extra.info
+- llvmPackages_rocm.clang-tools-extra.man
+- llvmPackages_rocm.clang-unwrapped
+- llvmPackages_rocm.clang-unwrapped.doc
+- llvmPackages_rocm.clang-unwrapped.info
+- llvmPackages_rocm.clang-unwrapped.man
+- llvmPackages_rocm.compiler-rt
+- llvmPackages_rocm.flang
+- llvmPackages_rocm.flang.doc
+- llvmPackages_rocm.flang.info
+- llvmPackages_rocm.flang.man
+- llvmPackages_rocm.libclc
+- llvmPackages_rocm.libcxx
+- llvmPackages_rocm.libcxx.doc
+- llvmPackages_rocm.libcxxabi
+- llvmPackages_rocm.libunwind
+- llvmPackages_rocm.libunwind.doc
+- llvmPackages_rocm.lld
+- llvmPackages_rocm.lld.doc
+- llvmPackages_rocm.lldb
+- llvmPackages_rocm.lldb.doc
+- llvmPackages_rocm.lldb.info
+- llvmPackages_rocm.lldb.man
+- llvmPackages_rocm.mlir
+- llvmPackages_rocm.openmp
+- llvmPackages_rocm.openmp.doc
+- llvmPackages_rocm.openmp.info
+- llvmPackages_rocm.openmp.man
+- llvmPackages_rocm.polly
+- llvmPackages_rocm.polly.doc
+- llvmPackages_rocm.polly.info
+- llvmPackages_rocm.polly.man
+- llvmPackages_rocm.pstl
+- llvmPackages_rocm.rocmClangStdenv
+- magma-hip
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- migraphx
+- miopen (miopen-hip)
+- miopen.doc (miopen-hip.doc)
+- miopen-opencl
+- miopen-opencl.doc
+- miopengemm
+- miopengemm.doc
+- mooSpace
+- onedrive
+- open-music-kontrollers.mephisto
+- python310Packages.openai-triton
+- python310Packages.openai-triton-bin
+- python310Packages.openai-triton-bin.dist
+- python310Packages.openai-triton.dist
+- python310Packages.torch-bin
+- python310Packages.torch-bin.dist
+- python310Packages.torchWithCuda
+- python310Packages.torchWithCuda.dev
+- python310Packages.torchWithCuda.dist
+- python310Packages.torchWithCuda.lib
+- python310Packages.torchWithRocm
+- python310Packages.torchWithRocm.dev
+- python310Packages.torchWithRocm.dist
+- python310Packages.torchWithRocm.lib
+- python310Packages.torchaudio-bin
+- python310Packages.torchaudio-bin.dist
+- python310Packages.torchvision-bin
+- python310Packages.torchvision-bin.dist
+- python310Packages.trainer
+- python310Packages.trainer.dist
+- python311Packages.lit
+- python311Packages.lit.dist
+- python311Packages.openai-triton
+- python311Packages.openai-triton-bin
+- python311Packages.openai-triton-bin.dist
+- python311Packages.openai-triton.dist
+- python311Packages.torch-bin
+- python311Packages.torch-bin.dist
+- python311Packages.torchaudio-bin
+- python311Packages.torchaudio-bin.dist
+- python311Packages.torchvision-bin
+- python311Packages.torchvision-bin.dist
+- rccl
+- rdc
+- rdc.doc
+- rocalution
+- rocblas
+- rocclr
+- rocdbgapi
+- rocdbgapi.doc
+- rocfft
+- rocm-cmake
+- rocm-comgr
+- rocm-core
+- rocm-device-libs
+- rocm-opencl-icd
+- rocm-opencl-runtime
+- rocm-runtime
+- rocm-smi
+- rocm-thunk
+- rocminfo
+- rocmlir
+- rocmlir-rock
+- rocmlir.external
+- rocprim
+- rocprofiler
+- rocr-debug-agent
+- rocrand
+- rocsolver
+- rocsparse
+- rocthrust
+- roctracer
+- rocwmma
+- rocwmma.doc
+- rund
+- sambamba
+- tambura
+- tilix
+- tinygo
+- tts
+- tts.dist
+- vscode-extensions.vadimcn.vscode-lldb
+- zrythm
