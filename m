@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeglut: 3.2.2 -> 3.4.0
-Date: Fri, 28 Apr 2023 03:17:37 +0000
-Message-ID: <228637.patch.6a9946650ad5@nixpkgs.nixlore.dev>
-In-Reply-To: <228637@nixpkgs.nixlore.dev>
-References: <228637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] terraform-providers: update 2023-04-28
+Date: Fri, 28 Apr 2023 03:31:03 +0000
+Message-ID: <228638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228637/commits/6a9946650ad5a4127694a55d6ddac20a0d4a49af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228638
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/freeglut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/development/libraries/freeglut/default.nix b/pkgs/development/libraries/freeglut/default.nix
-index 8c12766204cf..69c3b65e4a51 100644
---- a/pkgs/development/libraries/freeglut/default.nix
-+++ b/pkgs/development/libraries/freeglut/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freeglut";
--  version = "3.2.2";
-+  version = "3.4.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/freeglut/freeglut-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-xZRKCC3wu6lrV1bd2x910M1yzie1OVxsHd6Fwv8pelA=";
-+    sha256 = "sha256-PAvLkV2bGAqX7a69ARt6HeVFg6g4ZE3NQrsOoMbz6uw=";
-   };
- 
-   outputs = [ "out" "dev" ];
+https://github.com/NixOS/nixpkgs/actions/runs/4826597357
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228638
+base-commit: 35ef6d71d18e1a0426781375e1c425d5bad4412f
