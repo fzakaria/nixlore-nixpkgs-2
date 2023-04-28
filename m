@@ -1,42 +1,47 @@
-From: "tennox" <tennox@users.noreply.github.com>
+From: "Manu [tennox]" <2084639+tennox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meteor: fix LD_LIBRARY_PATH #216969
-Date: Fri, 28 Apr 2023 16:46:35 +0000
-Message-ID: <228755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meteor: fix missing shared libraries: libcurl.so.4 & liblzma.so.5
+Date: Fri, 28 Apr 2023 16:46:36 +0000
+Message-ID: <228755.patch.d52f3f6d4b27@nixpkgs.nixlore.dev>
+In-Reply-To: <228755@nixpkgs.nixlore.dev>
+References: <228755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228755/commits/d52f3f6d4b27399c5b081536b2872e81b35634b3
 X-GitHub-Login: tennox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #216969
-
-###### Things done
-
-Add `curl` and `liblzma` to ld library path
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See https://github.com/NixOS/nixpkgs/issues/216969
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228755
-base-commit: 586616fd4b0f0694690e760bf352278fc80a426f
+ pkgs/servers/meteor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/meteor/default.nix b/pkgs/servers/meteor/default.nix
+index 470c73c5c6dc..04f0ac3ac807 100644
+--- a/pkgs/servers/meteor/default.nix
++++ b/pkgs/servers/meteor/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, zlib, patchelf, runtimeShell }:
++{ stdenv, lib, fetchurl, zlib, curl, xz, patchelf, runtimeShell }:
+ 
+ let
+   version = "2.7.3";
+@@ -66,7 +66,7 @@ stdenv.mkDerivation {
+     popd
+     substituteInPlace $out/tools/cli/main.js \
+       --replace "@INTERPRETER@" "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --replace "@RPATH@" "${lib.makeLibraryPath [ stdenv.cc.cc zlib ]}" \
++      --replace "@RPATH@" "${lib.makeLibraryPath [ stdenv.cc.cc zlib curl xz ]}" \
+       --replace "@PATCHELF@" "${patchelf}/bin/patchelf"
+ 
+     # Patch node.
+@@ -79,7 +79,7 @@ stdenv.mkDerivation {
+     for p in $out/dev_bundle/mongodb/bin/mongo{,d}; do
+       patchelf \
+         --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+-        --set-rpath "$(patchelf --print-rpath $p):${lib.makeLibraryPath [ stdenv.cc.cc zlib ]}" \
++        --set-rpath "$(patchelf --print-rpath $p):${lib.makeLibraryPath [ stdenv.cc.cc zlib curl xz ]}" \
+         $p
+     done
+ 
