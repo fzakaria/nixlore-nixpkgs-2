@@ -1,40 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.fastapi: 0.92.0 -> 0.95.1
-Date: Fri, 28 Apr 2023 08:46:29 +0000
-Message-ID: <228682.patch.a691decae001@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] chatgpt-retrieval-plugin: relax fastapi constraint
+Date: Fri, 28 Apr 2023 08:46:30 +0000
+Message-ID: <228682.patch.751f90e3ac3f@nixpkgs.nixlore.dev>
 In-Reply-To: <228682@nixpkgs.nixlore.dev>
 References: <228682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228682/commits/a691decae001ebbd0119c9bea94d10c959ef64da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228682/commits/751f90e3ac3f16e769e90dfbc520eef6dbc13257
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fastapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/chatgpt-retrieval-plugin/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
-index cee29c5eba63..48a4c483c9c3 100644
---- a/pkgs/development/python-modules/fastapi/default.nix
-+++ b/pkgs/development/python-modules/fastapi/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/servers/chatgpt-retrieval-plugin/default.nix b/pkgs/servers/chatgpt-retrieval-plugin/default.nix
+index 8d9d57a2b2cb..b7accc881e61 100644
+--- a/pkgs/servers/chatgpt-retrieval-plugin/default.nix
++++ b/pkgs/servers/chatgpt-retrieval-plugin/default.nix
+@@ -9,6 +9,7 @@
+ python3Packages.buildPythonApplication {
+   pname = "chatgpt-retrieval-plugin";
+   version = "unstable-2023-03-28";
++  format = "pyproject";
  
- buildPythonPackage rec {
-   pname = "fastapi";
--  version = "0.92.0";
-+  version = "0.95.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "tiangolo";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-4USWfYvPxR+LzPELRTDg0Jl4K5yBnumYKfXT84FWctg=";
-+    hash = "sha256-y6mP2w2d2oabM9bLtWRO/AdRA46LNhVrMB/0qxGxH7I=";
+   src = fetchFromGitHub {
+     owner = "openai";
+@@ -17,14 +18,13 @@ python3Packages.buildPythonApplication {
+     hash = "sha256-fCNGzK5Uji6wGDTEwAf4FF/i+RC7ny3v4AsvQwIbehY=";
    };
  
-   nativeBuildInputs = [
+-  format = "pyproject";
+-
+   postPatch = ''
+     substituteInPlace pyproject.toml \
++      --replace 'fastapi = "^0.92.0"' 'fastapi = ">=0.92.0"' \
+       --replace 'python-dotenv = "^0.21.1"' 'python-dotenv = "*"' \
+       --replace 'python-multipart = "^0.0.6"' 'python-multipart = "^0.0.5"' \
+-      --replace 'tiktoken = "^0.2.0"' 'tiktoken = "^0.3.0"' \
+       --replace 'redis = "4.5.1"' 'redis = "^4.5.1"' \
++      --replace 'tiktoken = "^0.2.0"' 'tiktoken = "^0.3.0"' \
+       --replace 'packages = [{include = "server"}]' 'packages = [{include = "server"}, {include = "models"}, {include = "datastore"}, {include = "services"}]'
+ 
+     substituteInPlace server/main.py \
+@@ -64,7 +64,7 @@ python3Packages.buildPythonApplication {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/openai/chatgpt-retrieval-plugin";
+-    description = "The ChatGPT Retrieval Plugin lets you easily search and find personal or work documents by asking questions in everyday language. ";
++    description = "Tool to search and find personal or work documents by asking questions in everyday language";
+     license = licenses.mit;
+     maintainers = with maintainers; [ happysalada ];
+   };
