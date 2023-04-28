@@ -1,19 +1,42 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: tracker-miners 3.5.1
-Date: Fri, 28 Apr 2023 12:21:15 +0000
-Message-ID: <228639.c1527484845@nixpkgs.nixlore.dev>
-In-Reply-To: <228639@nixpkgs.nixlore.dev>
-References: <228639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.openai: 0.27.4 -> 0.27.5, python310Packages.openaiauth: 0.3.2 -> 0.3.6
+Date: Fri, 28 Apr 2023 12:23:14 +0000
+Message-ID: <228698.c1527486960@nixpkgs.nixlore.dev>
+In-Reply-To: <228698@nixpkgs.nixlore.dev>
+References: <228698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228639#issuecomment-1527484845
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228698#issuecomment-1527486960
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saved the program as a separate `test.c` and compiled & ran with `gcc test.c && ./a.out` as root user and it exits with 1 for me as well. `uname -a` says I am on 6.3.0. I use btrfs so `btrfs subvolume list /` as root runs fine for me (if that matters).
+Result of `nixpkgs-review pr 228698` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hmmm then this is weird since it sounds like `BTRFS_IOC_INO_LOOKUP` is introduced [very early](https://github.com/torvalds/linux/commit/ac8e9819d71f907a0532b01b22c26b56bbbcbd21) (is this the correct place to check such info?). But later I found in [Fedora rawhide's build log](https://kojipkgs.fedoraproject.org/work/tasks/1140/100421140/build.log) the BTRFS subvolumes feature is disabled as well :thinking: 
+  2 packages failed to build:
 
-Edit: Looks like the fedora link is broken, [here is a new one](https://kojipkgs.fedoraproject.org//packages/tracker-miners/3.5.2/1.fc38/data/logs/x86_64/build.log)
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  19 packages built:
+
+- chatblade
+- chatblade.dist
+- checkov
+- checkov.dist
+- home-assistant-component-tests.openai_conversation
+- khoj
+- khoj.dist
+- openai (python310Packages.openai)
+- openai-full
+- openai-full.dist
+- openai.dist (python310Packages.openai.dist)
+- python310Packages.openaiauth
+- python310Packages.openaiauth.dist
+- python311Packages.openai
+- python311Packages.openai.dist
+- python311Packages.openaiauth
+- python311Packages.openaiauth.dist
+- shell-genie
+- shell-genie.dist
