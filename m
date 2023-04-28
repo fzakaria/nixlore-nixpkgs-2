@@ -1,40 +1,71 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/versions: dateFormat init
-Date: Fri, 28 Apr 2023 21:43:12 +0000
-Message-ID: <228802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/versions: dateFormat init
+Date: Fri, 28 Apr 2023 21:43:13 +0000
+Message-ID: <228802.patch.0a8854df74f1@nixpkgs.nixlore.dev>
+In-Reply-To: <228802@nixpkgs.nixlore.dev>
+References: <228802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228802/commits/0a8854df74f168ad3da21d35437933924e42a83b
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-closes: https://github.com/NixOS/nix/issues/8163 (I think it makes more sense for it to be in nixpkgs than as a builtin.)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228802
-base-commit: 34966783042097b037f57c911290d6729fa75d0c
+ lib/default.nix    |  2 +-
+ lib/tests/misc.nix |  5 +++++
+ lib/versions.nix   | 13 +++++++++++++
+ 3 files changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index 0424db36b2e9..8326fe3d4694 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -160,6 +160,6 @@ let
+       fakeHash fakeSha256 fakeSha512
+       nixType imap;
+     inherit (self.versions)
+-      splitVersion;
++      splitVersion dateFormat;
+   });
+ in lib
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 49336b8b9630..d511abd1659a 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -158,6 +158,11 @@ runTests {
+     expected = "a\nb\nc\n";
+   };
+ 
++  testDateFormat = {
++    expr = dateFormat "19700101";
++    expected = "1970-01-01";
++  };
++
+   testSplitStringsSimple = {
+     expr = strings.splitString "." "a.b.c.d";
+     expected = [ "a" "b" "c" "d" ];
+diff --git a/lib/versions.nix b/lib/versions.nix
+index 986e7e5f9b37..8ade3555f3ac 100644
+--- a/lib/versions.nix
++++ b/lib/versions.nix
+@@ -61,4 +61,17 @@ rec {
+     versionSuffix = lib.removePrefix numericVersion version;
+   in lib.concatStringsSep "." (lib.take n (lib.splitVersion numericVersion ++ lib.genList (_: "0") n)) + versionSuffix;
+ 
++  /* Format date from YYYYMMDD to YYYY-MM-DD. This is usually used with a flake's input lastModifiedDate value.
++
++     Type: dateFormat :: String -> String
++
++     Example:
++       dateFormat "19700101"
++       => "1970-01-01"
++       dateFormat self.lastModifiedDate # (20230426163528)
++       => "2023-04-26"
++  */
++  dateFormat = d:
++    assert lib.assertMsg ((builtins.stringLength d) >= 8) "versions.dateFormat: date string length must be at least 8 characters long!";
++    builtins.concatStringsSep "-" (builtins.match "([0-9]{4})([0-9]{2})([0-9]{2})[0-9]*" d);
+ }
