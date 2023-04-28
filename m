@@ -1,40 +1,31 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/libvirtd: Use preferred version of iptables
-Date: Fri, 28 Apr 2023 00:11:14 +0000
-Message-ID: <228625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/libvirtd: Use preferred version of iptables
+Date: Fri, 28 Apr 2023 00:11:15 +0000
+Message-ID: <228625.patch.13bb8528690a@nixpkgs.nixlore.dev>
+In-Reply-To: <228625@nixpkgs.nixlore.dev>
+References: <228625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228625/commits/13bb8528690a4df42cacee71daef1e83ab6352cf
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Similar to #181334. Currently, if you set `networking.firewall.package = pkgs.iptables-legacy;` and enable libvirtd at the same time, the system path will contain the nft-based iptables.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228625
-base-commit: 8d21d16223d146d6e9542d7d1aebe9e186d29ac5
+ nixos/modules/virtualisation/libvirtd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index 2fe7406c8362..6d739cb0fa3d 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -410,7 +410,7 @@ in
+       etc."qemu/bridge.conf".text = lib.concatMapStringsSep "\n" (e: "allow ${e}") cfg.allowedBridges;
+       systemPackages = with pkgs; [
+         libressl.nc
+-        iptables
++        config.networking.firewall.package
+         cfg.package
+         cfg.qemu.package
+       ];
