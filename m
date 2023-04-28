@@ -1,41 +1,49 @@
-From: "Bouke van der Bijl" <i@bou.ke>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-bindgen-cli: 0.2.83 -> 0.2.84
-Date: Fri, 28 Apr 2023 16:35:21 +0000
-Message-ID: <228754.patch.709eb6ca868d@nixpkgs.nixlore.dev>
-In-Reply-To: <228754@nixpkgs.nixlore.dev>
-References: <228754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.msal: 1.21.0 -> 1.22.0
+Date: Fri, 28 Apr 2023 16:40:03 +0000
+Message-ID: <228693.c1527816174@nixpkgs.nixlore.dev>
+In-Reply-To: <228693@nixpkgs.nixlore.dev>
+References: <228693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228754/commits/709eb6ca868dafcc074b198c6f68e058a9e813b9
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228693#issuecomment-1527816174
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fe776684583f74a7fe4817271fd30e95ffcd50ca)
----
- pkgs/development/tools/wasm-bindgen-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 228693` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/wasm-bindgen-cli/default.nix b/pkgs/development/tools/wasm-bindgen-cli/default.nix
-index adc088baf217..3b548924578f 100644
---- a/pkgs/development/tools/wasm-bindgen-cli/default.nix
-+++ b/pkgs/development/tools/wasm-bindgen-cli/default.nix
-@@ -12,14 +12,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-bindgen-cli";
--  version = "0.2.83";
-+  version = "0.2.84";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-+PWxeRL5MkIfJtfN3/DjaDlqRgBgWZMa6dBt1Q+lpd0=";
-+    sha256 = "sha256-0rK+Yx4/Jy44Fw5VwJ3tG243ZsyOIBBehYU54XP/JGk=";
-   };
- 
--  cargoSha256 = "sha256-GwLeA6xLt7I+NzRaqjwVpt1pzRex1/snq30DPv4FR+g=";
-+  cargoSha256 = "sha256-vcpxcRlW1OKoD64owFF6mkxSqmNrvY+y3Ckn5UwEQ50=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+  2 packages failed to build:
+
+- dvc-with-remotes
+- dvc-with-remotes.dist
+
+  26 packages built:
+
+- barman
+- barman.dist
+- parsedmarc (python310Packages.parsedmarc)
+- parsedmarc.dist (python310Packages.parsedmarc.dist)
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python310Packages.adlfs
+- python310Packages.adlfs.dist
+- python310Packages.azure-identity
+- python310Packages.azure-identity.dist
+- python310Packages.msal
+- python310Packages.msal-extensions
+- python310Packages.msal-extensions.dist
+- python310Packages.msal.dist
+- python311Packages.adlfs
+- python311Packages.adlfs.dist
+- python311Packages.azure-identity
+- python311Packages.azure-identity.dist
+- python311Packages.msal
+- python311Packages.msal-extensions
+- python311Packages.msal-extensions.dist
+- python311Packages.msal.dist
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
