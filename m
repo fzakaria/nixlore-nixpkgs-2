@@ -1,17 +1,29 @@
-From: "sagar-chandarana" <sagar-chandarana@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] forgejo: init at 1.18.0-rc1-1
-Date: Wed, 26 Apr 2023 12:51:43 +0000
-Message-ID: <206493.c1523368155@nixpkgs.nixlore.dev>
-In-Reply-To: <206493@nixpkgs.nixlore.dev>
-References: <206493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildNpmPackage: patch npm to work around various roadblocks
+Date: Fri, 28 Apr 2023 16:42:16 +0000
+Message-ID: <206477.rc1180618217@nixpkgs.nixlore.dev>
+In-Reply-To: <206477.rc1125735708@nixpkgs.nixlore.dev>
+References: <206477@nixpkgs.nixlore.dev> <206477.rc1125735708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206493#issuecomment-1523368155
-X-GitHub-Login: sagar-chandarana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206477#discussion_r1180618217
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I agree we should have a separate module for Forgejo as well, sorry I missed this had that functionality. For now you should be able to use `services.gitea.package = pkgs.forgeo`
+> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
+> @@ -92,20 +96,7 @@ npmConfigHook() {
+> [...]
+> -    fi
+> -
+> -    npm rebuild "${npmRebuildFlags[@]}" "${npmFlags[@]}"
+> -
+> -    if (( lockfileVersion < 2 )); then
+> -      rm node_modules/.meow
+> -    fi
+> +    npm rebuild $npmRebuildFlags "${npmRebuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
 
-Hello Adam, as of now in nixOS v22.11, package forgejo is missing. Should I be using another `system.stateVersion` for forgejo? I am new to nixOS. Thanks in advance.
+So this was special handling that wasn't needed anymore, so I'm going to remove the `lockfileVersion` variable entirely. The only place that is sensitive to lockfile version would be `prefetch-npm-deps`, which currently panics when it is not lockfile versions 1-3
+
+Since I don't think a comment would make sense here, should a comment be added elsewhere (e.g. in the docs) or should it be considered sufficient that the fetcher/fixup will panic if it encounters a lockfile that's too new?
