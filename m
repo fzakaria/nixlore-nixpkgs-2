@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2023.4.1 -> 2023.4.2
-Date: Fri, 28 Apr 2023 06:17:43 +0000
-Message-ID: <228653.patch.47165a937f7d@nixpkgs.nixlore.dev>
-In-Reply-To: <228653@nixpkgs.nixlore.dev>
-References: <228653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.parts: 1.5.2 -> 1.6.0, python310Packages.bitlist: 1.0.1 -> 1.1.0
+Date: Fri, 28 Apr 2023 06:29:39 +0000
+Message-ID: <228592.c1527056271@nixpkgs.nixlore.dev>
+In-Reply-To: <228592@nixpkgs.nixlore.dev>
+References: <228592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228653/commits/47165a937f7d8a44d9e1a88befd4b192e2c2f801
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228592#issuecomment-1527056271
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 228592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 81c6bf5cea4a..7f75937250a3 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -16,14 +16,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2023.4.1";
-+  version = "2023.4.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-XnsEidB/rqpiDABLMHHYX7ZMzyXi9OuAnyNFQAmLojA=";
-+    hash = "sha256-ThawFY2TPDF70YCh/XJR07YJ5GhbcjFpanLo12Pj3Gk=";
-   };
- 
-   postPatch = ''
+  20 packages built:
+
+- python310Packages.bitlist
+- python310Packages.bitlist.dist
+- python310Packages.fe25519
+- python310Packages.fe25519.dist
+- python310Packages.fountains
+- python310Packages.fountains.dist
+- python310Packages.ge25519
+- python310Packages.ge25519.dist
+- python310Packages.parts
+- python310Packages.parts.dist
+- python311Packages.bitlist
+- python311Packages.bitlist.dist
+- python311Packages.fe25519
+- python311Packages.fe25519.dist
+- python311Packages.fountains
+- python311Packages.fountains.dist
+- python311Packages.ge25519
+- python311Packages.ge25519.dist
+- python311Packages.parts
+- python311Packages.parts.dist
