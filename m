@@ -1,96 +1,42 @@
-From: "Christoph Honal" <christoph.honal@web.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samacsys-library-loader: init at 0.3.1
-Date: Fri, 28 Apr 2023 22:01:17 +0000
-Message-ID: <228806.patch.fb705358bc1b@nixpkgs.nixlore.dev>
-In-Reply-To: <228806@nixpkgs.nixlore.dev>
-References: <228806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python310Packages.pymilvus: 2.2.6 -> 2.2.8
+Date: Fri, 28 Apr 2023 22:02:57 +0000
+Message-ID: <228807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228806/commits/fb705358bc1b2fd68e6602ebf676bfa171beed84
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228807
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../samacsys-library-loader/default.nix       | 57 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/applications/science/electronics/samacsys-library-loader/default.nix
+Diff: https://github.com/milvus-io/pymilvus/compare/refs/tags/v2.2.6...v2.2.8
 
-diff --git a/pkgs/applications/science/electronics/samacsys-library-loader/default.nix b/pkgs/applications/science/electronics/samacsys-library-loader/default.nix
-new file mode 100644
-index 000000000000..81abc16caac0
---- /dev/null
-+++ b/pkgs/applications/science/electronics/samacsys-library-loader/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, pkg-config
-+, cairo
-+, gtk3
-+, glib
-+, which
-+, wrapGAppsHook
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "samacsys-library-loader";
-+  version = "0.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "olback";
-+    repo = "library-loader";
-+    rev = version;
-+    sha256 = "sha256-NUWLfP2+qAH2Y8Wj8ifL8MJrI8XCIeovp9wN2VEgZeU=";
-+    leaveDotGit = true;
-+  };
-+
-+  cargoSha256 = "sha256:0cc2azymki7phbdj6jk2yfhspifvszq3czh34iqm74lnm09xr27f";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    which
-+    glib.dev
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    cairo
-+    gtk3
-+    glib
-+  ];
-+
-+  postInstall = ''
-+    install -m 444 -D $src/ll-gui/library-loader-gui.desktop \
-+      $out/share/applications/${pname}.desktop
-+
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace 'Icon=/usr/share/icons/hicolor/scalable/apps/net.olback.LibraryLoader.svg' 'Icon=${pname}' \
-+      --replace 'Exec=library-loader-gui' "Exec=$out/bin/library-loader-gui"
-+
-+    install -m 444 -D $src/ll-gui/assets/library-loader-icon.svg \
-+      $out/share/icons/hicolor/scalable/apps/${pname}.svg
-+  '';
-+
-+  meta = with lib; {
-+    description = "Unofficial Samacsys PCB Part Library Loader for ECAD";
-+    homepage = "https://github.com/olback/library-loader";
-+    license = licenses.agpl3;
-+    maintainers = [ maintainers.stargate01 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 041a4ab2a9aa..6cc9c760f23f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37866,6 +37866,8 @@ with pkgs;
- 
-   qucs-s = callPackage ../applications/science/electronics/qucs-s { };
- 
-+  samacsys-library-loader = callPackage ../applications/science/electronics/samacsys-library-loader { };
-+
-   xcircuit = callPackage ../applications/science/electronics/xcircuit { };
- 
-   xoscope = callPackage ../applications/science/electronics/xoscope { };
+Changelog: https://github.com/milvus-io/pymilvus/releases/tag/v2.2.8
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228807
+base-commit: 358a179550508bf2dafdf1657a94b7f65d91c4bf
