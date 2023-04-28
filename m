@@ -1,40 +1,161 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: factor out `meta` attr augmentation for reusability
-Date: Fri, 28 Apr 2023 17:20:15 +0000
-Message-ID: <228759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: factor out `meta` attr augmentation for reusability
+Date: Fri, 28 Apr 2023 17:20:16 +0000
+Message-ID: <228759.patch.2ad68a7d90ba@nixpkgs.nixlore.dev>
+In-Reply-To: <228759@nixpkgs.nixlore.dev>
+References: <228759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228759/commits/2ad68a7d90ba08dbdd426cf0d8e4dd1f53d1af1f
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split out from https://github.com/NixOS/nixpkgs/pull/227914
+stdenv: check if separating commonMeta from assertValidity fixes laziness issue
 
-###### Description of changes
+```
+error: cannot coerce null to a string
 
-###### Things done
+at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-3/pkgs/development/coq-modules/coq-lsp/default.nix:34:60:
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+    33|     homepage = "https://github.com/ejgallego/coq-lsp";
+    34|     changelog = "https://github.com/ejgallego/coq-lsp/blob/${defaultVersion}/CHANGES.md";
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228759
-base-commit: 8670e496ffd093b60e74e7fa53526aa5920d09eb
+ pkgs/stdenv/generic/check-meta.nix      | 52 ++++++++++++++++++++++++-
+ pkgs/stdenv/generic/make-derivation.nix | 45 ++-------------------
+ 2 files changed, 55 insertions(+), 42 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 7f317c787b04..63fd00d266e4 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -390,6 +390,55 @@ let
+     # -----
+     else { valid = "yes"; });
+ 
++
++  # The meta attribute is passed in the resulting attribute set,
++  # but it's not part of the actual derivation, i.e., it's not
++  # passed to the builder and is not a dependency.  But since we
++  # include it in the result, it *is* available to nix-env for queries.
++  # Example:
++  #   meta = checkMeta.commonMeta { inherit validity attrs pos references; };
++  #   validity = checkMeta.assertValidity { inherit meta attrs; };
++  commonMeta = { validity, attrs, pos ? null, references ? [ ] }:
++    let
++      outputs = attrs.outputs or [ "out" ];
++    in
++    {
++      # `name` derivation attribute includes cross-compilation cruft,
++      # is under assert, and is sanitized.
++      # Let's have a clean always accessible version here.
++      name = attrs.name or "${attrs.pname}-${attrs.version}";
++
++      # If the packager hasn't specified `outputsToInstall`, choose a default,
++      # which is the name of `p.bin or p.out or p` along with `p.man` when
++      # present.
++      #
++      # If the packager has specified it, it will be overridden below in
++      # `// meta`.
++      #
++      #   Note: This default probably shouldn't be globally configurable.
++      #   Services and users should specify outputs explicitly,
++      #   unless they are comfortable with this default.
++      outputsToInstall =
++        let
++          hasOutput = out: builtins.elem out outputs;
++        in
++        [ (lib.findFirst hasOutput null ([ "bin" "out" ] ++ outputs)) ]
++        ++ lib.optional (hasOutput "man") "man";
++    }
++    // attrs.meta or { }
++    # Fill `meta.position` to identify the source location of the package.
++    // lib.optionalAttrs (pos != null) {
++      position = pos.file + ":" + toString pos.line;
++    } // {
++      # Expose the result of the checks for everyone to see.
++      inherit (validity) unfree broken unsupported insecure;
++
++      available = validity.valid != "no"
++      && (if config.checkMetaRecursively or false
++      then lib.all (d: d.meta.available or true) references
++      else true);
++    };
++
+   assertValidity = { meta, attrs }: let
+       validity = checkValidity attrs;
+     in validity // {
+@@ -401,6 +450,7 @@ let
+           warn = handleEvalWarning { inherit meta attrs; } { inherit (validity) reason errormsg; };
+           yes = true;
+         }.${validity.valid};
++
+   };
+ 
+-in assertValidity
++in { inherit assertValidity commonMeta; }
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 6cb494d46e5f..d34785dca945 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -501,46 +501,8 @@ else let
+         lib.mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedRequisites;
+     };
+ 
+-  validity = checkMeta { inherit meta attrs; };
+-
+-  # The meta attribute is passed in the resulting attribute set,
+-  # but it's not part of the actual derivation, i.e., it's not
+-  # passed to the builder and is not a dependency.  But since we
+-  # include it in the result, it *is* available to nix-env for queries.
+-  meta = {
+-      # `name` above includes cross-compilation cruft,
+-      # is under assert, and is sanitized.
+-      # Let's have a clean always accessible version here.
+-      name = attrs.name or "${attrs.pname}-${attrs.version}";
+-
+-      # If the packager hasn't specified `outputsToInstall`, choose a default,
+-      # which is the name of `p.bin or p.out or p` along with `p.man` when
+-      # present.
+-      #
+-      # If the packager has specified it, it will be overridden below in
+-      # `// meta`.
+-      #
+-      #   Note: This default probably shouldn't be globally configurable.
+-      #   Services and users should specify outputs explicitly,
+-      #   unless they are comfortable with this default.
+-      outputsToInstall =
+-        let
+-          hasOutput = out: builtins.elem out outputs;
+-        in [( lib.findFirst hasOutput null (["bin" "out"] ++ outputs) )]
+-          ++ lib.optional (hasOutput "man") "man";
+-    }
+-    // attrs.meta or {}
+-    # Fill `meta.position` to identify the source location of the package.
+-    // lib.optionalAttrs (pos != null) {
+-      position = pos.file + ":" + toString pos.line;
+-    } // {
+-      # Expose the result of the checks for everyone to see.
+-      inherit (validity) unfree broken unsupported insecure;
+-      available = validity.valid != "no"
+-               && (if config.checkMetaRecursively or false
+-                   then lib.all (d: d.meta.available or true) references
+-                   else true);
+-    };
++  meta = checkMeta.commonMeta { inherit validity attrs pos references; };
++  validity = checkMeta.assertValidity { inherit meta attrs; };
+ 
+   checkedEnv =
+     let
+@@ -591,7 +553,8 @@ lib.extendDerivation
+        disallowedRequisites = [ ];
+      });
+ 
+-     inherit meta passthru overrideAttrs;
++     inherit passthru overrideAttrs;
++     inherit meta;
+    } //
+    # Pass through extra attributes that are not inputs, but
+    # should be made available to Nix expressions using the
