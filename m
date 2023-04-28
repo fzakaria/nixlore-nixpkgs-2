@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
-Date: Fri, 28 Apr 2023 09:00:31 +0000
-Message-ID: <227914.rc1180129250@nixpkgs.nixlore.dev>
-In-Reply-To: <227914.rc1174987092@nixpkgs.nixlore.dev>
-References: <227914@nixpkgs.nixlore.dev> <227914.rc1174987092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Arianna
+Date: Fri, 28 Apr 2023 09:53:59 +0000
+Message-ID: <227816.r1405624218@nixpkgs.nixlore.dev>
+In-Reply-To: <227816@nixpkgs.nixlore.dev>
+References: <227816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1180129250
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227816#pullrequestreview-1405624218
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/trusting-trust/tinycc/default.nix b/pkgs/os-specific/linux/trusting-trust/tinycc/default.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +, mkKaemDerivation
-> +, fetchurl
-> +, callPackage
-> +, mes
-> +}:
-> +let
-> +  version = "unstable-2023-04-20";
-> +  src = builtins.fetchTarball {
+Approved.
 
-IIRC @lovesegfault
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
