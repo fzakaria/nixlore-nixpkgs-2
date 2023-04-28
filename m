@@ -1,422 +1,102 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.tensorboard: 2.11.0 -> 2.13.0
-Date: Fri, 28 Apr 2023 06:50:10 +0000
-Message-ID: <227957.c1527072820@nixpkgs.nixlore.dev>
+Date: Fri, 28 Apr 2023 06:51:07 +0000
+Message-ID: <227957.c1527073585@nixpkgs.nixlore.dev>
 In-Reply-To: <227957@nixpkgs.nixlore.dev>
 References: <227957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227957#issuecomment-1527072820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227957#issuecomment-1527073585
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227957 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Failed derivations
 
-  173 packages failed to build:
-
-- gpt2tc
-- python310Packages.accelerate
-- python310Packages.accelerate.dist
-- python310Packages.arviz
-- python310Packages.arviz.dist
-- python310Packages.bambi
-- python310Packages.bambi.dist
-- python310Packages.baselines
-- python310Packages.baselines.dist
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-- python310Packages.distrax
-- python310Packages.distrax.dist
-- python310Packages.dm-sonnet
-- python310Packages.dm-sonnet.dist
-- python310Packages.edward
-- python310Packages.edward.dist
-- python310Packages.elegy
-- python310Packages.elegy.dist
-- python310Packages.flammkuchen
-- python310Packages.flammkuchen.dist
-- python310Packages.flax
-- python310Packages.flax.dist
-- python310Packages.gpt-2-simple
-- python310Packages.gpt-2-simple.dist
-- python310Packages.mask-rcnn
-- python310Packages.mask-rcnn.dist
-- python310Packages.mayavi
-- python310Packages.mayavi.dist
-- python310Packages.n3fit
-- python310Packages.n3fit.dist
-- python310Packages.optuna
-- python310Packages.optuna.dist
-- python310Packages.peft
-- python310Packages.peft.dist
-- python310Packages.pot
-- python310Packages.pot.dist
-- python310Packages.pymanopt
-- python310Packages.pymanopt.dist
-- python310Packages.pymc
-- python310Packages.pymc.dist
-- python310Packages.pywick
-- python310Packages.pywick.dist
-- python310Packages.qiskit
-- python310Packages.qiskit-machine-learning
-- python310Packages.qiskit-machine-learning.dist
-- python310Packages.qiskit.dist
-- python310Packages.rl-coach
-- python310Packages.rl-coach.dist
-- python310Packages.rlax
-- python310Packages.rlax.dist
-- python310Packages.scikit-tda
-- python310Packages.scikit-tda.dist
-- python310Packages.shap
-- python310Packages.shap.dist
-- python310Packages.skorch
-- python310Packages.skorch.dist
-- python310Packages.skrl
-- python310Packages.skrl.dist
-- python310Packages.slicer
-- python310Packages.slicer.dist
-- python310Packages.stytra
-- python310Packages.stytra.dist
-- python310Packages.tensorflow (python310Packages.tensorflow-build ,python310Packages.tensorflowWithoutCuda)
-- python310Packages.tensorflow.dist (python310Packages.tensorflow-build.dist ,python310Packages.tensorflowWithoutCuda.dist)
-- python310Packages.tensorflow-datasets
-- python310Packages.tensorflow-datasets.dist
-- python310Packages.tensorflow-probability
-- python310Packages.tensorflow-probability.dist
-- python310Packages.tensorflowWithCuda
-- python310Packages.tensorflowWithCuda.dist
-- python310Packages.tflearn
-- python310Packages.tflearn.dist
-- python310Packages.timm
-- python310Packages.timm.dist
-- python310Packages.tiny-cuda-nn
-- python310Packages.treex
-- python310Packages.treex.dist
-- python310Packages.trfl
-- python310Packages.trfl.dist
-- python310Packages.umap-learn
-- python310Packages.umap-learn.dist
-- python310Packages.vqgan-jax
-- python310Packages.vqgan-jax.dist
-- python311Packages.accelerate
-- python311Packages.accelerate.dist
-- python311Packages.apptools
-- python311Packages.apptools.dist
-- python311Packages.baselines
-- python311Packages.baselines.dist
-- python311Packages.boxx
-- python311Packages.boxx.dist
-- python311Packages.bpycv
-- python311Packages.bpycv.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-sonnet
-- python311Packages.dm-sonnet.dist
-- python311Packages.edward
-- python311Packages.edward.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.envisage
-- python311Packages.envisage.dist
-- python311Packages.flammkuchen
-- python311Packages.flammkuchen.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.gpt-2-simple
-- python311Packages.gpt-2-simple.dist
-- python311Packages.mask-rcnn
-- python311Packages.mask-rcnn.dist
-- python311Packages.mayavi
-- python311Packages.mayavi.dist
-- python311Packages.n3fit
-- python311Packages.n3fit.dist
-- python311Packages.nianet
-- python311Packages.nianet.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.peft
-- python311Packages.peft.dist
-- python311Packages.pot
-- python311Packages.pot.dist
-- python311Packages.pymanopt
-- python311Packages.pymanopt.dist
-- python311Packages.pywick
-- python311Packages.pywick.dist
-- python311Packages.rl-coach
-- python311Packages.rl-coach.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.sfepy
-- python311Packages.sfepy.dist
-- python311Packages.skorch
-- python311Packages.skorch.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.slicer
-- python311Packages.slicer.dist
-- python311Packages.tensorflow (python311Packages.tensorflow-build ,python311Packages.tensorflowWithoutCuda)
-- python311Packages.tensorflow.dist (python311Packages.tensorflow-build.dist ,python311Packages.tensorflowWithoutCuda.dist)
-- python311Packages.tensorflow-datasets
-- python311Packages.tensorflow-datasets.dist
-- python311Packages.tensorflow-probability
-- python311Packages.tensorflow-probability.dist
-- python311Packages.tensorflowWithCuda
-- python311Packages.tensorflowWithCuda.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.tflearn
-- python311Packages.tflearn.dist
-- python311Packages.timm
-- python311Packages.timm.dist
-- python311Packages.tiny-cuda-nn
-- python311Packages.torchWithRocm
-- python311Packages.torchWithRocm.dev
-- python311Packages.torchWithRocm.dist
-- python311Packages.torchWithRocm.lib
-- python311Packages.torchinfo
-- python311Packages.torchinfo.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-- python311Packages.trfl
-- python311Packages.trfl.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- python311Packages.zcs
-- python311Packages.zcs.dist
-- tts
-- tts.dist
-
-  228 packages built:
-
-- easyocr (python310Packages.easyocr)
-- easyocr.dist (python310Packages.easyocr.dist)
-- khoj
-- khoj.dist
-- larynx-train (python310Packages.larynx-train)
-- larynx-train.dist (python310Packages.larynx-train.dist)
-- libtensorflow (libtensorflow.python)
-- ocamlPackages.torch
-- openai-full
-- openai-full.dist
-- openai-whisper (python310Packages.openai-whisper)
-- openai-whisper.dist (python310Packages.openai-whisper.dist)
-- pianotrans
-- pianotrans.dist
-- python310Packages.apptools
-- python310Packages.apptools.dist
-- python310Packages.bitsandbytes
-- python310Packages.bitsandbytes.dist
-- python310Packages.blosc2
-- python310Packages.blosc2.dist
-- python310Packages.boxx
-- python310Packages.boxx.dist
-- python310Packages.bpycv
-- python310Packages.bpycv.dist
-- python310Packages.clip
-- python310Packages.clip.dist
-- python310Packages.deepdish
-- python310Packages.deepdish.dist
-- python310Packages.deepwave
-- python310Packages.deepwave.dist
-- python310Packages.envisage
-- python310Packages.envisage.dist
-- python310Packages.ezyrb
-- python310Packages.ezyrb.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.ffcv
-- python310Packages.ffcv.dist
-- python310Packages.grad-cam
-- python310Packages.grad-cam.dist
-- python310Packages.ignite
-- python310Packages.ignite.dist
-- python310Packages.invisible-watermark
-- python310Packages.invisible-watermark.dist
-- python310Packages.kornia
-- python310Packages.kornia.dist
-- python310Packages.lion-pytorch
-- python310Packages.lion-pytorch.dist
-- python310Packages.monai
-- python310Packages.monai.dist
-- python310Packages.nianet
-- python310Packages.nianet.dist
-- python310Packages.objax
-- python310Packages.objax.dist
-- python310Packages.pandas-stubs
-- python310Packages.pandas-stubs.dist
-- python310Packages.piano-transcription-inference
-- python310Packages.piano-transcription-inference.dist
-- python310Packages.pydmd
-- python310Packages.pydmd.dist
-- python310Packages.pyro-ppl
-- python310Packages.pyro-ppl.dist
-- python310Packages.pytorch-lightning
-- python310Packages.pytorch-lightning.dist
-- python310Packages.pytorch-metric-learning
-- python310Packages.pytorch-metric-learning.dist
-- python310Packages.pytorch-pfn-extras
-- python310Packages.pytorch-pfn-extras.dist
-- python310Packages.rising
-- python310Packages.rising.dist
-- python310Packages.safetensors
-- python310Packages.safetensors.dist
-- python310Packages.sentence-transformers
-- python310Packages.sentence-transformers.dist
-- python310Packages.sfepy
-- python310Packages.sfepy.dist
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.spacy-loggers.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.spacy.dist
-- python310Packages.stanza
-- python310Packages.stanza.dist
-- python310Packages.tables
-- python310Packages.tables.dist
-- python310Packages.tensorboard
-- python310Packages.tensorboard-data-server
-- python310Packages.tensorboard-data-server.dist
-- python310Packages.tensorboard.dist
-- python310Packages.tensorboardx
-- python310Packages.tensorboardx.dist
-- python310Packages.tensorflow-bin
-- python310Packages.tensorflow-bin.dist
-- python310Packages.test-tube
-- python310Packages.test-tube.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.torch (python310Packages.torchWithoutCuda ,python310Packages.torchWithoutRocm)
-- python310Packages.torch-tb-profiler
-- python310Packages.torch-tb-profiler.dist
-- python310Packages.torch.dev (python310Packages.torchWithoutCuda.dev ,python310Packages.torchWithoutRocm.dev)
-- python310Packages.torch.dist (python310Packages.torchWithoutCuda.dist ,python310Packages.torchWithoutRocm.dist)
-- python310Packages.torch.lib (python310Packages.torchWithoutCuda.lib ,python310Packages.torchWithoutRocm.lib)
-- python310Packages.torchWithCuda
-- python310Packages.torchWithCuda.dev
-- python310Packages.torchWithCuda.dist
-- python310Packages.torchWithCuda.lib
-- python310Packages.torchWithRocm
-- python310Packages.torchWithRocm.dev
-- python310Packages.torchWithRocm.dist
-- python310Packages.torchWithRocm.lib
-- python310Packages.torchaudio
-- python310Packages.torchaudio.dist
-- python310Packages.torchgpipe
-- python310Packages.torchgpipe.dist
-- python310Packages.torchinfo
-- python310Packages.torchinfo.dist
-- python310Packages.torchio
-- python310Packages.torchio.dist
-- python310Packages.torchlibrosa
-- python310Packages.torchlibrosa.dist
-- python310Packages.torchmetrics
-- python310Packages.torchmetrics.dist
-- python310Packages.torchvision
-- python310Packages.torchvision.dist
-- python310Packages.trainer
-- python310Packages.trainer.dist
-- python310Packages.ttach
-- python310Packages.ttach.dist
-- python310Packages.wandb
-- python310Packages.wandb.dist
-- python310Packages.zcs
-- python310Packages.zcs.dist
-- python311Packages.bitsandbytes
-- python311Packages.bitsandbytes.dist
-- python311Packages.blosc2
-- python311Packages.blosc2.dist
-- python311Packages.clip
-- python311Packages.clip.dist
-- python311Packages.deepdish
-- python311Packages.deepdish.dist
-- python311Packages.deepwave
-- python311Packages.deepwave.dist
-- python311Packages.easyocr
-- python311Packages.easyocr.dist
-- python311Packages.ezyrb
-- python311Packages.ezyrb.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.grad-cam
-- python311Packages.grad-cam.dist
-- python311Packages.ignite
-- python311Packages.ignite.dist
-- python311Packages.invisible-watermark
-- python311Packages.invisible-watermark.dist
-- python311Packages.kornia
-- python311Packages.kornia.dist
-- python311Packages.lion-pytorch
-- python311Packages.lion-pytorch.dist
-- python311Packages.monai
-- python311Packages.monai.dist
-- python311Packages.objax
-- python311Packages.objax.dist
-- python311Packages.pandas-stubs
-- python311Packages.pandas-stubs.dist
-- python311Packages.pydmd
-- python311Packages.pydmd.dist
-- python311Packages.pyro-ppl
-- python311Packages.pyro-ppl.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.pytorch-metric-learning
-- python311Packages.pytorch-metric-learning.dist
-- python311Packages.pytorch-pfn-extras
-- python311Packages.pytorch-pfn-extras.dist
-- python311Packages.rising
-- python311Packages.rising.dist
-- python311Packages.safetensors
-- python311Packages.safetensors.dist
-- python311Packages.sentence-transformers
-- python311Packages.sentence-transformers.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.stanza
-- python311Packages.stanza.dist
-- python311Packages.tables
-- python311Packages.tables.dist
-- python311Packages.tensorboard
-- python311Packages.tensorboard-data-server
-- python311Packages.tensorboard-data-server.dist
-- python311Packages.tensorboard.dist
-- python311Packages.tensorboardx
-- python311Packages.tensorboardx.dist
-- python311Packages.test-tube
-- python311Packages.test-tube.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.torch (python311Packages.torchWithoutCuda ,python311Packages.torchWithoutRocm)
-- python311Packages.torch-tb-profiler
-- python311Packages.torch-tb-profiler.dist
-- python311Packages.torch.dev (python311Packages.torchWithoutCuda.dev ,python311Packages.torchWithoutRocm.dev)
-- python311Packages.torch.dist (python311Packages.torchWithoutCuda.dist ,python311Packages.torchWithoutRocm.dist)
-- python311Packages.torch.lib (python311Packages.torchWithoutCuda.lib ,python311Packages.torchWithoutRocm.lib)
-- python311Packages.torchWithCuda
-- python311Packages.torchWithCuda.dev
-- python311Packages.torchWithCuda.dist
-- python311Packages.torchWithCuda.lib
-- python311Packages.torchaudio
-- python311Packages.torchaudio.dist
-- python311Packages.torchgpipe
-- python311Packages.torchgpipe.dist
-- python311Packages.torchio
-- python311Packages.torchio.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
-- python311Packages.torchvision
-- python311Packages.torchvision.dist
-- python311Packages.ttach
-- python311Packages.ttach.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
+- [ ] python3.10-imgaug-0.4.0.drv (derivation hash: yx2mx03hrfp6iksvxa89qm2420sj4gqx)
+  - https://gist.github.com/SomeoneSerge/5c106460529ba476f9d52820aee6111e
+- [x] python3.10-persim-0.3.1.drv (derivation hash: 2r367yfwz30609jm41hshkailxmlh1p7)
+  - https://gist.github.com/SomeoneSerge/3efc23af3c46d6c36137964463e1d872
+- [x] python3.10-hickle-5.0.2.drv (derivation hash: qjnw9r2w0plcbcinmd22avhc1idkjg4d)
+  - https://gist.github.com/SomeoneSerge/86cfbea2035b010b1703e27be9f11865
+- [x] python3.11-fn-0.4.3.drv (derivation hash: zf6cna7p5d4afk7y7iz6qbzb0vjhw109)
+  - https://gist.github.com/SomeoneSerge/3072076265276ec2ee8413c4e97fe1d6
+- [x] python3.11-pyemd-0.5.1.drv (derivation hash: 4pfijv7l7g314hwysk9bp5yai2lv9hla)
+  - https://gist.github.com/SomeoneSerge/260e3a2d9b5e5c05322155ca726d26e0
+- [x] python3.11-jmp-unstable-2021-10-03.drv (derivation hash: llrz08mzl7wzylpzxcaxk7gkxhw9qj78)
+  - https://gist.github.com/SomeoneSerge/e8c960cc909ee590f23b2f23fff38aa5
+- [x] python3.11-hickle-5.0.2.drv (derivation hash: nwqh9rbf9xx5x2n16ghna77hqa1n6ys5)
+  - https://gist.github.com/SomeoneSerge/88b96ae30e1e807fe0f30dcf0bc76dba
+- [x] python3.11-scikit-misc-0.1.4.drv (derivation hash: 5d199ag4dmgk3v5ms6qm1jddjm74knp1)
+  - https://gist.github.com/SomeoneSerge/298f34006d7bb3114e07bf7217bd16e6
+- [x] python3.10-pims-0.6.1.drv (derivation hash: bnz6mlybhdyskaqj8g6hr7kwn7mkhaz0)
+  - https://gist.github.com/SomeoneSerge/b3346416f204d5bdebac340158423371
+- [x] python3.10-kmapper-2.0.1.drv (derivation hash: mhi3zvk5mplmh42walvbh7xd9fn4i4kc)
+  - https://gist.github.com/SomeoneSerge/683f1011702b2c6a0db326fc0c657370
+- [x] python3.11-pyvista-0.38.5.drv (derivation hash: x3hhdalankih0ja3schil0ixc65fwmp1)
+  - https://gist.github.com/SomeoneSerge/e47f67afa164466bdc0233a28759e77a
+- [x] python3.10-apache-beam-2.45.0.drv (derivation hash: pn1fprckfx2ggqs7kmjbndpkq84ssmcl)
+  - https://gist.github.com/SomeoneSerge/3edbe09fbc73e9ca1dcdb6acc800a3c8
+- [x] python3.10-retworkx-0.11.0.drv (derivation hash: fx2iab1hkaif83500s6m0g8xcrczabq6)
+  - https://gist.github.com/SomeoneSerge/1a953fa11996fa6e9f9631f5b8dc3194
+- [x] python3.11-scikit-optimize-0.9.0.drv (derivation hash: w0l9ir42i0dbx24vk40drx174cfn4igs)
+  - https://gist.github.com/SomeoneSerge/ee2690342efe9d655a86d715a9bfc232
+- [x] python3.11-apache-beam-2.45.0.drv (derivation hash: s7lij35sfg7cqfbjlsvz40vsy4qv7n5h)
+  - https://gist.github.com/SomeoneSerge/f4ee293e365c8016aeca8862fdcf5356
+- [x] python3.10-scikit-optimize-0.9.0.drv (derivation hash: fda36fm1rsq1ll26wm4n41zlrzj1pxc5)
+  - https://gist.github.com/SomeoneSerge/ace0b6e1355570428c92f45a75a0c12d
+- [x] tensorflow-2.11.1.drv (derivation hash: 1h0c7i6l37pn1dfny226pqdmqw1qnlw9)
+  - https://gist.github.com/SomeoneSerge/15e652977c253aacf984684d47d59333
+- [x] python3.11-imgaug-0.4.0.drv (derivation hash: bf3bjl1kf3c631kdlci3isdqfj1j56fc)
+  - https://gist.github.com/SomeoneSerge/91d7a49f412399b4c29890a8350162fb
+- [x] python3.10-pytensor-2.10.1.drv (derivation hash: xx2lzv6hlmz0bq137ipr1x5yrag9pdcp)
+  - https://gist.github.com/SomeoneSerge/6959216d3c286a3ea7ad902b8a495ae4
+- [x] python3.11-nianet-1.1.4.drv (derivation hash: v9zy3yrw09qam5q36ckgqcc1jm8518k0)
+  - https://gist.github.com/SomeoneSerge/f5efb3bc05bf44b4547310b24fd24a3c
+- [x] python3.11-skrl-0.10.1.drv (derivation hash: d6jfhzz2j9pmzbz2g29sfr3lyv091yh8)
+  - https://gist.github.com/SomeoneSerge/fa440f64e3ee04d46cf31a29aeff5963
+- [x] python3.11-slicer-0.0.7.drv (derivation hash: c7aam5ww25ifhf7wv4lkwnnh8g00nsfr)
+  - https://gist.github.com/SomeoneSerge/b8d3c6766583f5bc30d894cd27e4c110
+- [x] python3.11-skorch-0.12.1.drv (derivation hash: z667zgilminr57vqzqayfxixgm5riwnr)
+  - https://gist.github.com/SomeoneSerge/ff11ed98a92fb0a19a4ead6414d2f4d2
+- [x] python3.10-skrl-0.10.1.drv (derivation hash: x1rrzs1dy2kwsjkc55iampicss20k01v)
+  - https://gist.github.com/SomeoneSerge/01d62ab499a7aceec9a801407ff0d090
+- [x] python3.10-slicer-0.0.7.drv (derivation hash: 0kpyn34j64zmx8677wxkf2q6vrhni1zc)
+  - https://gist.github.com/SomeoneSerge/916b698d252242044c93ed7a44575e81
+- [x] python3.10-skorch-0.12.1.drv (derivation hash: d4ph5dillnnk8gsyc9lkwhv47inxk5fw)
+  - https://gist.github.com/SomeoneSerge/eef595ecee4892f01b2f637d875f35d1
+- [x] python3.11-accelerate-0.18.0.drv (derivation hash: 7rssphisk257ci2fjp4dfzyy7cnhac3x)
+  - https://gist.github.com/SomeoneSerge/67e9543618071e4c24ce3b549c083da7
+- [x] python3.10-accelerate-0.18.0.drv (derivation hash: gjhd51xgp9fjaa9qb68ia8j50d9xwh57)
+  - https://gist.github.com/SomeoneSerge/b0233ae46d6765d8d248bacf9646d7cc
+- [x] tiny-cuda-nn.drv (derivation hash: w55z9x3v1vgr2kdljmkfwcylbx3b22fq)
+  - https://gist.github.com/SomeoneSerge/fc58a7070049bb02efec5f15acf9d057
+- [x] tiny-cuda-nn.drv (derivation hash: ycbji9ka9pvqmlpjx9k83xps7g44rxii)
+  - https://gist.github.com/SomeoneSerge/9608bdfe68d51ddae7f9ee962fa34a89
+- [x] python3.10-numpyro-0.11.0.drv (derivation hash: dsbyz6brcpdif53vi51lxmagb54rqlka)
+  - https://gist.github.com/SomeoneSerge/3de6e6d45f58f719ccddb8b8a4c77523
+- [x] python3.11-timm-0.6.12.drv (derivation hash: zinzxygxjb3chwcj58i9dhn3h7rfylzm)
+  - https://gist.github.com/SomeoneSerge/28ff8cfd0169974fabca328593c668b4
+- [x] python3.11-torchinfo-1.7.2.drv (derivation hash: h3skgla7r1vxq644dv74x70z83xchawz)
+  - https://gist.github.com/SomeoneSerge/b716b5277b5c29e223d9fa6010f04208
+- [x] python3.11-flammkuchen-1.0.2.drv (derivation hash: 98w36210022iqqhaapwjzdsrpqw2kdd2)
+  - https://gist.github.com/SomeoneSerge/e2c30a6067574e301d490414f6d0258b
+- [x] python3.11-apptools-5.1.0.drv (derivation hash: 06b0ibnnqspkkm9jh9azbmapwfvbkkcf)
+  - https://gist.github.com/SomeoneSerge/6ac0cf07ac05e91f4337f100f37f5fe0
+- [x] python3.10-flammkuchen-1.0.2.drv (derivation hash: yf0h0r9q5i6pwd42jjqkbpq47fsw4zkk)
+  - https://gist.github.com/SomeoneSerge/f4c73521a9c1a05e7314c3b471df2763
+- [ ] python3.10-mayavi-4.8.1.drv (derivation hash: kmv7n0k6zz283w231h7w37cp1gvkdwg9)
+  - https://gist.github.com/SomeoneSerge/26113fd37ec356f0bb9a4958235faaad
+- [ ] python3.10-tensorflow-2.11.1.drv (derivation hash: 360pcbrhqkxvqsnjzlfcwvr850h91lcd)
+  - https://gist.github.com/SomeoneSerge/6e2bc1b2e4fca465815c57e8a3943c8e
+- [x] python3.10-timm-0.6.12.drv (derivation hash: izqrhzcqrykp1qka4vnccck2xfh6nani)
+  - https://gist.github.com/SomeoneSerge/3e358e0cc95e028e9e7096cf377178be
+- [x] tensorflow-gpu-2.11.1.drv (derivation hash: kymy05zx08gawd345dy84df0ixi3mmwc)
+  - https://gist.github.com/SomeoneSerge/9647f9021f3af388601136810a21fe27
+- [ ] python3.10-tensorflow-gpu-2.11.1.drv (derivation hash: 6n49nw8z9xvcsnap4fbf2kb04cfx2jl9)
+  - https://gist.github.com/SomeoneSerge/dd9914a92e763e93172098a2d7999567
+- [x] python3.11-torch-2.0.0.drv (derivation hash: 928bh7l36682l07fs5f17xxwg4dadzvx)
+  - https://gist.github.com/SomeoneSerge/25c61736a4c21adc9ac33100cf9ea2fe
+- [x] python3.10-cvxpy-1.3.0.drv (derivation hash: mmfjc11azdc69r0rn39b6f0749m7ckh9)
+  - https://gist.github.com/SomeoneSerge/43b0c35a572189a57f54f19569a658fb
