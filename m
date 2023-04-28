@@ -1,15 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] discourse: 3.1.0.beta2 -> 3.1.0.beta4, discourseAllPlugins: update all
-Date: Fri, 28 Apr 2023 23:32:16 +0000
-Message-ID: <228716.merged.1682724736@nixpkgs.nixlore.dev>
-In-Reply-To: <228716@nixpkgs.nixlore.dev>
-References: <228716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.29 -> 1.11.30
+Date: Fri, 28 Apr 2023 23:33:49 +0000
+Message-ID: <228800.r1406721640@nixpkgs.nixlore.dev>
+In-Reply-To: <228800@nixpkgs.nixlore.dev>
+References: <228800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228716
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228800#pullrequestreview-1406721640
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3ccbe1e550a7ed9e4f1b99ebff4d4685ed961c9.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
