@@ -1,98 +1,54 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] qt6Packages.qtkeychain: allow building with qt6
-Date: Fri, 28 Apr 2023 07:50:45 +0000
-Message-ID: <228671.patch.1c1963f70581@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libquotient: 0.7.1 -> 0.7.2
+Date: Fri, 28 Apr 2023 07:50:46 +0000
+Message-ID: <228671.patch.8adaf3b26bb9@nixpkgs.nixlore.dev>
 In-Reply-To: <228671@nixpkgs.nixlore.dev>
 References: <228671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228671/commits/1c1963f7058134582c0b0b5c02b083ba190f5d5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228671/commits/8adaf3b26bb9ec7bc69f215743f912af516f0fd9
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qtkeychain/default.nix          | 37 +++++++++++++++----
- pkgs/top-level/qt6-packages.nix               |  4 ++
- 2 files changed, 34 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/libquotient/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/qtkeychain/default.nix b/pkgs/development/libraries/qtkeychain/default.nix
-index 0d3528e92f8a..e06667540719 100644
---- a/pkgs/development/libraries/qtkeychain/default.nix
-+++ b/pkgs/development/libraries/qtkeychain/default.nix
-@@ -1,11 +1,18 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, qtbase, qttools
--, CoreFoundation, Security
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, pkg-config
-+, qtbase
-+, qttools
-+, CoreFoundation
-+, Security
- , libsecret
- }:
+diff --git a/pkgs/development/libraries/libquotient/default.nix b/pkgs/development/libraries/libquotient/default.nix
+index 4d029ec8030f..c36bddc347f2 100644
+--- a/pkgs/development/libraries/libquotient/default.nix
++++ b/pkgs/development/libraries/libquotient/default.nix
+@@ -1,17 +1,17 @@
+-{ mkDerivation, lib, fetchFromGitHub, cmake, olm, openssl, qtmultimedia, qtkeychain }:
++{ stdenv, lib, fetchFromGitHub, cmake, olm, openssl, qtbase, qtmultimedia, qtkeychain }:
  
- stdenv.mkDerivation rec {
-   pname = "qtkeychain";
--  version = "0.12.0";            # verify after nix-build with `grep -R "set(PACKAGE_VERSION " result/`
-+  version = "0.12.0";
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "libquotient";
+-  version = "0.7.1";
++  version = "0.7.2";
  
    src = fetchFromGitHub {
-     owner = "frankosterfeld";
-@@ -18,7 +25,10 @@ stdenv.mkDerivation rec {
+     owner = "quotient-im";
+     repo = "libQuotient";
+     rev = version;
+-    hash = "sha256-3xnv1dcyeX3Kl5EH2Tlf6nXobLG1zXsFmYstnvmSAXA=";
++    hash = "sha256-Lq404O2VjZ8vlXOW+rhsvWDvZsNd3APNbv6AadQCjhk=";
+   };
  
-   patches = [ ./0002-Fix-install-name-Darwin.patch ];
+-  buildInputs = [ olm openssl qtmultimedia qtkeychain ];
++  buildInputs = [ olm openssl qtbase qtmultimedia qtkeychain ];
  
--  cmakeFlags = [ "-DQT_TRANSLATIONS_DIR=share/qt/translations" ];
-+  cmakeFlags = [
-+    "-DBUILD_WITH_QT6=${if lib.versions.major qtbase.version == "6" then "ON" else "OFF"}"
-+    "-DQT_TRANSLATIONS_DIR=share/qt/translations"
-+  ];
+   nativeBuildInputs = [ cmake ];
  
-   nativeBuildInputs = [ cmake ]
-     ++ lib.optionals (!stdenv.isDarwin) [ pkg-config ] # for finding libsecret
-@@ -27,9 +37,22 @@ stdenv.mkDerivation rec {
-   buildInputs = lib.optionals (!stdenv.isDarwin) [ libsecret ]
-     ++ [ qtbase qttools ]
-     ++ lib.optionals stdenv.isDarwin [
--      CoreFoundation Security
--    ]
--  ;
-+    CoreFoundation
-+    Security
-+  ];
+@@ -26,6 +26,8 @@ mkDerivation rec {
+       --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+   '';
+ 
++  dontWrapQtApps = true;
 +
-+  doInstallCheck = true;
-+
-+  # we previously had a note in here saying to run this check manually, so we might as
-+  # well do it automatically. It seems like a perfectly valid sanity check, but I
-+  # have no idea *why* we might need it
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    grep --quiet -R 'set(PACKAGE_VERSION "${version}"' .
-+
-+    runHook postInstallCheck
-+  '';
- 
-   meta = {
-     description = "Platform-independent Qt API for storing passwords securely";
-diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index 9d6a58cb3b52..4381f4ab89b4 100644
---- a/pkgs/top-level/qt6-packages.nix
-+++ b/pkgs/top-level/qt6-packages.nix
-@@ -31,6 +31,10 @@ in
- 
-   inherit (kdeFrameworks) kcoreaddons;
- 
-+  qtkeychain = callPackage ../development/libraries/qtkeychain {
-+    inherit (pkgs.darwin.apple_sdk.frameworks) CoreFoundation Security;
-+  };
-+
-   qtpbfimageplugin = callPackage ../development/libraries/qtpbfimageplugin { };
- 
-   quazip = callPackage ../development/libraries/quazip { };
+   meta = with lib; {
+     description = "A Qt5/Qt6 library to write cross-platform clients for Matrix";
+     homepage = "https://matrix.org/docs/projects/sdk/quotient";
