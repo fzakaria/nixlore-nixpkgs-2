@@ -1,15 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-serve-ng: use upstream commit that is compatible with Nix 2.13
-Date: Thu, 27 Apr 2023 23:00:20 +0000
-Message-ID: <228541.c1526694960@nixpkgs.nixlore.dev>
-In-Reply-To: <228541@nixpkgs.nixlore.dev>
-References: <228541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea-actions-runner: init
+Date: Fri, 28 Apr 2023 00:26:45 +0000
+Message-ID: <228422.c1526809947@nixpkgs.nixlore.dev>
+In-Reply-To: <228422@nixpkgs.nixlore.dev>
+References: <228422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228541#issuecomment-1526694960
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228422#issuecomment-1526809947
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to instead ask them to make a release to Hackage?  Then we can stop carrying around the `src` override.
+> If you know how to programmatically retrieve a runner registration token from a gitea instance. Not keen on mocking the gitea API.
+
+https://github.com/go-gitea/gitea/pull/23762
+
+I guess we could start by running a test that checks runner registration. A test that actually tries to build something might be more difficult as that requires networking and other weird stuff...
