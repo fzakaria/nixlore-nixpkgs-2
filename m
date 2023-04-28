@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright-test: init at 1.31.1
-Date: Fri, 28 Apr 2023 08:45:08 +0000
-Message-ID: <227071.c1527203004@nixpkgs.nixlore.dev>
-In-Reply-To: <227071@nixpkgs.nixlore.dev>
-References: <227071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isl: Fix isl 0.20 on riscv due to out of date config.guess
+Date: Fri, 28 Apr 2023 09:18:23 +0000
+Message-ID: <227383.c1527250794@nixpkgs.nixlore.dev>
+In-Reply-To: <227383@nixpkgs.nixlore.dev>
+References: <227383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227071#issuecomment-1527203004
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227383#issuecomment-1527250794
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/running-playwright-tests/25655/9
+Re-targeting to `master`, because it is only affecting `isRiscV`.
