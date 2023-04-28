@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sipyco: init at version 1.4
-Date: Fri, 28 Apr 2023 14:02:46 +0000
-Message-ID: <227876.c1527617375@nixpkgs.nixlore.dev>
-In-Reply-To: <227876@nixpkgs.nixlore.dev>
-References: <227876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nostr-rs-relay: init at 0.8.9
+Date: Fri, 28 Apr 2023 14:22:12 +0000
+Message-ID: <227946.c1527647636@nixpkgs.nixlore.dev>
+In-Reply-To: <227946@nixpkgs.nixlore.dev>
+References: <227946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227876#issuecomment-1527617375
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227946#issuecomment-1527647636
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+It looks fine.
+`pkgs/servers/nostr-rs-relay` seems more appropriate than `pkgs/misc/nostr-rs-relay`.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2148
+Then would you please squash the commits to `maintainers: add jurraca` and `nostr-rs-relay: init at 0.8.9`?
