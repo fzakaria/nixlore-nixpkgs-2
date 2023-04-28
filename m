@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wio: remove
-Date: Fri, 28 Apr 2023 13:53:00 +0000
-Message-ID: <228632.merged.1682689980@nixpkgs.nixlore.dev>
-In-Reply-To: <228632@nixpkgs.nixlore.dev>
-References: <228632@nixpkgs.nixlore.dev>
+Subject: Re: How to use custom filesystems inside a virtual machine with bootloader?
+Date: Fri, 28 Apr 2023 13:53:06 +0000
+Message-ID: <228572.c1527600508@nixpkgs.nixlore.dev>
+In-Reply-To: <228572@nixpkgs.nixlore.dev>
+References: <228572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228632
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228572#issuecomment-1527600508
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f873350afdb4627f520161cf850007e102287c6c.
+https://github.com/NixOS/nixpkgs/pull/228734 is the implementation of the "the answer is yes" branch of my explanation.
