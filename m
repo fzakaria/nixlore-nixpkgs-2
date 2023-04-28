@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pex: 2.1.131 -> 2.1.134
-Date: Fri, 28 Apr 2023 09:58:14 +0000
-Message-ID: <228700.c1527302381@nixpkgs.nixlore.dev>
-In-Reply-To: <228700@nixpkgs.nixlore.dev>
-References: <228700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 8.0.0 -> 8.0.1
+Date: Fri, 28 Apr 2023 10:01:53 +0000
+Message-ID: <228673.merged.1682676113@nixpkgs.nixlore.dev>
+In-Reply-To: <228673@nixpkgs.nixlore.dev>
+References: <228673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228700#issuecomment-1527302381
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228673
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228700` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.pex
-- python310Packages.pex.dist
-- python311Packages.pex
-- python311Packages.pex.dist
+Merged into master as f425110034ddb35dc62199dceab7ad189135e640.
