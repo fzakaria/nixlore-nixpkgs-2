@@ -1,201 +1,32 @@
-From: "gaykitty" <126119280+gaykitty@users.noreply.github.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/stargazer: remove with lib
-Date: Fri, 28 Apr 2023 23:09:53 +0000
-Message-ID: <228817.patch.21c4f1315e7e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/stargazer: fix route ordering
+Date: Fri, 28 Apr 2023 23:13:07 +0000
+Message-ID: <228817.c1528183543@nixpkgs.nixlore.dev>
 In-Reply-To: <228817@nixpkgs.nixlore.dev>
 References: <228817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228817/commits/21c4f1315e7ebb88ec04b34b6b911ae225378ae1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228817#issuecomment-1528183543
 X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/web-servers/stargazer.nix        | 56 +++++++++----------
- 1 file changed, 27 insertions(+), 29 deletions(-)
+@AndersonTorres Okay, I have modified the route generation to maintain their order. Instead of being a set of sets like:
+```
+routes = {
+  "localhost" = {
+    root = "/path";
+  };
+};
+```
 
-diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
-index d9e9f230f6cd..ddb9e7d8ba1f 100644
---- a/nixos/modules/services/web-servers/stargazer.nix
-+++ b/nixos/modules/services/web-servers/stargazer.nix
-@@ -1,7 +1,5 @@
- { config, lib, pkgs, ... }:
- 
--with lib;
--
- let
-   cfg = config.services.stargazer;
-   globalSection = ''
-@@ -15,9 +13,9 @@ let
-     [:tls]
-     store = ${toString cfg.store}
-     organization = ${cfg.certOrg}
--    gen-certs = ${boolToString cfg.genCerts}
--    regen-certs = ${boolToString cfg.regenCerts}
--    ${optionalString (cfg.certLifetime != "") "cert-lifetime = ${cfg.certLifetime}"}
-+    gen-certs = ${lib.boolToString cfg.genCerts}
-+    regen-certs = ${lib.boolToString cfg.regenCerts}
-+    ${lib.optionalString (cfg.certLifetime != "") "cert-lifetime = ${cfg.certLifetime}"}
- 
-   '';
-   genINI = lib.generators.toINI { };
-@@ -36,38 +34,38 @@ let
- in
- {
-   options.services.stargazer = {
--    enable = mkEnableOption (lib.mdDoc "Stargazer Gemini server");
-+    enable = lib.mkEnableOption (lib.mdDoc "Stargazer Gemini server");
- 
-     listen = lib.mkOption {
--      type = types.listOf types.str;
--      default = [ "0.0.0.0" ] ++ optional config.networking.enableIPv6 "[::0]";
--      defaultText = literalExpression ''[ "0.0.0.0" ] ++ lib.optional config.networking.enableIPv6 "[::0]"'';
--      example = literalExpression ''[ "10.0.0.12" "[2002:a00:1::]" ]'';
-+      type = lib.types.listOf lib.types.str;
-+      default = [ "0.0.0.0" ] ++ lib.optional config.networking.enableIPv6 "[::0]";
-+      defaultText = lib.literalExpression ''[ "0.0.0.0" ] ++ lib.optional config.networking.enableIPv6 "[::0]"'';
-+      example = lib.literalExpression ''[ "10.0.0.12" "[2002:a00:1::]" ]'';
-       description = lib.mdDoc ''
-         Address and port to listen on.
-       '';
-     };
- 
-     connectionLogging = lib.mkOption {
--      type = types.bool;
-+      type = lib.types.bool;
-       default = true;
-       description = lib.mdDoc "Whether or not to log connections to stdout.";
-     };
- 
-     ipLog = lib.mkOption {
--      type = types.bool;
-+      type = lib.types.bool;
-       default = false;
-       description = lib.mdDoc "Log client IP addresses in the connection log.";
-     };
- 
-     ipLogPartial = lib.mkOption {
--      type = types.bool;
-+      type = lib.types.bool;
-       default = false;
-       description = lib.mdDoc "Log partial client IP addresses in the connection log.";
-     };
- 
-     requestTimeout = lib.mkOption {
--      type = types.int;
-+      type = lib.types.int;
-       default = 5;
-       description = lib.mdDoc ''
-         Number of seconds to wait for the client to send a complete
-@@ -76,7 +74,7 @@ in
-     };
- 
-     responseTimeout = lib.mkOption {
--      type = types.int;
-+      type = lib.types.int;
-       default = 0;
-       description = lib.mdDoc ''
-         Number of seconds to wait for the client to send a complete
-@@ -86,7 +84,7 @@ in
-     };
- 
-     store = lib.mkOption {
--      type = types.path;
-+      type = lib.types.path;
-       default = /var/lib/gemini/certs;
-       description = lib.mdDoc ''
-         Path to the certificate store on disk. This should be a
-@@ -95,7 +93,7 @@ in
-     };
- 
-     certOrg = lib.mkOption {
--      type = types.str;
-+      type = lib.types.str;
-       default = "stargazer";
-       description = lib.mdDoc ''
-         The name of the organization responsible for the X.509
-@@ -104,7 +102,7 @@ in
-     };
- 
-     genCerts = lib.mkOption {
--      type = types.bool;
-+      type = lib.types.bool;
-       default = true;
-       description = lib.mdDoc ''
-         Set to false to disable automatic certificate generation.
-@@ -113,7 +111,7 @@ in
-     };
- 
-     regenCerts = lib.mkOption {
--      type = types.bool;
-+      type = lib.types.bool;
-       default = true;
-       description = lib.mdDoc ''
-         Set to false to turn off automatic regeneration of expired certificates.
-@@ -122,13 +120,13 @@ in
-     };
- 
-     certLifetime = lib.mkOption {
--      type = types.str;
-+      type = lib.types.str;
-       default = "";
-       description = lib.mdDoc ''
-         How long certs generated by Stargazer should live for.
-         Certs live forever by default.
-       '';
--      example = literalExpression "\"1y\"";
-+      example = lib.literalExpression "\"1y\"";
-     };
- 
-     routes = lib.mkOption {
-@@ -178,20 +176,20 @@ in
-       '';
-     };
- 
--    user = mkOption {
--      type = types.str;
-+    user = lib.mkOption {
-+      type = lib.types.str;
-       default = "stargazer";
-       description = lib.mdDoc "User account under which stargazer runs.";
-     };
- 
--    group = mkOption {
--      type = types.str;
-+    group = lib.mkOption {
-+      type = lib.types.str;
-       default = "stargazer";
-       description = lib.mdDoc "Group account under which stargazer runs.";
-     };
-   };
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     systemd.services.stargazer = {
-       description = "Stargazer gemini server";
-       after = [ "network.target" ];
-@@ -207,19 +205,19 @@ in
- 
-     # Create default cert store
-     system.activationScripts.makeStargazerCertDir =
--      optionalAttrs (cfg.store == /var/lib/gemini/certs) ''
-+      lib.optionalAttrs (cfg.store == /var/lib/gemini/certs) ''
-         mkdir -p /var/lib/gemini/certs
-         chown -R ${cfg.user}:${cfg.group} /var/lib/gemini/certs
-       '';
- 
--    users.users = optionalAttrs (cfg.user == "stargazer") {
-+    users.users = lib.optionalAttrs (cfg.user == "stargazer") {
-       stargazer = {
-         group = cfg.group;
-         isSystemUser = true;
-       };
-     };
- 
--    users.groups = optionalAttrs (cfg.group == "stargazer") {
-+    users.groups = lib.optionalAttrs (cfg.group == "stargazer") {
-       stargazer = { };
-     };
-   };
+It's a list of sets where the key `route` becomes the section name
+```
+routes = [
+  {
+    route = "localhost";
+    root = "/path";
+  }
+];
+```
