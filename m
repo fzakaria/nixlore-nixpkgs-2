@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imageio: 2.27.0 -> 2.28.0
-Date: Fri, 28 Apr 2023 14:26:56 +0000
-Message-ID: <228004.c1527653635@nixpkgs.nixlore.dev>
-In-Reply-To: <228004@nixpkgs.nixlore.dev>
-References: <228004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kavita: init at 0.7.1.4
+Date: Fri, 28 Apr 2023 14:56:01 +0000
+Message-ID: <227890.c1527692845@nixpkgs.nixlore.dev>
+In-Reply-To: <227890@nixpkgs.nixlore.dev>
+References: <227890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228004#issuecomment-1527653635
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227890#issuecomment-1527692845
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I wrote a comment there explaining the usecase, hopefully it helps make Kavita more packageable in the future.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2149
+Thanks for your comment.
+I learned a lot from you too.
+
+The module also looks nice with good handling of the config dir.
