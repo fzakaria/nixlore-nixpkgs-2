@@ -1,42 +1,54 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "Joseph LaFreniere" <joseph@lafreniere.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-codeartifact-proxy: init at 0.5.1
-Date: Fri, 28 Apr 2023 06:35:52 +0000
-Message-ID: <228654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-codeartifact-proxy: init at 0.5.1
+Date: Fri, 28 Apr 2023 06:35:53 +0000
+Message-ID: <228654.patch.d0c8d73266c0@nixpkgs.nixlore.dev>
+In-Reply-To: <228654@nixpkgs.nixlore.dev>
+References: <228654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228654/commits/d0c8d73266c0080f3a6b93fa18c769922a3c099c
 X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-From the [package's homepage](https://github.com/sktan/aws-codeartifact-proxy):
-
-> An AWS code artifact proxy to allow unauthenticated read access to your code artifacts
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228654
-base-commit: cb897c11c2f8b830e771ed71b311334b871e1f14
+ .../aw/aws-codeartifact-proxy/package.nix     | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/aw/aws-codeartifact-proxy/package.nix
+
+diff --git a/pkgs/by-name/aw/aws-codeartifact-proxy/package.nix b/pkgs/by-name/aw/aws-codeartifact-proxy/package.nix
+new file mode 100644
+index 000000000000..1c6f3db87cba
+--- /dev/null
++++ b/pkgs/by-name/aw/aws-codeartifact-proxy/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "aws-codeartifact-proxy";
++  version = "0.5.1";
++
++  src = fetchFromGitHub {
++    owner = "sktan";
++    repo = "aws-codeartifact-proxy";
++    rev = "v${version}";
++    hash = "sha256-289iYPI8J64nRa0PTf47/FQAEqA+rTzalz6S71vFLzs=";
++  };
++  sourceRoot = "${src.name}/src";
++
++  vendorHash = "sha256-3MO+mRCstXw0FfySiyMSs1vaao7kUYIyJB2gAp1IE48=";
++
++  meta = {
++    description = "AWS CodeArtifact proxy to allow unauthenticated read access";
++    homepage = "https://github.com/sktan/aws-codeartifact-proxy";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ lafrenierejm ];
++    mainProgram = "aws-codeartifact-proxy";
++  };
++}
