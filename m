@@ -1,41 +1,21 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "ostrolucky" <ostrolucky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-{web,desktop}: 1.11.29 -> 1.11.30
-Date: Fri, 28 Apr 2023 21:18:54 +0000
-Message-ID: <228800.patch.d41fd13b9828@nixpkgs.nixlore.dev>
-In-Reply-To: <228800@nixpkgs.nixlore.dev>
-References: <228800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.5.2 -> 5.5.4
+Date: Fri, 28 Apr 2023 21:19:14 +0000
+Message-ID: <228766.c1528106363@nixpkgs.nixlore.dev>
+In-Reply-To: <228766@nixpkgs.nixlore.dev>
+References: <228766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228800/commits/d41fd13b9828fcfb6254a2c4f803ed74fcd4fbc0
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228766#issuecomment-1528106363
+X-GitHub-Login: ostrolucky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog web: https://github.com/vector-im/element-web/releases/tag/v1.11.30
-ChangeLog desktop: https://github.com/vector-im/element-desktop/releases/tag/v1.11.30
+This is not the scenario I've described in https://github.com/NixOS/nixpkgs/issues/228735:
+1. You are comparing behavior between no php installed and nix php installed. What I've reported is behaviour occuring when 2 php versions are installed, one by host and another by Nix
+2. You are using `symfony php` command, while I use `symfony serve`
 
-Fixes CVE-2023-30609.
----
- .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+https://user-images.githubusercontent.com/496233/235255915-3c6643a0-ac16-4609-b44c-9fcf765a3d08.png
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index 3547be38d433..c8ffd9d130d0 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.29";
-+  "version" = "1.11.30";
-   "hashes" = {
--    "desktopSrcHash" = "/q2tMYz2Qu/njoFPzI965Vn69kliLXJqIAhWSB6CnBE=";
--    "desktopYarnHash" = "1v910qx9ij4szs1fyxc1d2lh71zzyga5ry8d9i0pdw9nlwbkqjdh";
--    "webSrcHash" = "tnCaq3k0DFBYnJfS1BY4/OOR9oe+zHMnwATPsOoNAHc=";
--    "webYarnHash" = "0rd7f6ypp64znwdlaxqfahpf6lrr0mn28y3h635bn7ipzfjcqmqk";
-+    "desktopSrcHash" = "WICzS+KARX+Z4vfBqBd13wtNB7m18rsXJsFey/MnST0=";
-+    "desktopYarnHash" = "0rm0rghd2piaxhf7jvxs6rd6yykgdm8d2a7rxqc9m9xjklxdf6nj";
-+    "webSrcHash" = "5o1DEVtkx4PYYRXYdyjVOlkvbQSc9/an5DshARTJTR4=";
-+    "webYarnHash" = "0bg5vc7q8afqfpsaqqkczf9whbzici5d2bxj5cadhrlmlb27f8nx";
-   };
- }
+You can see above that even though `symfony php -v` reports correctly PHP version from $PATH (Nix installed PHP 8.2), `symfony serve` is using host's version (PHP 7.4). I'm also showing above that removing ~/.symfony5 folder doesn't have an effect
