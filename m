@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "root: enable root7"
-Date: Fri, 28 Apr 2023 19:56:05 +0000
-Message-ID: <228633.merged.1682711765@nixpkgs.nixlore.dev>
-In-Reply-To: <228633@nixpkgs.nixlore.dev>
-References: <228633@nixpkgs.nixlore.dev>
+Subject: Re: symfony-cli prefers host's PHP binaries over binaries installed by Nix
+Date: Fri, 28 Apr 2023 19:58:30 +0000
+Message-ID: <228735.c1528024824@nixpkgs.nixlore.dev>
+In-Reply-To: <228735@nixpkgs.nixlore.dev>
+References: <228735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228633
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228735#issuecomment-1528024824
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fcab98a404f23b14d2158884adca1fffe1d21e3.
+I agree after making a couple of tests, I believe that wrapping the binary with the PHP path is not necessary... Check the screenshot in https://github.com/NixOS/nixpkgs/pull/228766#issuecomment-1528021458
