@@ -1,130 +1,174 @@
 From: "Gabriel Fontes" <hi@m7.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sitespeed-io: init at 27.3.1
-Date: Fri, 28 Apr 2023 22:58:28 +0000
-Message-ID: <228816.patch.5476f74e8a12@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/sitespeed-io: init
+Date: Fri, 28 Apr 2023 22:58:29 +0000
+Message-ID: <228816.patch.a06f855e0c55@nixpkgs.nixlore.dev>
 In-Reply-To: <228816@nixpkgs.nixlore.dev>
 References: <228816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228816/commits/5476f74e8a1255cfd04f873ab9f098c215eca4f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228816/commits/a06f855e0c55ad93ce74d7c9bd38196855c0bd7e
 X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/networking/sitespeed-io/default.nix | 91 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 93 insertions(+)
- create mode 100644 pkgs/tools/networking/sitespeed-io/default.nix
+ .../manual/release-notes/rl-2311.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/networking/sitespeed-io.nix      | 122 ++++++++++++++++++
+ 3 files changed, 125 insertions(+)
+ create mode 100644 nixos/modules/services/networking/sitespeed-io.nix
 
-diff --git a/pkgs/tools/networking/sitespeed-io/default.nix b/pkgs/tools/networking/sitespeed-io/default.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index ef4465d9ddfd..4f217c4d61f9 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -12,6 +12,8 @@
+ 
+ - [river](https://github.com/riverwm/river), A dynamic tiling wayland compositor. Available as [programs.river](#opt-programs.river.enable).
+ 
++- [sitespeed-io](https://sitespeed.io), a tool that can generate metrics (timings, diagnostics) for websites. Available as [services.sitespeed-io](#opt-services.sitespeed-io.enable).
++
+ ## Backward Incompatibilities {#sec-release-23.11-incompatibilities}
+ 
+ - The latest version of `clonehero` now stores custom content in `~/.clonehero`. See the [migration instructions](https://clonehero.net/2022/11/29/v23-to-v1-migration-instructions.html). Typically, these content files would exist along side the binary, but the previous build used a wrapper script that would store them in `~/.config/unity3d/srylain Inc_/Clone Hero`.
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index fbc10cd3e058..0fd71e24ffa2 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1009,6 +1009,7 @@
+   ./services/networking/shorewall.nix
+   ./services/networking/shorewall6.nix
+   ./services/networking/shout.nix
++  ./services/networking/sitespeed-io.nix
+   ./services/networking/skydns.nix
+   ./services/networking/smartdns.nix
+   ./services/networking/smokeping.nix
+diff --git a/nixos/modules/services/networking/sitespeed-io.nix b/nixos/modules/services/networking/sitespeed-io.nix
 new file mode 100644
-index 000000000000..880bf64e0640
+index 000000000000..f7eab0bb19d7
 --- /dev/null
-+++ b/pkgs/tools/networking/sitespeed-io/default.nix
-@@ -0,0 +1,91 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, buildNpmPackage
-+, makeWrapper
-+, coreutils
-+, ffmpeg-headless
-+, imagemagick_light
-+, procps
-+, python3
-+, xorg
++++ b/nixos/modules/services/networking/sitespeed-io.nix
+@@ -0,0 +1,122 @@
++{ lib, config, pkgs, ... }:
++let
++  cfg = config.services.sitespeed-io;
++  format = pkgs.formats.json { };
++in
++{
++  options.services.sitespeed-io = {
++    enable = lib.mkEnableOption (lib.mdDoc "Sitespeed.io");
 +
-+# chromedriver is more efficient than geckodriver, but is available on less platforms.
++    user = lib.mkOption {
++      type = lib.types.str;
++      default = "sitespeed-io";
++      description = lib.mdDoc "User account under which sitespeed-io runs.";
++    };
 +
-+, withChromium ? (lib.elem stdenv.hostPlatform.system chromedriver.meta.platforms)
-+, chromedriver
-+, chromium
++    package = lib.mkOption {
++      type = lib.types.package;
++      default = pkgs.sitespeed-io;
++      defaultText = "pkgs.sitespeed-io";
++      description = lib.mdDoc "Sitespeed.io package to use.";
++    };
 +
-+, withFirefox ? (lib.elem stdenv.hostPlatform.system geckodriver.meta.platforms)
-+, geckodriver
-+, firefox
-+}:
-+assert (!withFirefox && !withChromium) -> throw "Either `withFirefox` or `withChromium` must be enabled.";
-+buildNpmPackage rec {
-+  pname = "sitespeed-io";
-+  version = "27.3.1";
++    dataDir = lib.mkOption {
++      default = "/var/lib/sitespeed-io";
++      type = lib.types.str;
++      description = lib.mdDoc "The base sitespeed-io data directory.";
++    };
 +
-+  src = fetchFromGitHub {
-+    owner = "sitespeedio";
-+    repo = "sitespeed.io";
-+    rev = "v${version}";
-+    hash = "sha256-Z4U4ZIw5Du/VSHIsGKdgu7wRv/6XVh/nMFDs8aYwkOQ=";
++    period = lib.mkOption {
++      type = lib.types.str;
++      default = "hourly";
++      description = lib.mdDoc ''
++        Systemd calendar expression when to run. See {manpage}`systemd.time(7)`.
++      '';
++    };
++
++    runs = lib.mkOption {
++      default = [ ];
++      description = lib.mdDoc ''
++        A list of run configurations. The service will call sitespeed-io once
++        for every run listed here. This lets you examine different websites
++        with different sitespeed-io settings.
++      '';
++      type = lib.types.listOf (lib.types.submodule {
++        options = {
++          urls = lib.mkOption {
++            type = with lib.types; listOf str;
++            default = [];
++            description = lib.mdDoc ''
++              URLs the service should monitor.
++            '';
++          };
++
++          settings = lib.mkOption {
++            type = lib.types.submodule {
++              freeformType = format.type;
++              options = { };
++            };
++            default = { };
++            description = lib.mdDoc ''
++              Configuration for sitespeed-io, see
++              <https://www.sitespeed.io/documentation/sitespeed.io/configuration/>
++              for available options. The value here will be directly transformed to
++              JSON and passed as `--config` to the program.
++            '';
++          };
++
++          extraArgs = lib.mkOption {
++            type = with lib.types; listOf str;
++            default = [];
++            description = lib.mdDoc ''
++              Extra command line arguments to pass to the program.
++            '';
++          };
++        };
++      });
++    };
 +  };
 +
-+  postPatch = ''
-+    ln -s npm-shrinkwrap.json package-lock.json
-+  '';
++  config = lib.mkIf cfg.enable {
++    assertions = [
++    {
++      assertion = cfg.runs != [];
++      message = "At least one run must be configured.";
++    }
++    {
++      assertion = lib.all (run: run.urls != []) cfg.runs;
++      message = "All runs must have at least one url configured.";
++    }
++  ];
 +
-+  # Don't try to download the browser drivers
-+  CHROMEDRIVER_SKIP_DOWNLOAD = true;
-+  GECKODRIVER_SKIP_DOWNLOAD = true;
-+  EDGEDRIVER_SKIP_DOWNLOAD = true;
++    systemd.services.sitespeed-io = {
++      description = "Check website status";
++      startAt = cfg.period;
++      serviceConfig = {
++        WorkingDirectory = cfg.dataDir;
++        User = cfg.user;
++      };
++      preStart = "chmod u+w -R ${cfg.dataDir}"; # Make sure things are writable
++      script = (lib.concatMapStrings (run: ''
++        ${lib.getExe cfg.package} \
++          --config ${format.generate "sitespeed.json" run.settings} \
++          ${lib.escapeShellArgs run.extraArgs} \
++          ${builtins.toFile "urls.txt" (lib.concatLines run.urls)} &
++      '') cfg.runs) +
++      ''
++        wait
++      '';
++    };
 +
-+  nativeBuildInputs = [ python3 makeWrapper ];
-+
-+  dontNpmBuild = true;
-+  npmInstallFlags = [ "--omit=dev" ];
-+  npmDepsHash = "sha256-Z9SSIPF/QPDsv4DexiqJAAXhY/QvnWqnauih6DT7I8o=";
-+
-+  postInstall = ''
-+    mv $out/bin/sitespeed{.,-}io
-+    mv $out/bin/sitespeed{.,-}io-wpr
-+  '';
-+
-+  postFixup =
-+    let
-+      chromiumArgs = lib.concatStringsSep " " [
-+        "--browsertime.chrome.chromedriverPath=${lib.getExe chromedriver}"
-+        "--browsertime.chrome.binaryPath=${lib.getExe chromium}"
-+      ];
-+      firefoxArgs = lib.concatStringsSep " " [
-+        "--browsertime.firefox.geckodriverPath=${lib.getExe geckodriver}"
-+        "--browsertime.firefox.binaryPath=${lib.getExe firefox}"
-+        # Firefox crashes if the profile template dir is not writable
-+        "--browsertime.firefox.profileTemplate=$(mktemp -d)"
-+      ];
-+    in
-+    ''
-+      wrapProgram $out/bin/sitespeed-io \
-+        --set PATH ${lib.makeBinPath ([
-+          (python3.withPackages (p: [p.numpy p.opencv4 p.pyssim]))
-+          ffmpeg-headless
-+          imagemagick_light
-+          xorg.xorgserver
-+          procps
-+          coreutils
-+        ])} \
-+        ${lib.optionalString withChromium "--add-flags '${chromiumArgs}'"} \
-+        ${lib.optionalString withFirefox "--add-flags '${firefoxArgs}'"} \
-+        ${lib.optionalString (!withFirefox && withChromium) "--add-flags '-b chrome'"} \
-+        ${lib.optionalString (withFirefox && !withChromium) "--add-flags '-b firefox'"}
-+    '';
-+
-+  meta = with lib; {
-+    description = "An open source tool that helps you monitor, analyze and optimize your website speed and performance";
-+    homepage = "https://sitespeed.io";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ misterio77 ];
-+    platforms = lib.unique (geckodriver.meta.platforms ++ chromedriver.meta.platforms);
++    users = {
++      extraUsers.${cfg.user} = {
++        isSystemUser = true;
++        group = cfg.user;
++        home = cfg.dataDir;
++        createHome = true;
++        homeMode = "755";
++      };
++      extraGroups.${cfg.user} = { };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6dc301d6ebe..4b67aa5d28cf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1709,6 +1709,8 @@ with pkgs;
- 
-   simple-dlna-browser = callPackage ../tools/networking/simple-dlna-browser { };
- 
-+  sitespeed-io = callPackage ../tools/networking/sitespeed-io { };
-+
-   sorted-grep = callPackage ../tools/text/sorted-grep { };
- 
-   smbmap = callPackage ../tools/security/smbmap { };
