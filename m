@@ -1,25 +1,32 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "root: enable root7"
-Date: Fri, 28 Apr 2023 02:26:45 +0000
-Message-ID: <228633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "root: enable root7 (#226351)"
+Date: Fri, 28 Apr 2023 02:26:46 +0000
+Message-ID: <228633.patch.9092b9b5df31@nixpkgs.nixlore.dev>
+In-Reply-To: <228633@nixpkgs.nixlore.dev>
+References: <228633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228633/commits/9092b9b5df3114c4db36036fb6c9c949d223ed40
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts NixOS/nixpkgs#226351
-Closes: #228616
-
-Apparently it broke darwin builds, and, possibly, enabled C++17 on Linux:
-https://github.com/root-project/root/blob/3e712217dfb1eb7e22ecef2b7b38a7fb1f1ea8e2/cmake/modules/RootBuildOptions.cmake#L399-L406
-
-I don't think we should enforce C++17 just yet, hence, a revert.
-
-cc @yipengsun @ShamrockLee
-
+This reverts commit cafa2f02fbbcade5c5c257c190061da555d90913.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228633
-base-commit: c1f6f7307f0c1c6c740d4136a72494c8b4ed18ee
+ pkgs/applications/science/misc/root/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index 2ebfd4a1a87a..037b8dfa09c7 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -191,7 +191,7 @@ stdenv.mkDerivation rec {
+     "-Dpythia6=OFF"
+     "-Dpythia8=OFF"
+     "-Drfio=OFF"
+-    "-Droot7=ON"
++    "-Droot7=OFF"
+     "-Dsqlite=OFF"
+     "-Dssl=ON"
+     "-Dtmva=ON"
