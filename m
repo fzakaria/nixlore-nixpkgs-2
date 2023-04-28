@@ -1,40 +1,29 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinx-inline-tabs: 2022.01.02.beta11 -> 2023.04.21
-Date: Fri, 28 Apr 2023 21:01:56 +0000
-Message-ID: <228798.patch.046cbe3c60dc@nixpkgs.nixlore.dev>
-In-Reply-To: <228798@nixpkgs.nixlore.dev>
-References: <228798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.hasPythonModule: Deprecate calling with non-derivation
+Date: Fri, 28 Apr 2023 21:03:41 +0000
+Message-ID: <228791.rc1180818219@nixpkgs.nixlore.dev>
+In-Reply-To: <228791.patch.33e23f156ac7@nixpkgs.nixlore.dev>
+References: <228791@nixpkgs.nixlore.dev> <228791.patch.33e23f156ac7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228798/commits/046cbe3c60dc0c1c429e382c6289d09955e073a7
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228791#discussion_r1180818219
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pradyunsg/sphinx-inline-tabs/releases/tag/2023.04.21
----
- .../development/python-modules/sphinx-inline-tabs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+> @@ -47,9 +47,20 @@ let
+> [...]
+> +  hasPythonModule = drv:
+> +    let
+> +      isDrv = lib.isDerivation drv;
+> +      result = drv?pythonModule && drv.pythonModule == python;
+> +    in
+> +      lib.warnIfNot
+> +        isDrv
+> +        "Calling hasPythonModule with a ${builtins.typeOf drv} instead of a deprecation is deprecated"
 
-diff --git a/pkgs/development/python-modules/sphinx-inline-tabs/default.nix b/pkgs/development/python-modules/sphinx-inline-tabs/default.nix
-index 3fa6e6d7378b..4803e8d4c1a0 100644
---- a/pkgs/development/python-modules/sphinx-inline-tabs/default.nix
-+++ b/pkgs/development/python-modules/sphinx-inline-tabs/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "sphinx-inline-tabs";
--  version = "2022.01.02.beta11";
-+  version = "2023.04.21";
-   format = "flit";
- 
-   src = fetchFromGitHub {
-     owner = "pradyunsg";
-     repo = "sphinx-inline-tabs";
-     rev = version;
--    hash = "sha256-k2nOidUk87EZbFsqQ7zr/4eHk+T7wUOYimjbllfneUM=";
-+    hash = "sha256-1oZheHDNOQU0vWL3YClQrJe94WyUJ72bCAF1UKtjJ0w=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+        "Calling hasPythonModule with a ${builtins.typeOf drv} instead of a derivation is not supported"
+```
