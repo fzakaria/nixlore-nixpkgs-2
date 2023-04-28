@@ -1,15 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.pop-shell: unstable-2023-04-05 -> unstable-2023-04-27
-Date: Fri, 28 Apr 2023 13:24:10 +0000
-Message-ID: <228677.merged.1682688250@nixpkgs.nixlore.dev>
-In-Reply-To: <228677@nixpkgs.nixlore.dev>
-References: <228677@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dwl
+Date: Fri, 28 Apr 2023 13:25:59 +0000
+Message-ID: <228706.c1527562325@nixpkgs.nixlore.dev>
+In-Reply-To: <228706@nixpkgs.nixlore.dev>
+References: <228706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228677
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228706#issuecomment-1527562325
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4452d55f8e5c2480b91bbe1eaf4b34c8ee07ebb9.
+This is probably because you updated your system, got a new libc, but are still using dwl objects linked against the old libc.
+
+I don't think this is a Nixpkgs issue.
