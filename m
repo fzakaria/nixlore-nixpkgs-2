@@ -1,43 +1,17 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] perlPackages.ModuleExtractVERSION: init at 1.116
-Date: Fri, 28 Apr 2023 11:30:04 +0000
-Message-ID: <228720.patch.183651dabaae@nixpkgs.nixlore.dev>
-In-Reply-To: <228720@nixpkgs.nixlore.dev>
-References: <228720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] auto-cpufreq: actually run as deamon
+Date: Fri, 28 Apr 2023 11:38:20 +0000
+Message-ID: <228721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228720/commits/183651dabaaeb2b5e387f184322a0b4cf4164cee
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228721
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+The upstream service definition uses the (undocumented) --daemon option, which causes the process to stay running and not exit immediately.  So we need to mimic that, as otherwise the service is useless.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3822cda125df..ac6d26d9af26 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -15477,6 +15477,20 @@ with self; {
-     };
-   };
- 
-+  ModuleExtractVERSION = buildPerlPackage {
-+    pname = "Module-Extract-VERSION";
-+    version = "1.116";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/B/BD/BDFOY/Module-Extract-VERSION-1.116.tar.gz";
-+      hash = "sha256-QZA6BoUXgoU0X12oVdkluUVO5xCpeV48TDJ7ri9Vdpg=";
-+    };
-+    meta = {
-+      homepage = "https://github.com/briandfoy/module-extract-version";
-+      description = "Extract a module version safely";
-+      license = lib.licenses.artistic2;
-+    };
-+  };
-+
-   ModuleFind = buildPerlPackage {
-     pname = "Module-Find";
-     version = "0.15";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228721
+base-commit: 3b2220d44874e8802e4228ab25c74e20d9441072
