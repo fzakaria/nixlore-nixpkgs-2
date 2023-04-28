@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.allure-python-commons-test: 2.12.0 -> 2.13.2
-Date: Fri, 28 Apr 2023 07:09:50 +0000
-Message-ID: <228573.c1527097178@nixpkgs.nixlore.dev>
-In-Reply-To: <228573@nixpkgs.nixlore.dev>
-References: <228573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiobiketrax: allow later auth0-python releases
+Date: Fri, 28 Apr 2023 07:10:53 +0000
+Message-ID: <228657.c1527098408@nixpkgs.nixlore.dev>
+In-Reply-To: <228657@nixpkgs.nixlore.dev>
+References: <228657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228573#issuecomment-1527097178
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228657#issuecomment-1527098408
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.allure-pytest
+Result of `nixpkgs-review pr 228657` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.aiobiketrax
+- python310Packages.aiobiketrax.dist
+- python311Packages.aiobiketrax
+- python311Packages.aiobiketrax.dist
