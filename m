@@ -1,45 +1,43 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.CPANAudit: init at 20230309.004
-Date: Fri, 28 Apr 2023 11:30:03 +0000
-Message-ID: <228720.patch.4a33cdf644e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.ModuleExtractVERSION: init at 1.116
+Date: Fri, 28 Apr 2023 11:30:04 +0000
+Message-ID: <228720.patch.183651dabaae@nixpkgs.nixlore.dev>
 In-Reply-To: <228720@nixpkgs.nixlore.dev>
 References: <228720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228720/commits/4a33cdf644e5deff70008927ff939694e0bb11dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228720/commits/183651dabaaeb2b5e387f184322a0b4cf4164cee
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 64ec8c6f4671..3822cda125df 100644
+index 3822cda125df..ac6d26d9af26 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4486,6 +4486,22 @@ with self; {
+@@ -15477,6 +15477,20 @@ with self; {
      };
    };
  
-+  CPANAudit = buildPerlPackage {
-+    pname = "CPAN-Audit";
-+    version = "20230309.004";
++  ModuleExtractVERSION = buildPerlPackage {
++    pname = "Module-Extract-VERSION";
++    version = "1.116";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/B/BD/BDFOY/CPAN-Audit-20230309.004.tar.gz";
-+      hash = "sha256-RzrvktoYTMY1SqiG8QvwRnjvovHpmxZ/o+nvXOGmS14=";
++      url = "mirror://cpan/authors/id/B/BD/BDFOY/Module-Extract-VERSION-1.116.tar.gz";
++      hash = "sha256-QZA6BoUXgoU0X12oVdkluUVO5xCpeV48TDJ7ri9Vdpg=";
 +    };
-+    buildInputs = [ CaptureTiny YAMLTiny ];
-+    propagatedBuildInputs = [ CPANDistnameInfo IOInteractive JSON ModuleCPANfile ModuleExtractVERSION PerlIOgzip Mojolicious ];
 +    meta = {
-+      homepage = "https://github.com/briandfoy/cpan-audit";
-+      description = "Audit CPAN distributions for known vulnerabilities";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
++      homepage = "https://github.com/briandfoy/module-extract-version";
++      description = "Extract a module version safely";
++      license = lib.licenses.artistic2;
 +    };
 +  };
 +
-   CPANMini = buildPerlPackage {
-     pname = "CPAN-Mini";
-     version = "1.111016";
+   ModuleFind = buildPerlPackage {
+     pname = "Module-Find";
+     version = "0.15";
