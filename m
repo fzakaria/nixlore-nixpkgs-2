@@ -1,38 +1,151 @@
-From: "gaykitty" <gaykitty@users.noreply.github.com>
+From: "gaykitty" <126119280+gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/stargazer: fix route ordering
-Date: Fri, 28 Apr 2023 23:09:51 +0000
-Message-ID: <228817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/stargazer: fix route ordering
+Date: Fri, 28 Apr 2023 23:09:52 +0000
+Message-ID: <228817.patch.36af02cf8974@nixpkgs.nixlore.dev>
+In-Reply-To: <228817@nixpkgs.nixlore.dev>
+References: <228817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228817/commits/36af02cf89748874fa135296ca5adf9f7310a3c5
 X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228817
-base-commit: 84e71669eed7163c7243f42ccb2e22d6c7d4d12d
+ .../services/web-servers/stargazer.nix        | 76 +++++++++++++------
+ nixos/tests/web-servers/stargazer.nix         |  9 ++-
+ 2 files changed, 58 insertions(+), 27 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
+index 85783a500d6f..d9e9f230f6cd 100644
+--- a/nixos/modules/services/web-servers/stargazer.nix
++++ b/nixos/modules/services/web-servers/stargazer.nix
+@@ -4,12 +4,11 @@ with lib;
+ 
+ let
+   cfg = config.services.stargazer;
+-  routesFormat = pkgs.formats.ini { };
+-  globalFile = pkgs.writeText "global.ini" ''
+-    listen = ${concatStringsSep " " cfg.listen}
+-    connection-logging = ${boolToString cfg.connectionLogging}
+-    log-ip = ${boolToString cfg.ipLog}
+-    log-ip-partial = ${boolToString cfg.ipLogPartial}
++  globalSection = ''
++    listen = ${lib.concatStringsSep " " cfg.listen}
++    connection-logging = ${lib.boolToString cfg.connectionLogging}
++    log-ip = ${lib.boolToString cfg.ipLog}
++    log-ip-partial = ${lib.boolToString cfg.ipLogPartial}
+     request-timeout = ${toString cfg.requestTimeout}
+     response-timeout = ${toString cfg.responseTimeout}
+ 
+@@ -21,10 +20,19 @@ let
+     ${optionalString (cfg.certLifetime != "") "cert-lifetime = ${cfg.certLifetime}"}
+ 
+   '';
+-  routesFile = routesFormat.generate "router.ini" cfg.routes;
+-  configFile = pkgs.runCommand "config.ini" { } ''
+-    cat ${globalFile} ${routesFile} > $out
+-  '';
++  genINI = lib.generators.toINI { };
++  configFile = pkgs.writeText "config.ini" (lib.strings.concatStrings (
++    [ globalSection ] ++ (lib.lists.forEach cfg.routes (section:
++      let
++        name = section.route;
++        params = builtins.removeAttrs section [ "route" ];
++      in
++      genINI
++        {
++          "${name}" = params;
++        } + "\n"
++    ))
++  ));
+ in
+ {
+   options.services.stargazer = {
+@@ -124,27 +132,49 @@ in
+     };
+ 
+     routes = lib.mkOption {
+-      type = routesFormat.type;
+-      default = { };
++      type = lib.types.listOf
++        (lib.types.submodule {
++          freeformType = with lib.types; attrsOf (nullOr
++            (oneOf [
++              bool
++              int
++              float
++              str
++            ]) // {
++            description = "INI atom (null, bool, int, float or string)";
++          });
++          options.route = lib.mkOption {
++            type = lib.types.str;
++            description = lib.mdDoc "Route section name";
++          };
++        });
++      default = [ ];
+       description = lib.mdDoc ''
+         Routes that Stargazer should server.
+ 
+-        [Refer to upstream docs](https://git.sr.ht/~zethra/stargazer/tree/main/item/doc/stargazer.ini.5.txt)
++        Expressed as a list of attribute sets. Each set must have a key `route`
++        that becomes the section name for that route in the stargazer ini cofig.
++        The remaining keys and vaules become the parameters for that route.
++
++        [Refer to upstream docs for other params](https://git.sr.ht/~zethra/stargazer/tree/main/item/doc/stargazer.ini.5.txt)
+       '';
+-      example = literalExpression ''
+-        {
+-          "example.com" = {
+-            root = "/srv/gemini/example.com";
+-          };
+-          "example.com:/man" = {
++      example = lib.literalExpression ''
++        [
++          {
++            route = "example.com";
++            root = "/srv/gemini/example.com"
++          }
++          {
++            route = "example.com:/man";
+             root = "/cgi-bin";
+             cgi = true;
+-          };
+-          "other.org~(.*)" = {
++          }
++          {
++            route = "other.org~(.*)";
+             redirect = "gemini://example.com";
+             rewrite = "\1";
+-          };
+-        }
++          }
++        ]
+       '';
+     };
+ 
+diff --git a/nixos/tests/web-servers/stargazer.nix b/nixos/tests/web-servers/stargazer.nix
+index 6e720b120d1a..c522cfee5dbc 100644
+--- a/nixos/tests/web-servers/stargazer.nix
++++ b/nixos/tests/web-servers/stargazer.nix
+@@ -7,13 +7,14 @@
+     geminiserver = { pkgs, ... }: {
+       services.stargazer = {
+         enable = true;
+-        routes = {
+-          "localhost" = {
++        routes = [
++          {
++            route = "localhost";
+             root = toString (pkgs.writeTextDir "index.gmi" ''
+               # Hello NixOS!
+             '');
+-          };
+-        };
++          }
++        ];
+       };
+     };
+   };
