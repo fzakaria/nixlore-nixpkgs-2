@@ -1,40 +1,39 @@
-From: "dotNox" <dotNox@users.noreply.github.com>
+From: "Maxim Ianoglo" <ianoglo.maxim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] archi: 4.7.1 -> 5.0.2
-Date: Fri, 28 Apr 2023 19:16:48 +0000
-Message-ID: <228775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] archi: 4.7.1 -> 5.0.2
+Date: Fri, 28 Apr 2023 19:16:49 +0000
+Message-ID: <228775.patch.ecebde75a479@nixpkgs.nixlore.dev>
+In-Reply-To: <228775@nixpkgs.nixlore.dev>
+References: <228775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228775/commits/ecebde75a47940898bcfcf3de0d6c6246ca90be0
 X-GitHub-Login: dotNox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated version of Archi from 4.7.1 to 5.0.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228775
-base-commit: f518d3b6cf8abe757f4566d1dd47cb1ee22a2efd
+ pkgs/tools/misc/archi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/archi/default.nix b/pkgs/tools/misc/archi/default.nix
+index c9a647d000a0..272a1b178f98 100644
+--- a/pkgs/tools/misc/archi/default.nix
++++ b/pkgs/tools/misc/archi/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "Archi";
+-  version = "4.7.1";
++  version = "5.0.2";
+ 
+   src =
+     if stdenv.hostPlatform.system == "x86_64-linux" then
+       fetchurl {
+-        url = "https://www.archimatetool.com/downloads/archi/Archi-Linux64-${version}.tgz";
+-        sha256 = "0sd57cfnh5q2p17sd86c8wgmqyipg29rz6iaa5brq8mwn8ps2fdw";
++        url = "https://www.archimatetool.com/downloads/archi.php?/5.0.2/Archi-Linux64-${version}.tgz";
++        sha256 = "de86a688d5c94ec8ec1e77b5ed045845546cc4b6ae25fa39aa8424cdfa3bb586";
+       }
+     else if stdenv.hostPlatform.system == "x86_64-darwin" then
+       fetchzip {
