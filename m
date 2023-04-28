@@ -1,16 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbeaver: 22.2.2 -> 22.3.3
-Date: Thu, 27 Apr 2023 11:28:57 +0000
-Message-ID: <213199.c1525527864@nixpkgs.nixlore.dev>
-In-Reply-To: <213199@nixpkgs.nixlore.dev>
-References: <213199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make-derivation.nix: allow equality-test of meta-check-failing derivations
+Date: Fri, 28 Apr 2023 11:55:13 +0000
+Message-ID: <213096.c1527455149@nixpkgs.nixlore.dev>
+In-Reply-To: <213096@nixpkgs.nixlore.dev>
+References: <213096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213199#issuecomment-1525527864
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213096#issuecomment-1527455149
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-new versions are out : 23.X . 
-Leaving this here just in case someone is interested https://github.com/NixOS/nixpkgs/issues/228507
+@amjoseph-nixpkgs are you still planning on looking at this? Just hit a case where it would be useful (`lib.meta.availableOn stdenv.hostPlatform pkgsStatic.stdenv.cc.libc`).
