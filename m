@@ -1,47 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiomisc: 17.0.8 -> 17.1.4
-Date: Fri, 28 Apr 2023 06:30:31 +0000
-Message-ID: <228610.c1527056963@nixpkgs.nixlore.dev>
-In-Reply-To: <228610@nixpkgs.nixlore.dev>
-References: <228610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-apimanagement: 3.0.0 -> 4.0.0
+Date: Fri, 28 Apr 2023 06:30:44 +0000
+Message-ID: <228642.r1405305085@nixpkgs.nixlore.dev>
+In-Reply-To: <228642@nixpkgs.nixlore.dev>
+References: <228642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228610#issuecomment-1527056963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228642#pullrequestreview-1405305085
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228610` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  29 packages built:
+Change looks good to me.
 
-- home-assistant-component-tests.bmw_connected_drive
-- python310Packages.aio-pika
-- python310Packages.aio-pika.dist
-- python310Packages.aiofile
-- python310Packages.aiofile.dist
-- python310Packages.aiomisc
-- python310Packages.aiomisc-pytest
-- python310Packages.aiomisc-pytest.dist
-- python310Packages.aiomisc.dist
-- python310Packages.aiormq
-- python310Packages.aiormq.dist
-- python310Packages.bimmer-connected
-- python310Packages.bimmer-connected.dist
-- python310Packages.caio
-- python310Packages.caio.dist
-- python311Packages.aio-pika
-- python311Packages.aio-pika.dist
-- python311Packages.aiofile
-- python311Packages.aiofile.dist
-- python311Packages.aiomisc
-- python311Packages.aiomisc-pytest
-- python311Packages.aiomisc-pytest.dist
-- python311Packages.aiomisc.dist
-- python311Packages.aiormq
-- python311Packages.aiormq.dist
-- python311Packages.bimmer-connected
-- python311Packages.bimmer-connected.dist
-- python311Packages.caio
-- python311Packages.caio.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
