@@ -1,33 +1,42 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.accelerate: unbreak
-Date: Fri, 28 Apr 2023 15:42:04 +0000
-Message-ID: <228748.patch.c7383a8e78e1@nixpkgs.nixlore.dev>
-In-Reply-To: <228748@nixpkgs.nixlore.dev>
-References: <228748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghcjs: fix build
+Date: Fri, 28 Apr 2023 15:46:52 +0000
+Message-ID: <228749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228748/commits/c7383a8e78e163acb7b0d170b2ec195f60cc05dc
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228749
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable known failing test on torch>=2.0
----
- pkgs/development/python-modules/accelerate/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Fixes https://github.com/NixOS/nixpkgs/issues/208812
 
-diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
-index be841e9bb4d5..3edf016c9fa1 100644
---- a/pkgs/development/python-modules/accelerate/default.nix
-+++ b/pkgs/development/python-modules/accelerate/default.nix
-@@ -53,6 +53,9 @@ buildPythonPackage rec {
-     # try to download data:
-     "FeatureExamplesTests"
-     "test_infer_auto_device_map_on_t0pp"
-+    # known failure with Torch>2.0; see https://github.com/huggingface/accelerate/pull/1339:
-+    # (remove for next release)
-+    "test_gradient_sync_cpu_multi"
-   ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
-     # usual aarch64-linux RuntimeError: DataLoader worker (pid(s) <...>) exited unexpectedly
-     "CheckpointTest"
+Apply a patch from upstream `ghcjs/ghcjs/ghc-8.10` (not yet present in the obsidiansystems fork we follow) to fix a build failure caused by an emscripten update.
+
+As the patch itself modifies patches that are used during configuration (by `makePackages.sh`), it must be applied in the configured source derivation.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228749
+base-commit: 1f3c4bf6b40ef3a6fd8f6afe19bc5c7ef0db0b62
