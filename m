@@ -1,38 +1,77 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jprofiler: {11.1.4, 13.0.2} -> 13.0.6
-Date: Fri, 28 Apr 2023 19:26:28 +0000
-Message-ID: <228778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jprofiler: darwin: 11.1.4 -> 13.0.2
+Date: Fri, 28 Apr 2023 19:26:29 +0000
+Message-ID: <228778.patch.ab4d4f6fd55a@nixpkgs.nixlore.dev>
+In-Reply-To: <228778@nixpkgs.nixlore.dev>
+References: <228778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228778/commits/ab4d4f6fd55a2d17f3bd125ed08de2564525ea2d
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228778
-base-commit: f518d3b6cf8abe757f4566d1dd47cb1ee22a2efd
+ .../tools/java/jprofiler/default.nix          | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/java/jprofiler/default.nix b/pkgs/development/tools/java/jprofiler/default.nix
+index e6f0232fe681..f4c5df10386e 100644
+--- a/pkgs/development/tools/java/jprofiler/default.nix
++++ b/pkgs/development/tools/java/jprofiler/default.nix
+@@ -4,7 +4,7 @@
+ , makeWrapper
+ , makeDesktopItem
+ , copyDesktopItems
+-, undmg
++, _7zz
+ , jdk
+ }:
+ 
+@@ -12,9 +12,7 @@ let
+   inherit (stdenv.hostPlatform) system;
+   pname = "jprofiler";
+ 
+-  # 11.1.4 is the last version which can be unpacked by undmg
+-  # See: https://github.com/matthewbauer/undmg/issues/9
+-  version = if stdenv.isLinux then "13.0.2" else "11.1.4";
++  version = "13.0.2";
+   nameApp = "JProfiler";
+ 
+   meta = with lib; {
+@@ -33,7 +31,7 @@ let
+     sha256 = "sha256-x9I7l2ctquCqUymtlQpFXE6+u0Yg773qE6MvAxvCaEE=";
+   } else fetchurl {
+     url = "https://download-gcdn.ej-technologies.com/jprofiler/jprofiler_macos_${lib.replaceStrings ["."] ["_"]  version}.dmg";
+-    sha256 = "sha256-WDMGrDsMdY1//WMHgr+/YKSxHWt6A1dD1Pd/MuDOaz8=";
++    sha256 = "sha256-CpuFmvszMZA1+1A51swWA3maK8I8RQEYo8Z3A/CQSlA=";
+   };
+ 
+   srcIcon = fetchurl {
+@@ -80,15 +78,20 @@ let
+   darwin = stdenv.mkDerivation {
+     inherit pname version src;
+ 
+-    # Archive extraction via undmg fails for this particular version.
+-    nativeBuildInputs = [ makeWrapper undmg ];
++    nativeBuildInputs = [ makeWrapper _7zz ];
+ 
+-    sourceRoot = "${nameApp}.app";
++    unpackPhase = ''
++      runHook preUnpack
++      7zz x $src -x!JProfiler/\[\]
++      runHook postUnpack
++    '';
++
++    sourceRoot = "${nameApp}";
+ 
+     installPhase = ''
+       runHook preInstall
+-      mkdir -p $out/{Applications/${nameApp}.app,bin}
+-      cp -R . $out/Applications/${nameApp}.app
++      mkdir -p $out/{Applications,bin}
++      cp -R ${nameApp}.app $out/Applications/
+       makeWrapper $out/Applications/${nameApp}.app/Contents/MacOS/JavaApplicationStub $out/bin/${pname}
+       runHook postInstall
+     '';
