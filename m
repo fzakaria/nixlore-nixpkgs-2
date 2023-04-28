@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "catap" <catap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.3.202 -> 2.3.205
-Date: Fri, 28 Apr 2023 21:06:38 +0000
-Message-ID: <228794.c1528096006@nixpkgs.nixlore.dev>
-In-Reply-To: <228794@nixpkgs.nixlore.dev>
-References: <228794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jprofiler: {11.1.4, 13.0.2} -> 13.0.6
+Date: Fri, 28 Apr 2023 21:11:05 +0000
+Message-ID: <228778.c1528100057@nixpkgs.nixlore.dev>
+In-Reply-To: <228778@nixpkgs.nixlore.dev>
+References: <228778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228794#issuecomment-1528096006
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228778#issuecomment-1528100057
+X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228794` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- checkov
-- checkov.dist
+Thanks for fixing it!
