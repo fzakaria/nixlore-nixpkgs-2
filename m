@@ -1,28 +1,48 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "andrewcrook" <andrewcrook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/strings: __toString attrs considered strings
-Date: Fri, 21 Apr 2023 16:48:37 +0000
-Message-ID: <136063.c1518091872@nixpkgs.nixlore.dev>
-In-Reply-To: <136063@nixpkgs.nixlore.dev>
-References: <136063@nixpkgs.nixlore.dev>
+Subject: Re: warning: name collision in input Nix expressions, skipping '/Users/wu/.nix-defexpr/channels_root/nixpkgs'
+Date: Fri, 28 Apr 2023 10:48:08 +0000
+Message-ID: <136136.c1527376543@nixpkgs.nixlore.dev>
+In-Reply-To: <136136@nixpkgs.nixlore.dev>
+References: <136136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136063#issuecomment-1518091872
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136136#issuecomment-1527376543
+X-GitHub-Login: andrewcrook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `isCoercibleToString` [now split up as `isConvertibleWithToString` and `isStringLike`](https://github.com/NixOS/nixpkgs/pull/208168), the difference between builtin strings and stringlikes becomes a bit more clear. However, I'd still argue that `lib.isString` may be a more appropriate name for `isStringLike`:
+I have been getting the same.
+I removed the the channel from root _which fixed the issue_
+symbolic links I get
+```
+lrwxr-xr-x    1 andrew  staff    46 27 Apr 19:04 channels -> /nix/var/nix/profiles/per-user/andrew/channels
+lrwxr-xr-x    1 andrew  staff    44 25 Apr 20:02 channels_root -> /nix/var/nix/profiles/per-user/root/channels
+```
+```
+> nix-shell -p nix-info --run "nix-info -m" 
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.4.0, macOS 13.3.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(andrew): `"darwin, home-manager-22.11.tar.gz, nixpkgs-22.11-darwin"`
+ - channels(root): `""`
+ - nixpkgs: `/Users/andrew/.nix-defexpr/channels/nixpkgs`
+```
+> Isn't the issue that both channels and channels_root point to the same file?
 
-- if `lib.isFunction` acknowledges functionlikes, why not have `lib.isString` allow stringlikes? `builtins.isString` exists for when the distinction matters
-  (this is mostly just for design consistency)
-- otherwise, one might argue overloading the meaning of `isString` is the wrong approach - which implies `lib.isFunction` should be `isFunctionLike`, but we may just not want to consider that change for backcompat/precedence reasons
+I don't know why there is a name collision.
+But I would have thought there would be a situation users could have their own subscribed channels the same or have different or perhaps I have missed something?
 
-If this is too drastic of a change, what if we only changed option `types.str` (and related string types) to use `check = isStringLike`? This is one of the biggest users of `builtins.isString` that would benefit from allowing stringlikes.
+yet again, flakes (which I use) are pure so `<nixpkgs> <darwin> <home-manager>` shouldn’t work from what I understand hence why you define them in each flake. correct?
 
-One potential pitfall to consider here is that coercion and `toString` behave differently for paths (which `isStringLike`):  so a path in place of a str/string might lead to surprising behaviour - the path would resolve to a store path unless one explicitly uses `toString`. This is already how one has to treat paths when using `"${./abc}"` though, so maybe that makes it less surprising. Though it could be argued that `x ? __toString || x ? outPath` is actually a more "pure" stringlike type, because it behaves in a way that is (more) indistinguishable from a builtin string.
-(as stated previously in the PR, `toString x == "${x}"` only applies to attrset stringlikes, and not paths)
+I think my system should have everything under ` channels(root)`
 
-<hr/>
-
-cc @roberth @ncfavier for opinions
+yet` /var/root/.nix-channels` still contains
+```
+https://github.com/LnL7/nix-darwin/archive/master.tar.gz darwin
+https://github.com/nix-community/home-manager/archive/release-22.11.tar.gz home-manager
+https://nixos.org/channels/nixpkgs-22.11-darwin nixpkgs
+```
+confusing
