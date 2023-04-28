@@ -1,24 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkl: {2019.3, 2023.0.0} -> 2023.1.0
-Date: Fri, 28 Apr 2023 21:25:32 +0000
-Message-ID: <228777.c1528111676@nixpkgs.nixlore.dev>
-In-Reply-To: <228777@nixpkgs.nixlore.dev>
-References: <228777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burp: build with openssl_legacy
+Date: Fri, 28 Apr 2023 21:27:06 +0000
+Message-ID: <228787.r1406621884@nixpkgs.nixlore.dev>
+In-Reply-To: <228787@nixpkgs.nixlore.dev>
+References: <228787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228777#issuecomment-1528111676
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228787#pullrequestreview-1406621884
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228777` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  6 packages built:
+please add a comment about why it's necessary and when it can be unpinned
 
-- febio
-- mkl
-- python310Packages.mkl-service
-- python310Packages.mkl-service.dist
-- python311Packages.mkl-service
-- python311Packages.mkl-service.dist
+https://github.com/NixOS/nixpkgs/issues/210452
