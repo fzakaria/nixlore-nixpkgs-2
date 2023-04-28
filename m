@@ -1,55 +1,42 @@
-From: "GrabbenD" <GrabbenD@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [AMDGPU/Mesa] Wrong primary adapter with dual GPU setup?
-Date: Fri, 28 Apr 2023 22:33:48 +0000
-Message-ID: <228586.c1528160997@nixpkgs.nixlore.dev>
-In-Reply-To: <228586@nixpkgs.nixlore.dev>
-References: <228586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/netboot: use initialRamdisk and prepend the nix store squashfs
+Date: Fri, 28 Apr 2023 22:35:05 +0000
+Message-ID: <228810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228586#issuecomment-1528160997
-X-GitHub-Login: GrabbenD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228810
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GrabbenD I've updated Hyprland's Nixpkgs input, it should work again.
+###### Description of changes
 
-Thanks!
-I was going to migrate to Flakes soon anyway but turns out I had to try it sooner than anticipated and your workaround worked as intended! Leaving this here in case someone needs it in the future:
+Previously, we had `netbootRamdisk` pointing to the "final ramdisk", but that's somewhat wrong, we have no way to say "this is the good ramdisk to use for boot" purpose across nixpkgs.
 
-```nix
-# /etc/nixos/flake.nix
-{
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
-      inputs.nixpkgs.follows = "nixpkgs"; # MESA/OpenGL HW workaround
-    };
-  };
+Therefore, we just deprecate it, prepend to the existing netboot, making us more compatible with systemd stage 1 for example.
 
-  outputs = { self, nixpkgs, hyprland, ...}: {
-    nixosConfigurations.unix = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      modules = [
-        ./configuration.nix
+###### Things done
 
-        hyprland.nixosModules.default
-        {
-          programs.hyprland = {
-            enable = true;
-            xwayland = {
-              enable = true;
-              hidpi = false;
-            };
-          };
-        }
-      ];
-    };
-  };
-}
-```
-(I couldn't find a simple way of doing it in Legacy Nix).
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Also for reference, before successfully working around the issue with Flakes, I unplugged my second GPU which made my main GPU the primary display adapter but this didn't solve the issue.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228810
+base-commit: 0b34cc803f6b17282d728eea059fbe2a10a8f8fa
