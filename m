@@ -1,40 +1,94 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [staging] gnugrep: 3.7 -> 3.11
-Date: Fri, 28 Apr 2023 10:23:12 +0000
-Message-ID: <228714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gnugrep: 3.7 -> 3.11
+Date: Fri, 28 Apr 2023 10:23:13 +0000
+Message-ID: <228714.patch.95152ad7a0fc@nixpkgs.nixlore.dev>
+In-Reply-To: <228714@nixpkgs.nixlore.dev>
+References: <228714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228714/commits/95152ad7a0fccb923941956ffb8cd89c583142e5
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also replace myself as a maintainer
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228714
-base-commit: b94e59925e3bc464abc2565214641e7b33da64b2
+ pkgs/tools/text/gnugrep/default.nix           |  9 ++----
+ .../text/gnugrep/sigsegv-loongarch.patch      | 31 -------------------
+ 2 files changed, 3 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/tools/text/gnugrep/sigsegv-loongarch.patch
+
+diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+index fc285bb4c4de..09c6dfc00c71 100644
+--- a/pkgs/tools/text/gnugrep/default.nix
++++ b/pkgs/tools/text/gnugrep/default.nix
+@@ -5,7 +5,7 @@
+ # cgit) that are needed here should be included directly in Nixpkgs as
+ # files.
+ 
+-let version = "3.7"; in
++let version = "3.11"; in
+ 
+ stdenv.mkDerivation {
+   pname = "gnugrep";
+@@ -13,12 +13,9 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://gnu/grep/grep-${version}.tar.xz";
+-    sha256 = "0g42svbc1nq5bamxfj6x7320wli4dlj86padk0hwgbk04hqxl42w";
++    hash = "sha256-HbKu3eidDepCsW2VKPiUyNFdrk4ZC1muzHj1qVEnbqs=";
+   };
+ 
+-  # https://git.savannah.gnu.org/cgit/gnulib.git/commit/?id=b50c6442e43d79471a31a2a202d3e50c0557446f
+-  patches = lib.optional stdenv.hostPlatform.isLoongArch64 ./sigsegv-loongarch.patch;
+-
+   # Perl is needed for testing
+   nativeBuildInputs = [ perl ] ++ lib.optional stdenv.hostPlatform.isLoongArch64 autoreconfHook;
+   outputs = [ "out" "info" ]; # the man pages are rather small
+@@ -62,7 +59,7 @@ stdenv.mkDerivation {
+     license = licenses.gpl3Plus;
+ 
+     maintainers = [
+-      maintainers.eelco
++      maintainers.das_j
+       maintainers.m00wl
+     ];
+     platforms = platforms.all;
+diff --git a/pkgs/tools/text/gnugrep/sigsegv-loongarch.patch b/pkgs/tools/text/gnugrep/sigsegv-loongarch.patch
+deleted file mode 100644
+index 19bb2c1d70ca..000000000000
+--- a/pkgs/tools/text/gnugrep/sigsegv-loongarch.patch
++++ /dev/null
+@@ -1,31 +0,0 @@
+-From b50c6442e43d79471a31a2a202d3e50c0557446f Mon Sep 17 00:00:00 2001
+-From: Sun Haiyong <youbest@sina.com>
+-Date: Sat, 4 Sep 2021 15:06:43 +0200
+-Subject: sigsegv: Improve cross-compilation support for LoongArch CPU.
+-
+-* m4/stack-direction.m4 (SV_STACK_DIRECTION): Assume the stack grows
+-down on LoongArch.
+----
+- m4/stack-direction.m4 | 3 ++-
+- 1 file changed, 2 insertions(+), 1 deletion(-)
+-
+-diff --git a/m4/stack-direction.m4 b/m4/stack-direction.m4
+-index 9328725..e682be9 100644
+---- a/m4/stack-direction.m4
+-+++ b/m4/stack-direction.m4
+-@@ -1,4 +1,4 @@
+--# stack-direction.m4 serial 7
+-+# stack-direction.m4 serial 8
+- dnl Copyright (C) 2002-2021 Free Software Foundation, Inc.
+- dnl This file is free software, distributed under the terms of the GNU
+- dnl General Public License.  As a special exception to the GNU General
+-@@ -32,6 +32,7 @@ AC_DEFUN([SV_STACK_DIRECTION],
+-       i?86 | x86_64 | \
+-       i860 | \
+-       ia64 | \
+-+      loongarch* | \
+-       m32r | \
+-       m68* | \
+-       m88k | \
+--- 
+-cgit v1.1
