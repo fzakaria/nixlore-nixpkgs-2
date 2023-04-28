@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: tracker-miners 3.5.1
-Date: Fri, 28 Apr 2023 14:31:25 +0000
-Message-ID: <228639.c1527659735@nixpkgs.nixlore.dev>
-In-Reply-To: <228639@nixpkgs.nixlore.dev>
-References: <228639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.statuscol-nvim: init at 2023-04-23
+Date: Fri, 28 Apr 2023 14:31:43 +0000
+Message-ID: <228723.r1406075322@nixpkgs.nixlore.dev>
+In-Reply-To: <228723@nixpkgs.nixlore.dev>
+References: <228723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228639#issuecomment-1527659735
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228723#pullrequestreview-1406075322
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you try running the modified `test.c` in build sandbox to find out why specifically it fails for you?
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
