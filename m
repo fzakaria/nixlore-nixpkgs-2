@@ -1,40 +1,45 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perlPackages.CPANAudit: init at 20230309.004
-Date: Fri, 28 Apr 2023 11:30:02 +0000
-Message-ID: <228720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.CPANAudit: init at 20230309.004
+Date: Fri, 28 Apr 2023 11:30:03 +0000
+Message-ID: <228720.patch.4a33cdf644e5@nixpkgs.nixlore.dev>
+In-Reply-To: <228720@nixpkgs.nixlore.dev>
+References: <228720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228720/commits/4a33cdf644e5deff70008927ff939694e0bb11dc
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds the CPAN::Audit module from CPAN, and Module::Extract::VERSION dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228720
-base-commit: 3b2220d44874e8802e4228ab25c74e20d9441072
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 64ec8c6f4671..3822cda125df 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -4486,6 +4486,22 @@ with self; {
+     };
+   };
+ 
++  CPANAudit = buildPerlPackage {
++    pname = "CPAN-Audit";
++    version = "20230309.004";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/B/BD/BDFOY/CPAN-Audit-20230309.004.tar.gz";
++      hash = "sha256-RzrvktoYTMY1SqiG8QvwRnjvovHpmxZ/o+nvXOGmS14=";
++    };
++    buildInputs = [ CaptureTiny YAMLTiny ];
++    propagatedBuildInputs = [ CPANDistnameInfo IOInteractive JSON ModuleCPANfile ModuleExtractVERSION PerlIOgzip Mojolicious ];
++    meta = {
++      homepage = "https://github.com/briandfoy/cpan-audit";
++      description = "Audit CPAN distributions for known vulnerabilities";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   CPANMini = buildPerlPackage {
+     pname = "CPAN-Mini";
+     version = "1.111016";
