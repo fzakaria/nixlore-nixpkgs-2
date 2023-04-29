@@ -1,17 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httplib: build with cmake + openssl
-Date: Sat, 29 Apr 2023 09:02:44 +0000
-Message-ID: <228869.r1406907139@nixpkgs.nixlore.dev>
-In-Reply-To: <228869@nixpkgs.nixlore.dev>
-References: <228869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 1.19.1-0 -> 1.19.2-0
+Date: Sat, 29 Apr 2023 09:03:30 +0000
+Message-ID: <228823.merged.1682759010@nixpkgs.nixlore.dev>
+In-Reply-To: <228823@nixpkgs.nixlore.dev>
+References: <228823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228869#pullrequestreview-1406907139
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228823
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>
+Merged into master as 1ffe2a055d8c0fc57639ce806bf8182548e65d0b.
