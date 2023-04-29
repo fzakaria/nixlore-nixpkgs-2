@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: playwright test
-Date: Thu, 27 Apr 2023 19:31:57 +0000
-Message-ID: <217693.c1526254043@nixpkgs.nixlore.dev>
-In-Reply-To: <217693@nixpkgs.nixlore.dev>
-References: <217693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] sage: 9.8 -> 10.0
+Date: Sat, 29 Apr 2023 23:46:00 +0000
+Message-ID: <218014.rc1181141753@nixpkgs.nixlore.dev>
+In-Reply-To: <218014.patch.0edaaae3ffd1@nixpkgs.nixlore.dev>
+References: <218014@nixpkgs.nixlore.dev> <218014.patch.0edaaae3ffd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217693#issuecomment-1526254043
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218014#discussion_r1181141753
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/science/math/sage/sagelib.nix b/pkgs/applications/science/math/sage/sagelib.nix
+> @@ -87,83 +94,93 @@ buildPythonPackage rec {
+> [...]
+>  
+>    propagatedBuildInputs = [
+> -    cypari2
+> -    jinja2
+> -    numpy
+> -    pkgconfig
+> -    boost
+> +    # native dependencies
 
-https://discourse.nixos.org/t/running-playwright-tests/25655/4
+This has nothing to do with cross compilation, right? If so maybe propagatedNativeBuildInputs is a better fit?
