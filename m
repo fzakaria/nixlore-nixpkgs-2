@@ -1,15 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ukmm: init at 0.7.1
-Date: Sat, 29 Apr 2023 20:30:48 +0000
-Message-ID: <226992.merged.1682800248@nixpkgs.nixlore.dev>
-In-Reply-To: <226992@nixpkgs.nixlore.dev>
-References: <226992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zotero-dev: init at 7.0.0
+Date: Sat, 29 Apr 2023 21:38:28 +0000
+Message-ID: <227053.c1528878447@nixpkgs.nixlore.dev>
+In-Reply-To: <227053@nixpkgs.nixlore.dev>
+References: <227053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226992
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227053#issuecomment-1528878447
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b24c887654bdc9a15c4c2497d45a70dae169844f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2156
