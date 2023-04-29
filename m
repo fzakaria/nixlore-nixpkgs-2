@@ -1,23 +1,17 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-rbw: add previously implicit dependency to rbw
-Date: Sat, 29 Apr 2023 10:15:30 +0000
-Message-ID: <228877.rc1181036280@nixpkgs.nixlore.dev>
-In-Reply-To: <228877.rc1181035687@nixpkgs.nixlore.dev>
-References: <228877@nixpkgs.nixlore.dev> <228877.rc1181035687@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dwl
+Date: Sat, 29 Apr 2023 10:15:32 +0000
+Message-ID: <228706.c1528748302@nixpkgs.nixlore.dev>
+In-Reply-To: <228706@nixpkgs.nixlore.dev>
+References: <228706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228877#discussion_r1181036280
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228706#issuecomment-1528748302
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rofi-rbw/default.nix b/pkgs/applications/misc/rofi-rbw/default.nix
-> @@ -21,6 +21,10 @@ buildPythonApplication rec {
->  
->    pythonImportsCheck = [ "rofi_rbw" ];
->  
-> +  preFixup = ''
-> +    makeWrapperArs+=(--prefix PATH : ${lib.makeBinPath [ rbw ]})
+@antoniocorbi sorry I did re read your post, it seems like you are having issues with dwl package from nixpkgs but not dwl you have built yourself.
 
-Argh! I did test this, but have rbw in my PATH now, so I didn't notice. Sorry for that.
+Can you provide a build configuration to try to reproduce the issue ? and perhaps hardware involved etc
