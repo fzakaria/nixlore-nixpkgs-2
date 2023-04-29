@@ -1,39 +1,60 @@
-From: "Zaechus" <Zaechus@users.noreply.github.com>
+From: "Zaechus" <zaechus@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rbdoom-3-bfg: 1.4.0 -> 1.5.0
-Date: Sat, 29 Apr 2023 17:07:12 +0000
-Message-ID: <228952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rbdoom-3-bfg: 1.4.0 -> 1.5.0
+Date: Sat, 29 Apr 2023 17:07:13 +0000
+Message-ID: <228952.patch.c5eb25a2bbc7@nixpkgs.nixlore.dev>
+In-Reply-To: <228952@nixpkgs.nixlore.dev>
+References: <228952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228952/commits/c5eb25a2bbc76136881d34c9df4d92c7af384c92
 X-GitHub-Login: Zaechus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Updated to [RBDOOM-3-BFG 1.5.0](https://github.com/RobertBeckebans/RBDOOM-3-BFG/releases/tag/v1.5.0).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228952
-base-commit: 8670e496ffd093b60e74e7fa53526aa5920d09eb
+ pkgs/games/rbdoom-3-bfg/default.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/games/rbdoom-3-bfg/default.nix b/pkgs/games/rbdoom-3-bfg/default.nix
+index 99264a19e3c3..6fcfb84a689d 100644
+--- a/pkgs/games/rbdoom-3-bfg/default.nix
++++ b/pkgs/games/rbdoom-3-bfg/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , directx-shader-compiler
+ , libGLU
+@@ -17,23 +16,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rbdoom-3-bfg";
+-  version = "1.4.0";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "RobertBeckebans";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-r/dvTirgFXdBJ+Gjl6zpHoGCTPoo0tRmOCV9oCdnltI=";
++    hash = "sha256-jO1+Evk17JUjvYl6QOVAn+pWwr/G8gWMae5CwMhgYZI=";
+     fetchSubmodules = true;
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "remove-jpeg_internals-define.patch";
+-      url = "https://github.com/RobertBeckebans/RBDOOM-3-BFG/commit/de6ab9d31ffcd6eba26df69f8c77da38a0ab4722.diff";
+-      hash = "sha256-3XbWmQtY/8a90IqDtN5TNT5EOa+i5mFOH+H9tuZqTmU=";
+-    })
+-  ];
++  postPatch = ''
++    substituteInPlace neo/extern/nvrhi/tools/shaderCompiler/CMakeLists.txt \
++      --replace "AppleClang" "Clang"
++  '';
+ 
+   nativeBuildInputs = [
+     cmake
