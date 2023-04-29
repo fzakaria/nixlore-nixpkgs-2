@@ -1,42 +1,143 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dart-sass-embedded: build from source
-Date: Sat, 29 Apr 2023 14:24:38 +0000
-Message-ID: <228931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dart-sass-embedded: build from source
+Date: Sat, 29 Apr 2023 14:24:39 +0000
+Message-ID: <228931.patch.e12199b8a017@nixpkgs.nixlore.dev>
+In-Reply-To: <228931@nixpkgs.nixlore.dev>
+References: <228931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228931/commits/e12199b8a017c0b03a5f6d23418bbf9f3ef4bbbe
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I managed to figure out how to get this building from source!!
-
-I feel like this could be generalized into a dart builder, but I'm not sure how much of this would apply to all dart packages, so just kept everything in manually defined phases for this package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228931
-base-commit: e7f0c8e63b47151a04649646cb24fa6d4a21b280
+ pkgs/misc/dart-sass-embedded/default.nix    | 89 +++++++++++++--------
+ pkgs/servers/web-apps/discourse/default.nix |  2 +-
+ 2 files changed, 58 insertions(+), 33 deletions(-)
+
+diff --git a/pkgs/misc/dart-sass-embedded/default.nix b/pkgs/misc/dart-sass-embedded/default.nix
+index 18ba6f9472cb..c190dfaa5079 100644
+--- a/pkgs/misc/dart-sass-embedded/default.nix
++++ b/pkgs/misc/dart-sass-embedded/default.nix
+@@ -1,49 +1,74 @@
+ { lib
+ , stdenvNoCC
+-, fetchurl
+-, autoPatchelfHook
++, fetchFromGitHub
++, dart
++, buf
++, callPackage
++, runtimeShell
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++let
++  embedded-protocol = fetchFromGitHub {
++    owner = "sass";
++    repo = "embedded-protocol";
++    rev = "refs/tags/1.2.0";
++    hash = "sha256-OHOWotI+cXjDhEYUNXa36FpMEW7hSIu8gVX3gVRvw2Y=";
++  };
++
++  libExt = stdenvNoCC.hostPlatform.extensions.sharedLibrary;
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "dart-sass-embedded";
+   version = "1.62.1";
+ 
+-  dontConfigure = true;
+-  dontBuild = true;
+-
+-  nativeBuildInputs = lib.optional stdenvNoCC.hostPlatform.isLinux autoPatchelfHook;
+-
+-  src = let base = "https://github.com/sass/dart-sass-embedded/releases/download/${version}/sass_embedded-${version}"; in
+-    fetchurl {
+-      "x86_64-linux" = {
+-        url = "${base}-linux-x64.tar.gz";
+-        hash = "sha256-NXTadacyKlOQNGSLj/hP8syhYuuSTXK2Y9cYzTk28HU=";
+-      };
+-      "aarch64-linux" = {
+-        url = "${base}-linux-arm64.tar.gz";
+-        hash = "sha256-DX29U1AjmqVhKFgzP+71vsdoMjQ13IS93PZ1JLOA7bA=";
+-      };
+-      "x86_64-darwin" = {
+-        url = "${base}-macos-x64.tar.gz";
+-        hash = "sha256-0oyb9YBKoPNaWFLbIUZOJc5yK11uDYyAKKW4urkmRJQ=";
+-      };
+-      "aarch64-darwin" = {
+-        url = "${base}-macos-arm64.tar.gz";
+-        hash = "sha256-dkBcdVbxolK8xXYaOHot0s9FxGmfhMNAEoZqo+2LRfk=";
+-      };
+-    }."${stdenvNoCC.hostPlatform.system}" or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
++  src = fetchFromGitHub {
++    owner = "sass";
++    repo = "dart-sass-embedded";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-GpSus5/QItbzCrOImMvrO6DTAQeODABRNiSYHJlLlIA=";
++  };
++
++  nativeBuildInputs = [
++    buf
++    dart
++    (callPackage ../../build-support/dart/fetch-dart-deps { } {
++      buildDrvArgs = finalAttrs;
++      vendorHash = "sha256-aEBE+z8M5ivMR9zL7kleBJ8c9T+4PGXoec56iwHVT+c=";
++    })
++  ];
++
++  strictDeps = true;
++
++  configurePhase = ''
++    runHook preConfigure
++    dart pub get --offline
++    mkdir build
++    ln -s ${embedded-protocol} build/embedded-protocol
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++    UPDATE_SASS_PROTOCOL=false HOME="$TMPDIR" dart run grinder protobuf
++    dart run grinder pkg-compile-native
++    runHook postBuild
++  '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp -r * $out
+-    ln -s $out/dart-sass-embedded $out/bin/dart-sass-embedded
++    runHook preInstall
++    mkdir -p "$out/lib" "$out/bin"
++    cp build/dart-sass-embedded.native "$out/lib/dart-sass-embedded${libExt}"
++    echo '#!${runtimeShell}' > "$out/bin/dart-sass-embedded"
++    echo "exec ${dart}/bin/dartaotruntime $out/lib/dart-sass-embedded${libExt} \"\$@\"" >> "$out/bin/dart-sass-embedded"
++    chmod +x "$out/bin/dart-sass-embedded"
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+     description = "A wrapper for Dart Sass that implements the compiler side of the Embedded Sass protocol";
+     homepage = "https://github.com/sass/dart-sass-embedded";
+-    changelog = "https://github.com/sass/dart-sass-embedded/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/sass/dart-sass-embedded/blob/${finalAttrs.version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ shyim ];
+   };
+-}
++})
+diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+index 05a961e59270..b07425860bf5 100644
+--- a/pkgs/servers/web-apps/discourse/default.nix
++++ b/pkgs/servers/web-apps/discourse/default.nix
+@@ -198,7 +198,7 @@ let
+               ./rubyEnv/sass-embedded-static.patch
+             ];
+             postPatch = ''
+-              export SASS_EMBEDDED=${dart-sass-embedded}
++              export SASS_EMBEDDED=${dart-sass-embedded}/bin
+             '';
+           };
+         };
