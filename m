@@ -1,61 +1,37 @@
-From: "Shlok Datye" <shlok@quant.is>
+From: "Ellie Hermaszewska" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/47] haskellPackages.streamly-archive: improve unbreak
-Date: Sat, 29 Apr 2023 18:49:43 +0000
-Message-ID: <228965.patch.28419a442d5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/47] haskellPackages.fourmolu_0_12_0_0: unbreak
+Date: Sat, 29 Apr 2023 18:49:44 +0000
+Message-ID: <228965.patch.22b7fb734ab8@nixpkgs.nixlore.dev>
 In-Reply-To: <228965@nixpkgs.nixlore.dev>
 References: <228965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228965/commits/28419a442d5ea6f112eb2e530dac6bafbff0d1b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228965/commits/22b7fb734ab8314ad6d31e810b837b12fe936dbb
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Builds for ghc 9.2 and 9.4
 ---
- .../haskell-modules/configuration-common.nix         |  8 ++++++++
- .../haskell-modules/configuration-nix.nix            | 12 ++----------
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ .../development/haskell-modules/configuration-common.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e8f9742fb3a5..d9b57dca4846 100644
+index e8f9742fb3a5..a1ce4d7c5ee1 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -409,6 +409,14 @@ self: super: {
-   # 2022-02-14: Strict upper bound: https://github.com/psibi/streamly-bytestring/issues/30
-   streamly-bytestring = dontCheck (doJailbreak super.streamly-bytestring);
+@@ -2636,4 +2636,13 @@ self: super: {
  
-+  # The package requires streamly == 0.9.*.
-+  # (We can remove this once the assert starts failing.)
-+  streamly-archive = super.streamly-archive.override {
-+    streamly =
-+      assert (builtins.compareVersions pkgs.haskellPackages.streamly.version "0.9.0" < 0);
-+        pkgs.haskellPackages.streamly_0_9_0;
-+  };
+   # libfuse3 fails to mount fuse file systems within the build environment
+   libfuse3 = dontCheck super.libfuse3;
 +
-   # The package requires streamly == 0.9.*.
-   # (We can remove this once the assert starts failing.)
-   streamly-lmdb = super.streamly-lmdb.override {
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 4cf519d3f5ff..ebb5bd072e89 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -903,16 +903,8 @@ self: super: builtins.intersectAttrs super {
-     })
-     (self.generateOptparseApplicativeCompletions [ "pnbackup" ] super.pinboard-notes-backup);
- 
--  streamly-archive = super.streamly-archive.override {
--    # The package requires streamly == 0.9.*.
--    # (We can remove this once the assert starts failing.)
--    streamly =
--      assert (builtins.compareVersions pkgs.haskellPackages.streamly.version "0.9.0" < 0);
--        pkgs.haskellPackages.streamly_0_9_0;
--
--    # Pass the correct libarchive into the package.
--    archive = pkgs.libarchive;
--  };
-+  # Pass the correct libarchive into the package.
-+  streamly-archive = super.streamly-archive.override { archive = pkgs.libarchive; };
- 
-   # Pass the correct lmdb into the package.
-   streamly-lmdb = super.streamly-lmdb.override { lmdb = pkgs.lmdb; };
++  # Tests fail due to the newly-build fourmolu not being in PATH
++  # https://github.com/fourmolu/fourmolu/issues/231
++  fourmolu_0_12_0_0 = dontCheck (super.fourmolu_0_12_0_0.overrideScope (lself: lsuper: {
++    Cabal-syntax = lself.Cabal-syntax_3_10_1_0;
++    ghc-lib-parser = lself.ghc-lib-parser_9_6_1_20230312;
++    parsec = lself.parsec_3_1_16_1;
++    text = lself.text_2_0_2;
++  }));
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
