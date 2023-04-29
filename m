@@ -1,27 +1,35 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kobodeluxe: fix game being stuck in the pause state
-Date: Sat, 29 Apr 2023 11:17:49 +0000
-Message-ID: <226299.rc1181061481@nixpkgs.nixlore.dev>
-In-Reply-To: <226299.patch.93caf78c6977@nixpkgs.nixlore.dev>
-References: <226299@nixpkgs.nixlore.dev> <226299.patch.93caf78c6977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radianWrapper: Explicitly set R_HOME and always have R in buildInputs
+Date: Sat, 29 Apr 2023 12:12:19 +0000
+Message-ID: <226447.rc1181070765@nixpkgs.nixlore.dev>
+In-Reply-To: <226447.rc1181012727@nixpkgs.nixlore.dev>
+References: <226447@nixpkgs.nixlore.dev> <226447.rc1181012727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226299#discussion_r1181061481
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226447#discussion_r1181070765
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/kobodeluxe/default.nix b/pkgs/games/kobodeluxe/default.nix
-> @@ -9,23 +9,33 @@ stdenv.mkDerivation rec {
-> [...]
->    patches = [
-> -    (fetchpatch {
-> +    (fetchpatch { # Fixes a build failure: error const enemy kind pipe2 redeclared as different kind of symbol
->        url = "https://sources.debian.org/data/main/k/${pname}/${version}-10/debian/patches/04_enemies-pipe-decl.patch";
->        sha256 = "sha256-myMhB7+7y6EeD+xIfeHTbJPLrulyQmzpTxuNX1azpSY=";
->      })
-> -    (fetchpatch {
-> +    (fetchpatch { # Fixes the game being stuck in the pause state
+> diff --git a/pkgs/development/r-modules/wrapper-radian.nix b/pkgs/development/r-modules/wrapper-radian.nix
+> @@ -12,8 +12,7 @@ runCommand (radian.name + "-wrapper") {
+>    preferLocalBuild = true;
+>    allowSubstitutes = false;
+>  
+> -  buildInputs = [ radian ] ++ recommendedPackages ++ packages
+> -    ++ lib.optional wrapR R;
+> +  buildInputs = [ R radian ] ++ recommendedPackages ++ packages;
 
-Nit: Could you add these in the commit that adds the patches?
+Hmm, packages seem to be broken now and they were working before when R was part of buildInputs:
+
+```
+❯ nix shell --impure --expr 'with import ./. {}; radianWrapper.override {packages = with rPackages; [ggplot2];}'  -c radian
+R version 4.2.3 (2023-03-15) -- "Shortstop Beagle"
+Platform: x86_64-pc-linux-gnu (64-bit)
+
+r$> library(ggplot2)
+Error in library(ggplot2) : there is no package called ‘ggplot2’
+```
+
+I don't understand why though, `R_LIBS_SITE` is still being set.
