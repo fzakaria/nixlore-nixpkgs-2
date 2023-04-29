@@ -1,27 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-cli: init at 0.5.0
-Date: Sat, 29 Apr 2023 10:22:37 +0000
-Message-ID: <228406.rc1181037260@nixpkgs.nixlore.dev>
-In-Reply-To: <228406.patch.99f5960dbf89@nixpkgs.nixlore.dev>
-References: <228406@nixpkgs.nixlore.dev> <228406.patch.99f5960dbf89@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbox: 3.4.7 -> 3.5.0
+Date: Sat, 29 Apr 2023 10:39:32 +0000
+Message-ID: <228405.merged.1682764772@nixpkgs.nixlore.dev>
+In-Reply-To: <228405@nixpkgs.nixlore.dev>
+References: <228405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228406#discussion_r1181037260
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228405
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/obs-cli/default.nix b/pkgs/applications/misc/obs-cli/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "OBS-cli is a command-line remote control for OBS";
-> +    homepage = "https://github.com/muesli/obs-cli";
-> +    changelog = "https://github.com/muesli/obs-cli/releases/tag/v${version}";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ flexiondotorg ];
-> +    platforms = platforms.linux;
-
-This package should also work on Darwin.
+Merged into master as 0c97d307e68209414977ae270db9d9afafde21b6.
