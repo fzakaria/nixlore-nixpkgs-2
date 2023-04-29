@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: fix [package] section handling
-Date: Sat, 29 Apr 2023 20:26:14 +0000
-Message-ID: <228928.c1528865862@nixpkgs.nixlore.dev>
-In-Reply-To: <228928@nixpkgs.nixlore.dev>
-References: <228928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etesync-dav: fix build
+Date: Sat, 29 Apr 2023 20:30:02 +0000
+Message-ID: <228978.c1528866442@nixpkgs.nixlore.dev>
+In-Reply-To: <228978@nixpkgs.nixlore.dev>
+References: <228978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228928#issuecomment-1528865862
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228978#issuecomment-1528866442
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tests.importCargoLock
+> Can you please mark it broken for darwin? [#206852 (comment)](https://github.com/NixOS/nixpkgs/issues/206852#issuecomment-1528811890)
+
+It already is.
