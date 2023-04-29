@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.56 -> 2.4.57
-Date: Sat, 29 Apr 2023 21:00:47 +0000
-Message-ID: <228864.merged.1682802047@nixpkgs.nixlore.dev>
-In-Reply-To: <228864@nixpkgs.nixlore.dev>
-References: <228864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etesync-dav: fix build
+Date: Sat, 29 Apr 2023 21:10:47 +0000
+Message-ID: <228978.merged.1682802647@nixpkgs.nixlore.dev>
+In-Reply-To: <228978@nixpkgs.nixlore.dev>
+References: <228978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228864
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228978
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 885df2beb0e7befb581d9599257bb649852f3328.
+Merged into master as 2c0f992b6df8521b08547cef28c012c7c54297ce.
