@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duo-unix: 2.0.0 -> 2.0.1
-Date: Sat, 29 Apr 2023 21:24:04 +0000
-Message-ID: <228882.merged.1682803444@nixpkgs.nixlore.dev>
-In-Reply-To: <228882@nixpkgs.nixlore.dev>
-References: <228882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aprutil: 1.6.1 -> 1.6.3
+Date: Sat, 29 Apr 2023 21:24:48 +0000
+Message-ID: <228772.c1528875810@nixpkgs.nixlore.dev>
+In-Reply-To: <228772@nixpkgs.nixlore.dev>
+References: <228772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228882
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228772#issuecomment-1528875810
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67032b6aa3649f2f9d948a285cf7dfbf0cff6b96.
+@ofborg build haxe
