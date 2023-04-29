@@ -1,42 +1,35 @@
-From: "thomasbach-dev" <thomasbach-dev@users.noreply.github.com>
+From: "Thomas Bach" <info@thomasbach.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mfcl8690cdw: bump to latest driver version
-Date: Sat, 29 Apr 2023 05:49:26 +0000
-Message-ID: <228853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add thomasbach-dev
+Date: Sat, 29 Apr 2023 05:49:27 +0000
+Message-ID: <228853.patch.e8f7c18a8af7@nixpkgs.nixlore.dev>
+In-Reply-To: <228853@nixpkgs.nixlore.dev>
+References: <228853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228853/commits/e8f7c18a8af71d36c044331f7cc3e70acca54750
 X-GitHub-Login: thomasbach-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bumped the drivers for the printer Brother MFC-L8690CDW (https://www.brother.co.uk/support/mfc-l8690cdw/downloads) to their latest versions and set myself as a maintainer.
-
-###### Things done
-
-The driver is currently in use in my system and works.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228853
-base-commit: b3954eb9e07df5256dca6ce78b582c66a7cabf27
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c0225a54b3e6..ac6aaef9dc80 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15516,6 +15516,12 @@
+     githubId = 7709;
+     name = "Thomaz Leite";
+   };
++  thomasbach-dev = {
++    name = "Thomas Bach";
++    github = "thomasbach-dev";
++    githubId = 63091663;
++    email = "github@thomasbach.dev";
++  };
+   thomasdesr = {
+     email = "git@hive.pw";
+     github = "thomasdesr";
