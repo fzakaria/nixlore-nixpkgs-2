@@ -1,43 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.edalize: 0.4.1 -> 0.5.0
-Date: Sat, 29 Apr 2023 18:01:05 +0000
-Message-ID: <228959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.edalize: add changelog to meta
+Date: Sat, 29 Apr 2023 18:01:06 +0000
+Message-ID: <228959.patch.c30e201d0623@nixpkgs.nixlore.dev>
+In-Reply-To: <228959@nixpkgs.nixlore.dev>
+References: <228959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228959/commits/c30e201d06238b645056cbbac2ba8f10779ee209
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/olofk/edalize/compare/refs/tags/v0.4.1...v0.5.0
-
-Changelog: https://github.com/olofk/edalize/releases/tag/v0.5.0
-
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/217517947)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228959
-base-commit: 3ed18a352739221ebaba0d11c38a2158faa29887
+ pkgs/development/python-modules/edalize/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/edalize/default.nix b/pkgs/development/python-modules/edalize/default.nix
+index 9621fe42caac..cbd93919b4c7 100644
+--- a/pkgs/development/python-modules/edalize/default.nix
++++ b/pkgs/development/python-modules/edalize/default.nix
+@@ -67,7 +67,8 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Abstraction library for interfacing EDA tools";
+     homepage = "https://github.com/olofk/edalize";
++    changelog = "https://github.com/olofk/edalize/releases/tag/v${version}";
+     license = licenses.bsd2;
+-    maintainers = [ maintainers.astro ];
++    maintainers = with maintainers; [ astro ];
+   };
+ }
