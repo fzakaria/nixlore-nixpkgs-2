@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rofi-calc: 2.1.0 -> 2.2.0
-Date: Sat, 29 Apr 2023 22:16:29 +0000
-Message-ID: <228998.patch.168782c6c5a1@nixpkgs.nixlore.dev>
-In-Reply-To: <228998@nixpkgs.nixlore.dev>
-References: <228998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtkcord4: 0.0.9 -> 0.0.10
+Date: Sat, 29 Apr 2023 22:24:59 +0000
+Message-ID: <228821.merged.1682807099@nixpkgs.nixlore.dev>
+In-Reply-To: <228821@nixpkgs.nixlore.dev>
+References: <228821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228998/commits/168782c6c5a1da9cc0dafdc5697610ac75354a34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228821
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/rofi-calc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/math/rofi-calc/default.nix b/pkgs/applications/science/math/rofi-calc/default.nix
-index 78943457d3b2..6b15073675f7 100644
---- a/pkgs/applications/science/math/rofi-calc/default.nix
-+++ b/pkgs/applications/science/math/rofi-calc/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rofi-calc";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "svenstaro";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-sfUcBSUYf/+neBAhEd5LAtMOfIbdXM/ieUOztjk8Pwg=";
-+    sha256 = "sha256-SGDORHX+lk6PS5/sPAmKZLfZD99/A7XvDPDnuAygDAM=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 8c9c892cbfcb66fe17400af1f000828fa9f9e0ee.
