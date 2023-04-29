@@ -1,24 +1,18 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Rampoina" <Rampoina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radianWrapper: Explicitly set R_HOME and always have R in buildInputs
-Date: Sat, 29 Apr 2023 09:03:26 +0000
-Message-ID: <226447.rc1181023455@nixpkgs.nixlore.dev>
-In-Reply-To: <226447.rc1181012727@nixpkgs.nixlore.dev>
-References: <226447@nixpkgs.nixlore.dev> <226447.rc1181012727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kobodeluxe: fix game being stuck in the pause state
+Date: Sat, 29 Apr 2023 10:06:11 +0000
+Message-ID: <226299.c1528744120@nixpkgs.nixlore.dev>
+In-Reply-To: <226299@nixpkgs.nixlore.dev>
+References: <226299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226447#discussion_r1181023455
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226299#issuecomment-1528744120
+X-GitHub-Login: Rampoina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/wrapper-radian.nix b/pkgs/development/r-modules/wrapper-radian.nix
-> @@ -12,8 +12,7 @@ runCommand (radian.name + "-wrapper") {
->    preferLocalBuild = true;
->    allowSubstitutes = false;
->  
-> -  buildInputs = [ radian ] ++ recommendedPackages ++ packages
-> -    ++ lib.optional wrapR R;
-> +  buildInputs = [ R radian ] ++ recommendedPackages ++ packages;
+> Please refactor your commits and follow the commit message guidelines.
 
-It's not. Tested it out and it works without having R be there necessarily.
+Could you be a bit more specific?
+I've read both https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md and https://nixos.org/manual/nixpkgs/stable/#chap-submitting-changes and it's not clear to me what you want to be changed.
