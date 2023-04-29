@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.elastic-transport: init at 8.4.0, python310Packages.elastisearch8: init at 8.7.0, python310Packages.es-client: init at 8.7.0
-Date: Sat, 29 Apr 2023 13:53:24 +0000
-Message-ID: <228925.c1528793990@nixpkgs.nixlore.dev>
-In-Reply-To: <228925@nixpkgs.nixlore.dev>
-References: <228925@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild boot` not working in an `lxd` container
+Date: Sat, 29 Apr 2023 13:54:05 +0000
+Message-ID: <228764.c1528794084@nixpkgs.nixlore.dev>
+In-Reply-To: <228764@nixpkgs.nixlore.dev>
+References: <228764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228925#issuecomment-1528793990
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228764#issuecomment-1528794084
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228925` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Could you comment the switch-to-configration output as well?
