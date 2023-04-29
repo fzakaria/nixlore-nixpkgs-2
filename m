@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] coreutils: 9.1 -> 9.3 and re-enable hole seeking on Darwin
-Date: Wed, 26 Apr 2023 13:56:07 +0000
-Message-ID: <222314.c1523466999@nixpkgs.nixlore.dev>
-In-Reply-To: <222314@nixpkgs.nixlore.dev>
-References: <222314@nixpkgs.nixlore.dev>
+Subject: Re: solana: merge `solana-validator` and `solana-testnet-cli` into one package
+Date: Sat, 29 Apr 2023 15:18:29 +0000
+Message-ID: <222144.closed.1682781509@nixpkgs.nixlore.dev>
+In-Reply-To: <222144@nixpkgs.nixlore.dev>
+References: <222144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222314#issuecomment-1523466999
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222144
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't expect this is suitable for 23.05 anymore.
+Closed.
