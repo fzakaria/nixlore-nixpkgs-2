@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] terraform-providers.mongodbatlas: 1.8.2 -> 1.9.0
-Date: Sat, 29 Apr 2023 03:35:40 +0000
-Message-ID: <228839.patch.173c47ecce17@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] terraform-providers.newrelic: 3.20.2 -> 3.21.3
+Date: Sat, 29 Apr 2023 03:35:41 +0000
+Message-ID: <228839.patch.527aa71d6791@nixpkgs.nixlore.dev>
 In-Reply-To: <228839@nixpkgs.nixlore.dev>
 References: <228839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228839/commits/173c47ecce175bd4e15bd1fdcd1b50fa0cd52824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228839/commits/527aa71d6791351e48132384179ce98e5793e331
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7e9ae6c34c80..c2eaa73db15c 100644
+index c2eaa73db15c..9d74330d9f94 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -737,13 +737,13 @@
-     "vendorHash": "sha256-Mdy9uXYb7MH9XHqSNkG0QqTVzjvTy4+/Mr6VHXJBEZE="
+@@ -764,13 +764,13 @@
+     "vendorHash": null
    },
-   "mongodbatlas": {
--    "hash": "sha256-Ek7dIKWlyyAoEoMMTHx3DOBNuCoOtXP0CJHAsC04xy0=",
-+    "hash": "sha256-NvKthj+rVT23v/V1C8w8CMTfOy3yNsMjg2knXECzay4=",
-     "homepage": "https://registry.terraform.io/providers/mongodb/mongodbatlas",
-     "owner": "mongodb",
-     "repo": "terraform-provider-mongodbatlas",
--    "rev": "v1.8.2",
-+    "rev": "v1.9.0",
+   "newrelic": {
+-    "hash": "sha256-/q1kKXdeVjxliE1HeGiusscLM4pYylgik88nxk5gPcs=",
++    "hash": "sha256-+awQtvyJBLSm+WYH2gp+VM2uNbWeEfIbwqw7VsikQEA=",
+     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
+     "owner": "newrelic",
+     "repo": "terraform-provider-newrelic",
+-    "rev": "v3.20.2",
++    "rev": "v3.21.3",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-Eq5qsGKJnP+NOJKinDjHUeTLoeQc/BnK+e9d/O7ie7U="
-+    "vendorHash": "sha256-E/1w1FVLHV5X3We3NxKG7INwQtME9FCgFW1uM/6eE38="
+-    "vendorHash": "sha256-WF4AdTu6lxoNSCsFKLMeQbHgH6j+hM0VNBRsue+azJA="
++    "vendorHash": "sha256-fqO3hlDUPY8/9SSMpNVD81pyaQE12zwNKDLSI54UF3M="
    },
-   "namecheap": {
-     "hash": "sha256-cms8YUL+SjTeYyIOQibksi8ZHEBYq2JlgTEpOO1uMZE=",
+   "nomad": {
+     "hash": "sha256-1TmcFS+ul7xpSGqQohcCdeQ2zuDD429xGI0X2Add5HQ=",
