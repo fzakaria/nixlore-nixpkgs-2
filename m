@@ -1,17 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-rbw: add previously implicit dependency to rbw
-Date: Sat, 29 Apr 2023 15:54:48 +0000
-Message-ID: <228877.r1406997976@nixpkgs.nixlore.dev>
-In-Reply-To: <228877@nixpkgs.nixlore.dev>
-References: <228877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chez: 9.5.8 -> 9.5.8a
+Date: Sat, 29 Apr 2023 15:55:39 +0000
+Message-ID: <228916.r1406998052@nixpkgs.nixlore.dev>
+In-Reply-To: <228916@nixpkgs.nixlore.dev>
+References: <228916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228877#pullrequestreview-1406997976
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228916#pullrequestreview-1406998052
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+LGTM 
+Diff: https://github.com/cisco/ChezScheme/compare/v9.5.8...v9.5.8a
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
