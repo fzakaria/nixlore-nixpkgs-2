@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.kirigami-addons: 0.7.2 -> 0.8.0
-Date: Sat, 29 Apr 2023 03:04:43 +0000
-Message-ID: <228833.patch.3847ff40177b@nixpkgs.nixlore.dev>
-In-Reply-To: <228833@nixpkgs.nixlore.dev>
-References: <228833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] can-utils: 20170830 -> 2023.03
+Date: Sat, 29 Apr 2023 03:05:08 +0000
+Message-ID: <228762.merged.1682737508@nixpkgs.nixlore.dev>
+In-Reply-To: <228762@nixpkgs.nixlore.dev>
+References: <228762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228833/commits/3847ff40177b29a91d68cea1e67400d8b8ff3185
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228762
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kirigami-addons/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/kirigami-addons/default.nix b/pkgs/development/libraries/kirigami-addons/default.nix
-index ec3c19fe31bc..a0da135daad4 100644
---- a/pkgs/development/libraries/kirigami-addons/default.nix
-+++ b/pkgs/development/libraries/kirigami-addons/default.nix
-@@ -12,14 +12,14 @@
- 
- mkDerivation rec {
-   pname = "kirigami-addons";
--  version = "0.7.2";
-+  version = "0.8.0";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "libraries";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2s9ShwYd2hOb18WRA2nLst6Q4UBHvFL+g7Grpjclz9I=";
-+    sha256 = "sha256-ObbpM1gVVFhOIHOla5YS8YYe+JoPgdZ8kJ356wLTJq4=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 6244c3cc381775bf19b3c2514d4124865283bd6e.
