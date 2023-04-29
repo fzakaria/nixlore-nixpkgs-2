@@ -1,40 +1,45 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vagrant: Use ruby 2.7
-Date: Sat, 29 Apr 2023 05:39:31 +0000
-Message-ID: <228850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vagrant: Use ruby 2.7
+Date: Sat, 29 Apr 2023 05:39:32 +0000
+Message-ID: <228850.patch.71284f38f128@nixpkgs.nixlore.dev>
+In-Reply-To: <228850@nixpkgs.nixlore.dev>
+References: <228850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228850/commits/71284f38f1286ec37272ed6d03ef87894275ebd8
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-If anyone knows ruby things better than I do, let me know if there's a better way. But since 8826b550a0d519c9adfd5d024ec8557170d34dc5, vagrant no longer builds.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228850
-base-commit: e1d2a55c0bc229cfec1f5206ceb32f75d4b7bb66
+ pkgs/development/tools/vagrant/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix            | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
+index 468677423932..5bee86c6ea61 100644
+--- a/pkgs/development/tools/vagrant/default.nix
++++ b/pkgs/development/tools/vagrant/default.nix
+@@ -44,7 +44,7 @@ let
+ in buildRubyGem rec {
+   name = "${gemName}-${version}";
+   gemName = "vagrant";
+-  inherit version;
++  inherit version ruby;
+ 
+   doInstallCheck = true;
+   dontBuild = false;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c01724ec2ea5..685db79f3d4b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19192,7 +19192,7 @@ with pkgs;
+ 
+   unused = callPackage ../development/tools/misc/unused { };
+ 
+-  vagrant = callPackage ../development/tools/vagrant { };
++  vagrant = callPackage ../development/tools/vagrant { ruby = ruby_2_7; };
+ 
+   bashdb = callPackage ../development/tools/misc/bashdb { };
+ 
