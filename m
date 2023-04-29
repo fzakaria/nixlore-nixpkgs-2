@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.116.4 -> 0.116.6
-Date: Sat, 29 Apr 2023 21:40:54 +0000
-Message-ID: <228879.merged.1682804454@nixpkgs.nixlore.dev>
-In-Reply-To: <228879@nixpkgs.nixlore.dev>
-References: <228879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netmaker-full: 0.18.6 -> 0.18.7
+Date: Sat, 29 Apr 2023 21:43:27 +0000
+Message-ID: <228950.r1407029193@nixpkgs.nixlore.dev>
+In-Reply-To: <228950@nixpkgs.nixlore.dev>
+References: <228950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228879
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228950#pullrequestreview-1407029193
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as def234c8e824313b87b89401d8d9e536dcb60371.
+Approved.
+
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
