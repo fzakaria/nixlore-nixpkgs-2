@@ -1,60 +1,32 @@
-From: "maralorn" <mail@maralorn.de>
+From: "Shlok Datye" <shlok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/47] maintainers/scripts/haskell/*transitive-broken*: Fix an error message
-Date: Sat, 29 Apr 2023 18:49:30 +0000
-Message-ID: <228965.patch.ef41eed24f0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/47] haskellPackages: Add maintainer shlok
+Date: Sat, 29 Apr 2023 18:49:31 +0000
+Message-ID: <228965.patch.ad38216dc676@nixpkgs.nixlore.dev>
 In-Reply-To: <228965@nixpkgs.nixlore.dev>
 References: <228965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228965/commits/ef41eed24f0c2b03f6dc435d9bfe53c279fbf68b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228965/commits/ad38216dc6767d43d658064fd61b6962db016cd7
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../scripts/haskell/regenerate-transitive-broken-packages.sh   | 2 +-
- .../configuration-hackage2nix/transitive-broken.yaml           | 3 +--
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/main.yaml        | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh b/maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh
-index df9e6918ac56..a317dba4d4e7 100755
---- a/maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh
-+++ b/maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh
-@@ -8,7 +8,7 @@ readonly TMP_TEMPLATE
- 
- tmpfile=$(mktemp "$TMP_TEMPLATE")
- 
--trap 'rm "${tmpfile}"' 0
-+trap 'rm -f "${tmpfile}"' 0
- 
- config_file=pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
- 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index fd166bf7fd32..896d783ff6a7 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -1270,7 +1270,6 @@ dont-distribute-packages:
-  - distribution-plot
-  - dixi
-  - dl-fedora
-- - dl-fedora_0_9_5
-  - dmenu-pkill
-  - dmenu-pmount
-  - dmenu-search
-@@ -1284,6 +1283,7 @@ dont-distribute-packages:
-  - doc-review
-  - domain
-  - domain-aeson
-+ - domain-aeson_0_1_1_1
-  - domain-cereal
-  - domaindriven
-  - dormouse-client
-@@ -3247,7 +3247,6 @@ dont-distribute-packages:
-  - quickcheck-relaxng
-  - quickcheck-state-machine
-  - quickcheck-state-machine-distributed
-- - quickcheck-state-machine_0_7_2
-  - quicktest
-  - quipper
-  - quipper-algorithms
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index f460f5ad8e70..67a3f9705eef 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -368,6 +368,9 @@ package-maintainers:
+     - taffybar
+     - arbtt
+     - lentil
++  shlok:
++    - streamly-archive
++    - streamly-lmdb
+   sorki:
+     - cayenne-lpp
+     - blockfrost-client
