@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/jitsi-meet: updated prosody, support secure domain setup and Excalidraw whiteboards
-Date: Sat, 29 Apr 2023 21:38:28 +0000
-Message-ID: <227588.c1528878445@nixpkgs.nixlore.dev>
-In-Reply-To: <227588@nixpkgs.nixlore.dev>
-References: <227588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openvpn3: Fix state directory
+Date: Sat, 29 Apr 2023 22:20:04 +0000
+Message-ID: <227687.rc1181135206@nixpkgs.nixlore.dev>
+In-Reply-To: <227687.patch.22a1bea971b8@nixpkgs.nixlore.dev>
+References: <227687@nixpkgs.nixlore.dev> <227687.patch.22a1bea971b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227588#issuecomment-1528878445
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227687#discussion_r1181135206
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/programs/openvpn3.nix b/nixos/modules/programs/openvpn3.nix
+> @@ -25,6 +25,31 @@ in
+>        gid = config.ids.gids.openvpn;
+>      };
+>  
+> +    systemd.tmpfiles.rules = [
+> +      "d /var/lib/openvpn3 0750 openvpn openvpn - -"
+> +    ];
+> +
+> +    systemd.services.openvpn3-netcfg-setup = {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2156
+Shouldn't this run before openvpn3 is started?
