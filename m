@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-media-player: 1.9.0 -> 1.9.1
-Date: Sat, 29 Apr 2023 08:20:23 +0000
-Message-ID: <228827.merged.1682756423@nixpkgs.nixlore.dev>
-In-Reply-To: <228827@nixpkgs.nixlore.dev>
-References: <228827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kn: 1.7.0 -> 1.10.0
+Date: Sat, 29 Apr 2023 08:21:26 +0000
+Message-ID: <228829.merged.1682756486@nixpkgs.nixlore.dev>
+In-Reply-To: <228829@nixpkgs.nixlore.dev>
+References: <228829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228829
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fb1aa082da225d352244f9a75eff90fe8c1819f.
+Merged into master as 20d7c5cd167b5f0c7c2c6f127c8a13c090621610.
