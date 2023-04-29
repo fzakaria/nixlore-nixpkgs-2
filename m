@@ -1,23 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyfibaro: 0.7.0 -> 0.7.1
-Date: Sat, 29 Apr 2023 20:59:06 +0000
-Message-ID: <228989.c1528870622@nixpkgs.nixlore.dev>
-In-Reply-To: <228989@nixpkgs.nixlore.dev>
-References: <228989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.56 -> 2.4.57
+Date: Sat, 29 Apr 2023 21:00:33 +0000
+Message-ID: <228864.r1407025244@nixpkgs.nixlore.dev>
+In-Reply-To: <228864@nixpkgs.nixlore.dev>
+References: <228864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228989#issuecomment-1528870622
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228864#pullrequestreview-1407025244
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228989` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64. `passthru.tests` pass nixos x86_64
 
-- home-assistant-component-tests.fibaro
-- python310Packages.pyfibaro
-- python310Packages.pyfibaro.dist
-- python311Packages.pyfibaro
-- python311Packages.pyfibaro.dist
+Reviewed-by: risicle <risicle@users.noreply.github.com>
