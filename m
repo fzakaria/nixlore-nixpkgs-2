@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.edalize: 0.4.1 -> 0.5.0
-Date: Sat, 29 Apr 2023 18:09:57 +0000
-Message-ID: <228959.c1528842542@nixpkgs.nixlore.dev>
-In-Reply-To: <228959@nixpkgs.nixlore.dev>
-References: <228959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: build from source
+Date: Sat, 29 Apr 2023 18:23:36 +0000
+Message-ID: <228907.rc1181112149@nixpkgs.nixlore.dev>
+In-Reply-To: <228907.rc1181106216@nixpkgs.nixlore.dev>
+References: <228907@nixpkgs.nixlore.dev> <228907.rc1181106216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228959#issuecomment-1528842542
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228907#discussion_r1181112149
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228959` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
 
-  5 packages built:
-
-- python310Packages.edalize
-- python310Packages.edalize.dist
-- python311Packages.edalize
-- python311Packages.edalize.dist
-- silice
+Could it be a mesa version mismatch between your system and the Nixpkgs you built the application from?  I see messages like that sometimes in that scenario.
