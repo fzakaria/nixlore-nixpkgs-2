@@ -1,53 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-jwt: fix reported version in cmake files
-Date: Sat, 29 Apr 2023 08:33:01 +0000
-Message-ID: <228868.patch.2c375c96f7b5@nixpkgs.nixlore.dev>
-In-Reply-To: <228868@nixpkgs.nixlore.dev>
-References: <228868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httplib: build with cmake + openssl
+Date: Sat, 29 Apr 2023 08:34:22 +0000
+Message-ID: <228869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228868/commits/2c375c96f7b53e7a95c021c55ee8095fa338babc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228869
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cpp-jwt/default.nix       |  3 +++
- pkgs/development/libraries/cpp-jwt/fix-version.patch | 12 ++++++++++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/libraries/cpp-jwt/fix-version.patch
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/cpp-jwt/default.nix b/pkgs/development/libraries/cpp-jwt/default.nix
-index c2c24238b150..7f55913b85bf 100644
---- a/pkgs/development/libraries/cpp-jwt/default.nix
-+++ b/pkgs/development/libraries/cpp-jwt/default.nix
-@@ -11,6 +11,9 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-5hVsFanTCT/uLLXrnb2kMvmL6qs9RXVkvxdWaT6m4mk=";
-   };
- 
-+  # fix reported version
-+  patches = [ ./fix-version.patch ];
-+
-   cmakeFlags = [
-     "-DCPP_JWT_USE_VENDORED_NLOHMANN_JSON=OFF"
-     "-DCPP_JWT_BUILD_EXAMPLES=OFF"
-diff --git a/pkgs/development/libraries/cpp-jwt/fix-version.patch b/pkgs/development/libraries/cpp-jwt/fix-version.patch
-new file mode 100644
-index 000000000000..d04525e15464
---- /dev/null
-+++ b/pkgs/development/libraries/cpp-jwt/fix-version.patch
-@@ -0,0 +1,12 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 2f35431..f08eb22 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -1,5 +1,5 @@
-+ cmake_minimum_required(VERSION 3.5.0)
-+-project(cpp-jwt VERSION 1.2.0)
-++project(cpp-jwt VERSION 1.4.0)
-+ 
-+ option(CPP_JWT_BUILD_EXAMPLES "build examples" ON)
-+ option(CPP_JWT_BUILD_TESTS "build tests" ON)
-+ 
-\ No newline at end of file
+This is required to get the cmake files generated and installed, which is required by yuzu (TBD).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228869
+base-commit: 30c7019f27cea019eccb7ba7f77e4400d8e1c016
