@@ -1,15 +1,27 @@
-From: "jdheyburn" <jdheyburn@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plex on aarch64-linux: error: i686 Linux package set can only be used with the x86 family
-Date: Wed, 26 Apr 2023 13:21:16 +0000
-Message-ID: <187904.c1523413318@nixpkgs.nixlore.dev>
-In-Reply-To: <187904@nixpkgs.nixlore.dev>
-References: <187904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: 4.17.0 -> 4.17.1
+Date: Sat, 29 Apr 2023 13:57:49 +0000
+Message-ID: <187939.rc1181082408@nixpkgs.nixlore.dev>
+In-Reply-To: <187939.patch.f4d11afb6784@nixpkgs.nixlore.dev>
+References: <187939@nixpkgs.nixlore.dev> <187939.patch.f4d11afb6784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187904#issuecomment-1523413318
-X-GitHub-Login: jdheyburn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187939#discussion_r1181082408
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated my nixpkgs to include #227510 and that fixed it for me - so I no longer need to use an overlay with the bugfix.
+> diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
+> @@ -6,11 +6,11 @@
+> [...]
+>    pname = "rpm";
+> -  version = "4.17.0";
+> +  version = "4.17.1";
+>  
+>    src = fetchurl {
+> -    url = "http://ftp.rpm.org/releases/rpm-${lib.versions.majorMinor version}.x/rpm-${version}.tar.bz2";
+> -    sha256 = "2e0d220b24749b17810ed181ac1ed005a56bbb6bc8ac429c21f314068dc65e6a";
+> +    url = "https://ftp.osuosl.org/pub/rpm/releases/rpm-${lib.versions.majorMinor version}.x/rpm-${version}.tar.bz2";
+
+Why aren't we using official rpm site ?
