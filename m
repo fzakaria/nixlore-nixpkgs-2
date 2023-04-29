@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buku: 4.7 -> 4.8
-Date: Fri, 28 Apr 2023 20:08:06 +0000
-Message-ID: <225293.merged.1682712486@nixpkgs.nixlore.dev>
-In-Reply-To: <225293@nixpkgs.nixlore.dev>
-References: <225293@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python3*Packages.BCML
+Date: Sat, 29 Apr 2023 20:30:49 +0000
+Message-ID: <225486.closed.1682800249@nixpkgs.nixlore.dev>
+In-Reply-To: <225486@nixpkgs.nixlore.dev>
+References: <225486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225293
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225486
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4657c277551983c362d3996d8d99dbdcb9837a88.
+Closed.
