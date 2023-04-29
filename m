@@ -1,41 +1,40 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.openai: 0.27.4 -> 0.27.5, python310Packages.openaiauth: 0.3.2 -> 0.3.6
-Date: Sat, 29 Apr 2023 08:37:34 +0000
-Message-ID: <228698.c1528718905@nixpkgs.nixlore.dev>
-In-Reply-To: <228698@nixpkgs.nixlore.dev>
-References: <228698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging] Vulkan updates
+Date: Sat, 29 Apr 2023 08:37:51 +0000
+Message-ID: <228870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228698#issuecomment-1528718905
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228870
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228698` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  2 packages failed to build:
+Those aren't part of a LunarG SDK release yet, but Yuzu (TBD) needs 1.3.246 or above, so provide that.
 
-- openai-full
-- openai-full.dist
+###### Things done
 
-  18 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- chatblade
-- chatblade.dist
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-- checkov
-- checkov.dist
-- khoj
-- khoj.dist
-- openai (python310Packages.openai)
-- openai.dist (python310Packages.openai.dist)
-- python310Packages.openaiauth
-- python310Packages.openaiauth.dist
-- python311Packages.openai
-- python311Packages.openai.dist
-- python311Packages.openaiauth
-- python311Packages.openaiauth.dist
-- shell-genie
-- shell-genie.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228870
+base-commit: b2f87d74f97674c9cb982e00124684d5825ff281
