@@ -1,19 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd: 2.13.1 -> 2.13.2
-Date: Sat, 29 Apr 2023 10:28:09 +0000
-Message-ID: <228876.r1406959941@nixpkgs.nixlore.dev>
-In-Reply-To: <228876@nixpkgs.nixlore.dev>
-References: <228876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmserve: init at 1.0.0
+Date: Sat, 29 Apr 2023 10:43:00 +0000
+Message-ID: <228659.c1528755348@nixpkgs.nixlore.dev>
+In-Reply-To: <228659@nixpkgs.nixlore.dev>
+References: <228659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228876#pullrequestreview-1406959941
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228659#issuecomment-1528755348
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff and ofborg LGTM.
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+@ocfox  I am also thinking of moving this from pkgs/server to pkgs/development/tools same place where trunk lives
