@@ -1,13 +1,13 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lldap: init at 0.4.3; nixos/lldap: init; nixosTests.lldap: init
-Date: Sat, 29 Apr 2023 16:23:53 +0000
-Message-ID: <227916.rc1181098944@nixpkgs.nixlore.dev>
+Date: Sat, 29 Apr 2023 16:25:36 +0000
+Message-ID: <227916.rc1181099154@nixpkgs.nixlore.dev>
 In-Reply-To: <227916.rc1181097730@nixpkgs.nixlore.dev>
 References: <227916@nixpkgs.nixlore.dev> <227916.rc1181097730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227916#discussion_r1181098944
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227916#discussion_r1181099154
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    changelog = "https://github.com/lldap/lldap/blob/v${version}/CHANGELOG.md";
 > +    license = licenses.gpl3Plus;
 
-Ref: https://github.com/NixOS/nixpkgs/pull/227916#discussion_r1175169583
-
-There is the default
-
-> either version 3 of the License, or (at your option) any later version.
-
-thingy. 
-
-But I honestly don't quite get how one is supposed to be able to distinguish `glp3` vs `gpl3Only` and `gpl3Plus` :(
-I went through some packages, both `gpl3Only` and `gpl3Plus` and it's literally the same license text. At least from what I can tell.
+Oh yep, it's always the same license file, the way it's differentiated is if the source code calls it out in a copyright header.
