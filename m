@@ -1,25 +1,24 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages: @shopify/cli init at 3.45.1
-Date: Sat, 29 Apr 2023 10:51:28 +0000
-Message-ID: <228894.patch.dc727dbbfa2d@nixpkgs.nixlore.dev>
-In-Reply-To: <228894@nixpkgs.nixlore.dev>
-References: <228894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.neo4j: 5.7.0 -> 5.8.0
+Date: Sat, 29 Apr 2023 10:56:35 +0000
+Message-ID: <228889.c1528757859@nixpkgs.nixlore.dev>
+In-Reply-To: <228889@nixpkgs.nixlore.dev>
+References: <228889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228894/commits/dc727dbbfa2d3a20226715cf1a60f288b9b9474d
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228889#issuecomment-1528757859
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node-packages/node-packages.json          |    1 +
- .../node-packages/node-packages.nix           | 6928 ++++++++++-------
- 2 files changed, 4149 insertions(+), 2780 deletions(-)
+Result of `nixpkgs-review pr 228889` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[nixlore: this patch is 613945 bytes, so its hunks are left out. The file headers below are complete.]
+  6 packages built:
 
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/dc727dbbfa2d3a20226715cf1a60f288b9b9474d.patch
+- crackmapexec
+- crackmapexec.dist
+- python310Packages.neo4j
+- python310Packages.neo4j.dist
+- python311Packages.neo4j
+- python311Packages.neo4j.dist
