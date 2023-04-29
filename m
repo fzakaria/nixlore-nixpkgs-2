@@ -1,91 +1,113 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.elastisearch8: init at 8.7.0
-Date: Sat, 29 Apr 2023 13:48:51 +0000
-Message-ID: <228925.patch.c135b649f6b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.es-client: init at 8.7.0
+Date: Sat, 29 Apr 2023 13:48:52 +0000
+Message-ID: <228925.patch.5ac17eba7923@nixpkgs.nixlore.dev>
 In-Reply-To: <228925@nixpkgs.nixlore.dev>
 References: <228925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228925/commits/c135b649f6b59c4c4b435b9b8636c92b7905f40a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228925/commits/5ac17eba79230342b03e4c4868551dcf1f0bd3d3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/elasticsearch8/default.nix | 52 +++++++++++++++++++
+ .../python-modules/es-client/default.nix      | 74 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/elasticsearch8/default.nix
+ 2 files changed, 76 insertions(+)
+ create mode 100644 pkgs/development/python-modules/es-client/default.nix
 
-diff --git a/pkgs/development/python-modules/elasticsearch8/default.nix b/pkgs/development/python-modules/elasticsearch8/default.nix
+diff --git a/pkgs/development/python-modules/es-client/default.nix b/pkgs/development/python-modules/es-client/default.nix
 new file mode 100644
-index 000000000000..ead2f6b07ee6
+index 000000000000..5e43edc6da6b
 --- /dev/null
-+++ b/pkgs/development/python-modules/elasticsearch8/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/es-client/default.nix
+@@ -0,0 +1,74 @@
 +{ lib
-+, aiohttp
 +, buildPythonPackage
++, certifi
++, click
 +, elastic-transport
-+, fetchPypi
++, elasticsearch8
++, fetchFromGitHub
++, hatchling
++, mock
++, pytest-asyncio
++, pytestCheckHook
 +, pythonOlder
++, pyyaml
 +, requests
-+, urllib3
++, six
++, voluptuous
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "elasticsearch8";
++  pname = "es-client";
 +  version = "8.7.0";
-+  format = "setuptools";
++  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-mRy48OYsm+0M1/D+abs83RiqN8wQr/Z6SZUY4TNg190=";
++  src = fetchFromGitHub {
++    owner = "untergeek";
++    repo = "es_client";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-DJIo0yFJGR9gw5UJnmgnBFZx0uXUEW3rWT49jhfnXkQ=";
 +  };
 +
 +  nativeBuildInputs = [
-+    elastic-transport
++    hatchling
 +  ];
 +
 +  propagatedBuildInputs = [
++    certifi
++    click
++    elastic-transport
++    elasticsearch8
++    pyyaml
++    six
++    voluptuous
++  ];
++
++  nativeCheckInputs = [
++    mock
++    pytest-asyncio
++    pytestCheckHook
 +    requests
 +  ];
 +
-+  passthru.optional-dependencies = {
-+    async = [
-+      aiohttp
-+    ];
-+  };
-+
-+  # Check is disabled because running them destroy the content of the local cluster!
-+  # https://github.com/elasticsearch/elasticsearch-py/tree/main/test_elasticsearch
-+  doCheck = false;
-+
 +  pythonImportsCheck = [
-+    "elasticsearch8"
++    "es_client"
++  ];
++
++  disabledTests = [
++    # Tests require network access
++    "test_bad_version_raises"
++    "test_client_info"
++    "test_multiple_hosts_raises"
++    "test_non_dict_passed"
++    "test_skip_version_check"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Official low-level client for Elasticsearch";
-+    homepage = "https://github.com/elasticsearch/elasticsearch-py";
-+    changelog = "https://github.com/elastic/elasticsearch-py/releases/tag/v${version}";
++    description = "Module for building Elasticsearch client objects";
++    homepage = "https://github.com/untergeek/es_client";
++    changelog = "https://github.com/untergeek/es_client/releases/tag/v${version}";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 548035762094..240d3c98d48e 100644
+index 240d3c98d48e..445867a11a49 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3050,6 +3050,8 @@ self: super: with self; {
+@@ -3156,6 +3156,8 @@ self: super: with self; {
  
-   elasticsearch = callPackage ../development/python-modules/elasticsearch { };
+   eradicate = callPackage ../development/python-modules/eradicate { };
  
-+  elasticsearch8 = callPackage ../development/python-modules/elasticsearch8 { };
++  es-client = callPackage ../development/python-modules/es-client { };
 +
-   elasticsearch-dsl = callPackage ../development/python-modules/elasticsearch-dsl { };
+   espeak-phonemizer = callPackage ../development/python-modules/espeak-phonemizer { };
  
-   elasticsearchdsl = self.elasticsearch-dsl;
+   esphome-dashboard-api = callPackage ../development/python-modules/esphome-dashboard-api { };
