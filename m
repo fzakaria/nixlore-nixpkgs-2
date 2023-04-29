@@ -1,40 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.responses: 0.22.0 -> 0.23.1
-Date: Sat, 29 Apr 2023 23:37:16 +0000
-Message-ID: <229017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.responses: 0.22.0 -> 0.23.1
+Date: Sat, 29 Apr 2023 23:37:17 +0000
+Message-ID: <229017.patch.d0f13efc0615@nixpkgs.nixlore.dev>
+In-Reply-To: <229017@nixpkgs.nixlore.dev>
+References: <229017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229017/commits/d0f13efc061536af2ea1bf95c369d825def789ec
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/getsentry/responses/blob/0.23.1/CHANGES
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229017
-base-commit: c94b3f2da8f8ddda405cf82695c4f7327e671342
+ .../python-modules/responses/default.nix       | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/responses/default.nix b/pkgs/development/python-modules/responses/default.nix
+index c549b86bbf16..a1e21b8fbcdc 100644
+--- a/pkgs/development/python-modules/responses/default.nix
++++ b/pkgs/development/python-modules/responses/default.nix
+@@ -5,8 +5,11 @@
+ , pytest-httpserver
+ , pytestCheckHook
+ , pythonOlder
++, pyyaml
+ , requests
+-, toml
++, tomli
++, tomli-w
++, types-pyyaml
+ , types-toml
+ , typing-extensions
+ , urllib3
+@@ -14,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "responses";
+-  version = "0.22.0";
++  version = "0.23.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -24,13 +27,14 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "getsentry";
+     repo = pname;
+-    rev = version;
+-    hash = "sha256-VOIpowxPvYmufnj9MM/vMtZQDIOxorAhMCNK0fX/j1U=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-BU90nUZVqowFMn78KfbBEf59X7Q/1itvkGFdOzy4D2c=";
+   };
+ 
+   propagatedBuildInputs = [
++    pyyaml
+     requests
+-    toml
++    types-pyyaml
+     types-toml
+     urllib3
+   ]  ++ lib.optionals (pythonOlder "3.8") [
+@@ -42,6 +46,9 @@ buildPythonPackage rec {
+     pytest-asyncio
+     pytest-httpserver
+     pytestCheckHook
++    tomli-w
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    tomli
+   ];
+ 
+   pythonImportsCheck = [
+@@ -51,6 +58,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python module for mocking out the requests Python library";
+     homepage = "https://github.com/getsentry/responses";
++    changelog = "https://github.com/getsentry/responses/blob/${version}/CHANGES";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
+   };
