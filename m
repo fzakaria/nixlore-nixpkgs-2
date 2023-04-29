@@ -1,32 +1,40 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.wandb: disable more tests
-Date: Sat, 29 Apr 2023 00:27:26 +0000
-Message-ID: <228803.c1528302141@nixpkgs.nixlore.dev>
-In-Reply-To: <228803@nixpkgs.nixlore.dev>
-References: <228803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] forgejo: 1.19.1-0 -> 1.19.2-0
+Date: Sat, 29 Apr 2023 00:30:06 +0000
+Message-ID: <228823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228803#issuecomment-1528302141
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228823
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds fine for me on x86_64-linux:
-```
-sam.ainsworth in 🌐 cs-tze7x4cv-extreme-homedir-725883 in nixpkgs on  master [$?] on ☁️  sam.ainsworth@getcruise.com took 25m8s
-❯ git log -1
-commit 770f6182ac3084eb9ed836e1f34fce0595c905db (HEAD -> master, upstream/master, upstream/HEAD)
-Merge: d3ccbe1e550 e24518ef591
-Author: Weijia Wang <9713184+wegank@users.noreply.github.com>
-Date:   Sat Apr 29 02:38:44 2023 +0300
+https://codeberg.org/forgejo/forgejo/releases/tag/v1.19.2-0
 
-    Merge pull request #228796 from dritter/update-jetbrains2
+###### Description of changes
 
-    jetbrains: 2023.1 -> 2023.1.2
+###### Things done
 
-sam.ainsworth in 🌐 cs-tze7x4cv-extreme-homedir-725883 in nixpkgs on  master [$?] on ☁️  sam.ainsworth@getcruise.com
-❯ nix-build -A python3Packages.wandb
-/nix/store/0liblfis25kgzf0dabmi8a6ddz7v26m1-python3.10-wandb-0.15.0
-```
-Perhaps i'm missing something?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228823
+base-commit: 339a0fd60f38d93f2ca6d6c4ebe5106d203da052
