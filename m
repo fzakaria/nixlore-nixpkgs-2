@@ -1,13 +1,13 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lldap: init at 0.4.3; nixos/lldap: init; nixosTests.lldap: init
-Date: Sat, 29 Apr 2023 16:33:09 +0000
-Message-ID: <227916.rc1181100065@nixpkgs.nixlore.dev>
+Date: Sat, 29 Apr 2023 16:33:17 +0000
+Message-ID: <227916.rc1181100084@nixpkgs.nixlore.dev>
 In-Reply-To: <227916.rc1181097730@nixpkgs.nixlore.dev>
 References: <227916@nixpkgs.nixlore.dev> <227916.rc1181097730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227916#discussion_r1181100065
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227916#discussion_r1181100084
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    changelog = "https://github.com/lldap/lldap/blob/v${version}/CHANGELOG.md";
 > +    license = licenses.gpl3Plus;
 
-(i should really switch to using nixpkgs-hammering, so this is easier to catch during reviews :P)
+Oh! Thank you! I think I get it now :)
+
+@RaitoBezarius can you share why you think it should be `gpl3Plus` instead?
+Ref https://github.com/NixOS/nixpkgs/pull/227916#discussion_r1175169583
