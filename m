@@ -1,19 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: 4.6.5 -> 4.6.7
-Date: Sat, 29 Apr 2023 08:34:43 +0000
-Message-ID: <228847.c1528718398@nixpkgs.nixlore.dev>
-In-Reply-To: <228847@nixpkgs.nixlore.dev>
-References: <228847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: 1.27.3.14493 -> 1.28.0.15158
+Date: Sat, 29 Apr 2023 08:36:03 +0000
+Message-ID: <228848.merged.1682757363@nixpkgs.nixlore.dev>
+In-Reply-To: <228848@nixpkgs.nixlore.dev>
+References: <228848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228847#issuecomment-1528718398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228848
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228847` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- unciv
+Merged into master as 18843b8d60a04954ee17166ef94079de1de06014.
