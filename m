@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: symfony-cli prefers host's PHP binaries over binaries installed by Nix
-Date: Sat, 29 Apr 2023 07:19:09 +0000
-Message-ID: <228735.c1528698625@nixpkgs.nixlore.dev>
-In-Reply-To: <228735@nixpkgs.nixlore.dev>
-References: <228735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.wandb: disable more tests
+Date: Sat, 29 Apr 2023 07:25:16 +0000
+Message-ID: <228803.c1528700305@nixpkgs.nixlore.dev>
+In-Reply-To: <228803@nixpkgs.nixlore.dev>
+References: <228803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228735#issuecomment-1528698625
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228803#issuecomment-1528700305
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And I have to remind that this is about `symfony serve` command. `symfony php` command does look to be honoring $PATH correctly.
-
-Does this means that `symfony-cli` does not employ the same mechanism for locating `php` in the `symfony serve` and `symfony php` commands? which seems totally uncommon. It would be nice to have the confirmation from one of the maintainers (@fabpot ?)
+It seems that there are some flaky tests. I ~have the first test failing on aarch64-darwin~ (fine now 👀), but not on Hydra, for example.
