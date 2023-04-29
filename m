@@ -1,29 +1,29 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "mbledkowski" <mbledkowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayback: init at 0.19.1
-Date: Sat, 29 Apr 2023 19:18:15 +0000
-Message-ID: <228935.rc1181117873@nixpkgs.nixlore.dev>
-In-Reply-To: <228935.patch.142ca91f3687@nixpkgs.nixlore.dev>
-References: <228935@nixpkgs.nixlore.dev> <228935.patch.142ca91f3687@nixpkgs.nixlore.dev>
+Subject: Package request: Docker Desktop
+Date: Sat, 29 Apr 2023 19:19:47 +0000
+Message-ID: <228972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228935#discussion_r1181117873
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228972
+X-GitHub-Login: mbledkowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/wayback/default.nix b/pkgs/tools/misc/wayback/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  vendorHash = "sha256-TC4uwJswpD5oKqF/rpXqU/h+k0jErwhguT/LkdBA83Y=";
-> +
-> +  doCheck = false;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "wabarc";
-> +    repo = pname;
-> +    rev = "546785ea2ac950fd29e961586de1c167fac11ee8";
+**Project description**
 
-```suggestion
-    rev = "v${version}";
-```
+Docker Desktop is a one-click-install application for your Mac, Linux, or Windows environment that enables you to build and share containerized applications and microservices.
+
+It provides a straightforward GUI (Graphical User Interface) that lets you manage your containers, applications, and images directly from your machine. Docker Desktop can be used either on it’s own or as a complementary tool to the CLI.
+
+Docker Desktop reduces the time spent on complex setups so you can focus on writing code. It takes care of port mappings, file system concerns, and other default settings, and is regularly updated with bug fixes and security updates.
+
+**Metadata**
+
+* homepage URL: https://docs.docker.com/desktop/
+* source URL: https://github.com/docker/desktop-linux
+* license: unfree
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228972
