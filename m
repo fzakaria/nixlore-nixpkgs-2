@@ -1,47 +1,70 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "IndeedNotJames" <git@indeednotjames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/grafana-agent: add `extraFlags` option
-Date: Sat, 29 Apr 2023 09:48:57 +0000
-Message-ID: <228883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/grafana-agent: add `extraFlags` option
+Date: Sat, 29 Apr 2023 09:48:58 +0000
+Message-ID: <228883.patch.6eff44fff53b@nixpkgs.nixlore.dev>
+In-Reply-To: <228883@nixpkgs.nixlore.dev>
+References: <228883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228883/commits/6eff44fff53bf751cd73ef2f7d0adc3e46000cf7
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Certain configuration options in `grafana-agent` can't be set via config file.
-See https://grafana.com/docs/agent/latest/static/configuration/flags/
-
-Also took the liberty to convert `cfg.package` to `mkPackageOptionMD` in the same commit.
-I didn't really feel like this needs a separate commit, but not sure.
-Let me know if I should split it instead :)
-
-Not a breaking change.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228883
-base-commit: cb8d5f96532f963927b26ec3cf27effb776a74e0
+ .../services/monitoring/grafana-agent.nix     | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/grafana-agent.nix b/nixos/modules/services/monitoring/grafana-agent.nix
+index b7761c34fe51..a462e760f748 100644
+--- a/nixos/modules/services/monitoring/grafana-agent.nix
++++ b/nixos/modules/services/monitoring/grafana-agent.nix
+@@ -13,12 +13,7 @@ in
+   options.services.grafana-agent = {
+     enable = mkEnableOption (lib.mdDoc "grafana-agent");
+ 
+-    package = mkOption {
+-      type = types.package;
+-      default = pkgs.grafana-agent;
+-      defaultText = lib.literalExpression "pkgs.grafana-agent";
+-      description = lib.mdDoc "The grafana-agent package to use.";
+-    };
++    package = mkPackageOptionMD pkgs "grafana-agent" { };
+ 
+     credentials = mkOption {
+       description = lib.mdDoc ''
+@@ -37,11 +32,22 @@ in
+       };
+     };
+ 
++    extraFlags = mkOption {
++      type = with types; listOf str;
++      default = [ ];
++      example = [ "-enable-features=integrations-next" "-disable-reporting" ];
++      description = lib.mdDoc ''
++        Extra command-line flags passed to {command}`grafana-agent`.
++
++        See <https://grafana.com/docs/agent/latest/static/configuration/flags/>
++      '';
++    };
++
+     settings = mkOption {
+       description = lib.mdDoc ''
+-        Configuration for `grafana-agent`.
++        Configuration for {command}`grafana-agent`.
+ 
+-        See https://grafana.com/docs/agent/latest/configuration/
++        See <https://grafana.com/docs/agent/latest/configuration/>
+       '';
+ 
+       type = types.submodule {
+@@ -140,7 +146,7 @@ in
+         # We can't use Environment=HOSTNAME=%H, as it doesn't include the domain part.
+         export HOSTNAME=$(< /proc/sys/kernel/hostname)
+ 
+-        exec ${lib.getExe cfg.package} -config.expand-env -config.file ${configFile}
++        exec ${lib.getExe cfg.package} -config.expand-env -config.file ${configFile} ${escapeShellArgs cfg.extraFlags}
+       '';
+       serviceConfig = {
+         Restart = "always";
