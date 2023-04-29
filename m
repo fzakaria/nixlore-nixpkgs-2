@@ -1,23 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/lib/make-disk-image: do not compile a full arch QEMU to convert images
-Date: Sat, 29 Apr 2023 00:08:57 +0000
-Message-ID: <228801.rc1180889441@nixpkgs.nixlore.dev>
-In-Reply-To: <228801.rc1180845767@nixpkgs.nixlore.dev>
-References: <228801@nixpkgs.nixlore.dev> <228801.rc1180845767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.29 -> 1.11.30
+Date: Sat, 29 Apr 2023 00:09:32 +0000
+Message-ID: <228800.merged.1682726972@nixpkgs.nixlore.dev>
+In-Reply-To: <228800@nixpkgs.nixlore.dev>
+References: <228800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228801#discussion_r1180889441
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228800
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix b/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
-> @@ -85,7 +85,7 @@ in
->          ${pkgs.jq}/bin/jq -n \
->            --arg system_label ${lib.escapeShellArg config.system.nixos.label} \
->            --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
-> -          --arg root_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
-> +          --arg root_logical_bytes "$(${pkgs.qemu_kvm}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
-
-Yep, you're right.
+Merged into master as 339a0fd60f38d93f2ca6d6c4ebe5106d203da052.
