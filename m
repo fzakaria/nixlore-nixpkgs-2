@@ -1,29 +1,40 @@
-From: "mbledkowski" <mbledkowski@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Docker Desktop
-Date: Sat, 29 Apr 2023 19:19:47 +0000
-Message-ID: <228972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] betterspades: init at 0.1.5
+Date: Sat, 29 Apr 2023 19:22:09 +0000
+Message-ID: <228973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228972
-X-GitHub-Login: mbledkowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228973
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Description of changes
 
-Docker Desktop is a one-click-install application for your Mac, Linux, or Windows environment that enables you to build and share containerized applications and microservices.
+[BetterSpades](https://github.com/xtreme8000/BetterSpades), an Ace of Spades client targeted at low end systems
 
-It provides a straightforward GUI (Graphical User Interface) that lets you manage your containers, applications, and images directly from your machine. Docker Desktop can be used either on it’s own or as a complementary tool to the CLI.
+###### Things done
 
-Docker Desktop reduces the time spent on complex setups so you can focus on writing code. It takes care of port mappings, file system concerns, and other default settings, and is regularly updated with bug fixes and security updates.
-
-**Metadata**
-
-* homepage URL: https://docs.docker.com/desktop/
-* source URL: https://github.com/docker/desktop-linux
-* license: unfree
-* platforms: linux, darwin
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/228972
+GitHub: https://github.com/NixOS/nixpkgs/pull/228973
+base-commit: 919e734c96a71c1f76e184cb14db2b23762d9562
