@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
-Date: Sat, 29 Apr 2023 23:12:20 +0000
-Message-ID: <219815.rc1181139229@nixpkgs.nixlore.dev>
-In-Reply-To: <219815.rc1174656981@nixpkgs.nixlore.dev>
-References: <219815@nixpkgs.nixlore.dev> <219815.rc1174656981@nixpkgs.nixlore.dev>
+Date: Sat, 29 Apr 2023 23:37:12 +0000
+Message-ID: <219815.c1528896822@nixpkgs.nixlore.dev>
+In-Reply-To: <219815@nixpkgs.nixlore.dev>
+References: <219815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1181139229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#issuecomment-1528896822
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +  buildInputs = [ torch ] ++ lib.optionals cudaSupport [ cuda-redist ];
-> +
-> +  nativeCheckInputs = [ pytestCheckHook torchvision lmdb onnx onnxruntime scipy pyturbojpeg tifffile ];
-> +
-> +  propagatedBuildInputs = [
-> +    torch
-> +    opencv4
-> +    yapf
-
-Okay, so it is actually used in the code and not to format code. Thats fine.
+@ofborg build python310Packages.mmcv
