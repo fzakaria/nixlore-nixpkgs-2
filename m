@@ -1,19 +1,30 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "jontyms" <jontyms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcodeenv: use __noChroot to avoid permission errors
-Date: Sat, 29 Apr 2023 13:55:23 +0000
-Message-ID: <228696.c1528794297@nixpkgs.nixlore.dev>
-In-Reply-To: <228696@nixpkgs.nixlore.dev>
-References: <228696@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_transcrypt_1.1.0_=E2=86=92_2.2.3?=
+Date: Sat, 29 Apr 2023 13:58:46 +0000
+Message-ID: <228926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228696#issuecomment-1528794297
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228926
+X-GitHub-Login: jontyms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't the error:
-```
-/nix/store/xxx-xcode-wrapper-14.3/bin/xcodebuild: Operation not permitted
-```
-happen because that `xcodebuild` is a symlink to a location outside the sandbox? So it's a valid error, the derivation isn't pure as it is now.
+- Package name:
+- Latest released version:
+
+- Current version on the unstable channel:
+- Current version on the stable/release channel:
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@elasticdog
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228926
