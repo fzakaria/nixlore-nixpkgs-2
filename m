@@ -1,28 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayback: init at 0.19.1
-Date: Sat, 29 Apr 2023 19:29:35 +0000
-Message-ID: <228935.rc1181118987@nixpkgs.nixlore.dev>
-In-Reply-To: <228935.patch.142ca91f3687@nixpkgs.nixlore.dev>
-References: <228935@nixpkgs.nixlore.dev> <228935.patch.142ca91f3687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burp: build with openssl_legacy
+Date: Sat, 29 Apr 2023 19:29:57 +0000
+Message-ID: <228787.c1528856433@nixpkgs.nixlore.dev>
+In-Reply-To: <228787@nixpkgs.nixlore.dev>
+References: <228787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228935#discussion_r1181118987
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228787#issuecomment-1528856433
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/wayback/default.nix b/pkgs/tools/misc/wayback/default.nix
-> @@ -0,0 +1,35 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, buildGoModule
-> +, pkg-config
-> +, libtool
-> +, google-chrome
-
-```suggestion
-, chromium
-```
-They recommend chromium on the official website: https://docs.wabarc.eu.org/installation/
-Also youtube-dl could be useful too
+@Artturin thanks for pointing me at that tracking issue. I didn't know about `openssl_legacy` yet, and it turns out `burp` seems to work just fine with it. I've updated this PR accordingly, so it's ready to be reviewed again.
