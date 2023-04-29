@@ -1,34 +1,37 @@
-From: "Simonas Kazlauskas" <git@kazlauskas.me>
+From: "spietras" <spietras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-bin-unwrapped: patch glxtest/vaapitest for HW acceleration
-Date: Sat, 29 Apr 2023 21:15:52 +0000
-Message-ID: <228990.patch.e3623d85e743@nixpkgs.nixlore.dev>
-In-Reply-To: <228990@nixpkgs.nixlore.dev>
-References: <228990@nixpkgs.nixlore.dev>
+Subject: Re: How to use custom filesystems inside a virtual machine with bootloader?
+Date: Sat, 29 Apr 2023 21:18:07 +0000
+Message-ID: <228572.c1528874468@nixpkgs.nixlore.dev>
+In-Reply-To: <228572@nixpkgs.nixlore.dev>
+References: <228572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228990/commits/e3623d85e743bca1608f1f13f4200d13522dd8da
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228572#issuecomment-1528874468
+X-GitHub-Login: spietras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise Firefox bails to software rendering. It largely works, so not
-suprising if people just missed firefox not working :D
----
- pkgs/applications/networking/browsers/firefox-bin/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> This is complicated, do we want to have `makeItAVM :: NixOSConfig -> NixOSConfig` or `makeItAVM :: NixOSConfig -> VMConfig`, etc.
+> 
+> Modelling this properly is still an open problem IMHO.
 
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-index 052e0e149a8a..81dad4a41166 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-@@ -167,7 +167,8 @@ stdenv.mkDerivation {
- 
-       for executable in \
-         firefox firefox-bin plugin-container \
--        updater crashreporter webapprt-stub
-+        updater crashreporter webapprt-stub \
-+        glxtest vaapitest minidump-analyzer
-       do
-         if [ -e "$out/usr/lib/firefox-bin-${version}/$executable" ]; then
-           patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+I agree. But the way it works now just feels kinda messy to me.
+
+> NixOS modules can perform spooky interaction at distance, you cannot predict the order of your disks, therefore you cannot have reliable tests (or anything).
+> 
+> I am in the process of killing and deprecating APIs, we should rather use attrset-driven APIs.
+> 
+> `diskImages."root" = ...` `partitions."vda" = ...`
+
+I would be happy with whatever that works. I just tried to make a data model that enforces the order of items. While using `virtio` drives in `qemu` we can't specify how to device will be called, it's based on the order, so with ordered items we always know what devices they map to (e.g. first item will be `/dev/vda`). I guess that with attrsets there would be no way to enforce that a given disk should be at `/dev/vda`, it would be random or based on some sorting of keys.
+
+> I'd prefer much more structured things, why not plug disko into filesystems and let it drive the partitioning/mounting correctly for example.
+
+I have never used `disko`, but it seems like it's able to deal with a lot of different configurations, so if it's somehow possible to use it to set up partitions and filesystems for vm image then it would be awesome. However, I'm afraid that it assumes that the user knows beforehand how the devices are called (viewing them from inside a NixOS installer) and with virtual machines there are no pre-existing devices, they need to be created based on our configuration. And even if declarative management can deal with a lot of situations, there will always be some exceptions. So I think that there should always be a possibility for the user to do things manually his own way. "Simple things should be simple, complex things should be possible".
+
+> Did you try my PR? If that's enough for you, and you are not interested into it, let's close this issue because it's not actionable anymore IMHO.
+
+I tried it, but it only boots me to `UEFI Interactive Shell` with `useDefaultPartitionTable = true`. But one way or another, I can't really use the default partition layout, because my target layout is different. And with `useDefaultPartitionTable = false` it's the same story as before.
+
+I guess we can close this for now. I'm sure someone will pick it up in the future because it's very useful to be able to reproduce your custom system as close to 1:1 as possible in the virtual machine. But it seems that a lot needs to be changed, discussed and agreed upon to make it possible.
