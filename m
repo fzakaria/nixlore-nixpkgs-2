@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkl: {2019.3, 2023.0.0} -> 2023.1.0
-Date: Sat, 29 Apr 2023 08:12:11 +0000
-Message-ID: <228777.merged.1682755931@nixpkgs.nixlore.dev>
-In-Reply-To: <228777@nixpkgs.nixlore.dev>
-References: <228777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.ds-store: 1.3.0 -> 1.3.1
+Date: Sat, 29 Apr 2023 08:14:14 +0000
+Message-ID: <228814.merged.1682756054@nixpkgs.nixlore.dev>
+In-Reply-To: <228814@nixpkgs.nixlore.dev>
+References: <228814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228777
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228814
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e4bf2f7381510dbe64547b203422cf8ecb3f583.
+Merged into master as b9e377e348fe6240238402bfd941df05e2aeb812.
