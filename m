@@ -1,41 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libzim: 8.1.1 -> 8.2.0
-Date: Sat, 29 Apr 2023 22:52:34 +0000
-Message-ID: <229001.patch.56a7263546c8@nixpkgs.nixlore.dev>
-In-Reply-To: <229001@nixpkgs.nixlore.dev>
-References: <229001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.fakeredis: 2.11.1 -> 2.11.2
+Date: Sat, 29 Apr 2023 22:52:46 +0000
+Message-ID: <229002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229001/commits/56a7263546c89f47bbfa3b54c43c7b2e3d63d9d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229002
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openzim/libzim/compare/refs/tags/8.1.1...8.2.0
+Diff: https://github.com/dsoftwareinc/fakeredis-py/compare/refs/tags/v2.11.1...v2.11.2
 
-Changelog: https://github.com/openzim/libzim/releases/tag/8.2.0
+Changelog: https://github.com/cunla/fakeredis-py/releases/tag/v2.11.2
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/libzim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libzim/default.nix b/pkgs/development/libraries/libzim/default.nix
-index c1b7b0f11d0a..0f2ad8406376 100644
---- a/pkgs/development/libraries/libzim/default.nix
-+++ b/pkgs/development/libraries/libzim/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libzim";
--  version = "8.1.1";
-+  version = "8.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "openzim";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-t3ssScI66oJ0lT1saAFLJACAZZmfBqZP0EGUM8MykHY=";
-+    hash = "sha256-Xh1SQNmG4lQ3f/g+i5m36LJO9JlPzP4bNqhyyKT7NEA=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/229002
+base-commit: 3e245c408009d51b666ea1e23c49f5654956ba6c
