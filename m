@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mentallyinspired" <mentallyinspired@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3.pkgs.jinja2: build offline documentation
-Date: Sat, 29 Apr 2023 15:15:32 +0000
-Message-ID: <224253.c1528810368@nixpkgs.nixlore.dev>
-In-Reply-To: <224253@nixpkgs.nixlore.dev>
-References: <224253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] svtplay-dl: 4.14 -> 4.20
+Date: Sat, 29 Apr 2023 17:47:04 +0000
+Message-ID: <224195.closed.1682790424@nixpkgs.nixlore.dev>
+In-Reply-To: <224195@nixpkgs.nixlore.dev>
+References: <224195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224253#issuecomment-1528810368
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224195
+X-GitHub-Login: mentallyinspired
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks !
+Closed without merging.
