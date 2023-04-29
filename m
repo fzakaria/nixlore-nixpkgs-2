@@ -1,24 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.postgresql: fix build
-Date: Sat, 29 Apr 2023 16:08:20 +0000
-Message-ID: <228349.rc1181097217@nixpkgs.nixlore.dev>
-In-Reply-To: <228349.patch.8d4a81b1851b@nixpkgs.nixlore.dev>
-References: <228349@nixpkgs.nixlore.dev> <228349.patch.8d4a81b1851b@nixpkgs.nixlore.dev>
+Subject: Re: systemd randomly starting oneshot timer services when activating
+Date: Sat, 29 Apr 2023 18:22:39 +0000
+Message-ID: <228528.c1528844705@nixpkgs.nixlore.dev>
+In-Reply-To: <228528@nixpkgs.nixlore.dev>
+References: <228528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228349#discussion_r1181097217
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228528#issuecomment-1528844705
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-> @@ -103,6 +103,25 @@ let
->        ./patches/hardcode-pgxs-path.patch
->        ./patches/specify_pkglibdir_at_runtime.patch
->        ./patches/findstring.patch
-> +
-> +      # Fix required for musl libc, but it can be applied everywhere
-> +      (fetchpatch {
+I went spelunking in the logs, and might have found what's up:
 
-Since I don't know about darwin, I gotta ask: how does this behave there?
+```
+Apr 26 22:47:49 systemd[1]: inotify event for /etc/localtime
+Apr 26 22:47:49 systemd[1]: Timezone has been changed (now: EDT).
+Apr 26 22:47:49 systemd[1]: x.timer: Timezone change, recalculating next elapse.
+Apr 26 22:47:49 systemd[1]: x.timer: Realtime timer elapses at Thu 2023-04-27 00:00:00 UTC.
+Apr 26 22:47:49 systemd[1]: x.timer: Timer elapsed.
+```
+
+I didn't change my timezone, though. 🤔
