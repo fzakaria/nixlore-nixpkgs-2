@@ -1,17 +1,15 @@
-From: "Dekker1" <Dekker1@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minizinc: enable gecode and cbc solvers by default
-Date: Sat, 29 Apr 2023 01:37:21 +0000
-Message-ID: <228752.c1528434136@nixpkgs.nixlore.dev>
-In-Reply-To: <228752@nixpkgs.nixlore.dev>
-References: <228752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musl: tighten platforms
+Date: Sat, 29 Apr 2023 01:41:01 +0000
+Message-ID: <228712.c1528440988@nixpkgs.nixlore.dev>
+In-Reply-To: <228712@nixpkgs.nixlore.dev>
+References: <228712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228752#issuecomment-1528434136
-X-GitHub-Login: Dekker1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228712#issuecomment-1528440988
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have much experience with Nix (although I do really like the idea behind the package management system), but if the goal is to make the MiniZinc package compatible with the official MiniZinc bundles, then you will also have to include the HiGHS solver.
-
-If the choice was up to me, then I wouldn't include them as optional dependencies as this is not how they're seen in the official releases. They have been made optional in the build system to make development easier.
+freshBootstrapTools successfully built on riscv64-linux by 0x4a6f (#exotic:nixos.org)
