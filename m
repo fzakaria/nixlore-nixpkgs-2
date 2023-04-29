@@ -1,40 +1,74 @@
-From: "polarmutex" <polarmutex@users.noreply.github.com>
+From: "Brian Ryall" <brian@brianryall.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beancount-mode: init at 2023-02-04
-Date: Sat, 29 Apr 2023 15:53:00 +0000
-Message-ID: <228942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.beancount: init at 20230205.436
+Date: Sat, 29 Apr 2023 15:53:01 +0000
+Message-ID: <228942.patch.e66ff4e6a836@nixpkgs.nixlore.dev>
+In-Reply-To: <228942@nixpkgs.nixlore.dev>
+References: <228942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228942/commits/e66ff4e6a836dd04fdca7e78577bc7b579274f54
 X-GitHub-Login: polarmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-emacs plugin for beancount files
-
-###### Things done
-
-- Built on platform(s)
-  - [ x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228942
-base-commit: e3f7ddd4554c6b1a1d9b72a6c74e15d5027f8a91
+ .../emacs/elisp-packages/manual-packages.nix  |  2 ++
+ .../manual-packages/beancount/default.nix     | 35 +++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/beancount/default.nix
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 8f79040c4f21..9ed5f23dead0 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -13,6 +13,8 @@ in
+ 
+   agda2-mode = callPackage ./manual-packages/agda2-mode { };
+ 
++  beancount = callPackage ./manual-packages/beancount { };
++
+   cask = callPackage ./manual-packages/cask { };
+ 
+   control-lock = callPackage ./manual-packages/control-lock { };
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/beancount/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/beancount/default.nix
+new file mode 100644
+index 000000000000..0e3c66e03242
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/beancount/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, melpaBuild
++, fetchFromGitHub
++, emacs
++, writeText
++}:
++
++let
++  rev = "519bfd868f206ed2fc538a57cdb631c4fec3c93e";
++in
++melpaBuild {
++  pname = "beancount";
++  version = "20230205.436";
++
++  src = fetchFromGitHub {
++    owner = "beancount";
++    repo = "beancount-mode";
++    inherit rev;
++    hash = "sha256-nTEXJdPEPZpNm06uYvRxLuiOHmsiIgMLerd//dA0+KQ=";
++  };
++
++  commit = rev;
++
++  recipe = writeText "recipe" ''
++    (beancount :repo "beancount/beancount-mode" :fetcher github)
++  '';
++
++  meta = {
++    homepage = "https://github.com/beancount/beancount-mode";
++    description = "Emacs major-mode to work with Beancount ledger files";
++    maintainers = with lib.maintainers; [ polarmutex ];
++    license = lib.licenses.gpl3Only;
++    inherit (emacs.meta) platforms;
++  };
++}
