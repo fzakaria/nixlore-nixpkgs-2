@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serial-studio: init at 1.1.7
-Date: Sat, 29 Apr 2023 18:47:56 +0000
-Message-ID: <226515.c1528848775@nixpkgs.nixlore.dev>
-In-Reply-To: <226515@nixpkgs.nixlore.dev>
-References: <226515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radianWrapper: Explicitly set R_HOME and always have R in buildInputs
+Date: Sat, 29 Apr 2023 22:17:35 +0000
+Message-ID: <226447.r1407031143@nixpkgs.nixlore.dev>
+In-Reply-To: <226447@nixpkgs.nixlore.dev>
+References: <226447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226515#issuecomment-1528848775
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226447#pullrequestreview-1407031143
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2155
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
