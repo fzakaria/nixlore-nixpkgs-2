@@ -1,22 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.keba-kecontact: init at 3.0.3
-Date: Sat, 29 Apr 2023 20:17:31 +0000
-Message-ID: <228981.c1528864501@nixpkgs.nixlore.dev>
-In-Reply-To: <228981@nixpkgs.nixlore.dev>
-References: <228981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbdoom-3-bfg: 1.4.0 -> 1.5.0
+Date: Sat, 29 Apr 2023 20:17:51 +0000
+Message-ID: <228952.c1528864543@nixpkgs.nixlore.dev>
+In-Reply-To: <228952@nixpkgs.nixlore.dev>
+References: <228952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228981#issuecomment-1528864501
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228952#issuecomment-1528864543
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Needs a tiny patch on darwin:
 
-  4 packages built:
-
-- python310Packages.keba-kecontact
-- python310Packages.keba-kecontact.dist
-- python311Packages.keba-kecontact
-- python311Packages.keba-kecontact.dist
+```nix
+  postPatch = ''
+    substituteInPlace neo/extern/nvrhi/tools/shaderCompiler/CMakeLists.txt \
+      --replace "AppleClang" "Clang"
+  '';
+```
