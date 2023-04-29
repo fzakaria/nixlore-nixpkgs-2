@@ -1,24 +1,27 @@
 From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lldap: init at 0.4.3; nixos/lldap: init; nixosTests.lldap: init
-Date: Sat, 29 Apr 2023 16:07:48 +0000
-Message-ID: <227916.c1528820328@nixpkgs.nixlore.dev>
-In-Reply-To: <227916@nixpkgs.nixlore.dev>
-References: <227916@nixpkgs.nixlore.dev>
+Date: Sat, 29 Apr 2023 16:12:28 +0000
+Message-ID: <227916.rc1181097730@nixpkgs.nixlore.dev>
+In-Reply-To: <227916.patch.5eb2e64d80c6@nixpkgs.nixlore.dev>
+References: <227916@nixpkgs.nixlore.dev> <227916.patch.5eb2e64d80c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227916#issuecomment-1528820328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227916#discussion_r1181097730
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227916` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    inherit (nixosTests) lldap;
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "A lightweight authentication server that provides an opinionated, simplified LDAP interface for authentication";
+> +    homepage = "https://github.com/lldap/lldap";
+> +    changelog = "https://github.com/lldap/lldap/blob/v${version}/CHANGELOG.md";
+> +    license = licenses.gpl3Plus;
 
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  1 package built:
-
-- lldap
+Oh just realized, I think this should just be `gpl3Only` - I don't see the "or later" exception defined anywhere in the source.
