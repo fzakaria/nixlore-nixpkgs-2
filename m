@@ -1,15 +1,17 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radianWrapper: Explicitly set R_HOME and always have R in buildInputs
-Date: Sat, 29 Apr 2023 06:09:26 +0000
-Message-ID: <226447.c1528678937@nixpkgs.nixlore.dev>
-In-Reply-To: <226447@nixpkgs.nixlore.dev>
-References: <226447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kobodeluxe: fix game being stuck in the pause state
+Date: Sat, 29 Apr 2023 07:45:03 +0000
+Message-ID: <226299.r1406894218@nixpkgs.nixlore.dev>
+In-Reply-To: <226299@nixpkgs.nixlore.dev>
+References: <226299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226447#issuecomment-1528678937
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226299#pullrequestreview-1406894218
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jbedo: I've added `--set R_HOME ${R}/lib/R` to the wrapper. I've tested it out on a couple of machines and it works for me on both. However, this error does tend to pop up arbitrarily in my experience so please have a look and see if this works for you now.
+Changes requested.
+
+Please refactor your commits and follow the commit message guidelines.
