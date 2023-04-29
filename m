@@ -1,42 +1,29 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: build from source
-Date: Sat, 29 Apr 2023 17:16:29 +0000
-Message-ID: <228907.rc1181104775@nixpkgs.nixlore.dev>
-In-Reply-To: <228907.patch.8f1451462e15@nixpkgs.nixlore.dev>
-References: <228907@nixpkgs.nixlore.dev> <228907.patch.8f1451462e15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/stargazer: fix route ordering
+Date: Sat, 29 Apr 2023 17:16:49 +0000
+Message-ID: <228817.rc1181104798@nixpkgs.nixlore.dev>
+In-Reply-To: <228817.patch.21c4f1315e7e@nixpkgs.nixlore.dev>
+References: <228817@nixpkgs.nixlore.dev> <228817.patch.21c4f1315e7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228907#discussion_r1181104775
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228817#discussion_r1181104798
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
-> @@ -1,104 +1,90 @@
+> diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
+> @@ -21,143 +20,174 @@ let
 > [...]
-> -, libXdamage, libXext, libXfixes, libXi, libXrandr, libXrender, libXtst
-> -, libxcb, libuuid, libxshmfence, nspr, nss, pango, mesa
-> -
-> -, systemd
-> +{ lib, stdenv, fetchFromGitHub, fetchYarnDeps, makeDesktopItem
-> +, copyDesktopItems, desktopToDarwinBundle, fixup_yarn_lock, makeWrapper, nodejs
-> +, yarn
-> +, electron
+> -      description = lib.mdDoc ''
+> +      description = mdDoc ''
+>          Set to false to disable automatic certificate generation.
+>          Use if you want to provide your own certs.
+>        '';
+>      };
+>  
+> -    regenCerts = lib.mkOption {
 
-```suggestion
-{ lib
-, stdenv
-, fetchFromGitHub
-, fetchYarnDeps
-, makeDesktopItem
-, copyDesktopItems
-, desktopToDarwinBundle
-, fixup_yarn_lock
-, makeWrapper
-, nodejs
-, yarn
-, electron
-```
+Those cosmetic changes, put them in another commit.
 
-I suggest put each attribute in a single line here. It helps in future diffs.
+Better yet, undo them. `with lib;` is a plague we should remove from the codebase.
