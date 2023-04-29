@@ -1,61 +1,42 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "InLaw" <InLaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.feline-nvim: update repo owner
-Date: Sat, 29 Apr 2023 10:58:01 +0000
-Message-ID: <228895.patch.871c8e661c61@nixpkgs.nixlore.dev>
-In-Reply-To: <228895@nixpkgs.nixlore.dev>
-References: <228895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update xdg-utils default.nix
+Date: Sat, 29 Apr 2023 10:58:19 +0000
+Message-ID: <228896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228895/commits/871c8e661c615fbd6fbb3d81405c4002bf652f56
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228896
+X-GitHub-Login: InLaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-feline-nvim has been archived, development continues at
-https://github.com/freddiehaddad/feline.nvim
+update to newer version
+rev / sha256
+- e.g. to include patch https://cgit.freedesktop.org/xdg/xdg-utils/commit/?id=1a58bc28f6844898532daf9ee1bf6da7764955a9
 
-For more info see
-https://www.reddit.com/r/neovim/comments/116av04/felinenvim_is_archived_you_can_blame_reddit_for/
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/editors/vim/plugins/generated.nix    | 10 +++++-----
- pkgs/applications/editors/vim/plugins/vim-plugin-names |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index a9d5549cac82..e74c97d1c5f0 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -2975,14 +2975,14 @@ final: prev:
- 
-   feline-nvim = buildVimPluginFrom2Nix {
-     pname = "feline.nvim";
--    version = "2022-12-22";
-+    version = "2023-03-29";
-     src = fetchFromGitHub {
--      owner = "famiu";
-+      owner = "freddiehaddad";
-       repo = "feline.nvim";
--      rev = "d48b6f92c6ccdd6654c956f437be49ea160b5b0c";
--      sha256 = "1d3sj499mj63djy2bjp7yx5qyrzsq8gphzy3wl9fnfnni1bzwg4g";
-+      rev = "a02bcdde649cdfca0e25d2dd693ba140233b5c3e";
-+      sha256 = "0s646hd3pbzv5i8vpsk019hwgyqnrd3qhm6lzilqlydrz3yx3b87";
-     };
--    meta.homepage = "https://github.com/famiu/feline.nvim/";
-+    meta.homepage = "https://github.com/freddiehaddad/feline.nvim/";
-   };
- 
-   fennel-vim = buildVimPluginFrom2Nix {
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 272e3d087beb..c93095642419 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -248,7 +248,7 @@ https://github.com/fenetikm/falcon/,,
- https://github.com/brooth/far.vim/,,
- https://github.com/konfekt/fastfold/,,
- https://github.com/lilydjwg/fcitx.vim/,fcitx5,
--https://github.com/feline-nvim/feline.nvim/,,
-+https://github.com/freddiehaddad/feline.nvim/,,
- https://github.com/bakpakin/fennel.vim/,,
- https://github.com/lambdalisue/fern.vim/,,
- https://github.com/wincent/ferret/,,
+GitHub: https://github.com/NixOS/nixpkgs/pull/228896
+base-commit: 7449971a3ecf857b4a554cf79b1d9dcc1a4647d8
