@@ -1,81 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.responses: 0.22.0 -> 0.23.1
-Date: Sat, 29 Apr 2023 23:37:17 +0000
-Message-ID: <229017.patch.d0f13efc0615@nixpkgs.nixlore.dev>
-In-Reply-To: <229017@nixpkgs.nixlore.dev>
-References: <229017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Cimg lockstep
+Date: Sat, 29 Apr 2023 23:39:31 +0000
+Message-ID: <228986.rc1181141283@nixpkgs.nixlore.dev>
+In-Reply-To: <228986.rc1181137622@nixpkgs.nixlore.dev>
+References: <228986@nixpkgs.nixlore.dev> <228986.rc1181137622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229017/commits/d0f13efc061536af2ea1bf95c369d825def789ec
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228986#discussion_r1181141283
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/getsentry/responses/blob/0.23.1/CHANGES
----
- .../python-modules/responses/default.nix       | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
+> @@ -70,48 +62,60 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # TODO: build this from source
+> +    # Reference: src/Makefile, directive gmic_stdlib.h
+> +    gmic_stdlib = fetchurl {
+> +      name = "gmic_stdlib.h";
+> +      url = "http://gmic.eu/gmic_stdlib${lib.replaceStrings ["."] [""] finalAttrs.version}.h";
+> +      hash = "sha256-ExMCxFkkctqrdSy5M/TXD5GBRmRA9YEdsYW8nWiTEYY=";
+> +    };
+> +  in ''
 
-diff --git a/pkgs/development/python-modules/responses/default.nix b/pkgs/development/python-modules/responses/default.nix
-index c549b86bbf16..a1e21b8fbcdc 100644
---- a/pkgs/development/python-modules/responses/default.nix
-+++ b/pkgs/development/python-modules/responses/default.nix
-@@ -5,8 +5,11 @@
- , pytest-httpserver
- , pytestCheckHook
- , pythonOlder
-+, pyyaml
- , requests
--, toml
-+, tomli
-+, tomli-w
-+, types-pyyaml
- , types-toml
- , typing-extensions
- , urllib3
-@@ -14,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "responses";
--  version = "0.22.0";
-+  version = "0.23.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,13 +27,14 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = pname;
--    rev = version;
--    hash = "sha256-VOIpowxPvYmufnj9MM/vMtZQDIOxorAhMCNK0fX/j1U=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-BU90nUZVqowFMn78KfbBEf59X7Q/1itvkGFdOzy4D2c=";
-   };
- 
-   propagatedBuildInputs = [
-+    pyyaml
-     requests
--    toml
-+    types-pyyaml
-     types-toml
-     urllib3
-   ]  ++ lib.optionals (pythonOlder "3.8") [
-@@ -42,6 +46,9 @@ buildPythonPackage rec {
-     pytest-asyncio
-     pytest-httpserver
-     pytestCheckHook
-+    tomli-w
-+  ] ++ lib.optionals (pythonOlder "3.11") [
-+    tomli
-   ];
- 
-   pythonImportsCheck = [
-@@ -51,6 +58,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python module for mocking out the requests Python library";
-     homepage = "https://github.com/getsentry/responses";
-+    changelog = "https://github.com/getsentry/responses/blob/${version}/CHANGES";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
+Oh frak, this is self-referent! It uses gmic to generate gmic-stdlib!
+
+https://github.com/GreycLab/gmic/blob/cc41e1d5de0fd01f6ae48d5d8df6fc73a9188558/src/Makefile#L735
+
+I need to re-read all theory about bootstrap in Nixpkgs...
