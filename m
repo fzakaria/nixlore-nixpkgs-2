@@ -1,88 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.beautifulsoup4: 4.11.2 -> 4.12.2
-Date: Sat, 29 Apr 2023 23:21:53 +0000
-Message-ID: <229012.patch.de9cb16e7774@nixpkgs.nixlore.dev>
-In-Reply-To: <229012@nixpkgs.nixlore.dev>
-References: <229012@nixpkgs.nixlore.dev>
+Subject: Re: Inkscape missing icons
+Date: Sat, 29 Apr 2023 23:24:01 +0000
+Message-ID: <228730.c1528894844@nixpkgs.nixlore.dev>
+In-Reply-To: <228730@nixpkgs.nixlore.dev>
+References: <228730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229012/commits/de9cb16e77745c80cb05e8a816e0fef92109f8b2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228730#issuecomment-1528894844
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.launchpad.net/beautifulsoup/tree/CHANGELOG?h=4.12.2
----
- .../python-modules/beautifulsoup4/default.nix | 23 +++++++++++++------
- 1 file changed, 16 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/python-modules/beautifulsoup4/default.nix b/pkgs/development/python-modules/beautifulsoup4/default.nix
-index 09d2e90e16e0..4a9063365d68 100644
---- a/pkgs/development/python-modules/beautifulsoup4/default.nix
-+++ b/pkgs/development/python-modules/beautifulsoup4/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , chardet
-+, hatchling
- , html5lib
- , lxml
- , pytestCheckHook
-@@ -12,8 +13,8 @@
- 
- buildPythonPackage rec {
-   pname = "beautifulsoup4";
--  version = "4.11.2";
--  format = "setuptools";
-+  version = "4.12.2";
-+  format = "pyproject";
- 
-   outputs = ["out" "doc"];
- 
-@@ -21,23 +22,31 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vEvdpnF95aKYdDb7jXL0XckN2Fa9/VEqExTOkDSaAQY=";
-+    hash = "sha256-SSu8adyjXRLarHHE2xv/8Mh2wA70ov+sziJtRjjrcto=";
-   };
- 
-   nativeBuildInputs = [
-+    hatchling
-     sphinxHook
-   ];
- 
-   propagatedBuildInputs = [
-     chardet
--    html5lib
--    lxml
-     soupsieve
-   ];
- 
-+  passthru.optional-dependencies = {
-+    html5lib = [
-+      html5lib
-+    ];
-+    lxml = [
-+      lxml
-+    ];
-+  };
-+
-   nativeCheckInputs = [
-     pytestCheckHook
--  ];
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
- 
-   pythonImportsCheck = [
-     "bs4"
-@@ -45,8 +54,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     changelog = "https://git.launchpad.net/beautifulsoup/tree/CHANGELOG?h=${version}";
--    homepage = "http://crummy.com/software/BeautifulSoup/bs4/";
-     description = "HTML and XML parser";
-+    homepage = "http://crummy.com/software/BeautifulSoup/bs4/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ domenkozar ];
-   };
+Well, if I understand the specification https://specifications.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html correctly, it is possible by copying e.g. the adwaita theme in a hicolor folder (the hicolor theme being the fallback theme), and add this folder in XDG_DATA_DIRS in inkscape's wrapper, last in the list to be sure that we pick it when no better alternative exists. Am I missing something?
