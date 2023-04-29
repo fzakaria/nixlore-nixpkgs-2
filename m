@@ -1,39 +1,38 @@
-From: "netfox" <say-hi@netfox.rip>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add netfox
+Subject: [PATCH 1/1] tauon: 7.6.3 -> 7.6.4
 Date: Sat, 29 Apr 2023 10:46:43 +0000
-Message-ID: <228891.patch.eae0208250dc@nixpkgs.nixlore.dev>
-In-Reply-To: <228891@nixpkgs.nixlore.dev>
-References: <228891@nixpkgs.nixlore.dev>
+Message-ID: <228892.patch.485b45741126@nixpkgs.nixlore.dev>
+In-Reply-To: <228892@nixpkgs.nixlore.dev>
+References: <228892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228891/commits/eae0208250dc7e38331421a3101f836bcd88e58e
-X-GitHub-Login: 0xnetfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228892/commits/485b45741126a5abe259ddcd34e036cf96083a35
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/applications/audio/tauon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9ea2f578de3a..1d65a6367fc0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10945,6 +10945,16 @@
-     githubId = 34162313;
-     name = "Jason Wing";
+diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
+index a75110c15da6..23dd5e8fa6fd 100644
+--- a/pkgs/applications/audio/tauon/default.nix
++++ b/pkgs/applications/audio/tauon/default.nix
+@@ -25,13 +25,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tauon";
+-  version = "7.6.3";
++  version = "7.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "Taiko2k";
+     repo = "TauonMusicBox";
+     rev = "v${version}";
+-    hash = "sha256-cNR4Ffn9HvgL5KV4FUSnbzEh6VfoKaIbfpb18/qKEns=";
++    hash = "sha256-xMUQ2LabxuvCdd7dsoXPN3tjkDxfXIQ8UrJcsGQ+EEU=";
    };
-+  netfox = {
-+    name = "netfox";
-+    email = "say-hi@netfox.rip";
-+    matrix = "@netfox:catgirl.cloud";
-+    github = "0xnetfox";
-+    githubId = 97521402;
-+    keys = [{
-+      fingerprint = "E8E9 43D7 EB83 DB77 E41C  D87F 9C77 CB70 F2E6 3EF7";
-+    }];
-+  };
-   netixx = {
-     email = "dev.espinetfrancois@gmail.com";
-     github = "netixx";
+ 
+   postUnpack = ''
