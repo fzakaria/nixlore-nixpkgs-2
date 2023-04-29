@@ -1,44 +1,75 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipman: 1.6.1 -> 1.6.2, re-add myself as maintainer, install man-pages
-Date: Sat, 29 Apr 2023 11:24:52 +0000
-Message-ID: <228901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipman: 1.6.1 -> 1.6.2, re-add myself as maintainer, install man-pages
+Date: Sat, 29 Apr 2023 11:24:53 +0000
+Message-ID: <228901.patch.5a1e93e67ff0@nixpkgs.nixlore.dev>
+In-Reply-To: <228901@nixpkgs.nixlore.dev>
+References: <228901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228901/commits/5a1e93e67ff04bf71d1c215295c8383c93f607c1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 ChangeLog: https://github.com/yory8/clipman/releases/tag/v1.6.2
 
-While it's not the ideal tool, it's the closest one to what I want to have (clipboard contents being retained after closing a terminal on sway), so I guess I'll have to stick to it for now. And since I already packaged it, I decided to just become a maintainer again.
+While it's not the ideal tool, it's the closest one to what I want to
+have (clipboard contents being retained after closing a terminal on sway),
+so I guess I'll have to stick to it for now. And since I already
+packaged it, I decided to just become a maintainer again.
 
-There are no functional changes in this release, however the man-page got improved. Adapted the package to also install it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+There are no functional changes in this release, however the man-page
+got improved. Adapted the package to also install it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228901
-base-commit: 1314174d3a1d5c7787acdf9259873f275bcfec5b
+ pkgs/tools/wayland/clipman/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/wayland/clipman/default.nix b/pkgs/tools/wayland/clipman/default.nix
+index d91699ba7295..1382e7d0838d 100644
+--- a/pkgs/tools/wayland/clipman/default.nix
++++ b/pkgs/tools/wayland/clipman/default.nix
+@@ -3,35 +3,39 @@
+ , lib
+ , wl-clipboard
+ , makeWrapper
++, installShellFiles
+ }:
+ 
+ buildGoModule rec {
+   pname = "clipman";
+-  version = "1.6.1";
++  version = "1.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "yory8";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-aZvtgeaS3xxl5/A/Pwlbu0sI7bw2MONbEIK42IDcMy0=";
++    sha256 = "sha256-lahya0w1bgcTnpxANxNT2MIWu5yVUdqQl19kQzwUdAw=";
+   };
+ 
+   vendorSha256 = "sha256-Z/sVCJz/igPDdeczC6pemLub6X6z4ZGlBwBmRsEnXKI=";
+ 
++  outputs = [ "out" "man" ];
++
+   doCheck = false;
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper installShellFiles ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/clipman \
+       --prefix PATH : ${lib.makeBinPath [ wl-clipboard ]}
++    installManPage docs/*.1
+   '';
+ 
+   meta = with lib; {
+     homepage = "https://github.com/yory8/clipman";
+     description = "A simple clipboard manager for Wayland";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ ma27 ];
+     platforms = platforms.linux;
+   };
+ }
