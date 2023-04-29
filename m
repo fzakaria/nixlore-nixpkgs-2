@@ -1,31 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlang_nox: 25.3 -> 25.3.1
-Date: Sat, 29 Apr 2023 20:19:41 +0000
-Message-ID: <228985.patch.834144a275f8@nixpkgs.nixlore.dev>
-In-Reply-To: <228985@nixpkgs.nixlore.dev>
-References: <228985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wthrr: 1.0.1 -> 1.0.2
+Date: Sat, 29 Apr 2023 20:22:50 +0000
+Message-ID: <228970.c1528865353@nixpkgs.nixlore.dev>
+In-Reply-To: <228970@nixpkgs.nixlore.dev>
+References: <228970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228985/commits/834144a275f82c914505c6ba3e738eda9c84da44
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228970#issuecomment-1528865353
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/erlang/25.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 228970` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/erlang/25.nix b/pkgs/development/interpreters/erlang/25.nix
-index 16481441ccc8..bf61b9ee24c6 100644
---- a/pkgs/development/interpreters/erlang/25.nix
-+++ b/pkgs/development/interpreters/erlang/25.nix
-@@ -1,6 +1,6 @@
- { mkDerivation }:
- 
- mkDerivation {
--  version = "25.3";
--  sha256 = "UOBrDaXpvpeM79VN0PxVQ1XsYI+OYWBbaBfYE5lZXgE=";
-+  version = "25.3.1";
-+  sha256 = "dMMw4UbZMsmb3t0S2X2EpbTKZPKTaWWbSP4OUGWnC4c=";
- }
+  1 package built:
+
+- wthrr
