@@ -1,45 +1,17 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Dekker1" <Dekker1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: moonlight-qt
-Date: Sat, 29 Apr 2023 01:32:12 +0000
-Message-ID: <228828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizinc: enable gecode and cbc solvers by default
+Date: Sat, 29 Apr 2023 01:37:21 +0000
+Message-ID: <228752.c1528434136@nixpkgs.nixlore.dev>
+In-Reply-To: <228752@nixpkgs.nixlore.dev>
+References: <228752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228828
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228752#issuecomment-1528434136
+X-GitHub-Login: Dekker1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+I don't have much experience with Nix (although I do really like the idea behind the package management system), but if the goal is to make the MiniZinc package compatible with the official MiniZinc bundles, then you will also have to include the HiGHS solver.
 
-Steps to reproduce the behavior:
-1. build `moonlight-qt`
-
-### Build log
-https://hydra.nixos.org/build/217464408/nixlog/1
-(also experiencing this locally)
-
-### Additional context
-
-Likely caused by [one of these commits](https://hydra.nixos.org/api/scmdiff?branch=&uri=https%3A%2F%2Fgithub.com%2FNixOS%2Fnixpkgs.git&rev1=92d5bc4563c80647228696d6cf5d6d11b7a430a7&rev2=d12fa94d29856187b1c80db4edf4588df986d217&type=git).
-
-### Notify maintainers
-
-@luc65r 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.0, NixOS, 23.05 (Stoat), 23.05.20230426.d6b863f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.0`
- - nixpkgs: `/nix/store/wsci3as2flp84w6w5gzbyphxzf6ilasd-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/228828
+If the choice was up to me, then I wouldn't include them as optional dependencies as this is not how they're seen in the official releases. They have been made optional in the build system to make development easier.
