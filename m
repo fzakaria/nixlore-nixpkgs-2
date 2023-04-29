@@ -1,15 +1,35 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 6.16.0 -> 6.17.0
-Date: Sat, 29 Apr 2023 17:17:50 +0000
-Message-ID: <228758.merged.1682788670@nixpkgs.nixlore.dev>
-In-Reply-To: <228758@nixpkgs.nixlore.dev>
-References: <228758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: build from source
+Date: Sat, 29 Apr 2023 17:19:09 +0000
+Message-ID: <228907.rc1181105006@nixpkgs.nixlore.dev>
+In-Reply-To: <228907.patch.8f1451462e15@nixpkgs.nixlore.dev>
+References: <228907@nixpkgs.nixlore.dev> <228907.patch.8f1451462e15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228758
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228907#discussion_r1181105006
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c8d82a7a557bd47ab763ff6c32f0d94a33edd3c.
+> diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
+> @@ -1,104 +1,90 @@
+> [...]
+>    };
+>  
+>    nativeBuildInputs = [
+> -    autoPatchelfHook
+> -    rpmextract
+> -    wrapGAppsHook
+> -  ];
+> +    copyDesktopItems fixup_yarn_lock makeWrapper nodejs yarn
+
+```suggestion
+    copyDesktopItems
+    fixup_yarn_lock
+    makeWrapper
+    nodejs
+    yarn
+```
+
+Same as above, it should be better for future diffs and readability
