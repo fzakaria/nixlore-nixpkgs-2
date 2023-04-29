@@ -1,40 +1,88 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.beautifulsoup4: 4.11.2 -> 4.12.2
-Date: Sat, 29 Apr 2023 23:21:52 +0000
-Message-ID: <229012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.beautifulsoup4: 4.11.2 -> 4.12.2
+Date: Sat, 29 Apr 2023 23:21:53 +0000
+Message-ID: <229012.patch.de9cb16e7774@nixpkgs.nixlore.dev>
+In-Reply-To: <229012@nixpkgs.nixlore.dev>
+References: <229012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229012/commits/de9cb16e77745c80cb05e8a816e0fef92109f8b2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://git.launchpad.net/beautifulsoup/tree/CHANGELOG?h=4.12.2
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229012
-base-commit: c94b3f2da8f8ddda405cf82695c4f7327e671342
+ .../python-modules/beautifulsoup4/default.nix | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/beautifulsoup4/default.nix b/pkgs/development/python-modules/beautifulsoup4/default.nix
+index 09d2e90e16e0..4a9063365d68 100644
+--- a/pkgs/development/python-modules/beautifulsoup4/default.nix
++++ b/pkgs/development/python-modules/beautifulsoup4/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , chardet
++, hatchling
+ , html5lib
+ , lxml
+ , pytestCheckHook
+@@ -12,8 +13,8 @@
+ 
+ buildPythonPackage rec {
+   pname = "beautifulsoup4";
+-  version = "4.11.2";
+-  format = "setuptools";
++  version = "4.12.2";
++  format = "pyproject";
+ 
+   outputs = ["out" "doc"];
+ 
+@@ -21,23 +22,31 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-vEvdpnF95aKYdDb7jXL0XckN2Fa9/VEqExTOkDSaAQY=";
++    hash = "sha256-SSu8adyjXRLarHHE2xv/8Mh2wA70ov+sziJtRjjrcto=";
+   };
+ 
+   nativeBuildInputs = [
++    hatchling
+     sphinxHook
+   ];
+ 
+   propagatedBuildInputs = [
+     chardet
+-    html5lib
+-    lxml
+     soupsieve
+   ];
+ 
++  passthru.optional-dependencies = {
++    html5lib = [
++      html5lib
++    ];
++    lxml = [
++      lxml
++    ];
++  };
++
+   nativeCheckInputs = [
+     pytestCheckHook
+-  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+   pythonImportsCheck = [
+     "bs4"
+@@ -45,8 +54,8 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     changelog = "https://git.launchpad.net/beautifulsoup/tree/CHANGELOG?h=${version}";
+-    homepage = "http://crummy.com/software/BeautifulSoup/bs4/";
+     description = "HTML and XML parser";
++    homepage = "http://crummy.com/software/BeautifulSoup/bs4/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ domenkozar ];
+   };
