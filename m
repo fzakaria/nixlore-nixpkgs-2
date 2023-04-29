@@ -1,39 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.psutil: 5.9.4 -> 5.9.5
-Date: Sat, 29 Apr 2023 23:29:38 +0000
-Message-ID: <229015.patch.e7b3a70ae421@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.psutil: add changelog to meta
+Date: Sat, 29 Apr 2023 23:29:39 +0000
+Message-ID: <229015.patch.04045cfccd97@nixpkgs.nixlore.dev>
 In-Reply-To: <229015@nixpkgs.nixlore.dev>
 References: <229015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229015/commits/e7b3a70ae4219b06764ebf7cf72e7602f1828f01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229015/commits/04045cfccd972949dae73fcb5a1bbda7f2d61f9c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/psutil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/psutil/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index c77c31faa960..164e4431748d 100644
+index 164e4431748d..015e82de857e 100644
 --- a/pkgs/development/python-modules/psutil/default.nix
 +++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "psutil";
--  version = "5.9.4";
-+  version = "5.9.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-PX+XOetDXUsTOJRKviP0lYS95TlfJ0h9LuJa2ah3SmI=";
-+    hash = "sha256-VBBjjk3znFTZV/xRzgMEis2ObWCrwPUQevUeX7Vm6zw=";
+@@ -66,6 +66,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Process and system utilization information interface";
+     homepage = "https://github.com/giampaolo/psutil";
++    changelog = "https://github.com/giampaolo/psutil/blob/release-${version}/HISTORY.rst";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ jonringer ];
    };
- 
-   buildInputs =
