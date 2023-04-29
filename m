@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapBintoolsWith: support LINK.EXE-style args in purity checks
-Date: Sat, 29 Apr 2023 14:42:24 +0000
-Message-ID: <228820.c1528803738@nixpkgs.nixlore.dev>
-In-Reply-To: <228820@nixpkgs.nixlore.dev>
-References: <228820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.15.1 -> 0.15.2
+Date: Sat, 29 Apr 2023 14:43:45 +0000
+Message-ID: <228909.r1406990925@nixpkgs.nixlore.dev>
+In-Reply-To: <228909@nixpkgs.nixlore.dev>
+References: <228909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228820#issuecomment-1528803738
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228909#pullrequestreview-1406990925
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we could add other exceptions such as https://learn.microsoft.com/en-us/cpp/build/reference/ilk-name-incremental-database-file?view=msvc-170 / https://learn.microsoft.com/en-us/cpp/build/reference/linkrepro?view=msvc-170 if we wanted to have more fine-grained rejections.
+Approved.
 
-Those ones are for outputs, so it shouldn't be able to write to bad paths anyway.  If there are other input path flags, it would make sense to add them I think.
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
