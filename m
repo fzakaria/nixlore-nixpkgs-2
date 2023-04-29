@@ -1,26 +1,19 @@
-From: "nechtarg" <nechtarg@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: cargo-info
-Date: Sat, 29 Apr 2023 16:23:22 +0000
-Message-ID: <228947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supergfxctl: 5.0.1 -> 5.1.1
+Date: Sat, 29 Apr 2023 16:23:58 +0000
+Message-ID: <228940.c1528823542@nixpkgs.nixlore.dev>
+In-Reply-To: <228940@nixpkgs.nixlore.dev>
+References: <228940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228947
-X-GitHub-Login: nechtarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228940#issuecomment-1528823542
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> Why the patch?
 
-`cargo-info` is a cargo subcommand, which shows crates info from crates.io. See their [README](https://gitlab.com/imp/cargo-info/-/blob/main/README.md) for an output example.
+Because the cargo.lock is updated during the build and it leads to a failure. Other package seems to do the same things.
 
-
-**Metadata**
-
-* homepage URL: https://gitlab.com/imp/cargo-info
-* source URL: https://gitlab.com/imp/cargo-info
-* license: mit OR apache
-* platforms: unix, linux, and darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/228947
+Not I also have an update of the asusd package and service for 4.6.2. I'll tag you on it.
