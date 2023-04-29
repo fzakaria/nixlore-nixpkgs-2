@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aprutil: 1.6.1 -> 1.6.3
+Subject: Re: [PATCH 0/1] sumo: 1.16.0 -> 1.17.0
 Date: Sat, 29 Apr 2023 21:24:48 +0000
-Message-ID: <228772.c1528875810@nixpkgs.nixlore.dev>
-In-Reply-To: <228772@nixpkgs.nixlore.dev>
-References: <228772@nixpkgs.nixlore.dev>
+Message-ID: <228880.merged.1682803488@nixpkgs.nixlore.dev>
+In-Reply-To: <228880@nixpkgs.nixlore.dev>
+References: <228880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228772#issuecomment-1528875810
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228880
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build haxe
+Merged into master as 317f78618e304f650372eca3c26acdd144ff0247.
