@@ -1,15 +1,17 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inkscape missing icons
-Date: Sat, 29 Apr 2023 13:37:59 +0000
-Message-ID: <228730.c1528791292@nixpkgs.nixlore.dev>
-In-Reply-To: <228730@nixpkgs.nixlore.dev>
-References: <228730@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_mutter,_gnome-shell:_44.0_=E2=86=92_44.1?=
+Date: Sat, 29 Apr 2023 13:38:05 +0000
+Message-ID: <228836.rc1181080310@nixpkgs.nixlore.dev>
+In-Reply-To: <228836.patch.dd8ce56038f9@nixpkgs.nixlore.dev>
+References: <228836@nixpkgs.nixlore.dev> <228836.patch.dd8ce56038f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228730#issuecomment-1528791292
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228836#discussion_r1181080310
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! So it does solve the issue (but it seems not to work inside a nix shell + nix run), but is there really no way to add default icons, possibly playing with some XDG environment variables by prepending a path with the expected available icons?
+> diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
+
+Looks like it now explicitly depends on `wayland-cursor` (from `wayland` package).
