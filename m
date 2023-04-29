@@ -1,38 +1,27 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Deploying nixos-unstable from 9a6aabc4 -> 937a9d1e breaks GLIBC on activation, requiring reboot
-Date: Sat, 29 Apr 2023 11:10:38 +0000
-Message-ID: <228899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizinc: enable gecode and cbc solvers by default
+Date: Sat, 29 Apr 2023 11:13:06 +0000
+Message-ID: <228752.c1528761181@nixpkgs.nixlore.dev>
+In-Reply-To: <228752@nixpkgs.nixlore.dev>
+References: <228752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228899
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228752#issuecomment-1528761181
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I did a nixos-rebuild switch on a nixosConfiguration in a flake that was updated from 9a6aabc4 to 937a9d1e and experienced the following error on activation. SSH is also broken as a result of this, which means I cannot ssh into the machine to rollback.
+> Do the other solvers have large closures?
 
-```
--dir@1000.service, user@1000.service
-activating the configuration...
-setting up /etc...
-restarting systemd...
-/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/1nyg1fvhpz8bx3vn3r9f18zhra2rpbx9-glibc-2.37-8/lib/libdl.so.2)
-/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/1nyg1fvhpz8bx3vn3r9f18zhra2rpbx9-glibc-2.37-8/lib/librt.so.1)
-/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/1nyg1fvhpz8bx3vn3r9f18zhra2rpbx9-glibc-2.37-8/lib/libpthread.so.0)
-/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_2.36' not found (required by /nix/store/vmpna0kmb9yqar5snq7wk0lv80a1572r-gcc-12.2.0-lib/lib/libstdc++.so.6)
-reloading user units for deploy...
-/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/1nyg1fvhpz8bx3vn3r9f18zhra2rpbx9-glibc-2.37-8/lib/libdl.so.2)
-/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/1nyg1fvhpz8bx3vn3r9f18zhra2rpbx9-glibc-2.37-8/lib/librt.so.1)
-/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/1nyg1fvhpz8bx3vn3r9f18zhra2rpbx9-glibc-2.37-8/lib/libpthread.so.0)
-/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_2.36' not found (required by /nix/store/vmpna0kmb9yqar5snq7wk0lv80a1572r-gcc-12.2.0-lib/lib/libstdc++.so.6)
-Job for nixos-activation.service failed because the control process exited with error code.
-See "systemctl --user status nixos-activation.service" and "journalctl --user -xeu nixos-activation.service" for details.
-setting up tmpfiles
-'/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/busctl --json=short call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager ListUnitsByNames as 1 -- reload-systemd-vconsole-setup.service' exited with value 1 at /nix/store/5xdn2namwr7wzzk4yahjhdx7lw1cqxpy-nixos-system-nixSense-23.05.20230428.937a9d1/bin/switch-to-configuration line 140.
-warning: error(s) occurred while switching to the new configuration
-```
+They don't, but they also work whereas minizinc doesn't.  The current state of affairs is that we can say "minizinc is only 62M compared to z3 which is 67M, but then you also need to install 300M of gecode and then write a special configuration file in a directory somewhere".  This just doesn't seem good to me.  Disk space is cheap; we should just ship a working minizinc configuration.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/228899
+If we really want to give people the option of installing minizinc without any solvers, we could have separate `minizinc` and `minizinc-bundled` derivations, which is something other packages have done.  That said, if the people on this thread don't need this stripped down configuration, then it's quite likely that nobody needs it, so it would be extra work for no gains.
+
+> if the goal is to make the MiniZinc package compatible with the official MiniZinc bundles
+
+I think that would be the eventual goal.  I'd settle for "close enough to the upstream distribution that the tutorial works" for now.
+
+> then you will also have to include the HiGHS solver.
+
+Ah, good point.  HiGHS isn't in nixpkgs as far as I can tell, so I'd rather do that as a later PR.
