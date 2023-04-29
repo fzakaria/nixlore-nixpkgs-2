@@ -1,27 +1,19 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onnxruntime: 1.13.1 -> 1.15.1 and build on Darwin
-Date: Fri, 28 Apr 2023 19:21:09 +0000
-Message-ID: <226734.rc1180742262@nixpkgs.nixlore.dev>
-In-Reply-To: <226734.patch.a21ee82a38fa@nixpkgs.nixlore.dev>
-References: <226734@nixpkgs.nixlore.dev> <226734.patch.a21ee82a38fa@nixpkgs.nixlore.dev>
+Subject: Re: mbrola: split language data
+Date: Sat, 29 Apr 2023 08:22:19 +0000
+Message-ID: <226869.c1528715807@nixpkgs.nixlore.dev>
+In-Reply-To: <226869@nixpkgs.nixlore.dev>
+References: <226869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226734#discussion_r1180742262
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226869#issuecomment-1528715807
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-> @@ -85,17 +153,31 @@ stdenv.mkDerivation rec {
-> [...]
->    cmakeFlags = [
-> -    "-Donnxruntime_PREFER_SYSTEM_LIB=ON"
-> +    "-DCMAKE_BUILD_TYPE=RELEASE"
-> +    "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
-> +    "-DFETCHCONTENT_QUIET=OFF"
-> +    "-DFETCHCONTENT_SOURCE_DIR_ABSEIL_CPP=${abseil-cpp_202206.src}"
-> +    "-DFETCHCONTENT_SOURCE_DIR_DATE=${howard-hinnant-date}"
-> +    "-DFETCHCONTENT_SOURCE_DIR_EIGEN=${eigen}"
+> But what would be the workflow for users who want a different language in e.g. okular?
 
-It also builds fine for me with the nixpkgs version with `eigen.src`.
+This is a similar problem as dictionary/translation files.
+
+Users should be able to add these impurely to their environment and they should get picked up. And it would be a "nice to have" if there is also a way to purely compose them.
