@@ -1,30 +1,23 @@
-From: "aleksana" <me@aleksana.moe>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gtkcord4: add aleksana as maintainer
-Date: Sat, 29 Apr 2023 00:08:18 +0000
-Message-ID: <228821.patch.ba3d611a757a@nixpkgs.nixlore.dev>
-In-Reply-To: <228821@nixpkgs.nixlore.dev>
-References: <228821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/lib/make-disk-image: do not compile a full arch QEMU to convert images
+Date: Sat, 29 Apr 2023 00:08:57 +0000
+Message-ID: <228801.rc1180889441@nixpkgs.nixlore.dev>
+In-Reply-To: <228801.rc1180845767@nixpkgs.nixlore.dev>
+References: <228801@nixpkgs.nixlore.dev> <228801.rc1180845767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228821/commits/ba3d611a757a9f110ce83a0a85955c8ba927df51
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228801#discussion_r1180889441
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/gtkcord4/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix b/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
+> @@ -85,7 +85,7 @@ in
+>          ${pkgs.jq}/bin/jq -n \
+>            --arg system_label ${lib.escapeShellArg config.system.nixos.label} \
+>            --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
+> -          --arg root_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
+> +          --arg root_logical_bytes "$(${pkgs.qemu_kvm}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
 
-diff --git a/pkgs/applications/audio/gtkcord4/default.nix b/pkgs/applications/audio/gtkcord4/default.nix
-index 121b54271b4f..16e73ea5af87 100644
---- a/pkgs/applications/audio/gtkcord4/default.nix
-+++ b/pkgs/applications/audio/gtkcord4/default.nix
-@@ -63,6 +63,6 @@ buildGoModule rec {
-     description = "GTK4 Discord client in Go, attempt #4.";
-     homepage = "https://github.com/diamondburned/gtkcord4";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ hmenke urandom ];
-+    maintainers = with maintainers; [ hmenke urandom aleksana ];
-   };
- }
+Yep, you're right.
