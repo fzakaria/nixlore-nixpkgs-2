@@ -1,41 +1,48 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak: 20.0.3 -> 20.0.5
-Date: Sat, 29 Apr 2023 12:16:20 +0000
-Message-ID: <228914.patch.cb9b4b2ebb0c@nixpkgs.nixlore.dev>
-In-Reply-To: <228914@nixpkgs.nixlore.dev>
-References: <228914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nncp: 8.8.2 -> 8.8.3
+Date: Sat, 29 Apr 2023 12:16:47 +0000
+Message-ID: <228915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228914/commits/cb9b4b2ebb0cfcfbd8e73b9c259d906c6f459268
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228915
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-1274
+###### Description of changes
+NNCP (Node to Node copy) is a collection of utilities simplifying
+secure store-and-forward files and mail exchanging.
 
-Changelog:
-https://www.keycloak.org/2023/02/keycloak-2005-released.html
-(cherry picked from commit cc264d492ba4d61be7981ed4ea0d031e4a3eff8f)
+The main improvements for this release are:
+
+* Fixed 'nncp-reass' command, that incorrectly reported about wrong
+  last chunk's size if it is multiple of the chunk-size.
+
+* Updated dependencies.  Go 1.20+ is required now.
+
+###### Things done
+
+- Checked signature on tarball.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of **some** binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/keycloak/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
-index bb0c14746891..0f956cf8d78b 100644
---- a/pkgs/servers/keycloak/default.nix
-+++ b/pkgs/servers/keycloak/default.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "keycloak";
--  version = "20.0.3";
-+  version = "20.0.5";
- 
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
--    sha256 = "sha256-dDB3jG3k3ZkAzsG4p3VHpMBM8nxvxQ2sxGeRXWI1Wm0=";
-+    hash = "sha256-4h3q9J1+KufMaSuzbX9qaBwXPR8zhVpxQAXDBY3uPjM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper jre ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/228915
+base-commit: 19e90cfece46c47fadd3dd4af99cf5ba4db11bb4
