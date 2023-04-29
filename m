@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmv-go: 0.1.5 -> 0.1.6
-Date: Sat, 29 Apr 2023 11:10:00 +0000
-Message-ID: <228898.patch.110dc45fcade@nixpkgs.nixlore.dev>
-In-Reply-To: <228898@nixpkgs.nixlore.dev>
-References: <228898@nixpkgs.nixlore.dev>
+Subject: Deploying nixos-unstable from 9a6aabc4 -> 937a9d1e breaks GLIBC on activation, requiring reboot
+Date: Sat, 29 Apr 2023 11:10:38 +0000
+Message-ID: <228899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228898/commits/110dc45fcade84dc8da405a6aa58cff2a957063b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228899
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mmv-go/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+I did a nixos-rebuild switch on a nixosConfiguration in a flake that was updated from 9a6aabc4 to 937a9d1e and experienced the following error on activation. SSH is also broken as a result of this, which means I cannot ssh into the machine to rollback.
 
-diff --git a/pkgs/tools/misc/mmv-go/default.nix b/pkgs/tools/misc/mmv-go/default.nix
-index b01371ff50fa..da1f443c6736 100644
---- a/pkgs/tools/misc/mmv-go/default.nix
-+++ b/pkgs/tools/misc/mmv-go/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "mmv-go";
--  version = "0.1.5";
-+  version = "0.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "itchyny";
-     repo = "mmv";
-     rev = "v${version}";
--    sha256 = "sha256-5pVjonlVhIzov8YXgXIqpV3Hy/2ikW4YXJfz68zdxVo=";
-+    sha256 = "sha256-DNLiW0QX7WrBslwVCbvydLnE6JAcfcRALYqwsK/J5x0=";
-   };
- 
--  vendorHash = "sha256-XK+Puic5Bbb7QTc3SHltUuRfTTK7FpCEudN1+tVv18w=";
-+  vendorHash = "sha256-HHGiMSBu3nrIChSYaEu9i22nwhLKgVQkPvbTMHBWwAE=";
- 
-   ldflags = [ "-s" "-w" "-X main.revision=${src.rev}" ];
- 
+```
+-dir@1000.service, user@1000.service
+activating the configuration...
+setting up /etc...
+restarting systemd...
+/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/1nyg1fvhpz8bx3vn3r9f18zhra2rpbx9-glibc-2.37-8/lib/libdl.so.2)
+/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/1nyg1fvhpz8bx3vn3r9f18zhra2rpbx9-glibc-2.37-8/lib/librt.so.1)
+/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/1nyg1fvhpz8bx3vn3r9f18zhra2rpbx9-glibc-2.37-8/lib/libpthread.so.0)
+/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_2.36' not found (required by /nix/store/vmpna0kmb9yqar5snq7wk0lv80a1572r-gcc-12.2.0-lib/lib/libstdc++.so.6)
+reloading user units for deploy...
+/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/1nyg1fvhpz8bx3vn3r9f18zhra2rpbx9-glibc-2.37-8/lib/libdl.so.2)
+/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/1nyg1fvhpz8bx3vn3r9f18zhra2rpbx9-glibc-2.37-8/lib/librt.so.1)
+/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_ABI_DT_RELR' not found (required by /nix/store/1nyg1fvhpz8bx3vn3r9f18zhra2rpbx9-glibc-2.37-8/lib/libpthread.so.0)
+/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/systemctl: /nix/store/8xk4yl1r3n6kbyn05qhan7nbag7npymx-glibc-2.35-224/lib/libc.so.6: version `GLIBC_2.36' not found (required by /nix/store/vmpna0kmb9yqar5snq7wk0lv80a1572r-gcc-12.2.0-lib/lib/libstdc++.so.6)
+Job for nixos-activation.service failed because the control process exited with error code.
+See "systemctl --user status nixos-activation.service" and "journalctl --user -xeu nixos-activation.service" for details.
+setting up tmpfiles
+'/nix/store/0gs0yxyal82gs9rxpr14xmzph886ayag-system-path/bin/busctl --json=short call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager ListUnitsByNames as 1 -- reload-systemd-vconsole-setup.service' exited with value 1 at /nix/store/5xdn2namwr7wzzk4yahjhdx7lw1cqxpy-nixos-system-nixSense-23.05.20230428.937a9d1/bin/switch-to-configuration line 140.
+warning: error(s) occurred while switching to the new configuration
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228899
