@@ -1,38 +1,71 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] cimg: 3.2.3 -> 3.2.4
-Date: Sat, 29 Apr 2023 20:31:47 +0000
-Message-ID: <228986.patch.5cce9f0c4429@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] cimg: cosmetic changes
+Date: Sat, 29 Apr 2023 20:31:48 +0000
+Message-ID: <228986.patch.9735d32e8bcb@nixpkgs.nixlore.dev>
 In-Reply-To: <228986@nixpkgs.nixlore.dev>
 References: <228986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228986/commits/5cce9f0c442977c9570e608ac47624ea4cdea8b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228986/commits/9735d32e8bcbcd17f67ac8d4232069d4fd946015
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- use rec-less, finalAttrs-style attributes
+- remove nested `with` from meta attributes
 ---
- pkgs/development/libraries/cimg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/cimg/default.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/libraries/cimg/default.nix b/pkgs/development/libraries/cimg/default.nix
-index f47bf7a36a24..6d8278425b08 100644
+index 6d8278425b08..b48986f9ce5e 100644
 --- a/pkgs/development/libraries/cimg/default.nix
 +++ b/pkgs/development/libraries/cimg/default.nix
-@@ -7,13 +7,13 @@
+@@ -5,14 +5,14 @@
+ , gmic-qt
+ }:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
    pname = "cimg";
--  version = "3.2.3";
-+  version = "3.2.4";
+   version = "3.2.4";
  
    src = fetchFromGitHub {
      owner = "GreycLab";
      repo = "CImg";
-     rev = "v.${version}";
--    hash = "sha256-DFTqx4v3Hf2HyT02yBLo4n1yKPuPVz1oa2C5LsIeyCY=";
-+    hash = "sha256-CQYY5aKRDe6F7GrBJfqt0t/rjjdZnr/c/cqhr6yVACA=";
+-    rev = "v.${version}";
++    rev = "v.${finalAttrs.version}";
+     hash = "sha256-CQYY5aKRDe6F7GrBJfqt0t/rjjdZnr/c/cqhr6yVACA=";
    };
  
-   outputs = [ "out" "doc" ];
+@@ -31,11 +31,11 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   passthru.tests = {
+-    # Need to update in lockstep.
++    # Needs to update them all in lockstep.
+     inherit gmic gmic-qt;
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "http://cimg.eu/";
+     description = "A small, open source, C++ toolkit for image processing";
+     longDescription = ''
+@@ -44,8 +44,11 @@ stdenv.mkDerivation rec {
+       C++. Due to its generic conception, it can cover a wide range of image
+       processing applications.
+     '';
+-    license = licenses.cecill-c;
+-    maintainers = [ maintainers.AndersonTorres maintainers.lilyinstarlight ];
+-    platforms = platforms.unix;
++    license = lib.licenses.cecill-c;
++    maintainers = [
++      lib.maintainers.AndersonTorres
++      lib.maintainers.lilyinstarlight
++    ];
++    platforms = lib.platforms.unix;
+   };
+-}
++})
