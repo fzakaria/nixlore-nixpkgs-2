@@ -1,40 +1,59 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mate.atril: 1.26.0 -> 1.26.1
-Date: Sun, 30 Apr 2023 15:04:58 +0000
-Message-ID: <229133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mate.atril: Remove file-wide `with lib;`
+Date: Sun, 30 Apr 2023 15:04:59 +0000
+Message-ID: <229133.patch.38fab35c79d4@nixpkgs.nixlore.dev>
+In-Reply-To: <229133@nixpkgs.nixlore.dev>
+References: <229133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229133/commits/38fab35c79d4e8e46e5a638cbd426fd81ef29066
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/mate-desktop/atril/compare/v1.26.0...v1.26.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229133
-base-commit: 511eafa8a6e4c38ee67ddd371e18034eaa54edae
+ pkgs/desktops/mate/atril/default.nix | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/desktops/mate/atril/default.nix b/pkgs/desktops/mate/atril/default.nix
+index c236cc919d88..8ca835fc1652 100644
+--- a/pkgs/desktops/mate/atril/default.nix
++++ b/pkgs/desktops/mate/atril/default.nix
+@@ -25,8 +25,6 @@
+ , mateUpdateScript
+ }:
+ 
+-with lib;
+-
+ stdenv.mkDerivation rec {
+   pname = "atril";
+   version = "1.26.0";
+@@ -54,18 +52,18 @@ stdenv.mkDerivation rec {
+     hicolor-icon-theme
+     texlive.bin.core # for synctex, used by the pdf back-end
+   ]
+-  ++ optionals enableDjvu [ djvulibre ]
+-  ++ optionals enableEpub [ webkitgtk ]
+-  ++ optionals enablePostScript [ libspectre ]
+-  ++ optionals enableXps [ libgxps ]
++  ++ lib.optionals enableDjvu [ djvulibre ]
++  ++ lib.optionals enableEpub [ webkitgtk ]
++  ++ lib.optionals enablePostScript [ libspectre ]
++  ++ lib.optionals enableXps [ libgxps ]
+   ;
+ 
+   configureFlags = [ ]
+-    ++ optionals (enableDjvu) [ "--enable-djvu" ]
+-    ++ optionals (enableEpub) [ "--enable-epub" ]
+-    ++ optionals (enablePostScript) [ "--enable-ps" ]
+-    ++ optionals (enableXps) [ "--enable-xps" ]
+-    ++ optionals (enableImages) [ "--enable-pixbuf" ];
++    ++ lib.optionals (enableDjvu) [ "--enable-djvu" ]
++    ++ lib.optionals (enableEpub) [ "--enable-epub" ]
++    ++ lib.optionals (enablePostScript) [ "--enable-ps" ]
++    ++ lib.optionals (enableXps) [ "--enable-xps" ]
++    ++ lib.optionals (enableImages) [ "--enable-pixbuf" ];
+ 
+   env.NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+ 
