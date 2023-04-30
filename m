@@ -1,15 +1,18 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iotas: 0.1.11 -> 0.1.14
-Date: Sun, 30 Apr 2023 11:08:51 +0000
-Message-ID: <229046.merged.1682852931@nixpkgs.nixlore.dev>
-In-Reply-To: <229046@nixpkgs.nixlore.dev>
-References: <229046@nixpkgs.nixlore.dev>
+Subject: Re: Nextcloud dbpassFile is read at evaluation time and leaks into nix store
+Date: Sun, 30 Apr 2023 11:09:58 +0000
+Message-ID: <228971.c1528998315@nixpkgs.nixlore.dev>
+In-Reply-To: <228971@nixpkgs.nixlore.dev>
+References: <228971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229046
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228971#issuecomment-1528998315
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a28301d4a1fb23f7e5787500ff12ec519281fc36.
+cc @onny .
+I guess the `initialScript` may be removed entirely, see also my comment in https://github.com/NixOS/nixpkgs/pull/150858#discussion_r875691486.
+
+Also, instead of this password stuff we should switch to unix socket auth and disallow setting a password IMHO (in this very case the database is on the same host).
