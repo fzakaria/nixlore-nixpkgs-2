@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openblas: Enable loongarch64-linux
-Date: Sun, 30 Apr 2023 08:54:34 +0000
-Message-ID: <229073.c1528973816@nixpkgs.nixlore.dev>
-In-Reply-To: <229073@nixpkgs.nixlore.dev>
-References: <229073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: 0.32.1 -> 0.33.0
+Date: Sun, 30 Apr 2023 08:58:19 +0000
+Message-ID: <229063.merged.1682845099@nixpkgs.nixlore.dev>
+In-Reply-To: <229063@nixpkgs.nixlore.dev>
+References: <229063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229073#issuecomment-1528973816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229063
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.loongarch64-linux.openblas
+Merged into master as 1f3340ecbe4be8a84381cb320f9daef19e98b514.
