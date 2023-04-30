@@ -1,33 +1,34 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/62] nixos/tests/ulogd.nix: get rid of `with lib`
-Date: Sun, 30 Apr 2023 01:24:30 +0000
-Message-ID: <229030.patch.f872db7aed7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/62] nixos/tests/xautolock.nix: get rid of `with lib`
+Date: Sun, 30 Apr 2023 01:24:31 +0000
+Message-ID: <229030.patch.75a76768fe9d@nixpkgs.nixlore.dev>
 In-Reply-To: <229030@nixpkgs.nixlore.dev>
 References: <229030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/f872db7aed7bec423dbe332cc2946f2db5bbc57f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/75a76768fe9d81f38f3640862805c2d9086445f4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/ulogd.nix | 4 +---
+ nixos/tests/xautolock.nix | 4 +---
  1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/nixos/tests/ulogd.nix b/nixos/tests/ulogd.nix
-index ce52d855ffc2..d351fdae7983 100644
---- a/nixos/tests/ulogd.nix
-+++ b/nixos/tests/ulogd.nix
-@@ -1,9 +1,7 @@
- import ./make-test-python.nix ({ pkgs, lib, ... }: {
-   name = "ulogd";
+diff --git a/nixos/tests/xautolock.nix b/nixos/tests/xautolock.nix
+index 529567e07971..cf81c4a1cf05 100644
+--- a/nixos/tests/xautolock.nix
++++ b/nixos/tests/xautolock.nix
+@@ -1,10 +1,8 @@
+ import ./make-test-python.nix ({ pkgs, lib, ... }:
  
--  meta = with lib; {
--    maintainers = with maintainers; [ p-h ];
--  };
-+  meta.maintainers = with lib.maintainers; [ p-h ];
+-with lib;
+-
+ {
+   name = "xautolock";
+-  meta.maintainers = with pkgs.lib.maintainers; [ ];
++  meta.maintainers = [ ];
  
-   nodes.machine = { ... }: {
-     networking.firewall.enable = false;
+   nodes.machine = {
+     imports = [ ./common/x11.nix ./common/user-account.nix ];
