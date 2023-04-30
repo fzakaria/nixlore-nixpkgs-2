@@ -1,40 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.django-stubs-ext: 0.8.0 -> 4.2.0, python310Packages.django-stubs: 1.15.0 -> 4.2.0
-Date: Sun, 30 Apr 2023 21:19:45 +0000
-Message-ID: <229182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.django-stubs-ext: 0.8.0 -> 4.2.0
+Date: Sun, 30 Apr 2023 21:19:46 +0000
+Message-ID: <229182.patch.9a8d6afb354a@nixpkgs.nixlore.dev>
+In-Reply-To: <229182@nixpkgs.nixlore.dev>
+References: <229182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229182/commits/9a8d6afb354aeb3d2462b8102c6237bbbd923264
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/typeddjango/django-stubs/releases/tag/4.2.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229182
-base-commit: 0097559c15143e5446075b163b7c26523db7a1ac
+ .../django-stubs-ext/default.nix              | 29 ++++++++++++++++---
+ 1 file changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-stubs-ext/default.nix b/pkgs/development/python-modules/django-stubs-ext/default.nix
+index db5dc9c91583..296e394953fc 100644
+--- a/pkgs/development/python-modules/django-stubs-ext/default.nix
++++ b/pkgs/development/python-modules/django-stubs-ext/default.nix
+@@ -1,18 +1,39 @@
+-{ buildPythonPackage, django, fetchPypi, lib, typing-extensions }:
++{ lib
++, buildPythonPackage
++, django
++, fetchPypi
++, pytestCheckHook
++, pythonOlder
++, typing-extensions
++}:
+ 
+ buildPythonPackage rec {
+   pname = "django-stubs-ext";
+-  version = "0.8.0";
++  version = "4.2.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-mpup4oCHN5Sd6WoPzosFTxLTjkYQEdd+vAdP/oxD38s=";
++    hash = "sha256-d4nwyuynFS/vB61rlN7HMQoF0Ljat395eeGdsAN7USc=";
+   };
+ 
+   # setup.cfg tries to pull in nonexistent LICENSE.txt file
+   postPatch = "rm setup.cfg";
+ 
+-  propagatedBuildInputs = [ django typing-extensions ];
++  propagatedBuildInputs = [
++    django
++    typing-extensions
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "django_stubs_ext"
++  ];
+ 
+   meta = with lib; {
+     description = "Extensions and monkey-patching for django-stubs";
