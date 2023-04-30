@@ -1,39 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.agate: 1.6.3 -> 1.7.1
-Date: Sun, 30 Apr 2023 19:33:51 +0000
-Message-ID: <229158.c1529122782@nixpkgs.nixlore.dev>
-In-Reply-To: <229158@nixpkgs.nixlore.dev>
-References: <229158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] github-runner: 2.303.0 -> 2.304.0
+Date: Sun, 30 Apr 2023 19:38:24 +0000
+Message-ID: <229169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229158#issuecomment-1529122782
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229169
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229158` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #229141.
 
-  4 packages failed to build:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python310Packages.agate-sql
-- python310Packages.agate-sql.dist
-- python311Packages.agate-sql
-- python311Packages.agate-sql.dist
-
-  14 packages built:
-
-- csvkit
-- csvkit.dist
-- python310Packages.agate
-- python310Packages.agate-dbf
-- python310Packages.agate-dbf.dist
-- python310Packages.agate-excel
-- python310Packages.agate-excel.dist
-- python310Packages.agate.dist
-- python311Packages.agate
-- python311Packages.agate-dbf
-- python311Packages.agate-dbf.dist
-- python311Packages.agate-excel
-- python311Packages.agate-excel.dist
-- python311Packages.agate.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229169
+base-commit: 923f835a6c8eadb655c08370ade5c42990e790cd
