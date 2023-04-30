@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odpic: 4.6.0 -> 4.6.1
-Date: Sun, 30 Apr 2023 03:09:37 +0000
-Message-ID: <229042.patch.a86ccf0236f2@nixpkgs.nixlore.dev>
-In-Reply-To: <229042@nixpkgs.nixlore.dev>
-References: <229042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu-vm: support TPM usecases
+Date: Sun, 30 Apr 2023 03:11:01 +0000
+Message-ID: <229035.rc1181156576@nixpkgs.nixlore.dev>
+In-Reply-To: <229035@nixpkgs.nixlore.dev>
+References: <229035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229042/commits/a86ccf0236f27f753bd8808541acea681a4182a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229035#discussion_r1181156576
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/odpic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/lib/test-driver/test_driver/__init__.py b/nixos/lib/test-driver/test_driver/__init__.py
+> @@ -77,6 +78,13 @@ def main() -> None:
+> [...]
+>          help="vlans to span by the driver",
+>      )
+> +    arg_parser.add_argument(
+> +        "--tpms",
+> +        metavar="TPMs",
+> +        action=EnvDefault,
+> +        envvar="tpms",
+> +        help="tpms blob to initialize by the driver (in JSON)",
 
-diff --git a/pkgs/development/libraries/odpic/default.nix b/pkgs/development/libraries/odpic/default.nix
-index 0c056c099182..a89f0b2cc101 100644
---- a/pkgs/development/libraries/odpic/default.nix
-+++ b/pkgs/development/libraries/odpic/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, fixDarwinDylibNames, oracle-instantclient, libaio }:
- 
- let
--  version = "4.6.0";
-+  version = "4.6.1";
-   libPath = lib.makeLibraryPath [ oracle-instantclient.lib ];
- 
- in stdenv.mkDerivation {
-@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
-     owner = "oracle";
-     repo = "odpi";
-     rev = "v${version}";
--    sha256 = "sha256-hhe6j0qJkRoUIr+FZ4GqGUmI9Yu4Rwxu01f9b4pU5Dc=";
-+    sha256 = "sha256-3kJI3qRgqrithhGq7lO1r94T/P3SamDgLN13hKzmj5I=";
-   };
- 
-   nativeBuildInputs = lib.optional stdenv.isDarwin fixDarwinDylibNames;
+```suggestion
+        "--tpm-instances",
+        metavar="TPM_INSTANCES",
+        action=EnvDefault,
+        envvar="TPM_INSTANCES",
+        help="tpm instances to initialize by the driver (JSON encoded)",
+```
