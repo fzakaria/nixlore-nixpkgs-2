@@ -1,56 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lib4sbom
-Date: Sun, 30 Apr 2023 14:08:10 +0000
-Message-ID: <228377.c1529033989@nixpkgs.nixlore.dev>
-In-Reply-To: <228377@nixpkgs.nixlore.dev>
-References: <228377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: rename & expose builders
+Date: Sun, 30 Apr 2023 15:56:05 +0000
+Message-ID: <228467.c1529059677@nixpkgs.nixlore.dev>
+In-Reply-To: <228467@nixpkgs.nixlore.dev>
+References: <228467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228377#issuecomment-1529033989
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228467#issuecomment-1529059677
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a generated expression, I can't get the test to pass though.
-
-```nix
-{ lib
-, buildPythonPackage
-, fetchFromGitHub
-, pyyaml
-, semantic-version
-, pytestCheckHook
-}:
-
-buildPythonPackage rec {
-  pname = "lib4sbom";
-  version = "0.3.1";
-  format = "setuptools";
-
-  src = fetchFromGitHub {
-    owner = "anthonyharrison";
-    repo = pname;
-    rev = "v${version}";
-    hash = "sha256-RfJ7V4VRYlceGl4xlTMmm2kHNtxNryb+JHvZQakkM7w=";
-  };
-
-  propagatedBuildInputs = [
-    pyyaml
-    semantic-version
-  ];
-
-  nativeCheckInputs = [
-    pytestCheckHook
-  ];
-
-  pythonImportsCheck = [ "lib4sbom" ];
-
-  meta = with lib; {
-    description = "Library to ingest and generate SBOMs";
-    homepage = "https://github.com/anthonyharrison/lib4sbom";
-    license = licenses.asl20;
-    maintainers = with maintainers; [ ];
-  };
-}
-```
+Should be done-ish now
