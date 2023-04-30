@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marble-marcher-ce: init at 1.4.5
-Date: Sun, 30 Apr 2023 17:25:14 +0000
-Message-ID: <229146.c1529086462@nixpkgs.nixlore.dev>
-In-Reply-To: <229146@nixpkgs.nixlore.dev>
-References: <229146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-touchpad-switch: init at 1.0.7
+Date: Sun, 30 Apr 2023 17:25:28 +0000
+Message-ID: <229145.rc1181266191@nixpkgs.nixlore.dev>
+In-Reply-To: <229145.patch.9d079db91725@nixpkgs.nixlore.dev>
+References: <229145@nixpkgs.nixlore.dev> <229145.patch.9d079db91725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229146#issuecomment-1529086462
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229145#discussion_r1181266191
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @fgaz @lboklin
+> diff --git a/pkgs/misc/drivers/tuxedo-touchpad-switch/default.nix b/pkgs/misc/drivers/tuxedo-touchpad-switch/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib, stdenv, fetchFromGitHub, pkg-config, cmake, glib, udev }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "tuxedo-touchpad-switch";
+> +  version = "1.0.7";
+> +
+> +  src = fetchFromGitHub ({
+
+```suggestion
+  src = fetchFromGitHub {
+```
