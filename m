@@ -1,46 +1,40 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sqlparse: add some key reverse-dependencies to passthru.tests
-Date: Sun, 30 Apr 2023 21:32:33 +0000
-Message-ID: <229186.patch.87c64a21e403@nixpkgs.nixlore.dev>
-In-Reply-To: <229186@nixpkgs.nixlore.dev>
-References: <229186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.docstring-parser: 0.14.1 -> 0.15
+Date: Sun, 30 Apr 2023 21:36:36 +0000
+Message-ID: <229187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229186/commits/87c64a21e403fca4332cea4365aac9afc6045696
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229187
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sqlparse/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Diff: https://github.com/rr-/docstring_parser/compare/0.14.1...0.15
 
-diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
-index 193fa3439b56..e472c64a8f95 100644
---- a/pkgs/development/python-modules/sqlparse/default.nix
-+++ b/pkgs/development/python-modules/sqlparse/default.nix
-@@ -5,6 +5,12 @@
- , installShellFiles
- , pytestCheckHook
- , isPy3k
-+
-+# for passthru.tests
-+, django
-+, django_4
-+, django-silk
-+, pgadmin
- }:
- 
- buildPythonPackage rec {
-@@ -28,6 +34,10 @@ buildPythonPackage rec {
-     installManPage docs/sqlformat.1
-   '';
- 
-+  passthru.tests = {
-+    inherit django django_4 django-silk pgadmin;
-+  };
-+
-   meta = with lib; {
-     description = "Non-validating SQL parser for Python";
-     longDescription = ''
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229187
+base-commit: 9116837abdef4d408f45488d7f72715519c5c0fe
