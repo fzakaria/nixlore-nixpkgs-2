@@ -1,29 +1,30 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/test-driver: enable EFI variable reads at runtime
-Date: Sun, 30 Apr 2023 03:06:45 +0000
-Message-ID: <229027.rc1181156230@nixpkgs.nixlore.dev>
-In-Reply-To: <229027.rc1181155443@nixpkgs.nixlore.dev>
-References: <229027@nixpkgs.nixlore.dev> <229027.rc1181155443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: update 2023-04-30
+Date: Sun, 30 Apr 2023 03:07:46 +0000
+Message-ID: <229041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229027#discussion_r1181156230
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229041
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
-> @@ -1003,6 +1004,33 @@ def forward_port(self, host_port: int = 8080, guest_port: int = 80) -> None:
-> [...]
-> +    def read_efi_variable_from_sysfs(self, guid: str, variable_name: str) -> EfiVariable | None:
-> +        """
-> +        Read an EFI variable located in efivars sysfs if available.
-> +        Returns None if the EFI variable does not exist.
-> +        Raises an assertion error if we are not running under an UEFI environment.
-> +        """
-> +        assert self.running_under_uefi(), "This machine is not detected under an UEFI environment"
-> +        rc, raw_attributes_and_value = self.execute(f"cat /sys/firmware/efi/efivars/{variable_name}-{guid}")
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-> I had this version before, I don't have a strong opinion, are we certain that base64 can encode the whole space for this? In that case, I guess yes :).
+https://github.com/NixOS/nixpkgs/actions/runs/4842160251
 
-That's my understanding of base64.
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229041
+base-commit: ae191e98f3248b2f3c58013415da926907153018
