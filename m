@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allure: 2.21.0 -> 2.22.0
-Date: Sun, 30 Apr 2023 11:44:12 +0000
-Message-ID: <229055.merged.1682855052@nixpkgs.nixlore.dev>
-In-Reply-To: <229055@nixpkgs.nixlore.dev>
-References: <229055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-audit: 2.5.0 -> 2.9.0
+Date: Sun, 30 Apr 2023 12:24:06 +0000
+Message-ID: <228983.merged.1682857446@nixpkgs.nixlore.dev>
+In-Reply-To: <228983@nixpkgs.nixlore.dev>
+References: <228983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229055
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228983
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 095a5bbfefb4e6cbf363ca283fe0a48c80c8759f.
+Merged into master as 5adc9aac2b8335b35037e63c012f0cd1bfa3b171.
