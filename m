@@ -1,27 +1,23 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
-Date: Sun, 30 Apr 2023 06:46:35 +0000
-Message-ID: <227914.rc1181174862@nixpkgs.nixlore.dev>
-In-Reply-To: <227914.rc1178975890@nixpkgs.nixlore.dev>
-References: <227914@nixpkgs.nixlore.dev> <227914.rc1178975890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mediawiki: make apache2 optional
+Date: Sun, 30 Apr 2023 07:09:59 +0000
+Message-ID: <227990.rc1181177716@nixpkgs.nixlore.dev>
+In-Reply-To: <227990.patch.077e950f7a6b@nixpkgs.nixlore.dev>
+References: <227990@nixpkgs.nixlore.dev> <227990.patch.077e950f7a6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1181174862
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227990#discussion_r1181177716
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +lib.makeScope newScope (self: with self; {
-> +  callPackage = self.callPackage;
-> +
-> +  # Pinned from https://github.com/oriansj/stage0-posix/commit/bdd3ee779adb9f4a299059d09e68dfedecfd4226
-> +  version = "unstable-2023-04-24";
-> +
-> +  # We don't have access to utilities such as fetchgit and fetchzip since they
-> +  # would introduce a circular dependency. The only tool we have to fetch source
+> diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+> @@ -241,6 +285,12 @@ in
+>          '';
+>        };
+>  
+> +      webserver = mkOption {
+> +        type = types.enum [ "apache" "none" ];
 
-That's right. This will be the very first derivation in the bootstrap process and as such can't depend on any tools that aren't built in to `nix`.
+Inconsistent use of `apache` and `httpd` throughout the module.
