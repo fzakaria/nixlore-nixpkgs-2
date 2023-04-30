@@ -1,17 +1,19 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make fetchFromGitHub & friends overridable
-Date: Sat, 22 Apr 2023 20:40:25 +0000
-Message-ID: <158968.c1518775269@nixpkgs.nixlore.dev>
-In-Reply-To: <158968@nixpkgs.nixlore.dev>
-References: <158968@nixpkgs.nixlore.dev>
+Subject: Re: Obsidian depends on an electron version that is EOL
+Date: Sun, 30 Apr 2023 14:05:49 +0000
+Message-ID: <158956.c1529033452@nixpkgs.nixlore.dev>
+In-Reply-To: <158956@nixpkgs.nixlore.dev>
+References: <158956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158968#issuecomment-1518775269
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158956#issuecomment-1529033452
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I sure hope "ofborg-eval" does a full evaluation, because I have no way of testing all those fetchers.
+[apparently](https://forum.obsidian.md/t/cannot-move-rearrange-panes-when-running-under-wayland/42377/29):
 
-@ncfavier I updated the design according to your review
+> Obsidian 1.2.6 will ship with a new installer (electron 24).
+
+1.2.6 was released to insiders four days ago (26th April).
