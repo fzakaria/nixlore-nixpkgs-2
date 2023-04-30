@@ -1,44 +1,40 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.docstring-parser: 0.14.1 -> 0.15
-Date: Sun, 30 Apr 2023 21:43:52 +0000
-Message-ID: <229187.c1529145687@nixpkgs.nixlore.dev>
-In-Reply-To: <229187@nixpkgs.nixlore.dev>
-References: <229187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.django-simple-captcha: 0.5.14 -> 0.5.17
+Date: Sun, 30 Apr 2023 21:47:25 +0000
+Message-ID: <229189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229187#issuecomment-1529145687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229189
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229187` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changelog: https://github.com/mbi/django-simple-captcha/blob/v0.5.17/CHANGES
 
-  26 packages built:
+###### Description of changes
 
-- napari (python310Packages.napari)
-- napari.dist (python310Packages.napari.dist)
-- python310Packages.chat-downloader
-- python310Packages.chat-downloader.dist
-- python310Packages.deal
-- python310Packages.deal.dist
-- python310Packages.docstring-parser
-- python310Packages.docstring-parser.dist
-- python310Packages.icontract
-- python310Packages.icontract.dist
-- python310Packages.magicgui
-- python310Packages.magicgui.dist
-- python310Packages.napari-npe2
-- python310Packages.napari-npe2.dist
-- python310Packages.pylddwrap
-- python310Packages.pylddwrap.dist
-- python311Packages.chat-downloader
-- python311Packages.chat-downloader.dist
-- python311Packages.deal
-- python311Packages.deal.dist
-- python311Packages.docstring-parser
-- python311Packages.docstring-parser.dist
-- python311Packages.icontract
-- python311Packages.icontract.dist
-- python311Packages.pylddwrap
-- python311Packages.pylddwrap.dist
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229189
+base-commit: 9116837abdef4d408f45488d7f72715519c5c0fe
