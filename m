@@ -1,27 +1,24 @@
 From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qemu-vm: support TPM usecases
-Date: Sun, 30 Apr 2023 03:15:56 +0000
-Message-ID: <229035.rc1181156916@nixpkgs.nixlore.dev>
+Date: Sun, 30 Apr 2023 03:16:22 +0000
+Message-ID: <229035.rc1181156944@nixpkgs.nixlore.dev>
 In-Reply-To: <229035@nixpkgs.nixlore.dev>
 References: <229035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229035#discussion_r1181156916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229035#discussion_r1181156944
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test_driver/tpm.py b/nixos/lib/test-driver/test_driver/tpm.py
-> @@ -0,0 +1,54 @@
-> [...]
-> +                "--tpmstate",
-> +                f"dir={self.state_dir.name}",
-> +                "--ctrl",
-> +                f"type=unixio,path={self.tpm_socket_path}",
-> +                "--tpm2",
-> +            ]
-> +        )
-> +
+> diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
+> @@ -14,6 +14,14 @@ let
+>  
+>    vlans = map (m: m.virtualisation.vlans) (lib.attrValues config.nodes);
+>    vms = map (m: m.system.build.vm) (lib.attrValues config.nodes);
+> +  tpms = map (n:
 
-I'd poll for `self.tpm_socket_path` to appear for one or two seconds. Just to make sure we don't hand that over to qemu before it's ready.
+```suggestion
+  tpm_instances = map (n:
+```
