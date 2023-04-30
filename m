@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lowdown: 1.0.0 -> 1.0.1
-Date: Sun, 30 Apr 2023 11:15:56 +0000
-Message-ID: <229102.c1528999392@nixpkgs.nixlore.dev>
-In-Reply-To: <229102@nixpkgs.nixlore.dev>
-References: <229102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trinsic-cli: 1.6.0 -> 1.11.0
+Date: Sun, 30 Apr 2023 11:17:38 +0000
+Message-ID: <229081.merged.1682853458@nixpkgs.nixlore.dev>
+In-Reply-To: <229081@nixpkgs.nixlore.dev>
+References: <229081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229102#issuecomment-1528999392
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229081
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsStatic.nix
+Merged into master as 229d2afdd8ef7557a8e9ab1259cf80004febd4ac.
