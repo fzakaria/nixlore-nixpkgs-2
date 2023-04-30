@@ -1,10 +1,12 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: implement PEP 668
-Date: Sun, 30 Apr 2023 19:29:13 +0000
-Message-ID: <229166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: implement PEP 668
+Date: Sun, 30 Apr 2023 19:29:14 +0000
+Message-ID: <229166.patch.398d374346c1@nixpkgs.nixlore.dev>
+In-Reply-To: <229166@nixpkgs.nixlore.dev>
+References: <229166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229166/commits/398d374346c1edf27b9d7a6d339cac934ffd8c49
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,41 +26,47 @@ Here is how it currently looks like:
     error: externally-managed-environment
 
     × This environment is externally managed
-    ╰─> To install Python packages system-wide, try 'nix-env -iA
-        python3.pkgs.xyz', where xyz is the package you are trying to
-        install.
+    ╰─> This command has been disabled as it tries to modify the immutable
+        `/nix/store` filesystem.
 
-        If you wish to install a non-packaged Python package,
-        create a virtual environment using python3 -m venv path/to/venv.
-        Then use path/to/venv/bin/python and path/to/venv/bin/pip. Make
-        sure you have python3-full installed.
-
-    note: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.
-    hint: See PEP 668 for the detailed specification.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+        To use Python with Nix and nixpkgs, have a look at the online documentation:
+        <https://nixos.org/manual/nixpkgs/stable/#python>.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229166
-base-commit: 519b94e7ddc24685b8cb58c6086a122dbb938fc5
+ nixos/doc/manual/release-notes/rl-2305.section.md      |  2 ++
+ .../interpreters/python/cpython/default.nix            | 10 ++++++++++
+ 2 files changed, 12 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 8458d1246add..1d98fdb494fd 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -24,6 +24,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - KDE Plasma has been updated to v5.27, see [the release notes](https://kde.org/announcements/plasma/5/5.27.0/) for what is changed.
+ 
++- Python implements [PEP 668](https://peps.python.org/pep-0668/), providing better feedback to users that try to run `pip install` system-wide.
++
+ - `nixos-rebuild` now supports an extra `--specialisation` option that can be used to change specialisation for `switch` and `test` commands.
+ 
+ - `libxcrypt`, the library providing the `crypt(3)` password hashing function, is now built without support for algorithms not flagged [`strong`](https://github.com/besser82/libxcrypt/blob/v4.4.33/lib/hashes.conf#L48). This affects the availability of password hashing algorithms used for system login (`login(1)`, `passwd(1)`), but also Apache2 Basic-Auth, Samba, OpenLDAP, Dovecot, and [many other packages](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20libxcrypt&type=code).
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 3f48b2c6eb20..a089dbf2002b 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -486,6 +486,16 @@ in with passthru; stdenv.mkDerivation {
+     # bytecode compilations for the same reason - we don't want bytecode generated.
+     mkdir -p $out/share/gdb
+     sed '/^#!/d' Tools/gdb/libpython.py > $out/share/gdb/libpython.py
++
++    # Disable system-wide pip installation. See https://peps.python.org/pep-0668/.
++    cat <<'EXTERNALLY_MANAGED' > $out/lib/${libPrefix}/EXTERNALLY-MANAGED
++    [externally-managed]
++    Error=This command has been disabled as it tries to modify the immutable
++     `/nix/store` filesystem.
++
++     To use Python with Nix and nixpkgs, have a look at the online documentation:
++     <https://nixos.org/manual/nixpkgs/stable/#python>.
++    EXTERNALLY_MANAGED
+   '';
+ 
+   preFixup = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
