@@ -1,36 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] pgbouncer: 1.18.0 -> 1.19.0
-Date: Sun, 30 Apr 2023 05:31:10 +0000
-Message-ID: <229060.patch.3cba89d0b9fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] praat: 6.3.09 -> 6.3.10
+Date: Sun, 30 Apr 2023 05:31:11 +0000
+Message-ID: <229060.patch.2cd1e7370b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <229060@nixpkgs.nixlore.dev>
 References: <229060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229060/commits/3cba89d0b9fd6df959d4f8ba7b370ed13e9940c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229060/commits/2cd1e7370b2be33aab230924d70d26b6e3db66d0
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/pgbouncer/default.nix | 4 ++--
+ pkgs/applications/audio/praat/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/pgbouncer/default.nix b/pkgs/servers/sql/pgbouncer/default.nix
-index 46030c286a4e..aaae684409fd 100644
---- a/pkgs/servers/sql/pgbouncer/default.nix
-+++ b/pkgs/servers/sql/pgbouncer/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/audio/praat/default.nix b/pkgs/applications/audio/praat/default.nix
+index 1d9dbc590739..7faa8fcc6b13 100644
+--- a/pkgs/applications/audio/praat/default.nix
++++ b/pkgs/applications/audio/praat/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "pgbouncer";
--  version = "1.18.0";
-+  version = "1.19.0";
+   pname = "praat";
+-  version = "6.3.09";
++  version = "6.3.10";
  
-   src = fetchurl {
-     url = "https://www.pgbouncer.org/downloads/files/${version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-k0nJ5Z9viBVjVPT2ryfNsBSiNbAK4YTLqjdoi9DfVEw=";
-+    sha256 = "sha256-rwsF6X0OH9mtRf4A6m0qk0xjB19n9+LM7yylnj2M5oI=";
+   src = fetchFromGitHub {
+     owner = "praat";
+     repo = "praat";
+     rev = "v${version}";
+-    sha256 = "sha256-oidYxG3A0yZGAJzjf5WvspEIbh1d/SXNHJsxKsSRifI=";
++    sha256 = "sha256-wnw8GKMukiraZgMMzd3S2NldC/cnRSILNo+D1Rqhr4k=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
+   configurePhase = ''
