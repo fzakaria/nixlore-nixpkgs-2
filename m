@@ -1,31 +1,44 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bandit: Introduce top-level attribute
-Date: Sun, 30 Apr 2023 21:43:03 +0000
-Message-ID: <229188.patch.52cb45e6099d@nixpkgs.nixlore.dev>
-In-Reply-To: <229188@nixpkgs.nixlore.dev>
-References: <229188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.docstring-parser: 0.14.1 -> 0.15
+Date: Sun, 30 Apr 2023 21:43:52 +0000
+Message-ID: <229187.c1529145687@nixpkgs.nixlore.dev>
+In-Reply-To: <229187@nixpkgs.nixlore.dev>
+References: <229187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229188/commits/52cb45e6099d7dea5e5baa676698bee082364af1
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229187#issuecomment-1529145687
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 229187` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f1f25ab32773..fe499cceff89 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17555,6 +17555,8 @@ with pkgs;
- 
-   bam = callPackage ../development/tools/build-managers/bam { };
- 
-+  bandit = with python3Packages; toPythonApplication bandit;
-+
-   bazel = bazel_6;
- 
-   bazel_4 = callPackage ../development/tools/build-managers/bazel/bazel_4 {
+  26 packages built:
+
+- napari (python310Packages.napari)
+- napari.dist (python310Packages.napari.dist)
+- python310Packages.chat-downloader
+- python310Packages.chat-downloader.dist
+- python310Packages.deal
+- python310Packages.deal.dist
+- python310Packages.docstring-parser
+- python310Packages.docstring-parser.dist
+- python310Packages.icontract
+- python310Packages.icontract.dist
+- python310Packages.magicgui
+- python310Packages.magicgui.dist
+- python310Packages.napari-npe2
+- python310Packages.napari-npe2.dist
+- python310Packages.pylddwrap
+- python310Packages.pylddwrap.dist
+- python311Packages.chat-downloader
+- python311Packages.chat-downloader.dist
+- python311Packages.deal
+- python311Packages.deal.dist
+- python311Packages.docstring-parser
+- python311Packages.docstring-parser.dist
+- python311Packages.icontract
+- python311Packages.icontract.dist
+- python311Packages.pylddwrap
+- python311Packages.pylddwrap.dist
