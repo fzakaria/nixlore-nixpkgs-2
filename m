@@ -1,30 +1,30 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/62] nixos/tests/hardened.nix: get rid of `with lib`
-Date: Sun, 30 Apr 2023 01:24:15 +0000
-Message-ID: <229030.patch.d87f1b8c9f60@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/62] nixos/tests/nfs/kerberos.nix: get rid of `with lib`
+Date: Sun, 30 Apr 2023 01:24:16 +0000
+Message-ID: <229030.patch.5bba43ec576f@nixpkgs.nixlore.dev>
 In-Reply-To: <229030@nixpkgs.nixlore.dev>
 References: <229030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/d87f1b8c9f6060319b277f089f6e698de3fd1567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/5bba43ec576f2d8ffb4119c2383233df8f912398
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/hardened.nix | 1 -
- 1 file changed, 1 deletion(-)
+ nixos/tests/nfs/kerberos.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/nixos/tests/hardened.nix b/nixos/tests/hardened.nix
-index ccb858168547..f54506224e51 100644
---- a/nixos/tests/hardened.nix
-+++ b/nixos/tests/hardened.nix
-@@ -6,7 +6,6 @@ import ./make-test-python.nix ({ pkgs, ... } : {
+diff --git a/nixos/tests/nfs/kerberos.nix b/nixos/tests/nfs/kerberos.nix
+index 5684131f671b..a7d08bc628c6 100644
+--- a/nixos/tests/nfs/kerberos.nix
++++ b/nixos/tests/nfs/kerberos.nix
+@@ -1,7 +1,5 @@
+ import ../make-test-python.nix ({ pkgs, lib, ... }:
  
-   nodes.machine =
-     { lib, pkgs, config, ... }:
--    with lib;
-     { users.users.alice = { isNormalUser = true; extraGroups = [ "proc" ]; };
-       users.users.sybil = { isNormalUser = true; group = "wheel"; };
-       imports = [ ../modules/profiles/hardened.nix ];
+-with lib;
+-
+ let
+   krb5 =
+     { enable = true;
