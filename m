@@ -1,29 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Cimg lockstep
-Date: Sun, 30 Apr 2023 01:48:25 +0000
-Message-ID: <228986.rc1181150709@nixpkgs.nixlore.dev>
-In-Reply-To: <228986.patch.136b947128c7@nixpkgs.nixlore.dev>
-References: <228986@nixpkgs.nixlore.dev> <228986.patch.136b947128c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gortr: 0.14.7 -> 0.14.8
+Date: Sun, 30 Apr 2023 01:49:33 +0000
+Message-ID: <229021.r1407042423@nixpkgs.nixlore.dev>
+In-Reply-To: <229021@nixpkgs.nixlore.dev>
+References: <229021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228986#discussion_r1181150709
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229021#pullrequestreview-1407042423
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/gmic-qt/default.nix b/pkgs/tools/graphics/gmic-qt/default.nix
-> @@ -77,18 +80,22 @@ stdenv.mkDerivation rec {
-> [...]
-> -  cmakeFlags = [
-> -    "-DGMIC_QT_HOST=${if variant == "standalone" then "none" else variant}"
-> -    "-DENABLE_SYSTEM_GMIC=ON"
-> -    "-DENABLE_DYNAMIC_LINKING=ON"
-> -  ];
-> +  preConfigure = ''
-> +    cd gmic-qt
-> +  '';
+Approved.
 
-Actually, I have one more question. Why was `sourceRoot` removed in favor of this?
-
-Afaik we shouldn't need anything from the root dir of the tarball, and I thought `sourceRoot` was the right way to indicate that everything will be happening from a subdir
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
