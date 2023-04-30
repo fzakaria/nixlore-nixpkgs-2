@@ -1,34 +1,37 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/62] nixos/tests/ombi.nix: get rid of `with lib`
-Date: Sun, 30 Apr 2023 01:24:58 +0000
-Message-ID: <229030.patch.4e9cdcb64ee3@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/62] nixos/tests/please.nix: get rid of `with lib`
+Date: Sun, 30 Apr 2023 01:24:59 +0000
+Message-ID: <229030.patch.8cc0632c464c@nixpkgs.nixlore.dev>
 In-Reply-To: <229030@nixpkgs.nixlore.dev>
 References: <229030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/4e9cdcb64ee36d68acc2f6ab013c5aecb9526942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/8cc0632c464c0390c16a8e32c8b59b5ade6c2899
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/ombi.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ nixos/tests/please.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/ombi.nix b/nixos/tests/ombi.nix
-index ce3064ce6ac6..fb3a37c978e3 100644
---- a/nixos/tests/ombi.nix
-+++ b/nixos/tests/ombi.nix
-@@ -1,10 +1,8 @@
- import ./make-test-python.nix ({ lib, ... }:
- 
--with lib;
--
- {
-   name = "ombi";
--  meta.maintainers = with maintainers; [ woky ];
-+  meta.maintainers = with lib.maintainers; [ woky ];
- 
+diff --git a/nixos/tests/please.nix b/nixos/tests/please.nix
+index 2437cfe16130..af825ae4b9b3 100644
+--- a/nixos/tests/please.nix
++++ b/nixos/tests/please.nix
+@@ -6,10 +6,10 @@ import ./make-test-python.nix ({ lib, ... }:
    nodes.machine =
-     { pkgs, ... }:
+     { ... }:
+     {
+-      users.users = with lib; mkMerge [
+-        (listToAttrs (map
+-          (n: nameValuePair n { isNormalUser = true; })
+-          (genList (x: "user${toString x}") 6)))
++      users.users = lib.mkMerge [
++        (lib.listToAttrs (map
++          (n: lib.nameValuePair n { isNormalUser = true; })
++          (lib.genList (x: "user${toString x}") 6)))
+         {
+           user0.extraGroups = [ "wheel" ];
+         }
