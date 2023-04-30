@@ -1,15 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfstudio2022, pdfstudioviewer: 2022.2.2 -> 2022.2.4, unbreak
-Date: Sun, 30 Apr 2023 20:12:00 +0000
-Message-ID: <227978.merged.1682885520@nixpkgs.nixlore.dev>
-In-Reply-To: <227978@nixpkgs.nixlore.dev>
-References: <227978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: fix notify_push configuration parse error
+Date: Sun, 30 Apr 2023 23:27:42 +0000
+Message-ID: <227973.r1407210189@nixpkgs.nixlore.dev>
+In-Reply-To: <227973@nixpkgs.nixlore.dev>
+References: <227973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227978
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227973#pullrequestreview-1407210189
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce7894c231cc77601e1a57810a8d31d8797aec94.
+Approved.
+
+my use case still works fine with that, so i am good with that change.
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
