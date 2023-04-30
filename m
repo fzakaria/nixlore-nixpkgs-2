@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stefan-bordei" <stefan-bordei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] operator-sdk: 1.28.0 -> 1.28.1
-Date: Sun, 30 Apr 2023 11:32:12 +0000
-Message-ID: <229106.patch.a71059e0e9e5@nixpkgs.nixlore.dev>
-In-Reply-To: <229106@nixpkgs.nixlore.dev>
-References: <229106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2: 1.26.3+rke2r1 -> 1.26.4+rke2r1
+Date: Sun, 30 Apr 2023 11:35:51 +0000
+Message-ID: <229105.c1529003185@nixpkgs.nixlore.dev>
+In-Reply-To: <229105@nixpkgs.nixlore.dev>
+References: <229105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229106/commits/a71059e0e9e5f6471186250d59c92964c6d9488c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229105#issuecomment-1529003185
+X-GitHub-Login: stefan-bordei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/operator-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As `v1.26.3+rke2r1` is still the `latest` release tag I would prefer to hold on until we update the nixpkgs with `v1.26.4+rke2r1` for this package.
 
-diff --git a/pkgs/development/tools/operator-sdk/default.nix b/pkgs/development/tools/operator-sdk/default.nix
-index f22af4fab2ee..93a88fb3bd9d 100644
---- a/pkgs/development/tools/operator-sdk/default.nix
-+++ b/pkgs/development/tools/operator-sdk/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "operator-sdk";
--  version = "1.28.0";
-+  version = "1.28.1";
- 
-   src = fetchFromGitHub {
-     owner = "operator-framework";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-n7lJnTeMZQVSNG98WPlqjFD0cJfMr1zRh8uAie2JiRM=";
-+    hash = "sha256-YzkPAKwkV8io0lz7JxIX4lciv85iqldkyitrLicbFJc=";
-   };
- 
-   vendorHash = "sha256-ZWOIF3vmtoXzdGHHzjPy/351bHzMTTXcgSRBso+ixyM=";
+If any of the mods feel different about this please feel free to merge this PR.
+Thank you!
