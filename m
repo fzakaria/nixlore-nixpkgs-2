@@ -1,65 +1,39 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-agent: 0.32.1 -> 0.33.0
-Date: Sun, 30 Apr 2023 07:12:52 +0000
-Message-ID: <229063.r1407064563@nixpkgs.nixlore.dev>
-In-Reply-To: <229063@nixpkgs.nixlore.dev>
-References: <229063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libvisio: set strictDeps, remove unneeded configureFlags
+Date: Sun, 30 Apr 2023 07:30:40 +0000
+Message-ID: <229072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229063#pullrequestreview-1407064563
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229072
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-I purposefully waited with updating to see if @r-ryantm is able to pick this up, as this is the first update after #225973.
+###### Things done
 
-Looks good at first glance.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] riscv64-linux (cross)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Unfortunately, the version reporting is broken.
-
-Previously:
-```
-❯ /nix/store/h156fszpgfyp2cr63v9biifnrjx7b1n2-grafana-agent-0.32.1/bin/grafana-agent -version
-agent, version 0.32.1 (branch: v0.32.1, revision: v0.32.1)
-  build user:       nix
-  build date:       1980-01-01T00:00:00Z
-  go version:       go1.19.8
-  platform:         linux/amd64
-```
-
-Now:
-```
-❯ /nix/store/m0n664n7avh6k00lb9mpk43jkwwm2y9i-grafana-agent-0.33.0/bin/grafana-agent -version
-agent, version  (branch: , revision: unknown)
-  build user:       
-  build date:       
-  go version:       go1.19.8
-  platform:         linux/amd64
-  tags:             nonetwork,nodocker,promtail_journal_enabled
-```
- 
- But after looking a bit more into this, it turns out the same applies to the official binaries.
- Meaning, this isn't specific to nixpkgs, but rather an upstream issue.
- 
- See
- - https://github.com/grafana/agent/issues/3645
- - https://github.com/grafana/agent/pull/3654
- 
- I would suggest just throwing https://github.com/grafana/agent/commit/af3547a9ff4bbdc8119d7ad1d0b599be06a2213b in `patches = []`, if OP wasn't @r-ryantm.
- 
- I don't have comitting rights, otherwise I would have probably force pushed to this PR, as I've seen it done in the past on other PRs.
-  
- It's not critical, and the fix will be released next update.
- 
- LGTM
- 
- ---
- 
- Full changelog: https://github.com/grafana/agent/blob/v0.33.0/CHANGELOG.md#v0330-2023-04-25
- 
- Upgrade guide for static mode (the one we are using in `services.grafana-agent`): https://grafana.com/docs/agent/v0.33/static/upgrade-guide/
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229072
+base-commit: 468356287fe4ce68f58fa5cf16e8ed6fc40a1a7f
