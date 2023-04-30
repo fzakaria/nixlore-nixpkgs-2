@@ -1,94 +1,46 @@
-From: "jackyliu16" <18922251299@163.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpython: add loongarch triplets
-Date: Sun, 30 Apr 2023 21:30:00 +0000
-Message-ID: <229183.patch.df2c2e63f1a5@nixpkgs.nixlore.dev>
-In-Reply-To: <229183@nixpkgs.nixlore.dev>
-References: <229183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgadmin4: fix build
+Date: Sun, 30 Apr 2023 21:30:13 +0000
+Message-ID: <229184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229183/commits/df2c2e63f1a5e25ba3afda9387893dfb320eac18
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229184
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-  using patch ref on: https://github.com/python/cpython/issues/90656
-  to add loongarch triplets for using cpython in loongarch
+###### Description of changes
 
-  Note: This patch is being reviewed by cpython
+since the new release of 7.0, the `generated` directory isn't included in the tarball anymore. This commit will build the frontend so pgadmin can function again.
+
+Fixes https://github.com/NixOS/nixpkgs/pull/226675#issuecomment-1529033940
+
+Also this commit will switch to the Github source and will not need the package.json and yarn.{lock,nix} files anymore, since the mkYarnModules part has been removed.
+
+Also, since we don't depend on those files anymore and we switched to Github, the `update.sh` script has been superseeded and isn't needed anymore.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Tested locally with cherry-picked `nixpkgs`
+
 ---
- .../interpreters/python/cpython/default.nix   |  3 ++
- .../python/cpython/loongarch-support.patch    | 50 +++++++++++++++++++
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/interpreters/python/cpython/loongarch-support.patch
-
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 0afdba9983e0..3f48b2c6eb20 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -288,6 +288,9 @@ in with passthru; stdenv.mkDerivation {
-     ./3.8/0001-On-all-posix-systems-not-just-Darwin-set-LDSHARED-if.patch
-     # Use sysconfigdata to find headers. Fixes cross-compilation of extension modules.
-     ./3.7/fix-finding-headers-when-cross-compiling.patch
-+  ] ++ optionals stdenv.hostPlatform.isLoongArch64 [
-+    # https://github.com/python/cpython/issues/90656
-+    ./loongarch-support.patch
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/development/interpreters/python/cpython/loongarch-support.patch b/pkgs/development/interpreters/python/cpython/loongarch-support.patch
-new file mode 100644
-index 000000000000..44348c5fe32a
---- /dev/null
-+++ b/pkgs/development/interpreters/python/cpython/loongarch-support.patch
-@@ -0,0 +1,50 @@
-+diff --git a/configure b/configure
-+index 8133d47f61..334c98e208 100755
-+--- a/configure
-++++ b/configure
-+@@ -6215,6 +6215,20 @@ cat > conftest.c <<EOF
-+ #  else
-+ #   error unknown platform triplet
-+ #  endif
-++# elif defined(__loongarch__)
-++#  if defined(__loongarch_lp64)
-++#   if defined(__loongarch_soft_float)
-++        loongarch64-linux-gnusf
-++#   elif defined(__loongarch_single_float)
-++        loongarch64-linux-gnuf32
-++#   elif defined(__loongarch_double_float)
-++        loongarch64-linux-gnu
-++#   else
-++#     error unknown platform triplet
-++#   endif 
-++#  else
-++#    error unknown platform triplet
-++#  endif
-+ # else
-+ #   error unknown platform triplet
-+ # endif
-+diff --git a/configure.ac b/configure.ac
-+index 3f20d8980d..acde94a181 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -959,6 +959,20 @@ cat > conftest.c <<EOF
-+         hppa-linux-gnu
-+ # elif defined(__ia64__)
-+         ia64-linux-gnu
-++# elif defined(__loongarch__)
-++#  if defined(__loongarch_lp64)
-++#   if defined(__loongarch_soft_float)
-++        loongarch64-linux-gnusf
-++#   elif defined(__loongarch_single_float)
-++        loongarch64-linux-gnuf32
-++#   elif defined(__loongarch_double_float)
-++        loongarch64-linux-gnu
-++#   else
-++#    error unknown platform triplet
-++#   endif
-++#  else
-++#   error unknown platform triplet
-++#  endif
-+ # elif defined(__m68k__) && !defined(__mcoldfire__)
-+         m68k-linux-gnu
-+ # elif defined(__mips_hard_float) && defined(__mips_isa_rev) && (__mips_isa_rev >=6) && defined(_MIPSEL)
+GitHub: https://github.com/NixOS/nixpkgs/pull/229184
+base-commit: 9116837abdef4d408f45488d7f72715519c5c0fe
