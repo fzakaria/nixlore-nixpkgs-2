@@ -1,64 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: implement PEP 668
-Date: Sun, 30 Apr 2023 23:02:55 +0000
-Message-ID: <229166.c1529160486@nixpkgs.nixlore.dev>
-In-Reply-To: <229166@nixpkgs.nixlore.dev>
-References: <229166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: 0.39.0 -> 0.40.0
+Date: Sun, 30 Apr 2023 23:14:35 +0000
+Message-ID: <229195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229166#issuecomment-1529160486
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229195
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-/tmp ❯ pip install numpy
-Collecting numpy
-  Downloading numpy-1.24.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.3 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.3/17.3 MB 24.1 MB/s eta 0:00:00
-Installing collected packages: numpy
-Successfully installed numpy-1.24.3
+Diff: https://github.com/junegunn/fzf/compare/0.39.0...0.40.0
 
-[notice] A new release of pip is available: 23.0.1 -> 23.1.1
-[notice] To update, run: pip install --upgrade pip
-/tmp ❯ python3 -c "import numpy"                                                           29s  tmp 01:02:01
-Traceback (most recent call last):
-  File "/tmp/venv/lib/python3.10/site-packages/numpy/core/__init__.py", line 23, in <module>
-    from . import multiarray
-  File "/tmp/venv/lib/python3.10/site-packages/numpy/core/multiarray.py", line 10, in <module>
-    from . import overrides
-  File "/tmp/venv/lib/python3.10/site-packages/numpy/core/overrides.py", line 6, in <module>
-    from numpy.core._multiarray_umath import (
-ImportError: libz.so.1: cannot open shared object file: No such file or directory
+Changelog: https://github.com/junegunn/fzf/blob/0.40.0/CHANGELOG.md
 
-During handling of the above exception, another exception occurred:
+###### Description of changes
 
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/tmp/venv/lib/python3.10/site-packages/numpy/__init__.py", line 141, in <module>
-    from . import core
-  File "/tmp/venv/lib/python3.10/site-packages/numpy/core/__init__.py", line 49, in <module>
-    raise ImportError(msg)
-ImportError: 
+###### Things done
 
-IMPORTANT: PLEASE READ THIS FOR ADVICE ON HOW TO SOLVE THIS ISSUE!
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Importing the numpy C-extensions failed. This error can happen for
-many reasons, often due to issues with your setup or how NumPy was
-installed.
-
-We have compiled some common reasons and troubleshooting tips at:
-
-    https://numpy.org/devdocs/user/troubleshooting-importerror.html
-
-Please note and check the following:
-
-  * The Python version is: Python3.10 from "/tmp/venv/bin/python3"
-  * The NumPy version is: "1.24.3"
-
-and make sure that they are the versions you expect.
-Please carefully study the documentation linked above for further help.
-
-Original error was: libz.so.1: cannot open shared object file: No such file or directory
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229195
+base-commit: 99ff3a5168172f8e168036fefb31c485fe02047d
