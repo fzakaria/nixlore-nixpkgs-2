@@ -1,41 +1,19 @@
-From: "IndeedNotJames" <git@indeednotjames.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] matrix-synapse.tools.synadm: Add update script
-Date: Sun, 30 Apr 2023 20:58:51 +0000
-Message-ID: <229179.patch.1d0be9841b24@nixpkgs.nixlore.dev>
-In-Reply-To: <229179@nixpkgs.nixlore.dev>
-References: <229179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marble-marcher-ce: init at 1.4.5
+Date: Sun, 30 Apr 2023 21:03:54 +0000
+Message-ID: <229146.r1407184654@nixpkgs.nixlore.dev>
+In-Reply-To: <229146@nixpkgs.nixlore.dev>
+References: <229146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229179/commits/1d0be9841b24da56066daa6f07523103758661bd
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229146#pullrequestreview-1407184654
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The r-ryantm bot tries to update the package, but fails to do so, unless
-we provide an update script.
+Approved.
 
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
----
- pkgs/servers/matrix-synapse/tools/synadm.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Diff LGTM. I can't test because it only works with Nvidia GPUs apparently.
 
-diff --git a/pkgs/servers/matrix-synapse/tools/synadm.nix b/pkgs/servers/matrix-synapse/tools/synadm.nix
-index 77117a674ce2..91efac65b604 100644
---- a/pkgs/servers/matrix-synapse/tools/synadm.nix
-+++ b/pkgs/servers/matrix-synapse/tools/synadm.nix
-@@ -1,4 +1,5 @@
- { lib
-+, nix-update-script
- , python3
- }:
- 
-@@ -28,6 +29,8 @@ python3.pkgs.buildPythonApplication rec {
-     runHook postCheck
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     description = "Command line admin tool for Synapse";
-     longDescription = ''
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
