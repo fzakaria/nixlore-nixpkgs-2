@@ -1,33 +1,33 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/62] nixos/tests/boot-stage1.nix: get rid of `with lib`
-Date: Sun, 30 Apr 2023 01:24:18 +0000
-Message-ID: <229030.patch.047734d8e6bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/62] nixos/tests/budgie.nix: get rid of `with lib`
+Date: Sun, 30 Apr 2023 01:24:19 +0000
+Message-ID: <229030.patch.b5a6dff664b0@nixpkgs.nixlore.dev>
 In-Reply-To: <229030@nixpkgs.nixlore.dev>
 References: <229030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/047734d8e6bc7aa8c4b26cdaf583e6ab9cf3d4ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/b5a6dff664b0f60a4e9fde6f48e1e97def093b20
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/boot-stage1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/budgie.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/nixos/tests/boot-stage1.nix b/nixos/tests/boot-stage1.nix
-index fbe82d61afae..7bef34f4cc3d 100644
---- a/nixos/tests/boot-stage1.nix
-+++ b/nixos/tests/boot-stage1.nix
-@@ -107,8 +107,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         '';
-       };
+diff --git a/nixos/tests/budgie.nix b/nixos/tests/budgie.nix
+index a2599572b3bf..ff6bd3128195 100644
+--- a/nixos/tests/budgie.nix
++++ b/nixos/tests/budgie.nix
+@@ -1,9 +1,7 @@
+ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+   name = "budgie";
  
--      copyCanaries = with lib; concatMapStrings (canary: ''
--        ${optionalString (canary ? child) ''
-+      copyCanaries = lib.concatMapStrings (canary: ''
-+        ${lib.optionalString (canary ? child) ''
-           copy_bin_and_libs "${canary.child}/bin/${canary.child.name}"
-         ''}
-         copy_bin_and_libs "${canary}/bin/${canary.name}"
+-  meta = with lib; {
+-    maintainers = [ maintainers.federicoschonborn ];
+-  };
++  meta.maintainers = [ lib.maintainers.federicoschonborn ];
+ 
+   nodes.machine = { ... }: {
+     imports = [
