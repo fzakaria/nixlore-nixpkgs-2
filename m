@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openroad: unstable-2022-07-19 -> unstable-2023-03-31
-Date: Sun, 30 Apr 2023 16:58:14 +0000
-Message-ID: <224312.c1529078261@nixpkgs.nixlore.dev>
-In-Reply-To: <224312@nixpkgs.nixlore.dev>
-References: <224312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch-ppd-files: use `meta` and `passthru` directly
+Date: Sun, 30 Apr 2023 18:15:46 +0000
+Message-ID: <224178.merged.1682878546@nixpkgs.nixlore.dev>
+In-Reply-To: <224178@nixpkgs.nixlore.dev>
+References: <224178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224312#issuecomment-1529078261
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224178
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#229148
+Merged into master as e6090800bd10319d29e2403a357c2bee6fde606f.
