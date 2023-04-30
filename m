@@ -1,17 +1,23 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rdkit: 2022.09.5 -> 2023.03.1
-Date: Sun, 30 Apr 2023 14:48:57 +0000
-Message-ID: <229124.r1407125081@nixpkgs.nixlore.dev>
-In-Reply-To: <229124@nixpkgs.nixlore.dev>
-References: <229124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tarball job: tag both derivations as big-parallel
+Date: Sun, 30 Apr 2023 14:52:57 +0000
+Message-ID: <229132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229124#pullrequestreview-1407125081
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229132
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The aim here is to avoid exhausting RAM of our normal machines on hydra.nixos.org.  See #227945 for details.
 
-Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229132
+base-commit: 511eafa8a6e4c38ee67ddd371e18034eaa54edae
