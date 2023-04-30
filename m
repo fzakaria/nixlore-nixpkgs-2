@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kics: 1.6.14 -> 1.7.0
-Date: Sun, 30 Apr 2023 14:25:06 +0000
-Message-ID: <229066.merged.1682864706@nixpkgs.nixlore.dev>
-In-Reply-To: <229066@nixpkgs.nixlore.dev>
-References: <229066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] svt-av1: 1.4.1 -> 1.5.0
+Date: Sun, 30 Apr 2023 14:26:10 +0000
+Message-ID: <229074.c1529037679@nixpkgs.nixlore.dev>
+In-Reply-To: <229074@nixpkgs.nixlore.dev>
+References: <229074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229066
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229074#issuecomment-1529037679
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07c118e92d8b873fb87fad0960b488c1f73cf6e6.
+@ofborg build ffmpeg_4-full ffmpeg_5-full
