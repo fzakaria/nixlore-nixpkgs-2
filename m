@@ -1,40 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python310Packages.angr: 9.2.48 -> 9.2.49
-Date: Sun, 30 Apr 2023 05:31:03 +0000
-Message-ID: <229060.patch.ab855db4c442@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python310Packages.mesa: 1.2.0 -> 1.2.1
+Date: Sun, 30 Apr 2023 05:31:04 +0000
+Message-ID: <229060.patch.f7cce1f73caf@nixpkgs.nixlore.dev>
 In-Reply-To: <229060@nixpkgs.nixlore.dev>
 References: <229060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229060/commits/ab855db4c442576a58adf9deabdce0ba47ae2959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229060/commits/f7cce1f73caf9b12d0e59561e18437f18f91ee27
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/angr/default.nix | 4 ++--
+ pkgs/development/python-modules/mesa/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index 339605126715..9bd3781f8a77 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -32,7 +32,7 @@
+diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
+index ddf46813746e..2f441ca71106 100644
+--- a/pkgs/development/python-modules/mesa/default.nix
++++ b/pkgs/development/python-modules/mesa/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "angr";
--  version = "9.2.48";
-+  version = "9.2.49";
-   format = "pyproject";
+   pname = "mesa";
+-  version = "1.2.0";
++  version = "1.2.1";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KHeLi4b54gvWcCsbdIbJ2n1sRcowio7ng4eEqkGacTU=";
-+    hash = "sha256-6SHg1topRXQlZ2kDCcOyPbNpGl7Na9vcOgOthQ44tCs=";
+   # According to their docs, this library is for Python 3+.
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "Mesa";
+     inherit version;
+-    hash = "sha256-Hb+iISf9Aug3JIf+3kcXwYPshAe2CkqbGPEuSY2Ij9s=";
++    hash = "sha256-SJiAuQSnatBnsZpwF3KyBTd1oiNjCpJEepq7t0QjoAQ=";
    };
  
    propagatedBuildInputs = [
