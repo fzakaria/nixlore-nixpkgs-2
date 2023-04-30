@@ -1,15 +1,56 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kbibtex: 0.9.3.2 -> 0.10.0
-Date: Sun, 30 Apr 2023 13:44:30 +0000
-Message-ID: <228229.c1529029301@nixpkgs.nixlore.dev>
-In-Reply-To: <228229@nixpkgs.nixlore.dev>
-References: <228229@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lib4sbom
+Date: Sun, 30 Apr 2023 14:08:10 +0000
+Message-ID: <228377.c1529033989@nixpkgs.nixlore.dev>
+In-Reply-To: <228377@nixpkgs.nixlore.dev>
+References: <228377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228229#issuecomment-1529029301
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228377#issuecomment-1529033989
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you mind defining `meta.platforms` for the package, so that Hydra would build it on `aarch64-linux`?
+Here's a generated expression, I can't get the test to pass though.
+
+```nix
+{ lib
+, buildPythonPackage
+, fetchFromGitHub
+, pyyaml
+, semantic-version
+, pytestCheckHook
+}:
+
+buildPythonPackage rec {
+  pname = "lib4sbom";
+  version = "0.3.1";
+  format = "setuptools";
+
+  src = fetchFromGitHub {
+    owner = "anthonyharrison";
+    repo = pname;
+    rev = "v${version}";
+    hash = "sha256-RfJ7V4VRYlceGl4xlTMmm2kHNtxNryb+JHvZQakkM7w=";
+  };
+
+  propagatedBuildInputs = [
+    pyyaml
+    semantic-version
+  ];
+
+  nativeCheckInputs = [
+    pytestCheckHook
+  ];
+
+  pythonImportsCheck = [ "lib4sbom" ];
+
+  meta = with lib; {
+    description = "Library to ingest and generate SBOMs";
+    homepage = "https://github.com/anthonyharrison/lib4sbom";
+    license = licenses.asl20;
+    maintainers = with maintainers; [ ];
+  };
+}
+```
