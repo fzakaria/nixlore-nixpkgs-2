@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] binutils-unwrapped: install gcc LTO plugin
-Date: Thu, 27 Apr 2023 19:55:28 +0000
-Message-ID: <188544.c1526308768@nixpkgs.nixlore.dev>
-In-Reply-To: <188544@nixpkgs.nixlore.dev>
-References: <188544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] glibc: 2.35-224 -> 2.37-8
+Date: Sun, 30 Apr 2023 13:07:32 +0000
+Message-ID: <188492.c1529022353@nixpkgs.nixlore.dev>
+In-Reply-To: <188492@nixpkgs.nixlore.dev>
+References: <188492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188544#issuecomment-1526308768
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188492#issuecomment-1529022353
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I keep the tab open to get it working eventually.
-
-Currently stdenv is in a bit of flux and will require more cleanups to fix things like `gccgo` (https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1524788078) and other one-off packages. When those settle down I'll try to plumb the plugin in a less hacky way.
+#225197 fixes the Linux build of Swift. I did not find a direct cause, but found issues with CMake >=3.25 in general, so suspect that's what fixed it. (I created an upstream PR. They use an older version of CMake in CI, so didn't notice.)
