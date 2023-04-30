@@ -1,78 +1,53 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/62] nixos/tests/common/auto.nix: get rid of `with lib`
-Date: Sun, 30 Apr 2023 01:24:38 +0000
-Message-ID: <229030.patch.5ee5e4bb465c@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/62] nixos/tests/couchdb.nix: get rid of `with lib`
+Date: Sun, 30 Apr 2023 01:24:39 +0000
+Message-ID: <229030.patch.a137b4161d6b@nixpkgs.nixlore.dev>
 In-Reply-To: <229030@nixpkgs.nixlore.dev>
 References: <229030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/5ee5e4bb465cd7530e5f01de779334ca6cdc7870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/a137b4161d6b7ccb4312dc07c5c90ccaa85e5a85
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/common/auto.nix | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+ nixos/tests/couchdb.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/tests/common/auto.nix b/nixos/tests/common/auto.nix
-index f2ab82f88ff7..ac56bed4a88f 100644
---- a/nixos/tests/common/auto.nix
-+++ b/nixos/tests/common/auto.nix
-@@ -1,23 +1,16 @@
- { config, lib, ... }:
- 
--with lib;
--
+diff --git a/nixos/tests/couchdb.nix b/nixos/tests/couchdb.nix
+index b57072d6be2d..cf6ca8e4548d 100644
+--- a/nixos/tests/couchdb.nix
++++ b/nixos/tests/couchdb.nix
+@@ -1,9 +1,8 @@
  let
 -
-   dmcfg = config.services.xserver.displayManager;
-   cfg = config.test-support.displayManager.auto;
+   makeNode = couchpkg: user: passwd:
+     { pkgs, ... } :
+ 
+-      { environment.systemPackages = with pkgs; [ jq ];
++      { environment.systemPackages = [ pkgs.jq ];
+         services.couchdb.enable = true;
+         services.couchdb.package = couchpkg;
+         services.couchdb.adminUser = user;
+@@ -12,16 +11,11 @@ let
+   testuser = "testadmin";
+   testpass = "cowabunga";
+   testlogin = "${testuser}:${testpass}@";
 -
- in
+-in import ./make-test-python.nix ({ pkgs, lib, ...}:
 -
+-with lib;
+-
++in
++import ./make-test-python.nix ({ pkgs, lib, ...}:
  {
+   name = "couchdb";
+-  meta = with pkgs.lib.maintainers; {
+-    maintainers = [ ];
+-  };
++  meta.maintainers = [ ];
  
-   ###### interface
- 
-   options = {
--
-     test-support.displayManager.auto = {
--
--      enable = mkOption {
-+      enable = lib.mkOption {
-         default = false;
-         description = lib.mdDoc ''
-           Whether to enable the fake "auto" display manager, which
-@@ -27,20 +20,16 @@ in
-         '';
-       };
- 
--      user = mkOption {
-+      user = lib.mkOption {
-         default = "root";
-         description = lib.mdDoc "The user account to login automatically.";
-       };
--
-     };
--
-   };
- 
--
-   ###### implementation
- 
--  config = mkIf cfg.enable {
--
-+  config = lib.mkIf cfg.enable {
-     services.xserver.displayManager = {
-       lightdm.enable = true;
-       autoLogin = {
-@@ -62,7 +51,5 @@ in
- 
-         session  include   lightdm
-     '';
--
-   };
--
- }
+   nodes = {
+     couchdb3 = makeNode pkgs.couchdb3 testuser testpass;
