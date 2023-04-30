@@ -1,40 +1,94 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qemu-vm: support TPM usecases
-Date: Sun, 30 Apr 2023 02:03:33 +0000
-Message-ID: <229035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/qemu-vm: add `virtualisation.tpm` for running TPM in QEMU infrastructure
+Date: Sun, 30 Apr 2023 02:03:34 +0000
+Message-ID: <229035.patch.25872524f0ed@nixpkgs.nixlore.dev>
+In-Reply-To: <229035@nixpkgs.nixlore.dev>
+References: <229035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229035/commits/25872524f0ed0e16c382754d8d10ddb44c23c50c
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Thanks to @ElvishJerricco, this PR enables proper TPM support inside the QEMU infrastructure.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229035
-base-commit: e0417d79ffebc70f343cfb1b28f35401bfd65b83
+ nixos/modules/virtualisation/qemu-vm.nix | 44 +++++++++++++++++++++++-
+ 1 file changed, 43 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index d0a5ddd87ccf..a1606839b6ce 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -198,6 +198,16 @@ let
+         fi
+       ''}
+ 
++      ${lib.optionalString cfg.tpm.enable ''
++        NIX_SWTPM_DIR=$(readlink -f "''${NIX_SWTPM_DIR:-${config.system.name}-swtpm}")
++        mkdir -p "$NIX_SWTPM_DIR"
++        ${lib.getExe cfg.tpm.package} \
++          socket \
++          --tpmstate dir="$NIX_SWTPM_DIR" \
++          --ctrl type=unixio,path="$NIX_SWTPM_DIR"/socket \
++          "--tpm2" 1>"$NIX_SWTPM_DIR"/stdout 2>"$NIX_SWTPM_DIR"/stderr &
++      ''}
++
+       cd "$TMPDIR"
+ 
+       ${lib.optionalString (cfg.emptyDiskImages != []) "idx=0"}
+@@ -862,6 +872,32 @@ in
+       };
+     };
+ 
++    virtualisation.tpm = {
++      enable = mkEnableOption "a TPM device in the virtual machine with a driver, using swtpm.";
++
++      package = mkPackageOptionMD cfg.host.pkgs "swtpm" { };
++
++      deviceModel = mkOption {
++        type = types.str;
++        default = ({
++          "i686-linux" = "tpm-tis";
++          "x86_64-linux" = "tpm-tis";
++          "ppc64-linux" = "tpm-spapr";
++          "armv7-linux" = "tpm-tis-device";
++          "aarch64-linux" = "tpm-tis-device";
++        }.${pkgs.hostPlatform.system} or (throw "Unsupported system for TPM2 emulation in QEMU"));
++        defaultText = ''
++          Based on the guest platform Linux system:
++
++          - `tpm-tis` for (i686, x86_64)
++          - `tpm-spapr` for ppc64
++          - `tpm-tis-device` for (armv7, aarch64)
++        '';
++        example = "tpm-tis-device";
++        description = lib.mdDoc "QEMU device model for the TPM, uses the appropriate default based on th guest platform system and the package passed.";
++      };
++    };
++
+     virtualisation.useDefaultFilesystems =
+       mkOption {
+         type = types.bool;
+@@ -1027,7 +1063,8 @@ in
+ 
+     boot.initrd.availableKernelModules =
+       optional cfg.writableStore "overlay"
+-      ++ optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx";
++      ++ optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx"
++      ++ optional (cfg.tpm.enable) "tpm_tis";
+ 
+     virtualisation.additionalPaths = [ config.system.build.toplevel ];
+ 
+@@ -1098,6 +1135,11 @@ in
+       (mkIf (!cfg.graphics) [
+         "-nographic"
+       ])
++      (mkIf (cfg.tpm.enable) [
++        "-chardev socket,id=chrtpm,path=\"$NIX_SWTPM_DIR\"/socket"
++        "-tpmdev emulator,id=tpm_dev_0,chardev=chrtpm"
++        "-device ${cfg.tpm.deviceModel},tpmdev=tpm_dev_0"
++      ])
+     ];
+ 
+     virtualisation.qemu.drives = mkMerge [
