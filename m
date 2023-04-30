@@ -1,35 +1,30 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/62] nixos/modules/rename.nix: get rid of `with lib`
-Date: Sun, 30 Apr 2023 01:24:14 +0000
-Message-ID: <229030.patch.4c6a14172058@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/62] nixos/tests/hardened.nix: get rid of `with lib`
+Date: Sun, 30 Apr 2023 01:24:15 +0000
+Message-ID: <229030.patch.d87f1b8c9f60@nixpkgs.nixlore.dev>
 In-Reply-To: <229030@nixpkgs.nixlore.dev>
 References: <229030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/4c6a14172058ba37527da454f37a513d35a3a1c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/d87f1b8c9f6060319b277f089f6e698de3fd1567
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/rename.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ nixos/tests/hardened.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 45a27029dff1..a4a2c316fd6c 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -1,7 +1,10 @@
- { lib, pkgs, ... }:
+diff --git a/nixos/tests/hardened.nix b/nixos/tests/hardened.nix
+index ccb858168547..f54506224e51 100644
+--- a/nixos/tests/hardened.nix
++++ b/nixos/tests/hardened.nix
+@@ -6,7 +6,6 @@ import ./make-test-python.nix ({ pkgs, ... } : {
  
--with lib;
--
-+let
-+  inherit (lib)
-+    mkAliasOptionModuleMD
-+    mkRemovedOptionModule;
-+in
- {
-   imports = [
-     /*
+   nodes.machine =
+     { lib, pkgs, config, ... }:
+-    with lib;
+     { users.users.alice = { isNormalUser = true; extraGroups = [ "proc" ]; };
+       users.users.sybil = { isNormalUser = true; group = "wheel"; };
+       imports = [ ../modules/profiles/hardened.nix ];
