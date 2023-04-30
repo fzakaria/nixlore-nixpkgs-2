@@ -1,38 +1,73 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pulseview: enable on darwin
-Date: Sun, 30 Apr 2023 08:49:44 +0000
-Message-ID: <229083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pulseview: refactor
+Date: Sun, 30 Apr 2023 08:49:45 +0000
+Message-ID: <229083.patch.5b9065da7e0f@nixpkgs.nixlore.dev>
+In-Reply-To: <229083@nixpkgs.nixlore.dev>
+References: <229083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229083/commits/5b9065da7e0fcb68806545cf1963a676323664a3
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Enable on darwin.
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* Remove Qt's mkDerivation in favour of stdenv.mkDerivation to fix https://github.com/NixOS/nixpkgs/issues/180841
+* Move qttools to nativeBuildInputs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229083
-base-commit: a36b310b7ac9a8446fa6a89f5c9992f4d0ccceb3
+ .../science/electronics/pulseview/default.nix | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/pulseview/default.nix b/pkgs/applications/science/electronics/pulseview/default.nix
+index 7f001e73cf7b..8906076ec103 100644
+--- a/pkgs/applications/science/electronics/pulseview/default.nix
++++ b/pkgs/applications/science/electronics/pulseview/default.nix
+@@ -1,23 +1,23 @@
+-{ mkDerivation, lib, fetchurl, fetchpatch, pkg-config, cmake, glib, boost, libsigrok
++{ lib, stdenv, fetchurl, fetchpatch, pkg-config, cmake, glib, boost, libsigrok
+ , libsigrokdecode, libserialport, libzip, udev, libusb1, libftdi1, glibmm
+-, pcre, python3, qtbase, qtsvg, qttools
++, pcre, python3, qtsvg, qttools, wrapQtAppsHook
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "pulseview";
+   version = "0.4.2";
+ 
+   src = fetchurl {
+-    url = "https://sigrok.org/download/source/pulseview/${pname}-${version}.tar.gz";
+-    sha256 = "1jxbpz1h3m1mgrxw74rnihj8vawgqdpf6c33cqqbyd8v7rxgfhph";
++    url = "https://sigrok.org/download/source/pulseview/pulseview-${version}.tar.gz";
++    hash = "sha256-8EL3ej4bNb8wZmMw427Dj6uNJIw2k8N7fjXUAcO/q8s=";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [ cmake pkg-config qttools wrapQtAppsHook ];
+ 
+   buildInputs = [
+     glib boost libsigrok libsigrokdecode libserialport libzip udev libusb1 libftdi1 glibmm
+     pcre python3
+-    qtbase qtsvg qttools
++    qtsvg
+   ];
+ 
+   patches = [
+@@ -25,13 +25,13 @@ mkDerivation rec {
+     # PR at https://github.com/sigrokproject/pulseview/pull/39
+     (fetchpatch {
+       url = "https://github.com/sigrokproject/pulseview/commit/fb89dd11f2a4a08b73c498869789e38677181a8d.patch";
+-      sha256 = "07ifsis9jlc0jjp2d11f7hvw9kaxcbk0a57h2m4xsv1d7vzl9yfh";
++      hash = "sha256-0PlE/z4tbN1JFfAUBeZiXc3ENzwuhCaulIBRmXTULh4=";
+     })
+     # Fixes replaced/obsolete Qt methods
+     (fetchpatch {
+-       url = "https://github.com/sigrokproject/pulseview/commit/ae726b70a7ada9a4be5808e00f0c951318479684.patch";
+-       sha256 = "sha256-6bFXFAnTO+MBUmslw55gWWSCCPwnejqKGpHeJOoH0e8=";
+-     })
++      url = "https://github.com/sigrokproject/pulseview/commit/ae726b70a7ada9a4be5808e00f0c951318479684.patch";
++      hash = "sha256-6bFXFAnTO+MBUmslw55gWWSCCPwnejqKGpHeJOoH0e8=";
++    })
+   ];
+ 
+   meta = with lib; {
