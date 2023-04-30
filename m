@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/mediawiki: make apache2 optional
-Date: Sun, 30 Apr 2023 15:59:32 +0000
-Message-ID: <227990.rc1181255097@nixpkgs.nixlore.dev>
+Date: Sun, 30 Apr 2023 16:13:04 +0000
+Message-ID: <227990.rc1181256895@nixpkgs.nixlore.dev>
 In-Reply-To: <227990.rc1181177716@nixpkgs.nixlore.dev>
 References: <227990@nixpkgs.nixlore.dev> <227990.rc1181177716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227990#discussion_r1181255097
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227990#discussion_r1181256895
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,9 @@ Content-Transfer-Encoding: 8bit
 > +      webserver = mkOption {
 > +        type = types.enum [ "apache" "none" ];
 
-Well what do you prefer? For the nixos options we use httpd in nixpkgs. However when specifying a web server name it's apache
+What I meant is that you currently doing the following matches:
+
+- 4x `if (cfg.webserver == "httpd")`
+- 5x `if (cfg.webserver == "apache")`
+
+The `httpd` case should probably mean `apache` iiuc.
