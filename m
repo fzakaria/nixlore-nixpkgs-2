@@ -1,27 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: applied rfc42 and added some additional options
-Date: Sun, 30 Apr 2023 13:35:03 +0000
-Message-ID: <226088.rc1181232925@nixpkgs.nixlore.dev>
-In-Reply-To: <226088.rc1181231650@nixpkgs.nixlore.dev>
-References: <226088@nixpkgs.nixlore.dev> <226088.rc1181231650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kobodeluxe: fix game being stuck in the pause state
+Date: Sun, 30 Apr 2023 17:18:46 +0000
+Message-ID: <226299.r1407149421@nixpkgs.nixlore.dev>
+In-Reply-To: <226299@nixpkgs.nixlore.dev>
+References: <226299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226088#discussion_r1181232925
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226299#pullrequestreview-1407149421
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -54,10 +49,12 @@ let
-> [...]
-> -    new_cfg=$(printf '%s\n' "$old_cfg" | ${pkgs.jq}/bin/jq -c '. * {
-> +    new_cfg=$(printf '%s\n' "$old_cfg" | ${pkgs.jq}/bin/jq -c '. * ${builtins.toJSON cfg.settings} * {
->          "devices": (${builtins.toJSON devices}${optionalString (cfg.devices == {} || ! cfg.overrideDevices) " + .devices"}),
->          "folders": (${builtins.toJSON folders}${optionalString (cfg.folders == {} || ! cfg.overrideFolders) " + .folders"})
-> -    } * ${builtins.toJSON cfg.extraOptions}')
-> +    }')
-> +
-> +    echo "$new_cfg" | ${pkgs.jq}/bin/jq .
+Changes requested.
 
-Should we shellescape folders and devices also?
+Could you squash 052893ce8aa376ad865df62fc4ccdd67cb7bc91c and 052893ce8aa376ad865df62fc4ccdd67cb7bc91c?
