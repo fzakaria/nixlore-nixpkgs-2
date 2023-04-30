@@ -1,17 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbcl: 2.3.2 -> 2.3.4
-Date: Sun, 30 Apr 2023 18:31:42 +0000
-Message-ID: <228826.r1407161860@nixpkgs.nixlore.dev>
-In-Reply-To: <228826@nixpkgs.nixlore.dev>
-References: <228826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supergfxctl: 5.0.1 -> 5.1.1
+Date: Sun, 30 Apr 2023 18:36:26 +0000
+Message-ID: <228940.c1529111026@nixpkgs.nixlore.dev>
+In-Reply-To: <228940@nixpkgs.nixlore.dev>
+References: <228940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228826#pullrequestreview-1407161860
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228940#issuecomment-1529111026
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+I've minimized the scope of the patch and submitted it upstream instead. If upstream doesn't respond in a few days, we can probably merge this as-is.
