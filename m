@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stefan-bordei" <stefan-bordei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubergrunt: 0.11.1 -> 0.11.2
-Date: Sun, 30 Apr 2023 14:28:00 +0000
-Message-ID: <229130.patch.bb3a0973bca0@nixpkgs.nixlore.dev>
-In-Reply-To: <229130@nixpkgs.nixlore.dev>
-References: <229130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2: 1.26.3+rke2r1 -> 1.26.4+rke2r1
+Date: Sun, 30 Apr 2023 14:33:42 +0000
+Message-ID: <229105.c1529039179@nixpkgs.nixlore.dev>
+In-Reply-To: <229105@nixpkgs.nixlore.dev>
+References: <229105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229130/commits/bb3a0973bca07fae79c2ee9c190bb214598be78c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229105#issuecomment-1529039179
+X-GitHub-Login: stefan-bordei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubergrunt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+That makes sense. I will be able to test the build locally early next week. 
+As previously mentioned, if any mod is happy with this PR it can be merged in the meantime. (anyway I don't have the option to merge it) :)
 
-diff --git a/pkgs/applications/networking/cluster/kubergrunt/default.nix b/pkgs/applications/networking/cluster/kubergrunt/default.nix
-index 92a6bbf4d77d..5f5d6b61b460 100644
---- a/pkgs/applications/networking/cluster/kubergrunt/default.nix
-+++ b/pkgs/applications/networking/cluster/kubergrunt/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubergrunt";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = "kubergrunt";
-     rev = "v${version}";
--    sha256 = "sha256-pg0D3zTSJirH+NNtbun7VoAILR/C32VstkNGbwpfoNo=";
-+    sha256 = "sha256-HVIPKfoAfBZH8wA2GMabhTkYxDLvP15XoZuTVSy2i8M=";
-   };
- 
--  vendorHash = "sha256-K/Cw7Sh/2OqTbWQPEsoQbj/ejyaXcLxFT8Rg5Ore5DE=";
-+  vendorHash = "sha256-AUw1wJNWjpNVsjw/Hr1ZCePYWQkf1SqRVnQgi8tOFG0=";
- 
-   # Disable tests since it requires network access and relies on the
-   # presence of certain AWS infrastructure
+Thank you!
