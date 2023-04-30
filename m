@@ -1,32 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 2.2.19 -> 2.3.4
-Date: Sat, 29 Apr 2023 21:47:35 +0000
-Message-ID: <225136.c1528879956@nixpkgs.nixlore.dev>
-In-Reply-To: <225136@nixpkgs.nixlore.dev>
-References: <225136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ungoogled-chromium,chromium+llvm: use versionhistory.googleapis.com over omahaproxy.appspot.com, fix various update script issues
+Date: Sun, 30 Apr 2023 00:19:49 +0000
+Message-ID: <225281.rc1181144500@nixpkgs.nixlore.dev>
+In-Reply-To: <225281.rc1172974193@nixpkgs.nixlore.dev>
+References: <225281@nixpkgs.nixlore.dev> <225281.rc1172974193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225136#issuecomment-1528879956
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225281#discussion_r1181144500
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although it does fail to build on darwin, that's not the error that I get. I get:
+> diff --git a/pkgs/applications/networking/browsers/chromium/update.py b/pkgs/applications/networking/browsers/chromium/update.py
+> @@ -90,28 +90,32 @@ def get_channel_dependencies(version):
+> [...]
+>  
+>  
+> -def get_latest_ungoogled_chromium_tag():
+> -    """Returns the latest ungoogled-chromium tag using the GitHub API."""
+> -    api_tag_url = 'https://api.github.com/repos/Eloston/ungoogled-chromium/tags?per_page=1'
+> +def get_latest_ungoogled_chromium_tag(linux_stable_versions):
+> +    """Returns the latest ungoogled-chromium tag for linux using the GitHub API."""
+> +    api_tag_url = 'https://api.github.com/repos/ungoogled-software/ungoogled-chromium/tags'
 
-```
-strip: error: symbols referenced by indirect symbol table entries that can't be stripped in: /nix/store/2378mz57ggbsq5fi0ivx89k3iw77ad3x-ruby2.7.8-grpc-1.53.0/lib/ruby/gems/2.7.0/gems/grpc-1.53.0/src/ruby/ext/grpc/grpc_c.bundle
-_CFBundleGetVersionNumber
-_CFRelease
-_CFStringGetCString
-_CFStringGetLength
-_CFStringGetMaximumSizeForEncoding
-_CFTimeZoneCopyDefault
-_CFTimeZoneGetName
-__Unwind_Resume
-__ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5rfindEcm
-__ZNKSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7compareEmmPKc
-[...]
-```
-
-And that list goes on.
+It would be great if it just takes one from GITHUB_TOKEN env.
