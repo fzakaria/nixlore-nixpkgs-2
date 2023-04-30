@@ -1,25 +1,17 @@
-From: "khaled" <khaled@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: sshocker
-Date: Sun, 30 Apr 2023 01:22:22 +0000
-Message-ID: <229029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 2.15.0 -> 2.15.1
+Date: Sun, 30 Apr 2023 01:23:15 +0000
+Message-ID: <228991.r1407041042@nixpkgs.nixlore.dev>
+In-Reply-To: <228991@nixpkgs.nixlore.dev>
+References: <228991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229029
-X-GitHub-Login: khaled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228991#pullrequestreview-1407041042
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-ssh + reverse sshfs + port forwarder, in Docker-like CLI
-
-**Metadata**
-
-* homepage URL: https://github.com/lima-vm/sshocker
-* source URL: https://github.com/lima-vm/sshocker
-* license: apache
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/229029
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
