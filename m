@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-audit: 2.5.0 -> 2.9.0
-Date: Sun, 30 Apr 2023 12:24:06 +0000
-Message-ID: <228983.merged.1682857446@nixpkgs.nixlore.dev>
-In-Reply-To: <228983@nixpkgs.nixlore.dev>
-References: <228983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtkcord4: 0.0.9 -> 0.0.10
+Date: Sun, 30 Apr 2023 12:56:27 +0000
+Message-ID: <228821.r1407108978@nixpkgs.nixlore.dev>
+In-Reply-To: <228821@nixpkgs.nixlore.dev>
+References: <228821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228983
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228821#pullrequestreview-1407108978
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5adc9aac2b8335b35037e63c012f0cd1bfa3b171.
+Approved.
+
+Reviewed-by: hmenke <hmenke@users.noreply.github.com>
