@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lagrange: 1.15.8 -> 1.15.9
-Date: Sun, 30 Apr 2023 05:27:27 +0000
-Message-ID: <229059.patch.cc031b38bb0c@nixpkgs.nixlore.dev>
-In-Reply-To: <229059@nixpkgs.nixlore.dev>
-References: <229059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: allow changing password with sssd
+Date: Sun, 30 Apr 2023 05:27:30 +0000
+Message-ID: <229058.c1528942809@nixpkgs.nixlore.dev>
+In-Reply-To: <229058@nixpkgs.nixlore.dev>
+References: <229058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229059/commits/cc031b38bb0c9a59b760227c4207eb637d6d7bc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229058#issuecomment-1528942809
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/lagrange/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm locking and closing this pull request, because through the rebase you inadvertently requested many maintainers for review, which subscribed them to update notifications, resulting in unnecessary spam inside everyone's inbox. While we can remove their review requests, we sadly cannot unsubscribe anyone.
 
-diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
-index 239c3548eb49..e6edebc94d13 100644
---- a/pkgs/applications/networking/browsers/lagrange/default.nix
-+++ b/pkgs/applications/networking/browsers/lagrange/default.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lagrange";
--  version = "1.15.8";
-+  version = "1.15.9";
- 
-   src = fetchFromGitHub {
-     owner = "skyjake";
-     repo = "lagrange";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-zfwuFa309JysFMueFbtnt/7LyCCoXKhIIiFwJY/lIZc=";
-+    hash = "sha256-tR3qffGB83iyg3T7YRD1YRX/PG4YGLOnElHJ0ju47Y8=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config zip ];
+Please create a new pull request and for the next time remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.
