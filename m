@@ -1,17 +1,22 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kobodeluxe: fix game being stuck in the pause state
-Date: Sun, 30 Apr 2023 17:18:46 +0000
-Message-ID: <226299.r1407149421@nixpkgs.nixlore.dev>
-In-Reply-To: <226299@nixpkgs.nixlore.dev>
-References: <226299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam: fix some deps
+Date: Sun, 30 Apr 2023 17:22:31 +0000
+Message-ID: <226451.rc1181265816@nixpkgs.nixlore.dev>
+In-Reply-To: <226451.rc1181138077@nixpkgs.nixlore.dev>
+References: <226451@nixpkgs.nixlore.dev> <226451.rc1181138077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226299#pullrequestreview-1407149421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226451#discussion_r1181265816
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+> @@ -29,6 +29,9 @@ let
+>      procps
+>      usbutils
+>  
+> +    # It tries to execute xdg-user-dir and spams the log with commant not founds
 
-Could you squash 052893ce8aa376ad865df62fc4ccdd67cb7bc91c and 052893ce8aa376ad865df62fc4ccdd67cb7bc91c?
+Good catch, thanks.
