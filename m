@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supergfxctl: 5.0.1 -> 5.1.1
-Date: Sun, 30 Apr 2023 18:36:26 +0000
-Message-ID: <228940.c1529111026@nixpkgs.nixlore.dev>
-In-Reply-To: <228940@nixpkgs.nixlore.dev>
-References: <228940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asusctl: 4.5.8 -> 4.6.2
+Date: Sun, 30 Apr 2023 18:38:02 +0000
+Message-ID: <228951.c1529111366@nixpkgs.nixlore.dev>
+In-Reply-To: <228951@nixpkgs.nixlore.dev>
+References: <228951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228940#issuecomment-1529111026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228951#issuecomment-1529111366
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've minimized the scope of the patch and submitted it upstream instead. If upstream doesn't respond in a few days, we can probably merge this as-is.
+We should probably incorporate the changes from https://github.com/NixOS/nixpkgs/pull/225326, and maybe patch out the RON conversion for now? It seems to still read JSON/TOML configuration, we just need it to stop writing RON files back out.
