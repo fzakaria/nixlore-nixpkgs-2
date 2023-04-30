@@ -1,19 +1,17 @@
-From: "arnarg" <arnarg@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] operator-sdk: 1.28.0 -> 1.28.1
-Date: Sun, 30 Apr 2023 15:46:56 +0000
-Message-ID: <229106.r1407135624@nixpkgs.nixlore.dev>
-In-Reply-To: <229106@nixpkgs.nixlore.dev>
-References: <229106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openblas: Enable loongarch64-linux
+Date: Sun, 30 Apr 2023 15:50:04 +0000
+Message-ID: <229073.c1529058271@nixpkgs.nixlore.dev>
+In-Reply-To: <229073@nixpkgs.nixlore.dev>
+References: <229073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229106#pullrequestreview-1407135624
-X-GitHub-Login: arnarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229073#issuecomment-1529058271
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+To build `pkgsCross.loongarch64-linux.python3Packages.setuptools`, just add the patch python/cpython#30939 to pkgs/development/interpreters/python/cpython/default.nix.
 
-LGTM
-
-Reviewed-by: arnarg <arnarg@users.noreply.github.com>
+(And that deserves another PR, I think.)
