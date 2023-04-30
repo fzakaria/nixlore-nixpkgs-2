@@ -1,66 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mpd2: 3.0.5 -> 3.1.0
-Date: Sun, 30 Apr 2023 20:18:41 +0000
-Message-ID: <229171.patch.1a8bd1ba8a2d@nixpkgs.nixlore.dev>
-In-Reply-To: <229171@nixpkgs.nixlore.dev>
-References: <229171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.chacha20poly1305-reuseable: 0.2.2 -> 0.2.5
+Date: Sun, 30 Apr 2023 20:25:35 +0000
+Message-ID: <229172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229171/commits/1a8bd1ba8a2d5d156c1f5efb01f396f76ba4334c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229172
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Mic92/python-mpd2/blob/v3.1.0/doc/changes.rst
----
- .../python-modules/mpd2/default.nix           | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+https://github.com/bdraco/chacha20poly1305-reuseable/blob/v0.2.5/CHANGELOG.md
 
-diff --git a/pkgs/development/python-modules/mpd2/default.nix b/pkgs/development/python-modules/mpd2/default.nix
-index f00666502fa2..ba1e4f4022ae 100644
---- a/pkgs/development/python-modules/mpd2/default.nix
-+++ b/pkgs/development/python-modules/mpd2/default.nix
-@@ -2,28 +2,34 @@
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
--, python
--, mock
-+, twisted
-+, unittestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "python-mpd2";
--  version = "3.0.5";
-+  version = "3.1.0";
-+  format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-bxv/2TuaMvwBipu/NIdQW1Lg11fsNAZpBcYKkS1JI4Q=";
-+    hash = "sha256-8zws2w1rqnSjZyTzjBxKCZp84sjsSiu3GSFQpYVd9HY=";
-   };
- 
--  buildInputs = [ mock ];
-+  passthru.optional-dependencies = {
-+    twisted = [
-+      twisted
-+    ];
-+  };
- 
--  checkPhase = ''
--    ${python.interpreter} -m unittest mpd.tests
--  '';
-+  nativeCheckInputs = [
-+    unittestCheckHook
-+  ] ++ passthru.optional-dependencies.twisted;
- 
-   meta = with lib; {
-+    changelog = "https://github.com/Mic92/python-mpd2/blob/v${version}/doc/changes.rst";
-     description = "A Python client module for the Music Player Daemon";
-     homepage = "https://github.com/Mic92/python-mpd2";
-     license = licenses.lgpl3Plus;
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229172
+base-commit: ce7894c231cc77601e1a57810a8d31d8797aec94
