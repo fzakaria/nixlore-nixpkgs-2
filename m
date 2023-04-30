@@ -1,17 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulseview: enable on darwin
-Date: Sun, 30 Apr 2023 09:14:27 +0000
-Message-ID: <229083.r1407080229@nixpkgs.nixlore.dev>
-In-Reply-To: <229083@nixpkgs.nixlore.dev>
-References: <229083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gqrx: 2.15.10 -> 2.16
+Date: Sun, 30 Apr 2023 09:18:29 +0000
+Message-ID: <229078.r1407080744@nixpkgs.nixlore.dev>
+In-Reply-To: <229078@nixpkgs.nixlore.dev>
+References: <229078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229083#pullrequestreview-1407080229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229078#pullrequestreview-1407080744
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please split commit in two: one for refactor and one for enabling on darwin.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
