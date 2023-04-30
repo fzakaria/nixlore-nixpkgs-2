@@ -1,23 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qemu-vm: support TPM usecases
-Date: Sun, 30 Apr 2023 06:53:32 +0000
-Message-ID: <229035.c1528953729@nixpkgs.nixlore.dev>
-In-Reply-To: <229035@nixpkgs.nixlore.dev>
-References: <229035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asusctl: 4.5.8 -> 4.6.2
+Date: Sun, 30 Apr 2023 07:36:49 +0000
+Message-ID: <228951.c1528960468@nixpkgs.nixlore.dev>
+In-Reply-To: <228951@nixpkgs.nixlore.dev>
+References: <228951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229035#issuecomment-1528953729
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228951#issuecomment-1528960468
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Ryan,
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I just skimmed through the code. It feels like the TPM support that you just built would also be very very useful for everyone who wants to use it with the sole `run-qemu-vm` script without the test driver.
-What do you think about also supporting those by making the whole TPM thing and daemon launching and socket preparation a part of the qemu VM bash script?
-Just configuring this in the VM's NixOS configuration and then having it provided by the sole bash script would be very elegant and powerful.
-
-This way we would have support for mentioned single-vm-without-test-driver scenarios, and we could drop all of the python code changes (Users just need to "find" the socket either by convention or adding additional parameters to the machine class so they reach the vm script, we can still streamline that when we have actual test that really use it).
-
-What do you think?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2159
