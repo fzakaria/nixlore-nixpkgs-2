@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mediawiki: make apache2 optional
-Date: Sun, 30 Apr 2023 07:09:59 +0000
-Message-ID: <227990.rc1181177716@nixpkgs.nixlore.dev>
-In-Reply-To: <227990.patch.077e950f7a6b@nixpkgs.nixlore.dev>
-References: <227990@nixpkgs.nixlore.dev> <227990.patch.077e950f7a6b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insomnia: fix libstdc++.so.6
+Date: Sun, 30 Apr 2023 08:46:17 +0000
+Message-ID: <227905.merged.1682844377@nixpkgs.nixlore.dev>
+In-Reply-To: <227905@nixpkgs.nixlore.dev>
+References: <227905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227990#discussion_r1181177716
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227905
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
-> @@ -241,6 +285,12 @@ in
->          '';
->        };
->  
-> +      webserver = mkOption {
-> +        type = types.enum [ "apache" "none" ];
-
-Inconsistent use of `apache` and `httpd` throughout the module.
+Merged into master as 4cf4f33e33684cf90ef6adb9166925f6aec67047.
