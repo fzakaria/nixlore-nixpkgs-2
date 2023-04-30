@@ -1,91 +1,82 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.jinja2: don't build offline documentation by default
-Date: Sun, 30 Apr 2023 10:34:14 +0000
-Message-ID: <229097.patch.9396b0511fa5@nixpkgs.nixlore.dev>
-In-Reply-To: <229097@nixpkgs.nixlore.dev>
-References: <229097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sentry-sdk: 1.21.0 -> 1.21.1
+Date: Sun, 30 Apr 2023 10:35:16 +0000
+Message-ID: <229088.c1528991822@nixpkgs.nixlore.dev>
+In-Reply-To: <229088@nixpkgs.nixlore.dev>
+References: <229088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229097/commits/9396b0511fa564afa412afa27caff01ac7043a7b
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229088#issuecomment-1528991822
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-E.g. `systemd` fails like this:
+Result of `nixpkgs-review pr 229088` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-    last 25 log lines:
-    > Checking for function "blkid_probe_set_hint" with dependency blkid: YES
-    > Run-time dependency libkmod found: YES 30
-    > Run-time dependency xencontrol found: NO (tried pkgconfig and cmake)
-    > Run-time dependency libmicrohttpd found: NO (tried pkgconfig and cmake)
-    > Checking for function "crypt_activate_by_token_pin" : NO
-    > Run-time dependency libiptc found: NO (tried pkgconfig and cmake)
-    > Run-time dependency libqrencode found: NO (tried pkgconfig and cmake)
-    > Run-time dependency gnutls found: NO (tried pkgconfig and cmake)
-    > Run-time dependency openssl found: NO (tried pkgconfig, system and cmake)
-    > Run-time dependency p11-kit-1 found: NO (tried pkgconfig and cmake)
-    > Run-time dependency tss2-esys tss2-rc tss2-mu found: NO (tried pkgconfig and cmake)
-    > Run-time dependency libdw found: NO (tried pkgconfig and cmake)
-    > Run-time dependency zlib found: NO (tried pkgconfig, cmake and system)
-    > Library bz2 found: NO
-    > Run-time dependency liblzma found: NO (tried pkgconfig and cmake)
-    > Run-time dependency libzstd found: NO (tried pkgconfig and cmake)
-    > Run-time dependency xkbcommon found: NO (tried pkgconfig and cmake)
-    > Run-time dependency libpcre2-8 found: NO (tried pkgconfig and cmake)
-    > Run-time dependency dbus-1 found: NO (tried pkgconfig and cmake)
-    > Message: default-dnssec cannot be set to yes or allow-downgrade openssl and gcrypt are disabled. Setting default-dnssec to no.
-    > Program python3 (jinja2) found: NO
-    >
-    > meson.build:1949:15: ERROR: python3 is missing modules: jinja2
+  1 package marked as broken and skipped:
 
-Upon trying more packages I realized that this is not the only one (it
-appears to be related to `python3.withPackages` in some cases).
+- netbox_3_3
 
-For now, flip the default to unbreak a lot of stuff and remove the
-`enableDocumentation = false;` hacks from a bunch of other packages.
----
- pkgs/applications/misc/privacyidea/default.nix     | 2 +-
- pkgs/development/python-modules/jinja2/default.nix | 2 +-
- pkgs/development/python-modules/sphinx/default.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+  2 packages failed to build:
 
-diff --git a/pkgs/applications/misc/privacyidea/default.nix b/pkgs/applications/misc/privacyidea/default.nix
-index 14c532e3e1f8..f5e13987aff4 100644
---- a/pkgs/applications/misc/privacyidea/default.nix
-+++ b/pkgs/applications/misc/privacyidea/default.nix
-@@ -52,7 +52,7 @@ let
-         doCheck = false;
-       });
-       # Required by flask-1.1
--      jinja2 = (super.jinja2.override { enableDocumentation = false; }).overridePythonAttrs (old: rec {
-+      jinja2 = super.jinja2.overridePythonAttrs (old: rec {
-         version = "2.11.3";
-         src = old.src.override {
-           inherit version;
-diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
-index 6802811f7b88..1fb7b26db5b3 100644
---- a/pkgs/development/python-modules/jinja2/default.nix
-+++ b/pkgs/development/python-modules/jinja2/default.nix
-@@ -10,7 +10,7 @@
- , pallets-sphinx-themes
- , sphinxcontrib-log-cabinet
- , sphinx-issues
--, enableDocumentation ? true
-+, enableDocumentation ? false
- }:
- 
- buildPythonPackage rec {
-diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
-index a69d328c7fda..1e14bc7a6133 100644
---- a/pkgs/development/python-modules/sphinx/default.nix
-+++ b/pkgs/development/python-modules/sphinx/default.nix
-@@ -64,7 +64,7 @@ buildPythonPackage rec {
-     alabaster
-     docutils
-     imagesize
--    (jinja2.override { enableDocumentation = false; })
-+    jinja2
-     packaging
-     pygments
-     requests
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+
+  55 packages built:
+
+- alerta-server
+- alerta-server.dist
+- cura
+- gns3-gui
+- gns3-gui.dist
+- gns3-server
+- gns3-server.dist
+- home-assistant-component-tests.sentry
+- ledfx
+- ledfx.dist
+- moodle-dl
+- moodle-dl.dist
+- mozphab
+- mozphab.dist
+- netbox
+- notus-scanner (python310Packages.notus-scanner)
+- notus-scanner.dist (python310Packages.notus-scanner.dist)
+- octoprint
+- octoprint.dist
+- openai-full
+- openai-full.dist
+- ospd-openvas
+- ospd-openvas.dist
+- peering-manager
+- python310Packages.django-rq
+- python310Packages.django-rq.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.sentry-sdk
+- python310Packages.sentry-sdk.dist
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-loggers.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.wagtail-localize
+- python310Packages.wagtail-localize.dist
+- python310Packages.wandb
+- python310Packages.wandb.dist
+- python311Packages.django-rq
+- python311Packages.django-rq.dist
+- python311Packages.notus-scanner
+- python311Packages.notus-scanner.dist
+- python311Packages.sentry-sdk
+- python311Packages.sentry-sdk.dist
+- python311Packages.wagtail-localize
+- python311Packages.wagtail-localize.dist
+- skytemple
+- skytemple.dist
+- tribler
