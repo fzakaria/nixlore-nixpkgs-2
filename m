@@ -1,46 +1,78 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/62] nixos/tests/common/acme/server/default.nix: get rid of `with lib`
-Date: Sun, 30 Apr 2023 01:24:37 +0000
-Message-ID: <229030.patch.334b168990a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/62] nixos/tests/common/auto.nix: get rid of `with lib`
+Date: Sun, 30 Apr 2023 01:24:38 +0000
+Message-ID: <229030.patch.5ee5e4bb465c@nixpkgs.nixlore.dev>
 In-Reply-To: <229030@nixpkgs.nixlore.dev>
 References: <229030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/334b168990a27099ae0a42bc3b9fe6b88c146adc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/5ee5e4bb465cd7530e5f01de779334ca6cdc7870
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/common/acme/server/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/tests/common/auto.nix | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/tests/common/acme/server/default.nix b/nixos/tests/common/acme/server/default.nix
-index b81f860125c8..2a2e3b08a1df 100644
---- a/nixos/tests/common/acme/server/default.nix
-+++ b/nixos/tests/common/acme/server/default.nix
-@@ -76,9 +76,9 @@ let
- in {
-   imports = [ ../../resolver.nix ];
+diff --git a/nixos/tests/common/auto.nix b/nixos/tests/common/auto.nix
+index f2ab82f88ff7..ac56bed4a88f 100644
+--- a/nixos/tests/common/auto.nix
++++ b/nixos/tests/common/auto.nix
+@@ -1,23 +1,16 @@
+ { config, lib, ... }:
  
--  options.test-support.acme = with lib; {
--    caDomain = mkOption {
--      type = types.str;
-+  options.test-support.acme = {
-+    caDomain = lib.mkOption {
-+      type = lib.types.str;
-       readOnly = true;
-       default = domain;
-       description = lib.mdDoc ''
-@@ -86,8 +86,8 @@ in {
-         identify the CA server.
-       '';
+-with lib;
+-
+ let
+-
+   dmcfg = config.services.xserver.displayManager;
+   cfg = config.test-support.displayManager.auto;
+-
+ in
+-
+ {
+ 
+   ###### interface
+ 
+   options = {
+-
+     test-support.displayManager.auto = {
+-
+-      enable = mkOption {
++      enable = lib.mkOption {
+         default = false;
+         description = lib.mdDoc ''
+           Whether to enable the fake "auto" display manager, which
+@@ -27,20 +20,16 @@ in
+         '';
+       };
+ 
+-      user = mkOption {
++      user = lib.mkOption {
+         default = "root";
+         description = lib.mdDoc "The user account to login automatically.";
+       };
+-
      };
--    caCert = mkOption {
--      type = types.path;
-+    caCert = lib.mkOption {
-+      type = lib.types.path;
-       readOnly = true;
-       default = testCerts.ca.cert;
-       description = lib.mdDoc ''
+-
+   };
+ 
+-
+   ###### implementation
+ 
+-  config = mkIf cfg.enable {
+-
++  config = lib.mkIf cfg.enable {
+     services.xserver.displayManager = {
+       lightdm.enable = true;
+       autoLogin = {
+@@ -62,7 +51,5 @@ in
+ 
+         session  include   lightdm
+     '';
+-
+   };
+-
+ }
