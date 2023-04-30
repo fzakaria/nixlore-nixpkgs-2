@@ -1,17 +1,16 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Pgadmin: 6.21 -> 7.0
-Date: Sun, 30 Apr 2023 14:07:55 +0000
-Message-ID: <226675.c1529033940@nixpkgs.nixlore.dev>
-In-Reply-To: <226675@nixpkgs.nixlore.dev>
-References: <226675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.watchdog: 2.3.0 -> 2.3.1
+Date: Sun, 30 Apr 2023 16:46:34 +0000
+Message-ID: <226730.c1529074982@nixpkgs.nixlore.dev>
+In-Reply-To: <226730@nixpkgs.nixlore.dev>
+References: <226730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226675#issuecomment-1529033940
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226730#issuecomment-1529074982
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got issues after this update:
-
-The web interface tries to access `/static/js/generated/*` files, which lead to 404 errors. I believe ther is a `yarn run bundle` step missing.
+Oh, the conditional patch doesn't apply:
+https://hydra.nixos.org/build/217596281
