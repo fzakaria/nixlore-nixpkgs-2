@@ -1,31 +1,103 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] nixos/fzf: fix evaluation if ohMyZsh is enabled
-Date: Sun, 30 Apr 2023 05:31:22 +0000
-Message-ID: <229060.patch.edf57fef9be5@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] gabutdm: init at 2.1.5
+Date: Sun, 30 Apr 2023 05:31:23 +0000
+Message-ID: <229060.patch.d9385a3df161@nixpkgs.nixlore.dev>
 In-Reply-To: <229060@nixpkgs.nixlore.dev>
 References: <229060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229060/commits/edf57fef9be5a9ec629f914561a6ec46ea543bbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229060/commits/d9385a3df161e906f44f8535fc4012c39451797a
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/fzf.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/gabutdm/default.nix            | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/applications/networking/gabutdm/default.nix
 
-diff --git a/nixos/modules/programs/fzf.nix b/nixos/modules/programs/fzf.nix
-index 4442d88941c6..7c4f338e29b3 100644
---- a/nixos/modules/programs/fzf.nix
-+++ b/nixos/modules/programs/fzf.nix
-@@ -26,7 +26,7 @@ in
-         source ${pkgs.fzf}/share/fzf/key-bindings.zsh
-       '');
+diff --git a/pkgs/applications/networking/gabutdm/default.nix b/pkgs/applications/networking/gabutdm/default.nix
+new file mode 100644
+index 000000000000..11cde55344bf
+--- /dev/null
++++ b/pkgs/applications/networking/gabutdm/default.nix
+@@ -0,0 +1,64 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, meson
++, pkg-config
++, cmake
++, ninja
++, vala
++, wrapGAppsHook4
++, desktop-file-utils
++, sqlite
++, libcanberra
++, libsoup_3
++, libgee
++, json-glib
++, qrencode
++, curl
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gabutdm";
++  version = "2.1.5";
++
++  src = fetchFromGitHub {
++    owner = "gabutakut";
++    repo = pname;
++    rev = version;
++    hash = "sha256-8fV7STYSpmNnLyoAjz+RuF/0nFeNiu8AIxkON1MbWr4=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    pkg-config
++    cmake
++    ninja
++    vala
++    wrapGAppsHook4
++    desktop-file-utils
++  ];
++
++  buildInputs = [
++    sqlite
++    libcanberra
++    libsoup_3
++    libgee
++    json-glib
++    qrencode
++    curl
++  ];
++
++  postPatch = ''
++    substituteInPlace meson/post_install.py \
++      --replace gtk-update-icon-cache gtk4-update-icon-cache
++  '';
++
++  meta = with lib; {
++    description = "Simple and faster download manager";
++    homepage = "https://github.com/gabutakut/gabutdm";
++    license = licenses.lgpl21Plus;
++    mainProgram = "com.github.gabutakut.gabutdm";
++    maintainers = with maintainers; [ aleksana ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 013f7bda2c86..afc0ba49709c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1496,6 +1496,8 @@ with pkgs;
  
--    programs.zsh.ohMyZsh.plugins = optional (cfg.keybindings || cfg.fuzzyCompletion) [ "fzf" ];
-+    programs.zsh.ohMyZsh.plugins = lib.mkIf (cfg.keybindings || cfg.fuzzyCompletion) [ "fzf" ];
+   copier = callPackage ../tools/misc/copier { };
+ 
++  gabutdm = callPackage ../applications/networking/gabutdm { };
++
+   gamemode = callPackage ../tools/games/gamemode {
+     libgamemode32 = pkgsi686Linux.gamemode.lib;
    };
-   meta.maintainers = with maintainers; [ laalsaas ];
- }
