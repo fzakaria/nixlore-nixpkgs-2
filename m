@@ -1,82 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sentry-sdk: 1.21.0 -> 1.21.1
-Date: Sun, 30 Apr 2023 10:35:16 +0000
-Message-ID: <229088.c1528991822@nixpkgs.nixlore.dev>
-In-Reply-To: <229088@nixpkgs.nixlore.dev>
-References: <229088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulseview: enable on darwin
+Date: Sun, 30 Apr 2023 10:35:32 +0000
+Message-ID: <229083.c1528991870@nixpkgs.nixlore.dev>
+In-Reply-To: <229083@nixpkgs.nixlore.dev>
+References: <229083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229088#issuecomment-1528991822
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229083#issuecomment-1528991870
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229088` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> About the refactor commit, can you add in the commit message the motivation behind it / what it does? (It's not just refactoring, it also changes build inputs.)
 
-  1 package marked as broken and skipped:
-
-- netbox_3_3
-
-  2 packages failed to build:
-
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-
-  55 packages built:
-
-- alerta-server
-- alerta-server.dist
-- cura
-- gns3-gui
-- gns3-gui.dist
-- gns3-server
-- gns3-server.dist
-- home-assistant-component-tests.sentry
-- ledfx
-- ledfx.dist
-- moodle-dl
-- moodle-dl.dist
-- mozphab
-- mozphab.dist
-- netbox
-- notus-scanner (python310Packages.notus-scanner)
-- notus-scanner.dist (python310Packages.notus-scanner.dist)
-- octoprint
-- octoprint.dist
-- openai-full
-- openai-full.dist
-- ospd-openvas
-- ospd-openvas.dist
-- peering-manager
-- python310Packages.django-rq
-- python310Packages.django-rq.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.sentry-sdk
-- python310Packages.sentry-sdk.dist
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.spacy-loggers.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.spacy.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.wagtail-localize
-- python310Packages.wagtail-localize.dist
-- python310Packages.wandb
-- python310Packages.wandb.dist
-- python311Packages.django-rq
-- python311Packages.django-rq.dist
-- python311Packages.notus-scanner
-- python311Packages.notus-scanner.dist
-- python311Packages.sentry-sdk
-- python311Packages.sentry-sdk.dist
-- python311Packages.wagtail-localize
-- python311Packages.wagtail-localize.dist
-- skytemple
-- skytemple.dist
-- tribler
+Added.
