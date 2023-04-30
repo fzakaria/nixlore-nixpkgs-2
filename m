@@ -1,19 +1,27 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deploying nixos-unstable from 9a6aabc4 -> 937a9d1e breaks GLIBC on activation, requiring reboot
-Date: Sun, 30 Apr 2023 13:53:54 +0000
-Message-ID: <228899.c1529031100@nixpkgs.nixlore.dev>
-In-Reply-To: <228899@nixpkgs.nixlore.dev>
-References: <228899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/versions: dateFormat init
+Date: Sun, 30 Apr 2023 13:54:57 +0000
+Message-ID: <228802.rc1181235673@nixpkgs.nixlore.dev>
+In-Reply-To: <228802.patch.0a8854df74f1@nixpkgs.nixlore.dev>
+References: <228802@nixpkgs.nixlore.dev> <228802.patch.0a8854df74f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228899#issuecomment-1529031100
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228802#discussion_r1181235673
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happened to me because I was using the hardened profile which introduces a scudo memory allocator to the system configuration. For some reason this was causing parts of the system to utilise the wrong glibc via LD_PRELOAD https://github.com/NixOS/nixpkgs/blob/4a9d9928dc01421b878cfe4a16961c1e4862d846/nixos/modules/profiles/hardened.nix#L22
+> diff --git a/lib/versions.nix b/lib/versions.nix
+> @@ -61,4 +61,17 @@ rec {
+> [...]
+> +
+> +     Example:
+> +       dateFormat "19700101"
+> +       => "1970-01-01"
+> +       dateFormat self.lastModifiedDate # (20230426163528)
+> +       => "2023-04-26"
+> +  */
+> +  dateFormat = d:
 
-@symphorien has added context from Matrix:
-
-> alternatively you can contribute a solution, since you seem interested: `/etc/ld-nix.so.preload`  is introduced by a nix patch, you could replace it by/add `/etc/ld-nix-glibc-version.so.preload` and have the allocators modules only set themselves for the glibc version they are built with. This leaves stuff build for other glibcs unprotected but seems like an ok tradeoff
+This name is way too generic for such specific functionality. I'd call it something like `fromFlakesLastModifiedToISO8601`, or even better, change Flakes so it exposes this directly instead of having to parse a string
