@@ -1,54 +1,40 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.elementpath: 4.0.1 -> 4.1.2
-Date: Sun, 30 Apr 2023 21:18:39 +0000
-Message-ID: <229178.c1529141544@nixpkgs.nixlore.dev>
-In-Reply-To: <229178@nixpkgs.nixlore.dev>
-References: <229178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.django-stubs-ext: 0.8.0 -> 4.2.0, python310Packages.django-stubs: 1.15.0 -> 4.2.0
+Date: Sun, 30 Apr 2023 21:19:45 +0000
+Message-ID: <229182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229178#issuecomment-1529141544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229182
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229178` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changelog: https://github.com/typeddjango/django-stubs/releases/tag/4.2.0
 
-  2 packages failed to build:
+###### Description of changes
 
-- cve-bin-tool
-- cve-bin-tool.dist
+###### Things done
 
-  31 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- banking
-- cyclonedx-python
-- cyclonedx-python.dist
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse.dist
-- python310Packages.elementpath
-- python310Packages.elementpath.dist
-- python310Packages.fints
-- python310Packages.fints.dist
-- python310Packages.pysaml2
-- python310Packages.pysaml2.dist
-- python310Packages.sepaxml
-- python310Packages.sepaxml.dist
-- python310Packages.xmlschema
-- python310Packages.xmlschema.dist
-- python311Packages.elementpath
-- python311Packages.elementpath.dist
-- python311Packages.fints
-- python311Packages.fints.dist
-- python311Packages.pysaml2
-- python311Packages.pysaml2.dist
-- python311Packages.sepaxml
-- python311Packages.sepaxml.dist
-- python311Packages.xmlschema
-- python311Packages.xmlschema.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229182
+base-commit: 0097559c15143e5446075b163b7c26523db7a1ac
