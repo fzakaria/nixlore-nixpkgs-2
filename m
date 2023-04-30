@@ -1,53 +1,33 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/62] nixos/tests/couchdb.nix: get rid of `with lib`
-Date: Sun, 30 Apr 2023 01:24:39 +0000
-Message-ID: <229030.patch.a137b4161d6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/62] nixos/tests/doas.nix: get rid of `with lib`
+Date: Sun, 30 Apr 2023 01:24:40 +0000
+Message-ID: <229030.patch.18d90beb1ad6@nixpkgs.nixlore.dev>
 In-Reply-To: <229030@nixpkgs.nixlore.dev>
 References: <229030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/a137b4161d6b7ccb4312dc07c5c90ccaa85e5a85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/18d90beb1ad6ad9703937752837f0d326913c6c9
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/couchdb.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+ nixos/tests/doas.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/nixos/tests/couchdb.nix b/nixos/tests/couchdb.nix
-index b57072d6be2d..cf6ca8e4548d 100644
---- a/nixos/tests/couchdb.nix
-+++ b/nixos/tests/couchdb.nix
-@@ -1,9 +1,8 @@
- let
--
-   makeNode = couchpkg: user: passwd:
-     { pkgs, ... } :
+diff --git a/nixos/tests/doas.nix b/nixos/tests/doas.nix
+index 3713c728195c..2aa8b02caf57 100644
+--- a/nixos/tests/doas.nix
++++ b/nixos/tests/doas.nix
+@@ -2,9 +2,7 @@
+ import ./make-test-python.nix (
+   { lib, ... }: {
+     name = "doas";
+-    meta = with lib.maintainers; {
+-      maintainers = [ cole-h ];
+-    };
++    meta.maintainers = with lib.maintainers; [ cole-h ];
  
--      { environment.systemPackages = with pkgs; [ jq ];
-+      { environment.systemPackages = [ pkgs.jq ];
-         services.couchdb.enable = true;
-         services.couchdb.package = couchpkg;
-         services.couchdb.adminUser = user;
-@@ -12,16 +11,11 @@ let
-   testuser = "testadmin";
-   testpass = "cowabunga";
-   testlogin = "${testuser}:${testpass}@";
--
--in import ./make-test-python.nix ({ pkgs, lib, ...}:
--
--with lib;
--
-+in
-+import ./make-test-python.nix ({ pkgs, lib, ...}:
- {
-   name = "couchdb";
--  meta = with pkgs.lib.maintainers; {
--    maintainers = [ ];
--  };
-+  meta.maintainers = [ ];
- 
-   nodes = {
-     couchdb3 = makeNode pkgs.couchdb3 testuser testpass;
+     nodes.machine =
+       { ... }:
