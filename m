@@ -1,36 +1,29 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/test-driver: enable EFI variable reads at runtime
-Date: Sun, 30 Apr 2023 02:54:38 +0000
-Message-ID: <229027.rc1181155443@nixpkgs.nixlore.dev>
-In-Reply-To: <229027.patch.f1aee66f92e2@nixpkgs.nixlore.dev>
-References: <229027@nixpkgs.nixlore.dev> <229027.patch.f1aee66f92e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayback: init at 0.19.1
+Date: Sun, 30 Apr 2023 02:54:53 +0000
+Message-ID: <228935.rc1181155462@nixpkgs.nixlore.dev>
+In-Reply-To: <228935.patch.142ca91f3687@nixpkgs.nixlore.dev>
+References: <228935@nixpkgs.nixlore.dev> <228935.patch.142ca91f3687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229027#discussion_r1181155443
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228935#discussion_r1181155462
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
-> @@ -1003,6 +1004,33 @@ def forward_port(self, host_port: int = 8080, guest_port: int = 80) -> None:
+> diff --git a/pkgs/tools/misc/wayback/default.nix b/pkgs/tools/misc/wayback/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    def read_efi_variable_from_sysfs(self, guid: str, variable_name: str) -> EfiVariable | None:
-> +        """
-> +        Read an EFI variable located in efivars sysfs if available.
-> +        Returns None if the EFI variable does not exist.
-> +        Raises an assertion error if we are not running under an UEFI environment.
-> +        """
-> +        assert self.running_under_uefi(), "This machine is not detected under an UEFI environment"
-> +        rc, raw_attributes_and_value = self.execute(f"cat /sys/firmware/efi/efivars/{variable_name}-{guid}")
+> +    rev = "v${version}";
+> +    hash = "sha256-LIWCT0/5T52VQQK4Dy6EFmFlJ02MkfvKddN/O/5zpZc=";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config libtool chromium ];
+> +
+> +  meta = with lib; {
+> +    description = "An archiving tool with an IM-style interface.";
 
-Technically `execute` would return `Tuple[int, str]` which makes `raw_attributes_and_value` a str, and doesn't convert to bytes directly.
-What about:
 ```suggestion
-        rc, raw_attributes_and_value = self.execute(f"base64 /sys/firmware/efi/efivars/{variable_name}-{guid}")
-```
-
-and later on a conversion back to bytes?
-```python
-   raw_attributes_and_value = base64.b64decode(raw_attributes_and_value)
+    description = "An archiving tool with an IM-style interface";
 ```
