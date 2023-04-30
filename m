@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins: add sdkman-for-fish
-Date: Sun, 30 Apr 2023 02:40:21 +0000
-Message-ID: <227125.c1528924219@nixpkgs.nixlore.dev>
-In-Reply-To: <227125@nixpkgs.nixlore.dev>
-References: <227125@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python310Packages.django-haystack
+Date: Sun, 30 Apr 2023 11:27:10 +0000
+Message-ID: <227395.c1529001473@nixpkgs.nixlore.dev>
+In-Reply-To: <227395@nixpkgs.nixlore.dev>
+References: <227395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227125#issuecomment-1528924219
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227395#issuecomment-1529001473
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2157
+Appears to be fixed in 937a9d1ee7b1351d8c55fff6611a8edf6e7c1c37.
