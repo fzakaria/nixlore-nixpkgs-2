@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "laikq" <laikq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse-backup: 2.2.0 -> 2.2.5
-Date: Sun, 30 Apr 2023 17:02:49 +0000
-Message-ID: <229150.patch.f8caa9918de2@nixpkgs.nixlore.dev>
-In-Reply-To: <229150@nixpkgs.nixlore.dev>
-References: <229150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] veusz: 3.3.1 -> 3.6.2 & fix
+Date: Sun, 30 Apr 2023 17:04:10 +0000
+Message-ID: <229151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229150/commits/f8caa9918de22af36b90fbacb8f22cc932b6f694
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229151
+X-GitHub-Login: laikq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/database/clickhouse-backup/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/database/clickhouse-backup/default.nix b/pkgs/development/tools/database/clickhouse-backup/default.nix
-index b840df1a22d7..7f28528cd484 100644
---- a/pkgs/development/tools/database/clickhouse-backup/default.nix
-+++ b/pkgs/development/tools/database/clickhouse-backup/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "clickhouse-backup";
--  version = "2.2.0";
-+  version = "2.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "AlexAkulov";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rIsDoODY8+fi6MXPnco6gB8vAmamtGtz5tE+0Wjjqes=";
-+    sha256 = "sha256-sy5R2QSVkxFmfRMiD5KDzkFCol7MpOnfz0/JR++zIX4=";
-   };
- 
--  vendorHash = "sha256-fdo4mZKDuAxuKi9z34rCiZXawG8q1fjI4FzeJgp3iFs=";
-+  vendorHash = "sha256-UY/8fWPoO3d0g1/CN215Q4z744S2cCT7fB4ctpridAI=";
- 
-   ldflags = [
-     "-X main.version=${version}"
+Updated and fixed veusz (should fix #214079)
+- veusz 3.6.2 uses SIP 5+ (where veusz 3.3.1 used SIP 4)
+- added tomli to nativeBuildInputs, as it is used in `pyqt_setuptools.py`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229151
+base-commit: 10807b7347fd1b1149d08fdd3aa42a5ae32689aa
