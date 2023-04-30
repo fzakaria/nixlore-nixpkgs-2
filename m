@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubergrunt: 0.11.1 -> 0.11.2
-Date: Sun, 30 Apr 2023 22:53:26 +0000
-Message-ID: <229130.merged.1682895206@nixpkgs.nixlore.dev>
-In-Reply-To: <229130@nixpkgs.nixlore.dev>
-References: <229130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: implement PEP 668
+Date: Sun, 30 Apr 2023 22:53:58 +0000
+Message-ID: <229166.c1529158254@nixpkgs.nixlore.dev>
+In-Reply-To: <229166@nixpkgs.nixlore.dev>
+References: <229166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229130
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229166#issuecomment-1529158254
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04bf4772e42c62937ad26122a5439d56435d2627.
+numpy, scipy, torch, tensorflow, protobuf, portaudio, etc.
