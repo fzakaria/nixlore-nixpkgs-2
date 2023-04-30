@@ -1,29 +1,29 @@
-From: "Rampoina" <Rampoina@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marble-marcher-ce: init at 1.4.5
-Date: Sun, 30 Apr 2023 17:25:41 +0000
-Message-ID: <229146.rc1181266219@nixpkgs.nixlore.dev>
-In-Reply-To: <229146.rc1181264613@nixpkgs.nixlore.dev>
-References: <229146@nixpkgs.nixlore.dev> <229146.rc1181264613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-touchpad-switch: init at 1.0.7
+Date: Sun, 30 Apr 2023 17:25:44 +0000
+Message-ID: <229145.rc1181266225@nixpkgs.nixlore.dev>
+In-Reply-To: <229145.patch.9d079db91725@nixpkgs.nixlore.dev>
+References: <229145@nixpkgs.nixlore.dev> <229145.patch.9d079db91725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229146#discussion_r1181266219
-X-GitHub-Login: Rampoina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229145#discussion_r1181266225
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/marble-marcher-ce/default.nix b/pkgs/games/marble-marcher-ce/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/misc/drivers/tuxedo-touchpad-switch/default.nix b/pkgs/misc/drivers/tuxedo-touchpad-switch/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +  buildInputs = [ sfml anttweakbar glm eigen glew ];
-> +  nativeBuildInputs = [ cmake makeWrapper copyDesktopItems ];
-> +  installFlags = [ "DESTDIR=$(out)" ];
 > +
-> +  postInstall = ''
-> +    mkdir $out/bin
-> +    mkdir -p $out/share/icons/
-> +    makeWrapper $out/home/MMCE/MarbleMarcher $out/bin/${pname} --chdir $out/home/MMCE
+> +  src = fetchFromGitHub ({
+> +    owner = "tuxedocomputers";
+> +    repo = "tuxedo-touchpad-switch";
+> +    rev = "v1.0.7";
+> +    fetchSubmodules = false;
+> +    sha256 = "sha256-6it84mQkTGko5uiqdWRmgwfpQnNLK+14J7YCC2Ni98k=";
+> +  });
 
-> You're far more involved with native game packaging than I am, where do games and assets usually live?
-
-Usually just `share/`
+```suggestion
+  };
+```
