@@ -1,15 +1,15 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] github-copilot-cli: init at 0.1.33
-Date: Sun, 30 Apr 2023 00:52:12 +0000
-Message-ID: <228854.c1528908708@nixpkgs.nixlore.dev>
+Date: Sun, 30 Apr 2023 00:54:19 +0000
+Message-ID: <228854.c1528908996@nixpkgs.nixlore.dev>
 In-Reply-To: <228854@nixpkgs.nixlore.dev>
 References: <228854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228854#issuecomment-1528908708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228854#issuecomment-1528908996
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nodePackages.@githubnext/github-copilot-cli
+@natsukium, thanks for catching that. Fixed.
