@@ -1,78 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.fst-pso: init at 1.8.1
-Date: Sun, 30 Apr 2023 17:19:25 +0000
-Message-ID: <229152.patch.e4a4848cc23f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.simpful: init at 2.10.0
+Date: Sun, 30 Apr 2023 17:19:26 +0000
+Message-ID: <229152.patch.4a288de75a4b@nixpkgs.nixlore.dev>
 In-Reply-To: <229152@nixpkgs.nixlore.dev>
 References: <229152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229152/commits/e4a4848cc23fe295a3f4fb4730188cb47d491fab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229152/commits/4a288de75a4bce72ac6250ce923fcb7fa2ec15da
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fst-pso/default.nix        | 39 +++++++++++++++++++
+ .../python-modules/simpful/default.nix        | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/fst-pso/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/simpful/default.nix
 
-diff --git a/pkgs/development/python-modules/fst-pso/default.nix b/pkgs/development/python-modules/fst-pso/default.nix
+diff --git a/pkgs/development/python-modules/simpful/default.nix b/pkgs/development/python-modules/simpful/default.nix
 new file mode 100644
-index 000000000000..00bcf551b5b1
+index 000000000000..ae266bb165d2
 --- /dev/null
-+++ b/pkgs/development/python-modules/fst-pso/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/simpful/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, miniful
++, fetchFromGitHub
++, matplotlib
 +, numpy
++, pytestCheckHook
 +, pythonOlder
++, scipy
++, seaborn
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fst-pso";
-+  version = "1.8.1";
++  pname = "simpful";
++  version = "2.10.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-s9FuwnsLTTazWzBq9AwAzQs05eCp4wpx7QJJDolUomo=";
++  src = fetchFromGitHub {
++    owner = "aresio";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-vT7Y/6bD+txEVEw/zelMogQ0V7BIHHRitrC1COByzhY=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    miniful
 +    numpy
++    scipy
++    requests
 +  ];
 +
-+  # Module has no tests
-+  doCheck = false;
++  passthru.optional-dependencies = {
++    plotting = [
++      matplotlib
++      seaborn
++    ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
 +
 +  pythonImportsCheck = [
-+    "fstpso"
++    "simpful"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Fuzzy Self-Tuning PSO global optimization library";
-+    homepage = "https://github.com/aresio/fst-pso";
++    description = "Library for fuzzy logic";
++    homepage = "https://github.com/aresio/simpful";
++    changelog = "https://github.com/aresio/simpful/releases/tag/${version}";
 +    license = with licenses; [ lgpl3Only ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 78e9ca2e0e3d..7514dcb356b8 100644
+index 7514dcb356b8..27471f21de55 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3721,6 +3721,8 @@ self: super: with self; {
+@@ -10848,6 +10848,8 @@ self: super: with self; {
  
-   fsspec = callPackage ../development/python-modules/fsspec { };
+   simplisafe-python = callPackage ../development/python-modules/simplisafe-python { };
  
-+  fst-pso = callPackage ../development/python-modules/fst-pso { };
++  simpful = callPackage ../development/python-modules/simpful { };
 +
-   ftfy = callPackage ../development/python-modules/ftfy { };
+   simpy = callPackage ../development/python-modules/simpy { };
  
-   ftputil = callPackage ../development/python-modules/ftputil { };
+   single-version = callPackage ../development/python-modules/single-version { };
