@@ -1,18 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud dbpassFile is read at evaluation time and leaks into nix store
-Date: Sun, 30 Apr 2023 11:09:58 +0000
-Message-ID: <228971.c1528998315@nixpkgs.nixlore.dev>
-In-Reply-To: <228971@nixpkgs.nixlore.dev>
-References: <228971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bleak: 0.20.1 -> 0.20.2
+Date: Sun, 30 Apr 2023 11:29:32 +0000
+Message-ID: <228664.merged.1682854172@nixpkgs.nixlore.dev>
+In-Reply-To: <228664@nixpkgs.nixlore.dev>
+References: <228664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228971#issuecomment-1528998315
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228664
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @onny .
-I guess the `initialScript` may be removed entirely, see also my comment in https://github.com/NixOS/nixpkgs/pull/150858#discussion_r875691486.
-
-Also, instead of this password stuff we should switch to unix socket auth and disallow setting a password IMHO (in this very case the database is on the same host).
+Merged into master as b77ed45870a946bba905b7d4badffc46fc424f49.
