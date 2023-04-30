@@ -1,15 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "xjn819" <xjn819@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.graphene-django: 3.0.0 -> 3.0.1
-Date: Sun, 30 Apr 2023 21:15:33 +0000
-Message-ID: <229170.merged.1682889333@nixpkgs.nixlore.dev>
-In-Reply-To: <229170@nixpkgs.nixlore.dev>
-References: <229170@nixpkgs.nixlore.dev>
+Subject: Package request: perftest
+Date: Sun, 30 Apr 2023 21:17:14 +0000
+Message-ID: <229181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229170
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229181
+X-GitHub-Login: xjn819
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0097559c15143e5446075b163b7c26523db7a1ac.
+**Project description**
+
+Infiniband Verbs Performance Tests
+
+**Metadata**
+
+* homepage URL:https://github.com/linux-rdma/perftest
+* source URL:https://github.com/linux-rdma/perftest
+* license:  gpl2+
+* platforms: linux, bsd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229181
