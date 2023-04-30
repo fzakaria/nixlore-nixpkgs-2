@@ -1,35 +1,34 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/62] nixos/tests/readarr.nix: get rid of `with lib`
-Date: Sun, 30 Apr 2023 01:25:03 +0000
-Message-ID: <229030.patch.1b26f82eede5@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/62] nixos/tests/sonarr.nix: get rid of `with lib`
+Date: Sun, 30 Apr 2023 01:25:04 +0000
+Message-ID: <229030.patch.5f00f1f49c38@nixpkgs.nixlore.dev>
 In-Reply-To: <229030@nixpkgs.nixlore.dev>
 References: <229030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/1b26f82eede5dd6ac3af663f6dde9b3cc1d430c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/5f00f1f49c38ded052d6e76853ebd21fa3b48dba
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/readarr.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ nixos/tests/sonarr.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/nixos/tests/readarr.nix b/nixos/tests/readarr.nix
-index bb7dd8529848..7c144e2ee02f 100644
---- a/nixos/tests/readarr.nix
-+++ b/nixos/tests/readarr.nix
-@@ -1,10 +1,6 @@
--import ./make-test-python.nix ({ lib, ... }:
--
+diff --git a/nixos/tests/sonarr.nix b/nixos/tests/sonarr.nix
+index bdfc8916cb7f..57e6b72db3a3 100644
+--- a/nixos/tests/sonarr.nix
++++ b/nixos/tests/sonarr.nix
+@@ -1,10 +1,8 @@
+ import ./make-test-python.nix ({ lib, ... }:
+ 
 -with lib;
 -
--{
-+import ./make-test-python.nix ({ lib, ... }: {
-   name = "readarr";
--  meta.maintainers = with maintainers; [ jocelynthode ];
-+  meta.maintainers = with lib.maintainers; [ jocelynthode ];
+ {
+   name = "sonarr";
+-  meta.maintainers = with maintainers; [ etu ];
++  meta.maintainers = with lib.maintainers; [ etu ];
  
    nodes.machine =
      { pkgs, ... }:
