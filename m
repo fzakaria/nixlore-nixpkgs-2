@@ -1,13 +1,13 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mymcplus: init at 3.0.5
-Date: Sun, 30 Apr 2023 00:07:40 +0000
-Message-ID: <222015.rc1181143395@nixpkgs.nixlore.dev>
+Date: Sun, 30 Apr 2023 00:13:46 +0000
+Message-ID: <222015.rc1181143969@nixpkgs.nixlore.dev>
 In-Reply-To: <222015.rc1181132698@nixpkgs.nixlore.dev>
 References: <222015@nixpkgs.nixlore.dev> <222015.rc1181132698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222015#discussion_r1181143395
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222015#discussion_r1181143969
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.gpl3Plus;
 > +    maintainers = with maintainers; [ ];
 
-Do you want to adopt this? I'm OK with that.
+Not for this package. I was ok adopting ukmm because I wanted to use it as a replacement for bcml, but I wouldn't actually use this.
