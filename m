@@ -1,31 +1,39 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] cargo-raze: fix build on darwin
-Date: Sun, 30 Apr 2023 05:31:15 +0000
-Message-ID: <229060.patch.2367aa7eab21@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] gnatcoll-core: fix build on x86_64-darwin
+Date: Sun, 30 Apr 2023 05:31:16 +0000
+Message-ID: <229060.patch.0acb5e2466b2@nixpkgs.nixlore.dev>
 In-Reply-To: <229060@nixpkgs.nixlore.dev>
 References: <229060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229060/commits/2367aa7eab21a6b829effafeb2eb839b8d2d5fd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229060/commits/0acb5e2466b2638aef1f27344564536b0b7435ec
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-raze/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../gprbuild/gpr-project-path-hook.sh               | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/tools/rust/cargo-raze/default.nix b/pkgs/development/tools/rust/cargo-raze/default.nix
-index 7b33d810f3c1..12d8ac1b5ad8 100644
---- a/pkgs/development/tools/rust/cargo-raze/default.nix
-+++ b/pkgs/development/tools/rust/cargo-raze/default.nix
-@@ -31,6 +31,8 @@ rustPlatform.buildRustPackage rec {
-   ]
-   ++ lib.optional stdenv.isDarwin Security;
+diff --git a/pkgs/development/tools/build-managers/gprbuild/gpr-project-path-hook.sh b/pkgs/development/tools/build-managers/gprbuild/gpr-project-path-hook.sh
+index f98b2ab9e58d..bd562b925e22 100644
+--- a/pkgs/development/tools/build-managers/gprbuild/gpr-project-path-hook.sh
++++ b/pkgs/development/tools/build-managers/gprbuild/gpr-project-path-hook.sh
+@@ -6,3 +6,16 @@ addAdaObjectsPath() {
+ }
  
-+  __darwinAllowLocalNetworking = true;
+ addEnvHooks "$targetOffset" addAdaObjectsPath
 +
-   meta = with lib; {
-     description = "Generate Bazel BUILD files from Cargo dependencies";
-     homepage = "https://github.com/google/cargo-raze";
++fixDarwinRpath() {
++    for f in $(find $out -type f -executable); do
++        install_name_tool -id $f $f || true
++        for rpath in $(otool -L $f | grep rpath | awk '{print $1}'); do
++            install_name_tool -change $rpath $out/lib/$(basename $rpath) $f || true
++        done
++    done
++}
++
++if [ "$(uname)" = "Darwin" ]; then
++    preFixupPhases+=" fixDarwinRpath"
++fi
