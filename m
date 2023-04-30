@@ -1,33 +1,34 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/62] nixos/tests/odoo.nix: get rid of `with lib`
-Date: Sun, 30 Apr 2023 01:24:57 +0000
-Message-ID: <229030.patch.196debcf2965@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/62] nixos/tests/ombi.nix: get rid of `with lib`
+Date: Sun, 30 Apr 2023 01:24:58 +0000
+Message-ID: <229030.patch.4e9cdcb64ee3@nixpkgs.nixlore.dev>
 In-Reply-To: <229030@nixpkgs.nixlore.dev>
 References: <229030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/196debcf296540849a639becb2916f70d92544ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/4e9cdcb64ee36d68acc2f6ab013c5aecb9526942
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/odoo.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ nixos/tests/ombi.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/nixos/tests/odoo.nix b/nixos/tests/odoo.nix
-index 96e3405482b4..7c2cf31370f9 100644
---- a/nixos/tests/odoo.nix
-+++ b/nixos/tests/odoo.nix
-@@ -1,8 +1,6 @@
--import ./make-test-python.nix ({ pkgs, lib, ...} : with lib; {
-+import ./make-test-python.nix ({ pkgs, lib, ...} : {
-   name = "odoo";
--  meta = with pkgs.lib.maintainers; {
--    maintainers = [ mkg20001 ];
--  };
-+  meta.maintainers = with lib.maintainers; [ mkg20001 ];
+diff --git a/nixos/tests/ombi.nix b/nixos/tests/ombi.nix
+index ce3064ce6ac6..fb3a37c978e3 100644
+--- a/nixos/tests/ombi.nix
++++ b/nixos/tests/ombi.nix
+@@ -1,10 +1,8 @@
+ import ./make-test-python.nix ({ lib, ... }:
  
-   nodes = {
-     server = { ... }: {
+-with lib;
+-
+ {
+   name = "ombi";
+-  meta.maintainers = with maintainers; [ woky ];
++  meta.maintainers = with lib.maintainers; [ woky ];
+ 
+   nodes.machine =
+     { pkgs, ... }:
