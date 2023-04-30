@@ -1,29 +1,30 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxedo-touchpad-switch: init at 1.0.7
-Date: Sun, 30 Apr 2023 17:25:44 +0000
-Message-ID: <229145.rc1181266225@nixpkgs.nixlore.dev>
-In-Reply-To: <229145.patch.9d079db91725@nixpkgs.nixlore.dev>
-References: <229145@nixpkgs.nixlore.dev> <229145.patch.9d079db91725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.miniful: init at 0.0.6, python310Packages.fst-pso: init at 1.8.1, python310Packages.simpful: init at 2.10.0
+Date: Sun, 30 Apr 2023 17:26:11 +0000
+Message-ID: <229152.c1529086627@nixpkgs.nixlore.dev>
+In-Reply-To: <229152@nixpkgs.nixlore.dev>
+References: <229152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229145#discussion_r1181266225
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229152#issuecomment-1529086627
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/tuxedo-touchpad-switch/default.nix b/pkgs/misc/drivers/tuxedo-touchpad-switch/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  src = fetchFromGitHub ({
-> +    owner = "tuxedocomputers";
-> +    repo = "tuxedo-touchpad-switch";
-> +    rev = "v1.0.7";
-> +    fetchSubmodules = false;
-> +    sha256 = "sha256-6it84mQkTGko5uiqdWRmgwfpQnNLK+14J7YCC2Ni98k=";
-> +  });
+Result of `nixpkgs-review pr 229152` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  };
-```
+  12 packages built:
+
+- python310Packages.fst-pso
+- python310Packages.fst-pso.dist
+- python310Packages.miniful
+- python310Packages.miniful.dist
+- python310Packages.simpful
+- python310Packages.simpful.dist
+- python311Packages.fst-pso
+- python311Packages.fst-pso.dist
+- python311Packages.miniful
+- python311Packages.miniful.dist
+- python311Packages.simpful
+- python311Packages.simpful.dist
