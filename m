@@ -1,36 +1,41 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/62] nixos/tests/systemd-timesyncd.nix: get rid of `with lib`
-Date: Sun, 30 Apr 2023 01:25:06 +0000
-Message-ID: <229030.patch.07b75a58e166@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/62] nixos/tests/tor.nix: get rid of `with lib`
+Date: Sun, 30 Apr 2023 01:25:07 +0000
+Message-ID: <229030.patch.de2927e336fd@nixpkgs.nixlore.dev>
 In-Reply-To: <229030@nixpkgs.nixlore.dev>
 References: <229030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/07b75a58e1664dc0913c2a1a5d0a6635987fe9ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030/commits/de2927e336fd653cb805afe8af8ed3006ff2dedf
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/systemd-timesyncd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/tor.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/systemd-timesyncd.nix b/nixos/tests/systemd-timesyncd.nix
-index ad5b9a47383b..43abd36c47d9 100644
---- a/nixos/tests/systemd-timesyncd.nix
-+++ b/nixos/tests/systemd-timesyncd.nix
-@@ -11,11 +11,11 @@ in {
-   name = "systemd-timesyncd";
-   nodes = {
-     current = mkVM {};
--    pre1909 = mkVM ({lib, ... }: with lib; {
-+    pre1909 = mkVM ({lib, ... }: {
-       # create the path that should be migrated by our activation script when
-       # upgrading to a newer nixos version
-       system.stateVersion = "19.03";
--      system.activationScripts.simulate-old-timesync-state-dir = mkBefore ''
-+      system.activationScripts.simulate-old-timesync-state-dir = lib.mkBefore ''
-         rm -f /var/lib/systemd/timesync
-         mkdir -p /var/lib/systemd /var/lib/private/systemd/timesync
-         ln -s /var/lib/private/systemd/timesync /var/lib/systemd/timesync
+diff --git a/nixos/tests/tor.nix b/nixos/tests/tor.nix
+index 71ec9df4641f..b55fbf91232c 100644
+--- a/nixos/tests/tor.nix
++++ b/nixos/tests/tor.nix
+@@ -1,15 +1,13 @@
+-import ./make-test-python.nix ({ lib, ... }: with lib;
+-
+-{
++import ./make-test-python.nix ({ lib, ... }: {
+   name = "tor";
+-  meta.maintainers = with maintainers; [ joachifm ];
++  meta.maintainers = with lib.maintainers; [ joachifm ];
+ 
+   nodes.client = { pkgs, ... }: {
+     boot.kernelParams = [ "audit=0" "apparmor=0" "quiet" ];
+     networking.firewall.enable = false;
+     networking.useDHCP = false;
+ 
+-    environment.systemPackages = with pkgs; [ netcat ];
++    environment.systemPackages = [ pkgs.netcat ];
+     services.tor.enable = true;
+     services.tor.client.enable = true;
+     services.tor.settings.ControlPort = 9051;
