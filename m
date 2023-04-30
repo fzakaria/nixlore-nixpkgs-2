@@ -1,39 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.miniful: init at 0.0.6, python310Packages.fst-pso: init at 1.8.1, python310Packages.simpful: init at 2.10.0
-Date: Sun, 30 Apr 2023 17:19:23 +0000
-Message-ID: <229152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.miniful: init at 0.0.6
+Date: Sun, 30 Apr 2023 17:19:24 +0000
+Message-ID: <229152.patch.e4e730bdbf5f@nixpkgs.nixlore.dev>
+In-Reply-To: <229152@nixpkgs.nixlore.dev>
+References: <229152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229152/commits/e4e730bdbf5ffa85d61b6c646bb93ed3f1c51675
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Dependencies to get `gensim` to build.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229152
-base-commit: 10807b7347fd1b1149d08fdd3aa42a5ae32689aa
+ .../python-modules/miniful/default.nix        | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/miniful/default.nix
+
+diff --git a/pkgs/development/python-modules/miniful/default.nix b/pkgs/development/python-modules/miniful/default.nix
+new file mode 100644
+index 000000000000..434e8bc403bb
+--- /dev/null
++++ b/pkgs/development/python-modules/miniful/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, numpy
++, scipy
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "miniful";
++  version = "0.0.6";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-ZCyfNrh8gbPvwplHN5tbmbjTMYXJBKe8Mg2JqOGHFCk=";
++  };
++
++  propagatedBuildInputs = [
++    numpy
++    scipy
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "miniful"
++  ];
++
++  meta = with lib; {
++    description = "Minimal Fuzzy Library";
++    homepage = "https://github.com/aresio/miniful";
++    license = with licenses; [ lgpl3Only ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3911f78be3f3..78e9ca2e0e3d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6049,6 +6049,8 @@ self: super: with self; {
+ 
+   minidump = callPackage ../development/python-modules/minidump { };
+ 
++  miniful = callPackage ../development/python-modules/miniful { };
++
+   minikanren = callPackage ../development/python-modules/minikanren { };
+ 
+   minikerberos = callPackage ../development/python-modules/minikerberos { };
