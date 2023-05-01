@@ -1,22 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] chromium: cross compilation support
-Date: Mon, 01 May 2023 21:16:38 +0000
-Message-ID: <229265.c1530295623@nixpkgs.nixlore.dev>
-In-Reply-To: <229265@nixpkgs.nixlore.dev>
-References: <229265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafana-agent: 0.33.0 -> 0.33.1
+Date: Mon, 01 May 2023 21:19:56 +0000
+Message-ID: <229332.c1530302242@nixpkgs.nixlore.dev>
+In-Reply-To: <229332@nixpkgs.nixlore.dev>
+References: <229332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229265#issuecomment-1530295623
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229332#issuecomment-1530302242
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-instantiate . -A pkgsCross.aarch64-multiplatform.ungoogled-chromium
-/nix/store/va4rvfk8i5q7pgl9g7l0wph9s5aj3lfc-ungoogled-chromium-aarch64-unknown-linux-gnu-112.0.5615.165.drv
-$ nix-build /nix/store/va4rvfk8i5q7pgl9g7l0wph9s5aj3lfc-ungoogled-chromium-aarch64-unknown-linux-gnu-112.0.5615.165.drv
-/nix/store/w2waiscdk40d07cd3f5x0hjca32j65gz-ungoogled-chromium-aarch64-unknown-linux-gnu-112.0.5615.165
-```
+Result of `nixpkgs-review pr 229332` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-@ofborg build pkgsCross.aarch64-multiplatform.ungoogled-chromium
+  1 package built:
+
+- grafana-agent
