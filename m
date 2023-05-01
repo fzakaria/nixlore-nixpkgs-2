@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/62] With lib is bad
-Date: Mon, 01 May 2023 14:24:49 +0000
-Message-ID: <229030.c1529772578@nixpkgs.nixlore.dev>
-In-Reply-To: <229030@nixpkgs.nixlore.dev>
-References: <229030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapBintoolsWith: support LINK.EXE-style args in purity checks
+Date: Mon, 01 May 2023 14:28:50 +0000
+Message-ID: <228820.merged.1682951330@nixpkgs.nixlore.dev>
+In-Reply-To: <228820@nixpkgs.nixlore.dev>
+References: <228820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030#issuecomment-1529772578
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228820
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please do not merge this without enough approvals. I will convert into draft so that no one merge it by mistake in the meantime.
-
-I will not merge more than 70 commits, to not be so hard to review.
+Merged into staging as 00997c5dd67e0edc3723e1bc8850cb0364b5de70.
