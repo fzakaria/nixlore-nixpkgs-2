@@ -1,38 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mark Ruvald Pedersen" <mped@demant.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.kornia: add changelog to meta
+Subject: [PATCH 1/2] virt: proxmox-image: Don't insist on KVM for QEMU for building image
 Date: Mon, 01 May 2023 20:18:44 +0000
-Message-ID: <229360.patch.b3d0ead70e5e@nixpkgs.nixlore.dev>
-In-Reply-To: <229360@nixpkgs.nixlore.dev>
-References: <229360@nixpkgs.nixlore.dev>
+Message-ID: <229361.patch.e6763c8848eb@nixpkgs.nixlore.dev>
+In-Reply-To: <229361@nixpkgs.nixlore.dev>
+References: <229361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229360/commits/b3d0ead70e5e4531e668d69b443e43454dd10466
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229361/commits/e6763c8848eba638cb6098bf105030c16a88c833
+X-GitHub-Login: mped-oticon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kornia/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+We want to *build* VM images without considering the build-host's
+capabilities.
 
-diff --git a/pkgs/development/python-modules/kornia/default.nix b/pkgs/development/python-modules/kornia/default.nix
-index def02a80c456..c36540714acf 100644
---- a/pkgs/development/python-modules/kornia/default.nix
-+++ b/pkgs/development/python-modules/kornia/default.nix
-@@ -11,6 +11,7 @@ buildPythonPackage rec {
-   pname = "kornia";
-   version = "0.6.12";
-   format = "pyproject";
-+
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-@@ -47,6 +48,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     homepage = "https://kornia.github.io/kornia";
-+    changelog = "https://github.com/kornia/kornia/releases/tag/v${version}";
-     description = "Differentiable computer vision library";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ bcdarwin ];
+QEMU comes in two flavors: Software-emulated and hw-accelerated via KVM.
+
+KVM is nice *when* your CPU and OS supports it, otherwise a hassle for
+insulated systems which don't have (access to) CPU
+virtualization extensions -- e.g. Docker.
+
+NixOS-generators relies on nixpkgs's virtualization definitions, which
+includes how to build proxmox vma images. This defaults, annoyingly, to
+use qemu_kvm.
+
+The benefit of using KVM here is small: A small performance improvement
+at cost of portability and reproducibility.
+Primarily nixos-generators *builds* images rather than *runs* images
+(albeit briefly).
+---
+ nixos/modules/virtualisation/proxmox-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
+index c66a4f178ec7..491d6f659d01 100644
+--- a/nixos/modules/virtualisation/proxmox-image.nix
++++ b/nixos/modules/virtualisation/proxmox-image.nix
+@@ -170,7 +170,7 @@ with lib;
+       inherit partitionTableType;
+       postVM = let
+         # Build qemu with PVE's patch that adds support for the VMA format
+-        vma = (pkgs.qemu_kvm.override {
++        vma = (pkgs.qemu.override {
+           alsaSupport = false;
+           pulseSupport = false;
+           sdlSupport = false;
