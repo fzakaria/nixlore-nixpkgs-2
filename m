@@ -1,15 +1,15 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] abseil-cpp: Enable loongarch64
-Date: Mon, 01 May 2023 16:51:55 +0000
-Message-ID: <229310.c1529942215@nixpkgs.nixlore.dev>
+Date: Mon, 01 May 2023 16:53:18 +0000
+Message-ID: <229310.c1529944290@nixpkgs.nixlore.dev>
 In-Reply-To: <229310@nixpkgs.nixlore.dev>
 References: <229310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229310#issuecomment-1529942215
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229310#issuecomment-1529944290
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.loongarch64-linux.abseil-cpp
+Adding `lib.optionals stdenv.hostPlatform.isLoongArch64` should clearly not cause you a rebuild.
