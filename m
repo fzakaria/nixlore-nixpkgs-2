@@ -1,43 +1,29 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] heroic: 2.6.2 -> 2.7.1
-Date: Mon, 01 May 2023 20:03:33 +0000
-Message-ID: <229355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] heroic: 2.6.2 -> 2.7.1
+Date: Mon, 01 May 2023 20:03:34 +0000
+Message-ID: <229355.patch.99e1385ccf49@nixpkgs.nixlore.dev>
+In-Reply-To: <229355@nixpkgs.nixlore.dev>
+References: <229355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229355/commits/99e1385ccf495ffc0f1b704d362d14c03df19e2f
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update Heroic Games Launcher to 2.7, and dependency `gogdl` as required.
-
-The package now builds for all platforms supported by both upstream and nixpkgs, not just `x86_64-linux`.
-
-Closes #225372
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229355
-base-commit: 80e81b989be55a91fb916c5822e910d561f2cab3
+ pkgs/games/heroic/default.nix  |    5 +-
+ pkgs/games/heroic/package.json |  145 +-
+ pkgs/games/heroic/yarn.lock    | 3613 +++++++++++++++++++-------------
+ pkgs/games/heroic/yarn.nix     | 2776 +++++++++++++++---------
+ 4 files changed, 4055 insertions(+), 2484 deletions(-)
+
+[nixlore: this patch is 485821 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
+diff --git a/pkgs/games/heroic/package.json b/pkgs/games/heroic/package.json
+diff --git a/pkgs/games/heroic/yarn.lock b/pkgs/games/heroic/yarn.lock
+diff --git a/pkgs/games/heroic/yarn.nix b/pkgs/games/heroic/yarn.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/99e1385ccf495ffc0f1b704d362d14c03df19e2f.patch
