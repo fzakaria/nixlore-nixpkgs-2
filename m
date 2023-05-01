@@ -1,12 +1,12 @@
 From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] clazy: init at 1.11
-Date: Mon, 01 May 2023 15:14:48 +0000
-Message-ID: <223254.rc1181645876@nixpkgs.nixlore.dev>
+Date: Mon, 01 May 2023 15:24:36 +0000
+Message-ID: <223254.rc1181653356@nixpkgs.nixlore.dev>
 In-Reply-To: <223254.patch.40cf55bfff73@nixpkgs.nixlore.dev>
 References: <223254@nixpkgs.nixlore.dev> <223254.patch.40cf55bfff73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223254#discussion_r1181645876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223254#discussion_r1181653356
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/analysis/clazy/default.nix b/pkgs/development/tools/analysis/clazy/default.nix
 > @@ -0,0 +1,54 @@
 > [...]
-> +  };
+> +      --suffix CPLUS_INCLUDE_PATH : "$(<${llvmPackages.clang}/nix-support/libc-cflags)"     \
+> +      --suffix CPLUS_INCLUDE_PATH : "${llvmPackages.clang}/resource-root/include"
+> +  '';
 > +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    makeWrapper
-> +    llvmPackages.clang
-> +    llvmPackages.llvm
-> +    llvmPackages.libclang
+> +  meta = {
+> +    description = "Qt-oriented static code analyzer based on the Clang framework";
+> +    homepage = "https://github.com/KDE/clazy";
+> +    license = lib.licenses.lgpl2;
 
-I think llvmPackages.llvm/libclang should be  buildInputs
+more specifically，license should be `lgpl2Plus`
