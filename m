@@ -1,260 +1,164 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] gzdoom: move to games/doom-ports
-Date: Mon, 01 May 2023 19:28:55 +0000
-Message-ID: <229348.patch.f66e021df2b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] odamex: move to games/doom-ports
+Date: Mon, 01 May 2023 19:28:56 +0000
+Message-ID: <229348.patch.46592da8c987@nixpkgs.nixlore.dev>
 In-Reply-To: <229348@nixpkgs.nixlore.dev>
 References: <229348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229348/commits/f66e021df2b194f3acdfb12c9c9b36a550ecb0e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229348/commits/46592da8c98765e878f8f64c0aced6ab79138e4e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/doom-ports/gzdoom/default.nix | 102 +++++++++++++++++++++++
- pkgs/games/gzdoom/default.nix            | 102 -----------------------
- pkgs/top-level/all-packages.nix          |   4 +-
- 3 files changed, 104 insertions(+), 104 deletions(-)
- create mode 100644 pkgs/games/doom-ports/gzdoom/default.nix
- delete mode 100644 pkgs/games/gzdoom/default.nix
+ pkgs/games/doom-ports/odamex/default.nix | 54 ++++++++++++++++++++++++
+ pkgs/games/odamex/default.nix            | 54 ------------------------
+ pkgs/top-level/all-packages.nix          |  4 +-
+ 3 files changed, 56 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/games/doom-ports/odamex/default.nix
+ delete mode 100644 pkgs/games/odamex/default.nix
 
-diff --git a/pkgs/games/doom-ports/gzdoom/default.nix b/pkgs/games/doom-ports/gzdoom/default.nix
+diff --git a/pkgs/games/doom-ports/odamex/default.nix b/pkgs/games/doom-ports/odamex/default.nix
 new file mode 100644
-index 000000000000..aaa800269a75
+index 000000000000..5fc1b57be5dc
 --- /dev/null
-+++ b/pkgs/games/doom-ports/gzdoom/default.nix
-@@ -0,0 +1,102 @@
++++ b/pkgs/games/doom-ports/odamex/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
 +, stdenv
-+, fetchFromGitHub
-+, makeWrapper
-+, makeDesktopItem
-+, copyDesktopItems
-+, SDL2
-+, bzip2
++, fetchurl
 +, cmake
-+, fluidsynth
-+, game-music-emu
-+, gtk3
-+, libGL
-+, libjpeg
-+, libsndfile
-+, libvpx
-+, mpg123
-+, ninja
-+, openal
 +, pkg-config
-+, vulkan-loader
-+, zlib
-+, zmusic
++, makeWrapper
++, SDL
++, SDL_mixer
++, SDL_net
++, wxGTK32
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "gzdoom";
-+  version = "4.10.0";
++  pname = "odamex";
++  version = "0.9.5";
 +
-+  src = fetchFromGitHub {
-+    owner = "ZDoom";
-+    repo = "gzdoom";
-+    rev = "g${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-F3p2X/hjPV9fuaA7T2bQTP6SlKcfc8GniJgv8BcopGw=";
++  src = fetchurl {
++    url = "mirror://sourceforge/${pname}/${pname}-src-${version}.tar.bz2";
++    sha256 = "sha256-WBqO5fWzemw1kYlY192v0nnZkbIEVuWmjWYMy+1ODPQ=";
 +  };
-+
-+  outputs = [ "out" "doc" ];
 +
 +  nativeBuildInputs = [
 +    cmake
-+    copyDesktopItems
-+    makeWrapper
-+    ninja
 +    pkg-config
++    makeWrapper
 +  ];
 +
 +  buildInputs = [
-+    SDL2
-+    bzip2
-+    fluidsynth
-+    game-music-emu
-+    gtk3
-+    libGL
-+    libjpeg
-+    libsndfile
-+    libvpx
-+    mpg123
-+    openal
-+    vulkan-loader
-+    zlib
-+    zmusic
++    SDL
++    SDL_mixer
++    SDL_net
++    wxGTK32
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace tools/updaterevision/UpdateRevision.cmake \
-+      --replace "ret_var(Tag)" "ret_var(\"${src.rev}\")" \
-+      --replace "ret_var(Timestamp)" "ret_var(\"1970-00-00 00:00:00 +0000\")" \
-+      --replace "ret_var(Hash)" "ret_var(\"${src.rev}\")"
++  installPhase = ''
++    runHook preInstall
++  '' + (if stdenv.isDarwin then ''
++    mkdir -p $out/{Applications,bin}
++    mv odalaunch/odalaunch.app $out/Applications
++    makeWrapper $out/{Applications/odalaunch.app/Contents/MacOS,bin}/odalaunch
++  '' else ''
++    make install
++  '') + ''
++    runHook postInstall
 +  '';
 +
-+  cmakeFlags = [
-+    "-DDYN_GTK=OFF"
-+    "-DDYN_OPENAL=OFF"
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "gzdoom";
-+      exec = "gzdoom";
-+      desktopName = "GZDoom";
-+      categories = [ "Game" ];
-+    })
-+  ];
-+
-+  postInstall = ''
-+    mv $out/bin/gzdoom $out/share/games/doom/gzdoom
-+    makeWrapper $out/share/games/doom/gzdoom $out/bin/gzdoom
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/ZDoom/gzdoom";
-+    description = "Modder-friendly OpenGL and Vulkan source port based on the DOOM engine";
-+    longDescription = ''
-+      GZDoom is a feature centric port for all DOOM engine games, based on
-+      ZDoom, adding an OpenGL renderer and powerful scripting capabilities.
-+    '';
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ azahi lassulus ];
++  meta = {
++    homepage = "http://odamex.net/";
++    description = "A client/server port for playing old-school Doom online";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ MP2E ];
 +  };
 +}
-diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
+diff --git a/pkgs/games/odamex/default.nix b/pkgs/games/odamex/default.nix
 deleted file mode 100644
-index aaa800269a75..000000000000
---- a/pkgs/games/gzdoom/default.nix
+index 5fc1b57be5dc..000000000000
+--- a/pkgs/games/odamex/default.nix
 +++ /dev/null
-@@ -1,102 +0,0 @@
+@@ -1,54 +0,0 @@
 -{ lib
 -, stdenv
--, fetchFromGitHub
--, makeWrapper
--, makeDesktopItem
--, copyDesktopItems
--, SDL2
--, bzip2
+-, fetchurl
 -, cmake
--, fluidsynth
--, game-music-emu
--, gtk3
--, libGL
--, libjpeg
--, libsndfile
--, libvpx
--, mpg123
--, ninja
--, openal
 -, pkg-config
--, vulkan-loader
--, zlib
--, zmusic
+-, makeWrapper
+-, SDL
+-, SDL_mixer
+-, SDL_net
+-, wxGTK32
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "gzdoom";
--  version = "4.10.0";
+-  pname = "odamex";
+-  version = "0.9.5";
 -
--  src = fetchFromGitHub {
--    owner = "ZDoom";
--    repo = "gzdoom";
--    rev = "g${version}";
--    fetchSubmodules = true;
--    hash = "sha256-F3p2X/hjPV9fuaA7T2bQTP6SlKcfc8GniJgv8BcopGw=";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${pname}-src-${version}.tar.bz2";
+-    sha256 = "sha256-WBqO5fWzemw1kYlY192v0nnZkbIEVuWmjWYMy+1ODPQ=";
 -  };
--
--  outputs = [ "out" "doc" ];
 -
 -  nativeBuildInputs = [
 -    cmake
--    copyDesktopItems
--    makeWrapper
--    ninja
 -    pkg-config
+-    makeWrapper
 -  ];
 -
 -  buildInputs = [
--    SDL2
--    bzip2
--    fluidsynth
--    game-music-emu
--    gtk3
--    libGL
--    libjpeg
--    libsndfile
--    libvpx
--    mpg123
--    openal
--    vulkan-loader
--    zlib
--    zmusic
+-    SDL
+-    SDL_mixer
+-    SDL_net
+-    wxGTK32
 -  ];
 -
--  postPatch = ''
--    substituteInPlace tools/updaterevision/UpdateRevision.cmake \
--      --replace "ret_var(Tag)" "ret_var(\"${src.rev}\")" \
--      --replace "ret_var(Timestamp)" "ret_var(\"1970-00-00 00:00:00 +0000\")" \
--      --replace "ret_var(Hash)" "ret_var(\"${src.rev}\")"
+-  installPhase = ''
+-    runHook preInstall
+-  '' + (if stdenv.isDarwin then ''
+-    mkdir -p $out/{Applications,bin}
+-    mv odalaunch/odalaunch.app $out/Applications
+-    makeWrapper $out/{Applications/odalaunch.app/Contents/MacOS,bin}/odalaunch
+-  '' else ''
+-    make install
+-  '') + ''
+-    runHook postInstall
 -  '';
 -
--  cmakeFlags = [
--    "-DDYN_GTK=OFF"
--    "-DDYN_OPENAL=OFF"
--  ];
--
--  desktopItems = [
--    (makeDesktopItem {
--      name = "gzdoom";
--      exec = "gzdoom";
--      desktopName = "GZDoom";
--      categories = [ "Game" ];
--    })
--  ];
--
--  postInstall = ''
--    mv $out/bin/gzdoom $out/share/games/doom/gzdoom
--    makeWrapper $out/share/games/doom/gzdoom $out/bin/gzdoom
--  '';
--
--  meta = with lib; {
--    homepage = "https://github.com/ZDoom/gzdoom";
--    description = "Modder-friendly OpenGL and Vulkan source port based on the DOOM engine";
--    longDescription = ''
--      GZDoom is a feature centric port for all DOOM engine games, based on
--      ZDoom, adding an OpenGL renderer and powerful scripting capabilities.
--    '';
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ azahi lassulus ];
+-  meta = {
+-    homepage = "http://odamex.net/";
+-    description = "A client/server port for playing old-school Doom online";
+-    license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ MP2E ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 15d5cb178753..ec3531f8adf6 100644
+index ec3531f8adf6..f9083851802d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35755,6 +35755,8 @@ with pkgs;
+@@ -35757,6 +35757,8 @@ with pkgs;
  
-   eternity = callPackage ../games/doom-ports/eternity-engine { };
+   gzdoom = callPackage ../games/doom-ports/gzdoom { };
  
-+  gzdoom = callPackage ../games/doom-ports/gzdoom { };
++  odamex = callPackage ../games/doom-ports/odamex { };
 +
    ### GAMES/LGAMES
  
    barrage = callPackage ../games/lgames/barrage { };
-@@ -36195,8 +36197,6 @@ with pkgs;
+@@ -36395,8 +36397,6 @@ with pkgs;
  
-   gweled = callPackage ../games/gweled { };
+   nxengine-evo = callPackage ../games/nxengine-evo { };
  
--  gzdoom = callPackage ../games/gzdoom { };
+-  odamex = callPackage ../games/odamex { };
 -
-   harmonist = callPackage ../games/harmonist { };
+   oilrush = callPackage ../games/oilrush { };
  
-   hase = callPackage ../games/hase { };
+   onscripter-en = callPackage ../games/onscripter-en { };
