@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Platformio does not work with esp-idf feature
-Date: Mon, 01 May 2023 17:23:26 +0000
-Message-ID: <227230.c1529977911@nixpkgs.nixlore.dev>
-In-Reply-To: <227230@nixpkgs.nixlore.dev>
-References: <227230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udev: Fix hwdb conflict handling; build with systemdb-hwdb
+Date: Mon, 01 May 2023 21:38:40 +0000
+Message-ID: <227499.r1408147843@nixpkgs.nixlore.dev>
+In-Reply-To: <227499@nixpkgs.nixlore.dev>
+References: <227499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227230#issuecomment-1529977911
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227499#pullrequestreview-1408147843
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ESPHOME_USE_SUBPROCESS is a variable that is only implemented in esphome. Platformio could just have those dependencies propagated and stub out the function.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
