@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Xfce updates 2023-05-01
-Date: Mon, 01 May 2023 13:16:08 +0000
-Message-ID: <229223.merged.1682946968@nixpkgs.nixlore.dev>
-In-Reply-To: <229223@nixpkgs.nixlore.dev>
-References: <229223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple_sdks: init with 11.1, 11.3, 12.1, 12.3, 13.1, and 13.3
+Date: Mon, 01 May 2023 13:16:16 +0000
+Message-ID: <229210.rc1181564839@nixpkgs.nixlore.dev>
+In-Reply-To: <229210.rc1181562433@nixpkgs.nixlore.dev>
+References: <229210@nixpkgs.nixlore.dev> <229210.rc1181562433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229223
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229210#discussion_r1181564839
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bde5f36a2f284d18086e2a15a3ab7c341adcdbed.
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-13/default.nix b/pkgs/os-specific/darwin/apple-sdk-13/default.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +    if stdenv.isAarch64 then stdenv
+> +    else
+> +      (overrideCC stdenv cc).override {
+> +        targetPlatform = stdenv.targetPlatform // {
+> +          darwinMinVersion = "10.12";
+> +          darwinSdkVersion = "13.3";
+> +        };
+> +      };
+
+I missed the change in default SDK. I reverted that part, and the number of rebuilds are much lower. That should make troubleshooting the MoltenVK failure much easier.
