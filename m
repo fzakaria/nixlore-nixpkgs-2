@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.desktop-notifier: 3.4.3 -> 3.5.1
-Date: Mon, 01 May 2023 21:25:31 +0000
-Message-ID: <229363.c1530313026@nixpkgs.nixlore.dev>
-In-Reply-To: <229363@nixpkgs.nixlore.dev>
-References: <229363@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: prismlauncher
+Date: Mon, 01 May 2023 21:29:05 +0000
+Message-ID: <229358.c1530320060@nixpkgs.nixlore.dev>
+In-Reply-To: <229358@nixpkgs.nixlore.dev>
+References: <229358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229363#issuecomment-1530313026
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229358#issuecomment-1530320060
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was requested in review in https://github.com/NixOS/nixpkgs/pull/128147 . I can't test on non-Linux myself so I never checked if that could be changed by now.
+https://github.com/NixOS/nixpkgs/blob/4dc5d47fd8d1b55eeb4a4326054e88a3418b90b1/pkgs/development/libraries/tomlplusplus/default.nix
+
+this looks completely normal. what is going on?
