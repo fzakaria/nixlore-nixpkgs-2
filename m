@@ -1,24 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.glean-sdk: 52.2.0 -> 52.6.0
-Date: Mon, 01 May 2023 21:00:34 +0000
-Message-ID: <229352.c1530256657@nixpkgs.nixlore.dev>
-In-Reply-To: <229352@nixpkgs.nixlore.dev>
-References: <229352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager-sstp: 1.3.1 -> unstable-2023-03-09
+Date: Mon, 01 May 2023 21:05:42 +0000
+Message-ID: <229345.r1408117626@nixpkgs.nixlore.dev>
+In-Reply-To: <229345@nixpkgs.nixlore.dev>
+References: <229345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229352#issuecomment-1530256657
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229345#pullrequestreview-1408117626
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229352` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
+The changes since last release until this sha seem unconcerning, hopefully it'll be otherwise unproblematic now.
 
-- mozphab
-- mozphab.dist
-- python310Packages.glean-sdk
-- python310Packages.glean-sdk.dist
-- python311Packages.glean-sdk
-- python311Packages.glean-sdk.dist
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
