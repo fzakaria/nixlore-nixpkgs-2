@@ -1,15 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wine: tweak update script; winePackages.stable: 8.0 -> 8.0.1, winePackages.{unstable,staging}: 8.5 -> 8.7
-Date: Mon, 01 May 2023 13:20:00 +0000
-Message-ID: <227785.c1529706621@nixpkgs.nixlore.dev>
-In-Reply-To: <227785@nixpkgs.nixlore.dev>
-References: <227785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/kavita: init
+Date: Mon, 01 May 2023 15:22:40 +0000
+Message-ID: <228002.rc1181651931@nixpkgs.nixlore.dev>
+In-Reply-To: <228002.rc1181562972@nixpkgs.nixlore.dev>
+References: <228002@nixpkgs.nixlore.dev> <228002.rc1181562972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227785#issuecomment-1529706621
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228002#discussion_r1181651931
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added new attempt at bumping unstable/staging.
+> diff --git a/pkgs/servers/web-apps/kavita/default.nix b/pkgs/servers/web-apps/kavita/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    npmBuildScript = "prod";
+> +    npmFlags = [ "--legacy-peer-deps" ];
+> +    npmRebuildFlags = [ "--ignore-scripts" ]; # Prevent playwright from trying to install browsers
+> +    npmDepsHash = "sha256-w0CuTPyCQyAxULvqd6+GiZaPlO8fh4xLmbEnGA47pL8=";
+> +  };
+> +
+> +  postPatch = ''
+> +    sed -i "s:@WEB_ROOT@:$out/lib/kavita-frontend:" API/Controllers/FallbackController.cs API/Startup.cs
+
+Wow that's pretty nice. There really is a function for everything
