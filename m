@@ -1,47 +1,42 @@
-From: "usdogu" <usdogu@users.noreply.github.com>
+From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: swift
-Date: Mon, 01 May 2023 12:48:48 +0000
-Message-ID: <229280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vpuppr: init at 0.9.0
+Date: Mon, 01 May 2023 12:51:02 +0000
+Message-ID: <229281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229280
-X-GitHub-Login: usdogu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229281
+X-GitHub-Login: JonBoyleCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-1. build swift
+vpuppr (Virtual Puppet Project) is an open source vtuber application written in the godot game engine. https://github.com/virtual-puppet-project/vpuppr
 
-### Build log
+It uses a custom version of godot to build the project which I haven't been able to compile - hence this is a binary package. The only AUR package is also a binary package: https://aur.archlinux.org/packages/vpuppr-bin
 
-https://gist.github.com/usdogu/ffe34bc27e465a02aeaa1cd4552eb409
+###### Things done
 
-
-### Additional context
-
-N/A running `nix profile install nixpkgs#swift` fails
-
-### Notify maintainers
-
-@dtzWill @trepetti @dduan @trundle @stephank
-
-### Metadata
-
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-pre-commit-hooks.nix: hooks up to date
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.26, NixOS, 23.05 (Stoat), 23.05.20230428.937a9d1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.0`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/s9yan4kpplycs6i3iplair8q74vz5r5s-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/229280
+GitHub: https://github.com/NixOS/nixpkgs/pull/229281
+base-commit: 46585b9daa910a61a9c104a8594c261ea4f8d19d
