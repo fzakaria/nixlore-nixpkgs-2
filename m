@@ -1,33 +1,17 @@
-From: "htkarabulut" <htkarabulut@users.noreply.github.com>
+From: "syboxez" <syboxez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: minbrowser
-Date: Mon, 01 May 2023 18:55:13 +0000
-Message-ID: <229341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clonehero: 0.23.2.2 -> 1.0.0.4080
+Date: Mon, 01 May 2023 18:59:57 +0000
+Message-ID: <229321.c1530077679@nixpkgs.nixlore.dev>
+In-Reply-To: <229321@nixpkgs.nixlore.dev>
+References: <229321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229341
-X-GitHub-Login: htkarabulut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229321#issuecomment-1530077679
+X-GitHub-Login: syboxez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Not sure if symlinking the directory is an option, but that should result in no breaking changes, assuming that ~/.clonehero doesn't already exist.
 
-Min is a fast, minimal browser that protects your privacy. It includes an interface designed to minimize distractions, and features such as:
-
-- Information from DuckDuckGo in the search bar.
-- Full-text search for visited pages
-- Ad and tracker blocking
-- Automatic reader view
-- Tasks (tab groups)
-- Password manager integration
-- Dark theme
-
-**Metadata**
-
-* homepage URL: https://minbrowser.org/
-* source URL: https://github.com/minbrowser/min
-* license: Apache-2.0
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/229341
+Alternatively, we could have a wrapper that prioritizes the upstream location over the old location. (Just by checking if \~/.clonehero exists, then checking if "\~/.config/unity3d/srylain Inc_/Clone Hero" exists, then if niether exist, use ~/.clonehero)
