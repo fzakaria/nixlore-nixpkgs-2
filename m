@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.openapi-core: 0.17.0 -> 0.17.1, python310Packages.openapi-schema-validator: 0.4.3 -> 0.4.4, python310Packages.openapi-spec-validator: 0.5.5 -> 0.5.6
-Date: Mon, 01 May 2023 08:37:04 +0000
-Message-ID: <228699.c1529485529@nixpkgs.nixlore.dev>
-In-Reply-To: <228699@nixpkgs.nixlore.dev>
-References: <228699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asusctl: 4.5.8 -> 4.6.2
+Date: Mon, 01 May 2023 08:39:21 +0000
+Message-ID: <228951.rc1181464341@nixpkgs.nixlore.dev>
+In-Reply-To: <228951.rc1181460357@nixpkgs.nixlore.dev>
+References: <228951@nixpkgs.nixlore.dev> <228951.rc1181460357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228699#issuecomment-1529485529
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228951#discussion_r1181464341
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes for some failures:
+> diff --git a/nixos/modules/services/hardware/asusd.nix b/nixos/modules/services/hardware/asusd.nix
+> @@ -19,55 +17,55 @@ in
+> [...]
+>        animeConfig = lib.mkOption {
+> -        type = json.type;
+> -        default = { };
+> +        type = lib.types.nullOr lib.types.str;
+> +        default = null;
+>          description = lib.mdDoc ''
+> -          The content of /etc/asusd/anime.conf.
+> +          The content of /etc/asusd/anime.ront.
 
-- https://github.com/NixOS/nixpkgs/pull/229252
-- https://github.com/NixOS/nixpkgs/pull/229152
-- https://github.com/NixOS/nixpkgs/pull/229327
-- https://github.com/NixOS/nixpkgs/pull/229521
-
-Most failures are related to missing support for SQLAlchemy > 2 and Python 3.11.
+fixed
