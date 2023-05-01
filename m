@@ -1,25 +1,23 @@
-From: "Zaechus" <Zaechus@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbdoom-3-bfg: 1.4.0 -> 1.5.0
-Date: Mon, 01 May 2023 17:42:08 +0000
-Message-ID: <228952.rc1181750209@nixpkgs.nixlore.dev>
-In-Reply-To: <228952.rc1181734834@nixpkgs.nixlore.dev>
-References: <228952@nixpkgs.nixlore.dev> <228952.rc1181734834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: factor out `meta` attr augmentation for reusability
+Date: Mon, 01 May 2023 17:58:57 +0000
+Message-ID: <228759.rc1181762504@nixpkgs.nixlore.dev>
+In-Reply-To: <228759.rc1181480631@nixpkgs.nixlore.dev>
+References: <228759@nixpkgs.nixlore.dev> <228759.rc1181480631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228952#discussion_r1181750209
-X-GitHub-Login: Zaechus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228759#discussion_r1181762504
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/rbdoom-3-bfg/default.nix b/pkgs/games/rbdoom-3-bfg/default.nix
-> @@ -52,6 +43,11 @@ stdenv.mkDerivation rec {
->      zlib
->    ];
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -390,6 +390,48 @@ let
+>      # -----
+>      else { valid = "yes"; });
 >  
-> +  postPatch = ''
-> +    substituteInPlace neo/extern/nvrhi/tools/shaderCompiler/CMakeLists.txt \
-> +      --replace "AppleClang" "Clang"
-> +  '';
+> +
+> +  commonMeta = { validity, attrs, pos ? null, references ? [ ] }:
 
-fixed
+added something
