@@ -1,38 +1,50 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome.geary: Fix build with Vala 0.56.7 & 0.57+
-Date: Mon, 01 May 2023 07:52:27 +0000
-Message-ID: <229245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome.geary: Fix build with Vala 0.56.7 & 0.57+
+Date: Mon, 01 May 2023 07:52:28 +0000
+Message-ID: <229245.patch.071d5bd8b459@nixpkgs.nixlore.dev>
+In-Reply-To: <229245@nixpkgs.nixlore.dev>
+References: <229245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229245/commits/071d5bd8b459e91e108ca5a401562161298b21b0
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229245
-base-commit: 7e5a4795a71aa7ba5d07e48621df7e8bef56db0a
+ pkgs/desktops/gnome/misc/geary/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/desktops/gnome/misc/geary/default.nix b/pkgs/desktops/gnome/misc/geary/default.nix
+index e2b333430619..37a5cf2cace5 100644
+--- a/pkgs/desktops/gnome/misc/geary/default.nix
++++ b/pkgs/desktops/gnome/misc/geary/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch2
+ , pkg-config
+ , gtk3
+ , vala
+@@ -54,6 +55,19 @@ stdenv.mkDerivation rec {
+     sha256 = "SJFm+H3Z0pAR9eW3lpTyWItHP34ZHFnOkBPIyODjY+c=";
+   };
+ 
++  patches = [
++    # Fix build with Vala 0.56.7 & 0.57+
++    # https://hydra.nixos.org/build/217892787
++    (fetchpatch2 {
++      url = "https://gitlab.gnome.org/GNOME/geary/-/commit/4a7ca820b1d3d6130fedf254dc5b4cd7efb58f2c.patch";
++      sha256 = "L63TMOkxTYu8jxX+IIc9owoa1TBmaeGXgW+8gfMtFw4=";
++    })
++    (fetchpatch2 {
++      url = "https://gitlab.gnome.org/GNOME/geary/-/commit/10f9c133a2ad515127d65f3bba13a0d91b75f4af.patch";
++      sha256 = "0yohy+FZyHW4MkImLQYNlcZyMekH7mXvO2yEuAm3fXw=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     appstream-glib
+     desktop-file-utils
