@@ -1,81 +1,69 @@
 From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nfcpy: init at 1.0.4
-Date: Mon, 01 May 2023 07:27:55 +0000
-Message-ID: <229241.patch.75bdc61711e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ledgerblue: 0.1.44 -> 0.1.47
+Date: Mon, 01 May 2023 07:27:56 +0000
+Message-ID: <229241.patch.6c274535ba24@nixpkgs.nixlore.dev>
 In-Reply-To: <229241@nixpkgs.nixlore.dev>
 References: <229241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229241/commits/75bdc61711e1b5144ce68d2a4899e4b5b048b798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229241/commits/6c274535ba24551cc1d41b59ea151e2b0185f5bb
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nfcpy/default.nix          | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/nfcpy/default.nix
+ pkgs/development/python-modules/ledgerblue/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nfcpy/default.nix b/pkgs/development/python-modules/nfcpy/default.nix
-new file mode 100644
-index 000000000000..e6e67ff261c6
---- /dev/null
-+++ b/pkgs/development/python-modules/nfcpy/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, buildPythonPackage
-+, libusb1
-+, ndeflib
-+, pydes
-+, pyserial
-+, pythonOlder
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "nfcpy";
-+  version = "1.0.4";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-5b0I0BGeHZ6V0FIV+Diwe0TQO2Ua3dxSPMGjiJK4r2s=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    libusb1
-+    ndeflib
-+    pydes
-+    pyserial
-+  ];
-+
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "nfc"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python module for Near Field Communication";
-+    homepage = "https://github.com/nfcpy/nfcpy";
-+    license = licenses.eupl11;
-+    maintainers = with maintainers; [ RaghavSood ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f7d339a6e738..4d78036ea127 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6550,6 +6550,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/ledgerblue/default.nix b/pkgs/development/python-modules/ledgerblue/default.nix
+index be5b87146901..f442d1be0578 100644
+--- a/pkgs/development/python-modules/ledgerblue/default.nix
++++ b/pkgs/development/python-modules/ledgerblue/default.nix
+@@ -1,13 +1,16 @@
+ { lib
+ , buildPythonPackage
++, bleak
+ , ecpy
+ , fetchPypi
+ , future
+ , hidapi
++, nfcpy
+ , pillow
+ , protobuf
+ , pycrypto
+ , pycryptodomex
++, pyelftools
+ , pythonOlder
+ , python-u2flib-host
+ , websocket-client
+@@ -15,24 +18,27 @@
  
-   nextdns = callPackage ../development/python-modules/nextdns { };
+ buildPythonPackage rec {
+   pname = "ledgerblue";
+-  version = "0.1.44";
++  version = "0.1.47";
+   format = "setuptools";
  
-+  nfcpy = callPackage ../development/python-modules/nfcpy { };
-+
-   nftables = toPythonModule (pkgs.nftables.override {
-     python3 = python;
-     withPython = true;
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-pOLpeej10G7Br8juTuQOSuCbhMjAP4aY0/JwnmJRblk=";
++    hash = "sha256-xe8ude2JzrdmJqwzqLlxRO697IjcGuQgGG6c3nQ/drg=";
+   };
+ 
+   propagatedBuildInputs = [
++    bleak
+     ecpy
+     future
+     hidapi
++    nfcpy
+     pillow
+     protobuf
+     pycrypto
+     pycryptodomex
++    pyelftools
+     python-u2flib-host
+     websocket-client
+   ];
