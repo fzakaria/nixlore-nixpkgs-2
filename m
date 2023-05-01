@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bandit: Introduce top-level attribute
-Date: Mon, 01 May 2023 00:12:05 +0000
-Message-ID: <229188.merged.1682899925@nixpkgs.nixlore.dev>
-In-Reply-To: <229188@nixpkgs.nixlore.dev>
-References: <229188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gptcommit: 0.5.7 -> 0.5.8
+Date: Mon, 01 May 2023 00:19:33 +0000
+Message-ID: <229203.merged.1682900373@nixpkgs.nixlore.dev>
+In-Reply-To: <229203@nixpkgs.nixlore.dev>
+References: <229203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229188
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229203
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2342425c0e91564a3ecaf00bdccbf8a8d0b48ac4.
+Merged into master as 8b3bc690e201c8d3cbd14633dbf3462a820e73f2.
