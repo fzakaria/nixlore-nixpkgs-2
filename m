@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] More vulkan updates
-Date: Mon, 01 May 2023 12:34:32 +0000
-Message-ID: <229273.c1529670776@nixpkgs.nixlore.dev>
-In-Reply-To: <229273@nixpkgs.nixlore.dev>
-References: <229273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veusz: 3.3.1 -> 3.6.2 & fix
+Date: Mon, 01 May 2023 12:35:31 +0000
+Message-ID: <229151.merged.1682944531@nixpkgs.nixlore.dev>
+In-Reply-To: <229151@nixpkgs.nixlore.dev>
+References: <229151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229273#issuecomment-1529670776
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229151
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vulkan-tools-lunarg is still broken with latest validation-layers commit, should probably let upstream fix it.
+Merged into master as 831901577f55016394446bfea532795ac42da1d7.
