@@ -1,23 +1,15 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: refactor database.createLocally
-Date: Mon, 01 May 2023 15:13:07 +0000
-Message-ID: <229159.rc1181644764@nixpkgs.nixlore.dev>
-In-Reply-To: <229159.rc1181467979@nixpkgs.nixlore.dev>
-References: <229159@nixpkgs.nixlore.dev> <229159.rc1181467979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.19.0 -> 1.20.0
+Date: Mon, 01 May 2023 15:18:09 +0000
+Message-ID: <229282.c1529825984@nixpkgs.nixlore.dev>
+In-Reply-To: <229282@nixpkgs.nixlore.dev>
+References: <229282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229159#discussion_r1181644764
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229282#issuecomment-1529825984
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -198,6 +198,11 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - The [services.wordpress.sites.&lt;name&gt;.plugins](#opt-services.wordpress.sites._name_.plugins) and [services.wordpress.sites.&lt;name&gt;.themes](#opt-services.wordpress.sites._name_.themes) options have been converted from sets to attribute sets to allow for consumers to specify explicit install paths via attribute name.
->  
-> +- [`services.nextcloud.database.createLocally`](#opt-services.nextcloud.database.createLocally) now uses socket authentication and is no longer compatible with password authentication.
-> +  - If you want the module to manage the database for you, unset [`services.nextcloud.config.dbpassFile`](#opt-services.nextcloud.config.dbpassFile) (and [`services.nextcloud.config.dbhost`](#opt-services.nextcloud.config.dbpassFile), if it's set).
-
-Thanks!
+Couldn't replicate it here... Could it be because I'm running GNOME?
