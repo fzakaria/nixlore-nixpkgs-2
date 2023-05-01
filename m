@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 2.2.19 -> 2.3.4
-Date: Mon, 01 May 2023 10:01:33 +0000
-Message-ID: <225136.merged.1682935293@nixpkgs.nixlore.dev>
-In-Reply-To: <225136@nixpkgs.nixlore.dev>
-References: <225136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] espeak-ng: mark broken if cross, omit from chromium
+Date: Mon, 01 May 2023 14:27:10 +0000
+Message-ID: <225113.c1529774649@nixpkgs.nixlore.dev>
+In-Reply-To: <225113@nixpkgs.nixlore.dev>
+References: <225113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225136
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225113#issuecomment-1529774649
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdc43a619c463cd61b64f864000dfaca072eb0c2.
+cross fix in https://github.com/NixOS/nixpkgs/pull/229302
