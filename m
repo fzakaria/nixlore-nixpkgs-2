@@ -1,49 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.datafusion: 22.0.0 -> 23.0.0
-Date: Mon, 01 May 2023 19:59:11 +0000
-Message-ID: <229354.patch.75fea21c44ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.datafusion: add changelog to meta
+Date: Mon, 01 May 2023 19:59:12 +0000
+Message-ID: <229354.patch.01d15621fe60@nixpkgs.nixlore.dev>
 In-Reply-To: <229354@nixpkgs.nixlore.dev>
 References: <229354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229354/commits/75fea21c44ed23ad363abc92004ef3ada16332f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229354/commits/01d15621fe60f6dcb66145011871847fccae43c2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/apache/arrow-datafusion-python/compare/22.0.0...23.0.0
 ---
- pkgs/development/python-modules/datafusion/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/datafusion/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/datafusion/default.nix b/pkgs/development/python-modules/datafusion/default.nix
-index b4d5292a8d8a..fab3ea7a554b 100644
+index fab3ea7a554b..da6e46a993a5 100644
 --- a/pkgs/development/python-modules/datafusion/default.nix
 +++ b/pkgs/development/python-modules/datafusion/default.nix
-@@ -32,21 +32,21 @@ in
- 
- buildPythonPackage rec {
-   pname = "datafusion";
--  version = "22.0.0";
-+  version = "23.0.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
      name = "datafusion-source";
      owner = "apache";
      repo = "arrow-datafusion-python";
--    rev = "22.0.0";
--    hash = "sha256-EKurQ4h5IOTU3JiGN+MHrDciQUadUrywNRhnv9S/9iY=";
-+    rev = "23.0.0";
-+    hash = "sha256-ndee7aNmoTtZyfl9UUXdNVHkp0GAuJWkyfZJyRrGwn8=";
+-    rev = "23.0.0";
++    rev = "refs/tags/${version}";
+     hash = "sha256-ndee7aNmoTtZyfl9UUXdNVHkp0GAuJWkyfZJyRrGwn8=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     name = "datafusion-cargo-deps";
-     inherit src pname version;
--    hash = "sha256-0kfavTFqsQ1Uvg5nQw6VFGlvih8ysOyS2KGT4cTIsVI=";
-+    hash = "sha256-eDweEc+7dDbF0WBi6M5XAPIiHRjlYAdf2eNJdwj4D7c=";
+@@ -79,6 +79,7 @@ buildPythonPackage rec {
+       that uses Apache Arrow as its in-memory format.
+     '';
+     homepage = "https://arrow.apache.org/datafusion/";
++    changelog = "https://github.com/apache/arrow-datafusion-python/blob/${version}/CHANGELOG.md";
+     license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ cpcloud ];
    };
- 
-   nativeBuildInputs = with rustPlatform; [
