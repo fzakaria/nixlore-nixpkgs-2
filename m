@@ -1,38 +1,149 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] verilog: 11.0 -> 12.0
-Date: Mon, 01 May 2023 20:48:27 +0000
-Message-ID: <229364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] verilog: 11.0 -> 12.0
+Date: Mon, 01 May 2023 20:48:28 +0000
+Message-ID: <229364.patch.e97667163ea4@nixpkgs.nixlore.dev>
+In-Reply-To: <229364@nixpkgs.nixlore.dev>
+References: <229364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229364/commits/e97667163ea4b9e17f2341c08c066ff47ce3722a
 X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+https://github.com/steveicarus/iverilog/releases/tag/v12_0
 
-###### Things done
+Bump `iverilog` to 12.0, fixing two build failures:
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+1. autoconf now picks up on the unwrapped `x86_64-unknown-gnu-gcc` in
+   path that fails at configurePhase to link executables.
+   See: https://github.com/NixOS/nixpkgs/issues/21751
+   fix/hack: define the `{CC,CXX}_FOR_BUILD` variables.
+2. buildPhase generates a `-Werror=format-security` error. Backport
+   the the upstream patch that fixed the warning very shortly after the
+   release was cut.
 
+And in the process,
+
+- use post-install tests from `.github/test.sh` and as a result,
+  remove the now unneeded clone of `ivtest`
+- un-pin the verilog autoconf version
+
+Signed-off-by: Jack Leightcap <jack@leightcap.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229364
-base-commit: ea8e21f9fa6f1bbc19bd38c6e8013760a25a3c80
+ .../science/electronics/verilog/default.nix   | 56 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 30 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/verilog/default.nix b/pkgs/applications/science/electronics/verilog/default.nix
+index 994ecb8c1314..485bc27e801c 100644
+--- a/pkgs/applications/science/electronics/verilog/default.nix
++++ b/pkgs/applications/science/electronics/verilog/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , autoconf
+ , bison
+ , bzip2
+@@ -7,56 +8,57 @@
+ , gperf
+ , ncurses
+ , perl
++, python3
+ , readline
+ , zlib
+ }:
+ 
+-let
+-  # iverilog-test has been merged to the main iverilog main source tree
+-  # in January 2022, so it won't be longer necessary.
+-  # For now let's fetch it from the separate repo, since 11.0 was released in 2020.
+-  iverilog-test = fetchFromGitHub {
+-    owner  = "steveicarus";
+-    repo   = "ivtest";
+-    rev    = "a19e629a1879801ffcc6f2e6256ca435c20570f3";
+-    sha256 = "sha256-3EkmrAXU0/mRxrxp5Hy7C3yWTVK16L+tPqqeEryY/r8=";
+-  };
+-in
+ stdenv.mkDerivation rec {
+   pname   = "iverilog";
+-  version = "11.0";
++  version = "12.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "steveicarus";
+     repo   = pname;
+     rev    = "v${lib.replaceStrings ["."] ["_"] version}";
+-    sha256 = "0nzcyi6l2zv9wxzsv9i963p3igyjds0n55x0ph561mc3pfbc7aqp";
++    hash   = "sha256-J9hedSmC6mFVcoDnXBtaTXigxrSCFa2AhhFd77ueo7I=";
+   };
+ 
+   nativeBuildInputs = [ autoconf bison flex gperf ];
+ 
++  CC_FOR_BUILD="${stdenv.cc}/bin/cc";
++  CXX_FOR_BUILD="${stdenv.cc}/bin/c++";
++
++  patches = [
++    # NOTE(jleightcap): `-Werror=format-security` warning patched shortly after release, backport the upstream fix
++    (fetchpatch {
++      name = "format-security";
++      url = "https://github.com/steveicarus/iverilog/commit/23e51ef7a8e8e4ba42208936e0a6a25901f58c65.patch";
++      hash = "sha256-fMWfBsCl2fuXe+6AR10ytb8QpC84bXlP5RSdrqsWzEk=";
++    })
++  ];
++
+   buildInputs = [ bzip2 ncurses readline zlib ];
+ 
+   preConfigure = "sh autoconf.sh";
+ 
+   enableParallelBuilding = true;
+ 
+-  nativeInstallCheckInputs = [ perl ];
++  doCheck = true;
++  doInstallCheck = true;
+ 
+-  installCheckPhase = ''
+-    # copy tests to allow writing results
+-    export TESTDIR=$(mktemp -d)
+-    cp -r ${iverilog-test}/* $TESTDIR
+-
+-    pushd $TESTDIR
++  nativeInstallCheckInputs = [
++    perl
++    (python3.withPackages (pp: with pp; [
++      docopt
++    ]))
++  ];
+ 
+-    # Run & check tests
+-    PATH=$out/bin:$PATH perl vvp_reg.pl
+-    # Check the tests, will error if unexpected tests fail. Some failures MIGHT be normal.
+-    diff regression_report-devel.txt regression_report.txt
+-    PATH=$out/bin:$PATH perl vpi_reg.pl
+-
+-    popd
++  installCheckPhase = ''
++    runHook preInstallCheck
++    export PATH="$PATH:$out/bin"
++    sh .github/test.sh
++    runHook postInstallCheck
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5a46b6afe7f6..c2a47535da37 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13336,9 +13336,7 @@ with pkgs;
+ 
+   verilator = callPackage ../applications/science/electronics/verilator { };
+ 
+-  verilog = callPackage ../applications/science/electronics/verilog {
+-    autoconf = buildPackages.autoconf269;
+-  };
++  verilog = callPackage ../applications/science/electronics/verilog { };
+ 
+   versus = callPackage ../applications/networking/versus { };
+ 
