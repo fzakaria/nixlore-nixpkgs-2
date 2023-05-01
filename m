@@ -1,42 +1,42 @@
-From: "Alex Wied" <centromere@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tl-expected: 2023-02-15 -> 1.1.0
-Date: Mon, 01 May 2023 23:02:39 +0000
-Message-ID: <229379.patch.91c65c938b91@nixpkgs.nixlore.dev>
-In-Reply-To: <229379@nixpkgs.nixlore.dev>
-References: <229379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] topgrade: 10.3.3 -> 11.0.2
+Date: Mon, 01 May 2023 23:11:38 +0000
+Message-ID: <229380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229379/commits/91c65c938b91c943e92835b0c06a941fc5a46a32
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229380
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tl-expected/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Diff: https://github.com/topgrade-rs/topgrade/compare/v10.3.3...v11.0.2
 
-diff --git a/pkgs/development/libraries/tl-expected/default.nix b/pkgs/development/libraries/tl-expected/default.nix
-index 79af37f58e6f..68550b5ab474 100644
---- a/pkgs/development/libraries/tl-expected/default.nix
-+++ b/pkgs/development/libraries/tl-expected/default.nix
-@@ -1,15 +1,14 @@
- { lib, stdenv, fetchFromGitHub, cmake }:
- 
- stdenv.mkDerivation rec {
--  pname = "tl-expected-unstable";
--  version = "2023-02-15"; # 37 commits ahead of version 1.0.0
-+  pname = "tl-expected";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "TartanLlama";
-     repo = "expected";
--    rev = "9d812f5e3b5bc68023f6e31d29489cdcaacef606";
--    fetchSubmodules = true;
--    hash = "sha256-ZokcGQgHH37nmTMLmxFcun4S1RjXuXb9NfWHet8Fbc4=";
-+    rev = "v${version}";
-+    hash = "sha256-AuRU8VI5l7Th9fJ5jIc/6mPm0Vqbbt6rY8QCCNDOU50=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Changelog: https://github.com/topgrade-rs/topgrade/releases/tag/v11.0.2
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229380
+base-commit: 7b02d168077d6ad6347f7cfc4f7da04b5c42502d
