@@ -1,15 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify, can't override nss
-Date: Mon, 01 May 2023 16:01:18 +0000
-Message-ID: <227449.c1529880546@nixpkgs.nixlore.dev>
-In-Reply-To: <227449@nixpkgs.nixlore.dev>
-References: <227449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/maddy: Add tls option
+Date: Mon, 01 May 2023 16:44:53 +0000
+Message-ID: <227401.rc1181710255@nixpkgs.nixlore.dev>
+In-Reply-To: <227401.patch.616ba4ae5cad@nixpkgs.nixlore.dev>
+References: <227401@nixpkgs.nixlore.dev> <227401.patch.616ba4ae5cad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227449#issuecomment-1529880546
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227401#discussion_r1181710255
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re your actual problem: IMHO the structuring of the package currently isn't very nice anyway, so I'd be open to a PR that improves the situation (i.e. to be able to do `spotify.override { actual spotify override thiings here }`).
+> diff --git a/nixos/modules/services/mail/maddy.nix b/nixos/modules/services/mail/maddy.nix
+> @@ -270,6 +328,20 @@ in {
+> [...]
+> +      assertion = cfg.tls.loader == "file" -> (
+> +        cfg.tls.certificates != null &&
+> +        length cfg.tls.certificates > 0 &&
+> +        all (attrs: attrs ? certPath && attrs ? keyPath) cfg.tls.certificates
+> +      );
+> +      message = ''
+> +        If maddy is configured to use TLS, tls.certificates with attribute
+> +        pairs of certPath and keyPath must be provided.
+
+```suggestion
+        sets with certPath and keyPath must be provided.
+```
