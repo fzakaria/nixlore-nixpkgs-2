@@ -1,66 +1,42 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: prismlauncher
-Date: Mon, 01 May 2023 20:13:57 +0000
-Message-ID: <229358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python310Packages.inquirer: 3.1.2 -> 3.1.3
+Date: Mon, 01 May 2023 20:15:08 +0000
+Message-ID: <229359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229358
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Diff: https://github.com/magmax/python-inquirer/compare/refs/tags/v3.1.2...v3.1.3
 
-Steps to reproduce the behavior:
-1. build `prismlauncher`
+Changelog: https://github.com/magmax/python-inquirer/releases/tag/v3.1.3
 
-### Build log
+###### Description of changes
 
-`nix log /nix/store/amvb4xl7q751jg1dq06vvd2jyyw0z0rl-prismlauncher-6.3.drv`
-https://gist.github.com/anna328p/4679835ad1a0268f646398b0f07f5432
+###### Things done
 
-Notable part:
-```
-CMake Warning (dev) at /nix/store/b6384n9wc85nvsvbx2xn4p18wajy1nyp-tomlplusplus-3.3.0/lib/cmake/tomlplusplus/tomlplusplusConfigVersion.cmake:45 (math):
-  Unexpected character in expression at position 3: ,
-  Unexpected character in expression at position 5: F
-  Unexpected character in expression at position 6: a
-  Unexpected character in expression at position 7: l
-  Unexpected character in expression at position 8: s
-  Unexpected character in expression at position 9: e
-```
-`/nix/store/b6384n9wc85nvsvbx2xn4p18wajy1nyp-tomlplusplus-3.3.0/lib/cmake/tomlplusplus/tomlplusplusConfigVersion.cmake` @ lines 43..48:
-```
-# check that the installed version has the same 32/64bit-ness as the one which is currently searching:
-if(NOT CMAKE_SIZEOF_VOID_P STREQUAL "(8, False)")
-  math(EXPR installedBits "(8, False) * 8")
-  set(PACKAGE_VERSION "${PACKAGE_VERSION} (${installedBits}bit)")
-  set(PACKAGE_VERSION_UNSUITABLE TRUE)
-endif()
-```
-Looks like a cmake incompatibility??
-
-### Additional context
-
-possibly connected to #217732?
-
-### Notify maintainers
-
-@Minion3665 @Scrumplex
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.23, NixOS, 23.05 (Stoat), 23.05.20230409.c5cf211`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.14.1`
- - channels(root): `"home-manager, musnix, nixos-22.05pre341370.4c5906c9489"`
- - channels(anna): `""`
- - nixpkgs: `/nix/store/0xavn7sfcp6awxz7cwh65xmrchza2955-source`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/229358
+GitHub: https://github.com/NixOS/nixpkgs/pull/229359
+base-commit: 1904afd669b5d5d77b60751bfdb391948c513013
