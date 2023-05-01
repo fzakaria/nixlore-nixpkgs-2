@@ -1,38 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] chromium: cross compilation support
-Date: Mon, 01 May 2023 10:05:13 +0000
-Message-ID: <229265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] xdg-utils: mark broken if cross
+Date: Mon, 01 May 2023 10:05:14 +0000
+Message-ID: <229265.patch.84ada07d731f@nixpkgs.nixlore.dev>
+In-Reply-To: <229265@nixpkgs.nixlore.dev>
+References: <229265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229265/commits/84ada07d731fc43c854d38220e59556d4bddb5af
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This commit successfully cross-compiles chromium from `buildPlatform=x86_64-linux` to `hostPlatform=aarch64-linux`.
-
-Other PRs included in this one (can be reviewed/merged independently):
-
-- https://github.com/NixOS/nixpkgs/pull/227707
-- https://github.com/NixOS/nixpkgs/pull/227708
-- https://github.com/NixOS/nixpkgs/pull/227710
-- https://github.com/NixOS/nixpkgs/pull/227719
-- https://github.com/NixOS/nixpkgs/pull/227720
-- https://github.com/NixOS/nixpkgs/pull/227722
-- https://github.com/NixOS/nixpkgs/pull/227723
-- https://github.com/NixOS/nixpkgs/pull/225112
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross from `x86_64-linux`)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229265
-base-commit: 6b7dbf5415069dc39dfb158e9d2aa5b985399472
+ pkgs/tools/X11/xdg-utils/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
+index 49a8269b8d40..35557ce447f1 100644
+--- a/pkgs/tools/X11/xdg-utils/default.nix
++++ b/pkgs/tools/X11/xdg-utils/default.nix
+@@ -83,5 +83,6 @@ stdenv.mkDerivation rec {
+     license = if mimiSupport then licenses.gpl2 else licenses.free;
+     maintainers = [ maintainers.eelco ];
+     platforms = platforms.all;
++    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
+   };
+ }
