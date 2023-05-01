@@ -1,17 +1,19 @@
-From: "zze0s" <zze0s@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: autobrr
-Date: Mon, 01 May 2023 14:26:15 +0000
-Message-ID: <224560.c1529773902@nixpkgs.nixlore.dev>
+Date: Mon, 01 May 2023 18:19:44 +0000
+Message-ID: <224560.c1530040986@nixpkgs.nixlore.dev>
 In-Reply-To: <224560@nixpkgs.nixlore.dev>
 References: <224560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224560#issuecomment-1529773902
-X-GitHub-Login: zze0s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224560#issuecomment-1530040986
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of today we now have a license for the project! https://github.com/autobrr/autobrr/pull/897
+FWIW, packaging the web UI from source is ~basically impossible with our current tooling 😕, unless we embed a lockfile.
 
-We went with GPLv2-or-later so there should be no more blockers on this issue.
+We could do some magic and extract the web UI from the binaries provided by the project (assuming a tool has been created to extract `go:embed`ded files from binaries), or persuade upstream (hi, @zze0s!) to provide a web UI build along with releases.
+
+...or we could just embed a lockfile.
