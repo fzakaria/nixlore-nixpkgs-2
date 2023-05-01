@@ -1,27 +1,27 @@
-From: "cbourjau" <cbourjau@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onnxruntime: 1.13.1 -> 1.15.1 and build on Darwin
-Date: Mon, 01 May 2023 15:57:33 +0000
-Message-ID: <226734.rc1181678167@nixpkgs.nixlore.dev>
-In-Reply-To: <226734.rc1180673875@nixpkgs.nixlore.dev>
-References: <226734@nixpkgs.nixlore.dev> <226734.rc1180673875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] birdwatcher: init at 2.2.4, alice-lg: init at 6.0.0, nixos/birdwatcher: init, nixos/alice-lg: init
+Date: Mon, 01 May 2023 16:16:45 +0000
+Message-ID: <226830.rc1181691296@nixpkgs.nixlore.dev>
+In-Reply-To: <226830.rc1173655694@nixpkgs.nixlore.dev>
+References: <226830@nixpkgs.nixlore.dev> <226830.rc1173655694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226734#discussion_r1181678167
-X-GitHub-Login: cbourjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226830#discussion_r1181691296
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-> @@ -85,17 +153,31 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/services/networking/alice-lg.nix b/nixos/modules/services/networking/alice-lg.nix
+> @@ -0,0 +1,108 @@
 > [...]
-> +    "-DCMAKE_BUILD_TYPE=RELEASE"
-> +    "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
-> +    "-DFETCHCONTENT_QUIET=OFF"
-> +    "-DFETCHCONTENT_SOURCE_DIR_ABSEIL_CPP=${abseil-cpp_202206.src}"
-> +    "-DFETCHCONTENT_SOURCE_DIR_DATE=${howard-hinnant-date}"
-> +    "-DFETCHCONTENT_SOURCE_DIR_EIGEN=${eigen}"
-> +    "-DFETCHCONTENT_SOURCE_DIR_FLATBUFFERS=${flatbuffers}"
-> +    "-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=${gtest}"
+> +      };
+> +      enable = mkEnableOption (lib.mdDoc "Alice Looking Glass");
+> +
+> +      settings = mkOption {
+> +        type = settingsFormat.type;
+> +        default = { };
+> +        description = lib.mdDoc ''
+> +          System-wide configuration for GameMode (/etc/gamemode.ini).
 
-IIRC it builds but some tests segfault.
+Yes, I removed it, it was from the module I initially copied.
