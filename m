@@ -1,128 +1,106 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] crispyDoom: move to games/doom-ports
-Date: Mon, 01 May 2023 19:28:52 +0000
-Message-ID: <229348.patch.679c008483ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] enyo-launcher: move to games/doom-ports
+Date: Mon, 01 May 2023 19:28:53 +0000
+Message-ID: <229348.patch.ab9735e127da@nixpkgs.nixlore.dev>
 In-Reply-To: <229348@nixpkgs.nixlore.dev>
 References: <229348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229348/commits/679c008483ab8cbbca63a3881d8cfa2c22e3643d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229348/commits/ab9735e127da0b9b7a307981084969a812913d38
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/crispy-doom/default.nix            | 36 -------------------
- pkgs/games/doom-ports/crispy-doom/default.nix | 36 +++++++++++++++++++
+ .../doom-ports/enyo-launcher/default.nix      | 25 +++++++++++++++++++
+ pkgs/games/enyo-launcher/default.nix          | 25 -------------------
  pkgs/top-level/all-packages.nix               |  4 +--
- 3 files changed, 38 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/games/crispy-doom/default.nix
- create mode 100644 pkgs/games/doom-ports/crispy-doom/default.nix
+ 3 files changed, 27 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/games/doom-ports/enyo-launcher/default.nix
+ delete mode 100644 pkgs/games/enyo-launcher/default.nix
 
-diff --git a/pkgs/games/crispy-doom/default.nix b/pkgs/games/crispy-doom/default.nix
-deleted file mode 100644
-index a4a0fc08730d..000000000000
---- a/pkgs/games/crispy-doom/default.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{ lib, stdenv, autoreconfHook, pkg-config, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, python3 }:
--
--stdenv.mkDerivation rec {
--  pname = "crispy-doom";
--  version = "6.0";
--
--  src = fetchFromGitHub {
--    owner = "fabiangreffrath";
--    repo = pname;
--    rev = "${pname}-${version}";
--    sha256 = "sha256-s/TAg0Di8Pkdjhk38c8OanmngjLqA8iEPweVRf1qwQI=";
--  };
--
--  postPatch = ''
--    sed -e 's#/games#/bin#g' -i src{,/setup}/Makefile.am
--    for script in $(grep -lr '^#!/usr/bin/env python3$'); do patchShebangs $script; done
--  '';
--
--  nativeBuildInputs = [ autoreconfHook pkg-config python3 ];
--  buildInputs = [ SDL2 SDL2_mixer SDL2_net ];
--  enableParallelBuilding = true;
--
--  strictDeps = true;
--
--  meta = {
--    homepage = "http://fabiangreffrath.github.io/crispy-doom";
--    description = "A limit-removing enhanced-resolution Doom source port based on Chocolate Doom";
--    longDescription = ''
--      Crispy Doom is a limit-removing enhanced-resolution Doom source port based on Chocolate Doom.
--      Its name means that 640x400 looks \"crisp\" and is also a slight reference to its origin.
--    '';
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ neonfuz ];
--  };
--}
-diff --git a/pkgs/games/doom-ports/crispy-doom/default.nix b/pkgs/games/doom-ports/crispy-doom/default.nix
+diff --git a/pkgs/games/doom-ports/enyo-launcher/default.nix b/pkgs/games/doom-ports/enyo-launcher/default.nix
 new file mode 100644
-index 000000000000..a4a0fc08730d
+index 000000000000..170777cf5a35
 --- /dev/null
-+++ b/pkgs/games/doom-ports/crispy-doom/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, stdenv, autoreconfHook, pkg-config, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, python3 }:
++++ b/pkgs/games/doom-ports/enyo-launcher/default.nix
+@@ -0,0 +1,25 @@
++{ mkDerivation, lib, fetchFromGitLab, cmake, qtbase }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "crispy-doom";
-+  version = "6.0";
++mkDerivation rec {
++  pname = "enyo-launcher";
++  version = "2.0.5";
 +
-+  src = fetchFromGitHub {
-+    owner = "fabiangreffrath";
-+    repo = pname;
-+    rev = "${pname}-${version}";
-+    sha256 = "sha256-s/TAg0Di8Pkdjhk38c8OanmngjLqA8iEPweVRf1qwQI=";
++  src = fetchFromGitLab {
++    owner = "sdcofer70";
++    repo = "enyo-launcher";
++    rev = version;
++    sha256 = "sha256-qdVP5QN2t0GK4VBWuFGrnRfgamQDZGRjwaAe6TIK604=";
 +  };
 +
-+  postPatch = ''
-+    sed -e 's#/games#/bin#g' -i src{,/setup}/Makefile.am
-+    for script in $(grep -lr '^#!/usr/bin/env python3$'); do patchShebangs $script; done
-+  '';
++  nativeBuildInputs = [ cmake ];
 +
-+  nativeBuildInputs = [ autoreconfHook pkg-config python3 ];
-+  buildInputs = [ SDL2 SDL2_mixer SDL2_net ];
-+  enableParallelBuilding = true;
-+
-+  strictDeps = true;
++  buildInputs = [ qtbase ];
 +
 +  meta = {
-+    homepage = "http://fabiangreffrath.github.io/crispy-doom";
-+    description = "A limit-removing enhanced-resolution Doom source port based on Chocolate Doom";
-+    longDescription = ''
-+      Crispy Doom is a limit-removing enhanced-resolution Doom source port based on Chocolate Doom.
-+      Its name means that 640x400 looks \"crisp\" and is also a slight reference to its origin.
-+    '';
-+    license = lib.licenses.gpl2Plus;
++    homepage = "https://gitlab.com/sdcofer70/enyo-launcher";
++    description = "Frontend for Doom engines";
++    license = lib.licenses.gpl3Plus;
 +    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ neonfuz ];
++    maintainers = [ lib.maintainers.usrfriendly ];
 +  };
 +}
+diff --git a/pkgs/games/enyo-launcher/default.nix b/pkgs/games/enyo-launcher/default.nix
+deleted file mode 100644
+index 170777cf5a35..000000000000
+--- a/pkgs/games/enyo-launcher/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ mkDerivation, lib, fetchFromGitLab, cmake, qtbase }:
+-
+-mkDerivation rec {
+-  pname = "enyo-launcher";
+-  version = "2.0.5";
+-
+-  src = fetchFromGitLab {
+-    owner = "sdcofer70";
+-    repo = "enyo-launcher";
+-    rev = version;
+-    sha256 = "sha256-qdVP5QN2t0GK4VBWuFGrnRfgamQDZGRjwaAe6TIK604=";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  buildInputs = [ qtbase ];
+-
+-  meta = {
+-    homepage = "https://gitlab.com/sdcofer70/enyo-launcher";
+-    description = "Frontend for Doom engines";
+-    license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.unix;
+-    maintainers = [ lib.maintainers.usrfriendly ];
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d1c0924574f4..949b6953abfb 100644
+index 949b6953abfb..ae1405ebba16 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35749,6 +35749,8 @@ with pkgs;
+@@ -35751,6 +35751,8 @@ with pkgs;
  
-   chocolateDoom = callPackage ../games/doom-ports/chocolate-doom { };
+   crispyDoom = callPackage ../games/doom-ports/crispy-doom { };
  
-+  crispyDoom = callPackage ../games/doom-ports/crispy-doom { };
++  enyo-launcher = libsForQt5.callPackage ../games/doom-ports/enyo-launcher { };
 +
    ### GAMES/LGAMES
  
    barrage = callPackage ../games/lgames/barrage { };
-@@ -35930,8 +35932,6 @@ with pkgs;
+@@ -36037,8 +36039,6 @@ with pkgs;
  
-   clonehero = callPackage ../games/clonehero/fhs-wrapper.nix { };
+   endless-sky = callPackage ../games/endless-sky { };
  
--  crispyDoom = callPackage ../games/crispy-doom { };
+-  enyo-launcher = libsForQt5.callPackage ../games/enyo-launcher { };
 -
-   vintagestory = callPackage ../games/vintagestory { };
+   eternity = callPackage ../games/eternity-engine { };
  
-   ckan = callPackage ../games/ckan { };
+   extremetuxracer = callPackage ../games/extremetuxracer {
