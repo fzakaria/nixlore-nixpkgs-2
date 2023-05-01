@@ -1,164 +1,180 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] odamex: move to games/doom-ports
-Date: Mon, 01 May 2023 19:28:56 +0000
-Message-ID: <229348.patch.46592da8c987@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] prboom-plus: move to games/doom-ports
+Date: Mon, 01 May 2023 19:28:57 +0000
+Message-ID: <229348.patch.e0551d6b8cbe@nixpkgs.nixlore.dev>
 In-Reply-To: <229348@nixpkgs.nixlore.dev>
 References: <229348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229348/commits/46592da8c98765e878f8f64c0aced6ab79138e4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229348/commits/e0551d6b8cbe97ab1a9e744517ea5f150b0834da
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/doom-ports/odamex/default.nix | 54 ++++++++++++++++++++++++
- pkgs/games/odamex/default.nix            | 54 ------------------------
- pkgs/top-level/all-packages.nix          |  4 +-
- 3 files changed, 56 insertions(+), 56 deletions(-)
- create mode 100644 pkgs/games/doom-ports/odamex/default.nix
- delete mode 100644 pkgs/games/odamex/default.nix
+ pkgs/games/doom-ports/prboom-plus/default.nix | 62 +++++++++++++++++++
+ pkgs/games/prboom-plus/default.nix            | 62 -------------------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 64 insertions(+), 64 deletions(-)
+ create mode 100644 pkgs/games/doom-ports/prboom-plus/default.nix
+ delete mode 100644 pkgs/games/prboom-plus/default.nix
 
-diff --git a/pkgs/games/doom-ports/odamex/default.nix b/pkgs/games/doom-ports/odamex/default.nix
+diff --git a/pkgs/games/doom-ports/prboom-plus/default.nix b/pkgs/games/doom-ports/prboom-plus/default.nix
 new file mode 100644
-index 000000000000..5fc1b57be5dc
+index 000000000000..a249a4585bd8
 --- /dev/null
-+++ b/pkgs/games/doom-ports/odamex/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/games/doom-ports/prboom-plus/default.nix
+@@ -0,0 +1,62 @@
 +{ lib
 +, stdenv
-+, fetchurl
++, fetchFromGitHub
 +, cmake
-+, pkg-config
-+, makeWrapper
-+, SDL
-+, SDL_mixer
-+, SDL_net
-+, wxGTK32
++, SDL2
++, SDL2_mixer
++, SDL2_image
++, SDL2_net
++, fluidsynth
++, soundfont-fluid
++, portmidi
++, dumb
++, libvorbis
++, libmad
++, pcre
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "odamex";
-+  version = "0.9.5";
++  pname = "prboom-plus";
++  version = "2.6.2";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/${pname}/${pname}-src-${version}.tar.bz2";
-+    sha256 = "sha256-WBqO5fWzemw1kYlY192v0nnZkbIEVuWmjWYMy+1ODPQ=";
++  src = fetchFromGitHub {
++    owner = "coelckers";
++    repo = "prboom-plus";
++    rev = "v${version}";
++    sha256 = "iK70PMRLJiZHcK1jCQ2s88LgEMbcfG2pXjwCDVG7zUM=";
 +  };
++
++  sourceRoot = "source/prboom2";
 +
 +  nativeBuildInputs = [
 +    cmake
-+    pkg-config
-+    makeWrapper
 +  ];
 +
 +  buildInputs = [
-+    SDL
-+    SDL_mixer
-+    SDL_net
-+    wxGTK32
++    SDL2
++    SDL2_mixer
++    SDL2_image
++    SDL2_net
++    fluidsynth
++    portmidi
++    dumb
++    libvorbis
++    libmad
++    pcre
 +  ];
 +
-+  installPhase = ''
-+    runHook preInstall
-+  '' + (if stdenv.isDarwin then ''
-+    mkdir -p $out/{Applications,bin}
-+    mv odalaunch/odalaunch.app $out/Applications
-+    makeWrapper $out/{Applications/odalaunch.app/Contents/MacOS,bin}/odalaunch
-+  '' else ''
-+    make install
-+  '') + ''
-+    runHook postInstall
++  # Fixes impure path to soundfont
++  prePatch = ''
++    substituteInPlace src/m_misc.c --replace \
++      "/usr/share/sounds/sf3/default-GM.sf3" \
++      "${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2"
 +  '';
 +
-+  meta = {
-+    homepage = "http://odamex.net/";
-+    description = "A client/server port for playing old-school Doom online";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ MP2E ];
++  meta = with lib; {
++    homepage = "https://github.com/coelckers/prboom-plus";
++    description = "An advanced, Vanilla-compatible Doom engine based on PrBoom";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.ashley ];
 +  };
 +}
-diff --git a/pkgs/games/odamex/default.nix b/pkgs/games/odamex/default.nix
+diff --git a/pkgs/games/prboom-plus/default.nix b/pkgs/games/prboom-plus/default.nix
 deleted file mode 100644
-index 5fc1b57be5dc..000000000000
---- a/pkgs/games/odamex/default.nix
+index a249a4585bd8..000000000000
+--- a/pkgs/games/prboom-plus/default.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
+@@ -1,62 +0,0 @@
 -{ lib
 -, stdenv
--, fetchurl
+-, fetchFromGitHub
 -, cmake
--, pkg-config
--, makeWrapper
--, SDL
--, SDL_mixer
--, SDL_net
--, wxGTK32
+-, SDL2
+-, SDL2_mixer
+-, SDL2_image
+-, SDL2_net
+-, fluidsynth
+-, soundfont-fluid
+-, portmidi
+-, dumb
+-, libvorbis
+-, libmad
+-, pcre
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "odamex";
--  version = "0.9.5";
+-  pname = "prboom-plus";
+-  version = "2.6.2";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/${pname}/${pname}-src-${version}.tar.bz2";
--    sha256 = "sha256-WBqO5fWzemw1kYlY192v0nnZkbIEVuWmjWYMy+1ODPQ=";
+-  src = fetchFromGitHub {
+-    owner = "coelckers";
+-    repo = "prboom-plus";
+-    rev = "v${version}";
+-    sha256 = "iK70PMRLJiZHcK1jCQ2s88LgEMbcfG2pXjwCDVG7zUM=";
 -  };
+-
+-  sourceRoot = "source/prboom2";
 -
 -  nativeBuildInputs = [
 -    cmake
--    pkg-config
--    makeWrapper
 -  ];
 -
 -  buildInputs = [
--    SDL
--    SDL_mixer
--    SDL_net
--    wxGTK32
+-    SDL2
+-    SDL2_mixer
+-    SDL2_image
+-    SDL2_net
+-    fluidsynth
+-    portmidi
+-    dumb
+-    libvorbis
+-    libmad
+-    pcre
 -  ];
 -
--  installPhase = ''
--    runHook preInstall
--  '' + (if stdenv.isDarwin then ''
--    mkdir -p $out/{Applications,bin}
--    mv odalaunch/odalaunch.app $out/Applications
--    makeWrapper $out/{Applications/odalaunch.app/Contents/MacOS,bin}/odalaunch
--  '' else ''
--    make install
--  '') + ''
--    runHook postInstall
+-  # Fixes impure path to soundfont
+-  prePatch = ''
+-    substituteInPlace src/m_misc.c --replace \
+-      "/usr/share/sounds/sf3/default-GM.sf3" \
+-      "${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2"
 -  '';
 -
--  meta = {
--    homepage = "http://odamex.net/";
--    description = "A client/server port for playing old-school Doom online";
--    license = lib.licenses.gpl2Only;
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ MP2E ];
+-  meta = with lib; {
+-    homepage = "https://github.com/coelckers/prboom-plus";
+-    description = "An advanced, Vanilla-compatible Doom engine based on PrBoom";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.ashley ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ec3531f8adf6..f9083851802d 100644
+index f9083851802d..180b06a7efab 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35757,6 +35757,8 @@ with pkgs;
+@@ -35759,6 +35759,8 @@ with pkgs;
  
-   gzdoom = callPackage ../games/doom-ports/gzdoom { };
+   odamex = callPackage ../games/doom-ports/odamex { };
  
-+  odamex = callPackage ../games/doom-ports/odamex { };
++  prboom-plus = callPackage ../games/doom-ports/prboom-plus { };
 +
    ### GAMES/LGAMES
  
    barrage = callPackage ../games/lgames/barrage { };
-@@ -36395,8 +36397,6 @@ with pkgs;
+@@ -36507,8 +36509,6 @@ with pkgs;
  
-   nxengine-evo = callPackage ../games/nxengine-evo { };
+   powermanga = callPackage ../games/powermanga { };
  
--  odamex = callPackage ../games/odamex { };
+-  prboom-plus = callPackage ../games/prboom-plus { };
 -
-   oilrush = callPackage ../games/oilrush { };
+   pysolfc = python3Packages.callPackage ../games/pysolfc { };
  
-   onscripter-en = callPackage ../games/onscripter-en { };
+   qq = callPackage ../applications/networking/instant-messengers/qq { };
