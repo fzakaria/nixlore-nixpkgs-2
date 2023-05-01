@@ -1,15 +1,15 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: applied rfc42 and added some additional options
-Date: Sun, 30 Apr 2023 20:32:51 +0000
-Message-ID: <226088.c1529133166@nixpkgs.nixlore.dev>
-In-Reply-To: <226088@nixpkgs.nixlore.dev>
-References: <226088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: only disable aligned_alloc for darwin build/host/target platforms
+Date: Mon, 01 May 2023 08:02:18 +0000
+Message-ID: <226290.c1529460052@nixpkgs.nixlore.dev>
+In-Reply-To: <226290@nixpkgs.nixlore.dev>
+References: <226290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226088#issuecomment-1529133166
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226290#issuecomment-1529460052
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to https://github.com/NixOS/nixpkgs/issues/144575, too
+Well, perhaps we could say that `gcc` isn't a critical package on darwin (as clang is the default `stdenv.cc`), but _any_ breaking changes have cutoff today (except desktop environment stuff).
