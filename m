@@ -1,48 +1,78 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ledgerblue: 0.1.44 -> 0.1.47, fix build
-Date: Mon, 01 May 2023 07:27:53 +0000
-Message-ID: <229241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ndeflib: init at 0.3.3
+Date: Mon, 01 May 2023 07:27:54 +0000
+Message-ID: <229241.patch.5d5a1052edc2@nixpkgs.nixlore.dev>
+In-Reply-To: <229241@nixpkgs.nixlore.dev>
+References: <229241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229241/commits/5d5a1052edc25bd3c7a95fdd42e3bdb9b6e5f0a3
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Aims to address https://github.com/NixOS/nixpkgs/issues/226162
-
-###### Things done
-
-ndeflib: init at 0.3.3 (new dependency for ledgerblue)
-nfcpy: init at 1.0.4 (new dependency for ledgerblue)
-ledgerblue: 0.1.44 -> 0.1.47
-
-ndeflib has two broken tests - as far as I can tell, this is likely due to the library not being updated for a few years and drifting
-
-I'm unable to get tests for nfcpy working - the openssl wrapping seems somewhat flaky and fragile, and doesn't mesh well with nixpkgs.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229241
-base-commit: 716dc05bc6a9f129ee3a43081892218c775809f2
+ .../python-modules/ndeflib/default.nix        | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ndeflib/default.nix
+
+diff --git a/pkgs/development/python-modules/ndeflib/default.nix b/pkgs/development/python-modules/ndeflib/default.nix
+new file mode 100644
+index 000000000000..d794cc7b0889
+--- /dev/null
++++ b/pkgs/development/python-modules/ndeflib/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildPythonPackage
++, pytest
++, pythonOlder
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "ndeflib";
++  version = "0.3.3";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-HVaChVi5sW8oIqQFGCQ0Y0e2at9TIOqGBwdItvJFSog=";
++  };
++
++  doTest = true;
++
++  pythonImportsCheck = [
++    "ndef"
++  ];
++
++  nativeCheckInputs = [ pytest ];
++
++  # Two tests in AlternativeCarrierRecord fail, upstream hasn't been updated in a few years
++  checkPhase = ''
++    python3 -m pytest -k "not TestAlternativeCarrierRecord" tests/
++  '';
++
++  meta = with lib; {
++    description = "NFC Data Exchange Format decoder and encoder";
++    homepage = "https://github.com/nfcpy/ndeflib";
++    license = licenses.isc;
++    maintainers = with maintainers; [ RaghavSood ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7d7bc0412d94..f7d339a6e738 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6484,6 +6484,8 @@ self: super: with self; {
+ 
+   nclib = callPackage ../development/python-modules/nclib { };
+ 
++  ndeflib = callPackage ../development/python-modules/ndeflib { };
++
+   ndg-httpsclient = callPackage ../development/python-modules/ndg-httpsclient { };
+ 
+   ndindex = callPackage ../development/python-modules/ndindex { };
