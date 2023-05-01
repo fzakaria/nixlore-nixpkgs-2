@@ -1,25 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ppp: 2.4.9 -> 2.5.0
-Date: Mon, 01 May 2023 15:39:26 +0000
-Message-ID: <217132.c1529847124@nixpkgs.nixlore.dev>
+Date: Mon, 01 May 2023 16:01:07 +0000
+Message-ID: <217132.c1529879898@nixpkgs.nixlore.dev>
 In-Reply-To: <217132@nixpkgs.nixlore.dev>
 References: <217132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217132#issuecomment-1529847124
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217132#issuecomment-1529879898
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `networkmanager-fortisslvpn` patch applies but apparently doesn't suffice to fix the build.
-```
-  CC       src/nm_fortisslvpn_service-nm-fortisslvpn-service.o
-src/nm-fortisslvpn-service.c:43:10: fatal error: nm-fortisslvpn-pppd-status.h: No such file or directory
-   43 | #include "nm-fortisslvpn-pppd-status.h"
-```
-EDIT: this was a `fetchpatch` bug (not fixed by `fetchpatch2`), but after avoiding that it's still not that easy:
-```
-       > src/nm-fortisslvpn-pppd-plugin.c:441:35: error: missing binary operator before token "("
-       >   441 | #if WITH_PPP_VERSION < PPP_VERSION(2,5,0)
-```
+@vcunat my bad, sstp looks to have also fixed this across two separate MRs, probably needs this first too. https://gitlab.gnome.org/GNOME/network-manager-sstp/-/commit/da96f8ed5bf34c4949fdde58ca5e00cbf879b509
+
+Considering both seem to get scarce releases, in my opinion it'd also be ok to update them to `unstable-$date` to simplify things. I'll take a look at doing that in a few days if no one gets there first, I just don't have the time tonight.
