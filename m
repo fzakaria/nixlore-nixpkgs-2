@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.kirigami-addons: 0.7.2 -> 0.8.0
-Date: Mon, 01 May 2023 11:02:07 +0000
-Message-ID: <228833.closed.1682938927@nixpkgs.nixlore.dev>
-In-Reply-To: <228833@nixpkgs.nixlore.dev>
-References: <228833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuzu: update, switch to qt6, clean up, etc
+Date: Mon, 01 May 2023 11:15:44 +0000
+Message-ID: <228872.c1529597197@nixpkgs.nixlore.dev>
+In-Reply-To: <228872@nixpkgs.nixlore.dev>
+References: <228872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228833
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228872#issuecomment-1529597197
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+staging-next merged, this should be a lot easier to test now.
