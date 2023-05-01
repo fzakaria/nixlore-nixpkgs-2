@@ -1,37 +1,45 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] glslang: 1.3.243.0 -> 12.1.0
-Date: Mon, 01 May 2023 11:53:31 +0000
-Message-ID: <229274.patch.955c459af525@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] spirv-tools: 1.3.243.0 -> 2023.2, remove spirv-headers version check
+Date: Mon, 01 May 2023 11:53:32 +0000
+Message-ID: <229274.patch.2c8f7f3911ed@nixpkgs.nixlore.dev>
 In-Reply-To: <229274@nixpkgs.nixlore.dev>
 References: <229274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229274/commits/955c459af5251f32d2ea91fb1411c644669bb486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229274/commits/2c8f7f3911ed36fa565b343ab54ade8a2a23825d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream versioning isn't consistent in the first place.
 ---
- pkgs/development/compilers/glslang/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/spirv-tools/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
-index 8eb10fe84397..c3ed81a839af 100644
---- a/pkgs/development/compilers/glslang/default.nix
-+++ b/pkgs/development/compilers/glslang/default.nix
-@@ -10,12 +10,12 @@
- }:
+diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
+index 5ffda91a460e..c9061da1c180 100644
+--- a/pkgs/development/tools/spirv-tools/default.nix
++++ b/pkgs/development/tools/spirv-tools/default.nix
+@@ -2,12 +2,12 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "glslang";
+   pname = "spirv-tools";
 -  version = "1.3.243.0";
-+  version = "12.1.0";
++  version = "2023.2";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "glslang";
+     repo = "SPIRV-Tools";
 -    rev = "sdk-${version}";
-+    rev = version;
-     hash = "sha256-U45/7G02o82EP4zh7i2Go0VCnsO1B7vxDwIokjyo5Rk=";
++    rev = "v${version}";
+     hash = "sha256-l44Ru0WjROQEDNU/2YQJGti1uDZP9osRdfsXus5EGX0=";
    };
  
+@@ -41,6 +41,5 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
+     platforms = platforms.unix;
+     maintainers = [ maintainers.ralith ];
+-    broken = (version != spirv-headers.version);
+   };
+ }
