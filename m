@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: postgresql_14 (Darwin)
-Date: Sun, 30 Apr 2023 10:40:53 +0000
-Message-ID: <226019.closed.1682851253@nixpkgs.nixlore.dev>
-In-Reply-To: <226019@nixpkgs.nixlore.dev>
-References: <226019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] furtherance: 1.6.0 -> 1.7.0
+Date: Mon, 01 May 2023 01:29:20 +0000
+Message-ID: <225656.closed.1682904560@nixpkgs.nixlore.dev>
+In-Reply-To: <225656@nixpkgs.nixlore.dev>
+References: <225656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226019
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225656
+X-GitHub-Login: CaptainJawZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
