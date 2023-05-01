@@ -1,45 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.inquirer: 3.1.2 -> 3.1.3
-Date: Mon, 01 May 2023 21:51:54 +0000
-Message-ID: <229359.c1530363932@nixpkgs.nixlore.dev>
-In-Reply-To: <229359@nixpkgs.nixlore.dev>
-References: <229359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cxx-rs: 1.0.86 -> 1.0.94
+Date: Mon, 01 May 2023 21:58:47 +0000
+Message-ID: <229371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229359#issuecomment-1530363932
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229371
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  2 packages failed to build:
+[Release notes](https://github.com/dtolnay/cxx/releases/tag/1.0.94).
 
-- python311Packages.strawberry-graphql
-- python311Packages.strawberry-graphql.dist
+###### Things done
 
-  22 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python310Packages.chalice
-- python310Packages.chalice.dist
-- python310Packages.inquirer
-- python310Packages.inquirer.dist
-- python310Packages.pytest-emoji
-- python310Packages.pytest-emoji.dist
-- python310Packages.strawberry-graphql
-- python310Packages.strawberry-graphql.dist
-- python310Packages.toggl-cli
-- python310Packages.toggl-cli.dist
-- translatepy (python310Packages.translatepy)
-- translatepy.dist (python310Packages.translatepy.dist)
-- python311Packages.chalice
-- python311Packages.chalice.dist
-- python311Packages.inquirer
-- python311Packages.inquirer.dist
-- python311Packages.pytest-emoji
-- python311Packages.pytest-emoji.dist
-- python311Packages.toggl-cli
-- python311Packages.toggl-cli.dist
-- python311Packages.translatepy
-- python311Packages.translatepy.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229371
+base-commit: ea8e21f9fa6f1bbc19bd38c6e8013760a25a3c80
