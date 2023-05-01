@@ -1,42 +1,42 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libosmo-netif: init at 1.3.0
-Date: Mon, 01 May 2023 21:38:27 +0000
-Message-ID: <229369.patch.44de9e2412a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libosmo-sccp: init at 1.7.0
+Date: Mon, 01 May 2023 21:38:28 +0000
+Message-ID: <229369.patch.4fa350d50690@nixpkgs.nixlore.dev>
 In-Reply-To: <229369@nixpkgs.nixlore.dev>
 References: <229369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229369/commits/44de9e2412a68815754a4d8598f48ae60f815437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229369/commits/4fa350d506908f8add9c8c55e808cfdb3915649f
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libosmo-netif/default.nix       | 37 +++++++++++++++++++
+ .../libraries/libosmo-sccp/default.nix        | 38 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/libraries/libosmo-netif/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/libraries/libosmo-sccp/default.nix
 
-diff --git a/pkgs/development/libraries/libosmo-netif/default.nix b/pkgs/development/libraries/libosmo-netif/default.nix
+diff --git a/pkgs/development/libraries/libosmo-sccp/default.nix b/pkgs/development/libraries/libosmo-sccp/default.nix
 new file mode 100644
-index 000000000000..8b1fd40d8dad
+index 000000000000..0c3878101066
 --- /dev/null
-+++ b/pkgs/development/libraries/libosmo-netif/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/libraries/libosmo-sccp/default.nix
+@@ -0,0 +1,38 @@
 +{ lib, stdenv, fetchgit, autoreconfHook, pkg-config
-+, libosmocore, lksctp-tools
++, libosmocore, libosmo-netif, lksctp-tools
 +}:
 +
 +
 +stdenv.mkDerivation rec {
-+  pname = "libosmo-netif";
-+  version = "1.3.0";
++  pname = "libosmo-sccp";
++  version = "1.7.0";
 +
 +  src = fetchgit {
-+    url = "https://gitea.osmocom.org/osmocom/libosmo-netif";
++    url = "https://gitea.osmocom.org/osmocom/libosmo-sccp";
 +    rev = version;
-+    sha256 = "sha256-PhGi/6JVO8tXxzfGwEKUB/GdrgCJkqROo26TPU+O9Sg=";
++    sha256 = "sha256-ScJZke9iNmFc9XXqtRjb24ZzKfa5EYws5PDNhcZFb7U=";
 +  };
 +
 +  postPatch = ''
@@ -50,26 +50,27 @@ index 000000000000..8b1fd40d8dad
 +
 +  buildInputs = [
 +    libosmocore
++    libosmo-netif
 +    lksctp-tools
 +  ];
 +
 +  meta = with lib; {
-+    description = "Higher-layer GSM cellular communications protocol implementation";
-+    homepage = "https://gitea.osmocom.org/osmocom/libosmo-netif";
++    description = "Implementation of telecom signaling protocols and OsmoSTP";
++    homepage = "https://osmocom.org/projects/osmo-stp/wiki";
 +    maintainers = [ maintainers.markuskowa ];
 +    platforms = platforms.linux;
 +    license = licenses.agpl3Only;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9a9ef83745a0..94a543aeb965 100644
+index 94a543aeb965..889891e8c210 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22107,6 +22107,8 @@ with pkgs;
+@@ -22109,6 +22109,8 @@ with pkgs;
  
-   libosmo-abis = callPackage ../development/libraries/libosmo-abis { };
+   libosmo-netif = callPackage ../development/libraries/libosmo-netif { };
  
-+  libosmo-netif = callPackage ../development/libraries/libosmo-netif { };
++  libosmo-sccp = callPackage ../development/libraries/libosmo-sccp { };
 +
    libosmscout = libsForQt5.callPackage ../development/libraries/libosmscout { };
  
