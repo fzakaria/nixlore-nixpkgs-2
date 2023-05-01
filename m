@@ -1,27 +1,27 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/kavita: init
-Date: Mon, 01 May 2023 18:56:42 +0000
-Message-ID: <228002.rc1181802896@nixpkgs.nixlore.dev>
-In-Reply-To: <228002.rc1181562972@nixpkgs.nixlore.dev>
-References: <228002@nixpkgs.nixlore.dev> <228002.rc1181562972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arduino-cli: 0.31.0 -> 0.32.2, enable (most) unittests
+Date: Mon, 01 May 2023 19:26:30 +0000
+Message-ID: <227880.rc1181823504@nixpkgs.nixlore.dev>
+In-Reply-To: <227880.patch.51507a3f280d@nixpkgs.nixlore.dev>
+References: <227880@nixpkgs.nixlore.dev> <227880.patch.51507a3f280d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228002#discussion_r1181802896
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227880#discussion_r1181823504
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/kavita/default.nix b/pkgs/servers/web-apps/kavita/default.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/development/embedded/arduino/arduino-cli/default.nix b/pkgs/development/embedded/arduino/arduino-cli/default.nix
+> @@ -1,27 +1,49 @@
 > [...]
-> +    npmBuildScript = "prod";
-> +    npmFlags = [ "--legacy-peer-deps" ];
-> +    npmRebuildFlags = [ "--ignore-scripts" ]; # Prevent playwright from trying to install browsers
-> +    npmDepsHash = "sha256-w0CuTPyCQyAxULvqd6+GiZaPlO8fh4xLmbEnGA47pL8=";
-> +  };
+> +        "TestPlatformSearchSorting"
+> +      ];
+> +    in ''
+> +      substituteInPlace Taskfile.yml \
+> +        --replace "go test" "go test -p $NIX_BUILD_CORES -skip '(${lib.concatStringsSep "|" skipTests})'"
+> +    '';
 > +
-> +  postPatch = ''
-> +    sed -i "s:@WEB_ROOT@:$out/lib/kavita-frontend:" API/Controllers/FallbackController.cs API/Startup.cs
+> +    checkPhase = ''
 
-The solution I came up with is using mkDerivation with `backend` and `frontend` as attrs, let me know what you think. The nice thing is that now overriding `src` now propagates to both derivations (previously, overriding `src` didn't affect the frontend).
+Please add `runHook preCheck` and `postCheck`.
