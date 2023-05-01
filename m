@@ -1,18 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: luarocks test -- packaging issue
-Date: Mon, 01 May 2023 13:44:14 +0000
-Message-ID: <229291.c1529722873@nixpkgs.nixlore.dev>
-In-Reply-To: <229291@nixpkgs.nixlore.dev>
-References: <229291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmware-horizon-client: s/buildFHSEnvChroot/buildFHSEnv/
+Date: Mon, 01 May 2023 13:47:32 +0000
+Message-ID: <229294.c1529726016@nixpkgs.nixlore.dev>
+In-Reply-To: <229294@nixpkgs.nixlore.dev>
+References: <229294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229291#issuecomment-1529722873
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229294#issuecomment-1529726016
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-luarocks test --local RT_DIR=/nix/store/0z5kcds7b6qmm373s3b5w9ykvqbgw87i-glibc-2.37-8
-```
-works.
+This change just re-introduces https://github.com/NixOS/nixpkgs/issues/227262
