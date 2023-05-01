@@ -1,61 +1,38 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] chromium: late-bind xdg-utils if broken
-Date: Mon, 01 May 2023 10:05:15 +0000
-Message-ID: <229265.patch.758bf4cb8a7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] chromium: take llvmPackages from pkgsBuildTarget
+Date: Mon, 01 May 2023 10:05:16 +0000
+Message-ID: <229265.patch.c25897c1f327@nixpkgs.nixlore.dev>
 In-Reply-To: <229265@nixpkgs.nixlore.dev>
 References: <229265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229265/commits/758bf4cb8a7cf53eb0695e7bc28fc7f8820b2489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229265/commits/c25897c1f327ebba6f73ef7ed6b9b6c93a2f3101
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xdg-utils does not cross-compile.  Let's late-bind (using the
-runtime $PATH) in this scenario so a native-built xdg-utils can be
-used instead.
+`llvmPackages.clang` is used in the `gnFlags` attrset, so we need to
+indicate explicitly which "on" platform (the build) and which "for"
+platform (the host) we want.  This commit does that.
 ---
- pkgs/applications/networking/browsers/chromium/common.nix  | 6 +++++-
- pkgs/applications/networking/browsers/chromium/default.nix | 2 ++
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/chromium/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 36e25939962a..4cd7eb485bcb 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -139,7 +139,10 @@ let
-       bzip2 flac speex opusWithCustomModes
-       libevent expat libjpeg snappy
-       libcap
--      xdg-utils minizip libwebp
-+    ] ++ lib.optionals (!xdg-utils.meta.broken) [
-+      xdg-utils
-+    ] ++ [
-+      minizip libwebp
-       libusb1 re2
-       ffmpeg libxslt libxml2
-       nasm
-@@ -225,6 +228,7 @@ let
-           '/usr/share/locale/' \
-           '${glibc}/share/locale/'
- 
-+    '' + lib.optionalString (!xdg-utils.meta.broken) ''
-       sed -i -e 's@"\(#!\)\?.*xdg-@"\1${xdg-utils}/bin/xdg-@' \
-         chrome/browser/shell_integration_linux.cc
- 
 diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 3b4826930ec0..5e65f7f817c2 100644
+index 5e65f7f817c2..cb77883601cd 100644
 --- a/pkgs/applications/networking/browsers/chromium/default.nix
 +++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -213,8 +213,10 @@ in stdenv.mkDerivation {
+@@ -16,10 +16,11 @@
+ , cupsSupport ? true
+ , pulseSupport ? config.pulseaudio or stdenv.isLinux
+ , commandLineArgs ? ""
++, pkgsBuildTarget
+ }:
  
-     export XDG_DATA_DIRS=$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH\''${XDG_DATA_DIRS:+:}\$XDG_DATA_DIRS
+ let
+-  llvmPackages = llvmPackages_16;
++  llvmPackages = pkgsBuildTarget.llvmPackages_16;
+   stdenv = llvmPackages.stdenv;
  
-+  '' + lib.optionalString (!xdg-utils.meta.broken) ''
-     # Mainly for xdg-open but also other xdg-* tools (this is only a fallback; \$PATH is suffixed so that other implementations can be used):
-     export PATH="\$PATH\''${PATH:+:}${xdg-utils}/bin"
-+  '' + ''
- 
-     .
-     w
+   upstream-info = (lib.importJSON ./upstream-info.json).${channel};
