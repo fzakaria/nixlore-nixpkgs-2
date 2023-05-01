@@ -1,84 +1,153 @@
 From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] gogdl: 0.4 -> 0.7.1
-Date: Mon, 01 May 2023 20:03:35 +0000
-Message-ID: <229355.patch.d8816fb9493e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] heroic: Rewrite using mkDerivation+fetchYarnDeps
+Date: Mon, 01 May 2023 20:03:36 +0000
+Message-ID: <229355.patch.a166a7294c03@nixpkgs.nixlore.dev>
 In-Reply-To: <229355@nixpkgs.nixlore.dev>
 References: <229355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229355/commits/d8816fb9493eba6bd8d6021cefd7a331de319c97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229355/commits/a166a7294c0306bb02ac0800adb2d247a08690e5
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/gogdl/default.nix | 38 +++++++++++++++++++++++++++++-------
- 1 file changed, 31 insertions(+), 7 deletions(-)
+Use stdenv.mkDerivation with fetchYarnDeps instead of mkYarnPackage
+to make the build process cleaner, and to not require vendoring any
+upstream source file.
 
-diff --git a/pkgs/games/gogdl/default.nix b/pkgs/games/gogdl/default.nix
-index 24a9667e6799..25b30a00a2e2 100644
---- a/pkgs/games/gogdl/default.nix
-+++ b/pkgs/games/gogdl/default.nix
-@@ -1,22 +1,23 @@
+Also build for all upstream-supported platforms.
+---
+ pkgs/games/heroic/default.nix | 81 ++++++++++++++++++++++++-----------
+ 1 file changed, 56 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
+index e31027b20581..8e668be5aa0b 100644
+--- a/pkgs/games/heroic/default.nix
++++ b/pkgs/games/heroic/default.nix
+@@ -1,14 +1,20 @@
  { lib
--, gitUpdater
-+, writeScript
- , buildPythonApplication
+-, mkYarnPackage
++, stdenv
  , fetchFromGitHub
- , pythonOlder
- , setuptools
- , requests
-+, cacert
++, fetchYarnDeps
+ , gitUpdater
++, yarn
++, fixup_yarn_lock
++, nodejs
++, python3
+ , makeWrapper
+ , electron
+ , gogdl
+ , legendary-gl
  }:
  
- buildPythonApplication rec {
-   pname = "gogdl";
--  version = "0.4";
-+  version = "0.7.1";
-   format = "pyproject";
+-mkYarnPackage rec {
++let appName = "heroic";
++in stdenv.mkDerivation rec {
+   pname = "heroic-unwrapped";
+   version = "2.7.1";
  
-   src = fetchFromGitHub {
-     owner = "Heroic-Games-Launcher";
-     repo = "heroic-gogdl";
--    rev = "refs/tags/v${version}";
--    sha256 = "sha256-4hWuGd0Alzd/ZqtN4zG2aid6C9lnT3Ihrrsjfg9PEYA=";
-+    rev = "8bfb965090153c946c616bb0f82e3dc432e0d0e1";
-+    sha256 = "sha256-ZdPyJk4WPVBtKMTf/AHNpG8QTV2qmpD1DT1D3gK5g2I=";
+@@ -19,46 +25,71 @@ mkYarnPackage rec {
+     sha256 = "sha256-l2eVLn1N+1nGxr8Oa2ecQgBmO0w/VJ8AY06GYQ0HiiI=";
    };
  
-   disabled = pythonOlder "3.8";
-@@ -35,7 +36,30 @@ buildPythonApplication rec {
-     maintainers = with maintainers; [ aidalgol ];
-   };
+-  packageJSON = ./package.json;
+-  yarnLock = ./yarn.lock;
+-  yarnNix = ./yarn.nix;
++  offlineCache = fetchYarnDeps {
++    yarnLock = "${src}/yarn.lock";
++    sha256 = "sha256-R0lZrVfUH8NucuwarcE47jQ8ex5FY2hK6jJJ2TIRSWY=";
++  };
  
--  passthru.updateScript = gitUpdater {
--    rev-prefix = "v";
--  };
-+  # Upstream no longer create git tags when bumping the version, so we have to
-+  # extract it from the source code on the main branch.
-+  passthru.updateScript = writeScript "gogdl-update-script" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p curl gnused jq common-updater-scripts
-+    set -eou pipefail;
+   nativeBuildInputs = [
++    yarn
++    fixup_yarn_lock
++    nodejs
++    python3
+     makeWrapper
+   ];
+ 
+-  DISABLE_ESLINT_PLUGIN = "true";
++  configurePhase = ''
++    runHook preConfigure
+ 
+-  postBuild = let
+-    yarnCmd = "yarn --offline --frozen-lockfile --ignore-engines --ignore-scripts --lockfile ${yarnLock}";
+-  in ''
+-    rm deps/heroic/node_modules
+-    ln -s ../../node_modules deps/heroic/
+-    ${yarnCmd} vite build
++    export HOME=$(mktemp -d)
++    yarn config --offline set yarn-offline-mirror $offlineCache
++    fixup_yarn_lock yarn.lock
++    yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
++    patchShebangs node_modules/
 +
-+    owner=Heroic-Games-Launcher
-+    repo=heroic-gogdl
-+    path='gogdl/__init__.py'
++    runHook postConfigure
+   '';
+ 
+-  # Disable bundling into a tar archive.
+-  doDist = false;
++  buildPhase = ''
++    runHook preBuild
 +
-+    version=$(
-+      curl --cacert "${cacert}/etc/ssl/certs/ca-bundle.crt" \
-+      https://raw.githubusercontent.com/$owner/$repo/main/$path |
-+      sed -n 's/^\s*version\s*=\s*"\([0-9]\.[0-9]\.[0-9]\)"\s*$/\1/p')
++    yarn --offline vite build
 +
-+    commit=$(curl --cacert "${cacert}/etc/ssl/certs/ca-bundle.crt" \
-+      https://api.github.com/repos/$owner/$repo/commits?path=$path |
-+      jq -r '.[0].sha')
++    # Remove dev dependencies.
++    yarn install --production --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
 +
-+    update-source-version \
-+      ${pname} \
-+      "$version" \
-+      --file=./pkgs/games/gogdl/default.nix \
-+      --rev=$commit
++    runHook postBuild
 +  '';
+ 
+   # --disable-gpu-compositing is to work around upstream bug
+   # https://github.com/electron/electron/issues/32317
+-  postInstall = let
+-    deps = "$out/libexec/heroic/deps/heroic";
++  installPhase = let
++    binPlatform = if stdenv.isDarwin then "darwin" else "linux";
+   in ''
+-    rm -rf "${deps}/public/bin" "${deps}/build/bin"
+-    mkdir -p "${deps}/build/bin/linux"
+-    ln -s "${gogdl}/bin/gogdl" "${legendary-gl}/bin/legendary" "${deps}/build/bin/linux"
++    runHook preInstall
++
++    mkdir -p $out/share/{applications,${appName}}
++    cp -r . $out/share/${appName}
++    rm -rf $out/share/${appName}/{.devcontainer,.vscode,.husky,.idea,.github}
++
++    chmod -R u+w "$out/share/${appName}/public/bin" "$out/share/${appName}/build/bin"
++    rm -rf "$out/share/${appName}/public/bin" "$out/share/${appName}/build/bin"
++    mkdir -p "$out/share/${appName}/build/bin/${binPlatform}"
++    ln -s "${gogdl}/bin/gogdl" "${legendary-gl}/bin/legendary" "$out/share/${appName}/build/bin/${binPlatform}"
+ 
+     makeWrapper "${electron}/bin/electron" "$out/bin/heroic" \
+       --inherit-argv0 \
+       --add-flags --disable-gpu-compositing \
+-      --add-flags "${deps}"
++      --add-flags $out/share/${appName} \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+ 
+-    substituteInPlace "${deps}/flatpak/com.heroicgameslauncher.hgl.desktop" \
++    substituteInPlace "$out/share/${appName}/flatpak/com.heroicgameslauncher.hgl.desktop" \
+       --replace "Exec=heroic-run" "Exec=heroic"
+     mkdir -p "$out/share/applications" "$out/share/icons/hicolor/512x512/apps"
+-    ln -s "${deps}/flatpak/com.heroicgameslauncher.hgl.desktop" "$out/share/applications"
+-    ln -s "${deps}/flatpak/com.heroicgameslauncher.hgl.png" "$out/share/icons/hicolor/512x512/apps"
++    ln -s "$out/share/${appName}/flatpak/com.heroicgameslauncher.hgl.desktop" "$out/share/applications"
++    ln -s "$out/share/${appName}/flatpak/com.heroicgameslauncher.hgl.png" "$out/share/icons/hicolor/512x512/apps"
++
++    runHook postInstall
+   '';
+ 
+   passthru.updateScript = gitUpdater {
+@@ -71,7 +102,7 @@ mkYarnPackage rec {
+     changelog = "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ aidalgol ];
+-    platforms = [ "x86_64-linux" ];
+-    mainProgram = "heroic";
++    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
++    mainProgram = appName;
+   };
  }
