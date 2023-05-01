@@ -1,118 +1,260 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] eternity: move to games/doom-ports
-Date: Mon, 01 May 2023 19:28:54 +0000
-Message-ID: <229348.patch.c8afae37eb74@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] gzdoom: move to games/doom-ports
+Date: Mon, 01 May 2023 19:28:55 +0000
+Message-ID: <229348.patch.f66e021df2b1@nixpkgs.nixlore.dev>
 In-Reply-To: <229348@nixpkgs.nixlore.dev>
 References: <229348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229348/commits/c8afae37eb742b1b022e52df63c9c9f40a8ee8fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229348/commits/f66e021df2b194f3acdfb12c9c9b36a550ecb0e6
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../doom-ports/eternity-engine/default.nix    | 31 +++++++++++++++++++
- pkgs/games/eternity-engine/default.nix        | 31 -------------------
- pkgs/top-level/all-packages.nix               |  4 +--
- 3 files changed, 33 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/games/doom-ports/eternity-engine/default.nix
- delete mode 100644 pkgs/games/eternity-engine/default.nix
+ pkgs/games/doom-ports/gzdoom/default.nix | 102 +++++++++++++++++++++++
+ pkgs/games/gzdoom/default.nix            | 102 -----------------------
+ pkgs/top-level/all-packages.nix          |   4 +-
+ 3 files changed, 104 insertions(+), 104 deletions(-)
+ create mode 100644 pkgs/games/doom-ports/gzdoom/default.nix
+ delete mode 100644 pkgs/games/gzdoom/default.nix
 
-diff --git a/pkgs/games/doom-ports/eternity-engine/default.nix b/pkgs/games/doom-ports/eternity-engine/default.nix
+diff --git a/pkgs/games/doom-ports/gzdoom/default.nix b/pkgs/games/doom-ports/gzdoom/default.nix
 new file mode 100644
-index 000000000000..cdff7fab1e12
+index 000000000000..aaa800269a75
 --- /dev/null
-+++ b/pkgs/games/doom-ports/eternity-engine/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, stdenv, cmake, libGL, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, makeWrapper }:
++++ b/pkgs/games/doom-ports/gzdoom/default.nix
+@@ -0,0 +1,102 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, makeWrapper
++, makeDesktopItem
++, copyDesktopItems
++, SDL2
++, bzip2
++, cmake
++, fluidsynth
++, game-music-emu
++, gtk3
++, libGL
++, libjpeg
++, libsndfile
++, libvpx
++, mpg123
++, ninja
++, openal
++, pkg-config
++, vulkan-loader
++, zlib
++, zmusic
++}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "eternity-engine";
-+  version = "4.02.00";
++  pname = "gzdoom";
++  version = "4.10.0";
++
 +  src = fetchFromGitHub {
-+    owner = "team-eternity";
-+    repo = "eternity";
-+    rev = version;
-+    sha256 = "0dlz7axbiw003bgwk2hl43w8r2bwnxhi042i1xwdiwaja0cpnf5y";
++    owner = "ZDoom";
++    repo = "gzdoom";
++    rev = "g${version}";
 +    fetchSubmodules = true;
++    hash = "sha256-F3p2X/hjPV9fuaA7T2bQTP6SlKcfc8GniJgv8BcopGw=";
 +  };
 +
-+  nativeBuildInputs = [ cmake makeWrapper ];
-+  buildInputs = [ libGL SDL2 SDL2_mixer SDL2_net ];
++  outputs = [ "out" "doc" ];
 +
-+  installPhase = ''
-+    install -Dm755 eternity/eternity $out/lib/eternity/eternity
-+    cp -r $src/base $out/lib/eternity/base
-+    mkdir $out/bin
-+    makeWrapper $out/lib/eternity/eternity $out/bin/eternity
++  nativeBuildInputs = [
++    cmake
++    copyDesktopItems
++    makeWrapper
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    SDL2
++    bzip2
++    fluidsynth
++    game-music-emu
++    gtk3
++    libGL
++    libjpeg
++    libsndfile
++    libvpx
++    mpg123
++    openal
++    vulkan-loader
++    zlib
++    zmusic
++  ];
++
++  postPatch = ''
++    substituteInPlace tools/updaterevision/UpdateRevision.cmake \
++      --replace "ret_var(Tag)" "ret_var(\"${src.rev}\")" \
++      --replace "ret_var(Timestamp)" "ret_var(\"1970-00-00 00:00:00 +0000\")" \
++      --replace "ret_var(Hash)" "ret_var(\"${src.rev}\")"
 +  '';
 +
-+  meta = {
-+    homepage = "https://doomworld.com/eternity";
-+    description = "New school Doom port by James Haley";
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ MP2E ];
++  cmakeFlags = [
++    "-DDYN_GTK=OFF"
++    "-DDYN_OPENAL=OFF"
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "gzdoom";
++      exec = "gzdoom";
++      desktopName = "GZDoom";
++      categories = [ "Game" ];
++    })
++  ];
++
++  postInstall = ''
++    mv $out/bin/gzdoom $out/share/games/doom/gzdoom
++    makeWrapper $out/share/games/doom/gzdoom $out/bin/gzdoom
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/ZDoom/gzdoom";
++    description = "Modder-friendly OpenGL and Vulkan source port based on the DOOM engine";
++    longDescription = ''
++      GZDoom is a feature centric port for all DOOM engine games, based on
++      ZDoom, adding an OpenGL renderer and powerful scripting capabilities.
++    '';
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ azahi lassulus ];
 +  };
 +}
-diff --git a/pkgs/games/eternity-engine/default.nix b/pkgs/games/eternity-engine/default.nix
+diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
 deleted file mode 100644
-index cdff7fab1e12..000000000000
---- a/pkgs/games/eternity-engine/default.nix
+index aaa800269a75..000000000000
+--- a/pkgs/games/gzdoom/default.nix
 +++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib, stdenv, cmake, libGL, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, makeWrapper }:
+@@ -1,102 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, makeWrapper
+-, makeDesktopItem
+-, copyDesktopItems
+-, SDL2
+-, bzip2
+-, cmake
+-, fluidsynth
+-, game-music-emu
+-, gtk3
+-, libGL
+-, libjpeg
+-, libsndfile
+-, libvpx
+-, mpg123
+-, ninja
+-, openal
+-, pkg-config
+-, vulkan-loader
+-, zlib
+-, zmusic
+-}:
 -
 -stdenv.mkDerivation rec {
--  pname = "eternity-engine";
--  version = "4.02.00";
+-  pname = "gzdoom";
+-  version = "4.10.0";
+-
 -  src = fetchFromGitHub {
--    owner = "team-eternity";
--    repo = "eternity";
--    rev = version;
--    sha256 = "0dlz7axbiw003bgwk2hl43w8r2bwnxhi042i1xwdiwaja0cpnf5y";
+-    owner = "ZDoom";
+-    repo = "gzdoom";
+-    rev = "g${version}";
 -    fetchSubmodules = true;
+-    hash = "sha256-F3p2X/hjPV9fuaA7T2bQTP6SlKcfc8GniJgv8BcopGw=";
 -  };
 -
--  nativeBuildInputs = [ cmake makeWrapper ];
--  buildInputs = [ libGL SDL2 SDL2_mixer SDL2_net ];
+-  outputs = [ "out" "doc" ];
 -
--  installPhase = ''
--    install -Dm755 eternity/eternity $out/lib/eternity/eternity
--    cp -r $src/base $out/lib/eternity/base
--    mkdir $out/bin
--    makeWrapper $out/lib/eternity/eternity $out/bin/eternity
+-  nativeBuildInputs = [
+-    cmake
+-    copyDesktopItems
+-    makeWrapper
+-    ninja
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    SDL2
+-    bzip2
+-    fluidsynth
+-    game-music-emu
+-    gtk3
+-    libGL
+-    libjpeg
+-    libsndfile
+-    libvpx
+-    mpg123
+-    openal
+-    vulkan-loader
+-    zlib
+-    zmusic
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace tools/updaterevision/UpdateRevision.cmake \
+-      --replace "ret_var(Tag)" "ret_var(\"${src.rev}\")" \
+-      --replace "ret_var(Timestamp)" "ret_var(\"1970-00-00 00:00:00 +0000\")" \
+-      --replace "ret_var(Hash)" "ret_var(\"${src.rev}\")"
 -  '';
 -
--  meta = {
--    homepage = "https://doomworld.com/eternity";
--    description = "New school Doom port by James Haley";
--    license = lib.licenses.gpl3;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ MP2E ];
+-  cmakeFlags = [
+-    "-DDYN_GTK=OFF"
+-    "-DDYN_OPENAL=OFF"
+-  ];
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "gzdoom";
+-      exec = "gzdoom";
+-      desktopName = "GZDoom";
+-      categories = [ "Game" ];
+-    })
+-  ];
+-
+-  postInstall = ''
+-    mv $out/bin/gzdoom $out/share/games/doom/gzdoom
+-    makeWrapper $out/share/games/doom/gzdoom $out/bin/gzdoom
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/ZDoom/gzdoom";
+-    description = "Modder-friendly OpenGL and Vulkan source port based on the DOOM engine";
+-    longDescription = ''
+-      GZDoom is a feature centric port for all DOOM engine games, based on
+-      ZDoom, adding an OpenGL renderer and powerful scripting capabilities.
+-    '';
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ azahi lassulus ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ae1405ebba16..15d5cb178753 100644
+index 15d5cb178753..ec3531f8adf6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35753,6 +35753,8 @@ with pkgs;
+@@ -35755,6 +35755,8 @@ with pkgs;
  
-   enyo-launcher = libsForQt5.callPackage ../games/doom-ports/enyo-launcher { };
+   eternity = callPackage ../games/doom-ports/eternity-engine { };
  
-+  eternity = callPackage ../games/doom-ports/eternity-engine { };
++  gzdoom = callPackage ../games/doom-ports/gzdoom { };
 +
    ### GAMES/LGAMES
  
    barrage = callPackage ../games/lgames/barrage { };
-@@ -36039,8 +36041,6 @@ with pkgs;
+@@ -36195,8 +36197,6 @@ with pkgs;
  
-   endless-sky = callPackage ../games/endless-sky { };
+   gweled = callPackage ../games/gweled { };
  
--  eternity = callPackage ../games/eternity-engine { };
+-  gzdoom = callPackage ../games/gzdoom { };
 -
-   extremetuxracer = callPackage ../games/extremetuxracer {
-     libpng = libpng12;
-   };
+   harmonist = callPackage ../games/harmonist { };
+ 
+   hase = callPackage ../games/hase { };
