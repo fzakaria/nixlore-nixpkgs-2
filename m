@@ -1,19 +1,31 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: fix notify_push configuration parse error
-Date: Sun, 30 Apr 2023 23:27:42 +0000
-Message-ID: <227973.r1407210189@nixpkgs.nixlore.dev>
-In-Reply-To: <227973@nixpkgs.nixlore.dev>
-References: <227973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nostr-rs-relay: init at 0.8.9
+Date: Mon, 01 May 2023 01:24:12 +0000
+Message-ID: <227946.rc1181338841@nixpkgs.nixlore.dev>
+In-Reply-To: <227946.patch.ab7fe9cbd5d8@nixpkgs.nixlore.dev>
+References: <227946@nixpkgs.nixlore.dev> <227946.patch.ab7fe9cbd5d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227973#pullrequestreview-1407210189
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227946#discussion_r1181338841
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/nostr-rs-relay/default.nix b/pkgs/servers/nostr-rs-relay/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +, openssl
+> +, pkg-config
+> +, libiconv
+> +, darwin
+> +, protobuf
+> +,
+> +}:
+> +rustPlatform.buildRustPackage rec {
 
-my use case still works fine with that, so i am good with that change.
+```suggestion
+}:
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+rustPlatform.buildRustPackage rec {
+```
