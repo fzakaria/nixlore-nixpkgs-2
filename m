@@ -1,102 +1,92 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python310Packages.dask-awkward: 2023.1.0 -> 2023.4.2
-Date: Mon, 01 May 2023 08:43:44 +0000
-Message-ID: <229254.patch.1ff212f0fe30@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python310Packages.distributed: 2023.2.1 -> 2023.4.1
+Date: Mon, 01 May 2023 08:43:45 +0000
+Message-ID: <229254.patch.d15f5daf8912@nixpkgs.nixlore.dev>
 In-Reply-To: <229254@nixpkgs.nixlore.dev>
 References: <229254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229254/commits/1ff212f0fe30a7733ffd1c69e08859da053fda67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229254/commits/d15f5daf89123628704cfe98f29195ee8614cdb8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask-contrib/dask-awkward/compare/refs/tags/2023.1.0...2023.4.2
-
-Changelog: https://github.com/dask-contrib/dask-awkward/releases/tag/2023.4.2
+Changelog: https://github.com/dask/distributed/blob/2023.4.1/docs/source/changelog.rst
 ---
- .../python-modules/dask-awkward/default.nix   | 31 ++++++++++++-------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ .../python-modules/distributed/default.nix    | 31 +++++++++++++------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask-awkward/default.nix b/pkgs/development/python-modules/dask-awkward/default.nix
-index 6dd42fcc3c0a..1c6cb7b5bbe5 100644
---- a/pkgs/development/python-modules/dask-awkward/default.nix
-+++ b/pkgs/development/python-modules/dask-awkward/default.nix
-@@ -1,18 +1,19 @@
- { lib
--, buildPythonPackage
--, fetchFromGitHub
--, pythonOlder
- , awkward
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
+index 78d6d87832f6..be2fb48ea8d8 100644
+--- a/pkgs/development/python-modules/distributed/default.nix
++++ b/pkgs/development/python-modules/distributed/default.nix
+@@ -3,7 +3,7 @@
+ , click
+ , cloudpickle
  , dask
+-, fetchPypi
 +, fetchFromGitHub
- , hatch-vcs
- , hatchling
- , pyarrow
- , pytestCheckHook
-+, pythonOlder
-+, pythonRelaxDepsHook
+ , jinja2
+ , locket
+ , msgpack
+@@ -11,31 +11,43 @@
+ , psutil
+ , pythonOlder
+ , pyyaml
++, setuptools
++, setuptools-scm
+ , sortedcontainers
+ , tblib
+ , toolz
+ , tornado
+ , urllib3
++, versioneer
++, wheel
+ , zict
  }:
  
  buildPythonPackage rec {
-   pname = "dask-awkward";
--  version = "2023.1.0";
-+  version = "2023.4.2";
-   format = "pyproject";
+   pname = "distributed";
+-  version = "2023.2.1";
+-  format = "setuptools";
++  version = "2023.4.1";
++  format = "pyproject";
  
-   disabled = pythonOlder "3.8";
-@@ -20,13 +21,20 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "dask-contrib";
-     repo = pname;
--    rev = version;
--    hash = "sha256-q0mBd4yelnNL7rMWfilituo9h/xmLLLndSCBdY2egEQ=";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-E0eks6HlJzZy/XqHRxQJ4brEcLS9tniMkYMT1FoikRs=";
++  src = fetchFromGitHub {
++    owner = "dask";
++    repo = pname;
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-c3NnARost/406cALQDKmeUsl2kFSQHAswAEwgreFXPc=";
++    hash = "sha256-KCgftu3i8N0WSelHiqWqa1vLN5gUtleftSUx1Zu4nZg=";
    };
  
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  pythonRelaxDeps = [
-+    "awkward"
+   postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace "tornado >= 6.0.3, <6.2" "tornado >= 6.0.3"
++    substituteInPlace pyproject.toml \
++      --replace 'dynamic = ["version"]' 'version = "${version}"'
+   '';
+ 
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++    versioneer
 +  ];
 +
-   nativeBuildInputs = [
-     hatch-vcs
-     hatchling
-+    pythonRelaxDepsHook
-   ];
- 
    propagatedBuildInputs = [
-@@ -34,8 +42,6 @@ buildPythonPackage rec {
-     dask
-   ];
- 
--  SETUPTOOLS_SCM_PRETEND_VERSION = version;
--
-   checkInputs = [
-     pytestCheckHook
-     pyarrow
-@@ -45,15 +51,16 @@ buildPythonPackage rec {
-     "dask_awkward"
-   ];
- 
--  pytestFlagsArray = [
--    # require internet
--    "--deselect=tests/test_parquet.py::test_remote_double"
--    "--deselect=tests/test_parquet.py::test_remote_single"
-+  disabledTests = [
-+    # Tests require network access
-+    "test_remote_double"
-+    "test_remote_single"
-   ];
- 
+     click
+     cloudpickle
+@@ -64,6 +76,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Native Dask collection for awkward arrays, and the library to use it";
-     homepage = "https://github.com/dask-contrib/dask-awkward";
-+    changelog = "https://github.com/dask-contrib/dask-awkward/releases/tag/${version}";
+     description = "Distributed computation in Python";
+     homepage = "https://distributed.readthedocs.io/";
++    changelog = "https://github.com/dask/distributed/blob/${version}/docs/source/changelog.rst";
      license = licenses.bsd3;
-     maintainers = with maintainers; [ veprbl ];
+     maintainers = with maintainers; [ teh costrouc ];
    };
