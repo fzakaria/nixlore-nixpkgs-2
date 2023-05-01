@@ -1,27 +1,15 @@
-From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vpuppr: init at 0.9.0
-Date: Mon, 01 May 2023 15:08:52 +0000
-Message-ID: <229281.rc1181641721@nixpkgs.nixlore.dev>
-In-Reply-To: <229281.rc1181622247@nixpkgs.nixlore.dev>
-References: <229281@nixpkgs.nixlore.dev> <229281.rc1181622247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] svt-av1: 1.4.1 -> 1.5.0
+Date: Mon, 01 May 2023 15:09:35 +0000
+Message-ID: <229074.c1529816948@nixpkgs.nixlore.dev>
+In-Reply-To: <229074@nixpkgs.nixlore.dev>
+References: <229074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229281#discussion_r1181641721
-X-GitHub-Login: JonBoyleCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229074#issuecomment-1529816948
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/vpuppr/default.nix b/pkgs/applications/graphics/vpuppr/default.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "VTuber application made with Godot 3.5";
-> +    homepage = "https://github.com/virtual-puppet-project/vpuppr";
-> +    license = licenses.mit;
-> +    platforms = [ "x86_64-linux" ];
-> +    maintainers = with maintainers; [ JonBoyleCoding ];
-
-Will do!
+Hmm going to need to retarget this at staging...
