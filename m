@@ -1,27 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple_sdks: init with 11.1, 11.3, 12.1, 12.3, 13.1, and 13.3
-Date: Mon, 01 May 2023 13:16:16 +0000
-Message-ID: <229210.rc1181564839@nixpkgs.nixlore.dev>
-In-Reply-To: <229210.rc1181562433@nixpkgs.nixlore.dev>
-References: <229210@nixpkgs.nixlore.dev> <229210.rc1181562433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.19.0 -> 1.20.0
+Date: Mon, 01 May 2023 13:21:59 +0000
+Message-ID: <229282.c1529707905@nixpkgs.nixlore.dev>
+In-Reply-To: <229282@nixpkgs.nixlore.dev>
+References: <229282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229210#discussion_r1181564839
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229282#issuecomment-1529707905
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk-13/default.nix b/pkgs/os-specific/darwin/apple-sdk-13/default.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +    if stdenv.isAarch64 then stdenv
-> +    else
-> +      (overrideCC stdenv cc).override {
-> +        targetPlatform = stdenv.targetPlatform // {
-> +          darwinMinVersion = "10.12";
-> +          darwinSdkVersion = "13.3";
-> +        };
-> +      };
+Result of `nixpkgs-review pr 229282` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I missed the change in default SDK. I reverted that part, and the number of rebuilds are much lower. That should make troubleshooting the MoltenVK failure much easier.
+  1 package built:
+
+- komikku
