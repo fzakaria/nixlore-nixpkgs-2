@@ -1,20 +1,15 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Platformio does not work with esp-idf feature
-Date: Mon, 01 May 2023 17:17:44 +0000
-Message-ID: <227230.c1529972813@nixpkgs.nixlore.dev>
-In-Reply-To: <227230@nixpkgs.nixlore.dev>
-References: <227230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/maddy: Add tls option
+Date: Mon, 01 May 2023 17:22:44 +0000
+Message-ID: <227401.c1529977360@nixpkgs.nixlore.dev>
+In-Reply-To: <227401@nixpkgs.nixlore.dev>
+References: <227401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227230#issuecomment-1529972813
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227401#issuecomment-1529977360
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, this is what I thought at first :) 
-but it turns out that the `ESPHOME_USE_SUBPROCESS` is not working when using for esp-idf (because as you noted, the esp-idf script itself does `subprocess.check_output` , I believe this falls into a esphome issue.
-
-Because the platformio package uses a fhsEnv, it's actually working with esp-idf... Only when used in conjuction with esphome does it not work.
-
-I guess a solution would be to use a fhsEnv for esphome as well (and the ESPHOME_USE_SUBPROCESS could be removed - or not).
+Yepp, that's the behavior I was going/looking for. I think the very slightly less obvious error message is a worthwhile trade-off against a more concise usage of types and effort when it comes to validating arguments. If tests pass, I'm fine happy (just waiting with approval until that's the case).
