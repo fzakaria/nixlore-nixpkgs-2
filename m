@@ -1,29 +1,17 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Mass update of CRAN and BIOC packages
-Date: Mon, 01 May 2023 13:28:23 +0000
-Message-ID: <229290.patch.b03d77272eb4@nixpkgs.nixlore.dev>
-In-Reply-To: <229290@nixpkgs.nixlore.dev>
-References: <229290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python.pkgs.jinja2: fix build of both python and documentation
+Date: Mon, 01 May 2023 13:29:29 +0000
+Message-ID: <229204.c1529712649@nixpkgs.nixlore.dev>
+In-Reply-To: <229204@nixpkgs.nixlore.dev>
+References: <229204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229290/commits/b03d77272eb4a0baf15b31af26c15f0612e2e7e6
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229204#issuecomment-1529712649
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../r-modules/bioc-annotation-packages.nix    |  100 +-
- .../r-modules/bioc-experiment-packages.nix    |  841 ++--
- pkgs/development/r-modules/bioc-packages.nix  | 4417 +++++++++--------
- pkgs/development/r-modules/cran-packages.nix  | 1794 +++----
- 4 files changed, 3688 insertions(+), 3464 deletions(-)
+Are they problematic if two versions are actually identical?
 
-[nixlore: this patch is 2470267 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/r-modules/bioc-annotation-packages.nix b/pkgs/development/r-modules/bioc-annotation-packages.nix
-diff --git a/pkgs/development/r-modules/bioc-experiment-packages.nix b/pkgs/development/r-modules/bioc-experiment-packages.nix
-diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
-diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/b03d77272eb4a0baf15b31af26c15f0612e2e7e6.patch
+I am actually cool with having all documentation in separate derivations (it will make my life much easier), but I think it has UX implications for `meta.outputsToInstall` or something like that, so multi-output derivations are preferred.
