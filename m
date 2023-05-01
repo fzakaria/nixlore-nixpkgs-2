@@ -1,15 +1,15 @@
-From: "ernestre" <ernestre@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into fix-markdown-preview-nvim
-Date: Mon, 01 May 2023 08:57:39 +0000
-Message-ID: <229257.patch.cb2d02daa573@nixpkgs.nixlore.dev>
-In-Reply-To: <229257@nixpkgs.nixlore.dev>
-References: <229257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: refactor database.createLocally
+Date: Mon, 01 May 2023 09:01:17 +0000
+Message-ID: <229159.r1407457175@nixpkgs.nixlore.dev>
+In-Reply-To: <229159@nixpkgs.nixlore.dev>
+References: <229159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229257/commits/cb2d02daa57376f07d5c2c397642259a7d8d12ab
-X-GitHub-Login: ernestre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229159#pullrequestreview-1407457175
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cb2d02daa57376f07d5c2c397642259a7d8d12ab is a merge and has no patch of its own.]
+Looks good, thank you for this nice improvement. I'll do some more tests later
