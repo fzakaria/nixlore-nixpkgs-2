@@ -1,25 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: (cross) take python3 from buildPackages
-Date: Mon, 01 May 2023 12:54:38 +0000
-Message-ID: <227707.rc1181555076@nixpkgs.nixlore.dev>
-In-Reply-To: <227707.patch.1de8d2f180af@nixpkgs.nixlore.dev>
-References: <227707@nixpkgs.nixlore.dev> <227707.patch.1de8d2f180af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: (cross) move bison and gperf to nativeBuildInputs
+Date: Mon, 01 May 2023 15:19:59 +0000
+Message-ID: <227722.merged.1682954399@nixpkgs.nixlore.dev>
+In-Reply-To: <227722@nixpkgs.nixlore.dev>
+References: <227722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227707#discussion_r1181555076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227722
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -55,7 +56,7 @@
->  buildFun:
->  
->  let
-> -  python3WithPackages = python3.withPackages(ps: with ps; [
-> +  python3WithPackages = buildPackages.python3.withPackages(ps: with ps; [
-
-```suggestion
-  python3WithPackages = python3.pythonForBuild.withPackages(ps: with ps; [
-```
+Merged into master as 895f4255d513f7e73adde15bc0ebeb5fa78580d2.
