@@ -1,17 +1,24 @@
-From: "wozeparrot" <wozeparrot@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 3.47 -> 3.48
-Date: Mon, 01 May 2023 17:38:44 +0000
-Message-ID: <229263.r1407874737@nixpkgs.nixlore.dev>
-In-Reply-To: <229263@nixpkgs.nixlore.dev>
-References: <229263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] himalaya: 0.7.1 -> 0.7.3
+Date: Mon, 01 May 2023 17:39:43 +0000
+Message-ID: <229320.rc1181748466@nixpkgs.nixlore.dev>
+In-Reply-To: <229320.patch.29ab2ff6bbfd@nixpkgs.nixlore.dev>
+References: <229320@nixpkgs.nixlore.dev> <229320.patch.29ab2ff6bbfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229263#pullrequestreview-1407874737
-X-GitHub-Login: wozeparrot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229320#discussion_r1181748466
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
+> @@ -10,37 +10,45 @@
+>  , libiconv
+>  , openssl
+>  , notmuch
+> +, withRusttlsTls ? true
+> +, withRusttlsNativeCerts ? withRusttlsTls
+> +, withNativeTls ? false
 
-Reviewed-by: wozeparrot <wozeparrot@users.noreply.github.com>
+I would much prefer to see `withNativeTLS`. I generally don’t like to lose case information unless there is a good reason (imperfect string function like `toCamelCase`).
