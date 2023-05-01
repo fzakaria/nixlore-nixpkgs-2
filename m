@@ -1,85 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.fuzzytm: init at 2.0.5
-Date: Mon, 01 May 2023 17:40:01 +0000
-Message-ID: <229327.patch.2b6b08f921a7@nixpkgs.nixlore.dev>
-In-Reply-To: <229327@nixpkgs.nixlore.dev>
-References: <229327@nixpkgs.nixlore.dev>
+Subject: petsc: quick tests failing
+Date: Mon, 01 May 2023 17:40:25 +0000
+Message-ID: <229328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229327/commits/2b6b08f921a7024b82c644416df0d5dd6d156e70
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229328
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/fuzzytm/default.nix        | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/fuzzytm/default.nix
+The current version of PETSc (3.17.4) in master and stable is broken due to make flags generation failure: for some reason `MAKEFLAGS` contains `w` as target (see hydra), no actual target with this name exists. It's fixed when building the most recent version (3.19.1), however the quick tests fail. The former behavior is observed for versions prior to 3.18.6. The quick tests also fail when building 3.19.1 with earlier Nixpkgs (specifically `f096b7122ab08e93c8b052c92461ca71b80c0cc8`).
 
-diff --git a/pkgs/development/python-modules/fuzzytm/default.nix b/pkgs/development/python-modules/fuzzytm/default.nix
-new file mode 100644
-index 000000000000..e7dae0d02ee1
---- /dev/null
-+++ b/pkgs/development/python-modules/fuzzytm/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, gensim
-+, numpy
-+, pandas
-+, pyfume
-+, scipy
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "fuzzytm";
-+  version = "2.0.5";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    pname = "FuzzyTM";
-+    inherit version;
-+    hash = "sha256-IELkjd3/yc2lBYsLP6mms9LEcXOfVtNNooEKCMf9BtU=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    gensim
-+    numpy
-+    pandas
-+    pyfume
-+    scipy
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "FuzzyTM"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library for Fuzzy Topic Models";
-+    homepage = "https://github.com/ERijck/FuzzyTM";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2b23cf7fa866..e95ce77cf00b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3804,6 +3804,8 @@ self: super: with self; {
- 
-   fuzzyfinder = callPackage ../development/python-modules/fuzzyfinder { };
- 
-+  fuzzytm = callPackage ../development/python-modules/fuzzytm { };
-+
-   fuzzywuzzy = callPackage ../development/python-modules/fuzzywuzzy { };
- 
-   fvs = callPackage ../development/python-modules/fvs { };
+`make check` logs:
+
+```
+Possible error running C/C++ src/snes/tutorials/ex19 with 1 MPI process
+See https://petsc.org/release/faq/
+[hwloc/linux] failed to find sysfs cpu topology directory, aborting linux discovery.
+[1682932900.610088] [localhost:14256:0]       tcp_iface.c:837  UCX  ERROR opendir(/sys/class/net) failed: No such file or directory
+[1682932900.611292] [localhost:14256:0]       tcp_iface.c:837  UCX  ERROR opendir(/sys/class/net) failed: No such file or directory
+lid velocity = 0.0016, prandtl # = 1., grashof # = 1.
+Number of SNES iterations = 2
+Possible error running C/C++ src/snes/tutorials/ex19 with 2 MPI processes
+See https://petsc.org/release/faq/
+[hwloc/linux] failed to find sysfs cpu topology directory, aborting linux discovery.
+[1682932901.979048] [localhost:14285:0]       tcp_iface.c:837  UCX  ERROR opendir(/sys/class/net) failed: No such file or directory
+[1682932901.979135] [localhost:14286:0]       tcp_iface.c:837  UCX  ERROR opendir(/sys/class/net) failed: No such file or directory
+[1682932901.981042] [localhost:14285:0]       tcp_iface.c:837  UCX  ERROR opendir(/sys/class/net) failed: No such file or directory
+[1682932901.981050] [localhost:14286:0]       tcp_iface.c:837  UCX  ERROR opendir(/sys/class/net) failed: No such file or directory
+lid velocity = 0.0016, prandtl # = 1., grashof # = 1.
+Number of SNES iterations = 2
+Possible error running Fortran example src/snes/tutorials/ex5f with 1 MPI process
+See https://petsc.org/release/faq/
+[hwloc/linux] failed to find sysfs cpu topology directory, aborting linux discovery.
+[1682932904.458819] [localhost:14392:0]       tcp_iface.c:837  UCX  ERROR opendir(/sys/class/net) failed: No such file or directory
+[1682932904.461244] [localhost:14392:0]       tcp_iface.c:837  UCX  ERROR opendir(/sys/class/net) failed: No such file or directory
+Number of SNES iterations =     3
+Completed test examples
+```
+
+References:
+
+* https://hydra.nixos.org/build/212787208
+
+Upstream issue: https://gitlab.com/petsc/petsc/-/issues/1386
+
+@cburstedde
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229328
