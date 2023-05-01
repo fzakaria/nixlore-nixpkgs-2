@@ -1,128 +1,134 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] eureka-editor: move to games/doom-ports
-Date: Mon, 01 May 2023 19:29:02 +0000
-Message-ID: <229348.patch.b14d7fbe44f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] shavee: move to games/doom-ports
+Date: Mon, 01 May 2023 19:29:03 +0000
+Message-ID: <229348.patch.8fb4e29dcb68@nixpkgs.nixlore.dev>
 In-Reply-To: <229348@nixpkgs.nixlore.dev>
 References: <229348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229348/commits/b14d7fbe44f2e853132f1572fff224adbaa1a95b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229348/commits/8fb4e29dcb68c54c35dc542f4310275adf685c10
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/eureka-editor/default.nix            | 36 -------------------
- .../doom-ports/eureka-editor/default.nix      | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +--
- 3 files changed, 38 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/applications/misc/eureka-editor/default.nix
- create mode 100644 pkgs/games/doom-ports/eureka-editor/default.nix
+ pkgs/applications/misc/shavee/default.nix | 39 -----------------------
+ pkgs/games/doom-ports/shavee/default.nix  | 39 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  4 +--
+ 3 files changed, 41 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/applications/misc/shavee/default.nix
+ create mode 100644 pkgs/games/doom-ports/shavee/default.nix
 
-diff --git a/pkgs/applications/misc/eureka-editor/default.nix b/pkgs/applications/misc/eureka-editor/default.nix
+diff --git a/pkgs/applications/misc/shavee/default.nix b/pkgs/applications/misc/shavee/default.nix
 deleted file mode 100644
-index 6beae458d293..000000000000
---- a/pkgs/applications/misc/eureka-editor/default.nix
+index 12ba3fbf6c3b..000000000000
+--- a/pkgs/applications/misc/shavee/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
--{ lib, stdenv, fetchzip, fltk, zlib, xdg-utils, xorg, libjpeg, libGLU }:
+@@ -1,39 +0,0 @@
+-{ lib, pkgs, rustPlatform, fetchFromGitHub, pkg-config, openssl, zlib,stdenv, pam }:
 -
--stdenv.mkDerivation rec {
--  pname = "eureka-editor";
--  version = "1.27b";
+-rustPlatform.buildRustPackage rec {
+-  pname = "shavee";
+-  version = "0.5.1";
 -
--  src = fetchzip {
--    url = "mirror://sourceforge/eureka-editor/Eureka/${lib.versions.majorMinor version}/eureka-${version}-source.tar.gz";
--    sha256 = "075w7xxsgbgh6dhndc1pfxb2h1s5fhsw28yl1c025gmx9bb4v3bf";
+-  src = fetchFromGitHub {
+-    owner = "ashuio";
+-    repo = "shavee";
+-    rev = "v${version}";
+-    sha256 = "sha256-41wJ3QBZdmCl7v/6JetXhzH2zF7tsKYMKZY1cKhByX8=";
 -  };
 -
--  buildInputs = [ fltk zlib xdg-utils libjpeg xorg.libXinerama libGLU ];
+-  cargoSha256 = "sha256-iNGn5KknSNgazFSu6Nur7AkKVb6qKMxuFwTdCz5djWU=";
 -
--  enableParallelBuilding = true;
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
 -
--  postPatch = ''
--    substituteInPlace src/main.cc --replace /usr/local $out
--    substituteInPlace Makefile    --replace /usr/local $out
--  '';
+-  buildInputs = [
+-    openssl
+-    zlib
+-    pam
+-  ];
 -
--  preInstall = ''
--    mkdir -p $out/bin $out/share/applications $out/share/icons $out/man/man6
--    cp misc/eureka.desktop $out/share/applications
--    cp misc/eureka.ico $out/share/icons
--    cp misc/eureka.6 $out/man/man6
--  '';
+-   # these tests require network access
+-  checkFlags = [
+-    "--skip=filehash::tests::remote_file_hash"
+-    "--skip=filehash::tests::get_filehash_unit_test"
+-  ];
 -
 -  meta = with lib; {
--    homepage = "https://eureka-editor.sourceforge.net";
--    description = "A map editor for the classic DOOM games, and a few related games such as Heretic and Hexen";
--    license = licenses.gpl2Plus;
--    platforms = platforms.all;
--    badPlatforms = platforms.darwin;
--    maintainers = with maintainers; [ neonfuz ];
+-    description = "A Program to automatically decrypt and mount ZFS datasets using Yubikey HMAC as 2FA or any File on USB/SFTP/HTTPS.";
+-    homepage = "https://github.com/ashuio/shavee";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [jasonodoom];
+-    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/games/doom-ports/eureka-editor/default.nix b/pkgs/games/doom-ports/eureka-editor/default.nix
+diff --git a/pkgs/games/doom-ports/shavee/default.nix b/pkgs/games/doom-ports/shavee/default.nix
 new file mode 100644
-index 000000000000..6beae458d293
+index 000000000000..12ba3fbf6c3b
 --- /dev/null
-+++ b/pkgs/games/doom-ports/eureka-editor/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, stdenv, fetchzip, fltk, zlib, xdg-utils, xorg, libjpeg, libGLU }:
++++ b/pkgs/games/doom-ports/shavee/default.nix
+@@ -0,0 +1,39 @@
++{ lib, pkgs, rustPlatform, fetchFromGitHub, pkg-config, openssl, zlib,stdenv, pam }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "eureka-editor";
-+  version = "1.27b";
++rustPlatform.buildRustPackage rec {
++  pname = "shavee";
++  version = "0.5.1";
 +
-+  src = fetchzip {
-+    url = "mirror://sourceforge/eureka-editor/Eureka/${lib.versions.majorMinor version}/eureka-${version}-source.tar.gz";
-+    sha256 = "075w7xxsgbgh6dhndc1pfxb2h1s5fhsw28yl1c025gmx9bb4v3bf";
++  src = fetchFromGitHub {
++    owner = "ashuio";
++    repo = "shavee";
++    rev = "v${version}";
++    sha256 = "sha256-41wJ3QBZdmCl7v/6JetXhzH2zF7tsKYMKZY1cKhByX8=";
 +  };
 +
-+  buildInputs = [ fltk zlib xdg-utils libjpeg xorg.libXinerama libGLU ];
++  cargoSha256 = "sha256-iNGn5KknSNgazFSu6Nur7AkKVb6qKMxuFwTdCz5djWU=";
 +
-+  enableParallelBuilding = true;
++  nativeBuildInputs = [
++    pkg-config
++  ];
 +
-+  postPatch = ''
-+    substituteInPlace src/main.cc --replace /usr/local $out
-+    substituteInPlace Makefile    --replace /usr/local $out
-+  '';
++  buildInputs = [
++    openssl
++    zlib
++    pam
++  ];
 +
-+  preInstall = ''
-+    mkdir -p $out/bin $out/share/applications $out/share/icons $out/man/man6
-+    cp misc/eureka.desktop $out/share/applications
-+    cp misc/eureka.ico $out/share/icons
-+    cp misc/eureka.6 $out/man/man6
-+  '';
++   # these tests require network access
++  checkFlags = [
++    "--skip=filehash::tests::remote_file_hash"
++    "--skip=filehash::tests::get_filehash_unit_test"
++  ];
 +
 +  meta = with lib; {
-+    homepage = "https://eureka-editor.sourceforge.net";
-+    description = "A map editor for the classic DOOM games, and a few related games such as Heretic and Hexen";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.all;
-+    badPlatforms = platforms.darwin;
-+    maintainers = with maintainers; [ neonfuz ];
++    description = "A Program to automatically decrypt and mount ZFS datasets using Yubikey HMAC as 2FA or any File on USB/SFTP/HTTPS.";
++    homepage = "https://github.com/ashuio/shavee";
++    license = licenses.mit;
++    maintainers = with maintainers; [jasonodoom];
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 26eda3fd3b0a..949b6b5ec887 100644
+index 949b6b5ec887..dc1528b4cfe0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35665,8 +35665,6 @@ with pkgs;
+@@ -33702,8 +33702,6 @@ with pkgs;
  
-   drumkv1 = libsForQt5.callPackage ../applications/audio/drumkv1 { };
+   shadowfox = callPackage ../tools/networking/shadowfox { };
  
--  eureka-editor = callPackage ../applications/misc/eureka-editor { };
+-  shavee = callPackage ../applications/misc/shavee { };
 -
-   eureka-ideas = callPackage ../applications/misc/eureka-ideas {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
-@@ -35747,6 +35745,8 @@ with pkgs;
+   shell_gpt = callPackage ../tools/misc/shell_gpt { };
  
-   crispyDoom = callPackage ../games/doom-ports/crispy-doom { };
+   shfmt = callPackage ../tools/text/shfmt { };
+@@ -35759,6 +35757,8 @@ with pkgs;
  
-+  eureka-editor = callPackage ../games/doom-ports/eureka-editor { };
+   rbdoom-3-bfg = callPackage ../games/doom-ports/rbdoom-3-bfg { };
+ 
++  shavee = callPackage ../games/doom-ports/shavee { };
 +
-   enyo-launcher = libsForQt5.callPackage ../games/doom-ports/enyo-launcher { };
+   zandronum = callPackage ../games/doom-ports/zandronum { };
  
-   eternity = callPackage ../games/doom-ports/eternity-engine { };
+   zandronum-server = zandronum.override {
