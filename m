@@ -1,44 +1,65 @@
-From: "pkern" <pkern@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFHSEnv: restrict pkgsi686Linux to x86_64-linux
-Date: Mon, 01 May 2023 12:31:34 +0000
-Message-ID: <229276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFHSEnv: restrict pkgsi686Linux to x86_64-linux
+Date: Mon, 01 May 2023 12:31:35 +0000
+Message-ID: <229276.patch.d63a432b0e30@nixpkgs.nixlore.dev>
+In-Reply-To: <229276@nixpkgs.nixlore.dev>
+References: <229276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229276/commits/d63a432b0e30822009b0971cefe1fa3479bd83ec
 X-GitHub-Login: pkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This backports commit 7bb79b2b1f0f5790db9e45cdf013147d91a068e5 from master to nixos-22.11. Without it Plex will not build correctly on aarch64-linux and error out with "i686 Linux package set can only be used with the x86 family.". An automated backport would not work because there is a conflict.
-
-###### Things done
-
-It looks like nixpkgs-review does not support backports, so maybe we can throw this into ofborg and see if the reverse dependencies are all fine? I don't think that the change in itself is significant, although it fixes a long-time broken experience on aarch64-linux.
-
-I'm also not sure if this is the right way to request a backport. :upside_down_face: 
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Backport of 3c6e26b2ee808e3a895a83713904b63ba5dbc3bf to nixos-22.11.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229276
-base-commit: d529862de0cdabaebac67a48d825af99c2c3b50d
+ pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix | 5 ++++-
+ pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix     | 2 +-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
+index c539d671e983..97e0fe9fc938 100644
+--- a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
++++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, callPackage, runCommandLocal, writeShellScriptBin, glibc, pkgsi686Linux, coreutils, bubblewrap }:
++{ lib, stdenv, callPackage, runCommandLocal, writeShellScriptBin, glibc, pkgsi686Linux, coreutils, bubblewrap }:
+ 
+ let buildFHSEnv = callPackage ./env.nix { }; in
+ 
+@@ -100,6 +100,7 @@ let
+     exec ${run} "$@"
+   '';
+ 
++  indentLines = str: lib.concatMapStrings (s: s + "\n") (map (s: "  " + s) (filter (s: s != "") (lib.splitString "\n" str)));
+   bwrapCmd = { initArgs ? "" }: ''
+     blacklist=(/nix /dev /proc /etc)
+     ro_mounts=()
+@@ -164,11 +165,13 @@ let
+       --symlink /etc/ld.so.cache ${glibc}/etc/ld.so.cache \
+       --ro-bind ${glibc}/etc/rpc ${glibc}/etc/rpc \
+       --remount-ro ${glibc}/etc \
++  '' + lib.optionalString (stdenv.isx86_64 && stdenv.isLinux) (indentLines ''
+       --tmpfs ${pkgsi686Linux.glibc}/etc \
+       --symlink /etc/ld.so.conf ${pkgsi686Linux.glibc}/etc/ld.so.conf \
+       --symlink /etc/ld.so.cache ${pkgsi686Linux.glibc}/etc/ld.so.cache \
+       --ro-bind ${pkgsi686Linux.glibc}/etc/rpc ${pkgsi686Linux.glibc}/etc/rpc \
+       --remount-ro ${pkgsi686Linux.glibc}/etc \
++  '') + ''
+       ${etcBindFlags}
+       "''${ro_mounts[@]}"
+       "''${symlinks[@]}"
+diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
+index 7ebcba73708c..80d31edb7d3f 100644
+--- a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
++++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
+@@ -53,7 +53,7 @@ let
+ 
+   ldconfig = writeShellScriptBin "ldconfig" ''
+     # due to a glibc bug, 64-bit ldconfig complains about patchelf'd 32-bit libraries, so we're using 32-bit ldconfig
+-    exec ${pkgsi686Linux.glibc.bin}/bin/ldconfig -f /etc/ld.so.conf -C /etc/ld.so.cache "$@"
++    exec ${if stdenv.isx86_64 && stdenv.isLinux then pkgsi686Linux.glibc.bin else pkgs.glibc.bin}/bin/ldconfig -f /etc/ld.so.conf -C /etc/ld.so.cache "$@"
+   '';
+   etcProfile = writeText "profile" ''
+     export PS1='${name}-chrootenv:\u@\h:\w\$ '
