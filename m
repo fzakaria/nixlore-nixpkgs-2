@@ -1,36 +1,28 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.buildkite: 0.16.0 -> 0.17.0
-Date: Mon, 01 May 2023 03:07:45 +0000
-Message-ID: <229217.patch.91becc8a65e3@nixpkgs.nixlore.dev>
-In-Reply-To: <229217@nixpkgs.nixlore.dev>
-References: <229217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.rouge-score: init at 0.1.2
+Date: Mon, 01 May 2023 03:08:38 +0000
+Message-ID: <229208.rc1181366307@nixpkgs.nixlore.dev>
+In-Reply-To: <229208.patch.ed70c1547b2f@nixpkgs.nixlore.dev>
+References: <229208@nixpkgs.nixlore.dev> <229208.patch.ed70c1547b2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229217/commits/91becc8a65e3d1aad5af7e28431c937803fcb1a5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229208#discussion_r1181366307
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/rouge-score/default.nix b/pkgs/development/python-modules/rouge-score/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +, fetchFromGitHub
+> +, python
+> +, buildPythonPackage
+> +, absl-py
+> +, nltk
+> +, numpy
+> +, six
+> +, pytest
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 6738111315af..22b8609c3bbf 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -182,11 +182,11 @@
-     "vendorHash": "sha256-jOscYbwZ8m4smGiAy2vNhPMTAUnINkpuVRQ8E6LpWVw="
-   },
-   "buildkite": {
--    "hash": "sha256-/LTUDnE5XB8Gwbs+CroJW+3pM7opNSVQFWvRQWQjFqc=",
-+    "hash": "sha256-nwGnt/+pSR1rGiXZ1RJIpekT+i0k4ZmMN27VpYCDVU0=",
-     "homepage": "https://registry.terraform.io/providers/buildkite/buildkite",
-     "owner": "buildkite",
-     "repo": "terraform-provider-buildkite",
--    "rev": "v0.16.0",
-+    "rev": "v0.17.0",
-     "spdx": "MIT",
-     "vendorHash": "sha256-ZXjmR1maiiLeWipXGOAGfLEuot9TsrzAX4EPRNQ5Gbo="
-   },
+```suggestion
+```
