@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] espeak-ng: mark broken if cross, omit from chromium
-Date: Mon, 01 May 2023 14:27:10 +0000
-Message-ID: <225113.closed.1682951230@nixpkgs.nixlore.dev>
-In-Reply-To: <225113@nixpkgs.nixlore.dev>
-References: <225113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nextcloud: Add support for PostgreSQL in database.createLocally
+Date: Mon, 01 May 2023 18:05:50 +0000
+Message-ID: <225196.c1530025869@nixpkgs.nixlore.dev>
+In-Reply-To: <225196@nixpkgs.nixlore.dev>
+References: <225196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225113
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225196#issuecomment-1530025869
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This feature got implemented in https://github.com/NixOS/nixpkgs/pull/229159 Thank you for your PR
