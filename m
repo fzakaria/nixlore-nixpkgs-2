@@ -1,17 +1,22 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdcm: enable tests
-Date: Mon, 01 May 2023 00:11:01 +0000
-Message-ID: <228811.r1407218922@nixpkgs.nixlore.dev>
-In-Reply-To: <228811@nixpkgs.nixlore.dev>
-References: <228811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu-vm: support TPM usecases
+Date: Mon, 01 May 2023 00:23:15 +0000
+Message-ID: <229035.rc1181324477@nixpkgs.nixlore.dev>
+In-Reply-To: <229035.rc1181159747@nixpkgs.nixlore.dev>
+References: <229035@nixpkgs.nixlore.dev> <229035.rc1181159747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228811#pullrequestreview-1407218922
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229035#discussion_r1181324477
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -796,6 +796,42 @@ in
+>        };
+>      };
+>  
+> +    virtualisation.tpm = {
 
-Reviewed-by: tfmoraes <tfmoraes@users.noreply.github.com>
+Good point.
