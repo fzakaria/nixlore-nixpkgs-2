@@ -1,24 +1,33 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "htkarabulut" <htkarabulut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-language-server packaging issues
-Date: Mon, 01 May 2023 18:52:45 +0000
-Message-ID: <229337.c1530070273@nixpkgs.nixlore.dev>
-In-Reply-To: <229337@nixpkgs.nixlore.dev>
-References: <229337@nixpkgs.nixlore.dev>
+Subject: Package request: minbrowser
+Date: Mon, 01 May 2023 18:55:13 +0000
+Message-ID: <229341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229337#issuecomment-1530070273
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229341
+X-GitHub-Login: htkarabulut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just use
+**Project description**
 
-```nix
-    (python3.withPackages (p: (with p; [
-      python-lsp-server
-      python-lsp-ruff
-    ])))
-```
+Min is a fast, minimal browser that protects your privacy. It includes an interface designed to minimize distractions, and features such as:
 
-and it just works so I'm not aware the problem. Is that a problem when multiple plugins are used?
+- Information from DuckDuckGo in the search bar.
+- Full-text search for visited pages
+- Ad and tracker blocking
+- Automatic reader view
+- Tasks (tab groups)
+- Password manager integration
+- Dark theme
+
+**Metadata**
+
+* homepage URL: https://minbrowser.org/
+* source URL: https://github.com/minbrowser/min
+* license: Apache-2.0
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229341
