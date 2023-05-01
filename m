@@ -1,19 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.plantuml-markdown: 3.8.1 -> 3.9.1
-Date: Mon, 01 May 2023 09:57:18 +0000
-Message-ID: <229251.r1407488553@nixpkgs.nixlore.dev>
-In-Reply-To: <229251@nixpkgs.nixlore.dev>
-References: <229251@nixpkgs.nixlore.dev>
+Subject: Re: cage: hangs on startup
+Date: Mon, 01 May 2023 09:57:44 +0000
+Message-ID: <229235.c1529532262@nixpkgs.nixlore.dev>
+In-Reply-To: <229235@nixpkgs.nixlore.dev>
+References: <229235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229251#pullrequestreview-1407488553
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229235#issuecomment-1529532262
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+OK, I worked around it by making the GPU visible to systemd:
 
-Change looks good to me.
+```
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="drm", KERNEL=="card0", TAG+="systemd"
+  '';
+```
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+and adding `dev-dri-card0.device` to the `after` and `wants` lists of `cage-tty1` (edited nixpkgs directly - haven't figured out how to do that from my config yet)
