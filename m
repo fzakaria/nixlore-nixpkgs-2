@@ -1,29 +1,27 @@
-From: "antoniocorbi" <antoniocorbi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dwl
-Date: Mon, 01 May 2023 08:07:58 +0000
-Message-ID: <228706.c1529465374@nixpkgs.nixlore.dev>
-In-Reply-To: <228706@nixpkgs.nixlore.dev>
-References: <228706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd: remove pipewire API workaround
+Date: Mon, 01 May 2023 08:12:52 +0000
+Message-ID: <229043.r1407439077@nixpkgs.nixlore.dev>
+In-Reply-To: <229043@nixpkgs.nixlore.dev>
+References: <229043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228706#issuecomment-1529465374
-X-GitHub-Login: antoniocorbi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229043#pullrequestreview-1407439077
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @kirillrdy !
+Approved.
 
-Thx for your support, I'll give  a spin to your suggestion.
+Result of `nixpkgs-review pr 229043` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If you don't mind I've one las question:
+  5 packages built:
 
-Maybe my problems are related to installing sway/dwl/etc... with home-manager? and another one, I would like to use dwl/sway from unstable so how should I modify, i.e. the line:
+- mpd
+- mpd-small
+- mpd-small.doc
+- mpd.doc
+- mpd.man
 
-```
-  programs.sway.enable = true;
-```
-
-in order to get unstable.sway?
-
-Once again, thanks for your help.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
