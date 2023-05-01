@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengrok: 1.12.0 -> 1.12.3
-Date: Mon, 01 May 2023 04:32:06 +0000
-Message-ID: <229112.merged.1682915526@nixpkgs.nixlore.dev>
-In-Reply-To: <229112@nixpkgs.nixlore.dev>
-References: <229112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-lint: 6.14.3 -> 6.15.0
+Date: Mon, 01 May 2023 04:33:37 +0000
+Message-ID: <229094.merged.1682915617@nixpkgs.nixlore.dev>
+In-Reply-To: <229094@nixpkgs.nixlore.dev>
+References: <229094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229094
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d46737f11841872e7980b1550511802db85c52b8.
+Merged into master as badf8010eeedbbefee00023eb227fa820e87644a.
