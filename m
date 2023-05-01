@@ -1,15 +1,17 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wireplumber: start wireplumber after xdg-deskop-portal if enabled
-Date: Sun, 30 Apr 2023 13:19:37 +0000
-Message-ID: <227257.closed.1682860777@nixpkgs.nixlore.dev>
-In-Reply-To: <227257@nixpkgs.nixlore.dev>
-References: <227257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoflake: depend on tomli for older pythons
+Date: Mon, 01 May 2023 01:45:14 +0000
+Message-ID: <227423.c1529238543@nixpkgs.nixlore.dev>
+In-Reply-To: <227423@nixpkgs.nixlore.dev>
+References: <227423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227257
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227423#issuecomment-1529238543
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@mweinelt @fabaff @yuriaisaka
+Would you please check this PR?
+It seems to be a fine patch.
