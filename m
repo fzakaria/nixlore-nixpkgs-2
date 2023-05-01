@@ -1,88 +1,210 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.pytest-emoji: init at 0.2.0
-Date: Mon, 01 May 2023 20:15:11 +0000
-Message-ID: <229359.patch.b7956895ee73@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.strawberry-graphql: 0.159.0 -> 0.176.0
+Date: Mon, 01 May 2023 20:15:12 +0000
+Message-ID: <229359.patch.dfb0349a78fc@nixpkgs.nixlore.dev>
 In-Reply-To: <229359@nixpkgs.nixlore.dev>
 References: <229359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229359/commits/b7956895ee73310cb88dc059a72d52ccde386854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229359/commits/dfb0349a78fc60be082db19aa885167d8f8e234b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/strawberry-graphql/strawberry/blob/0.176.0/CHANGELOG.md
 ---
- .../python-modules/pytest-emoji/default.nix   | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-emoji/default.nix
+ .../strawberry-graphql/default.nix            | 151 +++++++++++++++++-
+ 1 file changed, 143 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-emoji/default.nix b/pkgs/development/python-modules/pytest-emoji/default.nix
-new file mode 100644
-index 000000000000..1700c34fb37a
---- /dev/null
-+++ b/pkgs/development/python-modules/pytest-emoji/default.nix
-@@ -0,0 +1,49 @@
+diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
+index 9d25284b9c25..6f4dfd7689f7 100644
+--- a/pkgs/development/python-modules/strawberry-graphql/default.nix
++++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
+@@ -1,20 +1,56 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, fetchpatch, poetry-core, pythonOlder
+-, click, backports-cached-property, graphql-core, pygments, python-dateutil, python-multipart, typing-extensions
+-, aiohttp, asgiref, chalice, django, fastapi, flask, pydantic, sanic, starlette, uvicorn
 +{ lib
++, aiohttp
++, asgiref
++, backports-cached-property
 +, buildPythonPackage
++, chalice
++, channels
++, click
++, daphne
++, django
++, email-validator
++, fastapi
 +, fetchFromGitHub
-+, pytest
++, fetchpatch
++, flask
++, freezegun
++, graphql-core
++, libcst
++, mypy
++, poetry-core
++, pydantic
++, pygments
++, pyinstrument
++, pytest-aiohttp
++, pytest-asyncio
++, pytest-django
++, pytest-emoji
++, pytest-flask
++, pytest-snapshot
 +, pytestCheckHook
++, python-dateutil
++, python-multipart
 +, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pytest-emoji";
-+  version = "0.2.0";
-+  format = "setuptools";
-+
++, rich
++, sanic
++, sanic-testing
++, starlette
++, typing-extensions
++, uvicorn
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "strawberry-graphql";
+-  version = "0.159.0";
++  version = "0.176.0";
+   format = "pyproject";
+ 
+-  disabled = pythonOlder "3.6";
 +  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "strawberry-graphql";
+     repo = "strawberry";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-3fyls1W2Vx0nDtp7mta/8QeKM6RRsAbw3dWOnH1/jk0=";
++    hash = "sha256-e61wLFqc3HLCWUiVW3Gzbay1Oi8b7HsLT3+jPnbA4YY=";
+   };
+ 
+   patches = [
+@@ -25,22 +61,121 @@ buildPythonPackage rec {
+     })
+   ];
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --emoji --mypy-ini-file=mypy.ini --benchmark-disable" "" \
++  '';
 +
-+  src = fetchFromGitHub {
-+    owner = "hackebrot";
-+    repo = "pytest-emoji";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-GuKBbIIODDnMi9YMX3zR4Jc3cbK+Zibj1ZeWvYkUY24=";
+   nativeBuildInputs = [
+     poetry-core
+   ];
+ 
+   propagatedBuildInputs = [
+-    click backports-cached-property graphql-core pygments python-dateutil python-multipart typing-extensions
+-    aiohttp asgiref chalice django fastapi flask pydantic sanic starlette uvicorn
++    graphql-core
++    python-dateutil
++    typing-extensions
+   ];
+ 
++  passthru.optional-dependencies = {
++    aiohttp = [
++      aiohttp
++      pytest-aiohttp
++    ];
++    asgi = [
++      starlette
++      python-multipart
++    ];
++    debug = [
++      rich
++      libcst
++    ];
++    debug-server = [
++      click
++      libcst
++      pygments
++      python-multipart
++      rich
++      starlette
++      uvicorn
++    ];
++    django = [
++      django
++      pytest-django
++      asgiref
++    ];
++    channels = [
++      channels
++      asgiref
++    ];
++    flask = [
++      flask
++      pytest-flask
++    ];
++    # opentelemetry = [
++    #   opentelemetry-api
++    #   opentelemetry-sdk
++    # ];
++    pydantic = [
++      pydantic
++    ];
++    sanic = [
++      sanic
++    ];
++    fastapi = [
++      fastapi
++      python-multipart
++    ];
++    chalice = [
++      chalice
++    ];
++    cli = [
++      click
++      pygments
++      rich
++      libcst
++    ];
++    # starlite = [
++    #   starlite
++    # ];
++    pyinstrument = [
++      pyinstrument
++    ];
 +  };
-+
-+  buildInputs = [
-+    pytest
-+  ];
 +
 +  nativeCheckInputs = [
++    daphne
++    email-validator
++    freezegun
++    mypy
++    pytest-asyncio
++    pytest-emoji
++    pytest-snapshot
 +    pytestCheckHook
++    sanic-testing
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++
+   pythonImportsCheck = [
+     "strawberry"
+   ];
+ 
++  disabledTestPaths = [
++    "tests/benchmarks/"
++    "tests/cli/"
++    "tests/django/test_dataloaders.py"
++    "tests/exceptions/"
++    "tests/http/"
++    "tests/schema/extensions/"
++    "tests/schema/test_dataloaders.py"
++    "tests/schema/test_lazy/"
++    "tests/starlite/"
++    "tests/test_dataloaders.py"
++    "tests/utils/test_pretty_print.py"
 +  ];
 +
-+  pythonImportsCheck = [
-+    "pytest_emoji"
-+  ];
-+
-+  disabledTests = [
-+    # Test scompare CLI output
-+    "test_emoji_disabled_by_default_verbose"
-+    "test_emoji_enabled_verbose"
-+    "test_emoji_enabled_custom_verbose"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A pytest plugin that adds emojis to test result report";
-+    homepage = "https://github.com/hackebrot/pytest-emoji";
-+    changelog = "https://github.com/hackebrot/pytest-emoji/releases/tag/0.2.0";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3f1f14656478..32aadc2fc053 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9332,6 +9332,8 @@ self: super: with self; {
- 
-   pytest-dotenv = callPackage ../development/python-modules/pytest-dotenv { };
- 
-+  pytest-emoji = callPackage ../development/python-modules/pytest-emoji { };
-+
-   pytest-env = callPackage ../development/python-modules/pytest-env { };
- 
-   pytest-error-for-skips = callPackage ../development/python-modules/pytest-error-for-skips { };
+   meta = with lib; {
+     description = "A GraphQL library for Python that leverages type annotations";
+     homepage = "https://strawberry.rocks";
++    changelog = "https://github.com/strawberry-graphql/strawberry/blob/${version}/CHANGELOG.md";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ izorkin ];
+   };
