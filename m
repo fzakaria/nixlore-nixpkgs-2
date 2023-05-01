@@ -1,15 +1,17 @@
-From: "ragingpastry" <ragingpastry@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zarf: init at 0.26.2
-Date: Mon, 01 May 2023 14:21:48 +0000
-Message-ID: <228557.c1529769996@nixpkgs.nixlore.dev>
-In-Reply-To: <228557@nixpkgs.nixlore.dev>
-References: <228557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/62] With lib is bad
+Date: Mon, 01 May 2023 14:24:49 +0000
+Message-ID: <229030.c1529772578@nixpkgs.nixlore.dev>
+In-Reply-To: <229030@nixpkgs.nixlore.dev>
+References: <229030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228557#issuecomment-1529769996
-X-GitHub-Login: ragingpastry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030#issuecomment-1529772578
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything else I need to do for this MR?
+> Please do not merge this without enough approvals. I will convert into draft so that no one merge it by mistake in the meantime.
+
+I will not merge more than 70 commits, to not be so hard to review.
