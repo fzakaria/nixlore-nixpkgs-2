@@ -1,17 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: prismlauncher
-Date: Mon, 01 May 2023 20:44:30 +0000
-Message-ID: <229358.c1530223118@nixpkgs.nixlore.dev>
-In-Reply-To: <229358@nixpkgs.nixlore.dev>
-References: <229358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.ipyniivue: init at 1.0.2
+Date: Mon, 01 May 2023 20:45:33 +0000
+Message-ID: <229346.rc1181879345@nixpkgs.nixlore.dev>
+In-Reply-To: <229346.rc1181871455@nixpkgs.nixlore.dev>
+References: <229346@nixpkgs.nixlore.dev> <229346.rc1181871455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229358#issuecomment-1530223118
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229346#discussion_r1181879345
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is really weird. Looks like something went and replace the first occurrence of `8` in the source files with `(8, False)` in `tomlplusplus`.
+> diff --git a/pkgs/development/python-modules/jupyter-ui-poll/default.nix b/pkgs/development/python-modules/jupyter-ui-poll/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  ];
+> +
+> +  doCheck = false;  # no tests in package :(
+> +  pythonImportsCheck = [ "jupyter_ui_poll" ];
+> +
+> +  meta = with lib; {
+> +    description = "Block jupyter cell execution while interacting with widgets";
+> +    homepage = "https://github.com/Kirill888/jupyter-ui-poll";
 
-This is how it's supposed to look: https://github.com/marzer/tomlplusplus/blob/ad55bae8a11a6eee39e2292b01e95b529b105767/cmake/tomlplusplusConfigVersion.cmake.meson.in
+Done.
