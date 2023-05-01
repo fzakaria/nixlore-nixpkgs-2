@@ -1,17 +1,15 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asusctl: 4.5.8 -> 4.6.2
-Date: Mon, 01 May 2023 08:51:56 +0000
-Message-ID: <228951.c1529492281@nixpkgs.nixlore.dev>
-In-Reply-To: <228951@nixpkgs.nixlore.dev>
-References: <228951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] gnugrep: 3.7 -> 3.11
+Date: Mon, 01 May 2023 08:52:57 +0000
+Message-ID: <228714.c1529492751@nixpkgs.nixlore.dev>
+In-Reply-To: <228714@nixpkgs.nixlore.dev>
+References: <228714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228951#issuecomment-1529492281
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228714#issuecomment-1529492751
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md#backward-incompatibilities-sec-release-2305-incompatibilities
-
-Done. Tell me what you think of the addition.
+I personally wouldn't risk it, it's not like people have been anxiously waiting for this gnugrep update ;)
