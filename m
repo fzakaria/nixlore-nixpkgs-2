@@ -1,77 +1,42 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.ipyniivue: init at 1.0.2
-Date: Mon, 01 May 2023 19:25:57 +0000
-Message-ID: <229346.patch.0fd3f2326368@nixpkgs.nixlore.dev>
-In-Reply-To: <229346@nixpkgs.nixlore.dev>
-References: <229346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 2.3.209 -> 2.3.212
+Date: Mon, 01 May 2023 19:26:26 +0000
+Message-ID: <229347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229346/commits/0fd3f2326368b2f5e40ad1203bf929db011c59ee
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229347
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ipyniivue/default.nix      | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/ipyniivue/default.nix
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.3.209...2.3.212
 
-diff --git a/pkgs/development/python-modules/ipyniivue/default.nix b/pkgs/development/python-modules/ipyniivue/default.nix
-new file mode 100644
-index 000000000000..da55df0ac3ee
---- /dev/null
-+++ b/pkgs/development/python-modules/ipyniivue/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, hatchling
-+, hatch-jupyter-builder
-+, ipywidgets
-+, jupyter-ui-poll
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ipyniivue";
-+  version = "1.0.2";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-vFbEV/ZMXvKZeQUR536OZQ/5uIkt4tOWcCGRPMdc34I";
-+  };
-+
-+  nativeBuildInputs = [ hatchling hatch-jupyter-builder ];
-+
-+  propagatedBuildInputs = [ ipywidgets jupyter-ui-poll ];
-+
-+  nativeCheckImports = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "ipyniivue" ];
-+
-+  meta = with lib; {
-+    description = "Show a nifti image in a webgl 2.0 canvas within a jupyter notebook cell";
-+    homepage = "https://github.com/niivue/ipyniivue";
-+    changelog = "https://github.com/niivue/ipyniivue/releases/tag/${version}";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ bcdarwin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02fe9ecd77c3..da079a68e538 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4883,6 +4883,8 @@ self: super: with self; {
- 
-   ipydatawidgets = callPackage ../development/python-modules/ipydatawidgets { };
- 
-+  ipyniivue = callPackage ../development/python-modules/ipyniivue { };
-+
-   ipykernel = callPackage ../development/python-modules/ipykernel { };
- 
-   ipympl = callPackage ../development/python-modules/ipympl { };
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/2.3.212
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229347
+base-commit: dbe405fa8964a4eda46fab96e8df1f2a124d5f2a
