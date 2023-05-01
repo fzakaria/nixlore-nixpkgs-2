@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corectrl: 1.3.3 -> 1.3.5
-Date: Mon, 01 May 2023 02:37:54 +0000
-Message-ID: <229216.patch.b0b79328da01@nixpkgs.nixlore.dev>
-In-Reply-To: <229216@nixpkgs.nixlore.dev>
-References: <229216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: update 2023-05-01
+Date: Mon, 01 May 2023 03:07:44 +0000
+Message-ID: <229217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229216/commits/b0b79328da01df5a1ab913c442dae25f0678ea3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229217
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/corectrl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/applications/misc/corectrl/default.nix b/pkgs/applications/misc/corectrl/default.nix
-index 9f95163698a3..9c0a000bab0d 100644
---- a/pkgs/applications/misc/corectrl/default.nix
-+++ b/pkgs/applications/misc/corectrl/default.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec{
-   pname = "corectrl";
--  version = "1.3.3";
-+  version = "1.3.5";
- 
-   src = fetchFromGitLab {
-     owner = "corectrl";
-     repo = "corectrl";
-     rev = "v${version}";
--    sha256 = "sha256-WgtLDAjywHd9++7DvPfpfEXGbBQWx8kQxseIadho1YE=";
-+    sha256 = "sha256-HETD2+acxJf30iC6UwRXD/onFYo3ki4RwAAVs4NbSAw=";
-   };
-   patches = [
-     ./polkit-dir.patch
+https://github.com/NixOS/nixpkgs/actions/runs/4848015108
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229217
+base-commit: c8d358b3ade1ba08a945c794b797df3c01f9cbab
