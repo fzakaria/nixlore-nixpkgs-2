@@ -1,64 +1,24 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] theme-obsidian2: 2.22 -> 2.23
-Date: Mon, 01 May 2023 15:48:49 +0000
-Message-ID: <229315.patch.82395e8e244d@nixpkgs.nixlore.dev>
-In-Reply-To: <229315@nixpkgs.nixlore.dev>
-References: <229315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: implement PEP 668
+Date: Mon, 01 May 2023 15:48:59 +0000
+Message-ID: <229166.rc1181672345@nixpkgs.nixlore.dev>
+In-Reply-To: <229166.patch.398d374346c1@nixpkgs.nixlore.dev>
+References: <229166@nixpkgs.nixlore.dev> <229166.patch.398d374346c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229315/commits/82395e8e244d1741d1411b159750419a85f2594f
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229166#discussion_r1181672345
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update to version 2.23
-- use stdenvNoCC
-- replace duplicate files with symbolic links
----
- pkgs/data/themes/obsidian2/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -24,6 +24,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - KDE Plasma has been updated to v5.27, see [the release notes](https://kde.org/announcements/plasma/5/5.27.0/) for what is changed.
+>  
+> +- Python implements PEP 668, providing better feedback to users that try to run `pip install` system-wide.
 
-diff --git a/pkgs/data/themes/obsidian2/default.nix b/pkgs/data/themes/obsidian2/default.nix
-index a5bfac658b42..86b06f823535 100644
---- a/pkgs/data/themes/obsidian2/default.nix
-+++ b/pkgs/data/themes/obsidian2/default.nix
-@@ -1,21 +1,26 @@
- { lib
--, stdenv
-+, stdenvNoCC
- , fetchurl
- , gtk-engine-murrine
-+, jdupes
- , gitUpdater
- }:
- 
--stdenv.mkDerivation rec {
-+stdenvNoCC.mkDerivation rec {
-   pname = "theme-obsidian2";
--  version = "2.22";
-+  version = "2.23";
- 
-   src = fetchurl {
-     url = "https://github.com/madmaxms/theme-obsidian-2/releases/download/v${version}/obsidian-2-theme.tar.xz";
--    sha256 = "sha256-WvSlzCock0UMdvajHRBNHSugVMStR1FDt9vjzX5Kp8A=";
-+    sha256 = "sha256-yJoMS5XrHlMss+rdJ+xLJx0F9Hs1Cc+MFk+xyhRXaf0=";
-   };
- 
-   sourceRoot = ".";
- 
-+  nativeBuildInputs = [
-+    jdupes
-+  ];
-+
-   propagatedUserEnvPkgs = [
-     gtk-engine-murrine
-   ];
-@@ -24,6 +29,7 @@ stdenv.mkDerivation rec {
-     runHook preInstall
-     mkdir -p $out/share/themes
-     cp -a Obsidian-2* $out/share/themes
-+    jdupes --quiet --link-soft --recurse $out/share
-     runHook postInstall
-   '';
- 
+```suggestion
+- Python implements [PEP 668](https://peps.python.org/pep-0668/), providing better feedback to users that try to run `pip install` system-wide.
+```
