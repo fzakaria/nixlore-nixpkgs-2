@@ -1,46 +1,51 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tensorflow-lite: mark with `knownVulnerabilities`
-Date: Mon, 01 May 2023 21:41:19 +0000
-Message-ID: <229370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tensorflow-lite: mark with knownVulnerabilities
+Date: Mon, 01 May 2023 21:41:20 +0000
+Message-ID: <229370.patch.bbdaf29ab428@nixpkgs.nixlore.dev>
+In-Reply-To: <229370@nixpkgs.nixlore.dev>
+References: <229370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229370/commits/bbdaf29ab4283b4dc16840d59414e8fe36b71949
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This package has not been maintained and is now very out of date. We've overlooked its vulnerabilities for long enough. I spent a day trying to update this to a recent version without success - the hellscape that is tensorflow's build system(s) are too unworkable, even if we try following the cmake route.
-
-I invite the maintainer to update this (my branch of attempts is on my branch `risicle:ris-tensorflow-lite-2.11.1` in case it's any help) - it might be a matter of biting the bullet and switching this to bazel, but that tends to only be successful about half the time.
-
-Otherwise we've got to put this on the road towards removal.
-
-(I've only listed a fraction of the CVEs that potentially cover this package in `knownVulnerabilties`)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229370
-base-commit: 6a5fa3e44976187839480ab25eb4b428efde28da
+ .../science/math/tensorflow-lite/default.nix  | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/pkgs/development/libraries/science/math/tensorflow-lite/default.nix b/pkgs/development/libraries/science/math/tensorflow-lite/default.nix
+index a15b3512aec3..3426b0149ae0 100644
+--- a/pkgs/development/libraries/science/math/tensorflow-lite/default.nix
++++ b/pkgs/development/libraries/science/math/tensorflow-lite/default.nix
+@@ -176,5 +176,28 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
+     maintainers = with maintainers; [ cpcloud ];
+     platforms = [ "x86_64-linux" "aarch64-linux" ];
++    knownVulnerabilities = [
++      # at least some of
++      "CVE-2023-27579"
++      "CVE-2023-25801"
++      "CVE-2023-25676"
++      "CVE-2023-25675"
++      "CVE-2023-25674"
++      "CVE-2023-25673"
++      "CVE-2023-25671"
++      "CVE-2023-25670"
++      "CVE-2023-25669"
++      "CVE-2023-25668"
++      "CVE-2023-25667"
++      "CVE-2023-25665"
++      "CVE-2023-25666"
++      "CVE-2023-25664"
++      "CVE-2023-25663"
++      "CVE-2023-25662"
++      "CVE-2023-25660"
++      "CVE-2023-25659"
++      "CVE-2023-25658"
++      # and many many more
++    ];
+   };
+ }
