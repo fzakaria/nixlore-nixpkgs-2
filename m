@@ -1,146 +1,128 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] dhewm3: move to games/doom-ports
-Date: Mon, 01 May 2023 19:29:01 +0000
-Message-ID: <229348.patch.6f381764781f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] eureka-editor: move to games/doom-ports
+Date: Mon, 01 May 2023 19:29:02 +0000
+Message-ID: <229348.patch.b14d7fbe44f2@nixpkgs.nixlore.dev>
 In-Reply-To: <229348@nixpkgs.nixlore.dev>
 References: <229348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229348/commits/6f381764781f6cb41576f02857826e5bafcf8be6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229348/commits/b14d7fbe44f2e853132f1572fff224adbaa1a95b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/dhewm3/default.nix            | 45 ------------------------
- pkgs/games/doom-ports/dhewm3/default.nix | 45 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  4 +--
- 3 files changed, 47 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/games/dhewm3/default.nix
- create mode 100644 pkgs/games/doom-ports/dhewm3/default.nix
+ .../misc/eureka-editor/default.nix            | 36 -------------------
+ .../doom-ports/eureka-editor/default.nix      | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 3 files changed, 38 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/applications/misc/eureka-editor/default.nix
+ create mode 100644 pkgs/games/doom-ports/eureka-editor/default.nix
 
-diff --git a/pkgs/games/dhewm3/default.nix b/pkgs/games/dhewm3/default.nix
+diff --git a/pkgs/applications/misc/eureka-editor/default.nix b/pkgs/applications/misc/eureka-editor/default.nix
 deleted file mode 100644
-index 20e9f986f0c9..000000000000
---- a/pkgs/games/dhewm3/default.nix
+index 6beae458d293..000000000000
+--- a/pkgs/applications/misc/eureka-editor/default.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, cmake, SDL2, libGLU, libGL, zlib, libjpeg, libogg, libvorbis
--, openal, curl, copyDesktopItems, makeDesktopItem }:
+@@ -1,36 +0,0 @@
+-{ lib, stdenv, fetchzip, fltk, zlib, xdg-utils, xorg, libjpeg, libGLU }:
 -
 -stdenv.mkDerivation rec {
--  pname = "dhewm3";
--  version = "1.5.2";
+-  pname = "eureka-editor";
+-  version = "1.27b";
 -
--  src = fetchFromGitHub {
--    owner = "dhewm";
--    repo = "dhewm3";
--    rev = version;
--    sha256 = "sha256-3ONOP/pRp04rxehXxgCCan1fPCqAs2bVDU/R4HPN1xQ=";
+-  src = fetchzip {
+-    url = "mirror://sourceforge/eureka-editor/Eureka/${lib.versions.majorMinor version}/eureka-${version}-source.tar.gz";
+-    sha256 = "075w7xxsgbgh6dhndc1pfxb2h1s5fhsw28yl1c025gmx9bb4v3bf";
 -  };
 -
--  # Add libGLU libGL linking
--  patchPhase = ''
--    sed -i 's/\<idlib\()\?\)$/idlib GL\1/' neo/CMakeLists.txt
+-  buildInputs = [ fltk zlib xdg-utils libjpeg xorg.libXinerama libGLU ];
+-
+-  enableParallelBuilding = true;
+-
+-  postPatch = ''
+-    substituteInPlace src/main.cc --replace /usr/local $out
+-    substituteInPlace Makefile    --replace /usr/local $out
 -  '';
 -
--  preConfigure = ''
--    cd "$(ls -d dhewm3-*.src)"/neo
+-  preInstall = ''
+-    mkdir -p $out/bin $out/share/applications $out/share/icons $out/man/man6
+-    cp misc/eureka.desktop $out/share/applications
+-    cp misc/eureka.ico $out/share/icons
+-    cp misc/eureka.6 $out/man/man6
 -  '';
--
--  nativeBuildInputs = [ cmake copyDesktopItems ];
--  buildInputs = [ SDL2 libGLU libGL zlib libjpeg libogg libvorbis openal curl ];
--
--  desktopItems = [
--    (makeDesktopItem {
--      name = "dhewm3";
--      exec = "dhewm3";
--      desktopName = "Doom 3";
--      categories = [ "Game" ];
--    })
--  ];
--
--  hardeningDisable = [ "format" ];
 -
 -  meta = with lib; {
--    homepage = "https://github.com/dhewm/dhewm3";
--    description = "Doom 3 port to SDL";
--    license = lib.licenses.gpl3;
--    maintainers = with maintainers; [ MP2E ];
--    platforms = with platforms; linux;
+-    homepage = "https://eureka-editor.sourceforge.net";
+-    description = "A map editor for the classic DOOM games, and a few related games such as Heretic and Hexen";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.all;
+-    badPlatforms = platforms.darwin;
+-    maintainers = with maintainers; [ neonfuz ];
 -  };
 -}
-diff --git a/pkgs/games/doom-ports/dhewm3/default.nix b/pkgs/games/doom-ports/dhewm3/default.nix
+diff --git a/pkgs/games/doom-ports/eureka-editor/default.nix b/pkgs/games/doom-ports/eureka-editor/default.nix
 new file mode 100644
-index 000000000000..20e9f986f0c9
+index 000000000000..6beae458d293
 --- /dev/null
-+++ b/pkgs/games/doom-ports/dhewm3/default.nix
-@@ -0,0 +1,45 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, SDL2, libGLU, libGL, zlib, libjpeg, libogg, libvorbis
-+, openal, curl, copyDesktopItems, makeDesktopItem }:
++++ b/pkgs/games/doom-ports/eureka-editor/default.nix
+@@ -0,0 +1,36 @@
++{ lib, stdenv, fetchzip, fltk, zlib, xdg-utils, xorg, libjpeg, libGLU }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "dhewm3";
-+  version = "1.5.2";
++  pname = "eureka-editor";
++  version = "1.27b";
 +
-+  src = fetchFromGitHub {
-+    owner = "dhewm";
-+    repo = "dhewm3";
-+    rev = version;
-+    sha256 = "sha256-3ONOP/pRp04rxehXxgCCan1fPCqAs2bVDU/R4HPN1xQ=";
++  src = fetchzip {
++    url = "mirror://sourceforge/eureka-editor/Eureka/${lib.versions.majorMinor version}/eureka-${version}-source.tar.gz";
++    sha256 = "075w7xxsgbgh6dhndc1pfxb2h1s5fhsw28yl1c025gmx9bb4v3bf";
 +  };
 +
-+  # Add libGLU libGL linking
-+  patchPhase = ''
-+    sed -i 's/\<idlib\()\?\)$/idlib GL\1/' neo/CMakeLists.txt
++  buildInputs = [ fltk zlib xdg-utils libjpeg xorg.libXinerama libGLU ];
++
++  enableParallelBuilding = true;
++
++  postPatch = ''
++    substituteInPlace src/main.cc --replace /usr/local $out
++    substituteInPlace Makefile    --replace /usr/local $out
 +  '';
 +
-+  preConfigure = ''
-+    cd "$(ls -d dhewm3-*.src)"/neo
++  preInstall = ''
++    mkdir -p $out/bin $out/share/applications $out/share/icons $out/man/man6
++    cp misc/eureka.desktop $out/share/applications
++    cp misc/eureka.ico $out/share/icons
++    cp misc/eureka.6 $out/man/man6
 +  '';
-+
-+  nativeBuildInputs = [ cmake copyDesktopItems ];
-+  buildInputs = [ SDL2 libGLU libGL zlib libjpeg libogg libvorbis openal curl ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "dhewm3";
-+      exec = "dhewm3";
-+      desktopName = "Doom 3";
-+      categories = [ "Game" ];
-+    })
-+  ];
-+
-+  hardeningDisable = [ "format" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/dhewm/dhewm3";
-+    description = "Doom 3 port to SDL";
-+    license = lib.licenses.gpl3;
-+    maintainers = with maintainers; [ MP2E ];
-+    platforms = with platforms; linux;
++    homepage = "https://eureka-editor.sourceforge.net";
++    description = "A map editor for the classic DOOM games, and a few related games such as Heretic and Hexen";
++    license = licenses.gpl2Plus;
++    platforms = platforms.all;
++    badPlatforms = platforms.darwin;
++    maintainers = with maintainers; [ neonfuz ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b2f7dc10b3b0..26eda3fd3b0a 100644
+index 26eda3fd3b0a..949b6b5ec887 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35739,6 +35739,8 @@ with pkgs;
+@@ -35665,8 +35665,6 @@ with pkgs;
  
-   ### GAMES/DOOM-PORTS
+   drumkv1 = libsForQt5.callPackage ../applications/audio/drumkv1 { };
  
-+  dhewm3 = callPackage ../games/doom-ports/dhewm3 { };
-+
-   doomseeker = qt5.callPackage ../games/doom-ports/doomseeker { };
- 
-   chocolateDoom = callPackage ../games/doom-ports/chocolate-doom { };
-@@ -36015,8 +36017,6 @@ with pkgs;
-     };
-   };
- 
--  dhewm3 = callPackage ../games/dhewm3 { };
+-  eureka-editor = callPackage ../applications/misc/eureka-editor { };
 -
-   domination = callPackage ../games/domination { };
+   eureka-ideas = callPackage ../applications/misc/eureka-ideas {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+@@ -35747,6 +35745,8 @@ with pkgs;
  
-   duckmarines = callPackage ../games/duckmarines { love = love_0_10; };
+   crispyDoom = callPackage ../games/doom-ports/crispy-doom { };
+ 
++  eureka-editor = callPackage ../games/doom-ports/eureka-editor { };
++
+   enyo-launcher = libsForQt5.callPackage ../games/doom-ports/enyo-launcher { };
+ 
+   eternity = callPackage ../games/doom-ports/eternity-engine { };
