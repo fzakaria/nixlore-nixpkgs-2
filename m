@@ -1,63 +1,47 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vulkan/update-script: always update to latest upstream tags
-Date: Mon, 01 May 2023 11:52:47 +0000
-Message-ID: <229273.patch.19ca45e39f1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vulkan-tools: 1.3.243 -> 1.3.249, remove vulkan-headers version check
+Date: Mon, 01 May 2023 11:52:48 +0000
+Message-ID: <229273.patch.064bcc58cd40@nixpkgs.nixlore.dev>
 In-Reply-To: <229273@nixpkgs.nixlore.dev>
 References: <229273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229273/commits/19ca45e39f1dd7ec9f35cf836c7e7a3ff7f18304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229273/commits/064bcc58cd4013825212f558d1e64abfdab9154d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only the loader and the headers need to stay in sync, everything else is fine being mismatched,
-and this way we're not stuck to the LunarG release cycles.
+The tools build just fine with older/newer headers generally.
 ---
- .../libraries/vulkan-headers/update.sh        | 24 ++++++++++++-------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ pkgs/tools/graphics/vulkan-tools/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/vulkan-headers/update.sh b/pkgs/development/libraries/vulkan-headers/update.sh
-index 9857af699e2f..b61be25ca2e7 100755
---- a/pkgs/development/libraries/vulkan-headers/update.sh
-+++ b/pkgs/development/libraries/vulkan-headers/update.sh
-@@ -1,23 +1,29 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl jq nix-update
-+#!nix-shell -i bash -p nix-update
+diff --git a/pkgs/tools/graphics/vulkan-tools/default.nix b/pkgs/tools/graphics/vulkan-tools/default.nix
+index 47a17158653f..d3ffe35ff964 100644
+--- a/pkgs/tools/graphics/vulkan-tools/default.nix
++++ b/pkgs/tools/graphics/vulkan-tools/default.nix
+@@ -21,13 +21,13 @@
  
- set -euf -o pipefail
+ stdenv.mkDerivation rec {
+   pname = "vulkan-tools";
+-  version = "1.3.243.0";
++  version = "1.3.249";
  
--NEW_VERSION=$(curl https://vulkan.lunarg.com/sdk/latest/linux.json | jq -r '.linux')
--
--VULKAN_SDK_PACKAGES=(
-+V_PACKAGES=(
-     "vulkan-headers"
--    "spirv-headers"
--    "glslang"
-     "vulkan-loader"
-     "spirv-tools"
--    "spirv-cross"
-     "vulkan-validation-layers"
-     "vulkan-tools"
-     "vulkan-tools-lunarg"
-     "vulkan-extension-layer"
- )
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "Vulkan-Tools";
+-    rev = "sdk-${version}";
+-    hash = "sha256-8XJON+iBEPRtuQWf1bPXyOJHRkuRLnLXgTIjk7gYQwE=";
++    rev = "v${version}";
++    hash = "sha256-+d0Yp+e/wzlRmUIs4SffiphkqmM/7avJrt3JNOgO19I=";
+   };
  
--for P in "${VULKAN_SDK_PACKAGES[@]}"; do
--    nix-update "$P" --version "$NEW_VERSION" --commit
-+SDK_PACKAGES=(
-+    "spirv-headers"
-+    "spirv-cross"
-+)
-+
-+nix-update glslang --version-regex '(\d+\.\d+\.\d+)' --commit
-+
-+for P in "${V_PACKAGES[@]}"; do
-+    nix-update "$P" --version-regex "(?:v)(.*)" --commit
-+done
-+
-+for P in "${SDK_PACKAGES[@]}"; do
-+    nix-update "$P" --version-regex "(?:sdk-)(.*)" --commit
- done
+   nativeBuildInputs = [
+@@ -103,6 +103,5 @@ stdenv.mkDerivation rec {
+     platforms   = platforms.unix;
+     license     = licenses.asl20;
+     maintainers = [ maintainers.ralith ];
+-    broken = (version != vulkan-headers.version);
+   };
+ }
