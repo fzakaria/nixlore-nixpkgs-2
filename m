@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: update, switch to qt6, clean up, etc
-Date: Mon, 01 May 2023 11:15:44 +0000
-Message-ID: <228872.c1529597197@nixpkgs.nixlore.dev>
-In-Reply-To: <228872@nixpkgs.nixlore.dev>
-References: <228872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musl: tighten platforms
+Date: Mon, 01 May 2023 11:25:04 +0000
+Message-ID: <228712.merged.1682940304@nixpkgs.nixlore.dev>
+In-Reply-To: <228712@nixpkgs.nixlore.dev>
+References: <228712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228872#issuecomment-1529597197
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228712
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-staging-next merged, this should be a lot easier to test now.
+Merged into master as 5130c4f4ef66b1cf34d63220bdd1cc8f20de6515.
