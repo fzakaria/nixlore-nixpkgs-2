@@ -1,35 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buttercup-desktop: 2.19.0 -> 2.19.1
-Date: Mon, 01 May 2023 03:11:40 +0000
-Message-ID: <229219.patch.0e0ba1246ef4@nixpkgs.nixlore.dev>
-In-Reply-To: <229219@nixpkgs.nixlore.dev>
-References: <229219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.rouge-score: init at 0.1.2
+Date: Mon, 01 May 2023 03:13:28 +0000
+Message-ID: <229208.rc1181367358@nixpkgs.nixlore.dev>
+In-Reply-To: <229208.patch.ed70c1547b2f@nixpkgs.nixlore.dev>
+References: <229208@nixpkgs.nixlore.dev> <229208.patch.ed70c1547b2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229219/commits/0e0ba1246ef495b47082a26331c0be14c11de56a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229208#discussion_r1181367358
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/buttercup-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/rouge-score/default.nix b/pkgs/development/python-modules/rouge-score/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    cp ${testdata}/rouge/test_util.py .
+> +    substituteInPlace test_util.py \
+> +      --replace 'os.path.join(os.path.dirname(__file__), "testdata")' '${testdata}/rouge/testdata'
+> +  '';
+> +
+> +  nativeBuildInputs = [ absl-py nltk numpy six ];
+> +
+> +  enableParallelBuilding = true;
 
-diff --git a/pkgs/tools/security/buttercup-desktop/default.nix b/pkgs/tools/security/buttercup-desktop/default.nix
-index 1057e06f1754..bf590f2900a2 100644
---- a/pkgs/tools/security/buttercup-desktop/default.nix
-+++ b/pkgs/tools/security/buttercup-desktop/default.nix
-@@ -2,10 +2,10 @@
- 
- let
-   pname = "buttercup-desktop";
--  version = "2.19.0";
-+  version = "2.19.1";
-   src = fetchurl {
-     url = "https://github.com/buttercup/buttercup-desktop/releases/download/v${version}/Buttercup-linux-x86_64.AppImage";
--    sha256 = "sha256-0CoSgZvRYIGD8Jgk8FNZ7EesOpK5ccHe0LIbZnYyYJ0=";
-+    sha256 = "sha256-ELJXPnr5lFHIgDsqjbGbcto0JLsi11sMe7UjOki5yQA=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit pname src version; };
- 
+```suggestion
+```
+There is no need to build in parallel.
