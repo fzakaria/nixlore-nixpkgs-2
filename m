@@ -1,15 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nats-py: disable failing test
-Date: Mon, 01 May 2023 12:33:20 +0000
-Message-ID: <229256.merged.1682944400@nixpkgs.nixlore.dev>
-In-Reply-To: <229256@nixpkgs.nixlore.dev>
-References: <229256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] More vulkan updates
+Date: Mon, 01 May 2023 12:34:10 +0000
+Message-ID: <229273.c1529670575@nixpkgs.nixlore.dev>
+In-Reply-To: <229273@nixpkgs.nixlore.dev>
+References: <229273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229256
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229273#issuecomment-1529670575
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0656eec63aa318ae2076a8c5d5be505a5519a2f0.
+Result of `nixpkgs-review pr 229273` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- vulkan-tools-lunarg
+
+  17 packages built:
+
+- corectrl
+- goverlay
+- goverlay.man
+- gpu-viewer
+- hw-probe
+- libsForQt5.kinfocenter
+- lutris
+- lutris-free
+- lutris-unwrapped
+- lutris-unwrapped.dist
+- qmplay2
+- vkdt
+- vkdt-wayland
+- vulkan-extension-layer
+- vulkan-tools
+- vulkan-validation-layers
+- vulkan-validation-layers.headers
