@@ -1,39 +1,24 @@
-From: "Jack Leightcap" <jack@leightcap.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yosys: 0.27 -> 0.28 https://github.com/YosysHQ/yosys/releases/tag/yosys-0.28
-Date: Mon, 01 May 2023 22:07:08 +0000
-Message-ID: <229373.patch.3a31db0fe165@nixpkgs.nixlore.dev>
-In-Reply-To: <229373@nixpkgs.nixlore.dev>
-References: <229373@nixpkgs.nixlore.dev>
+Subject: Package request: update of Krita to version 5.1.5 (current is 5.1.3)
+Date: Mon, 01 May 2023 22:10:42 +0000
+Message-ID: <229374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229373/commits/3a31db0fe1656d42f117e2a4780de9afc32a4d67
-X-GitHub-Login: jleightcap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229374
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Jack Leightcap <jack@leightcap.com>
----
- pkgs/development/compilers/yosys/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Update krita package from 5.1.3 to 5.1.5**
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index 538dd40db450..ae9f441574be 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -71,13 +71,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname   = "yosys";
--  version = "0.27";
-+  version = "0.28";
- 
-   src = fetchFromGitHub {
-     owner = "YosysHQ";
-     repo  = "yosys";
-     rev   = "${pname}-${version}";
--    hash  = "sha256-u6SeVlmQVCF3xCGajxsv0ZAgMKg6aa6WdN3DLKTPNYo=";
-+    hash  = "sha256-z550IAyo4Rbq9/S2Vwgec3sy7KH2n95PH0k8vo/pBSE=";
-   };
- 
-   enableParallelBuilding = true;
+* homepage URL: https://krita.org/en/download/krita-desktop/
+* source URL: https://krita.org/en/download/krita-desktop/
+* platforms: linux
+
+![Screenshot from 2023-05-02 00-08-48](https://user-images.githubusercontent.com/23100970/235540192-0a81a641-f114-4aa9-95c8-a45936df95b9.png)
+
+![Screenshot from 2023-05-02 00-09-49](https://user-images.githubusercontent.com/23100970/235540262-2e444d51-33d8-40a9-9f75-4447ecfa960b.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229374
