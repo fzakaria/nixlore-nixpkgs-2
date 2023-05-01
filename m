@@ -1,27 +1,27 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: "SnO2WMaN" <SnO2WMaN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] himalaya: 0.7.1 -> 0.7.3
-Date: Mon, 01 May 2023 18:23:55 +0000
-Message-ID: <229320.rc1181779987@nixpkgs.nixlore.dev>
-In-Reply-To: <229320.rc1181749410@nixpkgs.nixlore.dev>
-References: <229320@nixpkgs.nixlore.dev> <229320.rc1181749410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] killport: init at 0.8.0
+Date: Mon, 01 May 2023 18:25:01 +0000
+Message-ID: <229259.rc1181780778@nixpkgs.nixlore.dev>
+In-Reply-To: <229259.rc1181619004@nixpkgs.nixlore.dev>
+References: <229259@nixpkgs.nixlore.dev> <229259.rc1181619004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229320#discussion_r1181779987
-X-GitHub-Login: soywod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229259#discussion_r1181780778
+X-GitHub-Login: SnO2WMaN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
-> @@ -10,37 +10,45 @@
+> diff --git a/pkgs/tools/misc/killport/default.nix b/pkgs/tools/misc/killport/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +  version = "0.7.3";
->  
->    src = fetchFromGitHub {
->      owner = "soywod";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-yAfNH9LSXlS/Hzi5kAuur5BX2vITMucprDzxhlV8RiY=";
-> +    sha256 = "sha256-HmH4qL70ii8rS8OeUnUxsy9/wMx+f2SBd1AyRqlfKfc=";
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "killport";
+> +  version = "0.6.0";
+> +
+> +  src = fetchCrate {
+> +    pname = pname;
+> +    version = version;
 
-Oh great, I did not know about this. Thank you!
+fixed.
