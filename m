@@ -1,27 +1,17 @@
-From: "jurraca" <jurraca@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nostr-rs-relay: init at 0.8.9
-Date: Mon, 01 May 2023 02:47:58 +0000
-Message-ID: <227946.rc1181362322@nixpkgs.nixlore.dev>
-In-Reply-To: <227946.rc1181338841@nixpkgs.nixlore.dev>
-References: <227946@nixpkgs.nixlore.dev> <227946.rc1181338841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/deepin: init
+Date: Mon, 01 May 2023 05:37:08 +0000
+Message-ID: <227936.c1529371769@nixpkgs.nixlore.dev>
+In-Reply-To: <227936@nixpkgs.nixlore.dev>
+References: <227936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227946#discussion_r1181362322
-X-GitHub-Login: jurraca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227936#issuecomment-1529371769
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nostr-rs-relay/default.nix b/pkgs/servers/nostr-rs-relay/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +, openssl
-> +, pkg-config
-> +, libiconv
-> +, darwin
-> +, protobuf
-> +,
-> +}:
-> +rustPlatform.buildRustPackage rec {
+![Capture d’écran 2023-05-01 à 08 34 36](https://user-images.githubusercontent.com/9713184/235411832-510ae34c-9535-4f19-b06e-14f53ce2d127.png)
 
-thanks, I missed the message detail, makes sense.
+Excellent work!
