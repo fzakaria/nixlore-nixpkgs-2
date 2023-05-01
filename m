@@ -1,54 +1,38 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "mahmoudk1000" <mahmoudk1000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tarball job: tag both derivations as big-parallel
-Date: Mon, 01 May 2023 06:27:07 +0000
-Message-ID: <229232.patch.f0d15b4e0dbe@nixpkgs.nixlore.dev>
-In-Reply-To: <229232@nixpkgs.nixlore.dev>
-References: <229232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anki-bin: 2.1.61 -> 2.1.62
+Date: Mon, 01 May 2023 06:29:40 +0000
+Message-ID: <229233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229232/commits/f0d15b4e0dbe5d30711e4adbad52127214a7b193
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229233
+X-GitHub-Login: mahmoudk1000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The aim here is to avoid exhausting RAM of our normal machines
-on hydra.nixos.org.  See #227945 for details.
+###### Description of changes
 
-(cherry picked from commit e471f6963fe60c3315e25afc98a16e180cad5a10)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/make-tarball.nix                 | 2 ++
- pkgs/top-level/nixpkgs-basic-release-checks.nix | 8 +++++++-
- 2 files changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
-index fca1b7d76e03..61ed61192d5c 100644
---- a/pkgs/top-level/make-tarball.nix
-+++ b/pkgs/top-level/make-tarball.nix
-@@ -32,6 +32,8 @@ pkgs.releaseTools.sourceTarball {
-     echo "git-revision is $(cat .git-revision)"
-   '';
- 
-+  requiredSystemFeatures = [ "big-parallel" ]; # 1 thread but ~36G RAM (!) see #227945
-+
-   nixpkgs-basic-release-checks = import ./nixpkgs-basic-release-checks.nix
-    { inherit nix pkgs nixpkgs supportedSystems; };
- 
-diff --git a/pkgs/top-level/nixpkgs-basic-release-checks.nix b/pkgs/top-level/nixpkgs-basic-release-checks.nix
-index e2b81b20c5b0..8d9a13ff9dc5 100644
---- a/pkgs/top-level/nixpkgs-basic-release-checks.nix
-+++ b/pkgs/top-level/nixpkgs-basic-release-checks.nix
-@@ -1,6 +1,12 @@
- { supportedSystems, nixpkgs, pkgs, nix }:
- 
--pkgs.runCommand "nixpkgs-release-checks" { src = nixpkgs; buildInputs = [nix]; } ''
-+pkgs.runCommand "nixpkgs-release-checks"
-+  {
-+    src = nixpkgs;
-+    buildInputs = [ nix ];
-+    requiredSystemFeatures = [ "big-parallel" ]; # 1 thread but ~10G RAM; see #227945
-+  }
-+  ''
-     set -o pipefail
- 
-     export NIX_STORE_DIR=$TMPDIR/store
+GitHub: https://github.com/NixOS/nixpkgs/pull/229233
+base-commit: ec5e9fa6893ad74c403c3810862b8876c1a76b02
