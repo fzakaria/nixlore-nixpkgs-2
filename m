@@ -1,38 +1,31 @@
-From: "Pavel Sobolev" <paveloom@riseup.net>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gut: 0.2.7 -> 0.2.8
-Date: Mon, 01 May 2023 14:47:30 +0000
-Message-ID: <229303.patch.29fa7a1a8b98@nixpkgs.nixlore.dev>
-In-Reply-To: <229303@nixpkgs.nixlore.dev>
-References: <229303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.19.0 -> 1.20.0
+Date: Mon, 01 May 2023 14:57:32 +0000
+Message-ID: <229282.c1529799246@nixpkgs.nixlore.dev>
+In-Reply-To: <229282@nixpkgs.nixlore.dev>
+References: <229282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229303/commits/29fa7a1a8b98457856fb1a28c9851432114a601e
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229282#issuecomment-1529799246
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/gut/default.nix b/pkgs/applications/version-management/gut/default.nix
-index 934184658dca..b710098ca965 100644
---- a/pkgs/applications/version-management/gut/default.nix
-+++ b/pkgs/applications/version-management/gut/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "gut";
--  version = "0.2.7";
-+  version = "0.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "julien040";
-     repo = "gut";
-     rev = version;
--    sha256 = "sha256-qmp6QWmyharyTzUVXlX/oJZWbeyegX/u8/vzi/pTSaA=";
-+    sha256 = "sha256-18Tqgl84QPCsFNyV2oGQnLRI7WPK24X+4Mxk8Eh3FIQ=";
-   };
- 
-   vendorSha256 = "sha256-E4jr+dskBdVXj/B5RW1AKyxxr+f/+ZW42OTO9XbCLuw=";
+I got another AttributeError, but I thought it was because I am not using GNOME.
+In fact, the current 1.19.0 has the same error.
+```
+(komikku:2633255): dconf-WARNING **: 23:52:56.256: failed to commit changes to dconf: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name ca.desrt.dconf was not provided by any .service files
+Traceback (most recent call last):
+  File "/nix/store/dgdvys47vkwz5yx4nw0dl16kg0wms7qc-komikku-1.20.0/lib/python3.10/site-packages/komikku/application.py", line 124, in do_command_line
+    self.do_activate()
+  File "/nix/store/dgdvys47vkwz5yx4nw0dl16kg0wms7qc-komikku-1.20.0/lib/python3.10/site-packages/komikku/application.py", line 119, in do_activate
+    self.window = ApplicationWindow(application=self, title='Komikku', icon_name=self.application_id)
+  File "/nix/store/dgdvys47vkwz5yx4nw0dl16kg0wms7qc-komikku-1.20.0/lib/python3.10/site-packages/komikku/application.py", line 274, in __init__
+    self.assemble_window()
+  File "/nix/store/dgdvys47vkwz5yx4nw0dl16kg0wms7qc-komikku-1.20.0/lib/python3.10/site-packages/komikku/application.py", line 387, in assemble_window
+    self.webview = Webview(self)
+  File "/nix/store/dgdvys47vkwz5yx4nw0dl16kg0wms7qc-komikku-1.20.0/lib/python3.10/site-packages/komikku/webview.py", line 55, in __init__
+    session_type = GLib.getenv('XDG_SESSION_TYPE').capitalize()
+AttributeError: 'NoneType' object has no attribute 'capitalize'
+```
