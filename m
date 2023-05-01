@@ -1,36 +1,39 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromium: set `TERM=dumb` for `ninja`
-Date: Mon, 01 May 2023 21:12:28 +0000
-Message-ID: <229367.patch.f27f5ca67bd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chromium: do not skip {pre,post}Build
+Date: Mon, 01 May 2023 21:12:29 +0000
+Message-ID: <229367.patch.b5a89ae93a19@nixpkgs.nixlore.dev>
 In-Reply-To: <229367@nixpkgs.nixlore.dev>
 References: <229367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229367/commits/f27f5ca67bd1604e154035b01313fe184bee539f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229367/commits/b5a89ae93a19c1f1fcb4aaede17c0466d7c00e8b
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In pkgs/development/tools/build-managers/ninja/setup-hook.sh,
-`ninjaBuildPhase()` sets `TERM=dumb` for the invocation of `ninja`
-in order to get progress output even when running on a remote
-builder.  Let's do the same here, since we don't use
-`ninjaBuildPhase()`.
+When overriding `buildPhase` it is important to remember to
+explicitly call `runHook preBuild` and `runHook postBuild`.
+
+I forget to do this all the time.
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/chromium/common.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index e6dcf83e3f3e..f4f6744ee0dd 100644
+index f4f6744ee0dd..f949b70c66be 100644
 --- a/pkgs/applications/networking/browsers/chromium/common.nix
 +++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -330,7 +330,7 @@ let
+@@ -340,7 +340,11 @@ let
+       '';
+       targets = extraAttrs.buildTargets or [];
+       commands = map buildCommand targets;
+-    in lib.concatStringsSep "\n" commands;
++    in ''
++      runHook preBuild
++      ${lib.concatStringsSep "\n" commands}
++      runHook postBuild
++    '';
  
-     buildPhase = let
-       buildCommand = target: ''
--        ninja -C "${buildPath}" -j$NIX_BUILD_CORES "${target}"
-+        TERM=dumb ninja -C "${buildPath}" -j$NIX_BUILD_CORES "${target}"
-         (
-           source chrome/installer/linux/common/installer.include
-           PACKAGE=$packageName
+     postFixup = ''
+       # Make sure that libGLESv2 and libvulkan are found by dlopen.
