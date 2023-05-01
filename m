@@ -1,10 +1,12 @@
-From: "thequux" <thequux@users.noreply.github.com>
+From: "TQ Hirsch" <thequux@thequux.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x3270: 4.0ga9 -> 4.2ga9
-Date: Mon, 01 May 2023 13:22:33 +0000
-Message-ID: <229287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x3270: 4.0ga9 -> 4.2ga9
+Date: Mon, 01 May 2023 13:22:34 +0000
+Message-ID: <229287.patch.7ea158851333@nixpkgs.nixlore.dev>
+In-Reply-To: <229287@nixpkgs.nixlore.dev>
+References: <229287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229287/commits/7ea158851333ac27e29df3751bac269ef9d4acdb
 X-GitHub-Login: thequux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Also installs manpages, which admittedly only link to the website.
 
-###### Description of changes
-
 Release notes: https://x3270.miraheze.org/wiki/Release_Notes/suite3270/4.2ga9
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229287
-base-commit: ccde02e9ff2c5789246c40987443954225d46bc1
+ pkgs/applications/terminal-emulators/x3270/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/x3270/default.nix b/pkgs/applications/terminal-emulators/x3270/default.nix
+index 8890d57b3203..d8234e974bf3 100644
+--- a/pkgs/applications/terminal-emulators/x3270/default.nix
++++ b/pkgs/applications/terminal-emulators/x3270/default.nix
+@@ -7,7 +7,7 @@
+ 
+ let
+   majorVersion = "4";
+-  minorVersion = "0";
++  minorVersion = "2";
+   versionSuffix = "ga9";
+ in stdenv.mkDerivation rec {
+   pname = "x3270";
+@@ -15,7 +15,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://x3270.bgp.nu/download/0${majorVersion}.0${minorVersion}/suite3270-${version}-src.tgz";
+-    sha256 = "0km24rgll0s4ji6iz8lvy5ra76ds162s95y33w5px6697cwqkp9j";
++    sha256 = "01i81lh8xbpz2nbj4hv2yfdh6mpv46jq6nb7b2c3w2pmhcvhq32z";
+   };
+ 
+   buildFlags = [ "unix" ];
+@@ -35,6 +35,8 @@ in stdenv.mkDerivation rec {
+     expat
+   ];
+ 
++  installTargets = [ "install" "install.man" ];
++
+   meta = with lib; {
+     description = "IBM 3270 terminal emulator for the X Window System";
+     homepage = "http://x3270.bgp.nu/index.html";
