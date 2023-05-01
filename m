@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.plantuml-markdown: 3.8.1 -> 3.9.1
-Date: Mon, 01 May 2023 11:42:26 +0000
-Message-ID: <229251.merged.1682941346@nixpkgs.nixlore.dev>
-In-Reply-To: <229251@nixpkgs.nixlore.dev>
-References: <229251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.cwl-upgrader: 1.2.4 -> 1.2.6
+Date: Mon, 01 May 2023 11:44:09 +0000
+Message-ID: <229268.c1529612231@nixpkgs.nixlore.dev>
+In-Reply-To: <229268@nixpkgs.nixlore.dev>
+References: <229268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229251
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229268#issuecomment-1529612231
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbe8274d2ab4eb00d8ec6a3766c499dbefb867d4.
+@ofborg build python310Packages.cwl-upgrader python311Packages.cwl-upgrader
