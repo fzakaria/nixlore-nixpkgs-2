@@ -1,40 +1,59 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishPlugins.github-copilot-cli-fish: init at 0.1.33
-Date: Mon, 01 May 2023 17:44:09 +0000
-Message-ID: <229329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishPlugins.github-copilot-cli-fish: init at 0.1.33
+Date: Mon, 01 May 2023 17:44:10 +0000
+Message-ID: <229329.patch.906025e445ee@nixpkgs.nixlore.dev>
+In-Reply-To: <229329@nixpkgs.nixlore.dev>
+References: <229329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229329/commits/906025e445ee67878cd69896c4e0275dc92af2ed
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add new Fish Shell plugin.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229329
-base-commit: 8670e496ffd093b60e74e7fa53526aa5920d09eb
+ pkgs/shells/fish/plugins/default.nix          |  2 ++
+ .../fish/plugins/github-copilot-cli-fish.nix  | 20 +++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
+
+diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
+index e6b7db5966a8..3c3a99b35e56 100644
+--- a/pkgs/shells/fish/plugins/default.nix
++++ b/pkgs/shells/fish/plugins/default.nix
+@@ -32,6 +32,8 @@ lib.makeScope newScope (self: with self; {
+ 
+   fzf-fish = callPackage ./fzf-fish.nix { };
+ 
++  github-copilot-cli-fish = callPackage ./github-copilot-cli-fish.nix { };
++
+   grc = callPackage ./grc.nix { };
+ 
+   humantime-fish = callPackage ./humantime-fish.nix { };
+diff --git a/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix b/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
+new file mode 100644
+index 000000000000..83192ad092f5
+--- /dev/null
++++ b/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
+@@ -0,0 +1,20 @@
++{ lib, buildFishPlugin, fetchFromGitHub }:
++
++buildFishPlugin rec {
++  pname = "github-copilot-cli.fish";
++  version = "0.1.33";
++
++  src = fetchFromGitHub {
++    owner = "z11i";
++    repo = pname;
++    rev = version;
++    hash = "sha256-dhACPlFrw1Z0dW0eA0IMnOelYJc7Fyz2D9u+rL1pyiM=";
++  };
++
++  meta = with lib; {
++    description = "GitHub Copilot CLI aliases for Fish Shell";
++    homepage = "https://github.com/z11i/github-copilot-cli.fish";
++    license = licenses.asl20;
++    maintainers = [ maintainers.malo ];
++  };
++}
