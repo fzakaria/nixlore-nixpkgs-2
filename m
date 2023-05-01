@@ -1,78 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python-language-server packaging issues
-Date: Mon, 01 May 2023 18:40:44 +0000
-Message-ID: <229337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brev-cli: build with Go 1.20
+Date: Mon, 01 May 2023 18:42:43 +0000
+Message-ID: <229338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229337
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229338
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm surprised we have multiple pylsp plugins packaged up, but I don't see a clear way to actually use them in a clean way.
+###### Description of changes
 
-They all depend on `python-lsp-server`, which makes propagating them into a `python-lsp-server` environment an infinite recursion.
+###### Things done
 
-Paired with the necessary overrides to make use of optional dependencies, this makes for a horrible usability, that warrants some explanation and documentation - ideally by its maintainers.
-
-How are all of you using and especially combining those packages?
-
-- python-lsp-black, pylsp-mypy @cpcloud 
-- python-lsp-jsonrpc, python-lsp-server @fabaff 
-- python-jsp-ruff @linsui 
-
-Crimes were committed while trying to come up with a way to use these together. What follows isn't a reasonable solution an enduser can come up with.
-
-```nix
-let
-  python = pkgs.python3.override {
-    packageOverrides = self: super: {
-      python-lsp-server = super.python-lsp-server.overridePythonAttrs (oldAttrs: {
-        propagatedBuildInputs = oldAttrs.propagatedBuildInputs or [] ++ [
-          self.python-lsp-black
-          self.python-lsp-ruff
-        ]
-        # completions & renaming
-        ++ oldAttrs.passthru.optional-dependencies.rope
-        # complexity
-        ++ oldAttrs.passthru.optional-dependencies.mccabe;
-      });
-
-      python-lsp-black = super.python-lsp-black.overridePythonAttrs (oldAttrs: {
-        postPatch = oldAttrs.postPatch or '''' + ''
-          substituteInPlace setup.cfg \
-            --replace "python-lsp-server>=1.4.0;" ""
-        '';
-
-        propagatedBuildInputs = with super; [
-          black
-          toml        
-        ];
-  
-        doCheck = false;
-      });
-
-      python-lsp-ruff = super.python-lsp-ruff.overridePythonAttrs (oldAttrs: {
-        postPatch = oldAttrs.postPatch or '''' + ''
-          sed -i '/python-lsp-server/d' pyproject.toml
-        '';
-      
-        nativeBuildInputs = with super; [
-          setuptools          
-        ];
-
-        propagatedBuildInputs = with super; [
-          lsprotocol
-          tomli
-        ];
-  
-        doCheck = false;
-      });
-    };
-  };
-in
-  environment.systemPackages = [ python.pkgs.python-lsp-server ];
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/229337
+GitHub: https://github.com/NixOS/nixpkgs/pull/229338
+base-commit: 103897b4fcd1af998d70f0af599b7ae8ccdd1082
