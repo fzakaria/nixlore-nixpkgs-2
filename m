@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eatb33ts" <eatb33ts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin4: fix build
-Date: Mon, 01 May 2023 03:51:56 +0000
-Message-ID: <229184.c1529315079@nixpkgs.nixlore.dev>
-In-Reply-To: <229184@nixpkgs.nixlore.dev>
-References: <229184@nixpkgs.nixlore.dev>
+Subject: Package request: ai-horde-worker
+Date: Mon, 01 May 2023 03:54:39 +0000
+Message-ID: <229221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229184#issuecomment-1529315079
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229221
+X-GitHub-Login: eatb33ts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+**Project description**
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2162
+This is a [crowdsourced distributed cluster](https://github.com/db0/AI-Horde) of [Image generation workers](https://github.com/db0/AI-Horde-Worker) and [text generation workers](https://github.com/KoboldAI/KoboldAI-Client).
+
+I suppose all three could use packaging, but the most useful would probably be image generation.
+
+**Metadata**
+
+* homepage URL: https://aihorde.net/
+* source URL: https://github.com/db0/AI-Horde-Worker
+* license: GNU Affero General Public License v3.0
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229221
