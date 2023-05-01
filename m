@@ -1,55 +1,89 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "Tebowy Seba" <3144357+tebowy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.11] armcord: 3.1.4 -> 3.1.7
-Date: Mon, 01 May 2023 13:09:47 +0000
-Message-ID: <229286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [22.11] armcord: 3.1.4 -> 3.1.7
+Date: Mon, 01 May 2023 13:09:48 +0000
+Message-ID: <229286.patch.d7043d0052c2@nixpkgs.nixlore.dev>
+In-Reply-To: <229286@nixpkgs.nixlore.dev>
+References: <229286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229286/commits/d7043d0052c2880c3ed32da4b689a4b3bd23330b
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-cherry picked from commit 83765a4
-
-There seems to be a regression in 3.1.5+ that causes a crash whenever you press the screenshare button, even with the "legacy" screencapture option, unless an alternative build of armcord using electron 21 is used, but those are only available from the armcord build server, which only has stable and dev versions of builds, rather than releases.
-If anyone could see if screensharing causes a crash for them also, it would be appreciated.
-
-[3.1.6 -> 3.1.7](https://github.com/ArmCord/ArmCord/releases/tag/v3.1.7)
-- Updated Electron
-- Disabled automatic Wayland
-- This update may fix some of the issues that you might've encountered when using screenshare in past ArmCord versions (v3.1.5-6).
-
-[3.14 -3.1.5->](https://github.com/ArmCord/ArmCord/releases/tag/v3.1.5)[ 3.1.6](https://github.com/ArmCord/ArmCord/releases/tag/v3.1.6)
-- Fixed arRPC not
-- Updated arRPC enabling process scanning on
-- Rewritten the
-- Performance
-- Updated
-- Added disable-autogain
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229286
-base-commit: d529862de0cdabaebac67a48d825af99c2c3b50d
+ .../instant-messengers/armcord/default.nix    | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/armcord/default.nix b/pkgs/applications/networking/instant-messengers/armcord/default.nix
+index bfe7ca2fcbd8..34e2dd292822 100644
+--- a/pkgs/applications/networking/instant-messengers/armcord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/armcord/default.nix
+@@ -4,6 +4,7 @@
+ , autoPatchelfHook
+ , dpkg
+ , makeWrapper
++, wrapGAppsHook
+ , alsa-lib
+ , at-spi2-atk
+ , at-spi2-core
+@@ -32,11 +33,13 @@
+ , systemd
+ , xdg-utils
+ , xorg
++, wayland
++, pipewire
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "armcord";
+-  version = "3.1.4";
++  version = "3.1.7";
+ 
+   src =
+     let
+@@ -45,15 +48,17 @@ stdenv.mkDerivation rec {
+       {
+         x86_64-linux = fetchurl {
+           url = "${base}/v${version}/ArmCord_${version}_amd64.deb";
+-          sha256 = "sha256-B/zDcW43ChhnAnGL+UEAt/QChxxEpv+yMgO7WsUi84k=";
++          sha256 = "sha256-c0ejSivQbxpPUQ6P0YUya3q1EJ1yF4RFGur11BMwz3o=";
+         };
+         aarch64-linux = fetchurl {
+           url = "${base}/v${version}/ArmCord_${version}_arm64.deb";
+-          sha256 = "sha256-cFmxs7HeF+jxtmZ827bQbRyuXhQx++x5iTIefZ55928=";
++          sha256 = "sha256-4yqe4eIO4AxsZNYCn99KTBqjQURB+G+gpT0Q17pcEvU=";
+         };
+       }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+-  nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper ];
++  nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper wrapGAppsHook ];
++
++  dontWrapGApps = true;
+ 
+   buildInputs = [
+     alsa-lib
+@@ -94,6 +99,8 @@ stdenv.mkDerivation rec {
+     xorg.libXScrnSaver
+     xorg.libxshmfence
+     xorg.libXtst
++    wayland
++    pipewire
+   ];
+ 
+   sourceRoot = ".";
+@@ -109,9 +116,11 @@ stdenv.mkDerivation rec {
+ 
+     # Wrap the startup command
+     makeWrapper $out/opt/ArmCord/armcord $out/bin/armcord \
++      "''${gappsWrapperArgs[@]}" \
++      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=UseOzonePlatform --enable-features=WebRTCPipeWireCapturer }}" \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}" \
+-      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]} \
+-      "''${gappsWrapperArgs[@]}"
++      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
+ 
+     # Fix desktop link
+     substituteInPlace $out/share/applications/armcord.desktop \
