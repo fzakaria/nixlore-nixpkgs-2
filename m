@@ -1,17 +1,15 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supergfxctl: 5.0.1 -> 5.1.1
-Date: Mon, 01 May 2023 07:48:23 +0000
-Message-ID: <228940.c1529448943@nixpkgs.nixlore.dev>
-In-Reply-To: <228940@nixpkgs.nixlore.dev>
-References: <228940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] gnugrep: 3.7 -> 3.11
+Date: Mon, 01 May 2023 07:52:08 +0000
+Message-ID: <228714.c1529450736@nixpkgs.nixlore.dev>
+In-Reply-To: <228714@nixpkgs.nixlore.dev>
+References: <228714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228940#issuecomment-1529448943
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228714#issuecomment-1529450736
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've minimized the scope of the patch and submitted it upstream instead. If upstream doesn't respond in a few days, we can probably merge this as-is.
-
-Great, let's see the answer of upstream.
+Today's cutoff for "breaking changes" in 23.05, so I wonder if this is worth squeezing in.  (I don't feel confident enough to merge now.)
