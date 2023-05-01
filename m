@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] temporal-cli: combine temporal-cli and tctl
-Date: Sun, 30 Apr 2023 13:52:45 +0000
-Message-ID: <217280.c1529030876@nixpkgs.nixlore.dev>
-In-Reply-To: <217280@nixpkgs.nixlore.dev>
-References: <217280@nixpkgs.nixlore.dev>
+Date: Mon, 01 May 2023 21:58:15 +0000
+Message-ID: <217280.rc1181924202@nixpkgs.nixlore.dev>
+In-Reply-To: <217280.patch.f326911cb926@nixpkgs.nixlore.dev>
+References: <217280@nixpkgs.nixlore.dev> <217280.patch.f326911cb926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217280#issuecomment-1529030876
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217280#discussion_r1181924202
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/cluster/temporal-cli/default.nix b/pkgs/applications/networking/cluster/temporal-cli/default.nix
+> @@ -1,35 +1,83 @@
+> [...]
+> +      installShellCompletion --cmd tctl \
+> +        --bash <($out/bin/tctl completion bash) \
+> +        --zsh <($out/bin/tctl completion zsh)
+> +    '';
+>    };
+> +in
+> +symlinkJoin {
+> +  name = "temporal-cli-${tctl.version}";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2161
+```suggestion
+  pname = "temporal-cli";
+  inherit (tctl) version;
+  name = "${pname}-${version}";
+```
