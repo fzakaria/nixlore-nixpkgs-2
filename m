@@ -1,42 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.django-model-utils: 4.2.0 -> 4.3.1
-Date: Mon, 01 May 2023 12:54:51 +0000
-Message-ID: <229283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.django-model-utils: 4.2.0 -> 4.3.1
+Date: Mon, 01 May 2023 12:54:52 +0000
+Message-ID: <229283.patch.9fb69343d1f5@nixpkgs.nixlore.dev>
+In-Reply-To: <229283@nixpkgs.nixlore.dev>
+References: <229283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229283/commits/9fb69343d1f53fe9cee86ba139eea072dd1f1a3f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/jazzband/django-model-utils/compare/4.2.0...4.3.1
-
-Changelog: https://github.com/jazzband/django-model-utils/blob/4.3.1/CHANGES.rst
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229283
-base-commit: 51a68ffbc60ef38d8bf16b84bc5648576699f9c6
+ .../development/python-modules/django-model-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-model-utils/default.nix b/pkgs/development/python-modules/django-model-utils/default.nix
+index ef41805b6e1d..255f95ceda67 100644
+--- a/pkgs/development/python-modules/django-model-utils/default.nix
++++ b/pkgs/development/python-modules/django-model-utils/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-model-utils";
+-  version = "4.2.0";
++  version = "4.3.1";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "jazzband";
+     repo = "django-model-utils";
+     rev = version;
+-    hash = "sha256-TLqvpP/ZaGGFdqnN+UHbhXv1K1YVYTYBkCiWCjYrFh8=";
++    hash = "sha256-p3/JO6wNwZPYX7MIgMj/0caHt5s+uL51Sxa28/VITxo=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
