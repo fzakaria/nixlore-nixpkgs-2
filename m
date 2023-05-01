@@ -1,40 +1,31 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "anna" <anna328p@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brscan5: fix sane config path
-Date: Mon, 01 May 2023 18:52:34 +0000
-Message-ID: <229340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brscan5: fix sane config path
+Date: Mon, 01 May 2023 18:52:35 +0000
+Message-ID: <229340.patch.de9db9a27ba0@nixpkgs.nixlore.dev>
+In-Reply-To: <229340@nixpkgs.nixlore.dev>
+References: <229340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229340/commits/de9db9a27ba038099b0412562f85e7a35ca23a5c
 X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes brscan5's config loading
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229340
-base-commit: 67f1596d11e7264900cd1a3fddd27d1dea92e318
+ nixos/modules/services/hardware/sane_extra_backends/brscan5.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/hardware/sane_extra_backends/brscan5.nix b/nixos/modules/services/hardware/sane_extra_backends/brscan5.nix
+index d29e0f542f55..a4f93221475d 100644
+--- a/nixos/modules/services/hardware/sane_extra_backends/brscan5.nix
++++ b/nixos/modules/services/hardware/sane_extra_backends/brscan5.nix
+@@ -94,7 +94,7 @@ in
+       { source = "${etcFiles}/etc/opt/brother/scanner/brscan5"; };
+     environment.etc."opt/brother/scanner/models" =
+       { source = "${etcFiles}/etc/opt/brother/scanner/brscan5/models"; };
+-    environment.etc."sane.d/dll.d/brother5.conf".source = "${pkgs.brscan5}/etc/sane.d/dll.d/brother.conf";
++    environment.etc."sane.d/dll.d/brother5.conf".source = "${pkgs.brscan5}/etc/sane.d/dll.d/brother5.conf";
+ 
+     assertions = [
+       { assertion = all (x: !(null != x.ip && null != x.nodename)) netDeviceList;
