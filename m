@@ -1,21 +1,37 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] [22.11] armcord: 3.1.4 -> 3.1.7
-Date: Mon, 01 May 2023 00:59:31 +0000
-Message-ID: <228399.c1529207969@nixpkgs.nixlore.dev>
-In-Reply-To: <228399@nixpkgs.nixlore.dev>
-References: <228399@nixpkgs.nixlore.dev>
+Subject: Re: Package request: EASYROAM
+Date: Mon, 01 May 2023 02:13:00 +0000
+Message-ID: <228158.c1529257329@nixpkgs.nixlore.dev>
+In-Reply-To: <228158@nixpkgs.nixlore.dev>
+References: <228158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399#issuecomment-1529207969
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228158#issuecomment-1529257329
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for now though:
+FYI: Those scripts are not needed on NixOS (or anywhere, really, connecting to eduroam is actually easy).
 
-Result of `nixpkgs-review pr 228399` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- armcord
+On NixOS, you can conveniently use wpa_supplicant declaratively:
+```nix
+{
+  networking.wireless = {
+    enable = true;
+    networks = {
+      "eduroam" = {
+        auth = ''
+          key_mgmt=WPA-EAP
+          pairwise=CCMP
+          auth_alg=OPEN
+          eap=PEAP
+          identity="12345678@example.com"
+          password="my cool secret pass"
+          phase2="auth=MSCHAPV2"
+        '';
+      };
+    };
+  };
+}
+```
