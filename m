@@ -1,23 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsCross.loongarch64-linux.freshBootstrapTools.bootstrapFiles: fix build
-Date: Tue, 02 May 2023 15:04:40 +0000
-Message-ID: <229289.rc1182681921@nixpkgs.nixlore.dev>
-In-Reply-To: <229289.rc1181676237@nixpkgs.nixlore.dev>
-References: <229289@nixpkgs.nixlore.dev> <229289.rc1181676237@nixpkgs.nixlore.dev>
+Subject: Re: Nix NSS name service (libnss_8.so) is incompatible with Debian/Ubuntu
+Date: Tue, 02 May 2023 15:07:05 +0000
+Message-ID: <229486.c1531646008@nixpkgs.nixlore.dev>
+In-Reply-To: <229486@nixpkgs.nixlore.dev>
+References: <229486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229289#discussion_r1182681921
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229486#issuecomment-1531646008
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-> @@ -69,7 +69,7 @@ in with pkgs; rec {
->          cp -d ${libc.out}/lib/libdl*.so* $out/lib
->          cp -d ${libc.out}/lib/librt*.so*  $out/lib
->          cp -d ${libc.out}/lib/libpthread*.so* $out/lib
-> -        cp -d ${libc.out}/lib/libnsl*.so* $out/lib
-> +        cp -d ${libc.out}/lib/libnsl*.so* $out/lib || true
+@ashgillman so `/var/run/nscd/socket` does exist?
 
-I've unresolved this, since I'm not sure why `libnsl*.so*` is only absent on loongarch64-linux, both native and cross.
+Can you see anything geting sent over the wire, when you `sockdump /var/run/nscd/socket` (see `nixos/tests/nscd.nix` for an example)?
+
+nscd sometimes is a bit unstable, it might be stuck, and glibc very quick to give up, which is why NixOS switched to nsncd (and we're working on getting host lookup support upstreamed into it).
