@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 98/98] Merge master into staging-next
-Date: Tue, 02 May 2023 08:12:52 +0000
-Message-ID: <229429.patch.5844313b951a@nixpkgs.nixlore.dev>
-In-Reply-To: <229429@nixpkgs.nixlore.dev>
-References: <229429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.opensearch-py: 2.1.1 -> 2.2.0
+Date: Tue, 02 May 2023 08:13:31 +0000
+Message-ID: <229401.r1408609347@nixpkgs.nixlore.dev>
+In-Reply-To: <229401@nixpkgs.nixlore.dev>
+References: <229401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229429/commits/5844313b951ae092de2a6382d91036e33ffcae73
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229401#pullrequestreview-1408609347
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5844313b951ae092de2a6382d91036e33ffcae73 is a merge and has no patch of its own.]
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
