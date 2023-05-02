@@ -1,38 +1,36 @@
-From: "lucky9-cyou" <lucky9-cyou@users.noreply.github.com>
+From: "ylin" <17835344407@163.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] e2fsprogs: 1.46.6 -> 1.47.0
-Date: Tue, 02 May 2023 10:43:56 +0000
-Message-ID: <229454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] e2fsprogs: 1.46.6 -> 1.47.0
+Date: Tue, 02 May 2023 10:43:57 +0000
+Message-ID: <229454.patch.838c2243d277@nixpkgs.nixlore.dev>
+In-Reply-To: <229454@nixpkgs.nixlore.dev>
+References: <229454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229454/commits/838c2243d277c168dbaa85013d09bce0d2700f7c
 X-GitHub-Login: lucky9-cyou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://e2fsprogs.sourceforge.net/e2fsprogs-release.html#1.47.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229454
-base-commit: 76e7973d1c958e06b492d1d4678df47d28a4c9eb
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index a1a2b812a866..71ce5b080b0b 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "e2fsprogs";
+-  version = "1.46.6";
++  version = "1.47.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
+-    hash = "sha256-vy/MfuUXj+c6MFf34qo/5S6Yt7tGFQnGewIboA+Uxvc=";
++    hash = "sha256-Zmev3lbu8MavJmhJdEAOTSKI6knpRBv15iKRldUaNXg=";
+   };
+ 
+   # fuse2fs adds 14mb of dependencies
