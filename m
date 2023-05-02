@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Outdated comment in fetchgit
-Date: Wed, 19 Apr 2023 00:49:21 +0000
-Message-ID: <143846.closed.1681865361@nixpkgs.nixlore.dev>
-In-Reply-To: <143846@nixpkgs.nixlore.dev>
-References: <143846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marble-marcher: init at unstable-2019-04-22
+Date: Tue, 02 May 2023 09:28:44 +0000
+Message-ID: <144037.closed.1683019724@nixpkgs.nixlore.dev>
+In-Reply-To: <144037@nixpkgs.nixlore.dev>
+References: <144037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143846
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144037
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
