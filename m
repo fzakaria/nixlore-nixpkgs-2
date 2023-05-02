@@ -1,39 +1,77 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "Anomalocaridid" <29845794+Anomalocaridid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] handlr-regex: init at 0.8.5
-Date: Tue, 02 May 2023 04:10:29 +0000
-Message-ID: <229400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] handlr-regex: init at 0.8.5
+Date: Tue, 02 May 2023 04:10:30 +0000
+Message-ID: <229400.patch.9f5d86c40703@nixpkgs.nixlore.dev>
+In-Reply-To: <229400@nixpkgs.nixlore.dev>
+References: <229400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229400/commits/9f5d86c40703712b9824da89a1a6b5d52283714b
 X-GitHub-Login: Anomalocaridid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add [handlr-regex](https://github.com/Anomalocaridid/handlr-regex), a fork of the resource opener handlr that adds a handful of features, most notably the ability to associate files and URIs to programs using regular expressions.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229400
-base-commit: bec29a0327d357db8ca6f46020c391622d5b98d8
+ pkgs/tools/misc/handlr-regex/default.nix | 38 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/tools/misc/handlr-regex/default.nix
+
+diff --git a/pkgs/tools/misc/handlr-regex/default.nix b/pkgs/tools/misc/handlr-regex/default.nix
+new file mode 100644
+index 000000000000..5a52f63f0cc4
+--- /dev/null
++++ b/pkgs/tools/misc/handlr-regex/default.nix
+@@ -0,0 +1,38 @@
++{ lib, stdenv, rustPlatform, fetchFromGitHub, shared-mime-info, libiconv, installShellFiles }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "handlr-regex";
++  version = "0.8.5";
++
++  src = fetchFromGitHub {
++    owner = "Anomalocaridid";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-X0j62Ntu/ouBVm09iKxU3pps8mbL5V5gA65Maa4b0AY=";
++  };
++
++  cargoSha256 = "sha256-byR7CM876z5tAXmbcUfI0CnJrc/D6CxfjBJhuJMSFmg=";
++
++  nativeBuildInputs = [ installShellFiles shared-mime-info ];
++  buildInputs = [ libiconv ];
++
++  preCheck = ''
++    export HOME=$TEMPDIR
++  '';
++
++  postInstall = ''
++    installShellCompletion \
++      --zsh assets/completions/_handlr \
++      --bash assets/completions/handlr \
++      --fish assets/completions/handlr.fish
++
++    installManPage assets/manual/man1/*
++  '';
++
++  meta = with lib; {
++    description = "Fork of handlr with support for regex";
++    homepage = "https://github.com/Anomalocaridid/handlr-regex";
++    license = licenses.mit;
++    maintainers = with maintainers; [ anomalocaris ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fc7d6e1c42bb..bf00f371dfb6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31922,6 +31922,8 @@ with pkgs;
+ 
+   handlr = callPackage ../tools/misc/handlr { };
+ 
++  handlr-regex = callPackage ../tools/misc/handlr-regex { };
++
+   jftui = callPackage ../applications/video/jftui { };
+ 
+   lime = callPackage ../development/libraries/lime { };
