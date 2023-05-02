@@ -1,40 +1,55 @@
-From: "ralismark" <ralismark@users.noreply.github.com>
+From: "ralismark" <13449732+ralismark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdbusmenu: require glib-2.0 in pkg-config
-Date: Tue, 02 May 2023 05:17:36 +0000
-Message-ID: <229404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdbusmenu: require glib-2.0 in pkg-config
+Date: Tue, 02 May 2023 05:17:37 +0000
+Message-ID: <229404.patch.3fe4a8820c73@nixpkgs.nixlore.dev>
+In-Reply-To: <229404@nixpkgs.nixlore.dev>
+References: <229404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229404/commits/3fe4a8820c73197704b71e94afff000721543fca
 X-GitHub-Login: ralismark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-libdbusmenu-glib has headers which include `<glib.h>`, but does not declare glib as a dependency. This causes include errors if you try to build with just libdbusmenu-glib.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+libdbusmenu-glib has headers which include <glib.h>, but does not
+declare glib as a dependency. This causes include errors if you try to
+build with just libdbusmenu-glib.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229404
-base-commit: 023b1df882979a413a3f7e2009424db30d51a0fe
+ pkgs/development/libraries/libdbusmenu/default.nix    |  4 ++++
+ .../libraries/libdbusmenu/requires-glib.patch         | 11 +++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/libraries/libdbusmenu/requires-glib.patch
+
+diff --git a/pkgs/development/libraries/libdbusmenu/default.nix b/pkgs/development/libraries/libdbusmenu/default.nix
+index 9efea659a651..5143372d2b0d 100644
+--- a/pkgs/development/libraries/libdbusmenu/default.nix
++++ b/pkgs/development/libraries/libdbusmenu/default.nix
+@@ -27,6 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
+       "3" = gtk3;
+     }.${gtkVersion} or (throw "unknown GTK version ${gtkVersion}");
+ 
++  patches = [
++    ./requires-glib.patch
++  ];
++
+   postPatch = ''
+     for f in {configure,ltmain.sh,m4/libtool.m4}; do
+       substituteInPlace $f \
+diff --git a/pkgs/development/libraries/libdbusmenu/requires-glib.patch b/pkgs/development/libraries/libdbusmenu/requires-glib.patch
+new file mode 100644
+index 000000000000..53cad2cf018f
+--- /dev/null
++++ b/pkgs/development/libraries/libdbusmenu/requires-glib.patch
+@@ -0,0 +1,11 @@
++--- a/libdbusmenu-glib/dbusmenu-glib-0.4.pc.in
+++++ b/libdbusmenu-glib/dbusmenu-glib-0.4.pc.in
++@@ -5,7 +5,7 @@
++ includedir=@includedir@
++
++ Cflags: -I${includedir}/libdbusmenu-glib-0.4
++-Requires:
+++Requires: glib-2.0
++ Libs: -L${libdir} -ldbusmenu-glib
++
++ Name: libdbusmenu-glib
