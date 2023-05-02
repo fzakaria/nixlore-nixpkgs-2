@@ -1,18 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zscroll: 1.0 -> 2.0.1
-Date: Tue, 02 May 2023 03:31:27 +0000
-Message-ID: <229336.r1408345335@nixpkgs.nixlore.dev>
-In-Reply-To: <229336@nixpkgs.nixlore.dev>
-References: <229336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flavours: 0.6.1 -> 0.7.0
+Date: Tue, 02 May 2023 03:51:03 +0000
+Message-ID: <229396.c1530831594@nixpkgs.nixlore.dev>
+In-Reply-To: <229396@nixpkgs.nixlore.dev>
+References: <229396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229336#pullrequestreview-1408345335
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229396#issuecomment-1530831594
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 229396` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-In version 2.0.0, the license has been changed from "bsd2" to "gpl3Plus".
-https://github.com/noctuid/zscroll/blob/2.0.1/Changelog.org#miscellaneous
+  1 package built:
+
+- flavours
