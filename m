@@ -1,24 +1,23 @@
-From: "pfmephisto" <pfmephisto@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Open3D
-Date: Tue, 02 May 2023 09:38:38 +0000
-Message-ID: <115218.c1531174500@nixpkgs.nixlore.dev>
+Date: Tue, 02 May 2023 09:50:58 +0000
+Message-ID: <115218.c1531190516@nixpkgs.nixlore.dev>
 In-Reply-To: <115218@nixpkgs.nixlore.dev>
 References: <115218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115218#issuecomment-1531174500
-X-GitHub-Login: pfmephisto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115218#issuecomment-1531190516
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rowanG077 Thanks,
+@pfmephisto
 
-yah that brings me down to `libglapi.so.0` `libdrm.so.2` `libexpat.so.1` `libXfixes.so.3` and `libXxf86vm.so.1` missing.
+Yeah, honestly opengl/opencl/nvidia/cuda etc are all a mess in nix. I don't know how it all fits together.
 
-Those in turn seem to be dependencies of `kms_swrast_dri.so` `libEGL.so.1` `libgallium_dri.so` `libGL.so.1` and `swrast_dri.so`
-
-Could it be that there are some libGL libraries that also simply just need to be remapped?
-
-Is there a way to explore what is inside a package e.g. start a nix-shell and then explore the directories it adds?
-Then I could try to have a look and see what I find.
+You can use this command to get the nix store path of a package (mesa used here an example):
+```
+nix --extra-experimental-features nix-command --extra-experimental-features flakes eval -f '<nixpkgs>' --raw 'mesa'
+```
+You can look around in that folder to see what certain package bring into scope.
