@@ -1,28 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nodejs: explicitly disable __contentAddressed"
-Date: Tue, 02 May 2023 20:42:13 +0000
-Message-ID: <229538.c1532122315@nixpkgs.nixlore.dev>
-In-Reply-To: <229538@nixpkgs.nixlore.dev>
-References: <229538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cron-descriptor: 1.2.30 -> 1.2.35
+Date: Tue, 02 May 2023 20:44:13 +0000
+Message-ID: <229496.c1532124811@nixpkgs.nixlore.dev>
+In-Reply-To: <229496@nixpkgs.nixlore.dev>
+References: <229496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229538#issuecomment-1532122315
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229496#issuecomment-1532124811
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, difference in generated derivation sounds very scary. WDYT of making derivations the same instead? Say, something like (untested):
-
-```diff
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -297,6 +297,7 @@ else let
-       (["meta" "passthru" "pos"
-        "checkInputs" "installCheckInputs"
-        "nativeCheckInputs" "nativeInstallCheckInputs"
-+       "__contentAddressed"
-        "__darwinAllowLocalNetworking"
-        "__impureHostDeps" "__propagatedImpureHostDeps"
-        "sandboxProfile" "propagatedSandboxProfile"]
-```
+@ofborg build python3Packages.cron-descriptor
