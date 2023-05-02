@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
-Date: Tue, 02 May 2023 14:57:48 +0000
-Message-ID: <227914.rc1182672991@nixpkgs.nixlore.dev>
-In-Reply-To: <227914.patch.1e88aa259497@nixpkgs.nixlore.dev>
-References: <227914@nixpkgs.nixlore.dev> <227914.patch.1e88aa259497@nixpkgs.nixlore.dev>
+Date: Tue, 02 May 2023 15:08:17 +0000
+Message-ID: <227914.rc1182686434@nixpkgs.nixlore.dev>
+In-Reply-To: <227914.rc1182672991@nixpkgs.nixlore.dev>
+References: <227914@nixpkgs.nixlore.dev> <227914.rc1182672991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1182672991
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1182686434
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # Maintenance note: list of source files derived from build-aux/configure-lib.sh
 
-no way to use the upstream scripts?
-
-perhaps the configure-lib could be used to populate the env vars with the `. ./config.sh` removed
+oh you're totally right! i will have a play with it but it shouldn't be too complicated after all
