@@ -1,40 +1,61 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harmonia: 0.6.1 -> 0.6.2
-Date: Tue, 02 May 2023 06:24:35 +0000
-Message-ID: <229415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harmonia: 0.6.1 -> 0.6.2
+Date: Tue, 02 May 2023 06:24:36 +0000
+Message-ID: <229415.patch.4408e386f105@nixpkgs.nixlore.dev>
+In-Reply-To: <229415@nixpkgs.nixlore.dev>
+References: <229415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229415/commits/4408e386f10513011d2d121b3b7b182fdc35eec8
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/nix-community/harmonia/compare/refs/tags/harmonia-v0.6.1...harmonia-v0.6.2
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229415
-base-commit: 50aad914fcf56acb6e504c7c0e9889b05d77ec12
+ pkgs/tools/package-management/harmonia/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/harmonia/default.nix b/pkgs/tools/package-management/harmonia/default.nix
+index e71319bf50dd..43da881c0cb6 100644
+--- a/pkgs/tools/package-management/harmonia/default.nix
++++ b/pkgs/tools/package-management/harmonia/default.nix
+@@ -5,20 +5,21 @@
+ , nix
+ , pkg-config
+ , rustPlatform
++, nix-update-script
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "harmonia";
+-  version = "0.6.1";
++  version = "0.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = pname;
+     rev = "refs/tags/${pname}-v${version}";
+-    hash = "sha256-fT9CJ/WAH5ESU4Ja062U/qNWDmhEfHI1XctnFjgBJ+A=";
++    hash = "sha256-mMwKth54SCy7Acuhf4D04XP070Zf1mzCR+s7cvpsnQE=";
+   };
+ 
+-  cargoHash = "sha256-rcA94i7JDUBH2JrbWbEQLBMV9R1rBXnS3pNEmbOUr9c=";
++  cargoHash = "sha256-XwfSTaw98xB6bRFIBS4FmLp7aoEGKAbKzbWS32l5C9Y=";
+ 
+   nativeBuildInputs = [
+     pkg-config nix
+@@ -30,6 +31,12 @@ rustPlatform.buildRustPackage rec {
+     nix
+   ];
+ 
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [ "--version-regex" "harmonia-v(.*)" ];
++    };
++  };
++
+   meta = with lib; {
+     description = "Nix binary cache";
+     homepage = "https://github.com/helsinki-systems/harmonia";
