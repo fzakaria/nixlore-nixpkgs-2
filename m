@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "m-bdf" <m-bdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tcl: 8.5.18 -> 8.5.19, 8.6.11 -> 8.6.12
-Date: Wed, 26 Apr 2023 14:10:21 +0000
-Message-ID: <163181.closed.1682518221@nixpkgs.nixlore.dev>
-In-Reply-To: <163181@nixpkgs.nixlore.dev>
-References: <163181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: copy wayland-session from contrib
+Date: Tue, 02 May 2023 12:20:09 +0000
+Message-ID: <163391.c1531379836@nixpkgs.nixlore.dev>
+In-Reply-To: <163391@nixpkgs.nixlore.dev>
+References: <163391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163181
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163391#issuecomment-1531379836
+X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This works for me with ReGreet, just need to set `services.xserver.displayManager.sessionPackages = [ pkgs.river ]`.
