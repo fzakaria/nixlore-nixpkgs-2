@@ -1,35 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hercules-ci-agent: increase stack limit
-Date: Tue, 02 May 2023 11:44:06 +0000
-Message-ID: <229464.patch.7675a8298fc1@nixpkgs.nixlore.dev>
-In-Reply-To: <229464@nixpkgs.nixlore.dev>
-References: <229464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssl: Fix windows cross compile
+Date: Tue, 02 May 2023 11:47:04 +0000
+Message-ID: <229465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229464/commits/7675a8298fc1254ed262fdefc2577fab9e71f4c0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229465
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/hercules-ci/hercules-ci-agent/pull/451 for context
+Windows cross compile of openssl was broken by 18f1be707120b0bb5e2ddfb5058bc8d3c16f18cb
 
-(cherry picked from commit 301d6bb9c22fb2ecf410f6b932979b9831711591)
+You can test with:
+
+```
+nix build .#pkgsCross.mingwW64.openssl
+```
+
+It currently fails because of https://github.com/NixOS/nixpkgs/issues/120726
+
+This fix disables the use of `makeWrapper` when `!stdenv.hostPlatform.isWindows` in the same way the old version skipped using `c_rehash` for windows builds to work.
+
 ---
- .../continuous-integration/hercules-ci-agent/default.nix       | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
-index ef1933e12284..e28493ce7767 100644
---- a/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
-+++ b/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
-@@ -35,6 +35,9 @@ in
-         ExecStartPre = testCommand;
-         Restart = "on-failure";
-         RestartSec = 120;
-+
-+        LimitSTACK = 256 * 1024 * 1024;
-+        OOMPolicy = "continue";
-       };
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/229465
+base-commit: 72453271bb8e9adb053407b1f7feff8412e53527
