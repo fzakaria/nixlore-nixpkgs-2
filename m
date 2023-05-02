@@ -1,27 +1,15 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/kavita: init
-Date: Tue, 02 May 2023 01:58:35 +0000
-Message-ID: <228002.rc1182018647@nixpkgs.nixlore.dev>
-In-Reply-To: <228002.rc1182017382@nixpkgs.nixlore.dev>
-References: <228002@nixpkgs.nixlore.dev> <228002.rc1182017382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon-bin: 32.1.0 -> 32.1.1
+Date: Tue, 02 May 2023 07:43:40 +0000
+Message-ID: <227892.merged.1683013420@nixpkgs.nixlore.dev>
+In-Reply-To: <227892@nixpkgs.nixlore.dev>
+References: <227892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228002#discussion_r1182018647
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227892
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/kavita/default.nix b/pkgs/servers/web-apps/kavita/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin $out/lib/kavita
-> +    ln -s $backend/lib/kavita-backend $out/lib/kavita/backend
-> +    ln -s $frontend/lib/node_modules/kavita-webui/dist $out/lib/kavita/frontend
-> +    ln -s $backend/bin/API $out/bin/kavita
-> +  '';
-
-Thanks!
+Merged into master as 85a5330ba0123b023d043aad814a6799549e193b.
