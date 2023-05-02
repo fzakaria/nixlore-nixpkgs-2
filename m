@@ -1,15 +1,17 @@
-From: "shlok" <shlok@users.noreply.github.com>
+From: "liclac" <liclac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.streamly-archive: unbreak
-Date: Tue, 02 May 2023 18:34:19 +0000
-Message-ID: <229443.closed.1683052459@nixpkgs.nixlore.dev>
-In-Reply-To: <229443@nixpkgs.nixlore.dev>
-References: <229443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bozohttpd: 20210227 -> 20220517
+Date: Tue, 02 May 2023 18:41:21 +0000
+Message-ID: <229322.r1409686611@nixpkgs.nixlore.dev>
+In-Reply-To: <229322@nixpkgs.nixlore.dev>
+References: <229322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229443
-X-GitHub-Login: shlok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229322#pullrequestreview-1409686611
+X-GitHub-Login: liclac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: liclac <liclac@users.noreply.github.com>
