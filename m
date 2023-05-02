@@ -1,17 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pipInstallHook: avoid producing wrong direct_url.json file
-Date: Tue, 02 May 2023 13:03:27 +0000
-Message-ID: <229472.r1409056559@nixpkgs.nixlore.dev>
-In-Reply-To: <229472@nixpkgs.nixlore.dev>
-References: <229472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tone: fix build, update description, restrict the platform to "x86_64-linux"
+Date: Tue, 02 May 2023 13:03:32 +0000
+Message-ID: <229434.rc1182518683@nixpkgs.nixlore.dev>
+In-Reply-To: <229434.rc1182326011@nixpkgs.nixlore.dev>
+References: <229434@nixpkgs.nixlore.dev> <229434.rc1182326011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229472#pullrequestreview-1409056559
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229434#discussion_r1182518683
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, thanks!
+> diff --git a/pkgs/applications/audio/tone/nuget-deps.nix b/pkgs/applications/audio/tone/nuget-deps.nix
+> @@ -28,7 +28,7 @@
+>    (fetchNuGet { pname = "Microsoft.Extensions.Options.ConfigurationExtensions"; version = "7.0.0"; sha256 = "1liyprh0zha2vgmqh92n8kkjz61zwhr7g16f0gmr297z2rg1j5pj"; })
+>    (fetchNuGet { pname = "Microsoft.Extensions.Primitives"; version = "2.0.0"; sha256 = "1xppr5jbny04slyjgngxjdm0maxdh47vq481ps944d7jrfs0p3mb"; })
+>    (fetchNuGet { pname = "Microsoft.Extensions.Primitives"; version = "7.0.0"; sha256 = "1b4km9fszid9vp2zb3gya5ni9fn8bq62bzaas2ck2r7gs0sdys80"; })
+> -  (fetchNuGet { pname = "Microsoft.NETCore.App.Crossgen2.linux-x64"; version = "6.0.15"; sha256 = "0lcz7dniv3arkdzlmjgr9168rjb0an9xf3v3m3pdwjmy8yaipfba"; })
+> +  (fetchNuGet { pname = "Microsoft.NETCore.App.Crossgen2.linux-x64"; version = "6.0.16"; sha256 = "0rn46d2lrdyv8cjl2xxjj8zgahv1x4mz4z56vvw6zqfa10g5cnjh"; })
 
-How many packages did you test with this change?
+I will update in another PR when I find some solution.
