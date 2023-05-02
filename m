@@ -1,30 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oculante: remove duplicate build input
-Date: Tue, 02 May 2023 19:45:05 +0000
-Message-ID: <229532.patch.b8d9c8a7efab@nixpkgs.nixlore.dev>
-In-Reply-To: <229532@nixpkgs.nixlore.dev>
-References: <229532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxConsoleTools: 1.6.1 -> 1.8.1
+Date: Tue, 02 May 2023 19:45:21 +0000
+Message-ID: <229533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229532/commits/b8d9c8a7efab3186bd55b95d44781b67f9714ac4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229533
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/oculante/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/graphics/oculante/default.nix b/pkgs/applications/graphics/oculante/default.nix
-index 427253dfc3df..daf57b50f449 100644
---- a/pkgs/applications/graphics/oculante/default.nix
-+++ b/pkgs/applications/graphics/oculante/default.nix
-@@ -49,7 +49,6 @@ rustPlatform.buildRustPackage rec {
-   ] ++ lib.optionals stdenv.isLinux [
-     libGL
-     libX11
--    libX11
-     libXcursor
-     libXi
-     libXrandr
+Updated to latest.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229533
+base-commit: 658f507622bfbb6a26a2fbd484740e340181b04d
