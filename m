@@ -1,40 +1,67 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "Greg Hellings" <greg.hellings@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update zimlib to 8.2.0
-Date: Tue, 02 May 2023 03:56:42 +0000
-Message-ID: <229398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zimlib: 7.2.2 -> 8.2.0
+Date: Tue, 02 May 2023 03:56:43 +0000
+Message-ID: <229398.patch.69392cf6e349@nixpkgs.nixlore.dev>
+In-Reply-To: <229398@nixpkgs.nixlore.dev>
+References: <229398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229398/commits/69392cf6e34902c851b5c7d42ee0e6d262acea23
 X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to [version 8.2.0](https://github.com/openzim/libzim/releases/tag/8.2.0) of zimlib.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See release notes: https://github.com/openzim/libzim/releases/tag/8.2.0
+Move maintainership to greg
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229398
-base-commit: 658f507622bfbb6a26a2fbd484740e340181b04d
+ maintainers/maintainer-list.nix               | 6 ++++++
+ pkgs/development/libraries/zimlib/default.nix | 6 +++---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4216fff9adb8..7e4224d529c3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5866,6 +5866,12 @@
+       fingerprint = "7FC7 98AB 390E 1646 ED4D  8F1F 797F 6238 68CD 00C2";
+     }];
+   };
++  greg = {
++    email = "greg.hellings@gmail.com";
++    github = "greg-hellings";
++    githubId = 273582;
++    name = "greg";
++  };
+   greizgh = {
+     email = "greizgh@ephax.org";
+     github = "greizgh";
+diff --git a/pkgs/development/libraries/zimlib/default.nix b/pkgs/development/libraries/zimlib/default.nix
+index 15161b17c2a5..40f8e670b526 100644
+--- a/pkgs/development/libraries/zimlib/default.nix
++++ b/pkgs/development/libraries/zimlib/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zimlib";
+-  version = "7.2.2";
++  version = "8.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openzim";
+     repo = "libzim";
+     rev = version;
+-    sha256 = "sha256-AEhhjinnnMA4NbYL7NVHYeRZX/zfNiidbY/VeFjZuQs=";
++    sha256 = "sha256-ab7UUF+I0/xaGChvdjylEQRHLOjmtg/wk+/JEGehGLE=";
+   };
+ 
+   testData = fetchzip rec {
+@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
+     description = "Library for reading and writing ZIM files";
+     homepage =  "https://www.openzim.org/wiki/Zimlib";
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ ajs124 ];
++    maintainers = with maintainers; [ greg ];
+     platforms = platforms.linux;
+   };
+ }
