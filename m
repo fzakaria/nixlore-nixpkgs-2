@@ -1,44 +1,69 @@
-From: "heyimnova" <heyimnova@users.noreply.github.com>
+From: "heyimnova" <git@heyimnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.flet: init at 0.6.2
-Date: Tue, 02 May 2023 14:32:05 +0000
-Message-ID: <229482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.repath: init at 0.9.0
+Date: Tue, 02 May 2023 14:32:06 +0000
+Message-ID: <229482.patch.8700f155c4b7@nixpkgs.nixlore.dev>
+In-Reply-To: <229482@nixpkgs.nixlore.dev>
+References: <229482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229482/commits/8700f155c4b761c99a9998ddf427a838a8f76b54
 X-GitHub-Login: heyimnova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-python3Packages.flet: init at 0.6.2
-python3Packages.flet-core: init at 0.6.2
-python3Packages.repath: init at 0.9.0
-
-Add the [Flet](https://flet.dev/) Python module, a framework for easily building Flutter apps with Python. Also add [flet-core](https://pypi.org/project/flet-core/) as it is a dependency of [flet](https://pypi.org/project/flet/), and add [repath](https://pypi.org/project/repath/) as it is a dependency of flet-core.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229482
-base-commit: 0b194c8c153d806f8b249d4b52667a29c0b01fec
+ .../python-modules/repath/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/repath/default.nix
+
+diff --git a/pkgs/development/python-modules/repath/default.nix b/pkgs/development/python-modules/repath/default.nix
+new file mode 100644
+index 000000000000..619036f4b75e
+--- /dev/null
++++ b/pkgs/development/python-modules/repath/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, python3
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "repath";
++  version = "0.9.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-gpITm6xqDkP9nXBgXU6NrrJdRmcuSE7TGiTHzgrvD7c=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    six
++  ];
++
++  pythonImportsCheck = [
++    "repath"
++  ];
++
++  meta = {
++    description = "A port of the node module path-to-regexp to Python";
++    homepage = "https://github.com/nickcoutsos/python-repath";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.heyimnova ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f243ecfc127d..fb990bf45da3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10252,6 +10252,8 @@ self: super: with self; {
+ 
+   reparser = callPackage ../development/python-modules/reparser { };
+ 
++  repath = callPackage ../development/python-modules/repath { };
++
+   repeated-test = callPackage ../development/python-modules/repeated-test { };
+ 
+   repocheck = callPackage ../development/python-modules/repocheck { };
