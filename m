@@ -1,15 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia: 0.12.1 -> 0.13.0
-Date: Tue, 02 May 2023 02:20:42 +0000
-Message-ID: <229305.merged.1682994042@nixpkgs.nixlore.dev>
-In-Reply-To: <229305@nixpkgs.nixlore.dev>
-References: <229305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vpuppr: init at 0.9.0
+Date: Tue, 02 May 2023 02:24:14 +0000
+Message-ID: <229281.rc1182027578@nixpkgs.nixlore.dev>
+In-Reply-To: <229281.patch.5be920fe55b9@nixpkgs.nixlore.dev>
+References: <229281@nixpkgs.nixlore.dev> <229281.patch.5be920fe55b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229305
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229281#discussion_r1182027578
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc9667d86a5f993fe64e6b3d305b8558dbccaeb0.
+> diff --git a/pkgs/applications/graphics/vpuppr/default.nix b/pkgs/applications/graphics/vpuppr/default.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +, libXrender
+> +, fetchzip
+> +, autoPatchelfHook
+> +, copyDesktopItems
+> +, makeDesktopItem
+> +, fetchurl
+> +}:
+> +stdenv.mkDerivation rec {
+
+```suggestion
+}:
+
+stdenv.mkDerivation rec {
+```
