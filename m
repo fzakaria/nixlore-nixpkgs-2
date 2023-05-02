@@ -1,19 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.kornia: 0.6.11 -> 0.6.12
-Date: Tue, 02 May 2023 02:07:48 +0000
-Message-ID: <229360.r1408299548@nixpkgs.nixlore.dev>
-In-Reply-To: <229360@nixpkgs.nixlore.dev>
-References: <229360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.ipyniivue: init at 1.0.2
+Date: Tue, 02 May 2023 02:10:55 +0000
+Message-ID: <229346.merged.1682993455@nixpkgs.nixlore.dev>
+In-Reply-To: <229346@nixpkgs.nixlore.dev>
+References: <229346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229360#pullrequestreview-1408299548
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229346
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks!
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Merged into master as 31c4143405874e02a14a66d9f3229dda1f56a0c9.
