@@ -1,15 +1,15 @@
-From: "LuisChDev" <LuisChDev@users.noreply.github.com>
+From: "ic4-y" <ic4-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nordvpn: init at 3.15.5
-Date: Sun, 30 Apr 2023 23:57:47 +0000
-Message-ID: <220616.c1529172801@nixpkgs.nixlore.dev>
-In-Reply-To: <220616@nixpkgs.nixlore.dev>
-References: <220616@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia drivers with linuxPackages_latest
+Date: Tue, 02 May 2023 18:30:59 +0000
+Message-ID: <221035.c1531954009@nixpkgs.nixlore.dev>
+In-Reply-To: <221035@nixpkgs.nixlore.dev>
+References: <221035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220616#issuecomment-1529172801
-X-GitHub-Login: LuisChDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221035#issuecomment-1531954009
+X-GitHub-Login: ic4-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, for anyone keeping track of this PR, I [uploaded an earlier version of this package and module in the NUR](https://github.com/nix-community/NUR).
+Did anyone make any progress on this? I have been trying to apply the patch `nvidia-470xx-fix-linux-6.2.patch`, but failed to do so. If anyone has a simple solution to this issue, I would appreciate it.
