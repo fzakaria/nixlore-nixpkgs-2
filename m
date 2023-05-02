@@ -1,40 +1,18 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: do not pass `__contentAddressed = false` as environment variable
-Date: Tue, 02 May 2023 22:04:23 +0000
-Message-ID: <229547.c1532213609@nixpkgs.nixlore.dev>
-In-Reply-To: <229547@nixpkgs.nixlore.dev>
-References: <229547@nixpkgs.nixlore.dev>
+Subject: systemd-repart waits for sysroot.mount in initrd
+Date: Tue, 02 May 2023 22:17:23 +0000
+Message-ID: <229555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229547#issuecomment-1532213609
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229555
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed typo.
+The `boot.initrd.systemd.repart` option is of extremely limited utility because it currently expects the root FS to already be formatted, meaning almost anything you could do with it in initrd could instead be done in stage 2. The only use case that's been described so far is resizing the root FS to make room for activation to do its modifications to it.
 
-Tested CA-by-default system configure as:
+Instead, it should not depend on `sysroot.mount`, so that it can be used to create, resize, and/or format the root FS. This creates challenges though, as `systemd-repart` is designed to operate with at least one of `/sysusr/usr` or `/sysroot` mounted, and we don't really have a `/usr` equivalent except *maybe* `/nix/store`.
 
-```diff
---- a/pkgs/top-level/config.nix
-+++ b/pkgs/top-level/config.nix
-@@ -61,6 +61,7 @@ let
-
-     contentAddressedByDefault = mkMassRebuild {
-       feature = "set `__contentAddressed` to true by default";
-+      default = true;
-     };
-
-     allowAliases = mkOption {
-```
-
-`node` does not fail to load it's image:
-
-```
-$ nix shell -f. nodejs
-$ node
-Welcome to Node.js v18.16.0.
-Type ".help" for more information.
->
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229555
