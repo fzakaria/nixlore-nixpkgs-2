@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sway does not start with Vulkan renderer on AMD GPU
-Date: Tue, 02 May 2023 08:06:46 +0000
-Message-ID: <229108.c1531053469@nixpkgs.nixlore.dev>
-In-Reply-To: <229108@nixpkgs.nixlore.dev>
-References: <229108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.glymur: 0.9.3 -> 0.12.4
+Date: Tue, 02 May 2023 08:07:27 +0000
+Message-ID: <229426.c1531054287@nixpkgs.nixlore.dev>
+In-Reply-To: <229426@nixpkgs.nixlore.dev>
+References: <229426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229108#issuecomment-1531053469
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229426#issuecomment-1531054287
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know the details of this, I'm afraid.
+Result of `nixpkgs-review pr 229426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.glymur
+- python310Packages.glymur.dist
+- python311Packages.glymur
+- python311Packages.glymur.dist
