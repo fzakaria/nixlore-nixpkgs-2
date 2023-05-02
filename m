@@ -1,29 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "quentinmit" <quentinmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytest-ansible: 2.2.4 -> 3.0.0
-Date: Tue, 02 May 2023 18:08:48 +0000
-Message-ID: <228427.rc1182883809@nixpkgs.nixlore.dev>
-In-Reply-To: <228427.rc1182869364@nixpkgs.nixlore.dev>
-References: <228427@nixpkgs.nixlore.dev> <228427.rc1182869364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xquartz, xorg.xorgserver: Fix broken xquartz package
+Date: Tue, 02 May 2023 19:45:22 +0000
+Message-ID: <228272.rc1182981812@nixpkgs.nixlore.dev>
+In-Reply-To: <228272.rc1181382554@nixpkgs.nixlore.dev>
+References: <228272@nixpkgs.nixlore.dev> <228272.rc1181382554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228427#discussion_r1182883809
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228272#discussion_r1182981812
+X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-ansible/default.nix b/pkgs/development/python-modules/pytest-ansible/default.nix
-> @@ -4,31 +4,51 @@
+> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+> @@ -763,8 +763,15 @@ self: super:
 > [...]
-> +    substituteInPlace tests/conftest.py inventory \
-> +      --replace '/usr/bin/env' '${coreutils}/bin/env'
->    '';
+>            })
+> +          ./darwin/bundle_main.patch
+> +          ./darwin/stub.patch
+>          ];
 >  
-> -  nativeCheckInputs =  [ pytestCheckHook coverage ];
-> -  propagatedBuildInputs = [ ansible-core ];
-> +  buildInputs = [
-> +    pytest
+> +        postPatch = attrs.postPatch + ''
+> +          substituteInPlace hw/xquartz/mach-startup/stub.c \
+> +            --subst-var-by XQUARTZ_APP "$out/Applications/XQuartz.app"
 
-For us, it would works without `pytest` as we use pytest extensions/plugins/addons usually with `pytestCheckHook` for nikpgs.
-
-`pytest` is a runtime requirement (should be part of `propagatedBuildInputs`) but to be able to override `pytest` it has to go to `buildInputs`.
+I don't understand what you mean. I can't directly embed a `$out` path in a patch file.
