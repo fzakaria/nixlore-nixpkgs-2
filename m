@@ -1,30 +1,40 @@
-From: "Euan Kemp" <euank@euank.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] anki: mark as broken on darwin
-Date: Tue, 02 May 2023 14:17:17 +0000
-Message-ID: <229480.patch.f129e294b3f5@nixpkgs.nixlore.dev>
-In-Reply-To: <229480@nixpkgs.nixlore.dev>
-References: <229480@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/24] ocamlPackages.ppxlib: use Dune 3
+Date: Tue, 02 May 2023 14:28:42 +0000
+Message-ID: <229481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229480/commits/f129e294b3f51ddfc3d1c0e47aac8a3b29ceee07
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229481
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/anki/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-index fe694ecd0aa0..18ffb1558f5d 100644
---- a/pkgs/games/anki/default.nix
-+++ b/pkgs/games/anki/default.nix
-@@ -278,5 +278,7 @@ python3.pkgs.buildPythonApplication {
-     license = licenses.agpl3Plus;
-     platforms = platforms.mesaPlatforms;
-     maintainers = with maintainers; [ oxij euank ];
-+    # Reported to crash at launch on darwin (as of 2.1.65)
-+    broken = stdenv.isDarwin;
-   };
- }
+Fixes `coqPackages_8_12.coq-elpi` (failure reported there: https://github.com/NixOS/nixpkgs/pull/225376#discussion_r1172327754). cc @proux01
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229481
+base-commit: a246f44606e6a6dd516991efb72c7820f4268e2f
