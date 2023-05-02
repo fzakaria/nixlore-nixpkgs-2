@@ -1,54 +1,31 @@
-From: "Antoine Viallon" <antoine@lesviallon.fr>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/98] ffmpeg: add tensorflow dnn backend support
-Date: Tue, 02 May 2023 08:11:15 +0000
-Message-ID: <229429.patch.e935fa1951e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/98] polyphone: drop redundant INCLUDEPATH to libjack2
+Date: Tue, 02 May 2023 08:11:16 +0000
+Message-ID: <229429.patch.bbd604ab1de6@nixpkgs.nixlore.dev>
 In-Reply-To: <229429@nixpkgs.nixlore.dev>
 References: <229429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229429/commits/e935fa1951e1fef2798365276a056b7dcaa0b118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229429/commits/bbd604ab1de6a2f4c400db38e8e992854e2700c3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`diffoscope` shows no difference before and after the change.
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/audio/polyphone/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 0ece46f32668..c69325db75d7 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -79,6 +79,7 @@
- , withSsh ? withHeadlessDeps # SFTP protocol
- , withSvg ? withFullDeps # SVG protocol
- , withSvtav1 ? withFullDeps && !stdenv.isAarch64 # AV1 encoder/decoder (focused on speed and correctness)
-+, withTensorflow ? withFullDeps # Tensorflow dnn backend support
- , withTheora ? withHeadlessDeps # Theora encoder
- , withV4l2 ? withFullDeps && !stdenv.isDarwin # Video 4 Linux support
- , withV4l2M2m ? withV4l2
-@@ -211,6 +212,7 @@
- , libopus
- , librsvg
- , libssh
-+, libtensorflow
- , libtheora
- , libv4l
- , libva
-@@ -472,6 +474,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (enableFeature withSvg "librsvg")
-     (enableFeature withSrt "libsrt")
-     (enableFeature withSsh "libssh")
-+    (enableFeature withTensorflow "libtensorflow")
-     (enableFeature withTheora "libtheora")
-     (enableFeature withV4l2 "libv4l2")
-     (enableFeature withV4l2M2m "v4l2-m2m")
-@@ -596,6 +599,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ optionals withSsh [ libssh ]
-   ++ optionals withSvg [ librsvg ]
-   ++ optionals withSvtav1 [ svt-av1 ]
-+  ++ optionals withTensorflow [ libtensorflow ]
-   ++ optionals withTheora [ libtheora ]
-   ++ optionals withVaapi [ (if withSmallDeps then libva else libva-minimal) ]
-   ++ optionals withVdpau [ libvdpau ]
+diff --git a/pkgs/applications/audio/polyphone/default.nix b/pkgs/applications/audio/polyphone/default.nix
+index 568f3b6ba151..f7008bf66bba 100644
+--- a/pkgs/applications/audio/polyphone/default.nix
++++ b/pkgs/applications/audio/polyphone/default.nix
+@@ -36,7 +36,6 @@ mkDerivation rec {
+   qmakeFlags = [
+     "DEFINES+=USE_LOCAL_STK"
+     "DEFINES+=USE_LOCAL_QCUSTOMPLOT"
+-    "INCLUDEPATH+=${libjack2}/include/jack"
+   ];
+ 
+   meta = with lib; {
