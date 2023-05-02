@@ -1,20 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.3.212 -> 2.3.214
-Date: Tue, 02 May 2023 17:22:59 +0000
-Message-ID: <229497.c1531860561@nixpkgs.nixlore.dev>
-In-Reply-To: <229497@nixpkgs.nixlore.dev>
-References: <229497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.loongarch64-linux.freshBootstrapTools.bootstrapFiles: fix build
+Date: Tue, 02 May 2023 17:25:42 +0000
+Message-ID: <229289.rc1182839922@nixpkgs.nixlore.dev>
+In-Reply-To: <229289.rc1181676237@nixpkgs.nixlore.dev>
+References: <229289@nixpkgs.nixlore.dev> <229289.rc1181676237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229497#issuecomment-1531860561
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229289#discussion_r1182839922
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+> @@ -69,7 +69,7 @@ in with pkgs; rec {
+>          cp -d ${libc.out}/lib/libdl*.so* $out/lib
+>          cp -d ${libc.out}/lib/librt*.so*  $out/lib
+>          cp -d ${libc.out}/lib/libpthread*.so* $out/lib
+> -        cp -d ${libc.out}/lib/libnsl*.so* $out/lib
+> +        cp -d ${libc.out}/lib/libnsl*.so* $out/lib || true
 
-  2 packages built:
-
-- checkov
-- checkov.dist
+I know the reason now.
