@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysigma: 0.9.7 -> 0.9.8
+Subject: [PATCH 66/98] Merge pull request #229015 from fabaff/psutil-bump
 Date: Tue, 02 May 2023 08:12:20 +0000
-Message-ID: <229402.merged.1683015140@nixpkgs.nixlore.dev>
-In-Reply-To: <229402@nixpkgs.nixlore.dev>
-References: <229402@nixpkgs.nixlore.dev>
+Message-ID: <229429.patch.3d83e351a916@nixpkgs.nixlore.dev>
+In-Reply-To: <229429@nixpkgs.nixlore.dev>
+References: <229429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229402
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229429/commits/3d83e351a91687c0310f9811374ae363cb08aed1
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d45c60906f4b787e3e6e167685c7e3cd3ff0ab1.
+[nixlore: commit 3d83e351a91687c0310f9811374ae363cb08aed1 is a merge and has no patch of its own.]
