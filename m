@@ -1,15 +1,62 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/98] Merge staging-next into staging
-Date: Tue, 02 May 2023 08:11:20 +0000
-Message-ID: <229429.patch.95a06f7eab6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/98] python310Packages.cryptography: don't depend on pytest-benchmark
+Date: Tue, 02 May 2023 08:11:21 +0000
+Message-ID: <229429.patch.ea547c89730a@nixpkgs.nixlore.dev>
 In-Reply-To: <229429@nixpkgs.nixlore.dev>
 References: <229429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229429/commits/95a06f7eab6ea985b20077b9b120d5518fd6ee0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229429/commits/ea547c89730a8dae586a8be89ca124e4dcd0a041
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 95a06f7eab6ea985b20077b9b120d5518fd6ee0f is a merge and has no patch of its own.]
+---
+ .../python-modules/cryptography/default.nix          | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index 578d13acf43d..e7c07daa5878 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -13,7 +13,6 @@
+ , cffi
+ , pkg-config
+ , pytestCheckHook
+-, pytest-benchmark
+ , pytest-subtests
+ , pythonOlder
+ , pretend
+@@ -45,6 +44,11 @@ buildPythonPackage rec {
+     hash = "sha256-gFfDTc2QWBWHBCycVH1dYlCsWQMVcRZfOBIau+njtDU=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "--benchmark-disable" ""
++  '';
++
+   cargoRoot = "src/rust";
+ 
+   nativeBuildInputs = lib.optionals (!isPyPy) [
+@@ -70,7 +74,6 @@ buildPythonPackage rec {
+     pretend
+     py
+     pytestCheckHook
+-    pytest-benchmark
+     pytest-subtests
+     pytz
+   ];
+@@ -79,7 +82,10 @@ buildPythonPackage rec {
+     "--disable-pytest-warnings"
+   ];
+ 
+-  disabledTestPaths = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
++  disabledTestPaths = [
++    # save compute time by not running benchmarks
++    "tests/bench"
++  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+     # aarch64-darwin forbids W+X memory, but this tests depends on it:
+     # * https://cffi.readthedocs.io/en/latest/using.html#callbacks
+     "tests/hazmat/backends/test_openssl_memleak.py"
