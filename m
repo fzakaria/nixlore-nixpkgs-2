@@ -1,69 +1,40 @@
-From: "Shlok Datye" <shlok@quant.is>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.streamly-archive: unbreak
-Date: Tue, 02 May 2023 09:37:55 +0000
-Message-ID: <229443.patch.f11c25efa02f@nixpkgs.nixlore.dev>
-In-Reply-To: <229443@nixpkgs.nixlore.dev>
-References: <229443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdgpu_top: init at 0.1.7
+Date: Tue, 02 May 2023 09:39:53 +0000
+Message-ID: <229378.c1531175972@nixpkgs.nixlore.dev>
+In-Reply-To: <229378@nixpkgs.nixlore.dev>
+References: <229378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229443/commits/f11c25efa02f39bbc1b3747a828caeeb167f7360
-X-GitHub-Login: shlok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229378#issuecomment-1531175972
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration-hackage2nix/broken.yaml            |  1 -
- .../haskell-modules/configuration-nix.nix            | 12 ++++++++++--
- .../development/haskell-modules/hackage-packages.nix |  2 --
- 3 files changed, 10 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index b6cce1ca3586..f57f085e9a61 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5106,7 +5106,6 @@ broken-packages:
-   - streaming-png
-   - streaming-postgresql-simple
-   - streaming-sort
--  - streamly-archive
-   - streamly-binary
-   - streamly-cassava
-   - streamly-examples
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index a001be5035d2..5330433cf199 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -903,8 +903,16 @@ self: super: builtins.intersectAttrs super {
-     })
-     (self.generateOptparseApplicativeCompletions [ "pnbackup" ] super.pinboard-notes-backup);
- 
--  # Pass the correct libarchive into the package.
--  streamly-archive = super.streamly-archive.override { archive = pkgs.libarchive; };
-+  streamly-archive = super.streamly-archive.override {
-+    # The package requires streamly == 0.9.*.
-+    # (We can remove this once the assert starts failing.)
-+    streamly =
-+      assert (builtins.compareVersions pkgs.haskellPackages.streamly.version "0.9.0" < 0);
-+        pkgs.haskellPackages.streamly_0_9_0;
-+
-+    # Pass the correct libarchive into the package.
-+    archive = pkgs.libarchive;
-+  };
- 
-   hlint = overrideCabal (drv: {
-     postInstall = ''
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index c2cca47b9ccf..3fe2984fab1d 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -278564,9 +278564,7 @@ self: {
-        testSystemDepends = [ archive ];
-        description = "Stream data from archives using the streamly library";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-        maintainers = [ lib.maintainers.shlok ];
--       broken = true;
-      }) {archive = null;};
- 
-   "streamly-binary" = callPackage
+I am getting this:
+```
+amdgpu_device_initialize: DRM version is 1.6.0 but this driver is only compatible with 3.x.x.
+thread 'main' panicked at 'called `Result::unwrap()` on an `Err` value: -9', src/main.rs:46:49
+stack backtrace:
+   0:     0x5565a29f671c - <unknown>
+   1:     0x5565a2891c2e - <unknown>
+   2:     0x5565a2a04e44 - <unknown>
+   3:     0x5565a29f64ff - <unknown>
+   4:     0x5565a2a0eedf - <unknown>
+   5:     0x5565a2a0fa64 - <unknown>
+   6:     0x5565a29f6b74 - <unknown>
+   7:     0x5565a29f6adc - <unknown>
+   8:     0x5565a2a0f2e1 - <unknown>
+   9:     0x5565a28179e2 - <unknown>
+  10:     0x5565a2817dd2 - <unknown>
+  11:     0x5565a286b026 - <unknown>
+  12:     0x5565a286baa8 - <unknown>
+  13:     0x5565a28363b3 - <unknown>
+  14:     0x5565a287809b - <unknown>
+  15:     0x7f2eed38face - __libc_start_call_main
+  16:     0x7f2eed38fb89 - __libc_start_main@@GLIBC_2.34
+  17:     0x5565a2828d05 - <unknown>
+  18:                0x0 - <unknown>
+```
+Also version v0.1.7-stable has just been released
