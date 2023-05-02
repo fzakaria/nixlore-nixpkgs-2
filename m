@@ -1,19 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shellhub-agent: 0.11.7 -> 0.11.8
-Date: Tue, 02 May 2023 19:17:45 +0000
-Message-ID: <229507.c1532017465@nixpkgs.nixlore.dev>
-In-Reply-To: <229507@nixpkgs.nixlore.dev>
-References: <229507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 3.7.0 -> 3.8.0
+Date: Tue, 02 May 2023 19:23:41 +0000
+Message-ID: <229521.r1409750125@nixpkgs.nixlore.dev>
+In-Reply-To: <229521@nixpkgs.nixlore.dev>
+References: <229521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229507#issuecomment-1532017465
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229521#pullrequestreview-1409750125
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229507` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- shellhub-agent
+Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
