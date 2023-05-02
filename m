@@ -1,27 +1,17 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize: 4.5.4 -> 5.0.2
-Date: Tue, 02 May 2023 08:37:33 +0000
-Message-ID: <224075.rc1182251755@nixpkgs.nixlore.dev>
-In-Reply-To: <224075.rc1174472147@nixpkgs.nixlore.dev>
-References: <224075@nixpkgs.nixlore.dev> <224075.rc1174472147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv.buildApp: make it work with the overridable composeAndroidPackages
+Date: Tue, 02 May 2023 10:39:39 +0000
+Message-ID: <224415.c1531249578@nixpkgs.nixlore.dev>
+In-Reply-To: <224415@nixpkgs.nixlore.dev>
+References: <224415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224075#discussion_r1182251755
-X-GitHub-Login: Djabx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224415#issuecomment-1531249578
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
-> @@ -15,14 +15,12 @@ buildGoModule rec {
-> [...]
->      repo = pname;
->      rev = "kustomize/v${version}";
-> -    sha256 = "sha256-7Ode+ONgWJRNSbIpvIjhuT+oVvZgJfByFqS/iSUhcXw=";
-> +    hash = "sha256-wVdB9fTLYg7Ma0dRgDt7X7ncN0+04DyT8kp2+/aQ018=";
->    };
->  
->    # avoid finding test and development commands
->    modRoot = "kustomize";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I've added your modification and no problems on my side.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2164
