@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.gnome-nibbles:_3.38.2_=E2=86=92_3.38.3?=
-Date: Tue, 02 May 2023 13:35:19 +0000
-Message-ID: <229467.r1409118836@nixpkgs.nixlore.dev>
-In-Reply-To: <229467@nixpkgs.nixlore.dev>
-References: <229467@nixpkgs.nixlore.dev>
+Subject: Re: Repackage node2nix generated packages using buildNpmPackage
+Date: Tue, 02 May 2023 13:35:42 +0000
+Message-ID: <229475.c1531491850@nixpkgs.nixlore.dev>
+In-Reply-To: <229475@nixpkgs.nixlore.dev>
+References: <229475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229467#pullrequestreview-1409118836
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229475#issuecomment-1531491850
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Feel free to move packages out of the set, this is a net good. Not really sure how/if we want to add aliases for the old names, though. (cc @lilyinstarlight)
 
-Changes look okay. Thanks.
+As a rule of thumb, *more or less* anything with a package-lock.json can be packaged, but some are impossible due to npm cursedness.
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Feel free to request my review directly on packages, I'm happy to land things quickly and work with you on this :)
