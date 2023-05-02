@@ -1,36 +1,54 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Antoine Viallon" <antoine@lesviallon.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/98] staging-next 2023-05-02
-Date: Tue, 02 May 2023 08:11:14 +0000
-Message-ID: <229429@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/98] ffmpeg: add tensorflow dnn backend support
+Date: Tue, 02 May 2023 08:11:15 +0000
+Message-ID: <229429.patch.e935fa1951e1@nixpkgs.nixlore.dev>
+In-Reply-To: <229429@nixpkgs.nixlore.dev>
+References: <229429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229429/commits/e935fa1951e1fef2798365276a056b7dcaa0b118
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to [23.05 schedule](https://github.com/NixOS/nixpkgs/issues/223562), this this iteration is the last one allowed to contain breaking changes (except desktop environments).
-
-##### Helpful links
-
-- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/228476
-- - - 
-##### Mass breakages
-(will be edited based on progress)
-- [x] `python311Packages.pytest-benchmark` (all platforms but 3.11 only)
-- [ ] `notmuch`
-  https://hydra.nixos.org/build/218564125#tabs-buildsteps
-  1d6af3f76205890d1bbe6c948d8f0b18632e77bb
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229429
-base-commit: 24b162805d7e24997c6736444726b2652e918256
+ pkgs/development/libraries/ffmpeg/generic.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 0ece46f32668..c69325db75d7 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -79,6 +79,7 @@
+ , withSsh ? withHeadlessDeps # SFTP protocol
+ , withSvg ? withFullDeps # SVG protocol
+ , withSvtav1 ? withFullDeps && !stdenv.isAarch64 # AV1 encoder/decoder (focused on speed and correctness)
++, withTensorflow ? withFullDeps # Tensorflow dnn backend support
+ , withTheora ? withHeadlessDeps # Theora encoder
+ , withV4l2 ? withFullDeps && !stdenv.isDarwin # Video 4 Linux support
+ , withV4l2M2m ? withV4l2
+@@ -211,6 +212,7 @@
+ , libopus
+ , librsvg
+ , libssh
++, libtensorflow
+ , libtheora
+ , libv4l
+ , libva
+@@ -472,6 +474,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (enableFeature withSvg "librsvg")
+     (enableFeature withSrt "libsrt")
+     (enableFeature withSsh "libssh")
++    (enableFeature withTensorflow "libtensorflow")
+     (enableFeature withTheora "libtheora")
+     (enableFeature withV4l2 "libv4l2")
+     (enableFeature withV4l2M2m "v4l2-m2m")
+@@ -596,6 +599,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withSsh [ libssh ]
+   ++ optionals withSvg [ librsvg ]
+   ++ optionals withSvtav1 [ svt-av1 ]
++  ++ optionals withTensorflow [ libtensorflow ]
+   ++ optionals withTheora [ libtheora ]
+   ++ optionals withVaapi [ (if withSmallDeps then libva else libva-minimal) ]
+   ++ optionals withVdpau [ libvdpau ]
