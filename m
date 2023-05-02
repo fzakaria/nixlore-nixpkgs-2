@@ -1,17 +1,24 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove KVM assumption
-Date: Tue, 02 May 2023 15:20:16 +0000
-Message-ID: <229361.r1409340958@nixpkgs.nixlore.dev>
-In-Reply-To: <229361@nixpkgs.nixlore.dev>
-References: <229361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cbqn: 2023-02-01 -> 0.2.0
+Date: Tue, 02 May 2023 15:21:13 +0000
+Message-ID: <229433.rc1182702326@nixpkgs.nixlore.dev>
+In-Reply-To: <229433.rc1182364140@nixpkgs.nixlore.dev>
+References: <229433@nixpkgs.nixlore.dev> <229433.rc1182364140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229361#pullrequestreview-1409340958
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229433#discussion_r1182702326
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/interpreters/bqn/cbqn/cbqn-bytecode.nix b/pkgs/development/interpreters/bqn/cbqn/cbqn-bytecode.nix
+> @@ -5,13 +5,13 @@
+>  
+>  stdenvNoCC.mkDerivation {
+>    pname = "cbqn-bytecode";
+> -  version = "unstable-2023-01-27";
+> +  version = "unstable-2023-04-19";
 
-Even if you want to support running without kvm, please do not change `pkgs.qemu_kvm` to `pkgs.qemu`. This will bloat the closure size as the `qemu` package includes emulators for all targets, while the `qemu_kvm` package only includes an emulator for the hostPlatform and _does_ work without kvm despite its naming.
+The magic words are `git bisect` and `git cherry-pick`. 
+A more granular git history is more helpful to track changes.
