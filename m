@@ -1,17 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] flutter: 3.3.3 -> 3.7.12, add Linux desktop support during development, improve wrapping, patching and determinism
-Date: Wed, 26 Apr 2023 07:22:13 +0000
-Message-ID: <201027.c1522912589@nixpkgs.nixlore.dev>
-In-Reply-To: <201027@nixpkgs.nixlore.dev>
-References: <201027@nixpkgs.nixlore.dev>
+Subject: Re: flutter: Expose flutterDrv, patch directories for external use
+Date: Tue, 02 May 2023 11:34:02 +0000
+Message-ID: <200986.closed.1683027242@nixpkgs.nixlore.dev>
+In-Reply-To: <200986@nixpkgs.nixlore.dev>
+References: <200986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027#issuecomment-1522912589
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200986
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @hacker1024 you could pull request the fluffychat changes if you want now
-
-https://github.com/NixOS/nixpkgs/pull/228282
+Closed.
