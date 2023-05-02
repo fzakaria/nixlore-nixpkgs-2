@@ -1,34 +1,36 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fastnetmon-advanced: fix undefined symbol error
-Date: Tue, 02 May 2023 11:17:59 +0000
-Message-ID: <229463.patch.e05181778274@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fastnetmon-advanced: add install checks
+Date: Tue, 02 May 2023 11:18:00 +0000
+Message-ID: <229463.patch.ced9aae94ce7@nixpkgs.nixlore.dev>
 In-Reply-To: <229463@nixpkgs.nixlore.dev>
 References: <229463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229463/commits/e051817782745dc026509b158285dabc15ee6b4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229463/commits/ced9aae94ce73aa2a46bb8dbc74bfed9215b0422
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/fastnetmon-advanced/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/servers/fastnetmon-advanced/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/servers/fastnetmon-advanced/default.nix b/pkgs/servers/fastnetmon-advanced/default.nix
-index caf87db245eb..461289266679 100644
+index 461289266679..53c1ef11e25c 100644
 --- a/pkgs/servers/fastnetmon-advanced/default.nix
 +++ b/pkgs/servers/fastnetmon-advanced/default.nix
-@@ -21,6 +21,11 @@ stdenv.mkDerivation rec {
-     ar xf $src
-     tar xf data.tar.xz
+@@ -43,6 +43,13 @@ stdenv.mkDerivation rec {
+     addAutoPatchelfSearchPath $out/libexec/fastnetmon/libraries
+   '';
  
-+    # both clickhouse 2.0.0 and 2.3.0 libs are included, without versioning it will by
-+    # default choose the first it finds, but we need 2.3.0 otherwise the fastnetmon
-+    # binary will be missing symbols
-+    rm -r opt/fastnetmon/libraries/libclickhouse_2_0_0
++  doInstallCheck = true;
++  installCheckPhase = ''
++    set +o pipefail
++    $out/bin/fastnetmon 2>&1 | grep "Can't open log file"
++    $out/bin/fcli 2>&1 | grep "Please run this tool with root rights"
++  '';
 +
-     # unused libraries, which have additional dependencies
-     rm opt/fastnetmon/libraries/gcc1210/lib/libgccjit.so.0.0.1
-     rm opt/fastnetmon/libraries/poco_1_10_0/lib/libPocoCryptod.so.70
+   meta = with lib; {
+     description = "A high performance DDoS detector / sensor - commercial edition";
+     homepage = "https://fastnetmon.com";
