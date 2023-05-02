@@ -1,29 +1,34 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nostr-rs-relay: init at 0.8.9
-Date: Tue, 02 May 2023 13:21:48 +0000
-Message-ID: <227946.rc1182539915@nixpkgs.nixlore.dev>
-In-Reply-To: <227946.patch.ab7fe9cbd5d8@nixpkgs.nixlore.dev>
-References: <227946@nixpkgs.nixlore.dev> <227946.patch.ab7fe9cbd5d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
+Date: Tue, 02 May 2023 13:23:08 +0000
+Message-ID: <227914.rc1182541677@nixpkgs.nixlore.dev>
+In-Reply-To: <227914.patch.c5432d1f9649@nixpkgs.nixlore.dev>
+References: <227914@nixpkgs.nixlore.dev> <227914.patch.c5432d1f9649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227946#discussion_r1182539915
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1182541677
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nostr-rs-relay/default.nix b/pkgs/servers/nostr-rs-relay/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +, fetchFromGitHub
-> +, rustPlatform
-> +, openssl
-> +, pkg-config
-> +, libiconv
-> +, darwin
-> +, protobuf
-> +,
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+> @@ -0,0 +1,22 @@
+> +{ lib
+> +, newScope
+> +, stdenv
+> +}:
+> +
+> +lib.makeScope newScope (self: with self; {
+> +  callPackage = self.callPackage;
 
-```suggestion
+this should be in a let
+
+```nix
+let
+  inherit (self) callPackage;
+in
 ```
-Except for this, it looks fine.
+or just removed since there's already a with self.
+
+(personally i would remove the with self to make everything explicit)
