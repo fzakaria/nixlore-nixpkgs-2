@@ -1,79 +1,40 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] otf2bdf: init at 3.1
-Date: Tue, 02 May 2023 06:20:51 +0000
-Message-ID: <229414.patch.290c354d4460@nixpkgs.nixlore.dev>
-In-Reply-To: <229414@nixpkgs.nixlore.dev>
-References: <229414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harmonia: 0.6.1 -> 0.6.2
+Date: Tue, 02 May 2023 06:24:35 +0000
+Message-ID: <229415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229414/commits/290c354d4460556cfccdfc2ff4adcb364c7bce3b
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229415
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otf2bdf is a font conversion program taking scalable fonts and
-generating a commonly used bitmap font format, "bdf".
+Diff: https://github.com/nix-community/harmonia/compare/refs/tags/harmonia-v0.6.1...harmonia-v0.6.2
 
-Signed-off-by: Henner Zeller <h.zeller@acm.org>
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/otf2bdf/default.nix | 36 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/misc/otf2bdf/default.nix
-
-diff --git a/pkgs/applications/misc/otf2bdf/default.nix b/pkgs/applications/misc/otf2bdf/default.nix
-new file mode 100644
-index 000000000000..947957df284c
---- /dev/null
-+++ b/pkgs/applications/misc/otf2bdf/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, freetype
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "otf2bdf";
-+  version = "3.1";
-+
-+  # Original site http://sofia.nmsu.edu/~mleisher/Software/otf2bdf/ unreachable,
-+  # This is a mirror.
-+  src = fetchFromGitHub {
-+    owner = "jirutka";
-+    repo  = "otf2bdf";
-+    rev   = "v${version}";
-+    hash  = "sha256-HK9ZrnwKhhYcBvSl+3RwFD7m/WSaPkGKX6utXnk5k+A=";
-+  };
-+
-+  buildInputs = [ freetype ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin $out/share/man/man1
-+    install otf2bdf $out/bin
-+    cp otf2bdf.man $out/share/man/man1/otf2bdf.1
-+  '';
-+
-+  meta = with lib; {
-+    #homepage = "http://sofia.nmsu.edu/~mleisher/Software/otf2bdf/";  # timeout
-+    homepage = "https://github.com/jirutka/otf2bdf";
-+    description = "OpenType to BDF font converter";
-+    license = licenses.mit0;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ hzeller ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 19385f82f644..1da51fd597f9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5542,6 +5542,8 @@ with pkgs;
- 
-   osv-scanner = callPackage ../tools/security/osv-scanner { };
- 
-+  otf2bdf = callPackage ../applications/misc/otf2bdf { };
-+
-   pastel = callPackage ../applications/misc/pastel {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/229415
+base-commit: 50aad914fcf56acb6e504c7c0e9889b05d77ec12
