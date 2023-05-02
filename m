@@ -1,17 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple_sdk: remove cf-private alias
-Date: Tue, 02 May 2023 02:01:01 +0000
-Message-ID: <229314.c1530765804@nixpkgs.nixlore.dev>
-In-Reply-To: <229314@nixpkgs.nixlore.dev>
-References: <229314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.kornia: 0.6.11 -> 0.6.12
+Date: Tue, 02 May 2023 02:07:48 +0000
+Message-ID: <229360.r1408299548@nixpkgs.nixlore.dev>
+In-Reply-To: <229360@nixpkgs.nixlore.dev>
+References: <229360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229314#issuecomment-1530765804
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229360#pullrequestreview-1408299548
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created https://github.com/NixOS/nixpkgs/issues/229389 to track removal after 23.05 is cut.
+Approved.
 
-@figsoda what's best practice for doing deprecations of the sort to alert out-of-tree users that the attribute is going away? Additionally, is there a schedule I should follow for that?
+LGTM, thanks!
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
