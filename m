@@ -1,17 +1,15 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks/strip: add stripExclude
-Date: Mon, 01 May 2023 11:13:38 +0000
-Message-ID: <218783.c1529593096@nixpkgs.nixlore.dev>
-In-Reply-To: <218783@nixpkgs.nixlore.dev>
-References: <218783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bkt: init at version 0.6.1
+Date: Tue, 02 May 2023 10:42:41 +0000
+Message-ID: <218803.c1531253636@nixpkgs.nixlore.dev>
+In-Reply-To: <218803@nixpkgs.nixlore.dev>
+References: <218803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218783#issuecomment-1529593096
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218803#issuecomment-1531253636
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I've been off for a little while, I've now pushed a new commit which changes the setting to `stripExclude`, rather than only supporting extensions.
-
-It now supports both filenames (e.g. `foo.rlib`) as well as full path patterns from `$prefix` (e.g. `*.rlib` or `lib/build/*`).
+@dali99, should I request a review from another maintainer? This has been stale for quite some while now.
