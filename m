@@ -1,19 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshocker: init at 0.3.2
-Date: Tue, 02 May 2023 11:38:50 +0000
-Message-ID: <229104.c1531320770@nixpkgs.nixlore.dev>
-In-Reply-To: <229104@nixpkgs.nixlore.dev>
-References: <229104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: increase stack limit
+Date: Tue, 02 May 2023 11:42:35 +0000
+Message-ID: <229427.r1408931117@nixpkgs.nixlore.dev>
+In-Reply-To: <229427@nixpkgs.nixlore.dev>
+References: <229427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229104#issuecomment-1531320770
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229427#pullrequestreview-1408931117
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229104` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- sshocker
+Reviewed-by: roberth <roberth@users.noreply.github.com>
