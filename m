@@ -1,17 +1,39 @@
-From: "fee1-dead" <fee1-dead@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Audiotube 23.04 broken
-Date: Tue, 02 May 2023 08:25:09 +0000
-Message-ID: <228179.c1531074541@nixpkgs.nixlore.dev>
-In-Reply-To: <228179@nixpkgs.nixlore.dev>
-References: <228179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] ligo: 0.60.0 -> 0.64.2
+Date: Tue, 02 May 2023 09:01:33 +0000
+Message-ID: <228539.c1531125224@nixpkgs.nixlore.dev>
+In-Reply-To: <228539@nixpkgs.nixlore.dev>
+References: <228539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228179#issuecomment-1531074541
-X-GitHub-Login: fee1-dead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228539#issuecomment-1531125224
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the 3.10 python source code for `_ssl.c` suggests that it has to something to do with the TLS version.
+Result of `nixpkgs-review pr 228539` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/python/cpython/blob/e277266a926a9037d39f1af7751050012f7f1998/Modules/_ssl.c#L3063
+  1 package failed to build:
+
+- ocamlPackages.ringo-lwt
+
+  17 packages built:
+
+- ligo
+- ocamlPackages.aches
+- ocamlPackages.aches-lwt
+- ocamlPackages.asetmap
+- ocamlPackages.bls12-381-hash
+- ocamlPackages.data-encoding
+- ocamlPackages.hacl-star
+- ocamlPackages.hacl-star-raw
+- ocamlPackages.linol
+- ocamlPackages.linol-lwt
+- ocamlPackages.polynomial
+- ocamlPackages.prometheus
+- ocamlPackages.ringo
+- ocamlPackages.tezos-bls12-381-polynomial
+- ocamlPackages.tezos-plompiler
+- ocamlPackages.tezos-plonk
+- tezos-rust-libs
