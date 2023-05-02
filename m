@@ -1,43 +1,27 @@
-From: "Dominique Martinet" <asmadeus@codewreck.org>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.bpf: disable kfunc test on aarch64
-Date: Tue, 02 May 2023 10:54:18 +0000
-Message-ID: <229458.patch.5e8a27296be1@nixpkgs.nixlore.dev>
-In-Reply-To: <229458@nixpkgs.nixlore.dev>
-References: <229458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmove: init at 1.2
+Date: Tue, 02 May 2023 10:54:58 +0000
+Message-ID: <229453.rc1182393891@nixpkgs.nixlore.dev>
+In-Reply-To: <229453.r1408864149@nixpkgs.nixlore.dev>
+References: <229453@nixpkgs.nixlore.dev> <229453.r1408864149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229458/commits/5e8a27296be1eb559c0a727884a380ad65c31b3c
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229453#discussion_r1182393891
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit fd5d7b258694 ("tests/bpf: add module BTF test") added a new test
-for module BTF, but that test does not work on aarch64. (merged in
-https://github.com/NixOS/nixpkgs/pull/214001 )
+> diff --git a/pkgs/tools/admin/proxmove/derivation.nix b/pkgs/tools/admin/proxmove/derivation.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  '';
+> +
+> +  installCheckPhase = ''
+> +    $out/bin/${pname} --version
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "";
 
-This is not a regression (kfuncs didn't work on bpftrace 0.16,
-even if you do not use features requiring BTF like argument name
-or type), so just disable the test on aarch64 until it is fixed.
----
- nixos/tests/bpf.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/tests/bpf.nix b/nixos/tests/bpf.nix
-index 5dc97404772b..150ed0958862 100644
---- a/nixos/tests/bpf.nix
-+++ b/nixos/tests/bpf.nix
-@@ -26,8 +26,11 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         "    printf(\"tgid: %d\", ((struct task_struct*) curtask)->tgid); exit() "
-         "}'"))
-     # module BTF (bpftrace >= 0.17)
--    print(machine.succeed("bpftrace -e 'kfunc:nft_trans_alloc_gfp { "
--        "    printf(\"portid: %d\\n\",args->ctx->portid); "
-+    # test is currently disabled on aarch64 as kfunc does not work there yet
-+    # https://github.com/iovisor/bpftrace/issues/2496
-+    print(machine.succeed("uname -m | grep aarch64 || "
-+        "bpftrace -e 'kfunc:nft_trans_alloc_gfp { "
-+        "    printf(\"portid: %d\\n\", args->ctx->portid); "
-         "} BEGIN { exit() }'"))
-   '';
- })
+Fill out description. Ex: `Migrate virtual machines between different Proxmox VE clusters with minimal downtime`
