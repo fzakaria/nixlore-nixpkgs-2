@@ -1,62 +1,44 @@
-From: "Wraul" <Wraul@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gdk-ERROR when starting bottles
-Date: Tue, 02 May 2023 19:49:13 +0000
-Message-ID: <229535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mission-planner: 1.3.76 -> 1.3.80
+Date: Tue, 02 May 2023 19:50:37 +0000
+Message-ID: <229536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229535
-X-GitHub-Login: Wraul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229536
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I wanted to experiment a bit with the bottles application, but I'm getting an error message when I try to start it.
-I'm not sure if this is an issue with the bottles derivation or if it is something that I'm doing wrong.
+###### Description of changes
 
-### Steps To Reproduce
-1. install the bottles package either by adding it to `environment.systemPackages` or by a temporary shell using `nix-shell -p bottles`.
-2. Try to start the application from the terminal by running `bottles`.
-3. An error message is shown and the application doesn't start.
+Updates ArduPilot MissionPlanner to the latest version: https://github.com/ArduPilot/MissionPlanner/releases/tag/MissionPlanner1.3.80
 
-### Expected behavior
-That the application starts and the graphical UI is shown.
+Tested connecting to ArduPlane over TCP.
 
-### Screenshots
-The error message
-```
-20:58:40 (INFO) Bottles Started!
+###### Things done
 
-(bottles:2): Gdk-ERROR **: 20:58:40.270: The program 'bottles' received an X Window System error.
-This probably reflects a bug in the program.
-The error was 'BadAccess (attempt to access private resource denied)'.
-  (Details: serial 370 error_code 10 request_code 130 (MIT-SHM) minor_code 1)
-  (Note to programmers: normally, X errors are reported asynchronously;
-   that is, you will receive the error a while after causing it.
-   To debug your program, run it with the GDK_SYNCHRONIZE environment
-   variable to change this behavior. You can then get a meaningful
-   backtrace from your debugger if you break on the gdk_x_error() function.)
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-I'm using Wezterm and Xmonad,
-
-### Notify maintainers
-
-@psydvl
-@SCOTT-HAMILTON 
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.25, NixOS, 23.05 (Stoat), 23.05.20230502.1a411f2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos-21.03pre262347.257cbbcd3ab"`
- - nixpkgs: `/nix/store/wp85jingfav8k5vr5dgqnzgmyp5zc723-source`
-```
+cc @wucke13
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/229535
+GitHub: https://github.com/NixOS/nixpkgs/pull/229536
+base-commit: 658f507622bfbb6a26a2fbd484740e340181b04d
