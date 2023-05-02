@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/maddy: Add tls option
-Date: Tue, 02 May 2023 05:32:56 +0000
-Message-ID: <227401.merged.1683005576@nixpkgs.nixlore.dev>
-In-Reply-To: <227401@nixpkgs.nixlore.dev>
-References: <227401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.torch-bin: 1.13.1 -> 2.0.0
+Date: Tue, 02 May 2023 08:06:22 +0000
+Message-ID: <227420.c1531052888@nixpkgs.nixlore.dev>
+In-Reply-To: <227420@nixpkgs.nixlore.dev>
+References: <227420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227401
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420#issuecomment-1531052888
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d932d6929bb92bbeb72eb4907b71320e49175006.
+@GaetanLepage It was already closed.
