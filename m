@@ -1,17 +1,25 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noto-fonts: 23.4.1 -> 23.5.1
-Date: Tue, 02 May 2023 11:02:00 +0000
-Message-ID: <229451.c1531276062@nixpkgs.nixlore.dev>
-In-Reply-To: <229451@nixpkgs.nixlore.dev>
-References: <229451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] llvm: backport patch for musl 1.2.4
+Date: Tue, 02 May 2023 11:04:18 +0000
+Message-ID: <229442.r1408879184@nixpkgs.nixlore.dev>
+In-Reply-To: <229442@nixpkgs.nixlore.dev>
+References: <229442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229451#issuecomment-1531276062
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229442#pullrequestreview-1408879184
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a suggestion: you can use nix-update-script to automate future bumps so bots such as r-ryantm can send future updates.
+Approved.
 
-Ana example using it is gnome terminal. The file is `pkgs/desktops/gnome/core/gnome-terminal/default.nix`.
+> See #228712.
+
+Should this be #229439?
+
+---
+
+Regardless, looks good to me!
+
+Reviewed-by: rrbutani <rrbutani@users.noreply.github.com>
