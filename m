@@ -1,23 +1,21 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tone: fix build, update description, restrict the platform to "x86_64-linux"
-Date: Tue, 02 May 2023 09:40:58 +0000
-Message-ID: <229434.rc1182326011@nixpkgs.nixlore.dev>
-In-Reply-To: <229434.patch.8652951362de@nixpkgs.nixlore.dev>
-References: <229434@nixpkgs.nixlore.dev> <229434.patch.8652951362de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vpuppr: init at 0.9.0
+Date: Tue, 02 May 2023 09:47:14 +0000
+Message-ID: <229281.c1531185261@nixpkgs.nixlore.dev>
+In-Reply-To: <229281@nixpkgs.nixlore.dev>
+References: <229281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229434#discussion_r1182326011
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229281#issuecomment-1531185261
+X-GitHub-Login: JonBoyleCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/tone/nuget-deps.nix b/pkgs/applications/audio/tone/nuget-deps.nix
-> @@ -28,7 +28,7 @@
->    (fetchNuGet { pname = "Microsoft.Extensions.Options.ConfigurationExtensions"; version = "7.0.0"; sha256 = "1liyprh0zha2vgmqh92n8kkjz61zwhr7g16f0gmr297z2rg1j5pj"; })
->    (fetchNuGet { pname = "Microsoft.Extensions.Primitives"; version = "2.0.0"; sha256 = "1xppr5jbny04slyjgngxjdm0maxdh47vq481ps944d7jrfs0p3mb"; })
->    (fetchNuGet { pname = "Microsoft.Extensions.Primitives"; version = "7.0.0"; sha256 = "1b4km9fszid9vp2zb3gya5ni9fn8bq62bzaas2ck2r7gs0sdys80"; })
-> -  (fetchNuGet { pname = "Microsoft.NETCore.App.Crossgen2.linux-x64"; version = "6.0.15"; sha256 = "0lcz7dniv3arkdzlmjgr9168rjb0an9xf3v3m3pdwjmy8yaipfba"; })
-> +  (fetchNuGet { pname = "Microsoft.NETCore.App.Crossgen2.linux-x64"; version = "6.0.16"; sha256 = "0rn46d2lrdyv8cjl2xxjj8zgahv1x4mz4z56vvw6zqfa10g5cnjh"; })
+I originally was working on a custom build of it's version of the godot engine, but I haven't been able to get it to compile correctly as of yet. There are a number of scripts that download additional extensions via a text file from another repo - I think it was 5/6 other repos I had to pull in with patches to a few of the scripts. Ultimately I wasn't able to get the full process working and I had spent far too much time on it.
 
-Maybe we should restrict this to `x86_64-linux` only since I don't know how to coexist with `linux-arm64` and `darwin` packages as well as `linux-x64` of crossgen2.
+Can't use a binary of the engine directly as the author only has `latest` binaries available. If they upload a new version it'll just break the build as the binary will of course have a different sha256. I'm not even too sure this binary version of the engine has followed the same process the instructions stated - I opened up an issue a few weeks back but haven't had a response.
+
+I have been able to get a version of `vpuppr` working via compiling from this custom game-engine binary, but I thought the better option of which binary to rely on would be the one which has version numbers in all its URLs so more likely to not have issues down the line.
+
+In the future - it looks like they're porting to Godot 4. Maybe this version of the engine will make it more easily compileable.
