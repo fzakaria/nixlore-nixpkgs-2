@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maestro: 1.26.1 -> 1.27.0
-Date: Tue, 02 May 2023 15:52:06 +0000
-Message-ID: <229471.c1531714294@nixpkgs.nixlore.dev>
-In-Reply-To: <229471@nixpkgs.nixlore.dev>
-References: <229471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update zimlib to 8.2.0
+Date: Tue, 02 May 2023 15:56:06 +0000
+Message-ID: <229398.c1531720420@nixpkgs.nixlore.dev>
+In-Reply-To: <229398@nixpkgs.nixlore.dev>
+References: <229398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229471#issuecomment-1531714294
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229398#issuecomment-1531720420
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229471` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- maestro
+Consider it done.
