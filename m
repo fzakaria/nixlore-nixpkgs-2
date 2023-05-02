@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nrfconnect: 3.11.1 -> 4.0.1
-Date: Tue, 02 May 2023 08:06:32 +0000
-Message-ID: <229299.merged.1683014792@nixpkgs.nixlore.dev>
-In-Reply-To: <229299@nixpkgs.nixlore.dev>
-References: <229299@nixpkgs.nixlore.dev>
+Subject: Re: Sway does not start with Vulkan renderer on AMD GPU
+Date: Tue, 02 May 2023 08:06:46 +0000
+Message-ID: <229108.c1531053469@nixpkgs.nixlore.dev>
+In-Reply-To: <229108@nixpkgs.nixlore.dev>
+References: <229108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229299
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229108#issuecomment-1531053469
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a411f23ba299db155a5b45d5e145b85a7aafc42.
+I don't know the details of this, I'm afraid.
