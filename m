@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make VirtualBox with Alsa Audio Driver working
-Date: Tue, 02 May 2023 12:08:48 +0000
-Message-ID: <226144.c1531357986@nixpkgs.nixlore.dev>
-In-Reply-To: <226144@nixpkgs.nixlore.dev>
-References: <226144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qc: init at 0.0.4
+Date: Tue, 02 May 2023 12:16:59 +0000
+Message-ID: <226157.rc1182468893@nixpkgs.nixlore.dev>
+In-Reply-To: <226157.patch.bae70c172d95@nixpkgs.nixlore.dev>
+References: <226157@nixpkgs.nixlore.dev> <226157.patch.bae70c172d95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226144#issuecomment-1531357986
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226157#discussion_r1182468893
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/tools/qc/default.nix b/pkgs/development/tools/qc/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "QOwnNotes command-line snippet manager";
+> +    homepage = "https://github.com/qownnotes/qc";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ pbek totoroot ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-https://discourse.nixos.org/t/virtualbox-will-crash-when-using-default-audio/26839/2
+```suggestion
+    platforms = platforms.unix;
+```
