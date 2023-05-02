@@ -1,31 +1,22 @@
-From: "seghers" <seghers@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_lightburn_1.2.01_=E2=86=92_1.4.00?=
-Date: Tue, 02 May 2023 18:29:08 +0000
-Message-ID: <229515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.python-roborock: 0.8.3 -> 0.9.0
+Date: Tue, 02 May 2023 18:30:19 +0000
+Message-ID: <229513.c1531952981@nixpkgs.nixlore.dev>
+In-Reply-To: <229513@nixpkgs.nixlore.dev>
+References: <229513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229515
-X-GitHub-Login: seghers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229513#issuecomment-1531952981
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: lightburn
-- Latest released version: 1.4.00
+Result of `nixpkgs-review pr 229513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Current version on the unstable channel: 1.2.01
-- Current version on the stable/release channel: 1.2.01
+  4 packages built:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-https://github.com/NixOS/nixpkgs/pull/194779
-An old draft of a previous version.
-
-**Notify maintainers**
-@q3k
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/229515
+- python310Packages.python-roborock
+- python310Packages.python-roborock.dist
+- python311Packages.python-roborock
+- python311Packages.python-roborock.dist
