@@ -1,19 +1,15 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: symlinks for kubectl crictl & ctr
-Date: Tue, 02 May 2023 09:02:36 +0000
-Message-ID: <228581.r1408696267@nixpkgs.nixlore.dev>
-In-Reply-To: <228581@nixpkgs.nixlore.dev>
-References: <228581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghcjs: fix build
+Date: Tue, 02 May 2023 09:46:09 +0000
+Message-ID: <228749.merged.1683020769@nixpkgs.nixlore.dev>
+In-Reply-To: <228749@nixpkgs.nixlore.dev>
+References: <228749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228581#pullrequestreview-1408696267
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228749
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Good patch, thanks!
-
-Reviewed-by: yajo <yajo@users.noreply.github.com>
+Merged into master as 44f30edf5661d86fb3a95841c35127f3d0ea8b0f.
