@@ -1,36 +1,31 @@
-From: "Jure Varlec" <jure@varlec.si>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fstrim: fix overriding the timer interval
-Date: Tue, 02 May 2023 01:33:50 +0000
-Message-ID: <229388.patch.f5bf638e5f13@nixpkgs.nixlore.dev>
-In-Reply-To: <229388@nixpkgs.nixlore.dev>
-References: <229388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logo-ls: init at 1.3.7
+Date: Tue, 02 May 2023 01:45:37 +0000
+Message-ID: <229230.rc1182014134@nixpkgs.nixlore.dev>
+In-Reply-To: <229230.rc1181751058@nixpkgs.nixlore.dev>
+References: <229230@nixpkgs.nixlore.dev> <229230.rc1181751058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229388/commits/f5bf638e5f13f92ee3eb3f130469d697cce62b75
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229230#discussion_r1182014134
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The OnCalendar systemd setting is additive. To clear the setting defined
-by the pre-existing unit file, it has to be set first to an empty
-string, then to the desired value.
+> diff --git a/pkgs/tools/misc/logo-ls/default.nix b/pkgs/tools/misc/logo-ls/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Modern ls command with vscode like File Icon and Git Integrations";
+> +    homepage = "https://github.com/Yash-Handa/logo-ls";
+> +    changelog = "https://github.com/Yash-Handa/logo-ls/releases/tag/v${version}";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ natsukium ];
+> +    platforms = platforms.unix;
 
-(cherry picked from commit 44438e0dcdf800809e1bf1bed78dea90bb35037a)
----
- nixos/modules/services/misc/fstrim.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for checking.
 
-diff --git a/nixos/modules/services/misc/fstrim.nix b/nixos/modules/services/misc/fstrim.nix
-index 36b5f9c8cca1..55fb24e29272 100644
---- a/nixos/modules/services/misc/fstrim.nix
-+++ b/nixos/modules/services/misc/fstrim.nix
-@@ -34,7 +34,7 @@ in {
- 
-     systemd.timers.fstrim = {
-       timerConfig = {
--        OnCalendar = cfg.interval;
-+        OnCalendar = [ "" cfg.interval ];
-       };
-       wantedBy = [ "timers.target" ];
-     };
+It is due to a filename conflict, as shown in this issue.
+https://github.com/Yash-Handa/logo-ls/issues/26
+I will create a patch to fix it.
