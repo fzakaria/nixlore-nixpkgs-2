@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.datafusion: 22.0.0 -> 23.0.0
-Date: Tue, 02 May 2023 05:40:01 +0000
-Message-ID: <229354.merged.1683006001@nixpkgs.nixlore.dev>
-In-Reply-To: <229354@nixpkgs.nixlore.dev>
-References: <229354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.intake: 0.6.6 -> 0.6.8
+Date: Tue, 02 May 2023 05:40:18 +0000
+Message-ID: <229353.merged.1683006018@nixpkgs.nixlore.dev>
+In-Reply-To: <229353@nixpkgs.nixlore.dev>
+References: <229353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229353
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d61060b80f6232a8fb7812c3813975eb84a7b83.
+Merged into master as 8fe7fc265f4b3aae41ef86967da7df8ae215317c.
