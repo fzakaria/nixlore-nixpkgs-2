@@ -1,95 +1,49 @@
-From: "htkarabulut" <htkarabulut@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: minbrowser
-Date: Tue, 02 May 2023 10:02:58 +0000
-Message-ID: <229341.c1531206013@nixpkgs.nixlore.dev>
-In-Reply-To: <229341@nixpkgs.nixlore.dev>
-References: <229341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 15.11.0 -> 15.11.1
+Date: Tue, 02 May 2023 10:04:47 +0000
+Message-ID: <229447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229341#issuecomment-1531206013
-X-GitHub-Login: htkarabulut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229447
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not experienced in Nix language but I tried to package myself which I failed with error:
+###### Description of changes
+https://about.gitlab.com/releases/2023/05/02/security-release-gitlab-15-11-1-released/
 
-```
-unpacking sources
-unpacking source archive /nix/store/rgcmd77j53b1zy942g6igp2dswpwnc4s-source
-source root is source
-patching sources
-configuring
-no configure script, doing nothing
-building
-npm ERR! code EAI_AGAINdealTree buildDeps[0m
-npm ERR! syscall getaddrinfo
-npm ERR! errno EAI_AGAIN
-npm ERR! request to https://registry.npmjs.org/archiver failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org
+Fixes [CVE-2023-2182](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-2182)
+Fixes [CVE-2023-1965](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-1965)
+Fixes [CVE-2023-1621](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-1621)
+Fixes [CVE-2023-2069](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-2069)
+Fixes [CVE-2023-1178](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-1178)
+Fixes [CVE-2023-0805](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-0805)
+Fixes [CVE-2023-0756](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-0756)
+Fixes [CVE-2023-1836](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-1836)
+Fixes [CVE-2022-4376](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-4376)
 
-npm ERR! Log files were not written due to an error writing to the directory: /homeless-shelter/.npm/_logs
-npm ERR! You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
+###### Things done
 
-error: builder for '/nix/store/2m5kw4603wpcxffyw3jacdph3msa56j0-min-1.27.0.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/qg1j2ijm7ww0cm92qysq11as03m0dha5-man-paths.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/a4pn72j4gq4nq74vj4gk3mg9wdxfw6zq-min-1.27.0_fish-completions.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/sk2h7xgsqsk4xh9j9i271bii9z0j5svl-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/i8vdldhcajncsmi72mqxb601sq8njlmf-nixos-system-computhemaker-22.11.3940.15b75800dce.drv' failed to build
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The Nix file I used with help of ChatGPT:
-```nix
-{ stdenv, lib, appimageTools, fetchFromGitHub, fetchurl, makeDesktopItem, nodejs, python2, p7zip }:
-
-let
-  pname = "min";
-  version = "1.27.0";
-  src = fetchFromGitHub {
-    owner = "minbrowser";
-    repo = pname;
-    rev = "v${version}";
-    hash = "sha256-mxDU/yNJUVuNw/Ts1nUFYCM0cY2KNCmuPIAD16AmTbo=";
-  };
-in
-stdenv.mkDerivation {
-  name = "${pname}-${version}";
-  inherit src;
-
-  nativeBuildInputs = [ nodejs python2 ];
-
-  buildPhase = ''
-    runHook preBuild
-    npm i
-    npm run buildAppImage
-    runHook postBuild
-  '';
-
-  installPhase = ''
-    runHook preInstall
-    mkdir -p $out/bin
-    cp -r out/app/Min-linux-x64 $out/bin
-    ln -s $out/bin/Min-linux-x64/Min $out/bin/min
-    runHook postInstall
-  '';
-
-  desktopItems = [ (makeDesktopItem {
-    name = pname;
-    exec = "min";
-    icon = "min";
-    desktopName = "Min";
-    genericName = "Min Browser";
-    # categories = "Network;WebBrowser;";
-    categories = [ "Network" "WebBrowser" ];
-    # mimeTypes = "x-scheme-handler/http;x-scheme-handler/https;text/html;text/xml;application/xhtml+xml;";
-    mimeTypes = [ "x-scheme-handler/http" "x-scheme-handler/https" "text/html" "text/xml" "application/xhtml+xml" ];
-  }) ];
-
-  meta = with lib; {
-    description = "A smarter browser with information from the web";
-    homepage = "https://minbrowser.github.io/min/";
-    license = licenses.asl20;
-    maintainers = [ ];
-    platforms = platforms.linux;
-  };
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229447
+base-commit: e4ad893057db74091ed0e3edf509a72fb83051df
