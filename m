@@ -1,40 +1,201 @@
-From: "ehllie" <ehllie@users.noreply.github.com>
+From: =?utf-8?q?Elizabeth_Pa=C5=BA?= <me@ehllie.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] antora: repackage using buildNpmPackage
-Date: Tue, 02 May 2023 18:10:00 +0000
-Message-ID: <229512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] antora: repackage using buildNpmPackage
+Date: Tue, 02 May 2023 18:10:01 +0000
+Message-ID: <229512.patch.5d907dda7cd4@nixpkgs.nixlore.dev>
+In-Reply-To: <229512@nixpkgs.nixlore.dev>
+References: <229512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229512/commits/5d907dda7cd4617a6faf4f6c02483b226cbc28f3
 X-GitHub-Login: ehllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Repackages `nodePackages.@antora/cli` to be built using `buildNpmPackage` as per the suggestion in #229475
-@winterqt
-###### Things done
-I've had to link the long `$out/lib/node_modules/antora-build/packages/cli/bin/antora` path to `$out/bin/antora` because the the base repository is a monorepo containing a bunch of tools. I tried setting an npm flag `--package cli` to only build the `@antora/cli`, but that doesn't seem to have changed anything. Is there a better way of doing this?
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229512
-base-commit: 75b4d0ff2bd8568375944e7e6049c2446cd4ebc4
+ pkgs/development/node-packages/aliases.nix    |  5 +-
+ .../node-packages/node-packages.json          |  2 -
+ .../node-packages/node-packages.nix           | 81 -------------------
+ .../tools/documentation/antora/default.nix    | 53 +++++++-----
+ 4 files changed, 34 insertions(+), 107 deletions(-)
+
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index 920b9a51b759..5fefdc7c3f53 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -33,7 +33,8 @@ let
+       aliases;
+ in
+ 
+-mapAliases ({
++mapAliases {
++  "@antora/cli" = pkgs.antora;
+   "@githubnext/github-copilot-cli" = pkgs.github-copilot-cli; # Added 2023-05-02
+   "@nestjs/cli" = pkgs.nest-cli;
+-})
++}
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index 37f8e9b19f7a..0a19cdca83ee 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -1,8 +1,6 @@
+ [
+   "@angular/cli"
+ , "@antfu/ni"
+-, "@antora/cli"
+-, "@antora/site-generator-default"
+ , "@astrojs/language-server"
+ , "@bitwarden/cli"
+ , "@commitlint/cli"
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index b21b305f4624..04143a8a838a 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -85851,87 +85851,6 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
+-  "@antora/cli" = nodeEnv.buildNodePackage {
+-    name = "_at_antora_slash_cli";
+-    packageName = "@antora/cli";
+-    version = "3.1.3";
+-    src = fetchurl {
+-      url = "https://registry.npmjs.org/@antora/cli/-/cli-3.1.3.tgz";
+-      sha512 = "ABngPywk4yZfUE/gaej7ApFeB/0cr5bkW7S4wqObzU5m29q2wDcvrtn/c2mrzFSeSDNAf9y7RCRnudAV5SteBA==";
+-    };
+-    dependencies = [
+-      sources."@antora/expand-path-helper-2.0.0"
+-      sources."@antora/logger-3.1.3"
+-      sources."@antora/playbook-builder-3.1.3"
+-      sources."@antora/user-require-helper-2.0.0"
+-      sources."@iarna/toml-2.2.5"
+-      sources."abort-controller-3.0.0"
+-      sources."argparse-2.0.1"
+-      sources."atomic-sleep-1.0.0"
+-      sources."balanced-match-1.0.2"
+-      sources."base64-js-1.5.1"
+-      sources."brace-expansion-2.0.1"
+-      sources."buffer-6.0.3"
+-      sources."colorette-2.0.20"
+-      sources."commander-9.4.1"
+-      sources."convict-6.2.4"
+-      sources."dateformat-4.6.3"
+-      sources."end-of-stream-1.4.4"
+-      sources."event-target-shim-5.0.1"
+-      sources."events-3.3.0"
+-      sources."fast-copy-3.0.1"
+-      sources."fast-redact-3.1.2"
+-      sources."fast-safe-stringify-2.1.1"
+-      sources."fs.realpath-1.0.0"
+-      sources."glob-8.1.0"
+-      (sources."help-me-4.2.0" // {
+-        dependencies = [
+-          sources."readable-stream-3.6.2"
+-        ];
+-      })
+-      sources."ieee754-1.2.1"
+-      sources."inflight-1.0.6"
+-      sources."inherits-2.0.4"
+-      sources."joycon-3.1.1"
+-      sources."js-yaml-4.1.0"
+-      sources."json5-2.2.3"
+-      sources."lodash.clonedeep-4.5.0"
+-      sources."minimatch-5.1.6"
+-      sources."minimist-1.2.8"
+-      sources."on-exit-leak-free-2.1.0"
+-      sources."once-1.4.0"
+-      sources."pino-8.7.0"
+-      sources."pino-abstract-transport-1.0.0"
+-      sources."pino-pretty-9.1.1"
+-      sources."pino-std-serializers-6.2.0"
+-      sources."process-0.11.10"
+-      sources."process-warning-2.2.0"
+-      sources."pump-3.0.0"
+-      sources."quick-format-unescaped-4.0.4"
+-      sources."readable-stream-4.3.0"
+-      sources."real-require-0.2.0"
+-      sources."safe-buffer-5.2.1"
+-      sources."safe-stable-stringify-2.4.3"
+-      sources."secure-json-parse-2.7.0"
+-      sources."sonic-boom-3.2.1"
+-      sources."split2-4.2.0"
+-      sources."string_decoder-1.3.0"
+-      sources."strip-json-comments-3.1.1"
+-      sources."thread-stream-2.3.0"
+-      sources."util-deprecate-1.0.2"
+-      sources."wrappy-1.0.2"
+-      sources."yargs-parser-20.2.9"
+-    ];
+-    buildInputs = globalBuildInputs;
+-    meta = {
+-      description = "The command line interface for Antora.";
+-      homepage = "https://antora.org";
+-      license = "MPL-2.0";
+-    };
+-    production = true;
+-    bypassCache = true;
+-    reconstructLock = true;
+-  };
+   "@antora/site-generator-default" = nodeEnv.buildNodePackage {
+     name = "_at_antora_slash_site-generator-default";
+     packageName = "@antora/site-generator-default";
+diff --git a/pkgs/development/tools/documentation/antora/default.nix b/pkgs/development/tools/documentation/antora/default.nix
+index ea8aeb83c8cd..3fbaa63316c2 100644
+--- a/pkgs/development/tools/documentation/antora/default.nix
++++ b/pkgs/development/tools/documentation/antora/default.nix
+@@ -1,24 +1,33 @@
+-{ lib, nodePackages }:
++{ lib, buildNpmPackage, fetchFromGitLab }:
+ 
+-let
+-  linkNodeDeps = ({ pkg, deps, name ? "" }:
+-    let
+-      targetModule = if name != "" then name else lib.getName pkg;
+-    in nodePackages.${pkg}.override (oldAttrs: {
+-      postInstall = ''
+-        mkdir -p $out/lib/node_modules/${targetModule}/node_modules
+-        ${lib.concatStringsSep "\n" (map (dep: ''
+-          ln -s ${nodePackages.${dep}}/lib/node_modules/${lib.getName dep} \
+-            $out/lib/node_modules/${targetModule}/node_modules/${lib.getName dep}
+-        '') deps
+-        )}
+-      '';
+-    })
+-);
+-in linkNodeDeps {
+- pkg = "@antora/cli";
+- name = "@antora/cli";
+- deps = [
+-   "@antora/site-generator-default"
+- ];
++buildNpmPackage rec {
++  pname = "antora";
++  version = "3.1.3";
++
++  src = fetchFromGitLab {
++    owner = pname;
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-pOEIARvDXc40sljeyUk51DY6LuhVk7pHfrd9YF5Dsu4=";
++  };
++
++  npmDepsHash = "sha256-G1/AMwCD2OWuAkqz6zGp1lmaiCAyKIdtwqC902hkZGo=";
++
++  # This is to stop tests from being ran, as some of them fail due to trying to query remote repositories
++  postPatch = ''
++    substituteInPlace package.json --replace \
++      '"_mocha"' '""'
++  '';
++
++  postInstall = ''
++    mkdir -p $out/bin
++    ln -s $out/lib/node_modules/antora-build/packages/cli/bin/antora $out/bin/antora
++  '';
++
++  meta = with lib; {
++    description = "A modular documentation site generator. Designed for users of Asciidoctor.";
++    homepage = "https://antora.org";
++    license = licenses.mpl20;
++    maintainers = [ maintainers.ehllie ];
++  };
+ }
