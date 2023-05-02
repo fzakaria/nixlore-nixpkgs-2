@@ -1,37 +1,21 @@
-From: "MaxHearnden" <maxoscarhearnden@gmail.com>
+From: "pinn3" <pinn3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meson: apply fix for detect_voidp_size
-Date: Tue, 02 May 2023 19:37:08 +0000
-Message-ID: <229528.patch.5d6f02349bd0@nixpkgs.nixlore.dev>
-In-Reply-To: <229528@nixpkgs.nixlore.dev>
-References: <229528@nixpkgs.nixlore.dev>
+Subject: Re: Package request: update of Krita to version 5.1.5 (current is 5.1.3)
+Date: Tue, 02 May 2023 19:38:08 +0000
+Message-ID: <229374.c1532043088@nixpkgs.nixlore.dev>
+In-Reply-To: <229374@nixpkgs.nixlore.dev>
+References: <229374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229528/commits/5d6f02349bd0b531cc5f8289d9e9f111fa340315
-X-GitHub-Login: MaxHearnden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229374#issuecomment-1532043088
+X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/mesonbuild/meson/pull/11761
----
- pkgs/development/tools/build-managers/meson/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Good points! I mostly agree with you. The one thing I disagree with is the software stable state should equal the package state.
 
-diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-index fb0c5d45fb9e..3cd5eceb5128 100644
---- a/pkgs/development/tools/build-managers/meson/default.nix
-+++ b/pkgs/development/tools/build-managers/meson/default.nix
-@@ -72,6 +72,13 @@ python3.pkgs.buildPythonApplication rec {
-         "docs/yaml/objects/dep.yaml"
-       ];
-     })
-+
-+    # Fix regression in precomputing CMAKE_SIZEOF_VOID_P
-+    # See https://github.com/mesonbuild/meson/pull/11761
-+    (fetchpatch {
-+      url = "https://github.com/mesonbuild/meson/commit/7c78c2b5a0314078bdabb998ead56925dc8b0fc0.patch";
-+      sha256 = "sha256-vSnHhuOIXf/1X+bUkUmGND5b30ES0O8EDArwb4p2/w4=";
-+    })
-   ];
- 
-   setupHook = ./setup-hook.sh;
+This is because Nix packages are built from source, sometimes with various patches to make them work with the Nix ecosystem.
+
+Setting that aside, I do think it's perfectly valid to ask for having it be backported to an earlier release, since it's just a patch version (so it should only contain backwards compatible fixes and such).
+
+Ping @abbradar @sifmelcara @nek0
