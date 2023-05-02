@@ -1,28 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Fix KiCad on macOS
-Date: Tue, 02 May 2023 16:31:33 +0000
-Message-ID: <229468.r1409466997@nixpkgs.nixlore.dev>
-In-Reply-To: <229468@nixpkgs.nixlore.dev>
-References: <229468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdfview: 3.2.0 -> 3.3.0
+Date: Tue, 02 May 2023 16:37:13 +0000
+Message-ID: <229424.c1531791991@nixpkgs.nixlore.dev>
+In-Reply-To: <229424@nixpkgs.nixlore.dev>
+References: <229424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229468#pullrequestreview-1409466997
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229424#issuecomment-1531791991
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looks good at first glance
-and i've been hoping someone would give the darwin side some love,
-thanks!
-
-i can't speak to all of the changes
-nixpkgs-review seems happy though
-```
-4 packages built:
-kicad-small kicad-unstable-small python310Packages.kicad python311Packages.kicad
-```
-
-Reviewed-by: evils <evils@users.noreply.github.com>
+Additional patch is required for darwin: https://github.com/NixOS/nixpkgs/commit/01b2b96a1d51c4c21fb64cdf94ef9c0014b1d6b4
