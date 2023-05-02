@@ -1,17 +1,19 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 3.7.0 -> 3.8.0
-Date: Tue, 02 May 2023 19:23:41 +0000
-Message-ID: <229521.r1409750125@nixpkgs.nixlore.dev>
-In-Reply-To: <229521@nixpkgs.nixlore.dev>
-References: <229521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.87 -> 0.88
+Date: Tue, 02 May 2023 19:23:57 +0000
+Message-ID: <229511.c1532025142@nixpkgs.nixlore.dev>
+In-Reply-To: <229511@nixpkgs.nixlore.dev>
+References: <229511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229521#pullrequestreview-1409750125
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229511#issuecomment-1532025142
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 229511` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
+  1 package built:
+
+- got
