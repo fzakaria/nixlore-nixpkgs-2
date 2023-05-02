@@ -1,63 +1,49 @@
 From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.huggingface-hub: 0.12.1 -> 0.14.1
-Date: Tue, 02 May 2023 20:14:34 +0000
-Message-ID: <229334.c1532087868@nixpkgs.nixlore.dev>
+Date: Tue, 02 May 2023 20:15:47 +0000
+Message-ID: <229334.c1532090178@nixpkgs.nixlore.dev>
 In-Reply-To: <229334@nixpkgs.nixlore.dev>
 References: <229334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229334#issuecomment-1532087868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229334#issuecomment-1532090178
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```shell
+> huggingface-cli env
 
-  8 packages failed to build:
+Copy-and-paste the text below in your GitHub issue.
 
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-- python310Packages.shap
-- python310Packages.shap.dist
-- python310Packages.timm
-- python310Packages.timm.dist
-- python310Packages.vqgan-jax
-- python310Packages.vqgan-jax.dist
-
-  34 packages built:
-
-- khoj
-- khoj.dist
-- openai-whisper (python310Packages.openai-whisper)
-- openai-whisper.dist (python310Packages.openai-whisper.dist)
-- python310Packages.accelerate
-- python310Packages.accelerate.dist
-- python310Packages.datasets
-- python310Packages.datasets.dist
-- python310Packages.evaluate
-- python310Packages.evaluate.dist
-- python310Packages.huggingface-hub
-- python310Packages.huggingface-hub.dist
-- python310Packages.peft
-- python310Packages.peft.dist
-- python310Packages.sentence-transformers
-- python310Packages.sentence-transformers.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.stanza
-- python310Packages.stanza.dist
-- python310Packages.tokenizers
-- python310Packages.tokenizers.dist
-- python310Packages.transformers
-- python310Packages.transformers.dist
-- python311Packages.datasets
-- python311Packages.datasets.dist
-- python311Packages.evaluate
-- python311Packages.evaluate.dist
-- python311Packages.huggingface-hub
-- python311Packages.huggingface-hub.dist
-- python311Packages.tokenizers
-- python311Packages.tokenizers.dist
-- python311Packages.transformers
-- python311Packages.transformers.dist
+- huggingface_hub version: 0.14.1
+- Platform: Linux-6.2.10-x86_64-with-glibc2.37
+- Python version: 3.10.11
+- Running in iPython ?: No
+- Running in notebook ?: No
+- Running in Google Colab ?: No
+- Token path ?: /home/kira/.cache/huggingface/token
+- Has saved token ?: False
+- Configured git credential helpers:
+- FastAI: N/A
+- Tensorflow: N/A
+- Torch: N/A
+- Jinja2: 3.1.2
+- Graphviz: N/A
+- Pydot: N/A
+- Pillow: N/A
+- hf_transfer: N/A
+- gradio: N/A
+- ENDPOINT: https://huggingface.co
+- HUGGINGFACE_HUB_CACHE: /home/kira/.cache/huggingface/hub
+- HUGGINGFACE_ASSETS_CACHE: /home/kira/.cache/huggingface/assets
+- HF_TOKEN_PATH: /home/kira/.cache/huggingface/token
+- HF_HUB_OFFLINE: False
+- HF_HUB_DISABLE_TELEMETRY: False
+- HF_HUB_DISABLE_PROGRESS_BARS: None
+- HF_HUB_DISABLE_SYMLINKS_WARNING: False
+- HF_HUB_DISABLE_EXPERIMENTAL_WARNING: False
+- HF_HUB_DISABLE_IMPLICIT_TOKEN: False
+- HF_HUB_ENABLE_HF_TRANSFER: False
+```
