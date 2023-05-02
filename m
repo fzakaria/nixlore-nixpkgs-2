@@ -1,24 +1,33 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cage: hangs on startup
-Date: Tue, 02 May 2023 07:10:45 +0000
-Message-ID: <229235.c1530992582@nixpkgs.nixlore.dev>
-In-Reply-To: <229235@nixpkgs.nixlore.dev>
-References: <229235@nixpkgs.nixlore.dev>
+Subject: libnvme: unreproducible manpages
+Date: Tue, 02 May 2023 07:15:02 +0000
+Message-ID: <229422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229235#issuecomment-1530992582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229422
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doing it from my own config instead of editing nixpkgs:
-```
-systemd.services."cage-tty1".wants = [ "dev-dri-card0.device" ];
-systemd.services."cage-tty1".after = [ "dev-dri-card0.device" ];
-```
+Building the manpages for this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
 
-While this fixes my immediate problem, I'd like to keep this issue open:
-* it'd be nice if this worked out-of-the-box, but I guess that's hard
-* verify why I couldn't find the proper logs initially
-* document how to do the above better
+Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
+
+### Steps To Reproduce
+```
+nix-build '<nixpkgs>' -A libnvme.man --check --keep-failed
+```
+You can use `diffoscope` to analyze the differences in the output of the two builds.
+
+To view the build log of the build that produced the artifact in the binary cache:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A libnvme.man)
+```
+### Additional context
+
+(please share the relevant fragment of the diffoscope output here,
+and any additional analysis you may have done)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229422
