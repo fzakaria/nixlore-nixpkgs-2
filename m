@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pinocchio: 2.6.17 -> 2.6.18
-Date: Tue, 02 May 2023 09:16:16 +0000
-Message-ID: <229270.merged.1683018976@nixpkgs.nixlore.dev>
-In-Reply-To: <229270@nixpkgs.nixlore.dev>
-References: <229270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inspircdMinimal: 3.15.0 -> 3.16.0
+Date: Tue, 02 May 2023 09:16:25 +0000
+Message-ID: <229057.c1531146367@nixpkgs.nixlore.dev>
+In-Reply-To: <229057@nixpkgs.nixlore.dev>
+References: <229057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229270
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229057#issuecomment-1531146367
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca6632fd3e4c9107538ffbe8c0961bc6c0f05808.
+@ofborg test inspircd
