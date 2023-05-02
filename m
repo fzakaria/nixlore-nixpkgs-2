@@ -1,40 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hercules-ci-agent: increase stack limit
-Date: Tue, 02 May 2023 07:53:51 +0000
-Message-ID: <229427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hercules-ci-agent: increase stack limit
+Date: Tue, 02 May 2023 07:53:52 +0000
+Message-ID: <229427.patch.301d6bb9c22f@nixpkgs.nixlore.dev>
+In-Reply-To: <229427@nixpkgs.nixlore.dev>
+References: <229427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229427/commits/301d6bb9c22fb2ecf410f6b932979b9831711591
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 see https://github.com/hercules-ci/hercules-ci-agent/pull/451 for context
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229427
-base-commit: c6e7c04e911f73c8b62f6c8e537fcda3e7d94684
+ .../continuous-integration/hercules-ci-agent/default.nix       | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
+index ef1933e12284..e28493ce7767 100644
+--- a/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
++++ b/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
+@@ -35,6 +35,9 @@ in
+         ExecStartPre = testCommand;
+         Restart = "on-failure";
+         RestartSec = 120;
++
++        LimitSTACK = 256 * 1024 * 1024;
++        OOMPolicy = "continue";
+       };
+     };
+ 
