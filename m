@@ -1,84 +1,121 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] musl: 1.2.3 -> 1.2.5
-Date: Tue, 02 May 2023 08:58:32 +0000
-Message-ID: <229439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] musl: 1.2.3 -> 1.2.5
+Date: Tue, 02 May 2023 08:58:33 +0000
+Message-ID: <229439.patch.697ece4455a5@nixpkgs.nixlore.dev>
+In-Reply-To: <229439@nixpkgs.nixlore.dev>
+References: <229439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229439/commits/697ece4455a59b7dc686e04edcd4e000697e4f18
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From a packaging perspective, this is the most important thing about this upgrade:
-
-> Users who build applications from source against musl should be aware: 1.2.4 deprecates the "LFS64" interfaces, which were provided via macros (causing lots of frustration by breaking things; thus the motivation to get rid of them).
->
-> Builds which break can be fixed for now by adding -D_LARGEFILE64_SOURCE to CFLAGS, but this too will be dropped in a later version.
-
-[Source](https://fosstodon.org/@musl/110297136732196345)
-
-I think we should see which packages are affected, and give it some reasonable amount of time for them to be fixed, because I don't think it's going to always be as simple as modifying CFLAGS — what do we do for rustc, for example?
-
-We also have some work ahead of us to even identify broken packages.  I've done some test builds of the Spectrum live image, which heavily uses musl, to identify a few regressions, but since we don't have Hydra for musl, we're going to need people who use musl in Nixpkgs to do their own test builds to check whether any of the packages they care about are affected.  If you do so, add any more broken packages to the list in this post (or comment if you lack permissions).
-
-- [x] LLVM #229442
-- [x] libselinux https://github.com/NixOS/nixpkgs/pull/287471
-- [x] acl #229440
-- [x] xorg.libpciaccess #229441
-- [x] rustc (and cross-compiled programs that use non-musl build rustc) #259989
-- [x] gperftools https://github.com/NixOS/nixpkgs/pull/253556
-- [x] gdb #229673
-- [x] doxygen https://github.com/NixOS/nixpkgs/pull/292630
-- [x] libredirect https://github.com/NixOS/nixpkgs/pull/292616
-- [x] numactl https://github.com/NixOS/nixpkgs/pull/281724
-- [x] autogen https://github.com/NixOS/nixpkgs/pull/292617
-- [x] libeatmydata https://github.com/stewartsmith/libeatmydata/pull/36 https://github.com/NixOS/nixpkgs/pull/324772
-- [x] bpftools
-- [x] libbpf
-- [x] gst_all_1.gstreamer
-- [x] meson https://github.com/NixOS/nixpkgs/pull/298047
-- [x] elfutils https://github.com/NixOS/nixpkgs/pull/293517
-- [x] yara https://github.com/NixOS/nixpkgs/pull/306531
-- [x] directfb https://github.com/NixOS/nixpkgs/pull/309583
-- [x] systemd #311995
-- [x] gpgme ([Alpine patch](https://git.alpinelinux.org/aports/plain/community/gpgme/lfs64.patch?id=13ae3e5ff505861073a345e579a3362214265581)) ([Proposed upstream patch](https://dev.gnupg.org/D600)) https://github.com/NixOS/nixpkgs/pull/324771
-- [x] mblaze https://github.com/NixOS/nixpkgs/pull/306517
-- [x] f2fs-tools https://github.com/NixOS/nixpkgs/pull/306514
-- [x] ocamlPackages.uring https://github.com/NixOS/nixpkgs/pull/307693
-- [x] wgautomesh https://github.com/NixOS/nixpkgs/pull/321524
-- [x] libfaketime https://github.com/NixOS/nixpkgs/pull/313663
-- [x] aemu https://android-review.googlesource.com/c/platform/hardware/google/aemu/+/3105640/1, https://cyberchaos.dev/yuka/nixpkgs/-/commit/5e94b5a82ecbfcefd60c5f8f21d98ba7361eeac2 https://github.com/NixOS/nixpkgs/pull/330609
-- [x] e2fsprogs ([Alpine patch](https://git.alpinelinux.org/aports/tree/main/e2fsprogs/lfs64.patch)) ([Upstream patch](https://github.com/tytso/e2fsprogs/commit/24181bb25e52fdecadbc7e434834e6ece85ff932)) https://github.com/NixOS/nixpkgs/pull/313657
-- [x] ~fuse2  (issue in fuse headers manifests in e2fsprogs after updating) ([Void patch](https://github.com/void-linux/void-packages/blob/master/srcpkgs/fuse/patches/fuse-headers.patch))~ no other package seems to have that problem, and e2fsprogs is fixed now.
-- [x] mdadm ([Alpine patch](https://git.alpinelinux.org/aports/tree/main/mdadm/lfs64.patch)) ([Proposed upstream patch](https://lore.kernel.org/linux-raid/20240220165158.3521874-1-raj.khem@gmail.com/)) https://github.com/NixOS/nixpkgs/pull/313936
-- [x] xfsprogs https://termbin.com/8vdm #304745  
-- [x] multipath-tools https://github.com/NixOS/nixpkgs/pull/313682
-- [x] kmod https://github.com/NixOS/nixpkgs/pull/322720
-- [x] mumble https://github.com/NixOS/nixpkgs/pull/322756
-- [ ] anything that uses protobuf 21, (wontfix, mark as broken: https://cyberchaos.dev/yuka/nixpkgs/-/commit/37d0ec2c0a91314de3177ab1a9ce838693b020a0) https://github.com/NixOS/nixpkgs/pull/339631
-- [x] nfs-utils (https://github.com/NixOS/nixpkgs/pull/278160, https://cyberchaos.dev/yuka/nixpkgs/-/commit/c53c94dbe882936eeb2956d6f5655540cc1debe4)
-- [x] openjdk17 (https://github.com/NixOS/nixpkgs/pull/327135, https://cyberchaos.dev/yuka/nixpkgs/-/commit/0f58ffa8cf636cece3079b68eebf2c5082a50f01)
-- [x] gn https://github.com/NixOS/nixpkgs/pull/339794
-- [x] intel-gpu-tools https://github.com/NixOS/nixpkgs/pull/341576
-- [x] catfs https://github.com/NixOS/nixpkgs/pull/325088
-
-### New! with GCC 14
-
-- [x] attr https://github.com/NixOS/nixpkgs/pull/342008
-- [x] bluez https://github.com/NixOS/nixpkgs/pull/342281
-- [x] elogind https://github.com/NixOS/nixpkgs/pull/342236
-- [x] kexec-tools https://github.com/NixOS/nixpkgs/pull/342004
-- [x] libapparmor https://github.com/NixOS/nixpkgs/pull/342013
-- [x] util-linux https://github.com/NixOS/nixpkgs/pull/342019
-- [x] iproute2 https://github.com/NixOS/nixpkgs/pull/342002
-
-Where we can fix things without breaking things for musl 1.2.3, let's apply those fixes in separate PRs, so the work can be more easily spread out, and avoid this one becoming intimidatingly huge.
-
-## Resources
-
-- [Alpine Linux's fixes](https://git.alpinelinux.org/aports/log/?qt=grep&q=lfs64)
-
+This release fixes the implementation of strverscmp(), so the libtasn1
+patch that negates the test can now be removed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229439
-base-commit: 268e48341280b2d7efa1549ea15302dadb92bb1c
+ .../libraries/abseil-cpp/202103.nix           |  2 ++
+ .../libraries/abseil-cpp/202301.nix           |  2 ++
+ .../libraries/libtasn1/default.nix            |  9 ---------
+ pkgs/os-specific/linux/musl/default.nix       | 19 +++++++------------
+ 4 files changed, 11 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/development/libraries/abseil-cpp/202103.nix b/pkgs/development/libraries/abseil-cpp/202103.nix
+index 04af3153719a..3eca133dafe1 100644
+--- a/pkgs/development/libraries/abseil-cpp/202103.nix
++++ b/pkgs/development/libraries/abseil-cpp/202103.nix
+@@ -59,5 +59,7 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
+     platforms = platforms.all;
+     maintainers = [ maintainers.andersk ];
++    # Requires LFS64 APIs. 202401 and later are fine.
++    broken = stdenv.hostPlatform.isMusl;
+   };
+ }
+diff --git a/pkgs/development/libraries/abseil-cpp/202301.nix b/pkgs/development/libraries/abseil-cpp/202301.nix
+index 62d98d77a38f..ab9d477c3850 100644
+--- a/pkgs/development/libraries/abseil-cpp/202301.nix
++++ b/pkgs/development/libraries/abseil-cpp/202301.nix
+@@ -44,5 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.asl20;
+     platforms = platforms.all;
+     maintainers = [ maintainers.andersk ];
++    # Requires LFS64 APIs. 202401 and later are fine.
++    broken = stdenv.hostPlatform.isMusl;
+   };
+ })
+diff --git a/pkgs/development/libraries/libtasn1/default.nix b/pkgs/development/libraries/libtasn1/default.nix
+index 3c630bac630d..ef0b52ac8f50 100644
+--- a/pkgs/development/libraries/libtasn1/default.nix
++++ b/pkgs/development/libraries/libtasn1/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, fetchpatch
+ , perl
+ , texinfo
+ 
+@@ -20,14 +19,6 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-FhPwrBz0hNbsDOO4wG1WJjzHJC8cI7MNgtI940WmP3o=";
+   };
+ 
+-  # Patch borrowed from alpine to work around a specific test failure with musl libc
+-  # Upstream is patching this test in their own CI because that CI is using alpine and thus musl
+-  # https://github.com/gnutls/libtasn1/commit/06e7433c4e587e2ba6df521264138585a63d07c7#diff-037ea159eb0a7cb0ac23b851e66bee30fb838ee8d0d99fa331a1ba65283d37f7R293
+-  patches = lib.optional stdenv.hostPlatform.isMusl (fetchpatch {
+-    url = "https://git.alpinelinux.org/aports/plain/main/libtasn1/failed-test.patch?id=aaed9995acc1511d54d5d93e1ea3776caf4aa488";
+-    sha256 = "sha256-GTfwqEelEsGtLEcBwGRfBZZz1vKXRfWXtMx/409YqX8=";
+-  });
+-
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "dev";
+ 
+diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+index eb2487936647..4bb6382d6a69 100644
+--- a/pkgs/os-specific/linux/musl/default.nix
++++ b/pkgs/os-specific/linux/musl/default.nix
+@@ -44,11 +44,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "musl";
+-  version = "1.2.3";
++  version = "1.2.5";
+ 
+   src = fetchurl {
+     url    = "https://musl.libc.org/releases/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-fVsLYGJSHkYn4JnkydyCSNMqMChelZt+7Kp4DPjP1KQ=";
++    sha256 = "qaEYu+hNh2TaDqDSizqz+uhHf8fkCF2QECuFlvx8deQ=";
+   };
+ 
+   enableParallelBuilding = true;
+@@ -71,12 +71,6 @@ stdenv.mkDerivation rec {
+       url = "https://raw.githubusercontent.com/openwrt/openwrt/87606e25afac6776d1bbc67ed284434ec5a832b4/toolchain/musl/patches/300-relative.patch";
+       sha256 = "0hfadrycb60sm6hb6by4ycgaqc9sgrhh42k39v8xpmcvdzxrsq2n";
+     })
+-
+-    # fix parsing lines with optional fields in fstab etc. NOTE: Remove for the next release since it has been merged upstream
+-    (fetchurl {
+-      url = "https://git.musl-libc.org/cgit/musl/patch/?id=751bee0ee727e8d8b003c87cff77ac76f1dbecd6";
+-      sha256 = "sha256-qCw132TCSaZrkISmtDb8Q8ufyt8sAJdwACkvfwuoi/0=";
+-    })
+   ];
+   CFLAGS = [ "-fstack-protector-strong" ]
+     ++ lib.optional stdenv.hostPlatform.isPower "-mlong-double-64";
+@@ -151,10 +145,11 @@ stdenv.mkDerivation rec {
+     license     = licenses.mit;
+     platforms   = [
+       "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux"
+-      "armv7l-linux" "i686-linux" "x86_64-linux" "m68k-linux"
+-      "microblaze-linux" "microblazeel-linux" "mips-linux" "mips64-linux"
+-      "mipsel-linux" "mips64el-linux" "powerpc64-linux" "powerpc64le-linux"
+-      "riscv64-linux" "s390x-linux"
++      "armv7l-linux" "i686-linux" "loongarch64-linux" "m68k-linux"
++      "microblaze-linux" "microblazeel-linux" "mips-linux"
++      "mips64-linux" "mips64el-linux" "mipsel-linux" "powerpc64-linux"
++      "powerpc64le-linux" "riscv32-linux" "riscv64-linux"
++      "s390x-linux" "x86_64-linux"
+     ];
+     maintainers = with maintainers; [ thoughtpolice dtzWill ];
+   };
