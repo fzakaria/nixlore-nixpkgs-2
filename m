@@ -1,31 +1,19 @@
-From: "chi-xigua" <chi-xigua@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_mopidy-soundcloud_3.0.1_=E2=86=92_3.0.2?=
-Date: Tue, 02 May 2023 19:09:19 +0000
-Message-ID: <229523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tone: fix build, update description, restrict the platform to "x86_64-linux"
+Date: Tue, 02 May 2023 19:09:42 +0000
+Message-ID: <229434.r1409730752@nixpkgs.nixlore.dev>
+In-Reply-To: <229434@nixpkgs.nixlore.dev>
+References: <229434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229523
-X-GitHub-Login: chi-xigua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229434#pullrequestreview-1409730752
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: mopidy-soundcloud
-- Latest released version: 3.0.2
+Approved.
 
-- Current version on the unstable channel: 3.0.1
-- Current version on the stable/release channel: 3.0.1
+Thanks for this!
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@spwhitt
-
-Release notes: https://github.com/mopidy/mopidy-soundcloud/releases/tag/v3.0.2
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/229523
+Reviewed-by: jvanbruegge <jvanbruegge@users.noreply.github.com>
