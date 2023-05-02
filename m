@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pysigma: 0.9.7 -> 0.9.8
-Date: Tue, 02 May 2023 04:19:05 +0000
-Message-ID: <229402.patch.fda2bb426856@nixpkgs.nixlore.dev>
-In-Reply-To: <229402@nixpkgs.nixlore.dev>
-References: <229402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dracula-icon-theme: init at unstable-2021-07-21
+Date: Tue, 02 May 2023 04:37:51 +0000
+Message-ID: <229365.rc1182074340@nixpkgs.nixlore.dev>
+In-Reply-To: <229365.patch.9647ad3dc835@nixpkgs.nixlore.dev>
+References: <229365@nixpkgs.nixlore.dev> <229365.patch.9647ad3dc835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229402/commits/fda2bb42685619461f1bd29a3807e5a4eefa3804
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229365#discussion_r1182074340
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysigma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/icons/dracula-icon-theme/default.nix b/pkgs/data/icons/dracula-icon-theme/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib, stdenvNoCC, fetchFromGitHub }:
+> +
+> +let
+> +  themeName = "Dracula";
+> +  version = "2021-07-21";
 
-diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
-index 2aa41157b58a..c6b4250a1291 100644
---- a/pkgs/development/python-modules/pysigma/default.nix
-+++ b/pkgs/development/python-modules/pysigma/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysigma";
--  version = "0.9.7";
-+  version = "0.9.8";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "SigmaHQ";
-     repo = "pySigma";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-zQAx7PjlcjBg2EUfDqG96QS/E5xRu7EfgQUZLuKpvq0=";
-+    hash = "sha256-lamd33oHWNhTZ5XGE7g8ztV6Mgh+Gjh2KfoyFjkGmXc=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  version = "unstable-2021-07-21";
+```
+
+see, https://nixos.org/manual/nixpkgs/stable/#sec-package-naming
