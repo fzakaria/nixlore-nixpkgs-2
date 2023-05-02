@@ -1,27 +1,29 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
-Date: Tue, 02 May 2023 14:40:22 +0000
-Message-ID: <227914.rc1182649292@nixpkgs.nixlore.dev>
-In-Reply-To: <227914.rc1182646432@nixpkgs.nixlore.dev>
-References: <227914@nixpkgs.nixlore.dev> <227914.rc1182646432@nixpkgs.nixlore.dev>
+Date: Tue, 02 May 2023 14:57:48 +0000
+Message-ID: <227914.rc1182672991@nixpkgs.nixlore.dev>
+In-Reply-To: <227914.patch.1e88aa259497@nixpkgs.nixlore.dev>
+References: <227914@nixpkgs.nixlore.dev> <227914.patch.1e88aa259497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1182649292
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1182672991
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
-> @@ -0,0 +1,280 @@
+> @@ -27,12 +19,113 @@ let
 > [...]
-> +    + "lib/linux/settimer.c lib/linux/setuid.c lib/linux/signal.c lib/linux/sigprogmask.c "
-> +    # sylink.c already included above in libc_tcc_SOURCES
-> +    # + "lib/linux/symlink.c"
-> +  );
-> +  mes_SOURCES = cc: lib.splitString " " (
-> +    "src/builtins.c src/cc.c src/core.c src/display.c src/eval-apply.c src/gc.c "
-> +    + "src/globals.c src/hash.c src/lib.c src/math.c src/mes.c src/module.c src/posix.c "
-> +    + "src/reader.c src/stack.c src/string.c src/struct.c src/symbol.c src/vector.c");
+>    '';
+> +
+> +  # Maintenance note:
+> +  # Build steps have been adapted from build-aux/bootstrap.sh.in
+> +  # as well as the live-bootstrap project
+> +  # https://github.com/fosslinux/live-bootstrap/blob/1bc4296091c51f53a5598050c8956d16e945b0f5/sysa/mes-0.24.2/mes-0.24.2.kaem
+> +
+> +  # Maintenance note: list of source files derived from build-aux/configure-lib.sh
 
-Possibly, but I don't see it needing to be updated often enough that the effort would be less time 😁
+no way to use the upstream scripts?
+
+perhaps the configure-lib could be used to populate the env vars with the `. ./config.sh` removed
