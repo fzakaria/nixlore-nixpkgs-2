@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsx: 1.0.8 -> 1.0.9
-Date: Tue, 02 May 2023 18:01:15 +0000
-Message-ID: <229502.c1531910356@nixpkgs.nixlore.dev>
-In-Reply-To: <229502@nixpkgs.nixlore.dev>
-References: <229502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgroundcontrol: 4.2.4 -> 4.2.6
+Date: Tue, 02 May 2023 18:04:23 +0000
+Message-ID: <229484.r1409614026@nixpkgs.nixlore.dev>
+In-Reply-To: <229484@nixpkgs.nixlore.dev>
+References: <229484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229502#issuecomment-1531910356
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229484#pullrequestreview-1409614026
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Tested connecting to ArduPlane over USB and TCP.
 
-- tlsx
+Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
