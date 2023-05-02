@@ -1,42 +1,105 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-obfuscate: 0.0.7 -> 0.0.9
-Date: Tue, 02 May 2023 23:39:47 +0000
-Message-ID: <229565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-obfuscate: 0.0.7 -> 0.0.9
+Date: Tue, 02 May 2023 23:39:48 +0000
+Message-ID: <229565.patch.52fdb8a669b3@nixpkgs.nixlore.dev>
+In-Reply-To: <229565@nixpkgs.nixlore.dev>
+References: <229565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229565/commits/52fdb8a669b3adb8332df10053ac636b6b6989a4
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.gnome.org/World/obfuscate/-/compare/0.0.7...0.0.9
-
-Close: #112324
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229565
-base-commit: 80e81b989be55a91fb916c5822e910d561f2cab3
+ .../graphics/gnome-obfuscate/default.nix      | 24 +++++++------------
+ 1 file changed, 9 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/graphics/gnome-obfuscate/default.nix b/pkgs/applications/graphics/gnome-obfuscate/default.nix
+index 4dc186c5f843..6f228e26a05c 100644
+--- a/pkgs/applications/graphics/gnome-obfuscate/default.nix
++++ b/pkgs/applications/graphics/gnome-obfuscate/default.nix
+@@ -1,73 +1,67 @@
+ { stdenv
+ , lib
+ , fetchFromGitLab
+-
+ , gettext
+ , meson
+ , ninja
+ , pkg-config
+-, python3
+ , rustPlatform
+ , wrapGAppsHook4
+-
+ , appstream-glib
+ , desktop-file-utils
+ , glib
+ , gtk4
++, gdk-pixbuf
+ , libadwaita
+ , Foundation
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-obfuscate";
+-  version = "0.0.7";
++  version = "0.0.9";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "Obfuscate";
+     rev = version;
+-    sha256 = "sha256-jEMOg2yHi6K57XhA/7hkwwvedmikoB8pGV3ka+jixq8=";
++    hash = "sha256-aUhzact437V/bSsG2Ddu2mC03LbyXFg+hJiuGy5NQfQ=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    sha256 = "sha256-P04BeidLXouPLzT/vsa4VC5AOENF0W4gqXqzdmRFhmE=";
++    hash = "sha256-HUQvdCmzjdmuJGDLtC/86yzbRimLzx+XbW29f+Ua48w=";
+   };
+ 
+   nativeBuildInputs = [
+     gettext
+-    glib
+     meson
+     ninja
+     pkg-config
+-    python3
+     rustPlatform.cargoSetupHook
+     rustPlatform.rust.cargo
+     rustPlatform.rust.rustc
+     wrapGAppsHook4
++    appstream-glib
++    desktop-file-utils
+   ];
+ 
+   buildInputs = [
+-    appstream-glib
+-    desktop-file-utils
+     glib
+     gtk4
++    gdk-pixbuf
+     libadwaita
+   ] ++ lib.optionals stdenv.isDarwin [
+     Foundation
+   ];
+ 
+-  postPatch = ''
+-    patchShebangs build-aux/meson_post_install.py
+-  '';
+-
+   meta = with lib; {
+     description = "Censor private information";
+     homepage = "https://gitlab.gnome.org/World/obfuscate";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ fgaz ];
+     platforms = platforms.all;
++    mainProgram = "obfuscate";
++    maintainers = with maintainers; [ fgaz ];
+   };
+ }
