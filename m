@@ -1,43 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.glymur: 0.9.3 -> 0.12.4
-Date: Tue, 02 May 2023 07:48:02 +0000
-Message-ID: <229426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.glymur: modernize
+Date: Tue, 02 May 2023 07:48:03 +0000
+Message-ID: <229426.patch.3c2ad4bc08b9@nixpkgs.nixlore.dev>
+In-Reply-To: <229426@nixpkgs.nixlore.dev>
+References: <229426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229426/commits/3c2ad4bc08b936c327f9d6883e5a6f4405a2bbd3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/quintusdias/glymur/compare/refs/tags/v0.9.3...v0.12.4
-
-Changelog: https://github.com/quintusdias/glymur/blob/v0.12.4/CHANGES.txt
-
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/218151310)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229426
-base-commit: 85a5330ba0123b023d043aad814a6799549e193b
+ .../python-modules/glymur/default.nix         | 26 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/glymur/default.nix b/pkgs/development/python-modules/glymur/default.nix
+index 31434342be84..d5ce41271c9c 100644
+--- a/pkgs/development/python-modules/glymur/default.nix
++++ b/pkgs/development/python-modules/glymur/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
+ , numpy
+@@ -6,33 +7,34 @@
+ , openjpeg
+ , procps
+ , pytestCheckHook
+-, contextlib2
+-, mock
+ , importlib-resources
+-, isPy27
++, pythonOlder
+ , lxml
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "glymur";
+   version = "0.9.3";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "quintusdias";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1xlpax56qg5qqh0s19xidgvv2483sc684zj7rh6zw1m1z9m37drr";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-ObczavqhBv4NzEd+ggzTAxGx92uxp6ABxLg8bEpXl/Y=";
+   };
+ 
+   propagatedBuildInputs = [
+     numpy
+-  ] ++ lib.optionals isPy27 [ contextlib2 mock importlib-resources ];
++  ];
+ 
+   nativeCheckInputs = [
+-    scikitimage
++    lxml
+     procps
+     pytestCheckHook
+-    lxml
++    scikitimage
+   ];
+ 
+   postConfigure = ''
+@@ -47,11 +49,15 @@ buildPythonPackage rec {
+     "tests/test_config.py"
+   ];
+ 
++  pythonImportsCheck = [
++    "glymur"
++  ];
+ 
+   meta = with lib; {
+     description = "Tools for accessing JPEG2000 files";
+     homepage = "https://github.com/quintusdias/glymur";
++    changelog = "https://github.com/quintusdias/glymur/blob/v${version}/CHANGES.txt";
+     license = licenses.mit;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc ];
+   };
+ }
