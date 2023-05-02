@@ -1,17 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple_sdks: init with 11.1, 11.3, 12.1, 12.3, 13.1, and 13.3
-Date: Tue, 02 May 2023 05:38:31 +0000
-Message-ID: <229210.c1530910300@nixpkgs.nixlore.dev>
-In-Reply-To: <229210@nixpkgs.nixlore.dev>
-References: <229210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.datafusion: 22.0.0 -> 23.0.0
+Date: Tue, 02 May 2023 05:40:01 +0000
+Message-ID: <229354.merged.1683006001@nixpkgs.nixlore.dev>
+In-Reply-To: <229354@nixpkgs.nixlore.dev>
+References: <229354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229210#issuecomment-1530910300
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229354
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  ofborg bot requested review from fgaz
-
-I wonder where did it get my username from. I don't see any change involving me and I don't have any darwin machine
+Merged into master as 5d61060b80f6232a8fb7812c3813975eb84a7b83.
