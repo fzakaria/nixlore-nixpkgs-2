@@ -1,17 +1,27 @@
-From: "somasis" <somasis@users.noreply.github.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackneyed: backport ImageMagick 7 support
-Date: Tue, 02 May 2023 03:03:32 +0000
-Message-ID: <226358.c1530802973@nixpkgs.nixlore.dev>
-In-Reply-To: <226358@nixpkgs.nixlore.dev>
-References: <226358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.7.85 -> 0.7.87
+Date: Tue, 02 May 2023 06:24:06 +0000
+Message-ID: <226516.rc1182130102@nixpkgs.nixlore.dev>
+In-Reply-To: <226516.rc1170619384@nixpkgs.nixlore.dev>
+References: <226516@nixpkgs.nixlore.dev> <226516.rc1170619384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226358#issuecomment-1530802973
-X-GitHub-Login: somasis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226516#discussion_r1182130102
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hum this patch does not seem to belong to any branch, so it could disappear at any time, and it seems like it has disappeared at least once in the past. Could you ask upstream to merge it so it can be downloaded reliably in the future?
+> diff --git a/pkgs/applications/emulators/xemu/default.nix b/pkgs/applications/emulators/xemu/default.nix
+> @@ -89,20 +89,19 @@ stdenv.mkDerivation (self: {
+> [...]
+> -    branch = "master";
+> -    commit = "d8fa50e524c22f85ecb2e43108fd6a5501744351";
+> -    inherit (self) version;
+> -  in ''
+> +   preConfigure = let
+> +        # When the data below can't be obtained through git, the build process tries
+> +        # to run `XEMU_COMMIT=$(cat XEMU_COMMIT)` (and similar)
+> +        rev = "4a99fd0f1855fc52e15885812abd3ee4bb2b3847";
 
-It's on the `master` branch, though? I was just using `fetchpatch` because it seems like it will be included in the next tagged version of hackneyed, since development only happens on one branch of the repository. Would it be better to just download it to the package directory?
+No answer. I put in alternative (omitting `master` and `rev`). New version bump too. Lmk.
