@@ -1,19 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix NSS name service (libnss_8.so) is incompatible with Debian/Ubuntu
-Date: Tue, 02 May 2023 15:07:05 +0000
-Message-ID: <229486.c1531646008@nixpkgs.nixlore.dev>
-In-Reply-To: <229486@nixpkgs.nixlore.dev>
-References: <229486@nixpkgs.nixlore.dev>
+Subject: Re: Repackage node2nix generated packages using buildNpmPackage
+Date: Tue, 02 May 2023 15:07:06 +0000
+Message-ID: <229475.c1531646018@nixpkgs.nixlore.dev>
+In-Reply-To: <229475@nixpkgs.nixlore.dev>
+References: <229475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229486#issuecomment-1531646008
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229475#issuecomment-1531646018
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ashgillman so `/var/run/nscd/socket` does exist?
+Ah, forgot about the overrides file. That looks good, do that. Again, please request my review on these, I'm more than happy to review and get them landed.
 
-Can you see anything geting sent over the wire, when you `sockdump /var/run/nscd/socket` (see `nixos/tests/nscd.nix` for an example)?
-
-nscd sometimes is a bit unstable, it might be stuck, and glibc very quick to give up, which is why NixOS switched to nsncd (and we're working on getting host lookup support upstreamed into it).
+Please do keep in mind that we expect you to maintain a package if you add it, so only migrate packages that you are okay with maintaining and testing.
