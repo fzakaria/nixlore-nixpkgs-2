@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-udeps: 0.1.35 -> 0.1.36
-Date: Tue, 02 May 2023 07:02:09 +0000
-Message-ID: <229411.r1408510461@nixpkgs.nixlore.dev>
-In-Reply-To: <229411@nixpkgs.nixlore.dev>
-References: <229411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager-sstp: 1.3.1 -> unstable-2023-03-09
+Date: Tue, 02 May 2023 07:02:20 +0000
+Message-ID: <229345.merged.1683010940@nixpkgs.nixlore.dev>
+In-Reply-To: <229345@nixpkgs.nixlore.dev>
+References: <229345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229411#pullrequestreview-1408510461
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229345
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 9c7b3ba09fa680624b50bbe62949e11a59bb2c53.
