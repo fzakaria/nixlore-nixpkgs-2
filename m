@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.starlette: 0.25.0 -> 0.26.1
-Date: Tue, 02 May 2023 05:44:08 +0000
-Message-ID: <228682.c1530914005@nixpkgs.nixlore.dev>
-In-Reply-To: <228682@nixpkgs.nixlore.dev>
-References: <228682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuzu: update, switch to qt6, clean up, etc
+Date: Tue, 02 May 2023 07:04:44 +0000
+Message-ID: <228872.c1530986028@nixpkgs.nixlore.dev>
+In-Reply-To: <228872@nixpkgs.nixlore.dev>
+References: <228872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228682#issuecomment-1530914005
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228872#issuecomment-1530986028
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes for some failures:
-
-- https://github.com/NixOS/nixpkgs/pull/229359
-- https://github.com/NixOS/nixpkgs/pull/228427
-- https://github.com/NixOS/nixpkgs/pull/229020
+Updated again since a bunch of perf fixes got merged to mainline. We should really set up an auto-updating flake for this...
