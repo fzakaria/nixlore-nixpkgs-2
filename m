@@ -1,30 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terraform-providers: update 2023-05-02
-Date: Tue, 02 May 2023 03:10:13 +0000
-Message-ID: <229395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terraform-providers.github: 5.23.0 -> 5.24.0
+Date: Tue, 02 May 2023 03:10:14 +0000
+Message-ID: <229395.patch.a35099795a57@nixpkgs.nixlore.dev>
+In-Reply-To: <229395@nixpkgs.nixlore.dev>
+References: <229395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229395/commits/a35099795a57efcfbc1b59057926fc113da852c5
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
-
-https://github.com/NixOS/nixpkgs/actions/runs/4857179358
-
-These providers failed to update:
-```
-
-```
-
-Check that all providers build with:
-```
-@ofborg build terraform.full
-```
-If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229395
-base-commit: ad74ffec153fe172340755f54f889e718949294b
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 22b8609c3bbf..2e2a28d21830 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -419,11 +419,11 @@
+     "vendorHash": "sha256-uWTY8cFztXFrQQ7GW6/R+x9M6vHmsb934ldq+oeW5vk="
+   },
+   "github": {
+-    "hash": "sha256-iFYYKFPa9+pTpmTddFzqB1yRwBnp8NG281oxQP7V6+U=",
++    "hash": "sha256-gMuQNI0+zvveVqyhRdIyPyxVNfdk6PUXpf4Iv2Y+jI4=",
+     "homepage": "https://registry.terraform.io/providers/integrations/github",
+     "owner": "integrations",
+     "repo": "terraform-provider-github",
+-    "rev": "v5.23.0",
++    "rev": "v5.24.0",
+     "spdx": "MIT",
+     "vendorHash": null
+   },
