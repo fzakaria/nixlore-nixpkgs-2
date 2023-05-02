@@ -1,40 +1,23 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2023.4.2 -> 2023.4.3
-Date: Tue, 02 May 2023 10:20:52 +0000
-Message-ID: <229449.patch.c0a0cf0e98e2@nixpkgs.nixlore.dev>
-In-Reply-To: <229449@nixpkgs.nixlore.dev>
-References: <229449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cbqn: 2023-02-01 -> 0.2.0
+Date: Tue, 02 May 2023 10:21:09 +0000
+Message-ID: <229433.rc1182364140@nixpkgs.nixlore.dev>
+In-Reply-To: <229433.patch.d9ab54843ac4@nixpkgs.nixlore.dev>
+References: <229433@nixpkgs.nixlore.dev> <229433.patch.d9ab54843ac4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229449/commits/c0a0cf0e98e288790b0d8aa6eb8f1211e1938757
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229433#discussion_r1182364140
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2023.4.3
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/bqn/cbqn/cbqn-bytecode.nix b/pkgs/development/interpreters/bqn/cbqn/cbqn-bytecode.nix
+> @@ -5,13 +5,13 @@
+>  
+>  stdenvNoCC.mkDerivation {
+>    pname = "cbqn-bytecode";
+> -  version = "unstable-2023-01-27";
+> +  version = "unstable-2023-04-19";
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 7f75937250a3..adde794be9d3 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -16,14 +16,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2023.4.2";
-+  version = "2023.4.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-ThawFY2TPDF70YCh/XJR07YJ5GhbcjFpanLo12Pj3Gk=";
-+    hash = "sha256-UKcHtrHU7Gh48G0ImgW/+2rT+ucxFzxKCur7/OfDif0=";
-   };
- 
-   postPatch = ''
+Split to another commit
