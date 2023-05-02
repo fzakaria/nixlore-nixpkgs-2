@@ -1,28 +1,176 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "pfmephisto" <pfmephisto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gtk program about dialog close button has no function
-Date: Sun, 09 Apr 2023 04:33:13 +0000
-Message-ID: <115111.c1501037974@nixpkgs.nixlore.dev>
-In-Reply-To: <115111@nixpkgs.nixlore.dev>
-References: <115111@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Open3D
+Date: Tue, 02 May 2023 08:50:35 +0000
+Message-ID: <115218.c1531104219@nixpkgs.nixlore.dev>
+In-Reply-To: <115218@nixpkgs.nixlore.dev>
+References: <115218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115111#issuecomment-1501037974
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115218#issuecomment-1531104219
+X-GitHub-Login: pfmephisto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hit this issue accidentally. Probably something to be fixed on upstream? e.g. I can reproduce this with [Flathub apostrophe builds](https://flathub.org/apps/details/org.gnome.gitlab.somas.Apostrophe) and I found some discussion https://github.com/tom-james-watson/Emote/issues/21#issuecomment-736195616 ~~but I haven't tested yet~~ that line works for me.
+I am trying to get Open3D to work with python3.10 and I have gotten this far.
 
-> Maybe it is pantheon specific.
+I seem to have trouble with the libraries that I mention under `autoPatchelfIgnoreMissingDeps`
+If I include `mesa` as a dependency most of them are found but  at run time I get an error that it can not find the `swrast` driver, which seems to me that it is not using the GPU but trying to rely on a fallback solution.
+If I leave `mesa` out my issue now becomes that `libglapi` can not be found. So I have the impression that actually something with `libGL` is off, but I'm not sure what.
 
-Looks like `gtk-dialogs-use-header` defaults to false on all non-GNOME desktop (click to expand)
-I checked some of the defaults in [GNOME](https://github.com/GNOME/gnome-settings-daemon/blob/44.0/plugins/xsettings/gsd-xsettings-manager.c#L485), [Pantheon](https://github.com/elementary/default-settings/blob/7.0.1/overrides/default-settings.gschema.override.in#L135), [Cinnamon](https://github.com/linuxmint/cinnamon-settings-daemon/blob/5.6.2/data/org.cinnamon.settings-daemon.plugins.xsettings.gschema.xml.in.in#L48), [XFCE](https://github.com/xfce-mirror/xfce4-settings/blob/xfce4-settings-4.18.2/xfsettingsd/xsettings.xml#L46) and [MATE](https://github.com/mate-desktop/mate-desktop/blob/v1.27.1/schemas/org.mate.interface.gschema.xml#L99).
+Which ever way I keep tying things something always does not seem to work properly.
 
-So to make this a "GNOME-like" dialog on Pantheon:
+Did anyone manage to get it to work or has any suggestions.
 ```
-gsettings set org.gnome.settings-daemon.plugins.xsettings overrides "{'Gtk/DialogsUseHeader': <1>, 'Gtk/EnablePrimaryPaste': <0>, 'Gtk/ShellShowsAppMenu': <0>, 'Gtk/DecorationLayout': <'close:menu,maximize'>, 'Gtk/ShowUnicodeMenu': <0>}"
-```
-Then restart the opened applications to apply the changes (and to revert the changes use `gsettings reset org.gnome.settings-daemon.plugins.xsettings overrides`).
+{ config, pkgs, lib, fetchPypi, fetchurl, ... }:
+let
+  unstable = import <nixos-unstable> {
+    config.allowUnfree = true;
+    config.cudaSupport = true;
+  };
 
-https://user-images.githubusercontent.com/20080233/230754336-fc6a8819-92c7-492a-9d25-a82d7bac8837.png
+
+  my_python = unstable.pkgs.python3.override {
+    packageOverrides = self: super: {
+
+      nbformat = super.buildPythonPackage rec {
+
+        pname = "nbformat";
+        version = "5.7.0";
+        format = "wheel";
+        src = pkgs.fetchurl {
+          url = "https://files.pythonhosted.org/packages/5c/9f/957655d02f43b8bff77e6da08c94472b1229c13e7455bbd662163c9b78c0/nbformat-5.7.0-py3-none-any.whl";
+          sha256 = "sha256-GwXsLFUsLxrcdF9O3c4erIyp/9Wbuf2FnoJ+qgMTGfk=";
+        };
+
+        buildInputs = with super; [
+          fastjsonschema
+          jupyter_core
+          jsonschema
+        ];
+
+        propagatedBuildInputs = with super; [
+          fastjsonschema
+          jsonschema
+        ];
+
+      };
+    };
+  };
+
+
+  ml_python_packages = ps: with ps; [
+    pip
+    ipykernel
+    torch-bin
+    tensorflowWithoutCuda
+    gpustat
+    plotly
+    scipy
+    numpy
+    dash
+    werkzeug
+    nbformat
+    configargparse
+    ipywidgets
+    addict
+    pillow
+    matplotlib
+    pandas
+    pyyaml
+    scikit-learn
+    tqdm
+    pyquaternion
+    (
+      buildPythonPackage rec {
+        pname = "open3d";
+        version = "0.17.0";
+        format = "wheel";
+
+        src = unstable.python3Packages.fetchPypi {
+          inherit pname version format;
+          sha256 = "sha256-PcMAaXMgu2iCRsXQn2gQRYFcMyIlaFc/GWSy11ZDFlc=";
+          dist = "cp310";
+          python = "cp310";
+          abi = "cp310";
+          platform = "manylinux_2_27_x86_64";
+        };
+
+
+        nativeBuildInputs = [
+          unstable.autoPatchelfHook
+        ];
+
+        autoPatchelfIgnoreMissingDeps = [
+          "libLLVM-10.so.1"
+          #"libglapi.so.0"
+          #"libdrm.so.2"
+          #"libexpat.so.1"
+          #"libXfixes.so.3"
+          #"libXxf86vm.so.1"
+        ];
+
+        buildInputs = with unstable; [
+          mesa
+          zstd
+          stdenv.cc.cc.lib
+          libusb.out
+          glibc
+          libGL
+          cudaPackages.cudatoolkit
+          pkgs.libtorch-bin
+          libtensorflow
+
+        ];
+
+        propagatedBuildInputs =  with unstable; [
+          (my_python.withPackages(
+            ps: with ps; [
+              numpy
+              dash
+              werkzeug
+              nbformat
+              configargparse
+              ipywidgets
+              addict
+              pillow
+              matplotlib
+              pandas
+              pyyaml
+              scikit-learn
+              tqdm
+              pyquaternion
+              #pywinpty
+          ]))
+        ];
+
+
+      })
+
+    ];
+
+in
+  {
+
+    nixpkgs.config = {
+      allowUnfree = true;
+      cudaSupport = true;
+    };
+
+
+    # List packages installed in system profile. To search, run:
+    environment.systemPackages = with unstable.pkgs; [
+      cudaPackages.cudatoolkit
+          cudaPackages.cudnn
+          conda
+          wget
+          nvtop
+          ctop
+          (my_python.withPackages ml_python_packages)
+    ];
+
+
+}
+
+
+```
