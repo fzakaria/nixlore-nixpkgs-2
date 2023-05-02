@@ -1,15 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update zimlib to 8.2.0
-Date: Tue, 02 May 2023 19:25:17 +0000
-Message-ID: <229398.c1532026653@nixpkgs.nixlore.dev>
-In-Reply-To: <229398@nixpkgs.nixlore.dev>
-References: <229398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cron-descriptor: 1.2.30 -> 1.2.35
+Date: Tue, 02 May 2023 19:25:38 +0000
+Message-ID: <229496.rc1182964098@nixpkgs.nixlore.dev>
+In-Reply-To: <229496.rc1182950196@nixpkgs.nixlore.dev>
+References: <229496@nixpkgs.nixlore.dev> <229496.rc1182950196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229398#issuecomment-1532026653
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229496#discussion_r1182964098
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nice, thanks. you can just squash those commits, I'll do some basic testing and then we can merge this.
+> diff --git a/pkgs/development/python-modules/cron-descriptor/default.nix b/pkgs/development/python-modules/cron-descriptor/default.nix
+> @@ -2,25 +2,30 @@
+> [...]
+>  
+>    # remove tests_require, as we don't do linting anyways
+>    postPatch = ''
+>      sed -i "/'pep8\|flake8\|pep8-naming',/d" setup.py
+>    '';
+>  
+> +  propagatedBuildInputs = [
+> +    mock
+
+Good catch!
