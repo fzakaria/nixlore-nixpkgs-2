@@ -1,16 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problems with wireshark package
-Date: Tue, 02 May 2023 18:39:20 +0000
-Message-ID: <227512.c1531964308@nixpkgs.nixlore.dev>
-In-Reply-To: <227512@nixpkgs.nixlore.dev>
-References: <227512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tillitis-{gateware,firmware,qemu}: init at 23.03.1
+Date: Tue, 02 May 2023 19:01:46 +0000
+Message-ID: <227404.c1531997483@nixpkgs.nixlore.dev>
+In-Reply-To: <227404@nixpkgs.nixlore.dev>
+References: <227404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227512#issuecomment-1531964308
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227404#issuecomment-1531997483
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Contact with Wireshark team to check:
-https://gitlab.com/wireshark/wireshark/-/issues/19040
+> I convinced 2 friends to buy 2 of them (and myself 2 of them) because of this feature… :C.
+
+That's a bit of a shame, me too...
