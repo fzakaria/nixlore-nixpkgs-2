@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubescape: 2.2.6 -> 2.3.0
-Date: Tue, 02 May 2023 23:11:55 +0000
-Message-ID: <229561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubescape: 2.2.6 -> 2.3.0
+Date: Tue, 02 May 2023 23:11:56 +0000
+Message-ID: <229561.patch.1c041e3119d1@nixpkgs.nixlore.dev>
+In-Reply-To: <229561@nixpkgs.nixlore.dev>
+References: <229561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229561/commits/1c041e3119d1547390c102cc01c6025d6fc38a1e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,32 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/kubescape/kubescape.git/compare/refs/tags/v2.2.6...v2.3.0
 
 Changelog: https://github.com/kubescape/kubescape/releases/tag/v2.3.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229561
-base-commit: 397de86563d50b6247d7c88d9295b501b4f73f13
+ pkgs/tools/security/kubescape/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/kubescape/default.nix b/pkgs/tools/security/kubescape/default.nix
+index 63d829caccd7..d0ef28f33cf6 100644
+--- a/pkgs/tools/security/kubescape/default.nix
++++ b/pkgs/tools/security/kubescape/default.nix
+@@ -6,17 +6,17 @@
+ 
+ buildGoModule rec {
+   pname = "kubescape";
+-  version = "2.2.6";
++  version = "2.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kubescape";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-tXfjbE4C08YWgLJlZHjagAP3upqCpaOgwSegovVSFCI=";
++    hash = "sha256-xYkNwANAGWlYxGLIhIkOLKmOW/SM3Duqus4WJ6MKGZE=";
+     fetchSubmodules = true;
+   };
+ 
+-  vendorHash = "sha256-bZPM8PCn0+W7Sf/+lQ3ASeqxFSZi49r32rjvQdD7Bvc=";
++  vendorHash = "sha256-SPIMI9HJRF9r5wZfdynwcTTZiZ7SxuJjfcfPg6dMsGo=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
