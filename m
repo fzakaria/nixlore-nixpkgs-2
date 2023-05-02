@@ -1,15 +1,29 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arduino-cli: 0.31.0 -> 0.32.2, enable (most) unittests
-Date: Tue, 02 May 2023 10:59:03 +0000
-Message-ID: <227880.c1531272500@nixpkgs.nixlore.dev>
-In-Reply-To: <227880@nixpkgs.nixlore.dev>
-References: <227880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nostr-rs-relay: init at 0.8.9
+Date: Tue, 02 May 2023 13:21:48 +0000
+Message-ID: <227946.rc1182539915@nixpkgs.nixlore.dev>
+In-Reply-To: <227946.patch.ab7fe9cbd5d8@nixpkgs.nixlore.dev>
+References: <227946@nixpkgs.nixlore.dev> <227946.patch.ab7fe9cbd5d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227880#issuecomment-1531272500
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227946#discussion_r1182539915
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar CI is still waiting on `aarch64-darwin` but since tests are now Linux-only it should just skip when it gets around to it? `x86_64-darwin` correctly skipped.
+> diff --git a/pkgs/servers/nostr-rs-relay/default.nix b/pkgs/servers/nostr-rs-relay/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +, fetchFromGitHub
+> +, rustPlatform
+> +, openssl
+> +, pkg-config
+> +, libiconv
+> +, darwin
+> +, protobuf
+> +,
+
+```suggestion
+```
+Except for this, it looks fine.
