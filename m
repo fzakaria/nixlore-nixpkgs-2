@@ -1,55 +1,42 @@
-From: "Alex Wied" <centromere@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cron-descriptor: 1.2.30 -> 1.2.35
-Date: Tue, 02 May 2023 16:44:43 +0000
-Message-ID: <229496.patch.5ddd329f7cd3@nixpkgs.nixlore.dev>
-In-Reply-To: <229496@nixpkgs.nixlore.dev>
-References: <229496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 2.3.212 -> 2.3.214
+Date: Tue, 02 May 2023 16:50:22 +0000
+Message-ID: <229497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229496/commits/5ddd329f7cd3be17b69e9bd475621edb37d75089
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229497
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cron-descriptor/default.nix           | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.3.212...2.3.214
 
-diff --git a/pkgs/development/python-modules/cron-descriptor/default.nix b/pkgs/development/python-modules/cron-descriptor/default.nix
-index dd8755a9e900..bb946780009e 100644
---- a/pkgs/development/python-modules/cron-descriptor/default.nix
-+++ b/pkgs/development/python-modules/cron-descriptor/default.nix
-@@ -2,18 +2,19 @@
- , python
- , buildPythonPackage
- , fetchFromGitHub
-+, mock
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "cron_descriptor";
--  version = "1.2.30";
-+  version = "1.2.35";
- 
-   src = fetchFromGitHub {
-     owner = "Salamek";
-     repo = "cron-descriptor";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Qei9f0HlIu5sautMEASvxdUqZyXKvHDWJgd3oST1gJo=";
-+    hash = "sha256-m+h91cddmEPHCeUWWNpTvb89mFwm8ty8tTnw3YDjCFo=";
-   };
- 
-   # remove tests_require, as we don't do linting anyways
-@@ -21,6 +22,10 @@ buildPythonPackage rec {
-     sed -i "/'pep8\|flake8\|pep8-naming',/d" setup.py
-   '';
- 
-+  checkInputs = [
-+    mock
-+  ];
-+
-   checkPhase = ''
-     ${python.interpreter} setup.py test
-   '';
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/2.3.214
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229497
+base-commit: b04b3345f16716f7289724286cdc8474d4758a41
