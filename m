@@ -1,27 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshocker: init at 0.3.2
-Date: Tue, 02 May 2023 18:12:57 +0000
-Message-ID: <229104.rc1182888427@nixpkgs.nixlore.dev>
-In-Reply-To: <229104.rc1181268418@nixpkgs.nixlore.dev>
-References: <229104@nixpkgs.nixlore.dev> <229104.rc1181268418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pydeps: 1.12.2 -> 1.12.3
+Date: Tue, 02 May 2023 18:14:23 +0000
+Message-ID: <229503.c1531932937@nixpkgs.nixlore.dev>
+In-Reply-To: <229503@nixpkgs.nixlore.dev>
+References: <229503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229104#discussion_r1182888427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229503#issuecomment-1531932937
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sshocker/default.nix b/pkgs/tools/security/sshocker/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-WcPKMF8KNx7zlsdTnFf8vnW/uZZL1F4JWqMK7+qmyCk=";
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/lima-vm/sshocker/pkg/version.Version=${version}"
+Result of `nixpkgs-review pr 229503` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is that a new? I can't remember that we used a `=` in the past. The [manual](https://nixos.org/manual/nixpkgs/stable/#ssec-go-common-attributes) also doesn't mention a `=`.
+  4 packages built:
+
+- pydeps (python310Packages.pydeps)
+- pydeps.dist (python310Packages.pydeps.dist)
+- python311Packages.pydeps
+- python311Packages.pydeps.dist
