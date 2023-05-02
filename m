@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cbqn: 2023-02-01 -> 0.2.0
-Date: Tue, 02 May 2023 09:33:17 +0000
-Message-ID: <229433.r1408749221@nixpkgs.nixlore.dev>
-In-Reply-To: <229433@nixpkgs.nixlore.dev>
-References: <229433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp: Enable loongarch64
+Date: Tue, 02 May 2023 09:34:49 +0000
+Message-ID: <229310.merged.1683020089@nixpkgs.nixlore.dev>
+In-Reply-To: <229310@nixpkgs.nixlore.dev>
+References: <229310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229433#pullrequestreview-1408749221
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229310
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as e1edd8155895c800bc2172f6a542947f2972ed5e.
