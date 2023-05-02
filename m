@@ -1,40 +1,56 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] telegram-desktop.tg_owt: unpin openssl_1_1
-Date: Tue, 02 May 2023 02:31:37 +0000
-Message-ID: <229392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] telegram-desktop.tg_owt: unpin openssl_1_1
+Date: Tue, 02 May 2023 02:31:38 +0000
+Message-ID: <229392.patch.0afbf16a1fdc@nixpkgs.nixlore.dev>
+In-Reply-To: <229392@nixpkgs.nixlore.dev>
+References: <229392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229392/commits/0afbf16a1fdc6b7131bb0b0a2d0762cce6017ab6
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Reference: https://bugs.archlinux.org/task/78330
-cc @ilya-fedin as the same should also apply to `kotatogram-desktop`
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229392
-base-commit: b9375e7315352ab7a1ad048dad1a389b41e3a280
+ .../telegram/telegram-desktop/tg_owt.nix               | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
+index 6dbff9e80950..025f5f83ecf3 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, fetchpatch
+ , pkg-config, cmake, ninja, yasm
+-, libjpeg, openssl_1_1, libopus, ffmpeg, alsa-lib, libpulseaudio, protobuf
++, libjpeg, openssl, libopus, ffmpeg, alsa-lib, libpulseaudio, protobuf
+ , openh264, usrsctp, libevent, libvpx
+ , libX11, libXtst, libXcomposite, libXdamage, libXext, libXrender, libXrandr, libXi
+ , glib, abseil-cpp, pcre, util-linuxMinimal, libselinux, libsepol, pipewire
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "tg_owt";
+-  version = "unstable-2023-04-18";
++  version = "unstable-2023-05-01";
+ 
+   src = fetchFromGitHub {
+     owner = "desktop-app";
+     repo = "tg_owt";
+-    rev = "fe316b0c5a155cceb2ddecee70d7b582cadfa225";
+-    sha256 = "0wl2d1ycvf32prqjxxh6a14zgaqkk7s545cv2pn4dryn6lf7bfsp";
++    rev = "dcb5069ff76bd293e86928804208737e6cee2ccc";
++    sha256 = "0c3wnx51kbpzy9x8i9wm0ng16h35kgqsigrygrmwvxxn7zgv72ma";
+     fetchSubmodules = true;
+   };
+ 
+@@ -51,7 +51,7 @@ stdenv.mkDerivation {
+ 
+   propagatedBuildInputs = [
+     # Required for linking downstream binaries.
+-    abseil-cpp openh264 usrsctp libevent libvpx openssl_1_1
++    abseil-cpp openh264 usrsctp libevent libvpx openssl
+   ];
+ 
+   meta = with lib; {
