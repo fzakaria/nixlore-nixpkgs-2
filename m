@@ -1,29 +1,29 @@
 From: "heyimnova" <git@heyimnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.repath: init at 0.9.0
-Date: Tue, 02 May 2023 14:32:06 +0000
-Message-ID: <229482.patch.8700f155c4b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.flet-core: init at 0.6.2
+Date: Tue, 02 May 2023 14:32:07 +0000
+Message-ID: <229482.patch.5ea150db8873@nixpkgs.nixlore.dev>
 In-Reply-To: <229482@nixpkgs.nixlore.dev>
 References: <229482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229482/commits/8700f155c4b761c99a9998ddf427a838a8f76b54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229482/commits/5ea150db887382df765c957742d45597821f61e6
 X-GitHub-Login: heyimnova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/repath/default.nix         | 30 +++++++++++++++++++
+ .../python-modules/flet-core/default.nix      | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/repath/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flet-core/default.nix
 
-diff --git a/pkgs/development/python-modules/repath/default.nix b/pkgs/development/python-modules/repath/default.nix
+diff --git a/pkgs/development/python-modules/flet-core/default.nix b/pkgs/development/python-modules/flet-core/default.nix
 new file mode 100644
-index 000000000000..619036f4b75e
+index 000000000000..1ed4f0625a3f
 --- /dev/null
-+++ b/pkgs/development/python-modules/repath/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/flet-core/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
 +, python3
 +, buildPythonPackage
@@ -31,39 +31,44 @@ index 000000000000..619036f4b75e
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "repath";
-+  version = "0.9.0";
++  pname = "flet-core";
++  version = "0.6.2";
++  format = "pyproject";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-gpITm6xqDkP9nXBgXU6NrrJdRmcuSE7TGiTHzgrvD7c=";
++    pname = "flet_core";
++    inherit version;
++    hash = "sha256-WMkm+47xhuYz1HsiPfF7YbOCg7Xlbj9oHI9nVtwAb/w=";
 +  };
 +
-+  propagatedBuildInputs = with python3.pkgs; [
-+    six
++  nativeBuildInputs = with python3.pkgs; [
++    poetry-core
 +  ];
 +
-+  pythonImportsCheck = [
-+    "repath"
++  propagatedBuildInputs = with python3.pkgs; [
++    typing-extensions
++    repath
 +  ];
++
++  doCheck = false;
 +
 +  meta = {
-+    description = "A port of the node module path-to-regexp to Python";
-+    homepage = "https://github.com/nickcoutsos/python-repath";
-+    license = lib.licenses.mit;
++    description = "The library is the foundation of Flet framework and is not intended to be used directly";
++    homepage = "https://flet.dev/";
++    license = lib.licenses.asl20;
 +    maintainers = [ lib.maintainers.heyimnova ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f243ecfc127d..fb990bf45da3 100644
+index fb990bf45da3..123774e355d8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10252,6 +10252,8 @@ self: super: with self; {
+@@ -3641,6 +3641,8 @@ self: super: with self; {
  
-   reparser = callPackage ../development/python-modules/reparser { };
+   fleep = callPackage ../development/python-modules/fleep { };
  
-+  repath = callPackage ../development/python-modules/repath { };
++  flet-core = callPackage ../development/python-modules/flet-core { };
 +
-   repeated-test = callPackage ../development/python-modules/repeated-test { };
+   flexmock = callPackage ../development/python-modules/flexmock { };
  
-   repocheck = callPackage ../development/python-modules/repocheck { };
+   flickrapi = callPackage ../development/python-modules/flickrapi { };
