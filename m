@@ -1,15 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 88/98] Merge master into staging-next
-Date: Tue, 02 May 2023 08:12:42 +0000
-Message-ID: <229429.patch.c0860aa88ae8@nixpkgs.nixlore.dev>
+Subject: [PATCH 89/98] python311Packages.pytest-benchmark: disable tests broken on python 3.11
+Date: Tue, 02 May 2023 08:12:43 +0000
+Message-ID: <229429.patch.5f01ee56ee89@nixpkgs.nixlore.dev>
 In-Reply-To: <229429@nixpkgs.nixlore.dev>
 References: <229429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229429/commits/c0860aa88ae81bea84a6e2216fad8b1ca75b388f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229429/commits/5f01ee56ee8999faa4949954fe51f672accb51e8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c0860aa88ae81bea84a6e2216fad8b1ca75b388f is a merge and has no patch of its own.]
+---
+ .../python-modules/pytest-benchmark/default.nix            | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pytest-benchmark/default.nix b/pkgs/development/python-modules/pytest-benchmark/default.nix
+index 4117d2e658c5..135b0c2295e3 100644
+--- a/pkgs/development/python-modules/pytest-benchmark/default.nix
++++ b/pkgs/development/python-modules/pytest-benchmark/default.nix
+@@ -12,6 +12,7 @@
+ , pytest
+ , pytestCheckHook
+ , pythonOlder
++, isPy311
+ }:
+ 
+ buildPythonPackage rec {
+@@ -68,6 +69,12 @@ buildPythonPackage rec {
+     "test_compare_2"
+     "test_regression_checks"
+     "test_rendering"
++  ]
++  # tests are broken in 3.11
++  # https://github.com/ionelmc/pytest-benchmark/issues/231
++  ++ lib.optionals isPy311 [
++    "test_abort_broken"
++    "test_clonefunc"
+   ];
+ 
+   meta = with lib; {
