@@ -1,53 +1,40 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Revert "pkgsMusl.ostree: fix build"
-Date: Tue, 02 May 2023 08:58:35 +0000
-Message-ID: <229439.patch.efcd97fd88a1@nixpkgs.nixlore.dev>
-In-Reply-To: <229439@nixpkgs.nixlore.dev>
-References: <229439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] acl: backport patch for musl 1.2.4
+Date: Tue, 02 May 2023 09:02:08 +0000
+Message-ID: <229440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229439/commits/efcd97fd88a1846530be897127fe70bf4513a71d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229440
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 966f79bea66d16694316885ba5407a22e1c7bead.
+###### Description of changes
 
-We've now updated musl to a version that has statx available.
+See #229439.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/ostree/default.nix | 14 --------------
- 1 file changed, 14 deletions(-)
-
-diff --git a/pkgs/tools/misc/ostree/default.nix b/pkgs/tools/misc/ostree/default.nix
-index 7b9d9ac51e12..a3fda662614e 100644
---- a/pkgs/tools/misc/ostree/default.nix
-+++ b/pkgs/tools/misc/ostree/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchurl
--, fetchpatch
- , pkg-config
- , gtk-doc
- , gobject-introspection
-@@ -51,19 +50,6 @@ in stdenv.mkDerivation rec {
-     sha256 = "sha256-Y8kZCCEzOsc3Pg2SPkwnZrJevc/fTvtEy1koxlidn8s=";
-   };
- 
--  patches = lib.optionals stdenv.hostPlatform.isMusl [
--    # > I guess my inclination here is to recommend that musl users
--    # > carry a downstream patch to revert the commits in #3175 until
--    # > such time as they can update to the new musl.
--    # https://github.com/ostreedev/ostree/issues/3200#issuecomment-1974819192
--    (fetchpatch {
--      name = "revert-statx.diff";
--      url = "https://github.com/ostreedev/ostree/commit/f46cc0cd85b564e40e03c7438a41c8e57f6b836c.diff";
--      excludes = [ "ci/*" ];
--      revert = true;
--      hash = "sha256-LsXbRYh4hfjNdt1S384IPlSvtC5f2rgSTZEkIIBkT0g=";
--    })
--  ];
- 
-   nativeBuildInputs = [
-     autoconf
+GitHub: https://github.com/NixOS/nixpkgs/pull/229440
+base-commit: 618369958f16d676eaaf8701ad143ba2136188ba
