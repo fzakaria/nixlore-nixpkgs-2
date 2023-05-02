@@ -1,15 +1,17 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: set default logging level to error
-Date: Tue, 02 May 2023 06:33:58 +0000
-Message-ID: <190933.c1530955437@nixpkgs.nixlore.dev>
-In-Reply-To: <190933@nixpkgs.nixlore.dev>
-References: <190933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.volar: init at 1.6.3
+Date: Tue, 02 May 2023 12:05:30 +0000
+Message-ID: <190921.c1531353508@nixpkgs.nixlore.dev>
+In-Reply-To: <190921@nixpkgs.nixlore.dev>
+References: <190921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190933#issuecomment-1530955437
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190921#issuecomment-1531353508
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Answer from upstream is they won’t change the default log level: https://github.com/ClickHouse/ClickHouse/pull/48452#issuecomment-1506986107
+damn it! Missed it again. 
+
+The tooling we are using does not scale with the amount of packages and is completely unbearable.
