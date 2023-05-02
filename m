@@ -1,27 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Fix KiCad on macOS
-Date: Tue, 02 May 2023 17:58:39 +0000
-Message-ID: <229468.rc1182871819@nixpkgs.nixlore.dev>
-In-Reply-To: <229468.patch.8798d54de88a@nixpkgs.nixlore.dev>
-References: <229468@nixpkgs.nixlore.dev> <229468.patch.8798d54de88a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsx: 1.0.8 -> 1.0.9
+Date: Tue, 02 May 2023 18:01:15 +0000
+Message-ID: <229502.c1531910356@nixpkgs.nixlore.dev>
+In-Reply-To: <229502@nixpkgs.nixlore.dev>
+References: <229502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229468#discussion_r1182871819
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229502#issuecomment-1531910356
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/macos-disable-codesigning.patch b/pkgs/applications/science/electronics/kicad/macos-disable-codesigning.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/CMakeLists.txt
-> ++++ b/CMakeLists.txt
-> +@@ -1057,7 +1057,7 @@ if( KICAD_BUILD_I18N )
-> + endif()
-> + 
-> + if( APPLE )
-> +-    set( KICAD_OSX_CODESIGN ON
-> ++    set( KICAD_OSX_CODESIGN OFF
+Result of `nixpkgs-review pr 229502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can't you use `cmakeFlags = [ "-DKICAD_OSX_CODESIGN=OFF" ]`?
+  1 package built:
+
+- tlsx
