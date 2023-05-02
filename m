@@ -1,33 +1,19 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hercules-ci-agent: increase stack limit
-Date: Tue, 02 May 2023 07:53:52 +0000
-Message-ID: <229427.patch.301d6bb9c22f@nixpkgs.nixlore.dev>
-In-Reply-To: <229427@nixpkgs.nixlore.dev>
-References: <229427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beanstalkd: 1.12 -> 1.13
+Date: Tue, 02 May 2023 07:54:46 +0000
+Message-ID: <229399.c1531038702@nixpkgs.nixlore.dev>
+In-Reply-To: <229399@nixpkgs.nixlore.dev>
+References: <229399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229427/commits/301d6bb9c22fb2ecf410f6b932979b9831711591
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229399#issuecomment-1531038702
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/hercules-ci/hercules-ci-agent/pull/451 for context
----
- .../continuous-integration/hercules-ci-agent/default.nix       | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 229399` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
-index ef1933e12284..e28493ce7767 100644
---- a/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
-+++ b/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
-@@ -35,6 +35,9 @@ in
-         ExecStartPre = testCommand;
-         Restart = "on-failure";
-         RestartSec = 120;
-+
-+        LimitSTACK = 256 * 1024 * 1024;
-+        OOMPolicy = "continue";
-       };
-     };
- 
+  1 package built:
+
+- beanstalkd
