@@ -1,34 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: emacs manual packages miss autoload.
-Date: Tue, 02 May 2023 01:04:32 +0000
-Message-ID: <229386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veusz: 3.3.1 -> 3.6.2 & fix
+Date: Tue, 02 May 2023 01:10:03 +0000
+Message-ID: <229151.c1530737334@nixpkgs.nixlore.dev>
+In-Reply-To: <229151@nixpkgs.nixlore.dev>
+References: <229151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229386
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229151#issuecomment-1530737334
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Some emacs manual packages such as agda doesn't generate autoload.el.
-
-
-### Expected behavior
-Similar to installing packages by package.el or other elpa/mepla generated packages, autoload.el should be generated.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.10, NixOS, 22.11 (Raccoon), 22.11.20221130.596a8e8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos, nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/229386
+great work. thank you so much.
