@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: update, switch to qt6, clean up, etc
-Date: Tue, 02 May 2023 07:04:44 +0000
-Message-ID: <228872.c1530986028@nixpkgs.nixlore.dev>
-In-Reply-To: <228872@nixpkgs.nixlore.dev>
-References: <228872@nixpkgs.nixlore.dev>
+Subject: Re: Deploying nixos-unstable from 9a6aabc4 -> 937a9d1e breaks GLIBC on activation, requiring reboot
+Date: Tue, 02 May 2023 07:25:27 +0000
+Message-ID: <228899.c1531006765@nixpkgs.nixlore.dev>
+In-Reply-To: <228899@nixpkgs.nixlore.dev>
+References: <228899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228872#issuecomment-1530986028
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228899#issuecomment-1531006765
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated again since a bunch of perf fixes got merged to mainline. We should really set up an auto-updating flake for this...
+Well yes, our docs for the option says
+>  **Warning**
+>  Selecting an alternative allocator (i.e., anything other than libc) may result in instability, data loss, and/or service failure.
