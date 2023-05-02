@@ -1,26 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oculante: fix wayland
-Date: Tue, 02 May 2023 22:37:30 +0000
-Message-ID: <229532.rc1183109583@nixpkgs.nixlore.dev>
-In-Reply-To: <229532.patch.b8d9c8a7efab@nixpkgs.nixlore.dev>
-References: <229532@nixpkgs.nixlore.dev> <229532.patch.b8d9c8a7efab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: unstable-2023-04-10 -> unstable-2023-04-30
+Date: Tue, 02 May 2023 22:39:05 +0000
+Message-ID: <229499.merged.1683067145@nixpkgs.nixlore.dev>
+In-Reply-To: <229499@nixpkgs.nixlore.dev>
+References: <229499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229532#discussion_r1183109583
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229499
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/oculante/default.nix b/pkgs/applications/graphics/oculante/default.nix
-> @@ -44,19 +46,23 @@ rustPlatform.buildRustPackage rec {
->    buildInputs = [
->      openssl
->      fontconfig
-> -  ] ++ lib.optionals stdenv.isLinux [
-> +   ] ++ lib.optionals stdenv.isLinux [
-> +    libGL
-> +    libX11
-
-```suggestion
-```
+Merged into master as 585449c7ace32a9baee1a75cc7da4ed14f4a460a.
