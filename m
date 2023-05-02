@@ -1,27 +1,23 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oculante: fix wayland
-Date: Tue, 02 May 2023 21:21:09 +0000
-Message-ID: <229532.rc1183062725@nixpkgs.nixlore.dev>
-In-Reply-To: <229532.patch.b8d9c8a7efab@nixpkgs.nixlore.dev>
-References: <229532@nixpkgs.nixlore.dev> <229532.patch.b8d9c8a7efab@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: neovim-nightly (darwin)
+Date: Tue, 02 May 2023 21:22:43 +0000
+Message-ID: <229275.c1532170741@nixpkgs.nixlore.dev>
+In-Reply-To: <229275@nixpkgs.nixlore.dev>
+References: <229275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229532#discussion_r1183062725
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229275#issuecomment-1532170741
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/oculante/default.nix b/pkgs/applications/graphics/oculante/default.nix
-> @@ -11,12 +11,21 @@
-> [...]
->  , stdenv
->  , gtk3
->  , darwin
->  , perl
->  }:
->  
-> +let
-> +  rpathLibs = [
+I've made an attempt at patching it, but it looks like `buildLuarocksPackage` ignores the makefile and uses luarocks (i.e. the build instructions in the rockspec instead). And I can't figure out how to make the lua headers visible to gcc...
 
-can we inline this? since it's not used anywhere else, and `postFixup` only applies when `stdenv.isLinux`
+I'm going to give up on it for now. Here are my attemts so far in case someone wants to pick it up again: 
+
+* [overlay](https://github.com/mrcjkb/lpeg/blob/liblpeg/nix/overlay.nix)
+* [makefile](https://github.com/mrcjkb/lpeg/blob/liblpeg/makefile)
+
+I would say let the darwin build of neovim-nightly rot if nobody complains about it.
+It's still possible to install with homebrew.
