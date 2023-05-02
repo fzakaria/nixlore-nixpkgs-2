@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jffi: 1.3.10 -> 1.3.11
+Subject: [PATCH 11/98] Merge staging-next into staging
 Date: Tue, 02 May 2023 08:11:25 +0000
-Message-ID: <229407.merged.1683015085@nixpkgs.nixlore.dev>
-In-Reply-To: <229407@nixpkgs.nixlore.dev>
-References: <229407@nixpkgs.nixlore.dev>
+Message-ID: <229429.patch.4de8043e9369@nixpkgs.nixlore.dev>
+In-Reply-To: <229429@nixpkgs.nixlore.dev>
+References: <229429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229407
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229429/commits/4de8043e9369b130324fc75b07e3dde975244704
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 460ffb703b322d96e98624ea704358966c8d25de.
+[nixlore: commit 4de8043e9369b130324fc75b07e3dde975244704 is a merge and has no patch of its own.]
