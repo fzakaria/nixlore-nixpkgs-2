@@ -1,15 +1,29 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.gnome-nibbles:_3.38.2_=E2=86=92_3.38.3?=
-Date: Tue, 02 May 2023 17:33:13 +0000
-Message-ID: <229467.merged.1683048793@nixpkgs.nixlore.dev>
-In-Reply-To: <229467@nixpkgs.nixlore.dev>
-References: <229467@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gnome-obfuscate_0.0.7_=E2=86=92_0.0.9?=
+Date: Tue, 02 May 2023 17:34:43 +0000
+Message-ID: <229506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229467
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229506
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4ad893057db74091ed0e3edf509a72fb83051df.
+- Package name: gnome-obfuscate
+- Latest released version: 0.0.9
+
+- Current version on the unstable channel: 0.0.7
+- Current version on the stable/release channel: 0.0.7
+
+- [yes] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@fgaz
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229506
