@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "levigross" <levigross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-backend-git: init at 0.1.4
-Date: Tue, 02 May 2023 15:24:43 +0000
-Message-ID: <229368.merged.1683041083@nixpkgs.nixlore.dev>
-In-Reply-To: <229368@nixpkgs.nixlore.dev>
-References: <229368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] remmina: Use the system's cert store
+Date: Tue, 02 May 2023 15:25:04 +0000
+Message-ID: <229485.c1531673434@nixpkgs.nixlore.dev>
+In-Reply-To: <229485@nixpkgs.nixlore.dev>
+References: <229485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229368
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229485#issuecomment-1531673434
+X-GitHub-Login: levigross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2934be95d34fdac1745d3842d81e7c678562b8b.
+> Please prefix commit message (and PR) with "remmina:".
+
+Done 😃  thank you for your patience
