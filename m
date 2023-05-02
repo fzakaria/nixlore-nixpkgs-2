@@ -1,19 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nodejs: explicitly disable __contentAddressed"
-Date: Tue, 02 May 2023 20:22:04 +0000
-Message-ID: <229538.c1532098476@nixpkgs.nixlore.dev>
-In-Reply-To: <229538@nixpkgs.nixlore.dev>
-References: <229538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdgpu_top: init at 0.1.7
+Date: Tue, 02 May 2023 20:22:34 +0000
+Message-ID: <229378.c1532099219@nixpkgs.nixlore.dev>
+In-Reply-To: <229378@nixpkgs.nixlore.dev>
+References: <229378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229538#issuecomment-1532098476
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229378#issuecomment-1532099219
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can reproduce this issue with this command:
+It probably needs the usual touches for Wayland/libX11.
 
-```
-grep "__contentAddressed" $(nix-shell -p nix_2_3 --run "nix-instantiate -A nodejs")
-```
+I'm also getting the crash/backtrace though, and opened: https://github.com/Umio-Yasuno/amdgpu_top/issues/11
