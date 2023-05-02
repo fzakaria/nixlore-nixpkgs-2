@@ -1,19 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdgpu_top: init at 0.1.7
-Date: Tue, 02 May 2023 18:10:18 +0000
-Message-ID: <229378.c1531927491@nixpkgs.nixlore.dev>
-In-Reply-To: <229378@nixpkgs.nixlore.dev>
-References: <229378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] ocamlPackages.ppxlib: use Dune 3
+Date: Tue, 02 May 2023 18:11:57 +0000
+Message-ID: <229481.c1531929686@nixpkgs.nixlore.dev>
+In-Reply-To: <229481@nixpkgs.nixlore.dev>
+References: <229481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229378#issuecomment-1531927491
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229481#issuecomment-1531929686
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also version v0.1.7-stable has just been released
-
-Thank you very much, an update of the PR is on the way.
-
-As for your error, I can't reproduce it. The package works fine for me on two different systems.
+Thanks @vbgl , there seems to remain an issue with interval: https://github.com/coq-community/coq-nix-toolbox/actions/runs/4863102022/jobs/8670748445?pr=143
