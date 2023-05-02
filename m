@@ -1,30 +1,31 @@
-From: "Gabriel Fontes" <hi@m7.rs>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flavours: add myself as maintainer
-Date: Tue, 02 May 2023 03:24:44 +0000
-Message-ID: <229396.patch.e6a506988a07@nixpkgs.nixlore.dev>
-In-Reply-To: <229396@nixpkgs.nixlore.dev>
-References: <229396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zscroll: 1.0 -> 2.0.1
+Date: Tue, 02 May 2023 03:27:33 +0000
+Message-ID: <229336.rc1182051302@nixpkgs.nixlore.dev>
+In-Reply-To: <229336.patch.e9fee1110092@nixpkgs.nixlore.dev>
+References: <229336@nixpkgs.nixlore.dev> <229336.patch.e9fee1110092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229396/commits/e6a506988a0738fe776cf828df3b4fe68cbdee60
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229336#discussion_r1182051302
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/flavours/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/zscroll/default.nix b/pkgs/applications/misc/zscroll/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+>    namePrefix = "";
+>  
+>    src = fetchFromGitHub {
+>      owner = "noctuid";
+>      repo = "zscroll";
+> -    rev = "v${version}";
+> -    sha256 = "0rf9m1czy19hzpcp8dq9c5zawk0nhwfzzjxlhk9r2n06lhb81ig5";
+> +    rev = "${version}";
 
-diff --git a/pkgs/applications/misc/flavours/default.nix b/pkgs/applications/misc/flavours/default.nix
-index 9115f171b8a4..e85da498c445 100644
---- a/pkgs/applications/misc/flavours/default.nix
-+++ b/pkgs/applications/misc/flavours/default.nix
-@@ -29,6 +29,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/Misterio77/flavours";
-     changelog = "https://github.com/Misterio77/flavours/releases/tag/v${version}";
-     license = licenses.mit;
--    maintainers = with maintainers; [ fortuneteller2k ];
-+    maintainers = with maintainers; [ fortuneteller2k misterio77 ];
-   };
- }
+```suggestion
+    rev = version;
+```
+Unnecessary string conversions should be avoided.
+https://nixos.org/manual/nixpkgs/stable/#sec-syntax
