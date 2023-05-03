@@ -1,17 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build EBPF module for opensnitch, at present selecting the ebpf monitor method fails.
-Date: Wed, 03 May 2023 08:56:10 +0000
-Message-ID: <227294.c1532670502@nixpkgs.nixlore.dev>
-In-Reply-To: <227294@nixpkgs.nixlore.dev>
-References: <227294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright-test: init at 1.31.1
+Date: Wed, 03 May 2023 12:27:25 +0000
+Message-ID: <227071.c1532938884@nixpkgs.nixlore.dev>
+In-Reply-To: <227071@nixpkgs.nixlore.dev>
+References: <227071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227294#issuecomment-1532670502
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227071#issuecomment-1532938884
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @Slime90, i started creating a PR with your changes. I'll add you as co-author but also feel free to open a new PR if you want https://github.com/NixOS/nixpkgs/pull/229627
+I created https://github.com/pbek/playwright-example with an example playwright test to test this PR as follow-up from https://github.com/NixOS/nixpkgs/issues/215450#issuecomment-1527202048.
 
-Further I opened an upstream ticket asking for a configuration option for the kernel module path https://github.com/evilsocket/opensnitch/issues/928
+https://github.com/pbek/playwright-example/blob/main/shell.nix uses this PR.
