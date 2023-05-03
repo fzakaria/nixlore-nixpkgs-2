@@ -1,42 +1,15 @@
-From: "Ruixi-rebirth" <ruixirebirth@gmail.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] chatgpt-cli: 1.1 -> 1.1.1
-Date: Wed, 03 May 2023 11:31:00 +0000
-Message-ID: <229648.patch.b5782c85c73c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Merge branch 'NixOS:master' into master
+Date: Wed, 03 May 2023 11:31:01 +0000
+Message-ID: <229648.patch.e44cfcc21f2c@nixpkgs.nixlore.dev>
 In-Reply-To: <229648@nixpkgs.nixlore.dev>
 References: <229648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229648/commits/b5782c85c73cab9a204cfe9eea79de24a07e6d8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229648/commits/e44cfcc21f2ccb7299d2931b39b0e1234981ef9f
 X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/chatgpt-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/chatgpt-cli/default.nix b/pkgs/tools/misc/chatgpt-cli/default.nix
-index a81be70cb1f1..0b444893e5f4 100644
---- a/pkgs/tools/misc/chatgpt-cli/default.nix
-+++ b/pkgs/tools/misc/chatgpt-cli/default.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "chatgpt";
--  version = "1.1";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "j178";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-HhpllMpr9VvtpaFMDPPQpJLyyJhKI4uWQswsFLrMhos=";
-+    hash = "sha256-sGcVtppw1q05ICcYyRcF2gpFCzbBftaxAM4X4/k48as=";
-   };
- 
--  vendorHash = "sha256-QsK2ghfmhqSDCPiQz0/bdGJvxijDGSi4kAG6f8hJyrg=";
-+  vendorHash = "sha256-lD9G8N1BpWda2FAi80qzvdiQXoJIWl529THYMfQmXtg=";
- 
-   subPackages = [ "." ];
- 
+[nixlore: commit e44cfcc21f2ccb7299d2931b39b0e1234981ef9f is a merge and has no patch of its own.]
