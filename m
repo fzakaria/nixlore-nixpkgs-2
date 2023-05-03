@@ -1,27 +1,17 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomlplusplus: apply fix for detect_voidp_size when building tomlplusplus
-Date: Wed, 03 May 2023 13:16:59 +0000
-Message-ID: <229669.rc1183673951@nixpkgs.nixlore.dev>
-In-Reply-To: <229669.rc1183665708@nixpkgs.nixlore.dev>
-References: <229669@nixpkgs.nixlore.dev> <229669.rc1183665708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Pantheon updates 2023-05-03
+Date: Wed, 03 May 2023 13:17:12 +0000
+Message-ID: <229575.r1410877908@nixpkgs.nixlore.dev>
+In-Reply-To: <229575@nixpkgs.nixlore.dev>
+References: <229575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229669#discussion_r1183673951
-X-GitHub-Login: MaxHearnden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229575#pullrequestreview-1410877908
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tomlplusplus/default.nix b/pkgs/development/libraries/tomlplusplus/default.nix
-> @@ -4,8 +4,23 @@
-> [...]
->  , fetchFromGitHub
-> +, fetchpatch
->  }:
->  
-> +# Fix regression in precomputing CMAKE_SIZEOF_VOID_P
-> +# See https://github.com/mesonbuild/meson/pull/11761
-> +let fixedMeson =
-> +      meson.overrideAttrs (
+Approved.
 
-yes
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
