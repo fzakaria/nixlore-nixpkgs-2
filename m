@@ -1,15 +1,17 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clipboard-jh package: Opening libcbx11.so to look for setX11Clipboard failed, aborting operation
-Date: Wed, 03 May 2023 14:48:52 +0000
-Message-ID: <229659.c1533167699@nixpkgs.nixlore.dev>
-In-Reply-To: <229659@nixpkgs.nixlore.dev>
-References: <229659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 253.3 -> 253.5
+Date: Wed, 03 May 2023 14:55:57 +0000
+Message-ID: <229610.c1533186904@nixpkgs.nixlore.dev>
+In-Reply-To: <229610@nixpkgs.nixlore.dev>
+References: <229610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229659#issuecomment-1533167699
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229610#issuecomment-1533186904
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the debug logs it seems like it should fail on Wayland as well - however it works fine on my Wayland machine. I will take a proper look later.
+> Is there some VM test (that we could run on aarch64) that would expose if booting via sd-boot still works?
+
+But `.osrel` won't prevent booting, it is just an anomaly on our stub binaries, but I don't know if it happens in other distributions.
