@@ -1,15 +1,15 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: frogmouth
-Date: Wed, 03 May 2023 18:31:07 +0000
-Message-ID: <229706.c1533514567@nixpkgs.nixlore.dev>
-In-Reply-To: <229706@nixpkgs.nixlore.dev>
-References: <229706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme-square: 23.04.20 -> 23.04.28
+Date: Wed, 03 May 2023 18:37:44 +0000
+Message-ID: <229704.merged.1683139064@nixpkgs.nixlore.dev>
+In-Reply-To: <229704@nixpkgs.nixlore.dev>
+References: <229704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229706#issuecomment-1533514567
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229704
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Likely depends on #229701
+Merged into master as 9131012fafca620ed48f6b9e2917948583de4108.
