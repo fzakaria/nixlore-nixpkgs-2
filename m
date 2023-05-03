@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdg-desktop-portal-gtk: remove gnome-settings-daemon
-Date: Wed, 03 May 2023 16:57:38 +0000
-Message-ID: <229600.c1533386537@nixpkgs.nixlore.dev>
+Date: Wed, 03 May 2023 17:00:34 +0000
+Message-ID: <229600.c1533394491@nixpkgs.nixlore.dev>
 In-Reply-To: <229600@nixpkgs.nixlore.dev>
 References: <229600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229600#issuecomment-1533386537
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229600#issuecomment-1533394491
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I seem to not understand this enough. I'll have to revisit this another time or maybe file an upstream bug. I am a bit frustrated that because I want a file picker, I have to build openconnect......
+From upstream point of view all the schemas are optional so there should be no issue there. But that is not possible to express with Nix nicely so we hardcode all optional dependencies.
