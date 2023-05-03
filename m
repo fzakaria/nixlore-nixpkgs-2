@@ -1,32 +1,49 @@
-From: "Michael Livshin" <repo@cmm.kakpryg.net>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] system76-scheduler: don't enable unconditionally
-Date: Wed, 03 May 2023 07:37:03 +0000
-Message-ID: <229617.patch.11b851718e9f@nixpkgs.nixlore.dev>
-In-Reply-To: <229617@nixpkgs.nixlore.dev>
-References: <229617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rekor-cli, rekor-server: 1.1.0 -> 1.1.1
+Date: Wed, 03 May 2023 07:39:27 +0000
+Message-ID: <229618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229617/commits/11b851718e9f78462eccfdcc70bdc5449b4a3c86
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229618
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops :(
----
- nixos/modules/services/desktops/system76-scheduler.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/desktops/system76-scheduler.nix b/nixos/modules/services/desktops/system76-scheduler.nix
-index 93bd503eae50..267b528cc5dd 100644
---- a/nixos/modules/services/desktops/system76-scheduler.nix
-+++ b/nixos/modules/services/desktops/system76-scheduler.nix
-@@ -226,7 +226,7 @@ in {
-     };
-   };
- 
--  config = {
-+  config = mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
-     services.dbus.packages = [ cfg.package ];
- 
+Fixes CVE-2023-30551.
+
+https://github.com/sigstore/rekor/releases/tag/v1.1.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- rekor-cli
+- rekor-server
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229618
+base-commit: abc97d3572dec126eba9fec358eb2f359a944683
