@@ -1,27 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Even more more vulkan updates
-Date: Wed, 03 May 2023 21:23:45 +0000
-Message-ID: <229749.rc1184304137@nixpkgs.nixlore.dev>
-In-Reply-To: <229749.rc1184303385@nixpkgs.nixlore.dev>
-References: <229749@nixpkgs.nixlore.dev> <229749.rc1184303385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fingerprintx: 1.1.8 -> 1.1.9
+Date: Wed, 03 May 2023 21:23:53 +0000
+Message-ID: <229747.r1411885652@nixpkgs.nixlore.dev>
+In-Reply-To: <229747@nixpkgs.nixlore.dev>
+References: <229747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229749#discussion_r1184304137
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229747#pullrequestreview-1411885652
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
-> @@ -50,14 +67,13 @@ stdenv.mkDerivation rec {
-> [...]
->      vulkan-headers
->      wayland
->    ];
->  
->    cmakeFlags = [
->      "-DGLSLANG_INSTALL_DIR=${glslang}"
-> -    "-DSPIRV_HEADERS_INSTALL_DIR=${spirv-headers}"
-> +    "-DSPIRV_HEADERS_INSTALL_DIR=${spirv-headers'}"
+Approved.
 
-No, intentional to use the override above.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
