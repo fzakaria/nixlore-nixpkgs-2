@@ -1,42 +1,62 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "SharzyL" <me@sharzy.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wpsoffice: no steam-run
-Date: Wed, 03 May 2023 03:48:04 +0000
-Message-ID: <229588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wpsoffice: no steam-run
+Date: Wed, 03 May 2023 03:48:05 +0000
+Message-ID: <229588.patch.c5b27785cb7c@nixpkgs.nixlore.dev>
+In-Reply-To: <229588@nixpkgs.nixlore.dev>
+References: <229588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229588/commits/c5b27785cb7cb1f9849a43275e70170f195f8097
 X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-It seems that wpsoffice now works well without `steam-run`, which increases the closure size and imcompatibility possibilities. Remove it here.
-
-`steam-run` is introduced in #126302  to fix #125951, the crash seems not occuring now.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229588
-base-commit: 0d373d5af960504dd60c3d06c65e553b36ef29d8
+ pkgs/applications/office/wpsoffice/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
+index f90dc8fdcaf2..823c4c55114f 100644
+--- a/pkgs/applications/office/wpsoffice/default.nix
++++ b/pkgs/applications/office/wpsoffice/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , stdenv
+-, mkDerivation
+ , fetchurl
+ , dpkg
+ , wrapGAppsHook
+@@ -13,7 +12,6 @@
+ , libtiff
+ , cups
+ , xorg
+-, steam-run
+ , makeWrapper
+ , useChineseVersion ? false
+ }:
+@@ -54,9 +52,10 @@ stdenv.mkDerivation rec {
+     nspr
+     mesa
+     libtiff
+-    cups.lib
+   ];
+ 
++  runtimeDependencies = [ cups.lib ];
++
+   installPhase = ''
+     runHook preInstall
+     prefix=$out/opt/kingsoft/wps-office
+@@ -71,12 +70,6 @@ stdenv.mkDerivation rec {
+       substituteInPlace $i \
+         --replace /usr/bin $out/bin
+     done
+-    for i in wps wpp et wpspdf; do
+-      mv $out/bin/$i $out/bin/.$i-orig
+-      makeWrapper ${steam-run}/bin/steam-run $out/bin/$i \
+-        --add-flags $out/bin/.$i-orig \
+-        --argv0 $i
+-    done
+     runHook postInstall
+   '';
+ 
