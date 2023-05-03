@@ -1,15 +1,27 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python.pkgs.jinja2: fix build of both python and documentation
-Date: Wed, 03 May 2023 00:15:50 +0000
-Message-ID: <229204.c1532304565@nixpkgs.nixlore.dev>
-In-Reply-To: <229204@nixpkgs.nixlore.dev>
-References: <229204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oculante: fix wayland
+Date: Wed, 03 May 2023 00:30:24 +0000
+Message-ID: <229532.rc1183156809@nixpkgs.nixlore.dev>
+In-Reply-To: <229532.rc1183116055@nixpkgs.nixlore.dev>
+References: <229532@nixpkgs.nixlore.dev> <229532.rc1183116055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229204#issuecomment-1532304565
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229532#discussion_r1183156809
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternatively, https://github.com/NixOS/nixpkgs/pull/229569 @FRidh
+> diff --git a/pkgs/applications/graphics/oculante/default.nix b/pkgs/applications/graphics/oculante/default.nix
+> @@ -44,19 +46,23 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +    wayland
+>    ] ++ lib.optionals stdenv.isDarwin [
+>      darwin.libobjc
+>    ];
+>  
+>    postFixup = lib.optionalString stdenv.isLinux ''
+> -    patchelf $out/bin/oculante --add-rpath ${lib.makeLibraryPath [ libGL ]}
+> +    patchelf $out/bin/oculante --add-rpath ${lib.makeLibraryPath ([] ++ lib.optionals stdenv.isLinux [ libxkbcommon libX11 ])}
+
+why remove that isLinux check though?
