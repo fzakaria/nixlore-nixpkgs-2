@@ -1,24 +1,42 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ehllie" <ehllie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paper-note: remove
-Date: Wed, 03 May 2023 15:22:31 +0000
-Message-ID: <229691.rc1183842826@nixpkgs.nixlore.dev>
-In-Reply-To: <229691.patch.68dabf2a1338@nixpkgs.nixlore.dev>
-References: <229691@nixpkgs.nixlore.dev> <229691.patch.68dabf2a1338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nest-cli: repackage using buildNpmPackage
+Date: Wed, 03 May 2023 15:25:28 +0000
+Message-ID: <229692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229691#discussion_r1183842826
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229692
+X-GitHub-Login: ehllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1196,6 +1196,7 @@ mapAliases ({
->    packet-cli = metal-cli; # Added 2021-10-25
->    paperless = paperless-ngx; # Added 2021-06-06
->    paperless-ng = paperless-ngx; # Added 2022-04-11
-> +  paper-note = throw "asls has been removed: abandoned by upstream"; # Added 2023-05-03
+###### Description of changes
+Repackages `nodePackages.@nestjs/cli` to be built using buildNpmPackage as per the suggestion in #229475
 
-```suggestion
-  paper-note = throw "paper-note has been removed: abandoned by upstream"; # Added 2023-05-03
-```
+###### Things done
+Moved `nest-cli` to `pkgs/development/tools` and removed it from `node-packages.json`.
+Had to regenerate `package-lock.json` after running `npm upgrade` to fix the build failing on Darwin.
+Once #229639 gets merged I will also include it in `aliases.nix` that it adds.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229692
+base-commit: 12d1034a340d376014eaf373bd24d54f91405b5f
