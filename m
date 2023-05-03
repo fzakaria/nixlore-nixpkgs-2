@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wordpress6_2: init at 6.2
-Date: Wed, 03 May 2023 13:35:20 +0000
-Message-ID: <227848.c1533041932@nixpkgs.nixlore.dev>
+Date: Wed, 03 May 2023 13:35:21 +0000
+Message-ID: <227848.closed.1683120921@nixpkgs.nixlore.dev>
 In-Reply-To: <227848@nixpkgs.nixlore.dev>
 References: <227848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227848#issuecomment-1533041932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227848
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #229654.
+Closed without merging.
