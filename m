@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ehllie" <ehllie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tempest: 33.0.0 -> 34.1.0
-Date: Wed, 03 May 2023 13:25:23 +0000
-Message-ID: <229664.merged.1683120323@nixpkgs.nixlore.dev>
-In-Reply-To: <229664@nixpkgs.nixlore.dev>
-References: <229664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages: add aliases
+Date: Wed, 03 May 2023 13:26:41 +0000
+Message-ID: <229639.r1410896341@nixpkgs.nixlore.dev>
+In-Reply-To: <229639@nixpkgs.nixlore.dev>
+References: <229639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229664
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229639#pullrequestreview-1410896341
+X-GitHub-Login: ehllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac7e7d8c6c450e51970b0137490b2ca1f2ce0de7.
+Approved.
+
+I've checked that running `nix build "github:lilyinstarlight/nixpkgs/feature/node-aliases#nodePackages.@githubnext/github-copilot-cli"` properly throws an error `'nodePackages.@githubnext/github-copilot-cli' has been promoted to a top-level 'github-copilot-cli' attribute`, and it does not affect other packages in the `nodePackages` set
+
+Reviewed-by: ehllie <ehllie@users.noreply.github.com>
