@@ -1,71 +1,19 @@
-From: "Shlok Datye" <shlok@quant.is>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages: Add maintainer shlok
-Date: Wed, 03 May 2023 11:29:21 +0000
-Message-ID: <229647.patch.9e7bcdd1c082@nixpkgs.nixlore.dev>
-In-Reply-To: <229647@nixpkgs.nixlore.dev>
-References: <229647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages: add aliases
+Date: Wed, 03 May 2023 11:30:42 +0000
+Message-ID: <229639.c1532868695@nixpkgs.nixlore.dev>
+In-Reply-To: <229639@nixpkgs.nixlore.dev>
+References: <229639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229647/commits/9e7bcdd1c0823a4ed026d89de867fb7e5e8d4407
-X-GitHub-Login: shlok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229639#issuecomment-1532868695
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                             | 6 ++++++
- .../haskell-modules/configuration-hackage2nix/main.yaml     | 3 +++
- pkgs/development/haskell-modules/hackage-packages.nix       | 2 ++
- 3 files changed, 11 insertions(+)
+> I thought it would also be checking for [`allowAliases`](https://nixos.org/manual/nixpkgs/stable/#opt-allowAliases) to be enabled, and throwing an error only if it was not set. But I don't really know if that's common practice.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4216fff9adb8..a9ac159dcb71 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14233,6 +14233,12 @@
-     githubId = 487050;
-     name = "Shea Levy";
-   };
-+  shlok = {
-+    email = "sd-nix-maintainer@quant.is";
-+    github = "shlok";
-+    githubId = 3000933;
-+    name = "Shlok Datye";
-+  };
-   shmish111 = {
-     email = "shmish111@gmail.com";
-     github = "shmish111";
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index f460f5ad8e70..67a3f9705eef 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -368,6 +368,9 @@ package-maintainers:
-     - taffybar
-     - arbtt
-     - lentil
-+  shlok:
-+    - streamly-archive
-+    - streamly-lmdb
-   sorki:
-     - cayenne-lpp
-     - blockfrost-client
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 11bb2cf98195..3fe2984fab1d 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -278564,6 +278564,7 @@ self: {
-        testSystemDepends = [ archive ];
-        description = "Stream data from archives using the streamly library";
-        license = lib.licenses.bsd3;
-+       maintainers = [ lib.maintainers.shlok ];
-      }) {archive = null;};
- 
-   "streamly-binary" = callPackage
-@@ -278713,6 +278714,7 @@ self: {
-        description = "Stream data to or from LMDB databases using the streamly library";
-        license = lib.licenses.bsd3;
-        hydraPlatforms = lib.platforms.none;
-+       maintainers = [ lib.maintainers.shlok ];
-        broken = true;
-      }) {inherit (pkgs) lmdb;};
- 
+It gets an eval error if it's not set and throws if it is set (which eventually aliases are supposed to get converted to throws in general). But since this is a package set and the package moved outside of the set, the current precedent is just immediately throw judging by the python aliases set
+
+We could make it so that you could alias to `pkgs.whatever` (as I mentioned), but it would break that precedent. I don't mind that much either way, but would rather a wider consensus be had before breaking precedent
