@@ -1,15 +1,15 @@
-From: "shlok" <shlok@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: Add maintainer shlok
-Date: Wed, 03 May 2023 11:30:04 +0000
-Message-ID: <229459.c1532868055@nixpkgs.nixlore.dev>
-In-Reply-To: <229459@nixpkgs.nixlore.dev>
-References: <229459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: Fix windows cross compile
+Date: Wed, 03 May 2023 11:34:34 +0000
+Message-ID: <229465.merged.1683113674@nixpkgs.nixlore.dev>
+In-Reply-To: <229465@nixpkgs.nixlore.dev>
+References: <229465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229459#issuecomment-1532868055
-X-GitHub-Login: shlok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229465
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann Thanks for the feedback. Here is the new PR: https://github.com/NixOS/nixpkgs/pull/229647
+Merged into master as c4acb8b98f87076258d6ec9d4a7e443c5fe1012f.
