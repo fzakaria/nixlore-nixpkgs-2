@@ -1,18 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qc: init at 0.0.4
-Date: Wed, 03 May 2023 18:15:31 +0000
-Message-ID: <226157.c1533497719@nixpkgs.nixlore.dev>
-In-Reply-To: <226157@nixpkgs.nixlore.dev>
-References: <226157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python310Packages.bluetooth-data-tools: 0.3.1 -> 0.4.0
+Date: Wed, 03 May 2023 21:38:22 +0000
+Message-ID: <226266.merged.1683149902@nixpkgs.nixlore.dev>
+In-Reply-To: <226266@nixpkgs.nixlore.dev>
+References: <226266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226157#issuecomment-1533497719
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226266
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In nixpkgs, PRs get merged, not squashed or rebased into master (or any different branch).
-This is done in order to keep complete commit messages and GPG signatures intact.
-
-https://github.com/NixOS/nixpkgs/pull/226032#issuecomment-1519627212
+Merged into home-assistant as .
