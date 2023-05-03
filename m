@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: Fix windows cross compile
-Date: Wed, 03 May 2023 11:34:34 +0000
-Message-ID: <229465.merged.1683113674@nixpkgs.nixlore.dev>
-In-Reply-To: <229465@nixpkgs.nixlore.dev>
-References: <229465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nodejs: explicitly disable __contentAddressed"
+Date: Wed, 03 May 2023 11:41:23 +0000
+Message-ID: <229538.closed.1683114083@nixpkgs.nixlore.dev>
+In-Reply-To: <229538@nixpkgs.nixlore.dev>
+References: <229538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229465
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229538
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4acb8b98f87076258d6ec9d4a7e443c5fe1012f.
+Closed without merging.
