@@ -1,8 +1,8 @@
 From: "jleightcap" <jleightcap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: haskellPackages.data-accessor-template
-Date: Wed, 03 May 2023 21:38:46 +0000
-Message-ID: <229736.closed.1683149926@nixpkgs.nixlore.dev>
+Date: Wed, 03 May 2023 21:38:59 +0000
+Message-ID: <229736.closed.1683149939@nixpkgs.nixlore.dev>
 In-Reply-To: <229736@nixpkgs.nixlore.dev>
 References: <229736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
