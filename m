@@ -1,51 +1,34 @@
 From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] json-c: fix build on LLVM 15+
-Date: Wed, 03 May 2023 18:25:02 +0000
-Message-ID: <229718.patch.3ce345322d8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] emscriptenPackages.libxml2: fix build on darwin
+Date: Wed, 03 May 2023 18:25:03 +0000
+Message-ID: <229718.patch.5d0918ec3ca8@nixpkgs.nixlore.dev>
 In-Reply-To: <229718@nixpkgs.nixlore.dev>
 References: <229718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229718/commits/3ce345322d8a2f04c15ec246034db51ae3869926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229718/commits/5d0918ec3ca8035720b35a260e0318a2c92dc634
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/json-c/default.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ pkgs/top-level/emscripten-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/json-c/default.nix b/pkgs/development/libraries/json-c/default.nix
-index d6aac7161d4f..785548c211a9 100644
---- a/pkgs/development/libraries/json-c/default.nix
-+++ b/pkgs/development/libraries/json-c/default.nix
-@@ -1,14 +1,24 @@
--{ lib, stdenv, fetchurl, cmake }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake }:
+diff --git a/pkgs/top-level/emscripten-packages.nix b/pkgs/top-level/emscripten-packages.nix
+index 15baf5ba7291..f4d2fd06a90c 100644
+--- a/pkgs/top-level/emscripten-packages.nix
++++ b/pkgs/top-level/emscripten-packages.nix
+@@ -66,7 +66,10 @@ rec {
+         echo "Compiling a custom test"
+         set -x
+         emcc -O2 -s EMULATE_FUNCTION_POINTER_CASTS=1 xmllint.o \
+-        ./.libs/libxml2.a `pkg-config zlib --cflags` `pkg-config zlib --libs` -o ./xmllint.test.js \
++        ./.libs/''
++      + pkgs.lib.optionalString pkgs.stdenv.isDarwin "libxml2.dylib "
++      + pkgs.lib.optionalString (!pkgs.stdenv.isDarwin) "libxml2.a "
++      + '' `pkg-config zlib --cflags` `pkg-config zlib --libs` -o ./xmllint.test.js \
+         --embed-file ./test/xmlid/id_err1.xml
  
- stdenv.mkDerivation rec {
-   pname = "json-c";
-   version = "0.16";
- 
--  src = fetchurl {
--    url    = "https://s3.amazonaws.com/json-c_releases/releases/${pname}-${version}.tar.gz";
--    sha256 = "sha256-jkWsj5bsd5Hq87t+5Q6cIQC7vIe40PHQMMW6igKI2Ws=";
-+  src = fetchFromGitHub {
-+    owner = "json-c";
-+    repo = "json-c";
-+    rev = "json-c-0.16-20220414";
-+    sha256 = "sha256-KbnUWLgpg6/1wvXhUoYswyqDcgiwEcvgaWCPjNcX20o=";
-   };
- 
-+  patches = [
-+    # needed for emscripten, which uses LLVM 15+
-+    (fetchpatch {
-+      url = "https://github.com/json-c/json-c/commit/6eca65617aacd19f4928acd5766b8dd20eda0b34.patch";
-+      sha256 = "sha256-fyugX+HgYlt/4AVtfNDaKS+blyUt8JYTNqkmhURb9dk=";
-+    })
-+  ];
-+
-   outputs = [ "out" "dev" ];
- 
-   nativeBuildInputs = [ cmake ];
+         echo "Using node to execute the test which basically outputs an error on stderr which we grep for"
