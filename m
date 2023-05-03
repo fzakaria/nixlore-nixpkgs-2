@@ -1,38 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p2pool: 3.2 -> 3.3
-Date: Wed, 03 May 2023 03:14:04 +0000
-Message-ID: <229582.patch.5da684217233@nixpkgs.nixlore.dev>
-In-Reply-To: <229582@nixpkgs.nixlore.dev>
-References: <229582@nixpkgs.nixlore.dev>
+Subject: makeBinaryWrapper: link failed with musl
+Date: Wed, 03 May 2023 03:15:54 +0000
+Message-ID: <229583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229582/commits/5da6842172337ed939a23ee95464621f7fa548c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229583
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/p2pool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+If building a package with both `musl` and `makeBinaryWrapper`, when linker is linking the binary wrapper, it reports a linker error.
 
-diff --git a/pkgs/applications/misc/p2pool/default.nix b/pkgs/applications/misc/p2pool/default.nix
-index 42f730a550f4..4baa9b5a1d97 100644
---- a/pkgs/applications/misc/p2pool/default.nix
-+++ b/pkgs/applications/misc/p2pool/default.nix
-@@ -19,13 +19,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "p2pool";
--  version = "3.2";
-+  version = "3.3";
- 
-   src = fetchFromGitHub {
-     owner = "SChernykh";
-     repo = "p2pool";
-     rev = "v${version}";
--    sha256 = "sha256-KJ7KE1Joma4KXSqNQi3z+Q3hhc3HLNEaQjunu79qjUs=";
-+    sha256 = "sha256-sCG2Dr0gDznOyuSCVm/Zop+64elUZLt+XSDff2jQlwg=";
-     fetchSubmodules = true;
-   };
- 
+### Steps To Reproduce
+Build the following package:
+```nix
+{ stdenv, makeBinaryWrapper, musl }:
+stdenv.mkDerivation {
+  name = "foo";
+  dontUnpack = true;
+  buildInputs = [ musl ];
+  nativeBuildInputs = [ makeBinaryWrapper ];
+  installPhase = ''
+    mkdir -p $out/bin
+    touch $out/bin/hello
+    chmod +x $out/bin/hello
+
+    wrapProgram $out/bin/hello --prefix A : B
+  '';
+}
+```
+It reports the error:
+```
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+no configure script, doing nothing
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+no Makefile or custom buildPhase, doing nothing
+@nix { "action": "setPhase", "phase": "installPhase" }
+installing
+/nix/store/ybw485608d7f1yv1v071j2052q64mvla-binutils-2.40/bin/ld: /build/ccDsNzQG.o: in function `set_env_prefix':
+<stdin>:(.text+0x4a): undefined reference to `__asprintf_chk'
+collect2: error: ld returned 1 exit status
+```
+Without musl everything just works as expected.
+
+### Expected behavior
+The package should be built successfully.
+
+### Additional context
+I am not sure how the linker error actually occurs. Maybe the wrapper is compiled with glib but linked with musl, resulting in missing symbol in `asprintf`.
+
+### Notify maintainers
+
+@ncfavier @bergkvist
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.13, NixOS, 23.05 (Stoat), 23.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.14.1`
+ - channels(root): `""`
+ - channels(sharzy): `""`
+ - nixpkgs: `/nix/store/15sa051fs1iq3vymyb8076l9fy3mwj3x-source`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229583
