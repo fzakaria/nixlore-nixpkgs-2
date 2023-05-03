@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grafx2: 2.4.2035 -> 2.8.3091
-Date: Wed, 03 May 2023 14:08:52 +0000
-Message-ID: <226785.rc1183741828@nixpkgs.nixlore.dev>
+Date: Wed, 03 May 2023 14:09:11 +0000
+Message-ID: <226785.rc1183742216@nixpkgs.nixlore.dev>
 In-Reply-To: <226785.patch.744463beff04@nixpkgs.nixlore.dev>
 References: <226785@nixpkgs.nixlore.dev> <226785.patch.744463beff04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226785#discussion_r1183741828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226785#discussion_r1183742216
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/graphics/grafx2/default.nix b/pkgs/applications/graphics/grafx2/default.nix
 > @@ -1,29 +1,23 @@
-> -{ lib, stdenv, fetchurl, SDL, SDL_image, SDL_ttf, zlib, libpng, pkg-config, lua5 }:
-> +{ lib, stdenv, fetchurl, SDL, SDL_image, SDL_ttf, zlib
-> +, libpng, libtiff, pkg-config, lua5, fontconfig
-> +}:
-
-Since we are here already, what about one element per line?
+> [...]
+>    pname = "grafx2";
+>  
+>    src = fetchurl {
+> -    url = "https://grafx2.googlecode.com/files/${pname}-${version}-src.tgz";
+> -    sha256 = "0svsy6rqmdj11b400c242i2ixihyz0hds0dgicqz6g6dcgmcl62q";
+> +    url = "https://pulkomandy.tk/projects/GrafX2/downloads/65";
+> +    name = "${pname}-${version}.tar.gz";
+> +    sha256 = "sha256-KdY7GUhQp/Q7t/ktLPGxI66ZHy2gDAffn2yB5pmcJCM=";
 
 ```suggestion
-{ lib
-, stdenv
-, fetchurl
-, SDL
-, SDL_image
-, SDL_ttf
-, fontconfig
-, libpng
-, libtiff
-, lua5
-, pkg-config
-, zlib
-}:
+    hash = "sha256-KdY7GUhQp/Q7t/ktLPGxI66ZHy2gDAffn2yB5pmcJCM=";
 ```
