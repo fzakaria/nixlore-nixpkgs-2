@@ -1,81 +1,52 @@
-From: "Martin Wimpress" <code@flexion.org>
+From: "Twiggeh" <Twiggeh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-vertical-canvas: init at 1.2.2
-Date: Wed, 03 May 2023 10:53:23 +0000
-Message-ID: <229644.patch.8aef1fb3d0e1@nixpkgs.nixlore.dev>
-In-Reply-To: <229644@nixpkgs.nixlore.dev>
-References: <229644@nixpkgs.nixlore.dev>
+Subject: direnv doesn't install completely (shell is not hooked)
+Date: Wed, 03 May 2023 10:58:52 +0000
+Message-ID: <229645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229644/commits/8aef1fb3d0e1b381fd1e9321f767c69e58c353bb
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229645
+X-GitHub-Login: Twiggeh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/default.nix      |  2 +
- .../plugins/obs-vertical-canvas.nix           | 42 +++++++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
+### Describe the bug
+Hi I am uncertain whether this is intended behavior or not, excuse me if I am reporting something that is behaving the way its supposed to.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
-index f94203d3f125..06a918ae005e 100644
---- a/pkgs/applications/video/obs-studio/plugins/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/default.nix
-@@ -48,6 +48,8 @@
- 
-   obs-vaapi = callPackage ./obs-vaapi { };
- 
-+  obs-vertical-canvas = qt6Packages.callPackage ./obs-vertical-canvas.nix { };
-+
-   obs-vintage-filter = callPackage ./obs-vintage-filter.nix { };
- 
-   obs-vkcapture = callPackage ./obs-vkcapture.nix {
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix b/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
-new file mode 100644
-index 000000000000..a92acb29a90f
---- /dev/null
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, curl
-+, obs-studio
-+, qtbase
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "obs-vertical-canvas";
-+  version = "1.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "Aitum";
-+    repo = "obs-vertical-canvas";
-+    rev = version;
-+    sha256 = "sha256-9NXIJPF6ubd9M3t5pmSQvADoLmm+XolRhIvhbqw9R04=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ curl obs-studio qtbase ];
-+
-+  cmakeFlags = [
-+    "-DBUILD_OUT_OF_TREE=On"
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  postInstall = ''
-+    rm -rf $out/data
-+    rm -rf $out/obs-plugins
-+  '';
-+
-+  meta = with lib; {
-+    description = "Plugin for OBS Studio to add vertical canvas";
-+    homepage = "https://github.com/Aitum/obs-vertical-canvas";
-+    maintainers = with maintainers; [ flexiondotorg ];
-+    license = licenses.gpl2Plus;
-+    platforms = [ "x86_64-linux" "i686-linux" ];
-+  };
-+}
+When using direnv `nix-shell -p direnv`, it installs direnv, but it does [not hook the shell as per installation instructions](https://direnv.net/docs/hook.html), making it not do the thing its supposed to.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix-shell -p direnv
+2. cd <into directory with a .envrc>
+3. direnv allow // nothing happens because the hook is missing
+
+### Expected behavior
+That the installation processes would be complete without me needing to manually run `eval "$(direnv hook bash)"`
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@Mic92 @flokli @jfroche @zimbatm
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.10, NixOS, 23.05 (Stoat), 23.05.20230411.5a156c2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(albert): `""`
+ - channels(root): `"home-manager, nixos, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229645
