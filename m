@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop.tg_owt: unpin openssl_1_1
-Date: Wed, 03 May 2023 01:25:20 +0000
-Message-ID: <229392.merged.1683077120@nixpkgs.nixlore.dev>
-In-Reply-To: <229392@nixpkgs.nixlore.dev>
-References: <229392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert #224474, git completion command patching
+Date: Wed, 03 May 2023 01:26:10 +0000
+Message-ID: <229540.c1532347372@nixpkgs.nixlore.dev>
+In-Reply-To: <229540@nixpkgs.nixlore.dev>
+References: <229540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229392
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229540#issuecomment-1532347372
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b79fc6ac1107b375dd6dc639f102937b99d032f.
+The other commit b5d052d438df99d5a80e7c126551656d5ba74f75 from #224474 should be reverted too, because this diff broke `git grep --<TAB>`:
+```diff
+ _git_grep ()
+ {
+ 	__git_has_doubledash && return
+ 
+ 	case "$cur" in
+ 	--*)
+-		__gitcomp_builtin grep
++		__gitcomp_builtin /nix/store/4sd4qx367yqczyrwfvr0p7cd0p5357sf-gnugrep-3.7/bin/grep
+ 		return
+ 		;;
+ 	esac
+```
+The `grep` argument here was referring to the `git grep` subcommand, not the GNU `grep` binary.
