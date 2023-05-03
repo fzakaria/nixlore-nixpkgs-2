@@ -1,44 +1,65 @@
-From: "Pauan" <Pauan@users.noreply.github.com>
+From: "Pauan" <pauanyu+github@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blender 3.4.1 -> 3.5.1
-Date: Wed, 03 May 2023 00:18:23 +0000
-Message-ID: <229570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blender 3.4.1 -> 3.5.1
+Date: Wed, 03 May 2023 00:18:24 +0000
+Message-ID: <229570.patch.ca54946cf790@nixpkgs.nixlore.dev>
+In-Reply-To: <229570@nixpkgs.nixlore.dev>
+References: <229570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229570/commits/ca54946cf790143f65aa04095f320c83482c6c9a
 X-GitHub-Login: Pauan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-New stable version of Blender:
-
-https://www.blender.org/download/releases/3-5/
-
-This removes the numpy patch because it's no longer needed.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229570
-base-commit: 72453271bb8e9adb053407b1f7feff8412e53527
+ pkgs/applications/misc/blender/blender-numpy.patch | 14 --------------
+ pkgs/applications/misc/blender/default.nix         |  9 +++------
+ 2 files changed, 3 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/applications/misc/blender/blender-numpy.patch
+
+diff --git a/pkgs/applications/misc/blender/blender-numpy.patch b/pkgs/applications/misc/blender/blender-numpy.patch
+deleted file mode 100644
+index c76324846b1c..000000000000
+--- a/pkgs/applications/misc/blender/blender-numpy.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+-diff --git a/release/scripts/addons/io_scene_gltf2/blender/imp/gltf2_blender_mesh.py b/release/scripts/addons/io_scene_gltf2/blender/imp/gltf2_blender_mesh.py
+-index 41dd4d03..a97f9d38 100755
+---- a/release/scripts/addons/io_scene_gltf2/blender/imp/gltf2_blender_mesh.py
+-+++ b/release/scripts/addons/io_scene_gltf2/blender/imp/gltf2_blender_mesh.py
+-@@ -572,7 +572,7 @@ def set_poly_smoothing(gltf, pymesh, mesh, vert_normals, loop_vidxs):
+-     # Try to guess which polys should be flat based on the fact that all the
+-     # loop normals for a flat poly are = the poly's normal.
+- 
+--    poly_smooths = np.empty(num_polys, dtype=np.bool)
+-+    poly_smooths = np.empty(num_polys, dtype=np.bool_)
+- 
+-     poly_normals = np.empty(num_polys * 3, dtype=np.float32)
+-     mesh.polygons.foreach_get('normal', poly_normals)
+-
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 77ba09c23816..ac1921e83f36 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -27,17 +27,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "blender";
+-  version = "3.4.1";
++  version = "3.5.1";
+ 
+   src = fetchurl {
+     url = "https://download.blender.org/source/${pname}-${version}.tar.xz";
+-    hash = "sha256-JHxMEignDJAQ9HIcmFy1tiirUKvPnyZ4Ywc3FC7rkcM=";
++    hash = "sha256-vXQox+bLpakAIWJpwyER3/qrrxvbVHLyMZZeYVF0qAk=";
+   };
+ 
+-  patches = [
+-    # remove with 3.5.X
+-    ./blender-numpy.patch
+-  ] ++ lib.optional stdenv.isDarwin ./darwin.patch;
++  patches = lib.optional stdenv.isDarwin ./darwin.patch;
+ 
+   nativeBuildInputs = [ cmake makeWrapper python310Packages.wrapPython llvmPackages.llvm.dev ]
+     ++ lib.optionals cudaSupport [ addOpenGLRunpath ];
