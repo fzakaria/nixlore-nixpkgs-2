@@ -1,15 +1,27 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "quentinmit" <quentinmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcap: 2.67 -> 2.68
-Date: Wed, 03 May 2023 00:43:23 +0000
-Message-ID: <228471.merged.1683074603@nixpkgs.nixlore.dev>
-In-Reply-To: <228471@nixpkgs.nixlore.dev>
-References: <228471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xquartz, xorg.xorgserver: Fix broken xquartz package
+Date: Wed, 03 May 2023 04:43:58 +0000
+Message-ID: <228272.rc1183233242@nixpkgs.nixlore.dev>
+In-Reply-To: <228272.rc1181382554@nixpkgs.nixlore.dev>
+References: <228272@nixpkgs.nixlore.dev> <228272.rc1181382554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228471
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228272#discussion_r1183233242
+X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d2b3b4121e4931ca88763ddec5b3635640d2223d.
+> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+> @@ -763,8 +763,15 @@ self: super:
+> [...]
+>            })
+> +          ./darwin/bundle_main.patch
+> +          ./darwin/stub.patch
+>          ];
+>  
+> +        postPatch = attrs.postPatch + ''
+> +          substituteInPlace hw/xquartz/mach-startup/stub.c \
+> +            --subst-var-by XQUARTZ_APP "$out/Applications/XQuartz.app"
+
+I'm not sure why but I couldn't get `subsituteAll` to work. I pushed a change using `substitute` instead.
