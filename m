@@ -1,17 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tempest: 33.0.0 -> 34.1.0
-Date: Wed, 03 May 2023 12:54:57 +0000
-Message-ID: <229664.r1410832137@nixpkgs.nixlore.dev>
-In-Reply-To: <229664@nixpkgs.nixlore.dev>
-References: <229664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucash: 4.12 -> 5.1
+Date: Wed, 03 May 2023 12:55:20 +0000
+Message-ID: <229638.c1532982124@nixpkgs.nixlore.dev>
+In-Reply-To: <229638@nixpkgs.nixlore.dev>
+References: <229638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229664#pullrequestreview-1410832137
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229638#issuecomment-1532982124
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Done!
+quick edit due to typo
