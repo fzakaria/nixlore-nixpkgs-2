@@ -1,27 +1,17 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "ciferkey" <ciferkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-sass: init at 1.62.1
-Date: Wed, 03 May 2023 19:12:21 +0000
-Message-ID: <229518.rc1184142336@nixpkgs.nixlore.dev>
-In-Reply-To: <229518.rc1184138915@nixpkgs.nixlore.dev>
-References: <229518@nixpkgs.nixlore.dev> <229518.rc1184138915@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xivauncher
+Date: Wed, 03 May 2023 19:14:12 +0000
+Message-ID: <229476.c1533566307@nixpkgs.nixlore.dev>
+In-Reply-To: <229476@nixpkgs.nixlore.dev>
+References: <229476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229518#discussion_r1184142336
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229476#issuecomment-1533566307
+X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/dart-sass/default.nix b/pkgs/development/tools/misc/dart-sass/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    runHook preConfigure
-> +    dart pub get --offline
-> +    runHook postConfigure
-> +  '';
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    dart compile exe -o ./bin/sass.exe --define=version=${finalAttrs.version} ./bin/sass.dart
+> My current guess is that we're hitting a new kernel bug
 
-Or perhaps, if we're specifying it anyway, we could use `bin/sass` instead (it looks better I think haha)
+I booted into a previous generation with and older kernel version and was able to build!
