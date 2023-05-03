@@ -1,36 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opera: 98.0.4759.6 -> 98.0.4759.15
-Date: Wed, 03 May 2023 04:21:43 +0000
-Message-ID: <229593.patch.2826f59e6688@nixpkgs.nixlore.dev>
-In-Reply-To: <229593@nixpkgs.nixlore.dev>
-References: <229593@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gspell:_1.12.0_=E2=86=92_1.12.1?=
+Date: Wed, 03 May 2023 04:21:59 +0000
+Message-ID: <229594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229593/commits/2826f59e66889c5503a35ca71d0220cfff261e3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229594
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/opera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://gitlab.gnome.org/GNOME/gspell/-/compare/1.12.0...1.12.1
 
-diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
-index 6eb2b6f1b5aa..095790eae806 100644
---- a/pkgs/applications/networking/browsers/opera/default.nix
-+++ b/pkgs/applications/networking/browsers/opera/default.nix
-@@ -51,11 +51,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "opera";
--  version = "98.0.4759.6";
-+  version = "98.0.4759.15";
- 
-   src = fetchurl {
-     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
--    hash = "sha256-bX0Z+p6DvfsBbglONuGSdVnbIOGZrM1xFtfvbY0U7SQ=";
-+    hash = "sha256-nv6/RXsF8rvYoCfsUC1xR79ssroAkfBqzADi02AfYH8=";
-   };
- 
-   unpackPhase = "dpkg-deb -x $src .";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229594
+base-commit: c7591eba8c6d05e8e6c4ac673119ffafc9dd480f
