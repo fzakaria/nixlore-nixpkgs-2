@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentelemetry-collector: 0.75.0 -> 0.76.1
-Date: Wed, 03 May 2023 23:32:03 +0000
-Message-ID: <229768.patch.ec828808431c@nixpkgs.nixlore.dev>
-In-Reply-To: <229768@nixpkgs.nixlore.dev>
-References: <229768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/stratis: initrd support for stratis root volumes
+Date: Wed, 03 May 2023 23:36:07 +0000
+Message-ID: <229767.rc1184401257@nixpkgs.nixlore.dev>
+In-Reply-To: <229767.patch.765349d3450b@nixpkgs.nixlore.dev>
+References: <229767@nixpkgs.nixlore.dev> <229767.patch.765349d3450b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229768/commits/ec828808431c577245db4fc0ad2e0e2a813c5968
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229767#discussion_r1184401257
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/opentelemetry-collector/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/system/boot/stratisroot.nix b/nixos/modules/system/boot/stratisroot.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +      {
+> +        assertion = lib.strings.hasPrefix "/dev/stratis/" config.fileSystems."/".device;
+> +        message = "root file system must live in /dev/stratis";
+> +      }
+> +      {
+> +        assertion = config.boot.plymouth.enable;
+> +        message = "plymouth must be enabled for stratis pool password prompt";
+> +      }
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/default.nix b/pkgs/tools/misc/opentelemetry-collector/default.nix
-index f19396236f23..51b539a1ece2 100644
---- a/pkgs/tools/misc/opentelemetry-collector/default.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/default.nix
-@@ -12,17 +12,17 @@ let
- in
- buildGoModule rec {
-   pname = "opentelemetry-collector";
--  version = "0.75.0";
-+  version = "0.76.1";
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-collector";
-     rev = "v${version}";
--    sha256 = "sha256-1MkAFQ5+mQWIPt7xCj8rLvQAuu9JUCP2zavZFaahzm0=";
-+    sha256 = "sha256-e+IdEGrJzDRUaAViUSyXdkYv9Hfub0ytmh3pl1f/nGM=";
-   };
-   # there is a nested go.mod
-   sourceRoot = "source/cmd/otelcorecol";
--  vendorHash = "sha256-Nn5YqHqWaa++KcY2nFGrALkfp+QrRLtBww0a6mprtRA=";
-+  vendorHash = "sha256-8OkKPrK0xLWK5hIPaI7hgCGY0g7sWbaS/1HHqoTuqxk=";
- 
-   preBuild = ''
-     # set the build version, can't be done via ldflags
+This assertion is probably not true. If it's using `systemd-ask-password`, then any ask-password agent will work, such as the console one that systemd stage 1 has by default. Can you verify whether or not that's correct?
