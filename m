@@ -1,42 +1,62 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "Hugh O'Brien" <git@hughobrien.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openai-whisper-cpp: 1.2.1 -> 1.4.0. add hughobrien as maintainer.
-Date: Wed, 03 May 2023 21:57:21 +0000
-Message-ID: <229756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openai-whisper-cpp: 1.2.1 -> 1.4.0
+Date: Wed, 03 May 2023 21:57:22 +0000
+Message-ID: <229756.patch.136fd119a857@nixpkgs.nixlore.dev>
+In-Reply-To: <229756@nixpkgs.nixlore.dev>
+References: <229756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229756/commits/136fd119a857372e8f73b5c1602c4f901f2083a1
 X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/ggerganov/whisper.cpp/releases/tag/v1.4.0
-
-Minor tweak to patch file to accommodate upstream change.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229756
-base-commit: 7d9242bd035c3f9f1c357101d49ffac11116fb06
+ pkgs/tools/audio/openai-whisper-cpp/default.nix           | 4 ++--
+ pkgs/tools/audio/openai-whisper-cpp/download-models.patch | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/audio/openai-whisper-cpp/default.nix b/pkgs/tools/audio/openai-whisper-cpp/default.nix
+index 17aa6c5444da..9de1d75e7c01 100644
+--- a/pkgs/tools/audio/openai-whisper-cpp/default.nix
++++ b/pkgs/tools/audio/openai-whisper-cpp/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "whisper-cpp";
+-  version = "1.2.1";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ggerganov";
+     repo = "whisper.cpp";
+     rev = "refs/tags/v${version}" ;
+-    hash = "sha256-gcw+tcrwCt2CynNXQZxb+WxN/0chIQIJnwUAw9JGkYA=";
++    hash = "sha256-176MpooVQrq1dXC62h8Yyyhw6IjCA50tp1J4DQPSePQ=";
+   };
+ 
+   # The upstream download script tries to download the models to the
+diff --git a/pkgs/tools/audio/openai-whisper-cpp/download-models.patch b/pkgs/tools/audio/openai-whisper-cpp/download-models.patch
+index 11498e6c75ee..39cb00c3a0c3 100644
+--- a/pkgs/tools/audio/openai-whisper-cpp/download-models.patch
++++ b/pkgs/tools/audio/openai-whisper-cpp/download-models.patch
+@@ -1,15 +1,15 @@
+ diff --git a/models/download-ggml-model.sh b/models/download-ggml-model.sh
+-index 7075080..5e9c905 100755
++index 749b409..831f4c0 100755
+ --- a/models/download-ggml-model.sh
+ +++ b/models/download-ggml-model.sh
+ @@ -9,18 +9,6 @@
+- src="https://huggingface.co/datasets/ggerganov/whisper.cpp"
++ src="https://huggingface.co/ggerganov/whisper.cpp"
+  pfx="resolve/main/ggml"
+  
+ -# get the path of this script
+ -function get_script_path() {
+ -    if [ -x "$(command -v realpath)" ]; then
+--        echo "$(dirname $(realpath $0))"
++-        echo "$(dirname "$(realpath "$0")")"
+ -    else
+ -        local ret="$(cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P)"
+ -        echo "$ret"
