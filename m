@@ -1,19 +1,38 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages: add aliases
-Date: Wed, 03 May 2023 11:30:42 +0000
-Message-ID: <229639.c1532868695@nixpkgs.nixlore.dev>
-In-Reply-To: <229639@nixpkgs.nixlore.dev>
-References: <229639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] go-musicfox: 4.0.5 -> 4.0.6
+Date: Wed, 03 May 2023 11:30:59 +0000
+Message-ID: <229648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229639#issuecomment-1532868695
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229648
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I thought it would also be checking for [`allowAliases`](https://nixos.org/manual/nixpkgs/stable/#opt-allowAliases) to be enabled, and throwing an error only if it was not set. But I don't really know if that's common practice.
+###### Description of changes
 
-It gets an eval error if it's not set and throws if it is set (which eventually aliases are supposed to get converted to throws in general). But since this is a package set and the package moved outside of the set, the current precedent is just immediately throw judging by the python aliases set
+###### Things done
 
-We could make it so that you could alias to `pkgs.whatever` (as I mentioned), but it would break that precedent. I don't mind that much either way, but would rather a wider consensus be had before breaking precedent
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229648
+base-commit: c4acb8b98f87076258d6ec9d4a7e443c5fe1012f
