@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-katex: 0.3.15 -> 0.4.1
-Date: Wed, 03 May 2023 20:51:30 +0000
-Message-ID: <228923.merged.1683147090@nixpkgs.nixlore.dev>
-In-Reply-To: <228923@nixpkgs.nixlore.dev>
-References: <228923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python310Packages.bimmer-connected: 0.13.1 -> 0.13.2
+Date: Wed, 03 May 2023 21:36:17 +0000
+Message-ID: <228676.merged.1683149777@nixpkgs.nixlore.dev>
+In-Reply-To: <228676@nixpkgs.nixlore.dev>
+References: <228676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228923
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228676
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9465b7bf0402b9a83fdbc8eaec68407f7d52dbc.
+Merged into home-assistant as .
