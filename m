@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-swiftclient: 4.2.0 -> 4.3.0
-Date: Wed, 03 May 2023 15:20:48 +0000
-Message-ID: <229667.merged.1683127248@nixpkgs.nixlore.dev>
-In-Reply-To: <229667@nixpkgs.nixlore.dev>
-References: <229667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: build offline documentation
+Date: Wed, 03 May 2023 15:21:43 +0000
+Message-ID: <229591.c1533238844@nixpkgs.nixlore.dev>
+In-Reply-To: <229591@nixpkgs.nixlore.dev>
+References: <229591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229667
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229591#issuecomment-1533238844
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f992771091199e44dc7fd33015b6c58f519d260.
+Result of `nixpkgs-review pr 229591` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- dogdns
+- dogdns.man
+
+  4 packages built:
+
+- just
+- just.doc
+- just.man
+- kabeljau
