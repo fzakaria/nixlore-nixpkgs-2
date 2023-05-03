@@ -1,30 +1,31 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kubo: add Luflosi as maintainer
-Date: Wed, 03 May 2023 13:05:44 +0000
-Message-ID: <229670.patch.f1d17a7955fc@nixpkgs.nixlore.dev>
-In-Reply-To: <229670@nixpkgs.nixlore.dev>
-References: <229670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomlplusplus: apply fix for detect_voidp_size when building tomlplusplus
+Date: Wed, 03 May 2023 13:09:51 +0000
+Message-ID: <229669.rc1183665708@nixpkgs.nixlore.dev>
+In-Reply-To: <229669.patch.41a5d6578054@nixpkgs.nixlore.dev>
+References: <229669@nixpkgs.nixlore.dev> <229669.patch.41a5d6578054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229670/commits/f1d17a7955fc7813eca25b0916f9222b0ec690d9
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229669#discussion_r1183665708
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/kubo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/tomlplusplus/default.nix b/pkgs/development/libraries/tomlplusplus/default.nix
+> @@ -4,8 +4,23 @@
+> [...]
+>  , fetchFromGitHub
+> +, fetchpatch
+>  }:
+>  
+> +# Fix regression in precomputing CMAKE_SIZEOF_VOID_P
+> +# See https://github.com/mesonbuild/meson/pull/11761
+> +let fixedMeson =
+> +      meson.overrideAttrs (
 
-diff --git a/pkgs/applications/networking/kubo/default.nix b/pkgs/applications/networking/kubo/default.nix
-index 91c763d7df26..e4b86636322f 100644
---- a/pkgs/applications/networking/kubo/default.nix
-+++ b/pkgs/applications/networking/kubo/default.nix
-@@ -58,6 +58,6 @@ buildGoModule rec {
-     license = licenses.mit;
-     platforms = platforms.unix;
-     mainProgram = "ipfs";
--    maintainers = with maintainers; [ fpletz ];
-+    maintainers = with maintainers; [ Luflosi fpletz ];
-   };
- }
+I think you need to do this, so the right meson is used when cross-compiling:
+
+```suggestion
+      buildPackages.meson.overrideAttrs (
+```
