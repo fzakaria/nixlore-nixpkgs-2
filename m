@@ -1,29 +1,20 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gurk-rs: 0.3.0 -> 0.4.0
-Date: Wed, 03 May 2023 20:19:28 +0000
-Message-ID: <229522.rc1184216984@nixpkgs.nixlore.dev>
-In-Reply-To: <229522.rc1183024369@nixpkgs.nixlore.dev>
-References: <229522@nixpkgs.nixlore.dev> <229522.rc1183024369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] More vulkan updates
+Date: Wed, 03 May 2023 20:21:27 +0000
+Message-ID: <229273.c1533683102@nixpkgs.nixlore.dev>
+In-Reply-To: <229273@nixpkgs.nixlore.dev>
+References: <229273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229522#discussion_r1184216984
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229273#issuecomment-1533683102
+X-GitHub-Login: dev-null-undefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/gurk-rs/default.nix b/pkgs/applications/networking/instant-messengers/gurk-rs/default.nix
-> @@ -23,12 +23,7 @@ rustPlatform.buildRustPackage rec {
-> [...]
->      lockFile = ./Cargo.lock;
-> -    outputHashes = {
-> -      "curve25519-dalek-3.2.1" = "sha256-T/NGZddFQWq32eRu6FYfgdPqU8Y4Shi1NpMaX4GeQ54=";
-> -      "libsignal-protocol-0.1.0" = "sha256-gapAurbs/BdsfPlVvWWF7Ai1nXZcxCW8qc5gQdbnthM=";
-> -      "libsignal-service-0.1.0" = "sha256-CrfTdUcxP591pigS2069gEjzy5jSRz7mHORLCodQDSE=";
-> -      "presage-0.3.0" = "sha256-Ptyjf5/SI8ftjiIxK+gVya5Cmv5sOBmWXM8ZveVV7Pc=";
-> -    };
-> +    allowBuiltinFetchGit = true;
+I think this PR should be reverted since the vulkan-validation-layer does not build after the hash update probably because of `spirv-headers` and `spirv-tools` still not having updated to version `1.3.249` and it does not seem like that will happen any time soon.
 
-I'm testing `nix-update` right now. Wow, @figsoda, it's seriously amazing, thank you! :smile: :beers:
+@vcunat 
+@K900 
 
-Just running the build now, and so far it's looking really good.
+[vulkan-validation-layer-1.3.249-build-fail](https://gist.github.com/dev-null-undefined/6b4d820ccb2dc555f6b54c7136780cdf)
