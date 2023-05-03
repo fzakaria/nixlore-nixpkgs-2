@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea-actions-runner: init
-Date: Wed, 03 May 2023 14:01:36 +0000
-Message-ID: <228422.c1533084235@nixpkgs.nixlore.dev>
-In-Reply-To: <228422@nixpkgs.nixlore.dev>
-References: <228422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: make it possible to use UEFI without bootloaders
+Date: Wed, 03 May 2023 15:08:48 +0000
+Message-ID: <228347.merged.1683126528@nixpkgs.nixlore.dev>
+In-Reply-To: <228347@nixpkgs.nixlore.dev>
+References: <228347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228422#issuecomment-1533084235
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228347
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also accounting for label changes now, in which case I purge the existing registration to make the runner fail, as a new token needs to be inserted, to apply the labels.
-
-Lastly we should probably talk about the proper runtime environments, that users will want to have, so that actions like `checkout`, `cachix/install-nix-action`, etc. will work.
-
-One idea was to provide an image based on https://github.com/nix-community/docker-nixpkgs, that includes e.g. `bash` and `nodejs`. Really wondering how feasible that is. There is an [open issue for arm64 support](https://github.com/nix-community/docker-nixpkgs/issues/46), as currently all provided images are x86_64-only.
+Merged into master as da28a7a3d060a9e0cc9db88f8a54e8f3161e3472.
