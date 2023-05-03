@@ -1,26 +1,17 @@
-From: "wozeparrot" <wozeparrot@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprwm: update packages
-Date: Wed, 03 May 2023 22:27:51 +0000
-Message-ID: <229751.c1533833311@nixpkgs.nixlore.dev>
-In-Reply-To: <229751@nixpkgs.nixlore.dev>
-References: <229751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-panel: 1.26.2 -> 1.26.3
+Date: Wed, 03 May 2023 22:28:59 +0000
+Message-ID: <229693.r1411991396@nixpkgs.nixlore.dev>
+In-Reply-To: <229693@nixpkgs.nixlore.dev>
+References: <229693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229751#issuecomment-1533833311
-X-GitHub-Login: wozeparrot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229693#pullrequestreview-1411991396
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
-
-- hyprland
-- hyprland-protocols
-- hyprland-share-picker
-- hyprland.dev
-- hyprland.man
-- hyprpaper
-- hyprpicker
-- xdg-desktop-portal-hyprland
+Reviewed-by: romildo <romildo@users.noreply.github.com>
