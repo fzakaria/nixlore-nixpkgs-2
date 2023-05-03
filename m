@@ -1,15 +1,40 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radsecproxy: 1.9.2 -> 1.9.3
+Subject: [PATCH 2/8] python310Packages.aiomisc: 17.1.4 -> 17.2.2
 Date: Wed, 03 May 2023 18:53:03 +0000
-Message-ID: <229703.merged.1683139983@nixpkgs.nixlore.dev>
-In-Reply-To: <229703@nixpkgs.nixlore.dev>
-References: <229703@nixpkgs.nixlore.dev>
+Message-ID: <229725.patch.4f506d389bb9@nixpkgs.nixlore.dev>
+In-Reply-To: <229725@nixpkgs.nixlore.dev>
+References: <229725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229703
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229725/commits/4f506d389bb9b0b53aa51275837c16fe7b8a777e
+X-GitHub-Login: Luabee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 794af16940de138dc4d24129d455da9e82dd9b8b.
+Changelog: https://github.com/aiokitchen/aiomisc/blob/master/CHANGELOG.md
+---
+ pkgs/development/python-modules/aiomisc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
+index bf773f729587..a2681312b62a 100644
+--- a/pkgs/development/python-modules/aiomisc/default.nix
++++ b/pkgs/development/python-modules/aiomisc/default.nix
+@@ -22,14 +22,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiomisc";
+-  version = "17.1.4";
++  version = "17.2.2";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-vXEN7aotz7h0N9bE3fJgEoonzEZicAeOLg5rsz4LoyA=";
++    hash = "sha256-e8E2FOsHvTzjnUnF6jNX0skl7szRuC3ByMPfsqtcVno=";
+   };
+ 
+   nativeBuildInputs = [
