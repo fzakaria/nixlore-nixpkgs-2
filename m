@@ -1,15 +1,15 @@
-From: "bfcns" <bfcns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opensnitch Rules
-Date: Wed, 03 May 2023 13:28:17 +0000
-Message-ID: <223913.c1533031440@nixpkgs.nixlore.dev>
-In-Reply-To: <223913@nixpkgs.nixlore.dev>
-References: <223913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-skk: init at 5.0.15
+Date: Wed, 03 May 2023 22:17:36 +0000
+Message-ID: <223819.merged.1683152256@nixpkgs.nixlore.dev>
+In-Reply-To: <223819@nixpkgs.nixlore.dev>
+References: <223819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223913#issuecomment-1533031440
-X-GitHub-Login: bfcns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223819
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't the data field a duplication of list field? It would be tedious to manage lots of rules.
+Merged into master as 36ef888b63e6f859b0d58d60e3e90b31f0c26b2a.
