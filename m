@@ -1,61 +1,42 @@
-From: "luca" <luca.kredel@web.de>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yoctofetch: init at 2.1.1
-Date: Sun, 13 Dec 2026 00:58:08 +0000
-Message-ID: <601620.patch.1878e7c45f1d@nixpkgs.nixlore.dev>
-In-Reply-To: <601620@nixpkgs.nixlore.dev>
-References: <601620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] muffet: 2.7.0 -> 2.8.0
+Date: Wed, 03 May 2023 14:35:27 +0000
+Message-ID: <229686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601620/commits/1878e7c45f1d5d0df88761ffe9a90d8f2da56ad9
-X-GitHub-Login: Phosphenius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229686
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addition of [yoctofetch]:
+Diff: https://github.com/raviqqe/muffet/compare/v2.7.0...v2.8.0
 
-> Fast and low footprint system fetch tool for the Linux UAPI
+Changelog: https://github.com/raviqqe/muffet/releases/tag/v2.8.0
 
-[yoctofetch]: https://codeberg.org/Phosphenius/yoctofetch
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/yo/yoctofetch/package.nix | 31 ++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/yo/yoctofetch/package.nix
-
-diff --git a/pkgs/by-name/yo/yoctofetch/package.nix b/pkgs/by-name/yo/yoctofetch/package.nix
-new file mode 100644
-index 000000000000..de381329ec5d
---- /dev/null
-+++ b/pkgs/by-name/yo/yoctofetch/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromCodeberg,
-+  asciidoctor
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "yoctofetch";
-+  version = "2.1.1";
-+
-+  src = fetchFromCodeberg {
-+    owner = "Phosphenius";
-+    repo = "yoctofetch";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-T6seBT9F629xEMWJ5mxZGDN47xk6lKNfFfera5vPbFs=";
-+  };
-+
-+  nativeBuildInputs = [ asciidoctor ];
-+
-+  meta = {
-+    description = "Fast and low footprint system fetch tool for the Linux UAPI";
-+    longDescription = "This package provides a system fetch tool, similar to `neofetch`, `fastfetch`, etc. It is lightweight and has a focus on performance. It can be used as a greeter by starting it from `~/.bashrc` for example.";
-+    license = lib.licenses.agpl3Plus;
-+    homepage = "https://phosphenius.codeberg.page/yoctofetch/";
-+    changelog = "https://codeberg.org/Phosphenius/yoctofetch/releases/tag/v${finalAttrs.src.tag}";
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-+    maintainers = with lib.maintainers; [ Phosphenius ];
-+    mainProgram = "yoctofetch";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/229686
+base-commit: 52cd7a36dec30f714285acf9e9c970bd41ddf56f
