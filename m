@@ -1,40 +1,60 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "MaxHearnden" <maxoscarhearnden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tomlplusplus: apply fix for detect_voidp_size when building tomlplusplus
-Date: Wed, 03 May 2023 13:05:33 +0000
-Message-ID: <229669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tomlplusplus: apply fix for detect_voidp_size when
+Date: Wed, 03 May 2023 13:05:34 +0000
+Message-ID: <229669.patch.41a5d6578054@nixpkgs.nixlore.dev>
+In-Reply-To: <229669@nixpkgs.nixlore.dev>
+References: <229669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229669/commits/41a5d6578054e3244de88080f09869791edd0f92
 X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-fixes https://github.com/NixOS/nixpkgs/issues/229358
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+building tomlplusplus
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229669
-base-commit: 8a9242bf6e7017c7a8568dc5452c0e2847e98e4a
+ .../libraries/tomlplusplus/default.nix        | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/tomlplusplus/default.nix b/pkgs/development/libraries/tomlplusplus/default.nix
+index a865f88f707d..b86da24d43ab 100644
+--- a/pkgs/development/libraries/tomlplusplus/default.nix
++++ b/pkgs/development/libraries/tomlplusplus/default.nix
+@@ -1,11 +1,26 @@
+ { lib
+ , stdenv
+-, meson
++, buildPackages
+ , cmake
+ , ninja
+ , fetchFromGitHub
++, fetchpatch
+ }:
+ 
++# Fix regression in precomputing CMAKE_SIZEOF_VOID_P
++# See https://github.com/mesonbuild/meson/pull/11761
++let fixedMeson =
++      buildPackages.meson.overrideAttrs (
++        {patches ? [], ...}: {
++          patches = patches ++ [
++            (fetchpatch {
++              url = "https://github.com/mesonbuild/meson/commit/7c78c2b5a0314078bdabb998ead56925dc8b0fc0.patch";
++              sha256 = "sha256-vSnHhuOIXf/1X+bUkUmGND5b30ES0O8EDArwb4p2/w4=";
++            })
++          ];
++        }
++      ); in
++
+ stdenv.mkDerivation rec {
+   pname = "tomlplusplus";
+   version = "3.3.0";
+@@ -17,7 +32,7 @@ stdenv.mkDerivation rec {
+     hash = "sha256-INX8TOEumz4B5coSxhiV7opc3rYJuQXT2k1BJ3Aje1M=";
+   };
+ 
+-  nativeBuildInputs = [ meson cmake ninja ];
++  nativeBuildInputs = [ fixedMeson cmake ninja ];
+ 
+   meta = with lib;{
+     homepage = "https://github.com/marzer/tomlplusplus";
