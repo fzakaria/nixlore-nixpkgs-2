@@ -1,40 +1,52 @@
-From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
+From: "Iztok Fister Jr" <iztok@iztok-jr-fister.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.niaaml: 1.1.11 -> 1.1.12
-Date: Wed, 03 May 2023 11:32:47 +0000
-Message-ID: <229650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.niaaml: 1.1.11 -> 1.1.12
+Date: Wed, 03 May 2023 11:32:48 +0000
+Message-ID: <229650.patch.8c873d84bb89@nixpkgs.nixlore.dev>
+In-Reply-To: <229650@nixpkgs.nixlore.dev>
+References: <229650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229650/commits/8c873d84bb895054daf0b576edced424ca3b16ad
 X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changes: https://github.com/lukapecnik/NiaAML/compare/1.1.11...1.1.12
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229650
-base-commit: e218071c22a6fcb09ed5defec85f0eba6fa9e470
+ pkgs/development/python-modules/niaaml/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/niaaml/default.nix b/pkgs/development/python-modules/niaaml/default.nix
+index e97e2319bb04..4a4f175a8943 100644
+--- a/pkgs/development/python-modules/niaaml/default.nix
++++ b/pkgs/development/python-modules/niaaml/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "niaaml";
+-  version = "1.1.11";
++  version = "1.1.12";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "lukapecnik";
+     repo = "NiaAML";
+     rev = version;
+-    hash = "sha256-B87pI1EpZj1xECrgTmzN5S35Cy1nPowBRyu1IDb5zCE=";
++    hash = "sha256-GAUXEkUOD04DQtRG/RAeeeLmenBd25h18Lmrxbm4X3A=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -37,9 +37,10 @@ buildPythonPackage rec {
+     scikit-learn
+   ];
+ 
+-  # create scikit-learn dep version consistent
++  # create scikit-learn and niapy deps version consistent
+   preBuild = ''
+     toml-adapt -path pyproject.toml -a change -dep scikit-learn -ver X
++    toml-adapt -path pyproject.toml -a change -dep niapy -ver X
+   '';
+ 
+   nativeCheckInputs = [
