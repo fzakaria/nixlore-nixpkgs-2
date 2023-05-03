@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "pelme" <pelme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] shellhub-agent: 0.11.7 -> 0.11.8
-Date: Wed, 03 May 2023 06:44:34 +0000
-Message-ID: <229562.merged.1683096274@nixpkgs.nixlore.dev>
-In-Reply-To: <229562@nixpkgs.nixlore.dev>
-References: <229562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.looseversion: 1.0.3 -> 1.1.2
+Date: Wed, 03 May 2023 06:59:12 +0000
+Message-ID: <229577.c1532543374@nixpkgs.nixlore.dev>
+In-Reply-To: <229577@nixpkgs.nixlore.dev>
+References: <229577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229562
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229577#issuecomment-1532543374
+X-GitHub-Login: pelme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as b54f35c01777652f60057138b9a74a72258c9a7e.
+Looks good to me. I have no real way of testing this manually, salt depends on this packages so if salt works, this is 👍 .
