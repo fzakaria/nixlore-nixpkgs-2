@@ -1,27 +1,40 @@
-From: "thielema" <thielema@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: haskellPackages.data-accessor-template
-Date: Wed, 03 May 2023 21:20:58 +0000
-Message-ID: <229736.c1533766712@nixpkgs.nixlore.dev>
-In-Reply-To: <229736@nixpkgs.nixlore.dev>
-References: <229736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Even more more vulkan updates
+Date: Wed, 03 May 2023 21:21:38 +0000
+Message-ID: <229749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229736#issuecomment-1533766712
-X-GitHub-Login: thielema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229749
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Description of changes
 
-On Wed, 3 May 2023, Jack Leightcap wrote:
+Fixes build for vulkan-validation-layers and vulkan-tools-lunarg, with some crimes.
 
->   Idea for solution
-> 
-> At this point the transitive inclusion in of older dependencies seems non-ideal.
-> template-haskell-compat seems suited to this task of providing shims to the older definitions, but
-> I've never used this package and am unsure about how to add this as a dependency.
+###### Things done
 
-I do not use TemplateHaskell myself.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-If you know how to solve the problems, I am happy to apply a patch that 
-allows for newer versions of template-haskell or template-haskell-compat.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229749
+base-commit: e9465b7bf0402b9a83fdbc8eaec68407f7d52dbc
