@@ -1,40 +1,43 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-c: 0.9.13 -> 0.9.19
-Date: Wed, 03 May 2023 21:00:17 +0000
-Message-ID: <229746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-c: 0.9.13 -> 0.9.19
+Date: Wed, 03 May 2023 21:00:18 +0000
+Message-ID: <229746.patch.53b5ac71c16d@nixpkgs.nixlore.dev>
+In-Reply-To: <229746@nixpkgs.nixlore.dev>
+References: <229746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229746/commits/53b5ac71c16d243ef82a4f0bcfe9c20251351030
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelogs: https://github.com/lu-zero/cargo-c/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229746
-base-commit: 72dd6c7f56a0d7a953e57f67ca43eadcc201341e
+ pkgs/development/tools/rust/cargo-c/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-c/default.nix b/pkgs/development/tools/rust/cargo-c/default.nix
+index e478f909a243..6e05c5cd2ea5 100644
+--- a/pkgs/development/tools/rust/cargo-c/default.nix
++++ b/pkgs/development/tools/rust/cargo-c/default.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-c";
+-  version = "0.9.13";
++  version = "0.9.19";
+ 
+   src = fetchCrate {
+     inherit pname;
+     # this version may need to be updated along with package version
+-    version = "${version}+cargo-0.65";
+-    sha256 = "sha256-f/p+ZIvDe9JQ8GM82SEud7sRTlimNs/ADPevfdkhsfg=";
++    version = "${version}+cargo-0.70";
++    sha256 = "sha256-zb8ObIF/A7wtzVrEy5+ri5F/aWF51qdXdoPDdhE6Qr4=";
+   };
+ 
+-  cargoSha256 = "sha256-JrlEWgKbTqQG/JYFqBR53eB58fa29c/+vIdSNGoS5Y0=";
++  cargoSha256 = "sha256-TdNLSZSdR/H4vT+tQZOvOh4MLpdEsbsRhG4EcNm67B8=";
+ 
+   nativeBuildInputs = [ pkg-config (lib.getDev curl) ];
+   buildInputs = [ openssl curl ] ++ lib.optionals stdenv.isDarwin [
