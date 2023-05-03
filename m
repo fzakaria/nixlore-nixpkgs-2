@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.zigpy-znp: 0.10.0 -> 0.11.1
-Date: Wed, 03 May 2023 03:36:01 +0000
-Message-ID: <229586.patch.2c642dddb3e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.zigpy-znp: add changelog to meta
+Date: Wed, 03 May 2023 03:36:02 +0000
+Message-ID: <229586.patch.dc7bdffb6a18@nixpkgs.nixlore.dev>
 In-Reply-To: <229586@nixpkgs.nixlore.dev>
 References: <229586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229586/commits/2c642dddb3e3627aba4d498dd551c7876aec768d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229586/commits/dc7bdffb6a189b97f9bef5d010b330388e9f5310
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zigpy-znp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/zigpy-znp/default.nix        | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
-index ddcf541fd63e..bdeaf9ac47e7 100644
+index bdeaf9ac47e7..859bb451203a 100644
 --- a/pkgs/development/python-modules/zigpy-znp/default.nix
 +++ b/pkgs/development/python-modules/zigpy-znp/default.nix
-@@ -16,7 +16,7 @@
+@@ -49,15 +49,15 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
- buildPythonPackage rec {
-   pname = "zigpy-znp";
--  version = "0.10.0";
-+  version = "0.11.1";
-   format = "setuptools";
+-  pytestFlagsArray = [
++  disabledTests = [
+     # https://github.com/zigpy/zigpy-znp/issues/209
+-    "--deselect=tests/application/test_joining.py::test_join_device"
+-    "--deselect=tests/application/test_joining.py::test_permit_join"
+-    "--deselect=tests/application/test_requests.py::test_request_recovery_route_rediscovery_af"
+-    "--deselect=tests/application/test_requests.py::test_request_recovery_route_rediscovery_zdo"
+-    "--deselect=tests/application/test_requests.py::test_zigpy_request"
+-    "--deselect=tests/application/test_requests.py::test_zigpy_request_failure"
+-    "--deselect=tests/application/test_zdo_requests.py::test_mgmt_nwk_update_req"
++    "test_join_device"
++    "test_permit_join"
++    "test_request_recovery_route_rediscovery_af"
++    "test_request_recovery_route_rediscovery_zdo"
++    "test_zigpy_request"
++    "test_zigpy_request_failure"
++    "test_mgmt_nwk_update_req"
+   ];
  
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pQ1T7MTrL789kd8cbbsjRLUaxd1yHF7sDwow2UksQ7c=";
-+    hash = "sha256-gYzk3XHXlF4+lnrRHYS5RB2QD0oDHgnMov9UFmXder8=";
-   };
- 
-   postPatch = ''
+   pythonImportsCheck = [
+@@ -67,6 +67,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Library for zigpy which communicates with TI ZNP radios";
+     homepage = "https://github.com/zigpy/zigpy-znp";
++    changelog = "https://github.com/zigpy/zigpy-znp/releases/tag/v${version}";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ mvnetbiz ];
+     platforms = platforms.linux;
