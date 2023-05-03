@@ -1,15 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "cbrewster" <cbrewster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.github-copilot-cli-fish: init at 0.1.33
-Date: Wed, 03 May 2023 17:36:03 +0000
-Message-ID: <229329.c1533442045@nixpkgs.nixlore.dev>
-In-Reply-To: <229329@nixpkgs.nixlore.dev>
-References: <229329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbd: 3.24 -> 3.25, fix build broken by GLib update
+Date: Wed, 03 May 2023 18:25:33 +0000
+Message-ID: <229123.c1533508653@nixpkgs.nixlore.dev>
+In-Reply-To: <229123@nixpkgs.nixlore.dev>
+References: <229123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229329#issuecomment-1533442045
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229123#issuecomment-1533508653
+X-GitHub-Login: cbrewster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000,could you merge if this looks good to you?
+Seems to work for me, thanks!
