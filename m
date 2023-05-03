@@ -1,15 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/keter: 2.0 -> 2.1
-Date: Wed, 03 May 2023 13:42:36 +0000
-Message-ID: <225877.r1410924724@nixpkgs.nixlore.dev>
-In-Reply-To: <225877@nixpkgs.nixlore.dev>
-References: <225877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python310Packages.xknx: 2.7.0 -> 2.8.0
+Date: Wed, 03 May 2023 23:10:16 +0000
+Message-ID: <225967.merged.1683155416@nixpkgs.nixlore.dev>
+In-Reply-To: <225967@nixpkgs.nixlore.dev>
+References: <225967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225877#pullrequestreview-1410924724
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225967
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into home-assistant as .
