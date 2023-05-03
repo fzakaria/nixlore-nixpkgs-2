@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] ocamlPackages.ppxlib: use Dune 3
-Date: Wed, 03 May 2023 21:49:22 +0000
-Message-ID: <229481.merged.1683150562@nixpkgs.nixlore.dev>
-In-Reply-To: <229481@nixpkgs.nixlore.dev>
-References: <229481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-diff: 3.6.0 -> 3.7.0
+Date: Wed, 03 May 2023 21:57:09 +0000
+Message-ID: <229477.merged.1683151029@nixpkgs.nixlore.dev>
+In-Reply-To: <229477@nixpkgs.nixlore.dev>
+References: <229477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229481
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229477
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75a3d9eb46a894921b5d5c7e7fea61c31a6ac0a6.
+Merged into master as 1e6c6b9c84f309960e25e6329d5d8d8513e865d7.
