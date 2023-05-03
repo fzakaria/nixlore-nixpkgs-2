@@ -1,22 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 2023.4.5 -> 2023.5.0
-Date: Wed, 03 May 2023 16:52:12 +0000
-Message-ID: <229699.c1533376697@nixpkgs.nixlore.dev>
-In-Reply-To: <229699@nixpkgs.nixlore.dev>
-References: <229699@nixpkgs.nixlore.dev>
+Subject: Update request: python3Packages textual 0.15.1 -> 0.23.0
+Date: Wed, 03 May 2023 16:53:11 +0000
+Message-ID: <229701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229699#issuecomment-1533376697
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229701
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229699` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: textual
+- Latest released version: 0.23.0
 
-  4 packages built:
+- Current version on the unstable channel: 0.15.1
+- Current version on the stable/release channel:
 
-- python310Packages.hahomematic
-- python310Packages.hahomematic.dist
-- python311Packages.hahomematic
-- python311Packages.hahomematic.dist
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229701
