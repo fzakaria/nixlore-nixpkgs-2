@@ -1,40 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python310Packages.aiomisc: 17.1.4 -> 17.2.2
-Date: Wed, 03 May 2023 18:53:03 +0000
-Message-ID: <229725.patch.4f506d389bb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] numix-icon-theme-square: 23.04.20 -> 23.04.28
+Date: Wed, 03 May 2023 18:53:04 +0000
+Message-ID: <229725.patch.0b360b1c34a4@nixpkgs.nixlore.dev>
 In-Reply-To: <229725@nixpkgs.nixlore.dev>
 References: <229725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229725/commits/4f506d389bb9b0b53aa51275837c16fe7b8a777e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229725/commits/0b360b1c34a4508183fa66cccb581cd62708a946
 X-GitHub-Login: Luabee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aiokitchen/aiomisc/blob/master/CHANGELOG.md
 ---
- pkgs/development/python-modules/aiomisc/default.nix | 4 ++--
+ pkgs/data/icons/numix-icon-theme-square/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
-index bf773f729587..a2681312b62a 100644
---- a/pkgs/development/python-modules/aiomisc/default.nix
-+++ b/pkgs/development/python-modules/aiomisc/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/data/icons/numix-icon-theme-square/default.nix b/pkgs/data/icons/numix-icon-theme-square/default.nix
+index 2dce715b6885..9befdd4e7468 100644
+--- a/pkgs/data/icons/numix-icon-theme-square/default.nix
++++ b/pkgs/data/icons/numix-icon-theme-square/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "aiomisc";
--  version = "17.1.4";
-+  version = "17.2.2";
-   format = "pyproject";
+ stdenvNoCC.mkDerivation rec {
+   pname = "numix-icon-theme-square";
+-  version = "23.04.20";
++  version = "23.04.28";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vXEN7aotz7h0N9bE3fJgEoonzEZicAeOLg5rsz4LoyA=";
-+    hash = "sha256-e8E2FOsHvTzjnUnF6jNX0skl7szRuC3ByMPfsqtcVno=";
+   src = fetchFromGitHub {
+     owner = "numixproject";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-O9itWigot15qljmPx4msBa7ucb4j+Wb08q5UTsF2sB8=";
++    sha256 = "sha256-YiuXSYRiFyRh+dlZAvVViYGI2M57z1QPRb3JleL57Go=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ gtk3 ];
