@@ -1,16 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: 251.15 -> 251.16
-Date: Wed, 03 May 2023 10:03:20 +0000
-Message-ID: <229636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: 251.15 -> 251.16
+Date: Wed, 03 May 2023 10:03:21 +0000
+Message-ID: <229636.patch.1979fc820d5c@nixpkgs.nixlore.dev>
+In-Reply-To: <229636@nixpkgs.nixlore.dev>
+References: <229636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229636/commits/1979fc820d5cffd322b89d90395c624e6ec8671e
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog:
+
 ```
 5f8a449eab test-network: add workaround for bug in iproute2 v6.2.0
 d95989f4de coredumpctl: fix bash completion matching
@@ -103,29 +106,29 @@ cca2d36a85 test: add more testcases for rm_rf()
 999eebacac rm-rf: mask file mode with 07777 when passed to chmod()
 37db6597da rm-rf: fix errno handling
 ```
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229636
-base-commit: 19012d2e2fb52106fdcfe2e69c370273d30f2dea
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 78e87c251a05..ab1adda9cb73 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -122,7 +122,7 @@ assert withHomed -> withCryptsetup;
+ let
+   wantCurl = withRemote || withImportd;
+   wantGcrypt = withResolved || withImportd;
+-  version = "251.15";
++  version = "251.16";
+ 
+   # Bump this variable on every (major) version change. See below (in the meson options list) for why.
+   # command:
+@@ -139,7 +139,7 @@ stdenv.mkDerivation {
+     owner = "systemd";
+     repo = "systemd-stable";
+     rev = "v${version}";
+-    sha256 = "sha256-/vLu5aNW9qudZJhbisiq7Oteh5IP2hi71OEI2dZi0EA=";
++    sha256 = "sha256-46EM3sETMm5zAoLKtcGYCwmI7EYFeze/Pr4R/hwZL7Q=";
+   };
+ 
+   # On major changes, or when otherwise required, you *must* reformat the patches,
