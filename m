@@ -1,42 +1,98 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mpashton" <mpashton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.bluetooth-auto-recovery: 1.0.3 -> 1.1.1
-Date: Wed, 03 May 2023 18:38:32 +0000
-Message-ID: <229721@nixpkgs.nixlore.dev>
+Subject: wiki-js fails to start with Postgresql
+Date: Wed, 03 May 2023 18:39:46 +0000
+Message-ID: <229722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229721
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229722
+X-GitHub-Login: mpashton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/compare/refs/tags/v1.0.3...v1.1.1
+### Describe the bug
+The wiki-js service fails to start when configured to use Postgresql.
 
-Changelog: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/blob/v1.1.1/CHANGELOG.md
+### Steps To Reproduce
+Set up wiki-js and postgresql with the following configuration:
+```
+  services.postgresql = {
+    enable = true;
+    ensureUsers = [
+      {
+        name = "wikijs";
+        ensurePermissions = {
+          "DATABASE wiki" = "ALL PRIVILEGES";
+        };
+      }
+    ];
+    ensureDatabases = [
+      "wiki"
+    ];
+  };
+  
+  services.wiki-js = {
+    enable = true;
+    settings.db.host = "/run/postgresql";
+  };
+```
 
-###### Description of changes
+With this configuration, wiki-js fails to start (output from journalctl):
 
-###### Things done
+```console
+May 03 10:38:16 precision node[143033]: 2023-05-03T17:38:16.608Z [MASTER] info: =======================================
+May 03 10:38:16 precision node[143033]: 2023-05-03T17:38:16.612Z [MASTER] info: = Wiki.js 2.5.298 =====================
+May 03 10:38:16 precision node[143033]: 2023-05-03T17:38:16.612Z [MASTER] info: =======================================
+May 03 10:38:16 precision node[143033]: 2023-05-03T17:38:16.612Z [MASTER] info: Initializing...
+May 03 10:38:17 precision node[143033]: 2023-05-03T17:38:17.445Z [MASTER] info: Using database driver pg for postgres [ OK ]
+May 03 10:38:17 precision node[143033]: 2023-05-03T17:38:17.451Z [MASTER] info: Connecting to database...
+May 03 10:38:17 precision postgres[143063]: [143063] LOG:  provided user name (wikijs) and authenticated user name (wiki-js) do not match
+May 03 10:38:17 precision postgres[143063]: [143063] FATAL:  Peer authentication failed for user "wikijs"
+May 03 10:38:17 precision postgres[143063]: [143063] DETAIL:  Connection matched pg_hba.conf line 3: "local all all              peer"
+May 03 10:38:17 precision node[143033]: 2023-05-03T17:38:17.467Z [MASTER] error: Database Connection Error: 28000 undefined:undefined
+May 03 10:38:17 precision node[143033]: 2023-05-03T17:38:17.467Z [MASTER] warn: Will retry in 3 seconds... [Attempt 1 of 10]
+```
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+### Expected behavior
+wiki-js starts successfully.
+
+### Workaround
+
+Users can work around this problem by adding the following lines to the Postgres configuration:
+
+```
+authentication = "local wiki all peer map=wikijs";
+identMap = "wikijs wiki-js wikijs";
+```    
+
+This defines an identMap named `wikijs`, which permits the Unix user `wiki-js` to connect to the database as database user `wikijs`. It then tells Postgres to use this identMap for local peer connections to the database (called `wiki`).
+
+### Additional context
+
+This service is run as a Unix user called `wiki-js`, which is derived from the name of the service. It is that Unix user which tries to connect to Postgres.
+
+The authentication method used with Postgres here is *peer*. With this method, Postgres normally expects that the Unix username will match the database username.
+
+However, the wiki-js service is configured to connect to the database as database user `wikijs`, not `wiki-js`. Postgres sees that the Unix user is `wiki-js`, which does not match the database username, and rejects the connection. The workaround given above tells Postgres to make an exception for this.
+
+There is currently no easy way to change the username which wiki-js uses to connect to the database.
+
+### Notify maintainers
+
+@Ma27 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.34, NixOS, 23.05 (Stoat), 23.05pre480050.1a411f23ba2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229721
-base-commit: a758fef519099ee7ba0f0ccefb663ca0d1942621
+GitHub: https://github.com/NixOS/nixpkgs/issues/229722
