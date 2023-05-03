@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pantheon.gala: 7.0.2 -> 7.0.3
-Date: Wed, 03 May 2023 02:13:40 +0000
-Message-ID: <229575.patch.38b39c076b26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pantheon.elementary-icon-theme: 7.2.0 -> 7.3.0
+Date: Wed, 03 May 2023 02:13:41 +0000
+Message-ID: <229575.patch.0fa6230b4637@nixpkgs.nixlore.dev>
 In-Reply-To: <229575@nixpkgs.nixlore.dev>
 References: <229575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229575/commits/38b39c076b265652c58a0836a82a48466b64f087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229575/commits/0fa6230b4637bf1e87a2f7decc74c344314c4c23
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/gala/releases/tag/7.0.3
+https://github.com/elementary/icons/releases/tag/7.3.0
 ---
- pkgs/desktops/pantheon/desktop/gala/default.nix | 4 ++--
+ .../pantheon/artwork/elementary-icon-theme/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
-index df430c99ce04..ab54f127f7bb 100644
---- a/pkgs/desktops/pantheon/desktop/gala/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
-@@ -25,13 +25,13 @@
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+index cd151ee19430..8fbf7ccde4ff 100644
+--- a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
++++ b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+@@ -13,13 +13,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "gala";
--  version = "7.0.2";
-+  version = "7.0.3";
+ stdenvNoCC.mkDerivation rec {
+   pname = "elementary-icon-theme";
+-  version = "7.2.0";
++  version = "7.3.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = pname;
+     repo = "icons";
      rev = version;
--    sha256 = "sha256-+StE63q6niRK7ypFNzSsAQfPmbrzlBKm1GGESBKSSl4=";
-+    sha256 = "sha256-RLKPYDWVqT2WfjLPXRFPCNNvcW+fJ0OUKjSLLgPBqdw=";
+-    sha256 = "sha256-Hh7RiD85N48IpO2sfWSybhS7kJYXH4VOhQ6PVIP9IS8=";
++    sha256 = "sha256-4ZXqIMXyb9MLd6EHmPn672Dbw992GYYU64oB+4p6jXY=";
    };
  
-   patches = [
+   nativeBuildInputs = [
