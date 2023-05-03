@@ -1,31 +1,42 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.zigpy-znp: 0.10.0 -> 0.11.1
-Date: Wed, 03 May 2023 07:59:44 +0000
-Message-ID: <229586.c1532602930@nixpkgs.nixlore.dev>
-In-Reply-To: <229586@nixpkgs.nixlore.dev>
-References: <229586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.runway-python: remove
+Date: Wed, 03 May 2023 08:08:34 +0000
+Message-ID: <229622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229586#issuecomment-1532602930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229622
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229586` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This SDK has been deprecated. The functionality described below has been sunset and models can no longer be ported to Runway at this time.
 
-  2 packages failed to build:
+Was also broken (https://hydra.nixos.org/build/218088771)
 
-- python311Packages.zigpy-znp
-- python311Packages.zigpy-znp.dist
+###### Description of changes
 
-  8 packages built:
+###### Things done
 
-- home-assistant-component-tests.hassio
-- home-assistant-component-tests.homeassistant_hardware
-- home-assistant-component-tests.homeassistant_sky_connect
-- home-assistant-component-tests.homeassistant_yellow
-- home-assistant-component-tests.otbr
-- home-assistant-component-tests.zha
-- python310Packages.zigpy-znp
-- python310Packages.zigpy-znp.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229622
+base-commit: 4edb4dca94754de67f2d52ad5c79e1407bb05201
