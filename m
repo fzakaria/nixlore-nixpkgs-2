@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qjackctl: 0.9.9 -> 0.9.10
-Date: Wed, 03 May 2023 11:43:47 +0000
-Message-ID: <229653.patch.7f2f9955ce8c@nixpkgs.nixlore.dev>
-In-Reply-To: <229653@nixpkgs.nixlore.dev>
-References: <229653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.streamly-lmdb: unbreak
+Date: Wed, 03 May 2023 11:47:36 +0000
+Message-ID: <229606.c1532886736@nixpkgs.nixlore.dev>
+In-Reply-To: <229606@nixpkgs.nixlore.dev>
+References: <229606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229653/commits/7f2f9955ce8c7ba4b54ae913e96ba5781f690e63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229606#issuecomment-1532886736
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qjackctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks!
 
-diff --git a/pkgs/applications/audio/qjackctl/default.nix b/pkgs/applications/audio/qjackctl/default.nix
-index 224c39c0c92e..140fb9fef0c5 100644
---- a/pkgs/applications/audio/qjackctl/default.nix
-+++ b/pkgs/applications/audio/qjackctl/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- mkDerivation rec {
--  version = "0.9.9";
-+  version = "0.9.10";
-   pname = "qjackctl";
- 
-   # some dependencies such as killall have to be installed additionally
-@@ -14,7 +14,7 @@ mkDerivation rec {
-     owner = "rncbc";
-     repo = "qjackctl";
-     rev = "${pname}_${lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "sha256-6mVvLr+4kSkjp0Mc/XtFxSaO/OblhdsvicrV1luq8I8=";
-+    sha256 = "sha256-XF5v+VgSCqqV2ft9qw1NTNzeYOv1OuhljJGdgikPLEo=";
-   };
- 
-   buildInputs = [
+Huh, I am just realizing that I oversaw something with the previous PR for streamly-archive. Overrides which are permanently required like the pkgs.libarchive and pkgs.lmdb belong into configuration-nix.nix, overrides which are only temporary and concern only the current versions of the package set belong into configuration-common.nix. Can you please split the override into the two files accordingly?
+
+Otherwise, this looks fine.
