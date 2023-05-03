@@ -1,19 +1,40 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.streamly-lmdb: unbreak
-Date: Wed, 03 May 2023 11:47:36 +0000
-Message-ID: <229606.c1532886736@nixpkgs.nixlore.dev>
-In-Reply-To: <229606@nixpkgs.nixlore.dev>
-References: <229606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wordpress: 6.1.1 -> 6.2; wordpress6_2: init
+Date: Wed, 03 May 2023 11:54:37 +0000
+Message-ID: <229654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229606#issuecomment-1532886736
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229654
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+###### Description of changes
 
-Huh, I am just realizing that I oversaw something with the previous PR for streamly-archive. Overrides which are permanently required like the pkgs.libarchive and pkgs.lmdb belong into configuration-nix.nix, overrides which are only temporary and concern only the current versions of the package set belong into configuration-common.nix. Can you please split the override into the two files accordingly?
+Fixes: https://github.com/NixOS/nixpkgs/issues/224667
+Supersedes: https://github.com/NixOS/nixpkgs/pull/227848
+###### Things done
 
-Otherwise, this looks fine.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229654
+base-commit: 738d35662cafa896f5400bc0baabea9b2fe10245
