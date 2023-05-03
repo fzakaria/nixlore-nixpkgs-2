@@ -1,15 +1,18 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "alexjp" <alexjp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-render-docs: add support for examples
-Date: Wed, 03 May 2023 17:58:21 +0000
-Message-ID: <220116.merged.1683136701@nixpkgs.nixlore.dev>
-In-Reply-To: <220116@nixpkgs.nixlore.dev>
-References: <220116@nixpkgs.nixlore.dev>
+Subject: Re: `plasmashell -v` segfaults
+Date: Wed, 03 May 2023 19:38:27 +0000
+Message-ID: <220168.c1533615535@nixpkgs.nixlore.dev>
+In-Reply-To: <220168@nixpkgs.nixlore.dev>
+References: <220168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220116
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220168#issuecomment-1533615535
+X-GitHub-Login: alexjp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aad25290ee4655200f63206c2a507611a8e6338d.
+> `steam-run plasmashell -v` will hide the crash
+
+Ohh sorry ... i didn't do a rigorous analysis of the issue, so the crash was only hidden!
+Thanks!
