@@ -1,25 +1,27 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: init at 3.1.42
-Date: Wed, 03 May 2023 19:22:12 +0000
-Message-ID: <229551.rc1184154289@nixpkgs.nixlore.dev>
-In-Reply-To: <229551.rc1183130032@nixpkgs.nixlore.dev>
-References: <229551@nixpkgs.nixlore.dev> <229551.rc1183130032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass: init at 1.62.1
+Date: Wed, 03 May 2023 19:22:18 +0000
+Message-ID: <229518.rc1184154444@nixpkgs.nixlore.dev>
+In-Reply-To: <229518.rc1184138915@nixpkgs.nixlore.dev>
+References: <229518@nixpkgs.nixlore.dev> <229518.rc1184138915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229551#discussion_r1184154289
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229518#discussion_r1184154444
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/r2modman/default.nix b/pkgs/games/r2modman/default.nix
-> @@ -0,0 +1,77 @@
-> +{ lib
-> +, mkYarnPackage
-> +, fetchFromGitHub
-> +, gitUpdater
-> +, makeWrapper
-> +, makeDesktopItem
-> +, electron
+> diff --git a/pkgs/development/tools/misc/dart-sass/default.nix b/pkgs/development/tools/misc/dart-sass/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    runHook preConfigure
+> +    dart pub get --offline
+> +    runHook postConfigure
+> +  '';
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    dart compile exe -o ./bin/sass.exe --define=version=${finalAttrs.version} ./bin/sass.dart
 
-Makes sense, though it could be helpful to make sure future electron updates don't break anything.
+I don't suppose a compiler like dart would ever dare change the format of its output executables, right?
