@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdcv: 0.5.4 -> 0.5.5
-Date: Wed, 03 May 2023 03:10:31 +0000
-Message-ID: <229580.patch.fc47ab8656ac@nixpkgs.nixlore.dev>
-In-Reply-To: <229580@nixpkgs.nixlore.dev>
-References: <229580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] terraform-providers: update 2023-05-03
+Date: Wed, 03 May 2023 03:12:11 +0000
+Message-ID: <229581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229580/commits/fc47ab8656ac6e4f4b8723b1cdee54eb68fdf241
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229581
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/sdcv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/applications/misc/sdcv/default.nix b/pkgs/applications/misc/sdcv/default.nix
-index 5e2381ccfabc..3ddef749c568 100644
---- a/pkgs/applications/misc/sdcv/default.nix
-+++ b/pkgs/applications/misc/sdcv/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sdcv";
--  version = "0.5.4";
-+  version = "0.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "Dushistov";
-     repo = "sdcv";
-     rev = "v${version}";
--    sha256 = "sha256-i6odmnkoSqDIQAor7Dn26Gu+td9aeMIkwsngF7beBtE=";
-+    sha256 = "sha256-EyvljVXhOsdxIYOGTzD+T16nvW7/RNx3DuQ2OdhjXJ4=";
-   };
- 
-   hardeningDisable = [ "format" ];
+https://github.com/NixOS/nixpkgs/actions/runs/4867891692
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229581
+base-commit: 0d373d5af960504dd60c3d06c65e553b36ef29d8
