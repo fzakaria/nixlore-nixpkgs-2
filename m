@@ -1,18 +1,15 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `plasmashell -v` segfaults
-Date: Wed, 03 May 2023 09:58:09 +0000
-Message-ID: <220168.c1532753658@nixpkgs.nixlore.dev>
-In-Reply-To: <220168@nixpkgs.nixlore.dev>
-References: <220168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-render-docs: add support for examples
+Date: Wed, 03 May 2023 16:42:53 +0000
+Message-ID: <220116.c1533364843@nixpkgs.nixlore.dev>
+In-Reply-To: <220116@nixpkgs.nixlore.dev>
+References: <220116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220168#issuecomment-1532753658
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220116#issuecomment-1533364843
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-True, `kstart -v`, `konsole --help` and `dolphin --help` also crash.
-`steam-run plasmashell -v` will hide the crash, just like `script -q -O /dev/null -c plasmashell\ -v` does.
-If you look in KSystemlog or dmesg, you will see the segfault actually happens.
-`dmesg | grep segfault | grep libQt5Core.so` gives me 20 entries
+rebased onto current master since it's been a hot minute. output still looks good, going to merge if ci passes.
