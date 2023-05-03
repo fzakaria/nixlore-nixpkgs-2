@@ -1,13 +1,13 @@
-From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Even more more vulkan updates
-Date: Wed, 03 May 2023 21:23:09 +0000
-Message-ID: <229749.rc1184303385@nixpkgs.nixlore.dev>
-In-Reply-To: <229749.patch.0cb697b2df39@nixpkgs.nixlore.dev>
-References: <229749@nixpkgs.nixlore.dev> <229749.patch.0cb697b2df39@nixpkgs.nixlore.dev>
+Date: Wed, 03 May 2023 21:23:45 +0000
+Message-ID: <229749.rc1184304137@nixpkgs.nixlore.dev>
+In-Reply-To: <229749.rc1184303385@nixpkgs.nixlore.dev>
+References: <229749@nixpkgs.nixlore.dev> <229749.rc1184303385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229749#discussion_r1184303385
-X-GitHub-Login: dev-null-undefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229749#discussion_r1184304137
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    "-DSPIRV_HEADERS_INSTALL_DIR=${spirv-headers}"
 > +    "-DSPIRV_HEADERS_INSTALL_DIR=${spirv-headers'}"
 
-Typo?
+No, intentional to use the override above.
