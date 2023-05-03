@@ -1,57 +1,46 @@
-From: "pzant" <pzant@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `weechat-otr` fails on nixpkgs-unstable (Python 3.10)
-Date: Wed, 03 May 2023 15:03:59 +0000
-Message-ID: <229690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paper-note: remove
+Date: Wed, 03 May 2023 15:04:09 +0000
+Message-ID: <229691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229690
-X-GitHub-Login: pzant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229691
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The `weechat` plugin `weechat-otr` fails to load.
+This started failing to build, the upstream website, github repo and development discord guild are gone.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Activate `weechat-otr` plugin.
-2. Start `weechat`.
+https://gitlab.com/posidon_software/paper/-/issues/167#note_1279446605 suggests it's unmaintained too.
 
-The following error is thrown:
-```
- python: loading script "/nix/store/y0w5d975x1yghqi30yrbizw5nsw2pblg-weechat-otr-1.9.2/share/weechat_otr.py"
-  python: stdout/stderr (?): Traceback (most recent call last):
-  python: stdout/stderr (?):   File "/nix/store/y0w5d975x1yghqi30yrbizw5nsw2pblg-weechat-otr-1.9.2/share/weechat_otr.py", line 46, in <module>
-  python: stdout/stderr (?):     import potr
-  python: stdout/stderr (?):   File "/nix/store/xkmcws2sl1hhl97s9ihc5n3r3jp7z2lj-weechat-otr-env/lib/python3.10/site-packages/potr/__init__.py", line 21, in <module>
-  python: stdout/stderr (?):     from potr import context
-  python: stdout/stderr (?):   File "/nix/store/xkmcws2sl1hhl97s9ihc5n3r3jp7z2lj-weechat-otr-env/lib/python3.10/site-packages/potr/context.py", line 43, in <module>
-  python: stdout/stderr (?):     from potr import crypt
-  python: stdout/stderr (?):   File "/nix/store/xkmcws2sl1hhl97s9ihc5n3r3jp7z2lj-weechat-otr-env/lib/python3.10/site-packages/potr/crypt.py", line 25, in <module>
-  python: stdout/stderr (?):     from potr.compatcrypto import SHA256, SHA1, SHA1HMAC, SHA256HMAC, \
-  python: stdout/stderr (?):   File "/nix/store/xkmcws2sl1hhl97s9ihc5n3r3jp7z2lj-weechat-otr-env/lib/python3.10/site-packages/potr/compatcrypto/__init__.py", line 21, in <module>
-  python: stdout/stderr (?):     from potr.compatcrypto.pycrypto import *
-  python: stdout/stderr (?):   File "/nix/store/xkmcws2sl1hhl97s9ihc5n3r3jp7z2lj-weechat-otr-env/lib/python3.10/site-packages/potr/compatcrypto/pycrypto.py", line 27, in <module>
-  python: stdout/stderr (?):     from Crypto.PublicKey import DSA
-  python: stdout/stderr (?):   File "/nix/store/xkmcws2sl1hhl97s9ihc5n3r3jp7z2lj-weechat-otr-env/lib/python3.10/site-packages/Crypto/PublicKey/DSA.py", line 88, in <module>
-  python: stdout/stderr (?):     from Crypto.PublicKey import _DSA, _slowmath, pubkey
-  python: stdout/stderr (?):   File "/nix/store/xkmcws2sl1hhl97s9ihc5n3r3jp7z2lj-weechat-otr-env/lib/python3.10/site-packages/Crypto/PublicKey/_DSA.py", line 53
-  python: stdout/stderr (?):     if pow(2,159L) < q < pow(2,160L):
-  python: stdout/stderr (?):                ^
-  python: stdout/stderr (?): SyntaxError: invalid decimal literal
- python: unable to parse file "/nix/store/y0w5d975x1yghqi30yrbizw5nsw2pblg-weechat-otr-1.9.2/share/weechat_otr.py"
-```
-### Notify maintainers
-@oxzi
+Let's remove this for now, if things pick up it can be re-added.
 
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.12-zen1, NixOS, 23.05 (Stoat), 23.05pre480050.1a411f23ba2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Closes #229634.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @ocfox, @j0lol, @me00001
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/229690
+GitHub: https://github.com/NixOS/nixpkgs/pull/229691
+base-commit: c093c8fc40cd4180c73d780f5b0700346f6c6802
