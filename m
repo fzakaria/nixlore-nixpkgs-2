@@ -1,19 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] swift: 5.7.3 -> 5.8
-Date: Wed, 03 May 2023 22:35:27 +0000
-Message-ID: <225197.r1411999197@nixpkgs.nixlore.dev>
-In-Reply-To: <225197@nixpkgs.nixlore.dev>
-References: <225197@nixpkgs.nixlore.dev>
+Subject: Re: chromium 111+ builds crashy under sway with output scale != 1
+Date: Wed, 03 May 2023 23:34:24 +0000
+Message-ID: <225277.c1533881520@nixpkgs.nixlore.dev>
+In-Reply-To: <225277@nixpkgs.nixlore.dev>
+References: <225277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225197#pullrequestreview-1411999197
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225277#issuecomment-1533881520
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Should be fixed by https://github.com/NixOS/nixpkgs/pull/229759
 
-Nothing changed on the LLVM side. We just merged LLVM16 FWIW.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+(see [my comment in upstream bug](https://bugs.chromium.org/p/chromium/issues/detail?id=1430657#c12) for details)
