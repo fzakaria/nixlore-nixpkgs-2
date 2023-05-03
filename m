@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] tarball job: tag both derivations as big-parallel
-Date: Wed, 03 May 2023 08:52:13 +0000
-Message-ID: <229232.merged.1683103933@nixpkgs.nixlore.dev>
-In-Reply-To: <229232@nixpkgs.nixlore.dev>
-References: <229232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] setuptools-scm: add setup hook for version and sources inclusion
+Date: Wed, 03 May 2023 09:09:09 +0000
+Message-ID: <229460.rc1183428417@nixpkgs.nixlore.dev>
+In-Reply-To: <229460@nixpkgs.nixlore.dev>
+References: <229460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229232
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229460#discussion_r1183428417
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 54495a4eafe99c537695a87fe04cb50bf17e651d.
+> diff --git a/pkgs/development/python-modules/setuptools-scm/setup-hook.sh b/pkgs/development/python-modules/setuptools-scm/setup-hook.sh
+> @@ -0,0 +1,32 @@
+> [...]
+> +# https://github.com/pypa/setuptools_scm/#file-finders-hook-makes-most-of-manifestin-unnecessary
+> +# and https://setuptools.pypa.io/en/latest/userguide/datafiles.html.
+> +# However, while doing a nix build, the source tree doesn't contain SCM data,
+> +# so it would include only `.py` files by default.
+> +# We generate a MANIFEST.in automatically that includes all tracked files to
+> +# emulate this behavior of setuptools-scm.
+> +include-tracked-files-hook() {
+> +    if [ -z "$dontIncludeTrackedFiles" ]; then
+
+Should this variable contain a reference to scm?
