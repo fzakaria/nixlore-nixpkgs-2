@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "den-crane" <den-crane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.volar: init at 1.6.3
-Date: Tue, 02 May 2023 15:16:37 +0000
-Message-ID: <190921.merged.1683040597@nixpkgs.nixlore.dev>
-In-Reply-To: <190921@nixpkgs.nixlore.dev>
-References: <190921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: set default logging level to error
+Date: Wed, 03 May 2023 00:56:57 +0000
+Message-ID: <190933.c1532326881@nixpkgs.nixlore.dev>
+In-Reply-To: <190933@nixpkgs.nixlore.dev>
+References: <190933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190921
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190933#issuecomment-1532326881
+X-GitHub-Login: den-crane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2ab3b0bbbeb5fb53c9d8221dcb2def38482d72c.
+Actually you are worrying about the wrong place. From my perspective the system database 10000% times nosier.
+
+https://kb.altinity.com/altinity-kb-setup-and-maintenance/altinity-kb-system-tables-eat-my-disk/
