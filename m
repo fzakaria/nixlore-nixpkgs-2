@@ -1,19 +1,22 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert #224474, git completion command patching
-Date: Wed, 03 May 2023 02:49:38 +0000
-Message-ID: <229540.c1532396463@nixpkgs.nixlore.dev>
-In-Reply-To: <229540@nixpkgs.nixlore.dev>
-References: <229540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: 11.0.0 -> 12.0.0
+Date: Wed, 03 May 2023 02:54:57 +0000
+Message-ID: <229356.c1532400364@nixpkgs.nixlore.dev>
+In-Reply-To: <229356@nixpkgs.nixlore.dev>
+References: <229356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229540#issuecomment-1532396463
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229356#issuecomment-1532400364
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andersk
+> #229254 should hopefully fix the test failure in dask.
 
-Got to implement them again in yet another PR after revert.
-
-Is there a way to test them all?
+That seems to be the case, that PR still fails with:
+```
+ERROR: Could not find a version that satisfies the requirement distributed>=2.4.0 (from dask-ml) (from versions: none)
+ERROR: No matching distribution found for distributed>=2.4.0
+```
+but that's unrelated.
