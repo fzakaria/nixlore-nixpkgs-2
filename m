@@ -1,88 +1,87 @@
-From: "Soner Sayakci" <s.sayakci@shopware.com>
+From: "heinwol" <heinwol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shopware-cli: init at 0.1.62
-Date: Wed, 03 May 2023 12:02:27 +0000
-Message-ID: <229658.patch.684e9a425ee6@nixpkgs.nixlore.dev>
-In-Reply-To: <229658@nixpkgs.nixlore.dev>
-References: <229658@nixpkgs.nixlore.dev>
+Subject: clipboard-jh package: Opening libcbx11.so to look for setX11Clipboard failed, aborting operation
+Date: Wed, 03 May 2023 12:06:50 +0000
+Message-ID: <229659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229658/commits/684e9a425ee6d2798610301ba878f52e758aa3a8
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229659
+X-GitHub-Login: heinwol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/shopware-cli/default.nix | 49 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/tools/misc/shopware-cli/default.nix
+### Describe the bug
+The [Clipboard package](https://github.com/NixOS/nixpkgs/tree/nixos-unstable/pkgs/tools/misc/clipboard-jh) simply doesn't work for me. The problem seems to be in `cb` binary not being able to find Clipboard's own libraries. When running in debug mode some useful information comes out:
 
-diff --git a/pkgs/tools/misc/shopware-cli/default.nix b/pkgs/tools/misc/shopware-cli/default.nix
-new file mode 100644
-index 000000000000..d8f66984355b
---- /dev/null
-+++ b/pkgs/tools/misc/shopware-cli/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+, makeWrapper
-+, dart-sass-embedded
-+}:
-+
-+buildGoModule rec {
-+  pname = "shopware-cli";
-+  version = "0.1.62";
-+  src = fetchFromGitHub {
-+    repo = "shopware-cli";
-+    owner = "FriendsOfShopware";
-+    rev = version;
-+    hash = "sha256-Vxg3hYUCN4UdBGHN57VXDlGdp+qzq8tbUDPAl/Bse44=";
-+  };
-+
-+  nativeBuildInputs = [ installShellFiles makeWrapper ];
-+
-+  vendorSha256 = "sha256-O3dJX2w+J9TABkytaJ0ubFg9edVpmo7iPArc+Qqh3M4=";
-+
-+  postInstall = ''
-+    export HOME="$(mktemp -d)"
-+    installShellCompletion --cmd shopware-cli \
-+      --bash <($out/bin/shopware-cli completion bash) \
-+      --zsh <($out/bin/shopware-cli completion zsh) \
-+      --fish <($out/bin/shopware-cli completion fish)
-+  '';
-+
-+  preFixup = ''
-+    wrapProgram $out/bin/shopware-cli \
-+      --prefix PATH : ${lib.makeBinPath [ dart-sass-embedded ]}
-+  '';
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X 'github.com/FriendsOfShopware/shopware-cli/cmd.version=${version}'"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Command line tool for Shopware 6";
-+    homepage = "https://github.com/FriendsOfShopware/shopware-cli";
-+    changelog = "https://github.com/FriendsOfShopware/shopware-cli/releases/tag/${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ shyim ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6789ced4a9d..8069c51b7393 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12166,6 +12166,8 @@ with pkgs;
- 
-   shrikhand = callPackage ../data/fonts/shrikhand { };
- 
-+  shopware-cli = callPackage ../tools/misc/shopware-cli { };
-+
-   shunit2 = callPackage ../tools/misc/shunit2 { };
- 
-   sic = callPackage ../applications/networking/irc/sic { };
+```console
+$ ./bin/cb copy "dsds"
+✅ Copied text "dsds"
+Opening libcbx11.so to look for setX11Clipboard failed, aborting operation
+Specific error: libcbx11.so: cannot open shared object file: No such file or directory
+Setting X11 clipboard failed, trying Wayland
+Opening libcbwayland.so to look for setWaylandClipboard failed, aborting operation
+Specific error: libcbwayland.so: cannot open shared object file: No such file or directory
+Setting Wayland clipboard failed
+profiling:/build:Cannot create directory
+profiling:/build/93rzrplx201b09v308sw5r0hwp0q6g6l-source/build/src/gui/CMakeFiles/gui.dir/src/infermime.cpp.gcda:Skip
+profiling:/build:Cannot create directory
+profiling:/build/93rzrplx201b09v308sw5r0hwp0q6g6l-source/build/src/gui/CMakeFiles/gui.dir/src/utils.cpp.gcda:Skip
+profiling:/build:Cannot create directory
+profiling:/build/93rzrplx201b09v308sw5r0hwp0q6g6l-source/build/src/gui/CMakeFiles/gui.dir/src/gui.cpp.gcda:Skip
+profiling:/build:Cannot create directory
+profiling:/build/93rzrplx201b09v308sw5r0hwp0q6g6l-source/build/src/gui/CMakeFiles/gui.dir/src/fork.cpp.gcda:Skip
+profiling:/build:Cannot create directory
+profiling:/build/93rzrplx201b09v308sw5r0hwp0q6g6l-source/build/src/cb/CMakeFiles/cb.dir/src/clipboard.cpp.gcda:Skip
+profiling:/build:Cannot create directory
+profiling:/build/93rzrplx201b09v308sw5r0hwp0q6g6l-source/build/src/cb/CMakeFiles/cb.dir/src/actions.cpp.gcda:Skip
+profiling:/build:Cannot create directory
+profiling:/build/93rzrplx201b09v308sw5r0hwp0q6g6l-source/build/src/cb/CMakeFiles/cb.dir/src/messages.cpp.gcda:Skip
+profiling:/build:Cannot create directory
+profiling:/build/93rzrplx201b09v308sw5r0hwp0q6g6l-source/build/src/cb/CMakeFiles/cb.dir/src/themes.cpp.gcda:Skip
+profiling:/build:Cannot create directory
+profiling:/build/93rzrplx201b09v308sw5r0hwp0q6g6l-source/build/src/cb/CMakeFiles/cb.dir/src/x11wl.cpp.gcda:Skip
+```
+
+However, those libraries are physically present:
+```console
+dr-xr-xr-x     - root  1 янв  1970  .
+dr-xr-xr-x     - root  1 янв  1970  ├── bin
+.r-xr-xr-x  1,0M root  1 янв  1970  │  └── cb
+dr-xr-xr-x     - root  1 янв  1970  ├── lib
+.r-xr-xr-x  690k root  1 янв  1970  │  ├── libcbwayland.so
+.r-xr-xr-x  455k root  1 янв  1970  │  └── libcbx11.so
+dr-xr-xr-x     - root  1 янв  1970  └── share
+dr-xr-xr-x     - root  1 янв  1970     └── man
+dr-xr-xr-x     - root  1 янв  1970        └── man1
+.r--r--r--  1,3k root  1 янв  1970           └── cb.1.gz
+```
+
+I also tried to modify `LD_LIBRARY_PATH` to point to the lib directory, that didn't help either.
+
+### Steps To Reproduce
+1. Try to do literally anything with `cb`, like copy and paste something.
+
+### Notify maintainers
+
+Notifying @dit7ya as they are a maintainer.
+
+### Metadata
+
+clipboard-jh version: 0.6.0, [commit](https://github.com/NixOS/nixpkgs/commit/eb374d7bae42d185422d7f4bbcd4ed0a5f048e10).
+
+Xorg, KDE Plasma
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.108, NixOS, 23.05 (Stoat), 23.05pre478022.d6b863fd9b7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"home-manager, nixos, nixos-stable-22.11, nixos-unstable"`
+ - channels(heinwol): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229659
