@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] oculante: fix wayland
-Date: Wed, 03 May 2023 01:53:56 +0000
-Message-ID: <229532.rc1183182386@nixpkgs.nixlore.dev>
-In-Reply-To: <229532.rc1183109583@nixpkgs.nixlore.dev>
-References: <229532@nixpkgs.nixlore.dev> <229532.rc1183109583@nixpkgs.nixlore.dev>
+Date: Wed, 03 May 2023 01:54:06 +0000
+Message-ID: <229532.rc1183182453@nixpkgs.nixlore.dev>
+In-Reply-To: <229532.rc1183109548@nixpkgs.nixlore.dev>
+References: <229532@nixpkgs.nixlore.dev> <229532.rc1183109548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229532#discussion_r1183182386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229532#discussion_r1183182453
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,5 @@ Content-Transfer-Encoding: 8bit
 >      fontconfig
 > -  ] ++ lib.optionals stdenv.isLinux [
 > +   ] ++ lib.optionals stdenv.isLinux [
-> +    libGL
-> +    libX11
 
-hmmm... did you forget to push?
+this one too :)
