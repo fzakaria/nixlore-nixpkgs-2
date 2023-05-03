@@ -1,66 +1,40 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itch: 25.5.1 -> 25.6.2
-Date: Wed, 03 May 2023 14:09:31 +0000
-Message-ID: <229680.patch.5ef89e7f1233@nixpkgs.nixlore.dev>
-In-Reply-To: <229680@nixpkgs.nixlore.dev>
-References: <229680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.graphene-django: 3.0.1 -> 3.0.2
+Date: Wed, 03 May 2023 14:17:00 +0000
+Message-ID: <229681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229680/commits/5ef89e7f1233eca21b389cee6bff736626084ab1
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229681
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/itch/default.nix | 18 ++++--------------
- 1 file changed, 4 insertions(+), 14 deletions(-)
+https://github.com/graphql-python/graphene-django/releases/tag/v3.0.2
 
-diff --git a/pkgs/games/itch/default.nix b/pkgs/games/itch/default.nix
-index ca0a04a8492d..a075a789f9d2 100644
---- a/pkgs/games/itch/default.nix
-+++ b/pkgs/games/itch/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , stdenvNoCC
--, fetchpatch
- , fetchzip
- , fetchFromGitHub
- , butler
-@@ -12,23 +11,14 @@
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "itch";
--  version = "25.5.1";
-+  version = "25.6.2";
- 
-   src = fetchzip {
-     url = "https://broth.itch.ovh/${pname}/linux-amd64/${version}/itch.zip";
-     stripRoot = false;
--    sha256 = "sha256-ejfS+sqhacW2h8u96W4fout3V8xrBs0SrW5w/7X83m4=";
-+    sha256 = "sha256-F/vaYBHCygseiKNMJ+jBy31YDIFqYToAETGUl/pkHII=";
-   };
- 
--  patches = [
--    # Fixes crash while browsing the store.
--    (fetchpatch {
--      name = "itch.patch";
--      url = "https://aur.archlinux.org/cgit/aur.git/plain/itch.patch?h=itch-bin&id=0b181454567029141749f870880b10093216e133";
--      sha256 = "sha256-gmLL/BMondSflERm0z+DuGDP56JhDXiyxEwLUavTD8Q=";
--    })
--  ];
--
-   itch-setup = fetchzip {
-     url = "https://broth.itch.ovh/itch-setup/linux-amd64/1.26.0/itch-setup.zip";
-     stripRoot = false;
-@@ -39,8 +29,8 @@ stdenvNoCC.mkDerivation rec {
-     fetchFromGitHub {
-         owner = "itchio";
-         repo = pname;
--        rev = "v${version}";
--        hash = "sha256-DZBmf8fe0zw5uiQjNKXw8g/vU2hjNDa87z/7XuhyXog=";
-+        rev = "v25.6.1-canary"; # Use ${version} if possible
-+        hash = "sha256-iBp7K7AW97SOlRa8N8TW2LcVtmUi9JU00fYUuPwKORc=";
-         sparseCheckout = [ sparseCheckout ];
-       } + sparseCheckout;
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229681
+base-commit: 52cd7a36dec30f714285acf9e9c970bd41ddf56f
