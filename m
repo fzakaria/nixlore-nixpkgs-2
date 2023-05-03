@@ -1,15 +1,15 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert changes to meson for tomlplusplus
-Date: Wed, 03 May 2023 18:22:04 +0000
-Message-ID: <229671.c1533504845@nixpkgs.nixlore.dev>
-In-Reply-To: <229671@nixpkgs.nixlore.dev>
-References: <229671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.gcc: fix build
+Date: Wed, 03 May 2023 18:35:52 +0000
+Message-ID: <229635.merged.1683138952@nixpkgs.nixlore.dev>
+In-Reply-To: <229635@nixpkgs.nixlore.dev>
+References: <229635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229671#issuecomment-1533504845
-X-GitHub-Login: MaxHearnden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229635
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing, the revert-tomlplusplus branch branches off master and so it has some commits from master, I will redo this pr.
+Merged into master as 7f4280c53866a3febad623d669db7eb2adea876d.
