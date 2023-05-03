@@ -1,18 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireplumber: Failed to open media device at /dev/media0: No such file or directory
-Date: Wed, 03 May 2023 19:44:59 +0000
-Message-ID: <229727.c1533631638@nixpkgs.nixlore.dev>
-In-Reply-To: <229727@nixpkgs.nixlore.dev>
-References: <229727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: 15.1.1 -> 15.2.2
+Date: Wed, 03 May 2023 19:45:28 +0000
+Message-ID: <229717.r1411686101@nixpkgs.nixlore.dev>
+In-Reply-To: <229717@nixpkgs.nixlore.dev>
+References: <229717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229727#issuecomment-1533631638
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229717#pullrequestreview-1411686101
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These:
+Approved.
 
-[  549.045647] usb 1-9: reset full-speed USB device number 3 using xhci_hcd
-[  549.310647] usb 1-9: reset full-speed USB device number 3 using xhci_hcd
+Reviewed-by: wegank <wegank@users.noreply.github.com>
