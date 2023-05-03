@@ -1,40 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aiomisc: 17.1.4 -> 17.2.2
-Date: Wed, 03 May 2023 16:21:01 +0000
-Message-ID: <229698.patch.4f506d389bb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiomisc: 17.1.4 -> 17.2.2
+Date: Wed, 03 May 2023 16:33:45 +0000
+Message-ID: <229698.c1533353224@nixpkgs.nixlore.dev>
 In-Reply-To: <229698@nixpkgs.nixlore.dev>
 References: <229698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229698/commits/4f506d389bb9b0b53aa51275837c16fe7b8a777e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229698#issuecomment-1533353224
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aiokitchen/aiomisc/blob/master/CHANGELOG.md
----
- pkgs/development/python-modules/aiomisc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 229698` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
-index bf773f729587..a2681312b62a 100644
---- a/pkgs/development/python-modules/aiomisc/default.nix
-+++ b/pkgs/development/python-modules/aiomisc/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiomisc";
--  version = "17.1.4";
-+  version = "17.2.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vXEN7aotz7h0N9bE3fJgEoonzEZicAeOLg5rsz4LoyA=";
-+    hash = "sha256-e8E2FOsHvTzjnUnF6jNX0skl7szRuC3ByMPfsqtcVno=";
-   };
- 
-   nativeBuildInputs = [
+  29 packages built:
+
+- home-assistant-component-tests.bmw_connected_drive
+- python310Packages.aio-pika
+- python310Packages.aio-pika.dist
+- python310Packages.aiofile
+- python310Packages.aiofile.dist
+- python310Packages.aiomisc
+- python310Packages.aiomisc-pytest
+- python310Packages.aiomisc-pytest.dist
+- python310Packages.aiomisc.dist
+- python310Packages.aiormq
+- python310Packages.aiormq.dist
+- python310Packages.bimmer-connected
+- python310Packages.bimmer-connected.dist
+- python310Packages.caio
+- python310Packages.caio.dist
+- python311Packages.aio-pika
+- python311Packages.aio-pika.dist
+- python311Packages.aiofile
+- python311Packages.aiofile.dist
+- python311Packages.aiomisc
+- python311Packages.aiomisc-pytest
+- python311Packages.aiomisc-pytest.dist
+- python311Packages.aiomisc.dist
+- python311Packages.aiormq
+- python311Packages.aiormq.dist
+- python311Packages.bimmer-connected
+- python311Packages.bimmer-connected.dist
+- python311Packages.caio
+- python311Packages.caio.dist
