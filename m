@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xquartz, xorg.xorgserver: Fix broken xquartz package
-Date: Wed, 03 May 2023 11:07:25 +0000
-Message-ID: <228272.merged.1683112045@nixpkgs.nixlore.dev>
-In-Reply-To: <228272@nixpkgs.nixlore.dev>
-References: <228272@nixpkgs.nixlore.dev>
+Subject: Re: Audiotube 23.04 broken
+Date: Wed, 03 May 2023 13:18:05 +0000
+Message-ID: <228179.c1533017188@nixpkgs.nixlore.dev>
+In-Reply-To: <228179@nixpkgs.nixlore.dev>
+References: <228179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228272
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228179#issuecomment-1533017188
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 660a9c0af27a11ca7f103b245895ba9c7d72d2db.
+This is a weird bug. I'm not sure if it has to do with the TLS version anymore. I tried using ytmusicapi from python CLI, it worked. I tried to copy the code where they do C++ <-> Python FFI and call into YTMusic, it still worked.
