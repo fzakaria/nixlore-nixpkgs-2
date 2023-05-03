@@ -1,41 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.requests: 2.28.2 -> 2.29.0
-Date: Wed, 03 May 2023 22:59:16 +0000
-Message-ID: <229765.patch.9edd42ed406f@nixpkgs.nixlore.dev>
-In-Reply-To: <229765@nixpkgs.nixlore.dev>
-References: <229765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytz: 2023.2 -> 2023.3
+Date: Wed, 03 May 2023 22:59:43 +0000
+Message-ID: <229764.closed.1683154783@nixpkgs.nixlore.dev>
+In-Reply-To: <229764@nixpkgs.nixlore.dev>
+References: <229764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229765/commits/9edd42ed406fa8c4dcc7806c2b93604b438e5cb1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229764
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/psf/requests/blob/v2.29.0/HISTORY.md
----
- pkgs/development/python-modules/requests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
-index dfa4b16c8e98..23506a63f1ae 100644
---- a/pkgs/development/python-modules/requests/default.nix
-+++ b/pkgs/development/python-modules/requests/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "requests";
--  version = "2.28.2";
-+  version = "2.29.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mLGyeC48bEkEk4uEwOuTJyEGnf25E0MTvv98g8LfJL8=";
-+    hash = "sha256-8uNKdfR0kBm7Dj7/tmaDYw5P/q91gZ+1G+vvG/Wu8Fk=";
-   };
- 
-   propagatedBuildInputs = [
+Closed without merging.
