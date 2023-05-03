@@ -1,58 +1,40 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "jbgosselin" <jbgosselin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pantheon.elementary-mail: 7.0.1 -> 7.1.0
-Date: Wed, 03 May 2023 02:13:44 +0000
-Message-ID: <229575.patch.82028e1302d9@nixpkgs.nixlore.dev>
-In-Reply-To: <229575@nixpkgs.nixlore.dev>
-References: <229575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gimme-aws-creds: 2.5.0 -> 2.6.0
+Date: Wed, 03 May 2023 02:32:52 +0000
+Message-ID: <229576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229575/commits/82028e1302d913a0066dea00717de3dc9c5b2141
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229576
+X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/mail/releases/tag/7.1.0
----
- .../pantheon/apps/elementary-mail/default.nix      | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-index a9a98ad8e6f5..40eec233f662 100644
---- a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , nix-update-script
- , pkg-config
- , meson
-@@ -22,24 +21,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-mail";
--  version = "7.0.1";
-+  version = "7.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "mail";
-     rev = version;
--    sha256 = "sha256-IY+ml/ftLSk0A3Emi0ZL2wxIDIngNU6QKbHErRAaaMA=";
-+    sha256 = "sha256-dvDlvn8KvFmiP/NClRtHNEs5gPTUjlzgTYmgIaCfoLw=";
-   };
- 
--  patches = [
--    # MessageListItem: avoid crashing on empty Mime
--    # https://github.com/elementary/mail/pull/828
--    (fetchpatch {
--      url = "https://github.com/elementary/mail/commit/7cb412dee4cc8c0bfab55057c47d5ecce6918788.patch";
--      sha256 = "sha256-7rYvgFeVmV/rVYzC/xt/lioRlveM0d8ORqZdMYkm/d4=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     libxml2
-     meson
+- Update gimme-aws-creds from 2.5.0 to 2.6.0
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229576
+base-commit: c1a1e9fa3d70c347da5bc6f09b56d4b8345215a2
