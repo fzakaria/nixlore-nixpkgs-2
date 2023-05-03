@@ -1,19 +1,19 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv.emulateApp is bringing very old revisions of android images
-Date: Wed, 03 May 2023 12:54:49 +0000
-Message-ID: <226133.c1532981425@nixpkgs.nixlore.dev>
-In-Reply-To: <226133@nixpkgs.nixlore.dev>
-References: <226133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qc: init at 0.0.4
+Date: Wed, 03 May 2023 13:08:53 +0000
+Message-ID: <226157.c1533004101@nixpkgs.nixlore.dev>
+In-Reply-To: <226157@nixpkgs.nixlore.dev>
+References: <226157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226133#issuecomment-1532981425
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226157#issuecomment-1533004101
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hadilq I'm not sure why you say "it doesn't seem to be related to the revisions we have in the `androidenv` directory". I see [this line in `androidenv/repo.json`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/mobile/androidenv/repo.json#L15170) which is specifying revision 2 for API level 26.
+> Squash manually all the commits to one： `qc: init at 0.0.4‘， add totoroot as maintainer/improve ldflags don't need a separate commit
 
-But on the [official website](https://developer.android.com/tools/releases/platforms#8.0) I *also* see revision 2 listed for API level 26 (in connection with Android 8.0). 
+I understand all that, @wineee. But at the intial state of the PR I wasn't registered as maintainer on nixpkgs, so I merged master into my PR branch later on. Should I squash the master-merge too? I don't really know how to leave out something in a squash. Maybe it's better I create a new PR? I can cherry-pick commits into a new branch...
 
-@camoles I'm not at all familiar with android development, so maybe I'm missing something here. But what is revision 16? Is it possible that's referring to something else?
+And so out of curiosity, why just don't use the GitHub feature to squash pull requests (instead of merging them) and give it the name `qc: init at 0.0.4`? Wouldn't that solve all issues?
