@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.dask: 2023.2.1 -> 2023.4.1
-Date: Wed, 03 May 2023 10:09:29 +0000
-Message-ID: <229254.c1532768372@nixpkgs.nixlore.dev>
-In-Reply-To: <229254@nixpkgs.nixlore.dev>
-References: <229254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antora: repackage using buildNpmPackage
+Date: Wed, 03 May 2023 10:13:33 +0000
+Message-ID: <229512.rc1183494550@nixpkgs.nixlore.dev>
+In-Reply-To: <229512.rc1183438672@nixpkgs.nixlore.dev>
+References: <229512@nixpkgs.nixlore.dev> <229512.rc1183438672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229254#issuecomment-1532768372
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229512#discussion_r1183494550
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes for failures:
+> diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
+> @@ -23,6 +23,8 @@ final: prev: {
+>      '';
+>    };
+>  
+> +  "@antora/cli" = pkgs.antora;
 
-- https://github.com/NixOS/nixpkgs/pull/229622
-- https://github.com/NixOS/nixpkgs/pull/229426
-- https://github.com/NixOS/nixpkgs/pull/229716
+I've got a local branch which just copied the aliases file as most other package sets did. It does mean that you can only alias within the package set though and not to an outer `pkgs`. I'll push it and open a PR so you can see it
