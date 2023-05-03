@@ -1,42 +1,62 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Support `--` in `cc-wrapper`
-Date: Wed, 03 May 2023 21:47:45 +0000
-Message-ID: <229754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cc-wrapper: support `--`
+Date: Wed, 03 May 2023 21:47:46 +0000
+Message-ID: <229754.patch.53b268ad4a51@nixpkgs.nixlore.dev>
+In-Reply-To: <229754@nixpkgs.nixlore.dev>
+References: <229754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229754/commits/53b268ad4a513decaad91d69483ac48319ed54cb
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #228136.
-
-cc @expipiplus1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #228136.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229754
-base-commit: 094aeff17c046b38c54a327c73dbaaa23c9a078d
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index e8eb579e15ad..5350fc3cc9ae 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -33,6 +33,7 @@ cInclude=1
+ expandResponseParams "$@"
+ linkType=$(checkLinkType "${params[@]}")
+ 
++declare -ag positionalArgs=()
+ declare -i n=0
+ nParams=${#params[@]}
+ while (( "$n" < "$nParams" )); do
+@@ -54,6 +55,17 @@ while (( "$n" < "$nParams" )); do
+                 c++*) isCxx=1 ;;
+             esac
+             ;;
++        --) # Everything else is positional args!
++            # See: https://github.com/llvm/llvm-project/commit/ed1d07282cc9d8e4c25d585e03e5c8a1b6f63a74
++
++            # Any positional arg (i.e. any argument after `--`) will be
++            # interpreted as a "non flag" arg:
++            if [[ -v "params[$n]" ]]; then nonFlagArgs=1; fi
++
++            positionalArgs=("${params[@]:$n}")
++            params=("${params[@]:0:$((n - 1))}")
++            break;
++            ;;
+         -?*) ;;
+         *) nonFlagArgs=1 ;; # Includes a solitary dash (`-`) which signifies standard input; it is not a flag
+     esac
+@@ -207,6 +219,12 @@ if [ "$cc1" = 1 ]; then
+   extraBefore=()
+ fi
+ 
++# Finally, if we got any positional args, append them to `extraAfter`
++# now:
++if [[ "${#positionalArgs[@]}" -gt 0 ]]; then
++    extraAfter+=(-- "${positionalArgs[@]}")
++fi
++
+ # Optionally print debug info.
+ if (( "${NIX_DEBUG:-0}" >= 1 )); then
+     # Old bash workaround, see ld-wrapper for explanation.
