@@ -1,25 +1,19 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oculante: fix wayland
-Date: Wed, 03 May 2023 03:51:54 +0000
-Message-ID: <229532.rc1183216386@nixpkgs.nixlore.dev>
-In-Reply-To: <229532.rc1183109583@nixpkgs.nixlore.dev>
-References: <229532@nixpkgs.nixlore.dev> <229532.rc1183109583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dracula-icon-theme: init at unstable-2021-07-21
+Date: Wed, 03 May 2023 03:55:02 +0000
+Message-ID: <229365.c1532427239@nixpkgs.nixlore.dev>
+In-Reply-To: <229365@nixpkgs.nixlore.dev>
+References: <229365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229532#discussion_r1183216386
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229365#issuecomment-1532427239
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/oculante/default.nix b/pkgs/applications/graphics/oculante/default.nix
-> @@ -44,19 +46,23 @@ rustPlatform.buildRustPackage rec {
->    buildInputs = [
->      openssl
->      fontconfig
-> -  ] ++ lib.optionals stdenv.isLinux [
-> +   ] ++ lib.optionals stdenv.isLinux [
-> +    libGL
-> +    libX11
+Result of `nixpkgs-review pr 229365` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm scared to even say, maybe this time?
+  1 package built:
+
+- dracula-icon-theme
