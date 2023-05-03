@@ -1,20 +1,15 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citra: nightly 1873 -> 1907, canary 2440 -> 2484
-Date: Wed, 03 May 2023 07:27:15 +0000
-Message-ID: <225744.c1532570712@nixpkgs.nixlore.dev>
-In-Reply-To: <225744@nixpkgs.nixlore.dev>
-References: <225744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/keter: 2.0 -> 2.1
+Date: Wed, 03 May 2023 09:50:15 +0000
+Message-ID: <225877.c1532742477@nixpkgs.nixlore.dev>
+In-Reply-To: <225877@nixpkgs.nixlore.dev>
+References: <225877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225744#issuecomment-1532570712
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225877#issuecomment-1532742477
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225744` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- citra-canary
-- citra-nightly
+dear fren @ckiee , if you have time please consider reviewing this once more.
