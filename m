@@ -1,45 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "j-baker" <j-baker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] muffet: 2.7.0 -> 2.8.0
-Date: Wed, 03 May 2023 14:35:28 +0000
-Message-ID: <229686.patch.db8e2ab5e6be@nixpkgs.nixlore.dev>
-In-Reply-To: <229686@nixpkgs.nixlore.dev>
-References: <229686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enable webrtc on darwin for gstreamer
+Date: Wed, 03 May 2023 14:39:36 +0000
+Message-ID: <229687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229686/commits/db8e2ab5e6be9cb7c57110c221c326b22d6d2537
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229687
+X-GitHub-Login: j-baker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/raviqqe/muffet/compare/v2.7.0...v2.8.0
+###### Description of changes
 
-Changelog: https://github.com/raviqqe/muffet/releases/tag/v2.8.0
+webrtc was disabled 4 years ago due to lack of libnice support on darwin. libnice now works on darwin, so no need to gate webrtc support to Linux only. With this change, plugins like `webrtcbin` will be present.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/networking/muffet/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/muffet/default.nix b/pkgs/tools/networking/muffet/default.nix
-index 71c32ae7ad7d..f209336aea41 100644
---- a/pkgs/tools/networking/muffet/default.nix
-+++ b/pkgs/tools/networking/muffet/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "muffet";
--  version = "2.7.0";
-+  version = "2.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "raviqqe";
-     repo = "muffet";
-     rev = "v${version}";
--    hash = "sha256-Kk0HRs4mzpEI9URFIegAVWejBZLGWW08vdsjw9ZHLxU=";
-+    hash = "sha256-8+aOxrmLc0iM6uQ35Qtn+a8bzNS1zg1AM25hDylvAEQ=";
-   };
- 
--  vendorHash = "sha256-auTDSL3J+LuW6M5LRAWJCvL1xAiyqluPt6EQpFztYpA=";
-+  vendorHash = "sha256-BmaljudKwALbx8ECVOpXlEi+/3pOt6osRqHvn9Ek/MI=";
- 
-   meta = with lib; {
-     description = "A website link checker which scrapes and inspects all pages in a website recursively";
+GitHub: https://github.com/NixOS/nixpkgs/pull/229687
+base-commit: 756f32ecc2c1f1c4cf60462a8898a577f83fa37a
