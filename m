@@ -1,40 +1,86 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Even more more vulkan updates
-Date: Wed, 03 May 2023 21:21:38 +0000
-Message-ID: <229749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vulkan-validation-layers: fix hash, update spirv-headers to fix build
+Date: Wed, 03 May 2023 21:21:39 +0000
+Message-ID: <229749.patch.0cb697b2df39@nixpkgs.nixlore.dev>
+In-Reply-To: <229749@nixpkgs.nixlore.dev>
+References: <229749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229749/commits/0cb697b2df391b5cf48c7ce757033b8a3e2f0414
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes build for vulkan-validation-layers and vulkan-tools-lunarg, with some crimes.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229749
-base-commit: e9465b7bf0402b9a83fdbc8eaec68407f7d52dbc
+ .../vulkan-validation-layers/default.nix      | 25 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
+index 9927a3a4baed..5a408913da4f 100644
+--- a/pkgs/development/tools/vulkan-validation-layers/default.nix
++++ b/pkgs/development/tools/vulkan-validation-layers/default.nix
+@@ -13,13 +13,30 @@
+ , libXdmcp
+ , libXrandr
+ , spirv-headers
+-, spirv-tools
+ , vulkan-headers
+ , wayland
+ }:
+ 
+ let
+   robin-hood-hashing = callPackage ./robin-hood-hashing.nix {};
++
++  # Current VVL version requires a newer spirv-headers than the latest release tag.
++  # This should hopefully not be too common and the override should be removed after
++  # the next SPIRV headers release.
++  # FIXME: if this ever becomes common, figure out a way to pull revisions directly
++  # from upstream known-good.json
++  spirv-headers' = spirv-headers.overrideAttrs(_: {
++    version = "unstable-2023-04-27";
++
++    src = fetchFromGitHub {
++      owner = "KhronosGroup";
++      repo = "SPIRV-Headers";
++      rev = "7f1d2f4158704337aff1f739c8e494afc5716e7e";
++      hash = "sha256-DHOYIZQqP5uWDYdb+vePpMBaQDOCB5Pcg8wPBMF8itk=";
++    };
++
++    postPatch = "";
++  });
+ in
+ stdenv.mkDerivation rec {
+   pname = "vulkan-validation-layers";
+@@ -34,7 +51,7 @@ stdenv.mkDerivation rec {
+     owner = "KhronosGroup";
+     repo = "Vulkan-ValidationLayers";
+     rev = "v${version}";
+-    hash = "sha256-viVceH8qFz6Cl/RlMMWZnMIdzULELlnIvtPZ87ySs2M=";
++    hash = "sha256-+Vjy3hzzpC+bFNSEHLsfUaaHMSrMv2G+B8lGjui0fJs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -50,14 +67,13 @@ stdenv.mkDerivation rec {
+     libXrandr
+     libffi
+     libxcb
+-    spirv-tools
+     vulkan-headers
+     wayland
+   ];
+ 
+   cmakeFlags = [
+     "-DGLSLANG_INSTALL_DIR=${glslang}"
+-    "-DSPIRV_HEADERS_INSTALL_DIR=${spirv-headers}"
++    "-DSPIRV_HEADERS_INSTALL_DIR=${spirv-headers'}"
+     "-DROBIN_HOOD_HASHING_INSTALL_DIR=${robin-hood-hashing}"
+     "-DBUILD_LAYER_SUPPORT_FILES=ON"
+     "-DPKG_CONFIG_EXECUTABLE=${pkg-config}/bin/pkg-config"
+@@ -84,6 +100,5 @@ stdenv.mkDerivation rec {
+     platforms   = platforms.linux;
+     license     = licenses.asl20;
+     maintainers = [ maintainers.ralith ];
+-    broken = (lib.all (pkg: pkg.version != version) [vulkan-headers glslang spirv-tools spirv-headers]);
+   };
+ }
