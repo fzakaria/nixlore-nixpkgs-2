@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bosh-cli: 7.2.2 -> 7.2.3
-Date: Thu, 04 May 2023 18:02:06 +0000
-Message-ID: <229940.closed.1683223326@nixpkgs.nixlore.dev>
-In-Reply-To: <229940@nixpkgs.nixlore.dev>
-References: <229940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update tilpner
+Date: Thu, 04 May 2023 18:04:44 +0000
+Message-ID: <229912.c1535195257@nixpkgs.nixlore.dev>
+In-Reply-To: <229912@nixpkgs.nixlore.dev>
+References: <229912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229940
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229912#issuecomment-1535195257
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@wegank Thank you! :)
