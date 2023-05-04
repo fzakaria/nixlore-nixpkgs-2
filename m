@@ -1,28 +1,77 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "angaz" <angaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildDartApplication: init
-Date: Thu, 04 May 2023 22:06:07 +0000
-Message-ID: <229770.rc1185559477@nixpkgs.nixlore.dev>
-In-Reply-To: <229770.r1413983049@nixpkgs.nixlore.dev>
-References: <229770@nixpkgs.nixlore.dev> <229770.r1413983049@nixpkgs.nixlore.dev>
+Subject: Build failure: fish completion generator aarch64 cross-compile
+Date: Thu, 04 May 2023 22:07:03 +0000
+Message-ID: <230000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229770#discussion_r1185559477
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230000
+X-GitHub-Login: angaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dart/build-dart-package/default.nix b/pkgs/build-support/dart/build-dart-package/default.nix
-> @@ -0,0 +1,61 @@
-> +{ lib, stdenv, fetchDartDeps, writeText, dartHooks, dart, nodejs }:
-> +
-> +{ pubGetScript ? "dart pub get"
-> +
-> +  # Output type to produce. Can be any kind supported by dart
-> +  # https://dart.dev/tools/dart-compile#types-of-output
-> +  # If using jit, you might want to pass some arguments to `dartJitFlags`
-> +, dartOutputType ? "exe"
+### Steps To Reproduce
 
-I have very limited knowledge about dart (all of it comes from building `dart-sass-embedded` from source), but now that this is supporting AOT builds, should it be the default?
+Steps to reproduce the behavior:
+Trying to build an SD card image for a Raspberry Pi 3 B+.
 
-The standalone exe build will embed a copy of dart, which seems a bit redundant in the context of a package manager like Nix.
+Example flake part:
+```
+      test = let
+        system = "aarch64-linux";
+        nixpkgs = nixpkgsUnstable;
+        stateVersion = "23.05";
+      in
+      nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = {
+          inherit system;
+          inherit nixpkgs;
+          inherit stateVersion;
+        };
+
+        modules = [
+          ({ pkgs, stateVersion, system, modulesPath, ... }: {
+            imports = [
+              ("${modulesPath}/installer/sd-card/sd-image-aarch64.nix")
+              ./users.nix
+            ];
+            config = {
+              environment.systemPackages = with pkgs; [
+                curl
+                htop
+              ];
+              nix = {
+                extraOptions = "experimental-features = nix-command flakes";
+              };
+              nixpkgs = {
+                buildPlatform.system = "x86_64-linux";
+                hostPlatform.system = system;
+                config.allowUnfree = true;
+              };
+              system = {
+                stateVersion = stateVersion;
+              };
+              hardware = {
+                enableRedistributableFirmware = true;
+              };
+              boot.kernelModules = [ "bcm2835-v4l2" ];
+              networking = {
+                hostName = "test";
+                wireless.enable = true;
+              };
+            };
+          })
+        ];
+```
+`nixpkgsUnstable` is `github:nixos/nixpkgs/1a411f23ba299db155a5b45d5e145b85a7aafc42`
+
+### Build log
+```
+$ nix log /nix/store/x5prjrknzd8zq2vp6yqijda7f703hny2-btrfs-progs-aarch64-unknown-linux-gnu-6.2.2_fish-completions.drv
+/nix/store/wvirkzlj5p3bk75rxgayknl29kfz87qm-python3-aarch64-unknown-linux-gnu-3.10.11/bin/python3.10: line 1: ^?ELF^B^A^A^B<B7>^A<80>: not found
+/nix/store/wvirkzlj5p3bk75rxgayknl29kfz87qm-python3-aarch64-unknown-linux-gnu-3.10.11/bin/python3.10: line 2: syntax error: unexpected "("
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/230000
