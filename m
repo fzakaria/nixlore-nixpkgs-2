@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Cimg lockstep
-Date: Thu, 04 May 2023 00:14:03 +0000
-Message-ID: <228986.merged.1683159243@nixpkgs.nixlore.dev>
-In-Reply-To: <228986@nixpkgs.nixlore.dev>
-References: <228986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.beautifulsoup4: 4.11.2 -> 4.12.2
+Date: Thu, 04 May 2023 00:30:35 +0000
+Message-ID: <229012.c1533913247@nixpkgs.nixlore.dev>
+In-Reply-To: <229012@nixpkgs.nixlore.dev>
+References: <229012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228986
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229012#issuecomment-1533913247
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a227d4f883aa6b39b1772041494f38a9a427595.
+Successfully built (`python310Packages`, `python311Packages`) (`nbconvert`, `html-sanitizer`, `subliminal`, `mechanicalsoup`, `markdownify`) on macos 10.15 & nixos x86_64, cherry-picked to master for testing.
