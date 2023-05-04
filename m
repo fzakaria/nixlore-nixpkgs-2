@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nodePackages: add aliases
-Date: Thu, 04 May 2023 12:48:49 +0000
-Message-ID: <229639.rc1184967823@nixpkgs.nixlore.dev>
-In-Reply-To: <229639.patch.45fd7a61df2d@nixpkgs.nixlore.dev>
-References: <229639@nixpkgs.nixlore.dev> <229639.patch.45fd7a61df2d@nixpkgs.nixlore.dev>
+Date: Thu, 04 May 2023 12:51:13 +0000
+Message-ID: <229639.rc1184970447@nixpkgs.nixlore.dev>
+In-Reply-To: <229639.rc1184967823@nixpkgs.nixlore.dev>
+References: <229639@nixpkgs.nixlore.dev> <229639.rc1184967823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229639#discussion_r1184967823
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229639#discussion_r1184970447
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +mapAliases ({
 > +  "@githubnext/github-copilot-cli" = throw "'nodePackages.@githubnext/github-copilot-cli' has been promoted to a top-level 'github-copilot-cli' attribute"; # Added 2023-05-02
 
-Can we add none throw aliases here, too?
+What do you mean?
