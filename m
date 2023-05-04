@@ -1,15 +1,15 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] throttled: fix after recent update
-Date: Mon, 01 May 2023 16:06:13 +0000
-Message-ID: <213317.c1529898105@nixpkgs.nixlore.dev>
-In-Reply-To: <213317@nixpkgs.nixlore.dev>
-References: <213317@nixpkgs.nixlore.dev>
+Subject: Re: `mbuffer`: cross-compiled libgcc_s.so.1 must be built with glibc headers for pthread_cleanup_push() to work
+Date: Thu, 04 May 2023 05:47:11 +0000
+Message-ID: <213453.c1534125716@nixpkgs.nixlore.dev>
+In-Reply-To: <213453@nixpkgs.nixlore.dev>
+References: <213453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213317#issuecomment-1529898105
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213453#issuecomment-1534125716
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works fine for me, but it could be that whatever throttled needs I have already loaded.
+We don't do the copying to glibc anymore, but this error still occurs as described on current nixpkgs master.
