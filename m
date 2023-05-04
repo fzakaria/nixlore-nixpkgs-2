@@ -1,36 +1,58 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.botocore: 1.29.79 -> 1.29.111
-Date: Thu, 04 May 2023 09:08:33 +0000
-Message-ID: <229854.patch.0a05cf56e026@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] chia: 1.7.0 -> 1.8.1
+Date: Thu, 04 May 2023 09:08:34 +0000
+Message-ID: <229854.patch.486d169958fe@nixpkgs.nixlore.dev>
 In-Reply-To: <229854@nixpkgs.nixlore.dev>
 References: <229854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229854/commits/0a05cf56e0263915d55307889a63d31c73a161b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229854/commits/486d169958fe0ee8bbf9ddac963f7e7a8086be14
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/botocore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/chia/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index f6d62659cdda..e58d8ed7d680 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
+index a07a0ea1e281..b8d956965d1e 100644
+--- a/pkgs/applications/blockchains/chia/default.nix
++++ b/pkgs/applications/blockchains/chia/default.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "botocore";
--  version = "1.29.79"; # N.B: if you change this, change boto3 and awscli to a matching version
-+  version = "1.29.111"; # N.B: if you change this, change boto3 and awscli to a matching version
+ let chia = python3Packages.buildPythonApplication rec {
+   pname = "chia";
+-  version = "1.7.0";
++  version = "1.8.1";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-x97UQGK+07kolEz7CeFXjtP+0OTJjeTyM/PCBWqNSR4=";
-+    hash = "sha256-w6UdgM6sCUWWn5SJRlHEcoUlx88t99eDgGPDUW9e6eM=";
+   src = fetchFromGitHub {
+     owner = "Chia-Network";
+     repo = "chia-blockchain";
+     rev = version;
+     fetchSubmodules = true;
+-    hash = "sha256-hsh2HHpm103JfUTPwk+8zIkhVrglIP8xMovFIibn8+g=";
++    hash = "sha256-3Ykhew8fZRL/HiDZkytECkGhWMuRQHTywwAsTUhK/9s=";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
+@@ -34,7 +34,9 @@ let chia = python3Packages.buildPythonApplication rec {
+     aiofiles
+     aiohttp
+     aiosqlite
++    anyio
+     bitstring
++    boto3
+     blspy
+     chiapos
+     chiavdf
+@@ -64,7 +66,7 @@ let chia = python3Packages.buildPythonApplication rec {
+     zstd
+   ];
+ 
+-  nativeCheckInputs = with python3Packages; [
++  checkInputs = with python3Packages; [
+     pytestCheckHook
+   ];
+ 
