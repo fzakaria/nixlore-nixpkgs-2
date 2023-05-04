@@ -1,38 +1,39 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pyvista: 0.38.5 -> 0.38.6
-Date: Thu, 04 May 2023 06:48:14 +0000
-Message-ID: <229828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pyvista: 0.38.5 -> 0.38.6
+Date: Thu, 04 May 2023 06:48:15 +0000
+Message-ID: <229828.patch.fa96c4dc96b5@nixpkgs.nixlore.dev>
+In-Reply-To: <229828@nixpkgs.nixlore.dev>
+References: <229828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229828/commits/fa96c4dc96b51831a6161b0df8c513613c00eebc
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229828
-base-commit: 35e6df34dcc39ce837a41c4da2258f38ae47468e
+ pkgs/development/python-modules/pyvista/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyvista/default.nix b/pkgs/development/python-modules/pyvista/default.nix
+index 6b2903d7ba20..291f42671654 100644
+--- a/pkgs/development/python-modules/pyvista/default.nix
++++ b/pkgs/development/python-modules/pyvista/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyvista";
+-  version = "0.38.5";
++  version = "0.38.6";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-2EH9S67xj3Z2wHWAvBt7alZPZj5/K5787cQnE53lzA0=";
++    hash = "sha256-CK9KdIpi46QI1KxWkzo/rQ+Vp+NZfhnFEeSjdFCwgzI=";
+   };
+ 
+   propagatedBuildInputs = [
