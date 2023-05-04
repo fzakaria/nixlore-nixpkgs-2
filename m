@@ -1,32 +1,38 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildDartApplication: init
-Date: Thu, 04 May 2023 08:56:38 +0000
-Message-ID: <229770.rc1184738025@nixpkgs.nixlore.dev>
-In-Reply-To: <229770.rc1184523515@nixpkgs.nixlore.dev>
-References: <229770@nixpkgs.nixlore.dev> <229770.rc1184523515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-musicfox: add nix-update-script to passthru
+Date: Thu, 04 May 2023 09:06:01 +0000
+Message-ID: <229853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229770#discussion_r1184738025
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229853
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/dart.section.md b/doc/languages-frameworks/dart.section.md
-> @@ -0,0 +1,58 @@
-> [...]
-> +  vendorHash = "sha256-Atm7zfnDambN/BmmUf4BG0yUz/y6xWzf0reDw3Ad41s=";
-> +}
-> +```
-> +
-> +## Flutter packages {#ssec-dart-flutter}
-> +
-> +The function `buildFlutterPackage` builds Flutter applications.
-> +
+###### Description of changes
 
-@gilice I would refer to the `pubspec.lock` documentation in `buildDartPackage` here, as the behavior is the same for regular Dart applications.
+###### Things done
 
-```suggestion
-The deps.json file must always provided when packaging in Nixpkgs. It will be generated and printed if the derivation is attempted to be built without one. Alternatively, `autoDepsList` may be set to `true` when outside of Nixpkgs, as it relies on import-from-derivation.
-A `pubspec.lock` file must be available. See the [Dart documentation](#ssec-dart-package) for more details.
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229853
+base-commit: 0854c54046671a3e981a0716a1a6597710575656
