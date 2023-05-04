@@ -1,61 +1,15 @@
-From: "Shlok Datye" <shlok@quant.is>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.streamly-archive: improve unbreak
-Date: Thu, 04 May 2023 07:08:40 +0000
-Message-ID: <229832.patch.28419a442d5e@nixpkgs.nixlore.dev>
-In-Reply-To: <229832@nixpkgs.nixlore.dev>
-References: <229832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.51.0 -> 0.52.0
+Date: Thu, 04 May 2023 07:08:51 +0000
+Message-ID: <229748.merged.1683184131@nixpkgs.nixlore.dev>
+In-Reply-To: <229748@nixpkgs.nixlore.dev>
+References: <229748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229832/commits/28419a442d5ea6f112eb2e530dac6bafbff0d1b7
-X-GitHub-Login: shlok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229748
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix         |  8 ++++++++
- .../haskell-modules/configuration-nix.nix            | 12 ++----------
- 2 files changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e8f9742fb3a5..d9b57dca4846 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -409,6 +409,14 @@ self: super: {
-   # 2022-02-14: Strict upper bound: https://github.com/psibi/streamly-bytestring/issues/30
-   streamly-bytestring = dontCheck (doJailbreak super.streamly-bytestring);
- 
-+  # The package requires streamly == 0.9.*.
-+  # (We can remove this once the assert starts failing.)
-+  streamly-archive = super.streamly-archive.override {
-+    streamly =
-+      assert (builtins.compareVersions pkgs.haskellPackages.streamly.version "0.9.0" < 0);
-+        pkgs.haskellPackages.streamly_0_9_0;
-+  };
-+
-   # The package requires streamly == 0.9.*.
-   # (We can remove this once the assert starts failing.)
-   streamly-lmdb = super.streamly-lmdb.override {
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 4cf519d3f5ff..ebb5bd072e89 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -903,16 +903,8 @@ self: super: builtins.intersectAttrs super {
-     })
-     (self.generateOptparseApplicativeCompletions [ "pnbackup" ] super.pinboard-notes-backup);
- 
--  streamly-archive = super.streamly-archive.override {
--    # The package requires streamly == 0.9.*.
--    # (We can remove this once the assert starts failing.)
--    streamly =
--      assert (builtins.compareVersions pkgs.haskellPackages.streamly.version "0.9.0" < 0);
--        pkgs.haskellPackages.streamly_0_9_0;
--
--    # Pass the correct libarchive into the package.
--    archive = pkgs.libarchive;
--  };
-+  # Pass the correct libarchive into the package.
-+  streamly-archive = super.streamly-archive.override { archive = pkgs.libarchive; };
- 
-   # Pass the correct lmdb into the package.
-   streamly-lmdb = super.streamly-lmdb.override { lmdb = pkgs.lmdb; };
+Merged into master as 0108fb1cef0ddbabf341336c55fca6a00222ca28.
