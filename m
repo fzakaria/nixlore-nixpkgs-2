@@ -1,17 +1,28 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offzip: init at 0.4.1
-Date: Thu, 04 May 2023 13:58:44 +0000
-Message-ID: <229819.r1413171609@nixpkgs.nixlore.dev>
-In-Reply-To: <229819@nixpkgs.nixlore.dev>
-References: <229819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add Gaupol application
+Date: Thu, 04 May 2023 13:59:04 +0000
+Message-ID: <229802.rc1185063284@nixpkgs.nixlore.dev>
+In-Reply-To: <229802.patch.ffb6b6078e80@nixpkgs.nixlore.dev>
+References: <229802@nixpkgs.nixlore.dev> <229802.patch.ffb6b6078e80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229819#pullrequestreview-1413171609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229802#discussion_r1185063284
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/video/gaupol/default.nix b/pkgs/applications/video/gaupol/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +, cairo
+> +, glibcLocales
+> +, wrapGAppsHook
+> +}:
+> +
+> +let
+> +  python = python39;
+> +
 
-Besides lgtm
+```suggestion
+```
