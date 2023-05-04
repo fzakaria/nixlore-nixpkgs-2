@@ -1,31 +1,25 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages: add aliases
-Date: Thu, 04 May 2023 13:07:57 +0000
-Message-ID: <229639.rc1184990357@nixpkgs.nixlore.dev>
-In-Reply-To: <229639.rc1184967823@nixpkgs.nixlore.dev>
-References: <229639@nixpkgs.nixlore.dev> <229639.rc1184967823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 1.1.0 -> 1.1.1
+Date: Thu, 04 May 2023 13:38:58 +0000
+Message-ID: <229618.c1534800065@nixpkgs.nixlore.dev>
+In-Reply-To: <229618@nixpkgs.nixlore.dev>
+References: <229618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229639#discussion_r1184990357
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229618#issuecomment-1534800065
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +      removeDistribute
-> +        (removeRecurseForDerivations
-> +          (checkInPkgs n alias)))
-> +      aliases;
-> +in
-> +
-> +mapAliases ({
-> +  "@githubnext/github-copilot-cli" = throw "'nodePackages.@githubnext/github-copilot-cli' has been promoted to a top-level 'github-copilot-cli' attribute"; # Added 2023-05-02
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-I think @SuperSandro2000 means non-throw aliases. Like python-aliases, you can only alias to other names within the set
-
-I can add a `pkgs` argument to the file, though, since this is somewhat a special case for aliasing, and allow aliasing outside of the set if we really want
-
-I'm mostly indifferent so how do you two feel about that?
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-229618-to-release-22.11 origin/release-22.11
+cd .worktree/backport-229618-to-release-22.11
+git checkout -b backport-229618-to-release-22.11
+ancref=$(git merge-base abc97d3572dec126eba9fec358eb2f359a944683 b82cc3973cbbbe3da26442cb46eb8a080281643a)
+git cherry-pick -x $ancref..b82cc3973cbbbe3da26442cb46eb8a080281643a
+```
