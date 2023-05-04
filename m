@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "overtoneblue" <overtoneblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.slackclient: 3.20.1 -> 3.21.3
-Date: Thu, 04 May 2023 07:33:16 +0000
-Message-ID: <229836.patch.70669f6eab81@nixpkgs.nixlore.dev>
-In-Reply-To: <229836@nixpkgs.nixlore.dev>
-References: <229836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mov-cli: unstable-2022-06-30 -> 1.3.8
+Date: Thu, 04 May 2023 07:33:44 +0000
+Message-ID: <229837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229836/commits/70669f6eab81fb5ce7db6b578f3d1a36b26f6d75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229837
+X-GitHub-Login: overtoneblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slackclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/slackclient/default.nix b/pkgs/development/python-modules/slackclient/default.nix
-index 22d1ce93f731..330ca7adf98a 100644
---- a/pkgs/development/python-modules/slackclient/default.nix
-+++ b/pkgs/development/python-modules/slackclient/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "slackclient";
--  version = "3.20.1";
-+  version = "3.21.3";
-   format =  "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "slackapi";
-     repo = "python-slack-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-etPNhGjLrXOwkM7m2Q1xGoGraBq/2tq58bWXqncHy+w=";
-+    hash = "sha256-begpT/DaDqOi8HZE10FCuIIv18KSU/i5G/Z5DXKUT7Y=";
-   };
- 
-   propagatedBuildInputs = [
+Update mov-cli version
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229837
+base-commit: af56b152ea691a5d1993dcdb52f70b45e5821475
