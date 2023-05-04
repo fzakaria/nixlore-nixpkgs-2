@@ -1,15 +1,15 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "daemonspudguy" <daemonspudguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam: fix some deps
-Date: Thu, 04 May 2023 00:00:45 +0000
-Message-ID: <226451.c1533896008@nixpkgs.nixlore.dev>
-In-Reply-To: <226451@nixpkgs.nixlore.dev>
-References: <226451@nixpkgs.nixlore.dev>
+Subject: Re: steamtinkerlaunch: Missing `xxd` dependency and write protections
+Date: Thu, 04 May 2023 03:43:49 +0000
+Message-ID: <226086.c1534054913@nixpkgs.nixlore.dev>
+In-Reply-To: <226086@nixpkgs.nixlore.dev>
+References: <226086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226451#issuecomment-1533896008
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226086#issuecomment-1534054913
+X-GitHub-Login: daemonspudguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh lol. Just retested with `programs.steam.package = pkgs.steam-small` with and without this PR, and yeah, SteamVR only works with the PR.
+But why is there a write protect error?
