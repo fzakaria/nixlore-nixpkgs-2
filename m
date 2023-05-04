@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interactsh: 1.1.2 -> 1.1.3
-Date: Thu, 04 May 2023 10:59:33 +0000
-Message-ID: <229762.merged.1683197973@nixpkgs.nixlore.dev>
-In-Reply-To: <229762@nixpkgs.nixlore.dev>
-References: <229762@nixpkgs.nixlore.dev>
+Subject: Re: rustc: not reproducible
+Date: Thu, 04 May 2023 10:59:49 +0000
+Message-ID: <229858.c1534558994@nixpkgs.nixlore.dev>
+In-Reply-To: <229858@nixpkgs.nixlore.dev>
+References: <229858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229762
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229858#issuecomment-1534558994
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7cc7807a7699fc52d4fc08f2acebafda5f45ecf.
+Looks reproducible on arch and guix (not sure if this is consistent or luck)
+https://tests.reproducible-builds.org/archlinux/extra/rust/rust-1:1.69.0-2-x86_64.pkg.tar.zst.html
+https://data.guix.gnu.org/gnu/store/3xxcmfvyfl5q6rfdmys8vlm18sf899rr-rust-1.60.0
+Not on debian
+https://tests.reproducible-builds.org/debian/rb-pkg/unstable/amd64/rustc.html
