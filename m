@@ -1,94 +1,85 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/31] python310Packages.fnv-hash-fast: init at 0.3.1
-Date: Thu, 04 May 2023 00:41:35 +0000
-Message-ID: <229780.patch.194db19ba31f@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/31] python310Packages.coronavirus: remove
+Date: Thu, 04 May 2023 00:41:36 +0000
+Message-ID: <229780.patch.1527bfc2ee5a@nixpkgs.nixlore.dev>
 In-Reply-To: <229780@nixpkgs.nixlore.dev>
 References: <229780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229780/commits/194db19ba31f88322f8856fb94fe4ead1cbdbc10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229780/commits/1527bfc2ee5abb068d3c78315c1041f11b2006d1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The data is no longer provided by the data source.
 ---
- .../python-modules/fnv-hash-fast/default.nix  | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/fnv-hash-fast/default.nix
+ .../python-modules/coronavirus/default.nix    | 32 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/coronavirus/default.nix
 
-diff --git a/pkgs/development/python-modules/fnv-hash-fast/default.nix b/pkgs/development/python-modules/fnv-hash-fast/default.nix
-new file mode 100644
-index 000000000000..b6fdb148edb3
---- /dev/null
-+++ b/pkgs/development/python-modules/fnv-hash-fast/default.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, cython
-+, poetry-core
-+, setuptools
-+, wheel
-+, fnvhash
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "fnv-hash-fast";
-+  version = "0.3.1";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "bdraco";
-+    repo = "fnv-hash-fast";
-+    rev = "v${version}";
-+    hash = "sha256-yApMUTO6Kq2YESGMpkU4/FlN57+hX0uQr2fGH7QIdUE=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "--cov=fnv_hash_fast --cov-report=term-missing:skip-covered" ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    cython
-+    poetry-core
-+    setuptools
-+    wheel
-+  ];
-+
-+  propagatedBuildInputs = [
-+    fnvhash
-+  ];
-+
-+  pythonImportsCheck = [
-+    "fnv_hash_fast"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    description = "A fast version of fnv1a";
-+    homepage = "https://github.com/bdraco/fnv-hash-fast";
-+    changelog = "https://github.com/bdraco/fnv-hash-fast/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
+diff --git a/pkgs/development/python-modules/coronavirus/default.nix b/pkgs/development/python-modules/coronavirus/default.nix
+deleted file mode 100644
+index ddf87816b8f7..000000000000
+--- a/pkgs/development/python-modules/coronavirus/default.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, aiohttp
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "coronavirus";
+-  version = "1.1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "nabucasa";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "0mx6ifp8irj3669c67hs9r79k8gar6j4aq7d4ji21pllyhyahdwm";
+-  };
+-
+-  propagatedBuildInputs = [
+-    aiohttp
+-  ];
+-
+-  # no tests are present
+-  doCheck = false;
+-  pythonImportsCheck = [ "coronavirus" ];
+-
+-  meta = with lib; {
+-    description = "Python client for getting Corona virus info";
+-    homepage = "https://github.com/nabucasa/coronavirus";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 85dd738194b2..d1652a947a61 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -63,6 +63,7 @@ mapAliases ({
+   ColanderAlchemy = colanderalchemy; # added 2023-02-19
+   CommonMark = commonmark; # added 2023-02-1
+   ConfigArgParse = configargparse; # added 2021-03-18
++  coronavirus = throw "coronavirus was removed, because the source is not providing the data anymore."; # added 2023-05-04
+   cozy = throw "cozy was removed because it was not actually https://pypi.org/project/Cozy/."; # added 2022-01-14
+   cryptography_vectors = "cryptography_vectors is no longer exposed in python*Packages because it is used for testing cryptography only."; # Added 2022-03-23
+   dask-xgboost = throw "dask-xgboost was removed because its features are available in xgboost"; # added 2022-05-24
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ff60b1046a47..80a4ade815b9 100644
+index 80a4ade815b9..c28f09418c71 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3691,6 +3691,8 @@ self: super: with self; {
+@@ -2063,8 +2063,6 @@ self: super: with self; {
  
-   fn = callPackage ../development/python-modules/fn { };
+   cornice = callPackage ../development/python-modules/cornice { };
  
-+  fnv-hash-fast = callPackage ../development/python-modules/fnv-hash-fast { };
-+
-   fnvhash = callPackage ../development/python-modules/fnvhash { };
+-  coronavirus = callPackage ../development/python-modules/coronavirus { };
+-
+   corsair-scan = callPackage ../development/python-modules/corsair-scan { };
  
-   folium = callPackage ../development/python-modules/folium { };
+   cot = callPackage ../development/python-modules/cot { };
