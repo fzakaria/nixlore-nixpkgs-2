@@ -1,17 +1,21 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.hacl-star-raw: fix build
-Date: Thu, 04 May 2023 14:39:39 +0000
-Message-ID: <229896.c1534902382@nixpkgs.nixlore.dev>
-In-Reply-To: <229896@nixpkgs.nixlore.dev>
-References: <229896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_0: unpin openssl_1_1
+Date: Thu, 04 May 2023 14:40:11 +0000
+Message-ID: <229890.r1413286996@nixpkgs.nixlore.dev>
+In-Reply-To: <229890@nixpkgs.nixlore.dev>
+References: <229890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229896#issuecomment-1534902382
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229890#pullrequestreview-1413286996
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For the `x86_64-darwin` failure, probably override `stdenv` with `darwin.apple_sdk_11_0.stdenv`?
+Approved.
 
-That seems reasonable. In the bigger picture it might make sense to move all of `nixpkgs` to a newer apple sdk since the currently default one is quite old right?
+yup, looks like a typo
+
+thanks for catching this
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
