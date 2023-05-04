@@ -1,19 +1,23 @@
-From: "athre0z" <athre0z@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: update, switch to qt6, clean up, etc
-Date: Wed, 03 May 2023 22:53:56 +0000
-Message-ID: <228872.r1412014734@nixpkgs.nixlore.dev>
-In-Reply-To: <228872@nixpkgs.nixlore.dev>
-References: <228872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Cimg lockstep
+Date: Thu, 04 May 2023 00:13:36 +0000
+Message-ID: <228986.r1412068973@nixpkgs.nixlore.dev>
+In-Reply-To: <228986@nixpkgs.nixlore.dev>
+References: <228986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228872#pullrequestreview-1412014734
-X-GitHub-Login: athre0z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228986#pullrequestreview-1412068973
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Works great here (NixOS, x86_64-linux). Thanks for the update!
+The diff still looks good and it looks like everything still works in testing
 
-Reviewed-by: athre0z <athre0z@users.noreply.github.com>
+I went ahead and confirmed cosmetic changes were in fact cosmetic and did not result in a meaningfully different derivation (other than ordering or noticeable changes like `sourceRoot` -> `preConfigure`)
+
+Thank you again @AndersonTorres!
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
