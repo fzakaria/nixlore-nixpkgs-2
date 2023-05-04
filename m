@@ -1,45 +1,17 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shellhub-agent: 0.11.8 -> 0.12.0
-Date: Thu, 04 May 2023 19:39:26 +0000
-Message-ID: <229957.patch.0e3cb3fcea10@nixpkgs.nixlore.dev>
-In-Reply-To: <229957@nixpkgs.nixlore.dev>
-References: <229957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreth: 0.12.0 -> 0.12.1
+Date: Thu, 04 May 2023 19:41:17 +0000
+Message-ID: <229930.r1413799059@nixpkgs.nixlore.dev>
+In-Reply-To: <229930@nixpkgs.nixlore.dev>
+References: <229930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229957/commits/0e3cb3fcea101aa193847048a0e337ccc91161b9
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229930#pullrequestreview-1413799059
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/applications/networking/shellhub-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index 3e3a5eee5f89..bbe6122c547f 100644
---- a/pkgs/applications/networking/shellhub-agent/default.nix
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -11,18 +11,18 @@
- 
- buildGo120Module rec {
-   pname = "shellhub-agent";
--  version = "0.11.8";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${version}";
--    sha256 = "/nBwi94VFKzdZxQ030tCqEhDM0fE3bxc4MraOCNtmbE=";
-+    sha256 = "+aLs0+nHWglFYAM6CHyrPAALS/7x4vYOtu/M1mKH6hg=";
-   };
- 
-   modRoot = "./agent";
- 
--  vendorSha256 = "sha256-1R5K/BlMNKtCESV5xVFh2MawfloSDmST2764WDXmqZk=";
-+  vendorSha256 = "sha256-TInS0uTpjTrLuthRn0SOSDh3j0bf+XCP4PVcL19mBiQ=";
- 
-   ldflags = [ "-s" "-w" "-X main.AgentVersion=v${version}" ];
- 
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
