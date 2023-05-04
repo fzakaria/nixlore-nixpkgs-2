@@ -1,15 +1,17 @@
-From: "dmayle" <dmayle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: update, switch to qt6, clean up, etc
-Date: Thu, 04 May 2023 01:53:14 +0000
-Message-ID: <228872.c1533975541@nixpkgs.nixlore.dev>
-In-Reply-To: <228872@nixpkgs.nixlore.dev>
-References: <228872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana-agent: add `extraFlags` option
+Date: Thu, 04 May 2023 09:46:33 +0000
+Message-ID: <228883.c1534433163@nixpkgs.nixlore.dev>
+In-Reply-To: <228883@nixpkgs.nixlore.dev>
+References: <228883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228872#issuecomment-1533975541
-X-GitHub-Login: dmayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228883#issuecomment-1534433163
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested as working over here, thanks for this!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2170
