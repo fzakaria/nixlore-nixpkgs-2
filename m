@@ -1,33 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mberndt123" <mberndt123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python311Packages.django-cacheops: mark as broken
-Date: Thu, 04 May 2023 21:58:29 +0000
-Message-ID: <229997.patch.2c0229372e69@nixpkgs.nixlore.dev>
-In-Reply-To: <229997@nixpkgs.nixlore.dev>
-References: <229997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/stratis: initrd support for stratis root volumes
+Date: Thu, 04 May 2023 21:59:06 +0000
+Message-ID: <229767.rc1185555479@nixpkgs.nixlore.dev>
+In-Reply-To: <229767.rc1184403325@nixpkgs.nixlore.dev>
+References: <229767@nixpkgs.nixlore.dev> <229767.rc1184403325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229997/commits/2c0229372e69686c9a42bcd94803f5a2318b084d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229767#discussion_r1185555479
+X-GitHub-Login: mberndt123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not support for funcy > 2
-https://github.com/Suor/django-cacheops/issues/454
----
- pkgs/development/python-modules/django-cacheops/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/nixos/modules/system/boot/stratisroot.nix b/nixos/modules/system/boot/stratisroot.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +        services = {
+> +          stratis-setup = {
+> +            description = "setup for Stratis root filesystem";
+> +            unitConfig.DefaultDependencies = "no";
+> +            conflicts = [ "shutdown.target" ];
+> +            onFailure = [ "emergency.target" ];
+> +            unitConfig.OnFailureJobMode = "isolate";
+> +            wants = [ "stratisd-min.service" "plymouth-start.service" "stratis-clevis-setup.service" ];
 
-diff --git a/pkgs/development/python-modules/django-cacheops/default.nix b/pkgs/development/python-modules/django-cacheops/default.nix
-index 8122af7e28b9..971a65eeb1d5 100644
---- a/pkgs/development/python-modules/django-cacheops/default.nix
-+++ b/pkgs/development/python-modules/django-cacheops/default.nix
-@@ -58,5 +58,8 @@ buildPythonPackage rec {
-     changelog = "https://github.com/Suor/django-cacheops/blob/${version}/CHANGELOG";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ onny ];
-+    # No support for funcy > 2
-+    # https://github.com/Suor/django-cacheops/issues/454
-+    broken = true;
-   };
- }
+For now, Plymouth is required because the stratis-rootfs-setup calls it directly.
+
+I've removed `stratis-clevis-setup.service`.
