@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.plaid-python: 12.0.0 -> 13.0.0
-Date: Thu, 04 May 2023 04:26:00 +0000
-Message-ID: <229804.patch.9237be6b9d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <229804@nixpkgs.nixlore.dev>
-References: <229804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.mlflow: fix build
+Date: Thu, 04 May 2023 04:29:00 +0000
+Message-ID: <229782.c1534081552@nixpkgs.nixlore.dev>
+In-Reply-To: <229782@nixpkgs.nixlore.dev>
+References: <229782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229804/commits/9237be6b9d9fdf8bda7a9a3904932e8a4d262749
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229782#issuecomment-1534081552
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plaid-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+4 packages failed to build:
+mlflow-server mlflow-server.dist python310Packages.dalle-mini python310Packages.dalle-mini.dist
 
-diff --git a/pkgs/development/python-modules/plaid-python/default.nix b/pkgs/development/python-modules/plaid-python/default.nix
-index b94cec292402..37223e779801 100644
---- a/pkgs/development/python-modules/plaid-python/default.nix
-+++ b/pkgs/development/python-modules/plaid-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "plaid-python";
--  version = "12.0.0";
-+  version = "13.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-m/U7O859pWOB+qF4PVcXg3pI7M2Zpl2uWPjaubeV2dE=";
-+    hash = "sha256-xe0HK6S612q/DiNLGpBqhfTg1RVvzeeez5Y0ot/+Tqk=";
-   };
- 
-   propagatedBuildInputs = [
+22 packages built:
+dbx dbx.dist openai-full openai-full.dist python310Packages.fastai python310Packages.fastai.dist python310Packages.mlflow python310Packages.mlflow.dist python310Packages.spacy python310Packages.spacy-loggers python310Packages.spacy-loggers.dist python310Packages.spacy-transformers python310Packages.spacy-transformers.dist python310Packages.spacy.dist python310Packages.textacy python310Packages.textacy.dist python310Packages.textnets python310Packages.textnets.dist python310Packages.wandb python310Packages.wandb.dist python311Packages.mlflow python311Packages.mlflow.dist
+```
+
+sorry cant get my github token to work :(
