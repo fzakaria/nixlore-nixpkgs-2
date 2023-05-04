@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana-agent: add `extraFlags` option
-Date: Thu, 04 May 2023 09:46:33 +0000
-Message-ID: <228883.c1534433163@nixpkgs.nixlore.dev>
-In-Reply-To: <228883@nixpkgs.nixlore.dev>
-References: <228883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.openai: 0.27.4 -> 0.27.5, python310Packages.openaiauth: 0.3.2 -> 0.3.6
+Date: Thu, 04 May 2023 12:52:49 +0000
+Message-ID: <228698.merged.1683204769@nixpkgs.nixlore.dev>
+In-Reply-To: <228698@nixpkgs.nixlore.dev>
+References: <228698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228883#issuecomment-1534433163
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228698
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2170
+Merged into master as 89424b41716b23a4f9ba1b1bc179cbdca115b6c8.
