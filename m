@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] brave: 1.50.125 -> 1.51.110
-Date: Thu, 04 May 2023 21:49:57 +0000
-Message-ID: <229967.merged.1683236997@nixpkgs.nixlore.dev>
-In-Reply-To: <229967@nixpkgs.nixlore.dev>
-References: <229967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bthome-ble: 2.10.1 -> 2.11.0
+Date: Thu, 04 May 2023 21:50:23 +0000
+Message-ID: <229978.c1535455821@nixpkgs.nixlore.dev>
+In-Reply-To: <229978@nixpkgs.nixlore.dev>
+References: <229978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229967
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229978#issuecomment-1535455821
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 8240948429540bc8d044ec82164fa0cdd9957338.
+Result of `nixpkgs-review pr 229978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.bthome
+- python310Packages.bthome-ble
+- python310Packages.bthome-ble.dist
+- python311Packages.bthome-ble
+- python311Packages.bthome-ble.dist
