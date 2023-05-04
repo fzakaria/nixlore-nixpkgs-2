@@ -1,36 +1,15 @@
-From: "Paul TREHIOU" <paul@nyanlout.re>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dockerTools.examples: don't use /dev/stdout as a file
-Date: Thu, 04 May 2023 11:20:07 +0000
-Message-ID: <229880.patch.6c6274969008@nixpkgs.nixlore.dev>
-In-Reply-To: <229880@nixpkgs.nixlore.dev>
-References: <229880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgpd: 3.13.0 -> 3.14.0
+Date: Thu, 04 May 2023 11:21:21 +0000
+Message-ID: <229800.merged.1683199281@nixpkgs.nixlore.dev>
+In-Reply-To: <229800@nixpkgs.nixlore.dev>
+References: <229800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229880/commits/6c627496900869b0c1c879608cb613e3990ce94b
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229800
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/docker/examples.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
-index 5784e650dc2e..029c1a0fa099 100644
---- a/pkgs/build-support/docker/examples.nix
-+++ b/pkgs/build-support/docker/examples.nix
-@@ -65,11 +65,11 @@ rec {
-     nginxConf = pkgs.writeText "nginx.conf" ''
-       user nobody nobody;
-       daemon off;
--      error_log /dev/stdout info;
-+      error_log stderr info;
-       pid /dev/null;
-       events {}
-       http {
--        access_log /dev/stdout;
-+        access_log off;
-         server {
-           listen ${nginxPort};
-           index index.html;
+Merged into master as 5056173ba37b763e3735a761356c375a90c0f78f.
