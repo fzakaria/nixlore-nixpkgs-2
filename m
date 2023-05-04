@@ -1,148 +1,135 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] configd: fix build with newer LLVM and bootstrap
-Date: Thu, 04 May 2023 01:55:07 +0000
-Message-ID: <229786.patch.02b1996a605a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] cctools-llvm: add at 15.0.7
+Date: Thu, 04 May 2023 01:55:08 +0000
+Message-ID: <229786.patch.c2fd6fe18f74@nixpkgs.nixlore.dev>
 In-Reply-To: <229786@nixpkgs.nixlore.dev>
 References: <229786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229786/commits/02b1996a605a7fd7de6c19bbdc41be607cc68029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229786/commits/c2fd6fe18f74f86a8efd7d29c630a3641275bb6f
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clang 15 does not like the fake xpc headers. Use the real ones instead.
-Doing this no longer causes an infinite recursion because xnu now
-depends on python3Minimal, which does not include configd support.
----
- .../apple-source-releases/configd/default.nix | 65 +++++--------------
- .../darwin/apple-source-releases/default.nix  |  2 +
- 2 files changed, 17 insertions(+), 50 deletions(-)
+cctools-llvm is a replacement for cctools that replaces as much of
+cctools with equivalents from LLVM that it can reasonably do. This was
+motivated by wanting to reduce dependencies on cctools, which are
+updated infrequently by upstream.
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix b/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix
-index 37830c0665e1..d17db5a345a8 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix
-@@ -1,67 +1,32 @@
--{ lib, stdenv, appleDerivation', launchd, bootstrap_cmds, xnu, ppp, IOKit, eap8021x, Security
-+{ lib, stdenv, appleDerivation', launchd, bootstrap_cmds, xnu, xpc, ppp, IOKit, eap8021x, Security
- , headersOnly ? false }:
- 
- appleDerivation' stdenv {
-   meta.broken = stdenv.cc.nativeLibc;
- 
-   nativeBuildInputs = lib.optionals (!headersOnly) [ bootstrap_cmds ];
--  buildInputs = lib.optionals (!headersOnly) [ launchd ppp IOKit eap8021x ];
-+  buildInputs = lib.optionals (!headersOnly) [ launchd ppp xpc IOKit eap8021x ];
- 
-   propagatedBuildInputs = lib.optionals (!headersOnly) [ Security ];
- 
--  patchPhase = lib.optionalString (!headersOnly) ''
--    HACK=$PWD/hack
--    mkdir $HACK
--    cp -r ${xnu}/Library/Frameworks/System.framework/Versions/B/PrivateHeaders/net $HACK
--
-+  env = lib.optionalAttrs (!headersOnly) {
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-ISystemConfiguration.framework/Headers"
-+      "-I${xnu}/Library/Frameworks/System.framework/Versions/B/PrivateHeaders"
-+    ];
-+  };
- 
--    substituteInPlace SystemConfiguration.fproj/SCNetworkReachabilityInternal.h \
--      --replace '#include <xpc/xpc.h>' ""
-+  patchPhase = lib.optionalString (!headersOnly) ''
-+    substituteInPlace SystemConfiguration.fproj/reachability/SCNetworkReachabilityServer_client.c \
-+      --replace '#include <xpc/private.h>' ""
- 
-     substituteInPlace SystemConfiguration.fproj/SCNetworkReachability.c \
-       --replace ''$'#define\tHAVE_VPN_STATUS' ""
- 
--    substituteInPlace SystemConfiguration.fproj/reachability/SCNetworkReachabilityServer_client.c \
--      --replace '#include <xpc/xpc.h>' '#include "fake_xpc.h"' \
--      --replace '#include <xpc/private.h>' "" \
--
-     # Our neutered CoreFoundation doesn't have this function, but I think we'll live...
-     substituteInPlace SystemConfiguration.fproj/SCNetworkConnectionPrivate.c \
-       --replace 'CFPreferencesAppValueIsForced(serviceID, USER_PREFERENCES_APPLICATION_ID)' 'FALSE' \
-       --replace 'CFPreferencesAppValueIsForced(userPrivate->serviceID, USER_PREFERENCES_APPLICATION_ID)' 'FALSE'
--
--    cat >SystemConfiguration.fproj/fake_xpc.h <<EOF
--    typedef void *xpc_type_t;
--    typedef void *xpc_object_t;
--    typedef void *xpc_connection_t;
--
--    xpc_type_t xpc_get_type(xpc_object_t object);
--    xpc_object_t xpc_dictionary_create(const char * const *keys, const xpc_object_t *values, size_t count);
--    char *xpc_copy_description(xpc_object_t object);
--    int64_t  xpc_dictionary_get_int64(xpc_object_t xdict, const char *key);
--    uint64_t xpc_dictionary_get_uint64(xpc_object_t xdict, const char *key);
--    void xpc_connection_set_event_handler(xpc_connection_t connection, void *handler);
--
--    extern const struct _xpc_type_s _xpc_type_error;
--    #define XPC_TYPE_ERROR (&_xpc_type_error)
--
--    extern const struct _xpc_type_s _xpc_type_dictionary;
--    #define XPC_TYPE_DICTIONARY (&_xpc_type_dictionary)
--
--    extern const struct _xpc_type_s _xpc_type_array;
--    #define XPC_TYPE_ARRAY (&_xpc_type_array)
--
--    extern const struct _xpc_dictionary_s _xpc_error_connection_interrupted;
--    #define XPC_ERROR_CONNECTION_INTERRUPTED (&_xpc_error_connection_interrupted)
--
--    extern const struct _xpc_dictionary_s _xpc_error_connection_invalid;
--    #define XPC_ERROR_CONNECTION_INVALID (&_xpc_error_connection_invalid)
--
--    extern const char *const _xpc_error_key_description;
--    #define XPC_ERROR_KEY_DESCRIPTION _xpc_error_key_description
--
--    #define XPC_CONNECTION_MACH_SERVICE_PRIVILEGED (1 << 1)
--    EOF
-   '';
- 
-   dontBuild = headersOnly;
-@@ -177,9 +142,9 @@ appleDerivation' stdenv {
-     $CC -I. -Ihelper -Iderived -F. -c DHCP.c -o DHCP.o
-     $CC -I. -Ihelper -Iderived -F. -c moh.c -o moh.o
-     $CC -I. -Ihelper -Iderived -F. -c DeviceOnHold.c -o DeviceOnHold.o
--    $CC -I. -Ihelper -Iderived -I $HACK -F. -c LinkConfiguration.c -o LinkConfiguration.o
-+    $CC -I. -Ihelper -Iderived -F. -c LinkConfiguration.c -o LinkConfiguration.o
-     $CC -I. -Ihelper -Iderived -F. -c dy_framework.c -o dy_framework.o
--    $CC -I. -Ihelper -Iderived -I $HACK -F. -c VLANConfiguration.c -o VLANConfiguration.o
-+    $CC -I. -Ihelper -Iderived -F. -c VLANConfiguration.c -o VLANConfiguration.o
-     $CC -I. -Ihelper -Iderived -F. -c derived/configUser.c -o configUser.o
-     $CC -I. -Ihelper -Iderived -F. -c SCPreferencesPathKey.c -o SCPreferencesPathKey.o
-     $CC -I. -Ihelper -Iderived -I../dnsinfo -F. -c derived/shared_dns_infoUser.c -o shared_dns_infoUser.o
-@@ -188,8 +153,8 @@ appleDerivation' stdenv {
-     $CC -I. -Ihelper -Iderived -F. -c SCNetworkProtocol.c -o SCNetworkProtocol.o
-     $CC -I. -Ihelper -Iderived -F. -c SCNetworkService.c -o SCNetworkService.o
-     $CC -I. -Ihelper -Iderived -F. -c SCNetworkSet.c -o SCNetworkSet.o
--    $CC -I. -Ihelper -Iderived -I $HACK -F. -c BondConfiguration.c -o BondConfiguration.o
--    $CC -I. -Ihelper -Iderived -I $HACK -F. -c BridgeConfiguration.c -o BridgeConfiguration.o
-+    $CC -I. -Ihelper -Iderived -F. -c BondConfiguration.c -o BondConfiguration.o
-+    $CC -I. -Ihelper -Iderived -F. -c BridgeConfiguration.c -o BridgeConfiguration.o
-     $CC -I. -Ihelper -Iderived -F. -c helper/SCHelper_client.c -o SCHelper_client.o
-     $CC -I. -Ihelper -Iderived -F. -c SCPreferencesKeychainPrivate.c -o SCPreferencesKeychainPrivate.o
-     $CC -I. -Ihelper -Iderived -F. -c SCNetworkSignature.c -o SCNetworkSignature.o
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index ba0e5b3b78b9..40f3fd2478a5 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -248,6 +248,7 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
-     CommonCrypto    = applePackage "CommonCrypto"      "osx-10.12.6"     "sha256-FLgODBrfv+XsGaAjddncYAm/BIJJYw6LcwX/z7ncKFM=" {};
-     configd         = applePackage "configd"           "osx-10.8.5"      "sha256-6I3FWNjTgds5abEcZrD++s9b+P9a2+qUf8KFAb72DwI=" {
-       Security      = applePackage "Security/boot.nix" "osx-10.9.5"      "sha256-7qr0IamjCXCobIJ6V9KtvbMBkJDfRCy4C5eqpHJlQLI=" {};
-+      inherit (pkgs.darwin.apple_sdk.libs) xpc;
-     };
-     copyfile        = applePackage "copyfile"          "osx-10.12.6"     "sha256-uHqLFOIpXK+n0RHyOZzVsP2DDZcFDivKCnqHBaXvHns=" {};
-     Csu             = applePackage "Csu"               "osx-10.11.6"     "sha256-h6a/sQMEVeFxKNWAPgKBXjWhyL2L2nvX9BQUMaTQ6sY=" {};
-@@ -310,6 +311,7 @@ developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
-     configdHeaders  = applePackage "configd"           "osx-10.8.5"      "sha256-6I3FWNjTgds5abEcZrD++s9b+P9a2+qUf8KFAb72DwI=" {
-       headersOnly = true;
-       Security    = null;
-+      xpc         = null;
-     };
-     libutilHeaders  = pkgs.darwin.libutil.override { headersOnly = true; };
-     hfsHeaders      = pkgs.darwin.hfs.override { headersOnly = true; };
+To provide a motivating example, the version of `strip` included in
+cctools cannot properly strip the archives in compiler-rt in LLVM 15.
+Paths are left to bootstrap tools, resulting in failed requisites checks
+in the final stdenv build. Since `strip` needs replaced, other tools
+were replaced as well.
+
+Note that this has to be done in cctools (or some equivalent) because
+some derivations (noteably LLVM) use the bintools of the stdenv directly
+instead of going through the wrapper.
+
+The following tools from LLVM are not used in this derivation:
+
+* LLD - not fully compatible with ld64 yet and potentially too big of a change;
+* libtool - not a drop-in replacement yet because it does not support
+  linker passthrough, which is needed by xcbuild; and
+* install_name_tool - fails when trying to build swift-corefoundation.
+
+If other incompatibilities are found, other tools can be reverted.
+However, testing for the stdenv bump has shown the others seem to work
+pretty well as replacements.
+
+One final caveat: some tools are not duplicated or linked from cctools.
+As a rule of thumb, the actual tools on a Darwin system were used to
+determine which ones to link, so there are some differences (e.g., in
+names or availability).
+---
+ pkgs/os-specific/darwin/cctools/llvm.nix | 80 ++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/cctools/llvm.nix
+
+diff --git a/pkgs/os-specific/darwin/cctools/llvm.nix b/pkgs/os-specific/darwin/cctools/llvm.nix
+new file mode 100644
+index 000000000000..e3f9283e68d3
+--- /dev/null
++++ b/pkgs/os-specific/darwin/cctools/llvm.nix
+@@ -0,0 +1,80 @@
++# Create a cctools-compatible bintools that uses equivalent tools from LLVM in place of the ones
++# from cctools when possible.
++
++{ lib, stdenv, makeWrapper, cctools-port, llvmPackages, useLLD ? false }:
++
++let
++  # `lipo` crashes when running the LLVM test suite when building a fat bundle. This is fixed in LLVM 16.
++  # See https://github.com/llvm/llvm-project/issues/59535
++  use_llvm_lipo = lib.versionAtLeast llvmPackages.release_version "16";
++
++  llvm_bins = [
++    "bitcode_strip"
++    "dwarfdump"
++    "nm"
++    "objdump"
++    "otool"
++    "ranlib"
++    "size"
++    "strings"
++    "strip"
++  ] ++ lib.optional use_llvm_lipo "lipo";
++
++  # Only include the tools that LLVM doesn’t provide and that are present normally on Darwin.
++  cctools_bins = [
++    "cmpdylib"
++    "codesign_allocate"
++    "ctf_insert"
++    "install_name_tool"
++    "libtool"
++    "nmedit"
++    "pagestuff"
++    "segedit"
++    "vtool"
++  ] ++ lib.optional (! use_llvm_lipo) "lipo";
++
++  ld_path = if useLLD
++    then "${lib.getBin llvmPackages.lld}/bin/ld64"
++    else "${lib.getBin cctools-port}/bin/ld";
++
++  inherit (stdenv.cc) targetPrefix;
++in
++stdenv.mkDerivation {
++  pname = "cctools-llvm-${if useLLD then "lld" else "ld64"}";
++  version = llvmPackages.release_version;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  outputs = [ "out" "dev" "man" ];
++
++  buildCommand = ''
++    mkdir -p "$out/bin"
++    ln -s "${lib.getDev cctools-port}" "$dev"
++    ln -s "${lib.getMan cctools-port}" "$man" # FIXME
++
++    # Use the clang-integrated assembler instead of using `as` from cctools.
++    makeWrapper "${lib.getBin llvmPackages.clang-unwrapped}/bin/clang" "$out/bin/${targetPrefix}as" \
++      --add-flags "-x assembler -integrated-as -c"
++
++    ln -s "${lib.getBin llvmPackages.bintools-unwrapped}/bin/llvm-ar" "$out/bin/${targetPrefix}ar"
++
++    for tool in ${toString llvm_bins}; do
++      llvmTool=''${tool/_/-}
++      ln -s "${lib.getBin llvmPackages.llvm}/bin/llvm-$llvmTool" "$out/bin/${targetPrefix}$tool"
++    done
++
++    # llvm-libtool-darwin is not yet capable of being a drop-in replacement for libtool when used with xcbuild.
++    # ln -s "${lib.getBin llvmPackages.llvm}/bin/llvm-libtool-darwin" "$out/bin/${targetPrefix}libtool"
++
++    # Don’t use `install_name_tool` from LLVM for now because it causes the build of darwin.CF to fail.
++    # ln -s "${lib.getBin llvmPackages.llvm}/bin/llvm-objcopy" "$out/bin/${targetPrefix}install_name_tool"
++
++    for tool in ${toString cctools_bins}; do
++      ln -s "${lib.getBin cctools-port}/bin/${targetPrefix}$tool" "$out/bin/${targetPrefix}$tool"
++    done
++
++    ln -s "${ld_path}" "$out/bin/${targetPrefix}ld"
++  '';
++
++  passthru = { inherit targetPrefix; };
++}
