@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emscripten: 3.1.24 -> 3.1.39, binaryen: 112 -> 113
-Date: Thu, 04 May 2023 13:07:52 +0000
-Message-ID: <229718.c1534751925@nixpkgs.nixlore.dev>
-In-Reply-To: <229718@nixpkgs.nixlore.dev>
-References: <229718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.ledgerblue: 0.1.41 -> 0.1.47
+Date: Thu, 04 May 2023 13:08:26 +0000
+Message-ID: <229882.merged.1683205706@nixpkgs.nixlore.dev>
+In-Reply-To: <229882@nixpkgs.nixlore.dev>
+References: <229882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229718#issuecomment-1534751925
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229882
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unless you really want this bump quickly, I would try to go and upgrade our `llvmPackages_git` to llvm17 and try to build `emscripten` against that. Not sure, it helps, but if this fails, we can merge your solution I think, I just want to avoid such type of patches on a LLVM version just for emscripten.
+Merged into master as e44cce25706be56edfba1008a3b40978c433d2a7.
