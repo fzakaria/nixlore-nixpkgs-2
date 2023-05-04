@@ -1,41 +1,72 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/31] python310Packages.snitun: 0.34.0 -> 0.35.0
-Date: Thu, 04 May 2023 00:41:19 +0000
-Message-ID: <229780.patch.6adf00596251@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/31] python310Packages.hass-nabucasa: 0.64.0 -> 0.66.2
+Date: Thu, 04 May 2023 00:41:20 +0000
+Message-ID: <229780.patch.bc8b59f08e37@nixpkgs.nixlore.dev>
 In-Reply-To: <229780@nixpkgs.nixlore.dev>
 References: <229780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229780/commits/6adf00596251b9d4e61887c01709dc76b8e5f644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229780/commits/bc8b59f08e3724281afe23bb488eb1d49f14ff8a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/NabuCasa/snitun/releases/tag/0.35.0
+https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.64.1
+https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.65.0
+https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.66.0
+https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.66.1
+https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.66.2
 ---
- pkgs/development/python-modules/snitun/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/hass-nabucasa/default.nix         | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snitun/default.nix b/pkgs/development/python-modules/snitun/default.nix
-index 23a75fa32507..f02f82adf1ab 100644
---- a/pkgs/development/python-modules/snitun/default.nix
-+++ b/pkgs/development/python-modules/snitun/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 7ed70976fedb..ddb9f123b00e 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -7,15 +7,17 @@
+ , fetchFromGitHub
+ , pycognito
+ , pytest-aiohttp
++, pytest-timeout
+ , pytestCheckHook
+ , pythonOlder
+ , snitun
+-, warrant
++, syrupy
++, xmltodict
+ }:
  
  buildPythonPackage rec {
-   pname = "snitun";
--  version = "0.34.0";
-+  version = "0.35.0";
+   pname = "hass-nabucasa";
+-  version = "0.64.0";
++  version = "0.66.2";
    format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "NabuCasa";
+   disabled = pythonOlder "3.8";
+@@ -24,7 +26,7 @@ buildPythonPackage rec {
+     owner = "nabucasa";
      repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-7UGsziNUI4dxdMGuJWrvsQiwl+IvcO/rQqEOjl9wS1Y=";
-+    hash = "sha256-sZMmou9uHThl7AIMnuBxABnWTF1CCFsDj1I7FYxgJ3Y=";
+-    hash = "sha256-30Z8KBgcd53Nd9lf39Wt28PaYFcnBZ5LC7B+1cestKM=";
++    hash = "sha256-LlVT5WRd2uhUaghThJ5ghPbX40QjqTenUC4txMx3Jlo=";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
+@@ -41,12 +43,14 @@ buildPythonPackage rec {
+     attrs
+     pycognito
+     snitun
+-    warrant
+   ];
+ 
+   nativeCheckInputs = [
+     pytest-aiohttp
++    pytest-timeout
+     pytestCheckHook
++    syrupy
++    xmltodict
+   ];
+ 
+   pythonImportsCheck = [
