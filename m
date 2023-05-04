@@ -1,27 +1,27 @@
 From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Even more more vulkan updates
-Date: Thu, 04 May 2023 01:31:05 +0000
-Message-ID: <229749.rc1184455077@nixpkgs.nixlore.dev>
-In-Reply-To: <229749.rc1184303385@nixpkgs.nixlore.dev>
-References: <229749@nixpkgs.nixlore.dev> <229749.rc1184303385@nixpkgs.nixlore.dev>
+Date: Thu, 04 May 2023 01:31:39 +0000
+Message-ID: <229749.rc1184455267@nixpkgs.nixlore.dev>
+In-Reply-To: <229749.rc1184407377@nixpkgs.nixlore.dev>
+References: <229749@nixpkgs.nixlore.dev> <229749.rc1184407377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229749#discussion_r1184455077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229749#discussion_r1184455267
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
-> @@ -50,14 +67,13 @@ stdenv.mkDerivation rec {
+> @@ -13,13 +13,30 @@
 > [...]
->      vulkan-headers
->      wayland
->    ];
->  
->    cmakeFlags = [
->      "-DGLSLANG_INSTALL_DIR=${glslang}"
-> -    "-DSPIRV_HEADERS_INSTALL_DIR=${spirv-headers}"
-> +    "-DSPIRV_HEADERS_INSTALL_DIR=${spirv-headers'}"
+>    robin-hood-hashing = callPackage ./robin-hood-hashing.nix {};
+> +
+> +  # Current VVL version requires a newer spirv-headers than the latest release tag.
+> +  # This should hopefully not be too common and the override should be removed after
+> +  # the next SPIRV headers release.
+> +  # FIXME: if this ever becomes common, figure out a way to pull revisions directly
+> +  # from upstream known-good.json
+> +  spirv-headers' = spirv-headers.overrideAttrs(_: {
 
-I don't know if there's precedent for using `'` this way in nixpkgs, but I think it makes for pretty poor readability.
+I agree that we should stick to SDK releases.
