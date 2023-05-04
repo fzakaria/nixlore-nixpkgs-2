@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.plaid-python: 12.0.0 -> 13.0.0
-Date: Thu, 04 May 2023 06:21:02 +0000
-Message-ID: <229804.merged.1683181262@nixpkgs.nixlore.dev>
-In-Reply-To: <229804@nixpkgs.nixlore.dev>
-References: <229804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdgpu_top: fix GUI mode missing x11 and wayland libs
+Date: Thu, 04 May 2023 06:21:14 +0000
+Message-ID: <229793.r1412354074@nixpkgs.nixlore.dev>
+In-Reply-To: <229793@nixpkgs.nixlore.dev>
+References: <229793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229804
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229793#pullrequestreview-1412354074
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a56a84d7eb75febee89cd394e99b9629f86f026.
+Approved.
+
+Reviewed-by: geri1701 <geri1701@users.noreply.github.com>
