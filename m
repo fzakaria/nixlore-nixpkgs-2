@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add philclifford
-Date: Thu, 04 May 2023 17:42:41 +0000
-Message-ID: <229922.merged.1683222161@nixpkgs.nixlore.dev>
-In-Reply-To: <229922@nixpkgs.nixlore.dev>
-References: <229922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDartApplication: init
+Date: Thu, 04 May 2023 17:44:08 +0000
+Message-ID: <229770.c1535168021@nixpkgs.nixlore.dev>
+In-Reply-To: <229770@nixpkgs.nixlore.dev>
+References: <229770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229922
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229770#issuecomment-1535168021
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29339c1529b2c3d650d9cf529d7318ed997c149f.
+cc @kira-bruneau because of their work in #228931
