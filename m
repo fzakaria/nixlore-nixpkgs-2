@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-roborock: 0.10.0 -> 0.11.0
-Date: Thu, 04 May 2023 23:04:32 +0000
-Message-ID: <229982.merged.1683241472@nixpkgs.nixlore.dev>
-In-Reply-To: <229982@nixpkgs.nixlore.dev>
-References: <229982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tclx: 8.4.1 -> 8.6.1, add fgaz to maintainers
+Date: Thu, 04 May 2023 23:05:26 +0000
+Message-ID: <229974.c1535511918@nixpkgs.nixlore.dev>
+In-Reply-To: <229974@nixpkgs.nixlore.dev>
+References: <229974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229982
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229974#issuecomment-1535511918
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac9172023093dad1adf9931513afb0c55bb14b7f.
+Thank you, sadly I do struggle to spend much time on nixpkgs these days (and often my packages are the "this software looks cool so I'll package it so I can try it out", so I don't always use them long term) so I appreciate it. I don't have the power to merge but it looks good to me
