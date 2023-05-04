@@ -1,27 +1,27 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.rouge-score: init at 0.1.2
-Date: Thu, 04 May 2023 20:11:33 +0000
-Message-ID: <229208.rc1185468443@nixpkgs.nixlore.dev>
-In-Reply-To: <229208.rc1185258697@nixpkgs.nixlore.dev>
-References: <229208@nixpkgs.nixlore.dev> <229208.rc1185258697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpio: 2.13 -> 2.14
+Date: Thu, 04 May 2023 20:52:01 +0000
+Message-ID: <229377.rc1185501030@nixpkgs.nixlore.dev>
+In-Reply-To: <229377.patch.576c04a3c895@nixpkgs.nixlore.dev>
+References: <229377@nixpkgs.nixlore.dev> <229377.patch.576c04a3c895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229208#discussion_r1185468443
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229377#discussion_r1185501030
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rouge-score/default.nix b/pkgs/development/python-modules/rouge-score/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/tools/archivers/cpio/default.nix b/pkgs/tools/archivers/cpio/default.nix
+> @@ -2,34 +2,13 @@
 > [...]
-> +    hash = "sha256-x9TaJoPmjJq/ATXvkV1jpGZDZm+EjlWKG59+rRf/DwQ=";
-> +  };
-> +
-> +  # the tar file from pypi doesn't come with the test data
-> +  postPatch = ''
-> +    substituteInPlace rouge_score/test_util.py \
-> +      --replace 'os.path.join(os.path.dirname(__file__), "testdata")' '"${testdata}/rouge/testdata/"'
-> +  '';
+>  
+>    src = fetchurl {
+>      url = "mirror://gnu/cpio/cpio-${version}.tar.bz2";
+> -    sha256 = "0vbgnhkawdllgnkdn6zn1f56fczwk0518krakz2qbwhxmv2vvdga";
+> +    sha256 = "/NwV1g9yZ6b8fvzWudt7bIlmxPL7u5ZMJNQTNv0/LBI=";
+>    };
+>  
+> -  patches = let
 
-Only if we disable nearly all the checks. The test data doesn't come with the tarball from pypi. The test data isn't very large, fortunately.
+`fetchpatch` is no more used in the derivation, it can be removed L1.
