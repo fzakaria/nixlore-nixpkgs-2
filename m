@@ -1,39 +1,74 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libbladerf: 2.4.0 -> 2.5.0
-Date: Thu, 04 May 2023 19:35:45 +0000
-Message-ID: <229954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libbladerf: 2.4.0 -> 2.5.0
+Date: Thu, 04 May 2023 19:35:46 +0000
+Message-ID: <229954.patch.6679ceb53f6d@nixpkgs.nixlore.dev>
+In-Reply-To: <229954@nixpkgs.nixlore.dev>
+References: <229954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229954/commits/6679ceb53f6d3c3f8e637034f5e3792363c6fcf7
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Changelog: https://github.com/Nuand/bladeRF/releases/tag/libbladeRF_v2.5.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229954
-base-commit: e339915fa77166736c9fb6384385691ea74d433a
+ .../libraries/libbladeRF/default.nix          | 26 ++++---------------
+ 1 file changed, 5 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/development/libraries/libbladeRF/default.nix b/pkgs/development/libraries/libbladeRF/default.nix
+index 2f453a38b8de..1a8002947abd 100644
+--- a/pkgs/development/libraries/libbladeRF/default.nix
++++ b/pkgs/development/libraries/libbladeRF/default.nix
+@@ -1,22 +1,16 @@
+ { stdenv, lib, fetchFromGitHub, fetchpatch, pkg-config, cmake, git, doxygen, help2man, ncurses, tecla
+ , libusb1, udev }:
+-let
+-  # fetch submodule
+-  noos = fetchFromGitHub {
+-    owner = "analogdevicesinc";
+-    repo = "no-OS";
+-    rev = "0bba46e6f6f75785a65d425ece37d0a04daf6157";
+-    sha256 = "0is79dhsyp9xmlnfdr1i5s1c22ipjafk9d35jpn5dynpvj86m99c";
+-  };
+-in stdenv.mkDerivation rec {
++
++stdenv.mkDerivation rec {
+   pname = "libbladeRF";
+-  version = "2.4.1";
++  version = "2.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Nuand";
+     repo = "bladeRF";
+     rev = "libbladeRF_v${version}";
+-    sha256 = "05axh51lrzxpz2qfswnjwxpfk3mlsv2wc88dd12gfr1karn5jwz9";
++    sha256 = "sha256-H40w5YKp6M3QLrsPhILEnJiWutCYLtbgC4a63sV397Q=";
++    fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config git doxygen help2man ];
+@@ -25,11 +19,6 @@ in stdenv.mkDerivation rec {
+     ++ lib.optionals stdenv.isLinux [ udev ]
+     ++ lib.optionals stdenv.isDarwin [ ncurses ];
+ 
+-
+-  postUnpack = ''
+-    cp -r ${noos}/* source/thirdparty/analogdevicesinc/no-OS/
+-  '';
+-
+   # Fixup shebang
+   prePatch = "patchShebangs host/utilities/bladeRF-cli/src/cmd/doc/generate.bash";
+ 
+@@ -46,11 +35,6 @@ in stdenv.mkDerivation rec {
+     "-DBLADERF_GROUP=bladerf"
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    # Needed with GCC 12
+-    "-Wno-error=array-bounds"
+-  ];
+-
+   hardeningDisable = [ "fortify" ];
+ 
+   meta = with lib; {
