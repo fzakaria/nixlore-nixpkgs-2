@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: request: add llvmPackages_16
-Date: Wed, 03 May 2023 21:56:53 +0000
-Message-ID: <221736.closed.1683151013@nixpkgs.nixlore.dev>
-In-Reply-To: <221736@nixpkgs.nixlore.dev>
-References: <221736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sublime4-dev: 4147 -> 4148
+Date: Thu, 04 May 2023 17:21:49 +0000
+Message-ID: <221899.merged.1683220909@nixpkgs.nixlore.dev>
+In-Reply-To: <221899@nixpkgs.nixlore.dev>
+References: <221899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221736
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221899
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 2c55bef565acef427a299bb4beadc7574f4de1e6.
