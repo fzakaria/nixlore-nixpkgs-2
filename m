@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy: mark with `knownVulnerabilities`
-Date: Thu, 04 May 2023 23:00:46 +0000
-Message-ID: <229976.merged.1683241246@nixpkgs.nixlore.dev>
-In-Reply-To: <229976@nixpkgs.nixlore.dev>
-References: <229976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs_14: is EOL on 2023-04-30, nodejs_16: goes EOL during 23.05 release
+Date: Thu, 04 May 2023 23:01:10 +0000
+Message-ID: <229910.c1535508809@nixpkgs.nixlore.dev>
+In-Reply-To: <229910@nixpkgs.nixlore.dev>
+References: <229910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229976
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229910#issuecomment-1535508809
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d557a82cc6bf4ef73a07112638243a2c7f73bc7.
+I think this warrants some maintainer pings.
