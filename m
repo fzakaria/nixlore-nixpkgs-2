@@ -1,15 +1,17 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brscan5: fix sane config path
-Date: Thu, 04 May 2023 18:03:26 +0000
-Message-ID: <229340.c1535193568@nixpkgs.nixlore.dev>
-In-Reply-To: <229340@nixpkgs.nixlore.dev>
-References: <229340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuplot_qt: fix build failure
+Date: Thu, 04 May 2023 18:04:06 +0000
+Message-ID: <229479.r1413630738@nixpkgs.nixlore.dev>
+In-Reply-To: <229479@nixpkgs.nixlore.dev>
+References: <229479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229340#issuecomment-1535193568
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229479#pullrequestreview-1413630738
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
