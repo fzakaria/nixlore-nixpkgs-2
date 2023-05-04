@@ -1,43 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/31] python310Packages.plugwise: 0.27.10 -> 0.31.2
-Date: Thu, 04 May 2023 00:41:26 +0000
-Message-ID: <229780.patch.18a3e69dda36@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/31] python310Packages.pyprosegur: 0.0.8 -> 0.0.9
+Date: Thu, 04 May 2023 00:41:27 +0000
+Message-ID: <229780.patch.80ffed01346b@nixpkgs.nixlore.dev>
 In-Reply-To: <229780@nixpkgs.nixlore.dev>
 References: <229780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229780/commits/18a3e69dda3652849ac4098fe03eb27cd963308a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229780/commits/80ffed01346b5c11690750c3eefba1c0fa757099
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/plugwise/python-plugwise/compare/refs/tags/v0.27.10...v0.31.2
-
-Changelog: https://github.com/plugwise/python-plugwise/releases/tag/v0.31.2
+Diff: https://github.com/dgomes/pyprosegur/compare/refs/tags/0.0.8...0.0.9
 ---
- pkgs/development/python-modules/plugwise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyprosegur/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index ccf19f25d261..82239b7e698c 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/pyprosegur/default.nix b/pkgs/development/python-modules/pyprosegur/default.nix
+index a1167b83441c..4e456e7eef31 100644
+--- a/pkgs/development/python-modules/pyprosegur/default.nix
++++ b/pkgs/development/python-modules/pyprosegur/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "plugwise";
--  version = "0.27.10";
-+  version = "0.31.2";
-   format = "setuptools";
- 
+   pname = "pyprosegur";
+-  version = "0.0.8";
++  version = "0.0.9";
    disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "python-plugwise";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KH8bhDS1niMsPZIXuHZIcnbEaywxDjvhNAGTZIdxXG4=";
-+    hash = "sha256-lxeOGNO5OF4lLIQf/7TrrF091RKjdq8k80bBA/v5O4A=";
+ 
+   src = fetchFromGitHub {
+     owner = "dgomes";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Spxzyn0gZ1TIHrtt7W0j6VwKnm2Km5vLGZZ//HINyBA=";
++    hash = "sha256-FTCQ2noxodFKN7qXdc7DG3Zt4j/pR6DeuWIs0GtGRy8=";
    };
  
    propagatedBuildInputs = [
+@@ -30,7 +30,9 @@ buildPythonPackage rec {
+   # Project has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "pyprosegur" ];
++  pythonImportsCheck = [
++    "pyprosegur"
++  ];
+ 
+   meta = with lib; {
+     description = "Python module to communicate with Prosegur Residential Alarms";
