@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libiodbc: 3.52.15 -> 3.52.16
-Date: Thu, 04 May 2023 10:16:01 +0000
-Message-ID: <229866.patch.00d3b01fe155@nixpkgs.nixlore.dev>
-In-Reply-To: <229866@nixpkgs.nixlore.dev>
-References: <229866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.univers: 30.7.0 -> 30.10.0
+Date: Thu, 04 May 2023 10:17:43 +0000
+Message-ID: <229846.c1534483655@nixpkgs.nixlore.dev>
+In-Reply-To: <229846@nixpkgs.nixlore.dev>
+References: <229846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229866/commits/00d3b01fe155dea36e7bb04cd1cf084bd632b3c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229846#issuecomment-1534483655
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libiodbc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 229846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libiodbc/default.nix b/pkgs/development/libraries/libiodbc/default.nix
-index 6b9510a46ba5..6d6d7d46576d 100644
---- a/pkgs/development/libraries/libiodbc/default.nix
-+++ b/pkgs/development/libraries/libiodbc/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libiodbc";
--  version = "3.52.15";
-+  version = "3.52.16";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/iodbc/${pname}-${version}.tar.gz";
--    sha256 = "sha256-x0VB4zJ/yaHHzPEDZFRxxnvAFFQtcPVyR26wfAst1Dw=";
-+    sha256 = "sha256-OJizLQeWE2D28s822zYDa3GaIw5HZGklioDzIkPoRfo=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+  4 packages built:
+
+- python310Packages.univers
+- python310Packages.univers.dist
+- python311Packages.univers
+- python311Packages.univers.dist
