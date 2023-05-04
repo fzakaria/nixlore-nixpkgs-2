@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django_3: 3.2.18 -> 3.2.19
-Date: Thu, 04 May 2023 19:45:07 +0000
-Message-ID: <229893.merged.1683229507@nixpkgs.nixlore.dev>
-In-Reply-To: <229893@nixpkgs.nixlore.dev>
-References: <229893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkNugetSource: remove mono from build closure
+Date: Thu, 04 May 2023 19:45:37 +0000
+Message-ID: <229851.r1413804174@nixpkgs.nixlore.dev>
+In-Reply-To: <229851@nixpkgs.nixlore.dev>
+References: <229851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229893
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229851#pullrequestreview-1413804174
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 182b2186b91e479e9c543f2b34cc8068f2af8f2a.
+Approved.
+
+LGTM, got nothing to add other than perhaps suggesting some minor tweaks to the python script (like using Path.glob() and generators instead of list comprehensions).
+
+Reviewed-by: huantianad <huantianad@users.noreply.github.com>
