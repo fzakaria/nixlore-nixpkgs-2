@@ -1,27 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Even more more vulkan updates
-Date: Thu, 04 May 2023 01:31:39 +0000
-Message-ID: <229749.rc1184455267@nixpkgs.nixlore.dev>
-In-Reply-To: <229749.rc1184407377@nixpkgs.nixlore.dev>
-References: <229749@nixpkgs.nixlore.dev> <229749.rc1184407377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emscripten: 3.1.24 -> 3.1.39, binaryen: 112 -> 113
+Date: Thu, 04 May 2023 01:39:35 +0000
+Message-ID: <229718.c1533956997@nixpkgs.nixlore.dev>
+In-Reply-To: <229718@nixpkgs.nixlore.dev>
+References: <229718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229749#discussion_r1184455267
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229718#issuecomment-1533956997
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
-> @@ -13,13 +13,30 @@
-> [...]
->    robin-hood-hashing = callPackage ./robin-hood-hashing.nix {};
-> +
-> +  # Current VVL version requires a newer spirv-headers than the latest release tag.
-> +  # This should hopefully not be too common and the override should be removed after
-> +  # the next SPIRV headers release.
-> +  # FIXME: if this ever becomes common, figure out a way to pull revisions directly
-> +  # from upstream known-good.json
-> +  spirv-headers' = spirv-headers.overrideAttrs(_: {
-
-I agree that we should stick to SDK releases.
+@RaitoBezarius re-targeted to master, and also got the new version up to 3.1.36. It's still on LLVM 15 with the patch for now, since LLVM 16 isn't quite building for me on my local aarch64 mac. It's quite possible once hydra gets through another round on the master branch that I can pull a built LLVM 16 from cache and get that resolved.
