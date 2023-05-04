@@ -1,72 +1,95 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/30] phpPackages.box: use `buildComposerProject` builder
-Date: Thu, 04 May 2023 20:51:26 +0000
-Message-ID: <229969.patch.53981c1ebbcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/30] phpPackages.composer: use `buildComposerProject` builder
+Date: Thu, 04 May 2023 20:51:27 +0000
+Message-ID: <229969.patch.f56da399c27a@nixpkgs.nixlore.dev>
 In-Reply-To: <229969@nixpkgs.nixlore.dev>
 References: <229969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229969/commits/53981c1ebbcdcb2400a3413ec4c3109ac1c4d622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229969/commits/f56da399c27a5aa290807c9f8b9b37839a9d12ca
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/box/default.nix | 36 ++++++++-----------
- 1 file changed, 15 insertions(+), 21 deletions(-)
+ .../php-packages/composer/default.nix         | 58 +++++++++++++------
+ 1 file changed, 40 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/php-packages/box/default.nix b/pkgs/development/php-packages/box/default.nix
-index 7ba5246d8a76..ec616ff6d3ee 100644
---- a/pkgs/development/php-packages/box/default.nix
-+++ b/pkgs/development/php-packages/box/default.nix
-@@ -1,29 +1,23 @@
--{ mkDerivation, fetchurl, makeWrapper, lib, php }:
-+{ fetchFromGitHub, lib, php }:
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index e3a1037e4dd9..3a29e28ec7c4 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -1,27 +1,49 @@
+-{ mkDerivation, fetchurl, makeBinaryWrapper, unzip, lib, php }:
++{ mkDerivation, lib, fetchFromGitHub, php, makeBinaryWrapper, fetchurl, unzip }:
  
--let
+-mkDerivation rec {
 +php.buildComposerProject (finalAttrs: {
-   pname = "box";
--  version = "4.2.0";
--in
--mkDerivation {
--  inherit pname version;
-+  version = "4.3.8";
+   pname = "composer";
+   version = "2.5.5";
  
 -  src = fetchurl {
--    url = "https://github.com/box-project/box/releases/download/${version}/box.phar";
--    sha256 = "sha256-9pPhqFq9t3MKI/y6/7iCYB8ddWFrafGVcV/k+Exb+KQ=";
-+  src = fetchFromGitHub {
-+    owner = "box-project";
-+    repo = "box";
-+    rev = finalAttrs.version;
-+    hash = "sha256-v1J84nqaX36DrLLH5kld+8NIymqtt5/5nJWJNCBVFRE=";
-   };
+-    url = "https://github.com/composer/composer/releases/download/${version}/composer.phar";
+-    sha256 = "sha256-VmptHPS+HMOsiC0qKhOBf/rlTmD1qnyRN0NIEKWAn/w=";
+-  };
++  composer = mkDerivation (finalComposerAttrs: {
++    inherit (finalAttrs) version;
++    pname = "composer-phar";
++
++    src = fetchurl {
++      url = "https://github.com/composer/composer/releases/download/${finalAttrs.version}/composer.phar";
++      sha256 = "sha256-VmptHPS+HMOsiC0qKhOBf/rlTmD1qnyRN0NIEKWAn/w=";
++    };
++
++    dontUnpack = true;
  
 -  dontUnpack = true;
--
--  nativeBuildInputs = [ makeWrapper ];
-+  php = php.buildEnv {
-+    extraConfig = ''
-+      phar.readonly=0
++    nativeBuildInputs = [ makeBinaryWrapper ];
+ 
+-  nativeBuildInputs = [ makeBinaryWrapper ];
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out/bin
++      install -D $src $out/libexec/composer/composer.phar
++      makeWrapper ${php}/bin/php $out/bin/composer \
++        --add-flags "$out/libexec/composer/composer.phar" \
++        --prefix PATH : ${lib.makeBinPath [ unzip ]}
++      runHook postInstall
 +    '';
++
++    meta = with lib; {
++      description = "Dependency Manager for PHP, shipped from the PHAR file";
++      license = licenses.mit;
++      homepage = "https://getcomposer.org/";
++      changelog = "https://github.com/composer/composer/releases/tag/${version}";
++      maintainers = with maintainers; [ offline ] ++ teams.php.members;
++    };
++  });
++
++  src = fetchFromGitHub {
++    owner = "composer";
++    repo = "composer";
++    rev = finalAttrs.version;
++    hash = "sha256-eOZVJFa0GViO/jcFIonhJxAHD2DdpLOOmOPtqGMMl2w=";
 +  };
  
 -  installPhase = ''
 -    runHook preInstall
 -    mkdir -p $out/bin
--    install -D $src $out/libexec/box/box.phar
--    makeWrapper ${php}/bin/php $out/bin/box \
--      --add-flags "-d phar.readonly=0 $out/libexec/box/box.phar"
+-    install -D $src $out/libexec/composer/composer.phar
+-    makeWrapper ${php}/bin/php $out/bin/composer \
+-      --add-flags "$out/libexec/composer/composer.phar" \
+-      --prefix PATH : ${lib.makeBinPath [ unzip ]}
 -    runHook postInstall
 -  '';
-+  vendorHash = "sha256-IxI/bWbtahD/UCvvR47n3zwb16sya0hgoVyS+OpWZcg=";
++  vendorHash = "sha256-gv6HMd6qDf1l2jtXdI9sqfWhcxlDknU2sudhGjq9Zyw=";
  
    meta = with lib; {
-     changelog = "https://github.com/box-project/box/releases/tag/${version}";
-@@ -32,4 +26,4 @@ mkDerivation {
-     homepage = "https://github.com/box-project/box";
-     maintainers = with maintainers; [ jtojnar ] ++ teams.php.members;
+     description = "Dependency Manager for PHP";
+@@ -30,4 +52,4 @@ mkDerivation rec {
+     changelog = "https://github.com/composer/composer/releases/tag/${version}";
+     maintainers = with maintainers; [ offline ] ++ teams.php.members;
    };
 -}
 +})
