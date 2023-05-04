@@ -1,40 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python310Packages.appthreat-vulnerability-db:_allow?= =?utf-8?q?_later_semver_rele=E2=80=A6?=
-Date: Thu, 04 May 2023 06:59:12 +0000
-Message-ID: <229831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.appthreat-vulnerability-db: allow later semver releases
+Date: Thu, 04 May 2023 06:59:13 +0000
+Message-ID: <229831.patch.17d709ad67b3@nixpkgs.nixlore.dev>
+In-Reply-To: <229831@nixpkgs.nixlore.dev>
+References: <229831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229831/commits/17d709ad67b34088422584e8553634f4b5ec4ae4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…ases
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229831
-base-commit: 35e6df34dcc39ce837a41c4da2258f38ae47468e
+ .../appthreat-vulnerability-db/default.nix    | 22 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
+index 662f21e94cbc..17626ca23f52 100644
+--- a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
++++ b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
+@@ -9,6 +9,7 @@
+ , packageurl-python
+ , pytestCheckHook
+ , pythonOlder
++, pythonRelaxDepsHook
+ , semver
+ , tabulate
+ }:
+@@ -27,6 +28,22 @@ buildPythonPackage rec {
+     hash = "sha256-lbaDoLEOMzMGwqBx6gBynVpXz/NM/uCJELwd4d1IEwk=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pytest.ini \
++      --replace " --cov-append --cov-report term --cov vdb" ""
++    # https://github.com/AppThreat/vulnerability-db/pull/48
++    substituteInPlace vdb/lib/utils.py \
++      --replace "isvalid(" "is_valid("
++  '';
++
++  pythonRelaxDeps = [
++    "semver"
++  ];
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
+   propagatedBuildInputs = [
+     appdirs
+     cvss
+@@ -42,11 +59,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pytest.ini \
+-      --replace " --cov-append --cov-report term --cov vdb" ""
+-  '';
+-
+   preCheck = ''
+     export HOME=$(mktemp -d);
+   '';
