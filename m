@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] act: 0.2.44 -> 0.2.45
-Date: Thu, 04 May 2023 19:49:29 +0000
-Message-ID: <229961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] act: 0.2.44 -> 0.2.45
+Date: Thu, 04 May 2023 19:49:30 +0000
+Message-ID: <229961.patch.3d50ced84899@nixpkgs.nixlore.dev>
+In-Reply-To: <229961@nixpkgs.nixlore.dev>
+References: <229961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229961/commits/3d50ced84899e986f2b71e615f9871d64dd45dbe
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/nektos/act/compare/refs/tags/v0.2.44...v0.2.45
 
 Changelog: https://github.com/nektos/act/releases/tag/v0.2.45
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229961
-base-commit: 27ccf0e793bfec2ffd9298f53ade75849b581f29
+ pkgs/development/tools/misc/act/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/act/default.nix b/pkgs/development/tools/misc/act/default.nix
+index 9b9e399caa1b..e395645c9bce 100644
+--- a/pkgs/development/tools/misc/act/default.nix
++++ b/pkgs/development/tools/misc/act/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "act";
+-  version = "0.2.44";
++  version = "0.2.45";
+ 
+   src = fetchFromGitHub {
+     owner = "nektos";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Hy/s7IVkarz/RLTP2ojyrPHkzepKFTxqS7omEYHi570=";
++    hash = "sha256-mp5+hDSZsp46WMCCqVoorKSHeoQY/+ORtj0fNrKsFWI=";
+   };
+ 
+-  vendorHash = "sha256-6Js3k0YZm8t52pT241d8pb71e2bXaF4FIWXZU51wvds=";
++  vendorHash = "sha256-37fHVy4NLhWyk1yD9zSNnZoVVyd2QizzDCDbiNJCBlc=";
+ 
+   doCheck = false;
+ 
