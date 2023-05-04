@@ -1,15 +1,27 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_16: init
-Date: Thu, 04 May 2023 12:48:31 +0000
-Message-ID: <223282.c1534720097@nixpkgs.nixlore.dev>
-In-Reply-To: <223282@nixpkgs.nixlore.dev>
-References: <223282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qucs-s: 0.0.22 -> 1.0.2
+Date: Thu, 04 May 2023 21:05:32 +0000
+Message-ID: <223378.rc1185514989@nixpkgs.nixlore.dev>
+In-Reply-To: <223378.rc1161180461@nixpkgs.nixlore.dev>
+References: <223378@nixpkgs.nixlore.dev> <223378.rc1161180461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223282#issuecomment-1534720097
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223378#discussion_r1185514989
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on https://github.com/emscripten-core/emscripten/issues/18302, it may be that libc++ may have some kind of mismatch. Hopefully there is a way to get that to align for emscripten alone.
+> diff --git a/pkgs/applications/science/electronics/qucs-s/default.nix b/pkgs/applications/science/electronics/qucs-s/default.nix
+> @@ -1,27 +1,43 @@
+> [...]
+> -    sha256 = "0rrq2ddridc09m6fixdmbngn42xmv8cmdf6r8zzn2s98fqib5qd6";
+> +    sha256 = "sha256-IdIq/ZY8y/OJ2E51DwhJvcgT+cMAMLozgSuxn8As6ZY=";
+>    };
+>  
+> -  nativeBuildInputs = [ wrapGAppsHook cmake ];
+> -  buildInputs = [ flex bison qt4 libX11 gperf adms ] ++ kernels;
+> +  nativeBuildInputs = [ wrapQtAppsHook cmake ];
+> +  buildInputs = [ flex bison qtbase qttools qtsvg qtwayland libX11 gperf adms ] ++ kernels;
+
+this muts be moved to the correct input
