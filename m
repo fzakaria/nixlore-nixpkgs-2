@@ -1,29 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vpv: init at 0.8.1
-Date: Thu, 04 May 2023 15:00:01 +0000
-Message-ID: <229180.rc1185151666@nixpkgs.nixlore.dev>
-In-Reply-To: <229180.patch.88e57d0bb238@nixpkgs.nixlore.dev>
-References: <229180@nixpkgs.nixlore.dev> <229180.patch.88e57d0bb238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert #224474, git completion command patching
+Date: Thu, 04 May 2023 15:23:11 +0000
+Message-ID: <229540.c1534974962@nixpkgs.nixlore.dev>
+In-Reply-To: <229540@nixpkgs.nixlore.dev>
+References: <229540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229180#discussion_r1185151666
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229540#issuecomment-1534974962
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/vpv/default.nix b/pkgs/applications/graphics/vpv/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +, libjpeg
-> +, SDL2
-> +, gdal
-> +, octave
-> +, rustPlatform
-> +, cargo
-> +}:
-> +stdenv.mkDerivation rec {
+The data partition on my laptop is corrupted, so I don't have a useable setup to build and test the execution so far.
 
-Just wondering if we shouldn't be using the `finalAttrs` pattern instead of `rec`.
+The derivation doesn't build on NixOnDroid, but it is more likely a NixOnDroid issue.
 
-See: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+Could someone test it for me?
