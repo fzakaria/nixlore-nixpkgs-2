@@ -1,41 +1,60 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pam_p11: fix against openssl_3
-Date: Thu, 04 May 2023 14:56:51 +0000
-Message-ID: <229917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pam_p11: fix against openssl_3
+Date: Thu, 04 May 2023 14:56:52 +0000
+Message-ID: <229917.patch.d0c8f68a507c@nixpkgs.nixlore.dev>
+In-Reply-To: <229917@nixpkgs.nixlore.dev>
+References: <229917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229917/commits/d0c8f68a507c0b91a38e72f276fb85f3b2e0227a
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-follow-up to  #202312
-see also #210452
-
-cc @sbourdeauducq @fossprime
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229917
-base-commit: c66d3f2affb01fd3390766089cfc63146d9a0998
+ pkgs/os-specific/linux/pam_p11/default.nix | 11 ++++++++++-
+ pkgs/top-level/all-packages.nix            |  4 +---
+ 2 files changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/pam_p11/default.nix b/pkgs/os-specific/linux/pam_p11/default.nix
+index e7537205443e..8970f7ed6285 100644
+--- a/pkgs/os-specific/linux/pam_p11/default.nix
++++ b/pkgs/os-specific/linux/pam_p11/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, libp11, pam, libintl }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, libp11, pam, libintl, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pam_p11";
+@@ -11,6 +11,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1caidy18rq5zk82d51x8vwidmkhwmanf3qm25x1yrdlbhxv6m7lk";
+   };
+ 
++  patches = [
++    # fix with openssl 3.x
++    (fetchpatch {
++      url = "https://github.com/OpenSC/pam_p11/pull/22.patch";
++      excludes = [ ".github/build.sh" ];
++      hash = "sha256-bm/agnBgvrr8L8yoGK4gzBqOGgsNWf9NIgcNJG7proE=";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   buildInputs = [ pam libp11.passthru.openssl libp11 ]
+     ++ lib.optionals stdenv.isDarwin [ libintl ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 714635a1da6e..809ad8a710ce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22163,9 +22163,7 @@ with pkgs;
+ 
+   libow = callPackage ../development/libraries/libow { };
+ 
+-  libp11 = callPackage ../development/libraries/libp11 {
+-    openssl = openssl_1_1;
+-  };
++  libp11 = callPackage ../development/libraries/libp11 { };
+ 
+   libpam-wrapper = callPackage ../development/libraries/libpam-wrapper { };
+ 
