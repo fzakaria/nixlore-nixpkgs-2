@@ -1,58 +1,42 @@
-From: "Simon Kohlmeyer" <simon.kohlmeyer@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] giada: unstable-2021-09-24 -> unstable-2023-05-02
-Date: Thu, 04 May 2023 21:43:53 +0000
-Message-ID: <229986.patch.58421a97abd4@nixpkgs.nixlore.dev>
-In-Reply-To: <229986@nixpkgs.nixlore.dev>
-References: <229986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 2.3.216 -> 2.3.223
+Date: Thu, 04 May 2023 21:43:57 +0000
+Message-ID: <229987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229986/commits/58421a97abd4267bbc3680964ee2a1016cc95c85
-X-GitHub-Login: voidus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229987
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
----
- pkgs/applications/audio/giada/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.3.216...2.3.223
 
-diff --git a/pkgs/applications/audio/giada/default.nix b/pkgs/applications/audio/giada/default.nix
-index c5dcec05a9d1..054518369745 100644
---- a/pkgs/applications/audio/giada/default.nix
-+++ b/pkgs/applications/audio/giada/default.nix
-@@ -15,18 +15,21 @@
- , libogg
- , libvorbis
- , libopus
-+, libXrandr
-+, fmt_8
-+, nlohmann_json
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "giada";
--  version = "unstable-2021-09-24";
-+  version = "unstable-2023-05-02";
- 
-   src = fetchFromGitHub {
-     owner = "monocasual";
-     repo = pname;
-     # Using master with https://github.com/monocasual/giada/pull/509 till a new release is done.
--    rev = "f117a8b8eef08d904ef1ab22c45f0e1fad6b8a56";
--    sha256 = "01hb981lrsyk870zs8xph5fm0z7bbffpkxgw04hq487r804mkx9j";
-+    rev = "9bffd0976daa3e73c9c7199d0051cb8518dbab7a";
-+    sha256 = "sha256-LatkdqVGRCslaxrwZfZDmzYlqZx/8/3DwdnmLX0cdI4=";
-     fetchSubmodules = true;
-   };
- 
-@@ -46,6 +49,9 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    fmt_8
-+    nlohmann_json
-+    libXrandr
-     rtmidi
-     fltk
-     libsndfile
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/2.3.223
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229987
+base-commit: df0874c22e0d2b62d4c8b5d70433e511ad6add4e
