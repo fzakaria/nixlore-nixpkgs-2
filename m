@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-kernels: 6.2.12 -> {6.3.1-zen1,6.2.14-lqx1}
-Date: Thu, 04 May 2023 08:41:49 +0000
-Message-ID: <228511.merged.1683189709@nixpkgs.nixlore.dev>
-In-Reply-To: <228511@nixpkgs.nixlore.dev>
-References: <228511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: add program to update engine artifact hashes
+Date: Thu, 04 May 2023 10:09:30 +0000
+Message-ID: <228498.c1534467613@nixpkgs.nixlore.dev>
+In-Reply-To: <228498@nixpkgs.nixlore.dev>
+References: <228498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228511
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228498#issuecomment-1534467613
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12f1ce9ae193d19cadec9fc006301bee8526024d.
+Works well for me, though I can't review the Rust code as I don't know the language.
+
+Should this really be a passthru attribute on the Flutter derivation though? The other passthru attributes there are related to the specific derivation: `dart`, `sdk` and `buildFlutterApplication` all change when the main derivation changes.
+
+I think this may be more appropriate in the `default.nix` set (`flutterPackages`)?
