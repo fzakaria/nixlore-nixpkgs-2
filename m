@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Even more more vulkan updates
-Date: Thu, 04 May 2023 07:41:53 +0000
-Message-ID: <229749.rc1184654674@nixpkgs.nixlore.dev>
+Date: Thu, 04 May 2023 07:44:19 +0000
+Message-ID: <229749.rc1184656866@nixpkgs.nixlore.dev>
 In-Reply-To: <229749.rc1184407377@nixpkgs.nixlore.dev>
 References: <229749@nixpkgs.nixlore.dev> <229749.rc1184407377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229749#discussion_r1184654674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229749#discussion_r1184656866
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # from upstream known-good.json
 > +  spirv-headers' = spirv-headers.overrideAttrs(_: {
 
-I'm kinda hoping we can nudge upstream into just having proper spec-versioned tags for everything, and then this just won't be an issue.
+Filed upstream: https://github.com/KhronosGroup/SPIRV-Headers/issues/345
