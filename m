@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2023.4.3 -> 2023.4.4
-Date: Thu, 04 May 2023 19:27:14 +0000
-Message-ID: <229952.patch.39afca1d80f3@nixpkgs.nixlore.dev>
-In-Reply-To: <229952@nixpkgs.nixlore.dev>
-References: <229952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: drop leaveDotGit to not break checksums
+Date: Thu, 04 May 2023 19:29:44 +0000
+Message-ID: <229926.rc1185433713@nixpkgs.nixlore.dev>
+In-Reply-To: <229926.rc1185260960@nixpkgs.nixlore.dev>
+References: <229926@nixpkgs.nixlore.dev> <229926.rc1185260960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229952/commits/39afca1d80f3291fecb28f382de7a24d33b0f44b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229926#discussion_r1185433713
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+> @@ -22,11 +22,13 @@ buildDotnetModule rec {
+> [...]
+>      hash = "sha256-w5MqFIPTCAqQjdsWdscNnH2KNwUOp5SPFesyprXUvNE=";
+> -    # Required to obtain HEAD's Git commit hash
+> -    leaveDotGit = true;
+> +    # The git commit is read during the build:
+> +    # https://github.com/actions/runner/blob/22d1938ac420a4cb9e3255e47a91c2e43c38db29/src/dir.proj#L5
+> +    # But leaveDotGit actually breaks source hashes and should not be used,
+> +    # github-runner still reports the correct version after all
+> +    leaveDotGit = false;
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index adde794be9d3..f3f4003ccd5d 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -16,14 +16,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2023.4.3";
-+  version = "2023.4.4";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-UKcHtrHU7Gh48G0ImgW/+2rT+ucxFzxKCur7/OfDif0=";
-+    hash = "sha256-zRzojc2cmBTpvP3yOADWTTK0MOsgCvUcr6idGiRovXo=";
-   };
- 
-   postPatch = ''
+Fixed
