@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ostrolucky" <ostrolucky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hexdiff: init at unstable-2018-01-24
-Date: Thu, 04 May 2023 19:31:57 +0000
-Message-ID: <227971.merged.1683228717@nixpkgs.nixlore.dev>
-In-Reply-To: <227971@nixpkgs.nixlore.dev>
-References: <227971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions.relay: init at 0.6.3
+Date: Thu, 04 May 2023 20:50:31 +0000
+Message-ID: <227753.c1535393903@nixpkgs.nixlore.dev>
+In-Reply-To: <227753@nixpkgs.nixlore.dev>
+References: <227753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227971
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227753#issuecomment-1535393903
+X-GitHub-Login: ostrolucky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fae823923bcea7ab8e41c168aa8208d23892908a.
+Looks ready to me. I've addressed all of the feedback. Anything else?
