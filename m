@@ -1,27 +1,17 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "Laucans" <Laucans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qc: init at 0.0.4
-Date: Thu, 04 May 2023 13:01:38 +0000
-Message-ID: <229827.rc1184982801@nixpkgs.nixlore.dev>
-In-Reply-To: <229827.rc1184958367@nixpkgs.nixlore.dev>
-References: <229827@nixpkgs.nixlore.dev> <229827.rc1184958367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.hacl-star-raw: fix build
+Date: Thu, 04 May 2023 13:02:21 +0000
+Message-ID: <229896.r1413043035@nixpkgs.nixlore.dev>
+In-Reply-To: <229896@nixpkgs.nixlore.dev>
+References: <229896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229827#discussion_r1184982801
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229896#pullrequestreview-1413043035
+X-GitHub-Login: Laucans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/qc/default.nix b/pkgs/development/tools/qc/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "QOwnNotes command-line snippet manager";
-> +    homepage = "https://github.com/qownnotes/qc";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ pbek totoroot ];
-> +    platforms = platforms.unix;
+Approved.
 
-Do you want me to remove `platforms = platforms.unix;` in a new PR?
+Reviewed-by: Laucans <Laucans@users.noreply.github.com>
