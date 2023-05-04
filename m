@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itch: 25.5.1 -> 25.6.2
-Date: Thu, 04 May 2023 09:56:39 +0000
-Message-ID: <229680.c1534447480@nixpkgs.nixlore.dev>
-In-Reply-To: <229680@nixpkgs.nixlore.dev>
-References: <229680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pallets-sphinx-themes: 2.0.2 -> 2.1.0
+Date: Thu, 04 May 2023 11:02:40 +0000
+Message-ID: <229656.merged.1683198160@nixpkgs.nixlore.dev>
+In-Reply-To: <229656@nixpkgs.nixlore.dev>
+References: <229656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229680#issuecomment-1534447480
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229656
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I solved it with the last force push.
+Merged into master as c193d9f7fa5f796f0679226f1be17147b1650a37.
