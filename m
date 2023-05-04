@@ -1,43 +1,57 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.json-schema-for-humans: 0.44.4 -> 0.44.5
-Date: Thu, 04 May 2023 22:57:42 +0000
-Message-ID: <230015.patch.646c4dcca3cc@nixpkgs.nixlore.dev>
-In-Reply-To: <230015@nixpkgs.nixlore.dev>
-References: <230015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioesphomeapi: 13.7.2 -> 13.7.3
+Date: Thu, 04 May 2023 22:59:41 +0000
+Message-ID: <230006.c1535507756@nixpkgs.nixlore.dev>
+In-Reply-To: <230006@nixpkgs.nixlore.dev>
+References: <230006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230015/commits/646c4dcca3cc18d0f17b436a7bb31bdf903f851d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230006#issuecomment-1535507756
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/coveooss/json-schema-for-humans/compare/refs/tags/v0.44.4...v0.44.5
+Result of `nixpkgs-review pr 230006` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/coveooss/json-schema-for-humans/releases/tag/v0.44.5
----
- .../python-modules/json-schema-for-humans/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  1 package failed to build:
 
-diff --git a/pkgs/development/python-modules/json-schema-for-humans/default.nix b/pkgs/development/python-modules/json-schema-for-humans/default.nix
-index 0c05c399e8b2..54cfac9c259c 100644
---- a/pkgs/development/python-modules/json-schema-for-humans/default.nix
-+++ b/pkgs/development/python-modules/json-schema-for-humans/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "json-schema-for-humans";
--  version = "0.44.4";
-+  version = "0.44.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "coveooss";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-31F7TzuXyu7KaUFcbul7ZWGH0MfakMJrh2Crel+T4Is=";
-+    hash = "sha256-+RsJdlGMrjW2GFFLUcQBMwBnBlhST0knCleh2e3d10A=";
-   };
- 
-   postPatch = ''
+- home-assistant-component-tests.snooz
+
+  35 packages built:
+
+- esphome
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.esphome
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aioesphomeapi
+- python311Packages.aioesphomeapi
