@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.xknx: 2.7.0 -> 2.8.0
-Date: Wed, 03 May 2023 23:10:16 +0000
-Message-ID: <225967.merged.1683155416@nixpkgs.nixlore.dev>
-In-Reply-To: <225967@nixpkgs.nixlore.dev>
-References: <225967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] laurel: init at 0.5.2
+Date: Thu, 04 May 2023 09:46:32 +0000
+Message-ID: <225615.c1534433143@nixpkgs.nixlore.dev>
+In-Reply-To: <225615@nixpkgs.nixlore.dev>
+References: <225615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225967
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225615#issuecomment-1534433143
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2170
