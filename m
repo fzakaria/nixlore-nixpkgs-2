@@ -1,40 +1,65 @@
-From: "bd-g" <bd-g@users.noreply.github.com>
+From: "Brent George" <me@brentdgeorge.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] nixos/pam: add fingerprint auth ordering
-Date: Thu, 04 May 2023 04:09:39 +0000
-Message-ID: <229803@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] option for inverting fingerprint and password auth in pam
+Date: Thu, 04 May 2023 04:09:40 +0000
+Message-ID: <229803.patch.160ab39b686e@nixpkgs.nixlore.dev>
+In-Reply-To: <229803@nixpkgs.nixlore.dev>
+References: <229803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229803/commits/160ab39b686e9269dee34287fd7afe32f2c60e21
 X-GitHub-Login: bd-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add option to allow use of a password if you cannot `Ctrl+C` fingerprint authentication (due to a lack of a shell). Described in [Arch Wiki](https://wiki.archlinux.org/title/Fprint#Login_configuration) and [one potential discussion thread](https://discourse.nixos.org/t/strange-lock-screen-behaviour-with-fprintd-enabled/10248/2)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229803
-base-commit: 68c1807f3c523788b5ce58879ec67ed9c43022d6
+ nixos/modules/security/pam.nix | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 6e8be412de83..1e60bc0c537b 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -162,6 +162,20 @@ let
+         '';
+       };
+ 
++      fprintAuthAfterPassword = mkOption {
++        default = false;
++        type = types.bool;
++        description = lib.mdDoc ''
++          If true, prompt for a password before reading a fingerprint.
++          If `allowNullPassword` is also set to true, then if an 
++          empty password is entered, pam will proceed to 
++          fingerprint authentication. These two options combined
++          allows use of a password if you cannot `Ctrl+C` 
++          fingerprint authentication (due to the
++          lack of a shell).
++        '';
++      };
++
+       oathAuth = mkOption {
+         default = config.security.pam.oath.enable;
+         defaultText = literalExpression "config.security.pam.oath.enable";
+@@ -536,9 +550,9 @@ let
+           (let yubi = config.security.pam.yubico; in optionalString cfg.yubicoAuth ''
+             auth ${yubi.control} ${pkgs.yubico-pam}/lib/security/pam_yubico.so mode=${toString yubi.mode} ${optionalString (yubi.challengeResponsePath != null) "chalresp_path=${yubi.challengeResponsePath}"} ${optionalString (yubi.mode == "client") "id=${toString yubi.id}"} ${optionalString yubi.debug "debug"}
+           '') +
+-          optionalString cfg.fprintAuth ''
++          (optionalString (cfg.fprintAuth && !cfg.fprintAuthAfterPassword) ''
+             auth sufficient ${pkgs.fprintd}/lib/security/pam_fprintd.so
+-          '' +
++          '') +
+           # Modules in this block require having the password set in PAM_AUTHTOK.
+           # pam_unix is marked as 'sufficient' on NixOS which means nothing will run
+           # after it succeeds. Certain modules need to run after pam_unix
+@@ -598,6 +612,9 @@ let
+           optionalString cfg.unixAuth ''
+             auth sufficient pam_unix.so ${optionalString cfg.allowNullPassword "nullok"} ${optionalString cfg.nodelay "nodelay"} likeauth try_first_pass
+           '' +
++          (optionalString (cfg.fprintAuth && cfg.fprintAuthAfterPassword) ''
++            auth sufficient ${pkgs.fprintd}/lib/security/pam_fprintd.so
++          '')
+           optionalString cfg.otpwAuth ''
+             auth sufficient ${pkgs.otpw}/lib/security/pam_otpw.so
+           '' +
