@@ -1,41 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.scmrepo: 1.0.2 -> 1.0.3
-Date: Thu, 04 May 2023 21:37:39 +0000
-Message-ID: <229985.patch.b29a94f7574e@nixpkgs.nixlore.dev>
-In-Reply-To: <229985@nixpkgs.nixlore.dev>
-References: <229985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldtk: 1.3.0 -> 1.3.2
+Date: Thu, 04 May 2023 21:37:54 +0000
+Message-ID: <229938.merged.1683236274@nixpkgs.nixlore.dev>
+In-Reply-To: <229938@nixpkgs.nixlore.dev>
+References: <229938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229985/commits/b29a94f7574e8ba9f7236381379a30f7b62aa1ee
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229938
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/iterative/scmrepo/releases/tag/1.0.3
----
- pkgs/development/python-modules/scmrepo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/scmrepo/default.nix b/pkgs/development/python-modules/scmrepo/default.nix
-index 8cd0e5a2fcb4..c37618c8d95b 100644
---- a/pkgs/development/python-modules/scmrepo/default.nix
-+++ b/pkgs/development/python-modules/scmrepo/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "scmrepo";
--  version = "1.0.2";
-+  version = "1.0.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-MREY8i6FIeRyjcCKvS8gthsVql81x4Ab7gA7yFgwNoQ=";
-+    hash = "sha256-Ne0iN1rVbdxyoN8XiM9Xj8uyzlEL6WHPUZbFWt/qH40=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+Merged into master as ad12aeb553770e70fa9c335e20b5f3aeb3d17b78.
