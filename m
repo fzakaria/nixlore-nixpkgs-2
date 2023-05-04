@@ -1,51 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/31] python310Packages.insteon-frontend-home-assistant: 0.3.4 -> 0.3.5-1
-Date: Thu, 04 May 2023 00:41:22 +0000
-Message-ID: <229780.patch.97c3bc59e1a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/31] python310Packages.locationsharinglib: 4.2.0 -> 5.0.1
+Date: Thu, 04 May 2023 00:41:23 +0000
+Message-ID: <229780.patch.784fbf65a390@nixpkgs.nixlore.dev>
 In-Reply-To: <229780@nixpkgs.nixlore.dev>
 References: <229780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229780/commits/97c3bc59e1a807ec4b96e587093b590942f2734a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229780/commits/784fbf65a390e1c8c75d1e88f1642cfed48f8f3b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pyinsteon/insteon-panel/releases/tag/0.3.5
+https://github.com/costastf/locationsharinglib/blob/5.0.1/HISTORY.rst
 ---
- .../insteon-frontend-home-assistant/default.nix            | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/locationsharinglib/default.nix        | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-index 7c2ca75f3c4b..e2008e29dbad 100644
---- a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-+++ b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/locationsharinglib/default.nix b/pkgs/development/python-modules/locationsharinglib/default.nix
+index bb5e4b7fa96d..001a0705dab5 100644
+--- a/pkgs/development/python-modules/locationsharinglib/default.nix
++++ b/pkgs/development/python-modules/locationsharinglib/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "insteon-frontend-home-assistant";
--  version = "0.3.4";
-+  version = "0.3.5-1";
-   format = "pyproject";
+   pname = "locationsharinglib";
+-  version = "4.2.0";
++  version = "5.0.1";
+   format = "setuptools";
  
    disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-c4IvtTn1pLcPHKPyP0FRv3NOu1+Ie42B/Jkc7ej1Roo=";
-+    hash = "sha256-R+P4pgKbLvf0mwpSDoujCvlJe/yS+nvSJ7ewLVOOg/0=";
+-    hash = "sha256-1Eu+gHhUDYbZPeLblizxKuHMQfy9DhrHTaEcDYnnuP8=";
++    hash = "sha256-KT/q1UIJ/DzGqz8T08MXG9UCstAcpDydM4Tkn33pruI=";
    };
  
-   nativeBuildInputs = [
-@@ -29,8 +29,9 @@ buildPythonPackage rec {
-   ];
+   propagatedBuildInputs = [
+@@ -40,8 +40,9 @@ buildPythonPackage rec {
+     # Tests requirements want to pull in multiple modules which we don't need
+     substituteInPlace setup.py \
+       --replace "tests_require=test_requirements" "tests_require=[]"
+-     substituteInPlace requirements.txt \
+-       --replace "coloredlogs>=15.0.1" "coloredlogs"
++    substituteInPlace requirements.txt \
++      --replace "coloredlogs>=15.0.1" "coloredlogs" \
++      --replace "pytz>=2023.3" "pytz"
+   '';
  
-   meta = with lib; {
-+    changelog = "https://github.com/pyinsteon/insteon-panel/releases/tag/${version}";
-     description = "The Insteon frontend for Home Assistant";
--    homepage = "https://github.com/teharris1/insteon-panel";
-+    homepage = "https://github.com/pyinsteon/insteon-panel";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
-   };
+   checkPhase = ''
