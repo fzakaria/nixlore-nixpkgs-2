@@ -1,19 +1,20 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkNugetSource: remove mono from build closure
-Date: Thu, 04 May 2023 19:45:37 +0000
-Message-ID: <229851.r1413804174@nixpkgs.nixlore.dev>
-In-Reply-To: <229851@nixpkgs.nixlore.dev>
-References: <229851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.11] python310Packages.django_3: 3.2.18 -> 3.2.19
+Date: Thu, 04 May 2023 19:45:49 +0000
+Message-ID: <229960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229851#pullrequestreview-1413804174
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229960
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-22.11`, triggered by a label in #229893.
 
-LGTM, got nothing to add other than perhaps suggesting some minor tweaks to the python script (like using Path.glob() and generators instead of list comprehensions).
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: huantianad <huantianad@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229960
+base-commit: 8e5547fac13156134d58ad987dee65440c42eb11
