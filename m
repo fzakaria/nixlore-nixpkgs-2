@@ -1,25 +1,27 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] d2: 0.4.1 -> 0.4.2
-Date: Thu, 04 May 2023 13:45:05 +0000
-Message-ID: <229849.r1413135731@nixpkgs.nixlore.dev>
-In-Reply-To: <229849@nixpkgs.nixlore.dev>
-References: <229849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butt: init at 0.1.37
+Date: Thu, 04 May 2023 13:45:32 +0000
+Message-ID: <229856.rc1185041988@nixpkgs.nixlore.dev>
+In-Reply-To: <229856.patch.4421059915b7@nixpkgs.nixlore.dev>
+References: <229856@nixpkgs.nixlore.dev> <229856.patch.4421059915b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229849#pullrequestreview-1413135731
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229856#discussion_r1185041988
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/butt/default.nix b/pkgs/applications/audio/butt/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    curl
+> +  ];
+> +
+> +  postInstall = ''
+> +    cp -r usr/share $out/
+> +  '';
+> +
+> +  meta = {
 
-Apps builds and runs well :+1:
-
-Result of `nixpkgs-review pr 229849` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- d2
-
-Reviewed-by: DarkOnion0 <DarkOnion0@users.noreply.github.com>
+Thanks for not nesting `with`s :)
