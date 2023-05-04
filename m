@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell.compiler.ghcjs fails to build on macOS
-Date: Wed, 03 May 2023 09:46:53 +0000
-Message-ID: <207527.c1532738275@nixpkgs.nixlore.dev>
-In-Reply-To: <207527@nixpkgs.nixlore.dev>
-References: <207527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
+Date: Thu, 04 May 2023 08:43:40 +0000
+Message-ID: <207308.c1534319535@nixpkgs.nixlore.dev>
+In-Reply-To: <207308@nixpkgs.nixlore.dev>
+References: <207308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207527#issuecomment-1532738275
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#issuecomment-1534319535
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is “just” a flaky test suite (or was). The issue doesn't seem to be present anymore (`haskell.compiler.ghcjs.bootPkgs.http2` currently builds fine on darwin).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-There has also been unrelated ghcjs breakage, so I'd encourage you to test 44f30edf5661d86fb3a95841c35127f3d0ea8b0f (or more recent) again.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/928
