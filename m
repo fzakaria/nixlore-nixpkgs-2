@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] terraform-providers.oci: 4.118.0 -> 4.119.0
-Date: Thu, 04 May 2023 03:18:13 +0000
-Message-ID: <229794.patch.cf6cd9736f08@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] terraform-providers.vault: 3.15.0 -> 3.15.1
+Date: Thu, 04 May 2023 03:18:14 +0000
+Message-ID: <229794.patch.91c161a43a6c@nixpkgs.nixlore.dev>
 In-Reply-To: <229794@nixpkgs.nixlore.dev>
 References: <229794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229794/commits/cf6cd9736f08034ea0a3c706081cab15d16edfe9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229794/commits/91c161a43a6c639c022a83432e395e93a1206e22
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b713e0c9742e..24d2ef027627 100644
+index 24d2ef027627..142cc1879cd0 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -810,11 +810,11 @@
-     "vendorHash": "sha256-LRIfxQGwG988HE5fftGl6JmBG7tTknvmgpm4Fu1NbWI="
+@@ -1180,12 +1180,12 @@
+     "vendorHash": "sha256-bNE5HxOcj0K2vdqWPVECeTojnWz0hF9mw0TnRRBhqkQ="
    },
-   "oci": {
--    "hash": "sha256-WtdB5aI5YS5Kc33g3RXh/gneOVXhhhKXq+pW+fm44/I=",
-+    "hash": "sha256-/p/NBw8dPzStLs9LTvvqDUSNJ9oMCG0e4bT+gIsPEGA=",
-     "homepage": "https://registry.terraform.io/providers/oracle/oci",
-     "owner": "oracle",
-     "repo": "terraform-provider-oci",
--    "rev": "v4.118.0",
-+    "rev": "v4.119.0",
+   "vault": {
+-    "hash": "sha256-oyR9xqEnpt5JoTIe1jgV3aMDxKFdvrDx39UWNc5ECTM=",
++    "hash": "sha256-etQTHPZ1bngVMpeQ/IZ8yaoe94ZPNT2IG4ip4d+73Xg=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/vault",
+     "owner": "hashicorp",
+     "proxyVendor": true,
+     "repo": "terraform-provider-vault",
+-    "rev": "v3.15.0",
++    "rev": "v3.15.1",
      "spdx": "MPL-2.0",
-     "vendorHash": null
+     "vendorHash": "sha256-Ox8Onq44NdE/KMrmzbOpKetJKww9T2PvEliLbWU/bLU="
    },
