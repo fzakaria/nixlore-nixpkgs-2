@@ -1,36 +1,33 @@
-From: "tilpner" <git@tilpner.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update tilpner
-Date: Thu, 04 May 2023 14:35:58 +0000
-Message-ID: <229912.patch.2b615ebf84de@nixpkgs.nixlore.dev>
-In-Reply-To: <229912@nixpkgs.nixlore.dev>
-References: <229912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivictpp: init at 0.3.1
+Date: Thu, 04 May 2023 14:39:25 +0000
+Message-ID: <229909.rc1185118139@nixpkgs.nixlore.dev>
+In-Reply-To: <229909.patch.d7a9402f63e4@nixpkgs.nixlore.dev>
+References: <229909@nixpkgs.nixlore.dev> <229909.patch.d7a9402f63e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229912/commits/2b615ebf84def4b295484bc64dc225226c28279c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229909#discussion_r1185118139
 X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/vivictpp/default.nix b/pkgs/applications/video/vivictpp/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    patchShebangs .
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "An easy to use tool for subjective comparison of the visual quality of different encodings of the same video source";
+> +    homepage = "https://github.com/vivictorg/vivictpp";
+> +    license = licenses.gpl2Plus;
+> +    platforms = platforms.unix;
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7e4224d529c3..e9f8aef688e5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15644,10 +15644,11 @@
-     githubId = 18621411;
-   };
-   tilpner = {
--    email = "till@hoeppner.ws";
-+    name = "Till Höppner";
-+    email = "nixpkgs@tilpner.com";
-+    matrix = "@tilpner:tx0.co";
-     github = "tilpner";
-     githubId = 4322055;
--    name = "Till Höppner";
-   };
-   timbertson = {
-     email = "tim@gfxmonk.net";
+This is a guess.
+
+The [project's README](https://github.com/vivictorg/vivictpp#other-platforms) says
+
+> Vivict++ is intended to be cross platform, so building on Windows or macOS should be possible. Testing and help would be appreciated.
+
+I have no easy way of testing whether it builds/runs on darwin, or non-linux unix variants.
