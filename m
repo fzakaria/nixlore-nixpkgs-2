@@ -1,18 +1,23 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: offer Linux kernel DRM circumvention option to enable ZFS on 6.2+
-Date: Thu, 04 May 2023 17:26:25 +0000
-Message-ID: <227165.c1535146382@nixpkgs.nixlore.dev>
-In-Reply-To: <227165@nixpkgs.nixlore.dev>
-References: <227165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doxygen: enable sqlite3 output
+Date: Thu, 04 May 2023 18:05:38 +0000
+Message-ID: <227485.rc1185345517@nixpkgs.nixlore.dev>
+In-Reply-To: <227485.rc1185261976@nixpkgs.nixlore.dev>
+References: <227485@nixpkgs.nixlore.dev> <227485.rc1185261976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227165#issuecomment-1535146382
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227485#discussion_r1185345517
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a new approach which is more honest about what we are offering. :)
-NixOS won't distribute ZFS kernels for 6.2+ this way, so I don't think there's any risk for the project anymore.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17982,9 +17982,10 @@ with pkgs;
+>  
+>    dot2tex = with python3.pkgs; toPythonApplication dot2tex;
+>  
+> -  doxygen = callPackage ../development/tools/documentation/doxygen {
+> +
 
-Anyone who wants to cache it and circumvent Linux access control/DRM protection for putting a CPU in the right mode for doing SIMD can now enjoy doing it in one flag.
+Adopted change locally; will be fixed next time I force-push.
