@@ -1,18 +1,27 @@
-From: "alexjp" <alexjp@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `plasmashell -v` segfaults
-Date: Wed, 03 May 2023 19:38:27 +0000
-Message-ID: <220168.c1533615535@nixpkgs.nixlore.dev>
-In-Reply-To: <220168@nixpkgs.nixlore.dev>
-References: <220168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: init at v0.0.31
+Date: Thu, 04 May 2023 19:47:31 +0000
+Message-ID: <220057.rc1185448701@nixpkgs.nixlore.dev>
+In-Reply-To: <220057.patch.e684920f0d59@nixpkgs.nixlore.dev>
+References: <220057@nixpkgs.nixlore.dev> <220057.patch.e684920f0d59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220168#issuecomment-1533615535
-X-GitHub-Login: alexjp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220057#discussion_r1185448701
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `steam-run plasmashell -v` will hide the crash
+> diff --git a/pkgs/development/tools/mcap/mcap-cli/default.nix b/pkgs/development/tools/mcap/mcap-cli/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  version = "0.0.28";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "foxglove";
+> +    repo = "mcap";
+> +    rev = "fd3ecada218f41929c6d430acba3561e5ebfaf08";
+> +    sha256 = "sha256-pIZThgb0wRmhNi3YrYTC+Tr6a/4Q7CWuHw+icjb1p8g=";
+> +  } + "/go/cli/mcap";
 
-Ohh sorry ... i didn't do a rigorous analysis of the issue, so the crash was only hidden!
-Thanks!
+Using `sourceRoot` would be more idiomatic.
