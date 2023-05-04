@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin{-native}: 1.8.20 -> 1.8.21
-Date: Thu, 04 May 2023 11:03:25 +0000
-Message-ID: <228454.merged.1683198205@nixpkgs.nixlore.dev>
-In-Reply-To: <228454@nixpkgs.nixlore.dev>
-References: <228454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-scanner: 1.3.1 -> 1.3.2
+Date: Thu, 04 May 2023 17:09:43 +0000
+Message-ID: <228499.r1413540770@nixpkgs.nixlore.dev>
+In-Reply-To: <228499@nixpkgs.nixlore.dev>
+References: <228499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228454
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228499#pullrequestreview-1413540770
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 743e10b10ae7f126c372ede1bb806e97e1a7e510.
+Approved.
+
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
