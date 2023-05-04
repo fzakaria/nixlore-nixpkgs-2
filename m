@@ -1,15 +1,17 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.kmonad-vim: init at unstable-2022-03-20
-Date: Thu, 04 May 2023 15:00:17 +0000
-Message-ID: <229916.closed.1683212417@nixpkgs.nixlore.dev>
-In-Reply-To: <229916@nixpkgs.nixlore.dev>
-References: <229916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moar: 1.13.0 -> 1.14.0
+Date: Thu, 04 May 2023 15:00:52 +0000
+Message-ID: <229876.r1413335377@nixpkgs.nixlore.dev>
+In-Reply-To: <229876@nixpkgs.nixlore.dev>
+References: <229876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229916
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229876#pullrequestreview-1413335377
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
