@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpacks: 1.6.1 -> 1.7.0
-Date: Thu, 04 May 2023 15:08:40 +0000
-Message-ID: <229801.merged.1683212920@nixpkgs.nixlore.dev>
-In-Reply-To: <229801@nixpkgs.nixlore.dev>
-References: <229801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.37.0 -> 0.38.1
+Date: Thu, 04 May 2023 15:09:42 +0000
+Message-ID: <229790.r1413353578@nixpkgs.nixlore.dev>
+In-Reply-To: <229790@nixpkgs.nixlore.dev>
+References: <229790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229790#pullrequestreview-1413353578
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abb6256d51df5bab4798a995f9dc3341df053c03.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
