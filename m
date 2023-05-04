@@ -1,30 +1,29 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_awswrangler_2.19.0_=E2=86=92_3.0.0?=
-Date: Thu, 04 May 2023 13:52:50 +0000
-Message-ID: <229905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] offzip: init at 0.4.1
+Date: Thu, 04 May 2023 13:57:20 +0000
+Message-ID: <229819.rc1185060905@nixpkgs.nixlore.dev>
+In-Reply-To: <229819.patch.12939b2d6ed7@nixpkgs.nixlore.dev>
+References: <229819@nixpkgs.nixlore.dev> <229819.patch.12939b2d6ed7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229905
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229819#discussion_r1185060905
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: awswrangler
-- Latest released version: 3.0.0
+> diff --git a/pkgs/tools/compression/offzip/default.nix b/pkgs/tools/compression/offzip/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  ];
+> +
+> +  makeFlags = [
+> +    "PREFIX=${placeholder "out"}"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "a tool to unpack the zip data contained in any type of file";
 
-- Current version on the unstable channel: 2.19.0
-- Current version on the stable/release channel:
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@mcwitt
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/229905
+```suggestion
+    description = "A tool to unpack the zip data contained in any type of file";
+```
