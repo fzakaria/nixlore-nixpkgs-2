@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-utils: unstable-2020-10-21 -> unstable-2022-11-06
-Date: Thu, 04 May 2023 17:22:17 +0000
-Message-ID: <229556.c1535139730@nixpkgs.nixlore.dev>
-In-Reply-To: <229556@nixpkgs.nixlore.dev>
-References: <229556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opensnitch: Add support for EPBF process monitor
+Date: Thu, 04 May 2023 17:26:45 +0000
+Message-ID: <229627.c1535146731@nixpkgs.nixlore.dev>
+In-Reply-To: <229627@nixpkgs.nixlore.dev>
+References: <229627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229556#issuecomment-1535139730
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229627#issuecomment-1535146731
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do think this PR looks "more correct", but either way. Might be a good chance to help guide a future new contributor too!
+If we target master after 23.05 release we might drop this kernel version condition?
