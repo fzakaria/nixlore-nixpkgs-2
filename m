@@ -1,62 +1,142 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs_14: is EOL on 2023-04-30, nodejs_16: goes EOL during 23.05 release
-Date: Thu, 04 May 2023 23:13:14 +0000
-Message-ID: <229910.c1535516743@nixpkgs.nixlore.dev>
-In-Reply-To: <229910@nixpkgs.nixlore.dev>
-References: <229910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.hijri-converter: 2.2.4 -> 2.3.1
+Date: Thu, 04 May 2023 23:16:34 +0000
+Message-ID: <230013.c1535518531@nixpkgs.nixlore.dev>
+In-Reply-To: <230013@nixpkgs.nixlore.dev>
+References: <230013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229910#issuecomment-1535516743
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230013#issuecomment-1535518531
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Head's up. Your package is using `nodejs_14`, which we are going to mark vulnerable (because EOL) before the 23.05 branch-off.
+Result of `nixpkgs-review pr 230013` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-And remember that there is now `buildNpmPackage`, that can be used to build npm projects (those with a `package-lock.json` lockfile).
+  4 packages failed to build:
 
-- isso
-  - https://github.com/NixOS/nixpkgs/pull/233399
-- onlykey @kalbasit 
-- ldgallery @pacien 
-- ntfy-sh @arjan-s 
-  - https://github.com/NixOS/nixpkgs/pull/230188
-- botamusique @infinisil 
-  - https://github.com/NixOS/nixpkgs/pull/230092
-- airfield @offlinehacker 
-  - https://github.com/NixOS/nixpkgs/pull/232907
-- vadmicn.vscode-lldb @superherointj 
-  - https://github.com/NixOS/nixpkgs/pull/233133
-- archisteamfarm @legendofmiracles 
-  - https://github.com/NixOS/nixpkgs/pull/230560
-- spacegun @kampka 
-  - #232957
-- matrix-recorder @7c6f434c 
-  - #233244
-- cz-cli @lovesegfault 
-  - https://github.com/NixOS/nixpkgs/pull/232846
-- base16-builder @garbas 
-  - #231069
-- mjolnir @jojosch
-  - #232017 
-- psitransfer @hyshka 
-  - https://github.com/NixOS/nixpkgs/pull/230392
-- ethercalc @iblech 
-  - https://github.com/NixOS/nixpkgs/pull/231102
-- whitebophir @iblech 
-  - https://github.com/NixOS/nixpkgs/pull/231093
-- haste-server @mkg20001 
-  - https://github.com/NixOS/nixpkgs/pull/230502
-- navidrome @squalus
-  - #229953 
-- jellyfin @nyanloutre @minijackson @purcell @jojosch 
-  - https://github.com/NixOS/nixpkgs/pull/230474
-- mx-puppet-discord @expipiplus1 
-- ariang @Stunkymonkey
-  - https://github.com/NixOS/nixpkgs/pull/230204
-- newman @freezeboy 
-  - https://github.com/NixOS/nixpkgs/pull/233154
-- elm @turbomack @jonringer 
-  - https://github.com/NixOS/nixpkgs/pull/230184
-  - https://github.com/NixOS/nixpkgs/pull/230543
+- python310Packages.python-binance
+- python310Packages.python-binance.dist
+- python311Packages.python-binance
+- python311Packages.python-binance.dist
+
+  117 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- calcure
+- calcure.dist
+- csvs-to-sqlite
+- csvs-to-sqlite.dist
+- dooit
+- dooit.dist
+- gruut (python310Packages.gruut)
+- gruut.dist (python310Packages.gruut.dist)
+- home-assistant-cli
+- home-assistant-cli.dist
+- home-assistant-component-tests.gdacs
+- home-assistant-component-tests.geo_rss_events
+- home-assistant-component-tests.ign_sismologia
+- home-assistant-component-tests.qld_bushfire
+- home-assistant-component-tests.renault
+- home-assistant-component-tests.unifiprotect
+- home-assistant-component-tests.workday
+- invoice2data
+- invoice2data.dist
+- khoj
+- khoj.dist
+- komikku
+- paperless-ngx
+- parsedmarc (python310Packages.parsedmarc)
+- parsedmarc.dist (python310Packages.parsedmarc.dist)
+- python310Packages.aio-georss-client
+- python310Packages.aio-georss-client.dist
+- python310Packages.aio-georss-gdacs
+- python310Packages.aio-georss-gdacs.dist
+- python310Packages.asf-search
+- python310Packages.asf-search.dist
+- python310Packages.dateparser
+- python310Packages.dateparser.dist
+- python310Packages.flask-common
+- python310Packages.flask-common.dist
+- python310Packages.georss-client
+- python310Packages.georss-client.dist
+- python310Packages.georss-generic-client
+- python310Packages.georss-generic-client.dist
+- python310Packages.georss-ign-sismologia-client
+- python310Packages.georss-ign-sismologia-client.dist
+- python310Packages.georss-ingv-centro-nazionale-terremoti-client
+- python310Packages.georss-ingv-centro-nazionale-terremoti-client.dist
+- python310Packages.georss-nrcan-earthquakes-client
+- python310Packages.georss-nrcan-earthquakes-client.dist
+- python310Packages.georss-qld-bushfire-alert-client
+- python310Packages.georss-qld-bushfire-alert-client.dist
+- python310Packages.georss-tfs-incidents-client
+- python310Packages.georss-tfs-incidents-client.dist
+- python310Packages.georss-wa-dfes-client
+- python310Packages.georss-wa-dfes-client.dist
+- python310Packages.hijri-converter
+- python310Packages.hijri-converter.dist
+- python310Packages.holidays
+- python310Packages.holidays.dist
+- python310Packages.maya
+- python310Packages.maya.dist
+- python310Packages.pyunifiprotect
+- python310Packages.pyunifiprotect.dist
+- python310Packages.renault-api
+- python310Packages.renault-api.dist
+- python310Packages.secure
+- python310Packages.secure.dist
+- python310Packages.wktutils
+- python310Packages.wktutils.dist
+- python311Packages.aio-georss-client
+- python311Packages.aio-georss-client.dist
+- python311Packages.aio-georss-gdacs
+- python311Packages.aio-georss-gdacs.dist
+- python311Packages.asf-search
+- python311Packages.asf-search.dist
+- python311Packages.dateparser
+- python311Packages.dateparser.dist
+- python311Packages.flask-common
+- python311Packages.flask-common.dist
+- python311Packages.georss-client
+- python311Packages.georss-client.dist
+- python311Packages.georss-generic-client
+- python311Packages.georss-generic-client.dist
+- python311Packages.georss-ign-sismologia-client
+- python311Packages.georss-ign-sismologia-client.dist
+- python311Packages.georss-ingv-centro-nazionale-terremoti-client
+- python311Packages.georss-ingv-centro-nazionale-terremoti-client.dist
+- python311Packages.georss-nrcan-earthquakes-client
+- python311Packages.georss-nrcan-earthquakes-client.dist
+- python311Packages.georss-qld-bushfire-alert-client
+- python311Packages.georss-qld-bushfire-alert-client.dist
+- python311Packages.georss-tfs-incidents-client
+- python311Packages.georss-tfs-incidents-client.dist
+- python311Packages.georss-wa-dfes-client
+- python311Packages.georss-wa-dfes-client.dist
+- python311Packages.gruut
+- python311Packages.gruut.dist
+- python311Packages.hijri-converter
+- python311Packages.hijri-converter.dist
+- python311Packages.holidays
+- python311Packages.holidays.dist
+- python311Packages.maya
+- python311Packages.maya.dist
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python311Packages.pyunifiprotect
+- python311Packages.pyunifiprotect.dist
+- python311Packages.renault-api
+- python311Packages.renault-api.dist
+- python311Packages.secure
+- python311Packages.secure.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+- tts
+- tts.dist
+- unifi-protect-backup
+- unifi-protect-backup.dist
+- webmacs
+- webmacs.dist
