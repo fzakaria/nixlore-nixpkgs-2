@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automatic-timezoned: 1.0.85 -> 1.0.87
-Date: Thu, 04 May 2023 14:57:59 +0000
-Message-ID: <229907.merged.1683212279@nixpkgs.nixlore.dev>
-In-Reply-To: <229907@nixpkgs.nixlore.dev>
-References: <229907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyvicare: 2.25.0 -> 2.27.1
+Date: Thu, 04 May 2023 14:58:45 +0000
+Message-ID: <229842.merged.1683212325@nixpkgs.nixlore.dev>
+In-Reply-To: <229842@nixpkgs.nixlore.dev>
+References: <229842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229907
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229842
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5807490cad2202ae401a5762ecd9f58e94629191.
+Merged into master as 641146976bee44409ae67e066d7740a21f52fb9c.
