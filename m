@@ -1,41 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/31] home-assistant.intents: 2023.3.29 -> 2023.4.26
-Date: Thu, 04 May 2023 00:41:21 +0000
-Message-ID: <229780.patch.9cb81c3cff74@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/31] python310Packages.insteon-frontend-home-assistant: 0.3.4 -> 0.3.5-1
+Date: Thu, 04 May 2023 00:41:22 +0000
+Message-ID: <229780.patch.97c3bc59e1a8@nixpkgs.nixlore.dev>
 In-Reply-To: <229780@nixpkgs.nixlore.dev>
 References: <229780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229780/commits/9cb81c3cff745827bf6581babd168b93dfff4317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229780/commits/97c3bc59e1a807ec4b96e587093b590942f2734a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/intents/compare/refs/tags/2023.3.29...2023.4.26
+https://github.com/pyinsteon/insteon-panel/releases/tag/0.3.5
 ---
- pkgs/servers/home-assistant/intents.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../insteon-frontend-home-assistant/default.nix            | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
-index 5b9303583405..4444d6e9a242 100644
---- a/pkgs/servers/home-assistant/intents.nix
-+++ b/pkgs/servers/home-assistant/intents.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
+index 7c2ca75f3c4b..e2008e29dbad 100644
+--- a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
++++ b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
+@@ -7,14 +7,14 @@
  
  buildPythonPackage rec {
-   pname = "home-assistant-intents";
--  version = "2023.3.29";
-+  version = "2023.4.26";
+   pname = "insteon-frontend-home-assistant";
+-  version = "0.3.4";
++  version = "0.3.5-1";
    format = "pyproject";
  
-   disabled = pythonOlder "3.9";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "home-assistant";
-     repo = "intents";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wMm2C2C+2+pW5kgMHoYFKpwnOJbS5RwpZK5HiAno0H8=";
-+    hash = "sha256-l22+scT/4qIU5qWlWURr5wVEBoWNXGqYEaS3IVwG1Zs=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-c4IvtTn1pLcPHKPyP0FRv3NOu1+Ie42B/Jkc7ej1Roo=";
++    hash = "sha256-R+P4pgKbLvf0mwpSDoujCvlJe/yS+nvSJ7ewLVOOg/0=";
    };
  
-   sourceRoot = "source/package";
+   nativeBuildInputs = [
+@@ -29,8 +29,9 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/pyinsteon/insteon-panel/releases/tag/${version}";
+     description = "The Insteon frontend for Home Assistant";
+-    homepage = "https://github.com/teharris1/insteon-panel";
++    homepage = "https://github.com/pyinsteon/insteon-panel";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dotlambda ];
+   };
