@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: Move package overrides to build-support
-Date: Thu, 04 May 2023 13:52:18 +0000
-Message-ID: <229861.c1534822411@nixpkgs.nixlore.dev>
-In-Reply-To: <229861@nixpkgs.nixlore.dev>
-References: <229861@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_awswrangler_2.19.0_=E2=86=92_3.0.0?=
+Date: Thu, 04 May 2023 13:52:50 +0000
+Message-ID: <229905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229861#issuecomment-1534822411
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229905
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+- Package name: awswrangler
+- Latest released version: 3.0.0
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2171
+- Current version on the unstable channel: 2.19.0
+- Current version on the stable/release channel:
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@mcwitt
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229905
