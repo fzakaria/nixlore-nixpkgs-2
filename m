@@ -1,25 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualisation/qemu-vm: fix unescaped bash variable in shell script
-Date: Thu, 04 May 2023 10:41:32 +0000
-Message-ID: <229845.rc1184846657@nixpkgs.nixlore.dev>
-In-Reply-To: <229845.patch.996db6d059cd@nixpkgs.nixlore.dev>
-References: <229845@nixpkgs.nixlore.dev> <229845.patch.996db6d059cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlflow-server: fix build
+Date: Thu, 04 May 2023 10:42:53 +0000
+Message-ID: <229870.rc1184847721@nixpkgs.nixlore.dev>
+In-Reply-To: <229870.rc1184836952@nixpkgs.nixlore.dev>
+References: <229870@nixpkgs.nixlore.dev> <229870.rc1184836952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229845#discussion_r1184846657
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229870#discussion_r1184847721
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -130,7 +130,7 @@ let
->            ${concatStringsSep " \\\n" ([ "-f qcow2" ]
->            ++ optional (cfg.useBootLoader && cfg.useDefaultFilesystems) "-F qcow2 -b ${systemImage}/nixos.qcow2"
->            ++ optional (!(cfg.useBootLoader && cfg.useDefaultFilesystems)) "-o size=${toString config.virtualisation.diskSize}M"
-> -          ++ [ "$NIX_DISK_IMAGE" ])}
-> +          ++ [ ''"$NIX_DISK_IMAGE"'' ])}
+> diff --git a/pkgs/servers/mlflow-server/default.nix b/pkgs/servers/mlflow-server/default.nix
+> @@ -5,7 +5,7 @@ let
+>  in
+>  py.toPythonApplication
+>    (py.mlflow.overridePythonAttrs(old: rec {
+> -    pname = "mlflow-server";
+> +    # pname = "mlflow-server";
 
-```suggestion
-          ++ [ escapeShellArg "$NIX_DISK_IMAGE" ])}
-```
+fixed.
