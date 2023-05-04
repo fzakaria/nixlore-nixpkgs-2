@@ -1,44 +1,56 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] cctools: make cctools-llvm the default on Darwin
-Date: Thu, 04 May 2023 01:55:09 +0000
-Message-ID: <229786.patch.00d7447cfc3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] swift-corelibs: set NIX_COREFOUNDATION_RPATH in a hook
+Date: Thu, 04 May 2023 01:55:10 +0000
+Message-ID: <229786.patch.6d27e3a489dd@nixpkgs.nixlore.dev>
 In-Reply-To: <229786@nixpkgs.nixlore.dev>
 References: <229786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229786/commits/00d7447cfc3b9c8cac874a3e88a60fdad97fb7aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229786/commits/6d27e3a489ddfe8382c978ea652ad38ae78cfd40
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/darwin-packages.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Closes #230870. Thanks to @eliasnaur for the test case and for rasining
+awareness and to @veprbl for the work done on #111385.
 
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index b6e70772d04a..95eef82b3283 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -100,7 +100,9 @@ impure-cmds // appleSourcePackages // chooseLibs // {
-     bintools = self.binutils-unwrapped;
-   };
+This takes a slightly different approach from those two PRs. The hook is
+set unconditionally. The stdenv bootstrap doesn’t really need CF at all,
+so setting the hook is harmless. This simplifies things.
+---
+ pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix  | 4 +++-
+ .../darwin/swift-corelibs/pure-corefoundation-hook.sh      | 7 +++++++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/darwin/swift-corelibs/pure-corefoundation-hook.sh
+
+diff --git a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
+index 7c48d695e11d..1e7aeb3689ea 100644
+--- a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
++++ b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchurl, ninja, python3, curl, libxml2, objc4, ICU }:
++{ lib, stdenv, fetchFromGitHub, fetchurl, makeSetupHook, ninja, python3, curl, libxml2, objc4, ICU }:
  
--  cctools = callPackage ../os-specific/darwin/cctools/port.nix {
-+  cctools = self.cctools-llvm;
+ let
+   # 10.12 adds a new sysdir.h that our version of CF in the main derivation depends on, but
+@@ -104,4 +104,6 @@ stdenv.mkDerivation {
+       ln -s Versions/Current/$i $base/$i
+     done
+   '';
 +
-+  cctools-port = callPackage ../os-specific/darwin/cctools/port.nix {
-     stdenv = if stdenv.isDarwin then stdenv else pkgs.libcxxStdenv;
-   };
- 
-@@ -108,6 +110,10 @@ impure-cmds // appleSourcePackages // chooseLibs // {
-     stdenv = if stdenv.isDarwin then stdenv else pkgs.libcxxStdenv;
-   };
- 
-+  cctools-llvm = callPackage ../os-specific/darwin/cctools/llvm.nix {
-+    stdenv = if stdenv.isDarwin then stdenv else pkgs.libcxxStdenv;
-+  };
-+
-   # TODO(@connorbaker): See https://github.com/NixOS/nixpkgs/issues/229389.
-   cf-private = self.apple_sdk.frameworks.CoreFoundation;
- 
++    darwinEnvHook = makeSetupHook { name = "darwin-env-hook"; } ./pure-corefoundation-hook.sh;
+ }
+diff --git a/pkgs/os-specific/darwin/swift-corelibs/pure-corefoundation-hook.sh b/pkgs/os-specific/darwin/swift-corelibs/pure-corefoundation-hook.sh
+new file mode 100644
+index 000000000000..d5539f50861a
+--- /dev/null
++++ b/pkgs/os-specific/darwin/swift-corelibs/pure-corefoundation-hook.sh
+@@ -0,0 +1,7 @@
++usePureCoreFoundation() {
++# Avoid overriding value set by the impure CF
++    if [ -z "${NIX_COREFOUNDATION_RPATH:-}" ]; then
++        export NIX_COREFOUNDATION_RPATH=@out@/Library/Frameworks
++    fi
++}
++addEnvHooks "$hostOffset" usePureCoreFoundation
