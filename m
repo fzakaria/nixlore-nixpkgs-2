@@ -1,68 +1,113 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/30] n98-magerun2: use `builbComposerProject` builder
-Date: Thu, 04 May 2023 20:51:20 +0000
-Message-ID: <229969.patch.862afbcb2380@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/30] phpactor: use `buildComposerProject` builder
+Date: Thu, 04 May 2023 20:51:21 +0000
+Message-ID: <229969.patch.485f79a4cd7d@nixpkgs.nixlore.dev>
 In-Reply-To: <229969@nixpkgs.nixlore.dev>
 References: <229969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229969/commits/862afbcb2380d91878f3333473ac5cfeda9883c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229969/commits/485f79a4cd7d809cb0b0cd25c4c743ae9ddd95ea
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/n98-magerun2/default.nix       | 31 +++++--------------
- 1 file changed, 8 insertions(+), 23 deletions(-)
+ pkgs/development/tools/phpactor/default.nix | 79 +++------------------
+ 1 file changed, 11 insertions(+), 68 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/n98-magerun2/default.nix b/pkgs/development/tools/misc/n98-magerun2/default.nix
-index d9c138281ed4..0a728ecd303f 100644
---- a/pkgs/development/tools/misc/n98-magerun2/default.nix
-+++ b/pkgs/development/tools/misc/n98-magerun2/default.nix
-@@ -1,32 +1,17 @@
--{ stdenv, fetchFromGitHub, makeWrapper, unzip, lib, php }:
-+{ lib, fetchFromGitHub, php80 }:
+diff --git a/pkgs/development/tools/phpactor/default.nix b/pkgs/development/tools/phpactor/default.nix
+index b657b9d8a494..3afba72ce8ec 100644
+--- a/pkgs/development/tools/phpactor/default.nix
++++ b/pkgs/development/tools/phpactor/default.nix
+@@ -1,79 +1,22 @@
+-{ lib, stdenvNoCC, fetchFromGitHub, php, phpPackages }:
++{ lib, fetchFromGitHub, php }:
  
 -let
-+php80.buildComposerProject (finalAttrs: {
-   pname = "n98-magerun2";
--  version = "6.1.1";
--in
--stdenv.mkDerivation {
--  inherit pname version;
-+  version = "7.0.3";
+-  version = "2023.01.21";
++php.buildComposerProject (finalAttrs: {
++  pname = "phpactor";
++  version = "2023.04.10";
  
    src = fetchFromGitHub {
-     owner = "netz98";
--    repo = "n98-magerun2-dist";
+     owner = "phpactor";
+     repo = "phpactor";
 -    rev = version;
--    sha256 = "sha256-D2U1kLG6sOpBHDzNQ/LbiFUknvFhK+rkOPgWvW0pNmY=";
-+    repo = "n98-magerun2";
+-    hash = "sha256-jWZgBEaffjQ5wCStSEe+eIi7BJt6XAQFEjmq5wvW5V8=";
 +    rev = finalAttrs.version;
-+    sha256 = "sha256-nONON259eYPtuJLaBOdMfZ62NVc1e8BYHKhpsqxoLJ8=";
++    hash = "sha256-nEerwOrXsghdLxG1iVK5pNgLkYFJWqmfL4HMRkjiYdI=";
    };
  
--  dontUnpack = true;
+-  vendor = stdenvNoCC.mkDerivation rec {
+-    pname = "phpactor-vendor";
+-    inherit src version;
 -
--  nativeBuildInputs = [ makeWrapper ];
+-
+-    # See https://github.com/NixOS/nix/issues/6660
+-    dontPatchShebangs = true;
+-
+-    nativeBuildInputs = [
+-      php
+-      phpPackages.composer
+-    ];
+-
+-    buildPhase = ''
+-      runHook preBuild
+-
+-      substituteInPlace composer.json \
+-        --replace '"config": {' '"config": { "autoloader-suffix": "Phpactor",' \
+-        --replace '"name": "phpactor/phpactor",' '"name": "phpactor/phpactor", "version": "${version}",'
+-      composer install --no-interaction --optimize-autoloader --no-dev --no-scripts
+-
+-      runHook postBuild
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir -p $out
+-      cp -ar ./vendor $out/
+-
+-      runHook postInstall
+-    '';
++  vendorHash = "sha256-e7bZkcVKWkUet4wuyj0+VPCQlKvGRfdmmxK/SMEsf1M=";
+ 
+-    outputHashMode = "recursive";
+-    outputHashAlgo = "sha256";
+-    outputHash = "sha256-7R6nadWFv7A5Hv14D9egsTD/zcKK5uK9LQlHmwtbKdE=";
+-  };
+-in
+-stdenvNoCC.mkDerivation {
+-  pname = "phpactor";
+-  inherit src version;
+-
+-  buildInputs = [
+-    php
+-  ];
+-
+-  dontBuild = true;
 -
 -  installPhase = ''
 -    runHook preInstall
--    mkdir -p $out/bin
--    install -D $src/n98-magerun2 $out/libexec/n98-magerun2/n98-magerun2-${version}.phar
--    makeWrapper ${php}/bin/php $out/bin/n98-magerun2 \
--      --add-flags "$out/libexec/n98-magerun2/n98-magerun2-${version}.phar" \
--      --prefix PATH : ${lib.makeBinPath [ unzip ]}
+-
+-    mkdir -p $out/share/php/phpactor $out/bin
+-    cp -r . $out/share/php/phpactor
+-    cp -r ${vendor}/vendor $out/share/php/phpactor
+-    ln -s $out/share/php/phpactor/bin/phpactor $out/bin/phpactor
+-
 -    runHook postInstall
 -  '';
-+  vendorHash = "sha256-OrL/2/InvI1FLaEzEdRe3MngtFlU++RC7lZbiqdWY9k=";
- 
-   meta = with lib; {
-     description = "The swiss army knife for Magento2 developers";
-@@ -35,4 +20,4 @@ stdenv.mkDerivation {
-     changelog = "https://magerun.net/category/magerun/";
-     maintainers = teams.php.members;
+-
+-  meta = {
++  meta = with lib; {
+     description = "Mainly a PHP Language Server";
+     homepage = "https://github.com/phpactor/phpactor";
+-    license = lib.licenses.mit;
+-    maintainers = lib.teams.php.members ++ [ lib.maintainers.ryantm ];
++    license = licenses.mit;
++    maintainers = with maintainers; [ ryantm ] ++ teams.php.members;
    };
+-
 -}
 +})
