@@ -1,15 +1,22 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tclx: 8.4.1 -> 8.6.1, add fgaz to maintainers
-Date: Thu, 04 May 2023 23:05:26 +0000
-Message-ID: <229974.c1535511918@nixpkgs.nixlore.dev>
-In-Reply-To: <229974@nixpkgs.nixlore.dev>
-References: <229974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.json-schema-for-humans: 0.44.4 -> 0.44.5
+Date: Thu, 04 May 2023 23:05:52 +0000
+Message-ID: <230015.c1535512239@nixpkgs.nixlore.dev>
+In-Reply-To: <230015@nixpkgs.nixlore.dev>
+References: <230015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229974#issuecomment-1535511918
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230015#issuecomment-1535512239
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, sadly I do struggle to spend much time on nixpkgs these days (and often my packages are the "this software looks cool so I'll package it so I can try it out", so I don't always use them long term) so I appreciate it. I don't have the power to merge but it looks good to me
+Result of `nixpkgs-review pr 230015` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- json-schema-for-humans (python310Packages.json-schema-for-humans)
+- json-schema-for-humans.dist (python310Packages.json-schema-for-humans.dist)
+- python311Packages.json-schema-for-humans
+- python311Packages.json-schema-for-humans.dist
