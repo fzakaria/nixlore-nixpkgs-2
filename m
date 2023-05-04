@@ -1,47 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentry-cli: 2.17.4 -> 2.17.5
-Date: Thu, 04 May 2023 09:18:54 +0000
-Message-ID: <229857.patch.f8663d8e4961@nixpkgs.nixlore.dev>
-In-Reply-To: <229857@nixpkgs.nixlore.dev>
-References: <229857@nixpkgs.nixlore.dev>
+Subject: rustc: not reproducible
+Date: Thu, 04 May 2023 09:18:58 +0000
+Message-ID: <229858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229857/commits/f8663d8e49619e9ae17b669665fd4de5968d41c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229858
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sentry-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Building this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
 
-diff --git a/pkgs/development/tools/sentry-cli/default.nix b/pkgs/development/tools/sentry-cli/default.nix
-index b61fb1e34cb4..089e2cf417d0 100644
---- a/pkgs/development/tools/sentry-cli/default.nix
-+++ b/pkgs/development/tools/sentry-cli/default.nix
-@@ -9,13 +9,13 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "sentry-cli";
--  version = "2.17.4";
-+  version = "2.17.5";
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-cli";
-     rev = version;
--    sha256 = "sha256-k5Zw4M1mDo/AIMROvpGyak2UR9GryubgyLmXF5/0JoM=";
-+    sha256 = "sha256-7qBw0MT1FM1rAbOEtVuf/XEBY8yosRWsnGwVbqpc3QQ=";
-   };
-   doCheck = false;
- 
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
-   nativeBuildInputs = [ pkg-config ];
- 
--  cargoHash = "sha256-uPlJTwm+DRY1t/jqkk0cuE7Gz327qJPnpsaTVnVWIlI=";
-+  cargoHash = "sha256-LAasV0rY4jgoC+soBshECUXvXYIe5zQZmnKtBONAD6g=";
- 
-   meta = with lib; {
-     homepage = "https://docs.sentry.io/cli/";
+Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
+
+### Steps To Reproduce
+```
+nix-build '<nixpkgs>' -A rustc --check --keep-failed
+```
+You can use `diffoscope` to analyze the differences in the output of the two builds.
+
+To view the build log of the build that produced the artifact in the binary cache:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A rustc)
+```
+### Additional context
+
+This unreproducibility seems to be sporadic, but was observed in: https://delroth.net/report-iso_minimal/diff/a0aa598dfe85be4a554c1ed73eb217db8b5f7faeea62b5d8cd5996d8b509550f-80e6fbc77b1d0b38d3dcf1c27ccdea5e1b2906aa2189e24d3a1d24fdfe2406bf.html
+
+Upstream intends to be reproducible: https://github.com/rust-lang/rust/issues/34902
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/229858
