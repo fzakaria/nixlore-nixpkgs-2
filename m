@@ -1,42 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gcc: undeterministic info pages
-Date: Thu, 04 May 2023 09:45:31 +0000
-Message-ID: <229470.c1534430512@nixpkgs.nixlore.dev>
+Date: Thu, 04 May 2023 09:55:00 +0000
+Message-ID: <229470.c1534445139@nixpkgs.nixlore.dev>
 In-Reply-To: <229470@nixpkgs.nixlore.dev>
 References: <229470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229470#issuecomment-1534430512
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229470#issuecomment-1534445139
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the saillant bit is in `gcc/Makefile.in`:
-```
-install-info:: doc installdirs \
-    $(DESTDIR)$(infodir)/cpp.info \
-    $(DESTDIR)$(infodir)/gcc.info \
-    $(DESTDIR)$(infodir)/cppinternals.info \
-    $(DESTDIR)$(infodir)/gccinstall.info \
-    $(DESTDIR)$(infodir)/gccint.info \
-    lang.install-info
+`gcc` does quite a bit of relinking and file copying in the install phase. I would suggest keeping install phase parallel.
 
-$(DESTDIR)$(infodir)/%.info: doc/%.info installdirs
-    rm -f $@
-    if [ -f $< ]; then \
-      for f in $(<)*; do \
-        realfile=`echo $$f | sed -e 's|.*/\([^/]*\)$$|\1|'`; \
-        $(INSTALL_DATA) $$f $(DESTDIR)$(infodir)/$$realfile; \
-        chmod a-x $(DESTDIR)$(infodir)/$$realfile; \
-      done; \
-    else true; fi
-    -if $(SHELL) -c 'install-info --version' >/dev/null 2>&1; then \
-      if [ -f $@ ]; then \
-        install-info --dir-file=$(DESTDIR)$(infodir)/dir $@; \
-      else true; fi; \
-    else true; fi;
-```
-I guess the root cause of the issue is that the `$(DESTDIR)$(infodir)/%.info: doc/%.info installdirs:` rule does not only output to `$(DESTDIR)$(infodir)/%.info`, but also modifies `$(DESTDIR)$(infodir)/dir` as a side effect.
+Changing makefiles might be complicated as it's a recursive makefile with different compiler frontends (`c++` and `fortran`). They ought to build and install independently (in parallel). On top of that `Makefile` regeneration requires autotools dependencies for `gcc` which makes bootstrap a bit trickier.
 
-I guess we could restructure the Makefile to install the makefile in a deterministic order, but I wonder if parallelism in the install phase is useful at all for gcc - might be OK to disable it entirely?
+https://nixos.org/manual/nixpkgs/stable/#sec-gnu-info-setup might be a less invasive way to do it. And I think it's generic enough that could be implemented as a hook for more packages.
