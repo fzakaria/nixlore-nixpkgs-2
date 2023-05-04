@@ -1,15 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc: undeterministic info pages
-Date: Thu, 04 May 2023 11:21:24 +0000
-Message-ID: <229470.c1534593950@nixpkgs.nixlore.dev>
-In-Reply-To: <229470@nixpkgs.nixlore.dev>
-References: <229470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update zimlib to 8.2.0
+Date: Thu, 04 May 2023 11:26:19 +0000
+Message-ID: <229398.c1534601192@nixpkgs.nixlore.dev>
+In-Reply-To: <229398@nixpkgs.nixlore.dev>
+References: <229398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229470#issuecomment-1534593950
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229398#issuecomment-1534601192
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if `install-info` itself could be fixed to generate consistent `dir` files regardless of the registration order of `.info` files added to it. It feels like that would be the best place to fix it properly. No idea if `dir` structure allows an extension for such mode.
+Result of `nixpkgs-review pr 229398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- zim-tools
+- zimlib
