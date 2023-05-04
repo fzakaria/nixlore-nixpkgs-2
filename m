@@ -1,42 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 2.3.216 -> 2.3.223
-Date: Thu, 04 May 2023 21:43:58 +0000
-Message-ID: <229987.patch.c35f64efbe62@nixpkgs.nixlore.dev>
-In-Reply-To: <229987@nixpkgs.nixlore.dev>
-References: <229987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.screenlogicpy: 0.8.2 -> 0.9.0
+Date: Thu, 04 May 2023 21:44:08 +0000
+Message-ID: <229988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229987/commits/c35f64efbe62f33058691e4d2cfb31079f9b068e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229988
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.3.216...2.3.223
+Diff: https://github.com/dieselrabbit/screenlogicpy/compare/refs/tags/v0.8.2...v0.9.0
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/2.3.223
+Changelog: https://github.com/dieselrabbit/screenlogicpy/releases/tag/v0.9.0
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index db35da57c663..f29278db9ac0 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -22,14 +22,14 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.3.216";
-+  version = "2.3.223";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-A9X7QrqgPgVxCf1O7dbhoaRaZDDI73e1Wl5elBZDbO4=";
-+    hash = "sha256-/m/B2yR/NxQnd2di6ERZHFTT4xOI5mH6xFQwp3p2bEo=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/229988
+base-commit: df0874c22e0d2b62d4c8b5d70433e511ad6add4e
