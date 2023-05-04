@@ -1,40 +1,35 @@
-From: "materusPL" <materusPL@users.noreply.github.com>
+From: "materus" <materus@podkos.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] amdgpu-pro-libs: init at 5.4.5
-Date: Thu, 04 May 2023 12:08:56 +0000
-Message-ID: <229886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add materus to maintainer-list
+Date: Thu, 04 May 2023 12:08:57 +0000
+Message-ID: <229886.patch.a30098d1f1c7@nixpkgs.nixlore.dev>
+In-Reply-To: <229886@nixpkgs.nixlore.dev>
+References: <229886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229886/commits/a30098d1f1c7dbb17f9f46725ea8e3b6c683ffbb
 X-GitHub-Login: materusPL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Init packages with amdgpu-pro userspace drivers (opengl, vulkan, amf) and prefixes like in nobara or arch (gl_pro, vk_pro etc.)
-Current amdgpu-pro package in nixpkgs is kernel module and seems outdated. This adds only userspace
-Would close https://github.com/NixOS/nixpkgs/issues/204502
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229886
-base-commit: 353a67c4d0f4e7d0edc6c7894745b159d9a04621
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7e4224d529c3..1f914ab69d6c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9662,6 +9662,12 @@
+     githubId = 7878181;
+     name = "Mateo Diaz";
+   };
++  materus = {
++    email = "materus@podkos.pl";
++    github = "materusPL";
++    githubId = 28183516;
++    name = "Mateusz Słodkowicz";
++  };
+   math-42 = {
+     email = "matheus.4200@gmail.com";
+     github = "Math-42";
