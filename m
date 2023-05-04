@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exoscale-cli: 1.67.0 -> 1.68.0
-Date: Thu, 04 May 2023 21:36:07 +0000
-Message-ID: <229929.merged.1683236167@nixpkgs.nixlore.dev>
-In-Reply-To: <229929@nixpkgs.nixlore.dev>
-References: <229929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.onvif-zeep-async: 1.3.1 -> 2.1.0
+Date: Thu, 04 May 2023 21:36:15 +0000
+Message-ID: <229980.c1535443955@nixpkgs.nixlore.dev>
+In-Reply-To: <229980@nixpkgs.nixlore.dev>
+References: <229980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229929
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229980#issuecomment-1535443955
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abe3b3f86a7c2fdc210c3d58275e2f39f20195e6.
+Result of `nixpkgs-review pr 229980` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.onvif
+- python310Packages.onvif-zeep-async
+- python310Packages.onvif-zeep-async.dist
+- python311Packages.onvif-zeep-async
+- python311Packages.onvif-zeep-async.dist
