@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcouchbase: 3.3.5 -> 3.3.6
-Date: Thu, 04 May 2023 12:41:15 +0000
-Message-ID: <229895.patch.b2bae4652b86@nixpkgs.nixlore.dev>
-In-Reply-To: <229895@nixpkgs.nixlore.dev>
-References: <229895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualisation/qemu-vm: fix unescaped bash variable in shell script
+Date: Thu, 04 May 2023 12:43:29 +0000
+Message-ID: <229845.rc1184961872@nixpkgs.nixlore.dev>
+In-Reply-To: <229845.rc1184846657@nixpkgs.nixlore.dev>
+References: <229845@nixpkgs.nixlore.dev> <229845.rc1184846657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229895/commits/b2bae4652b8674b5c655b50313647fa27e1fe346
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229845#discussion_r1184961872
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcouchbase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -130,7 +130,7 @@ let
+>            ${concatStringsSep " \\\n" ([ "-f qcow2" ]
+>            ++ optional (cfg.useBootLoader && cfg.useDefaultFilesystems) "-F qcow2 -b ${systemImage}/nixos.qcow2"
+>            ++ optional (!(cfg.useBootLoader && cfg.useDefaultFilesystems)) "-o size=${toString config.virtualisation.diskSize}M"
+> -          ++ [ "$NIX_DISK_IMAGE" ])}
+> +          ++ [ ''"$NIX_DISK_IMAGE"'' ])}
 
-diff --git a/pkgs/development/libraries/libcouchbase/default.nix b/pkgs/development/libraries/libcouchbase/default.nix
-index 6c4949237046..745c0e5eff60 100644
---- a/pkgs/development/libraries/libcouchbase/default.nix
-+++ b/pkgs/development/libraries/libcouchbase/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libcouchbase";
--  version = "3.3.5";
-+  version = "3.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "couchbase";
-     repo = "libcouchbase";
-     rev = version;
--    sha256 = "sha256-kaKraMdbA87+7TgauYMkIDSjy8kFpkFX0og9nkuoa84=";
-+    sha256 = "sha256-sq/sPEZO6/9WYukOQ1w47ZTW0G8uLCJqnBS6mTD6P+M=";
-   };
- 
-   cmakeFlags = [ "-DLCB_NO_MOCK=ON" ];
+Ah, I didn't know that `lib` contains such helper functions.
+
+Anyway, I don't think this works. I check the definition of `escapeShellArg`. The call `escapeShellArg "$NIX_DISK_IMAGE"` would result in the string `'$NIX_DISK_IMAGE'` (notice the **single** quotes) being written into the shell script. The shell variable would then no longer expand due to these single quotes.
+
+I quickly checked this with a local nixpkgs (note: the call of `escapeShellArg "$NIX_DISK_IMAGE"` must be within parenthesis) and indeed, this results in a disk image file with name `$NIX_DISK_IMAGE` (unexpanded) created in the current directory.
+
+But let me know if there is a better way than the two single quotes from my commit to escape the shell variable and maintain expansion, I'm not very familiar with nixpkgs's auxiliary functions.
