@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oven-media-engine: 0.15.9 -> 0.15.10
-Date: Thu, 04 May 2023 21:42:43 +0000
-Message-ID: <229900.merged.1683236563@nixpkgs.nixlore.dev>
-In-Reply-To: <229900@nixpkgs.nixlore.dev>
-References: <229900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.nibe: 2.1.4 -> 2.2.0
+Date: Thu, 04 May 2023 21:43:02 +0000
+Message-ID: <229981.c1535449836@nixpkgs.nixlore.dev>
+In-Reply-To: <229981@nixpkgs.nixlore.dev>
+References: <229981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229900
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229981#issuecomment-1535449836
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df0874c22e0d2b62d4c8b5d70433e511ad6add4e.
+Result of `nixpkgs-review pr 229981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.nibe_heatpump
+- python310Packages.nibe
+- python310Packages.nibe.dist
+- python311Packages.nibe
+- python311Packages.nibe.dist
