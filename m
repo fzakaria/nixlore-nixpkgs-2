@@ -1,46 +1,98 @@
-From: "nilp0inter" <nilp0inter@users.noreply.github.com>
+From: =?utf-8?q?Roberto_Abdelkader_Mart=C3=ADnez_P=C3=A9rez?= <robertomartinezp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awsume: init at 4.5.3
-Date: Thu, 04 May 2023 18:35:13 +0000
-Message-ID: <229944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awsume: init at 4.5.3
+Date: Thu, 04 May 2023 18:35:14 +0000
+Message-ID: <229944.patch.b882cfec31ee@nixpkgs.nixlore.dev>
+In-Reply-To: <229944@nixpkgs.nixlore.dev>
+References: <229944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229944/commits/b882cfec31ee8cf9d90348debf42014188a14143
 X-GitHub-Login: nilp0inter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://awsu.me/
-
-Closes #200632
-
-Note to the reviewer:  as [per the documentation](https://awsu.me/utilities/awsume-configure.html#alias), the main executable `awsume` is not meant to be executed directly but aliased to be sourced from the shell, i.e:
-```console
-$ alias awsume="source $(which awsume)"
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229944
-base-commit: e4474334415ac41efb5fda33d4cc8f312397ef05
+ pkgs/tools/admin/awsume/default.nix | 59 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/tools/admin/awsume/default.nix
+
+diff --git a/pkgs/tools/admin/awsume/default.nix b/pkgs/tools/admin/awsume/default.nix
+new file mode 100644
+index 000000000000..b0d817445b3d
+--- /dev/null
++++ b/pkgs/tools/admin/awsume/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, python3
++, installShellFiles
++, buildPythonApplication
++, fetchFromGitHub
++, boto3
++, colorama
++, psutil
++, pluggy
++, pyyaml
++}:
++
++buildPythonApplication rec {
++  pname = "awsume";
++  version = "4.5.3";
++
++  src = fetchFromGitHub {
++    owner = "trek10inc";
++    repo = "awsume";
++    rev = version;
++    sha256 = "sha256-An7omHk2Yxjc6db6Y8QSrtgUvSF5rlVhgxMTpNOePHo=";
++  };
++
++  AWSUME_SKIP_ALIAS_SETUP = 1;
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  propagatedBuildInputs = [
++    colorama
++    boto3
++    psutil
++    pluggy
++    pyyaml
++  ];
++
++  postPatch = ''
++    patchShebangs shell_scripts
++    substituteInPlace shell_scripts/{awsume,awsume.fish} --replace "awsumepy" "$out/bin/awsumepy"
++  '';
++
++  postInstall = ''
++    installShellCompletion --cmd awsume \
++      --bash <(PYTHONPATH=./awsume/configure ${python3}/bin/python3 -c"import autocomplete; print(autocomplete.SCRIPTS['bash'])") \
++      --zsh <(PYTHONPATH=./awsume/configure ${python3}/bin/python3 -c"import autocomplete; print(autocomplete.SCRIPTS['zsh'])") \
++      --fish <(PYTHONPATH=./awsume/configure ${python3}/bin/python3 -c"import autocomplete; print(autocomplete.SCRIPTS['fish'])") \
++
++    rm -f $out/bin/awsume.bat
++  '';
++
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A utility for easily assuming AWS IAM roles from the command line";
++    homepage = "https://github.com/trek10inc/awsume";
++    license = [ licenses.mit ];
++    maintainers = [ maintainers.nilp0inter ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b4682fe70f7e..f7f096c7b1d6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2912,6 +2912,8 @@ with pkgs;
+ 
+   awslogs = callPackage ../tools/admin/awslogs { };
+ 
++  awsume = python3Packages.callPackage ../tools/admin/awsume { };
++
+   aws-assume-role = callPackage ../tools/admin/aws-assume-role { };
+ 
+   aws-lambda-rie = callPackage ../tools/admin/aws-lambda-runtime-interface-emulator { };
