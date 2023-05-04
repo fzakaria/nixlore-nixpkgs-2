@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: build with Qt6
-Date: Wed, 03 May 2023 22:46:04 +0000
-Message-ID: <227301.merged.1683153964@nixpkgs.nixlore.dev>
-In-Reply-To: <227301@nixpkgs.nixlore.dev>
-References: <227301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doxygen: enable sqlite3 output
+Date: Thu, 04 May 2023 06:02:15 +0000
+Message-ID: <227485.c1534135246@nixpkgs.nixlore.dev>
+In-Reply-To: <227485@nixpkgs.nixlore.dev>
+References: <227485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227301
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227485#issuecomment-1534135246
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa22d5ca37128bfeaa7ccf503280f84192786545.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2169
