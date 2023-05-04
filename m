@@ -1,15 +1,20 @@
-From: "m-bdf" <m-bdf@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] river: copy wayland-session from contrib
-Date: Tue, 02 May 2023 12:20:09 +0000
-Message-ID: <163391.c1531379836@nixpkgs.nixlore.dev>
+Date: Thu, 04 May 2023 11:22:32 +0000
+Message-ID: <163391.c1534595414@nixpkgs.nixlore.dev>
 In-Reply-To: <163391@nixpkgs.nixlore.dev>
 References: <163391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163391#issuecomment-1531379836
-X-GitHub-Login: m-bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163391#issuecomment-1534595414
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me with ReGreet, just need to set `services.xserver.displayManager.sessionPackages = [ pkgs.river ]`.
+@m-bdf thanks for testing this.
+Out of interest do you use ReGreet with cage or sway?
+
+---
+
+Looks like this was actually handled in #203482 so I'll close this PR now
