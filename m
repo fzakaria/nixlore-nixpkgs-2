@@ -1,25 +1,46 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "nilp0inter" <nilp0inter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: dispatch-ng
-Date: Thu, 04 May 2023 18:31:11 +0000
-Message-ID: <229943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awsume: init at 4.5.3
+Date: Thu, 04 May 2023 18:35:13 +0000
+Message-ID: <229944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229943
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229944
+X-GitHub-Login: nilp0inter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Description of changes
 
-Load balancing software to speed up internet connection 
+https://awsu.me/
 
-**Metadata**
+Closes #200632
 
-* homepage URL: https://gitlab.com/akash_rawal/dispatch_ng/
-* source URL: https://gitlab.com/akash_rawal/dispatch_ng/
-* license: gpl3
-* platforms: linux
+Note to the reviewer:  as [per the documentation](https://awsu.me/utilities/awsume-configure.html#alias), the main executable `awsume` is not meant to be executed directly but aliased to be sourced from the shell, i.e:
+```console
+$ alias awsume="source $(which awsume)"
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/229943
+GitHub: https://github.com/NixOS/nixpkgs/pull/229944
+base-commit: e4474334415ac41efb5fda33d4cc8f312397ef05
