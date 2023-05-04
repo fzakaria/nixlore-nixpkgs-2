@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: build offline documentation
-Date: Thu, 04 May 2023 04:52:07 +0000
-Message-ID: <229591.c1534091631@nixpkgs.nixlore.dev>
-In-Reply-To: <229591@nixpkgs.nixlore.dev>
-References: <229591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender 3.4.1 -> 3.5.1
+Date: Thu, 04 May 2023 06:02:15 +0000
+Message-ID: <229570.merged.1683180135@nixpkgs.nixlore.dev>
+In-Reply-To: <229570@nixpkgs.nixlore.dev>
+References: <229570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229591#issuecomment-1534091631
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229570
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrong button
+Merged into master as 8c32a5b2ce0e2b29c5d21424109539c953bca04e.
