@@ -1,15 +1,30 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: direnv doesn't install completely (shell is not hooked)
-Date: Thu, 04 May 2023 18:32:28 +0000
-Message-ID: <229645.closed.1683225148@nixpkgs.nixlore.dev>
-In-Reply-To: <229645@nixpkgs.nixlore.dev>
-References: <229645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opensnitch: Add support for EPBF process monitor
+Date: Thu, 04 May 2023 18:33:27 +0000
+Message-ID: <229627.rc1185369890@nixpkgs.nixlore.dev>
+In-Reply-To: <229627.patch.37d44c183a15@nixpkgs.nixlore.dev>
+References: <229627@nixpkgs.nixlore.dev> <229627.patch.37d44c183a15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229645
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229627#discussion_r1185369890
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/os-specific/linux/opensnitch-ebpf/default.nix b/pkgs/os-specific/linux/opensnitch-ebpf/default.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    make prepare
+> +    runHook postConfigure
+> +  '';
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    make headers_install
+> +    cd samples/bpf && make
+
+```suggestion
+    cd samples/bpf
+    make
+```
