@@ -1,39 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/31] python310Packages.pyprosegur: add changelog and format
-Date: Thu, 04 May 2023 00:41:28 +0000
-Message-ID: <229780.patch.60853e3d2f53@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/31] python310Packages.xknx: 2.7.0 -> 2.9.0
+Date: Thu, 04 May 2023 00:41:29 +0000
+Message-ID: <229780.patch.431b38908c69@nixpkgs.nixlore.dev>
 In-Reply-To: <229780@nixpkgs.nixlore.dev>
 References: <229780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229780/commits/60853e3d2f530ae78473679e641805a6354c0094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229780/commits/431b38908c698cc50a5ff7e2e1b62431d0b02307
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyprosegur/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Diff: https://github.com/XKNX/xknx/compare/refs/tags/2.7.0...2.9.0
 
-diff --git a/pkgs/development/python-modules/pyprosegur/default.nix b/pkgs/development/python-modules/pyprosegur/default.nix
-index 4e456e7eef31..3eba1a1df3b8 100644
---- a/pkgs/development/python-modules/pyprosegur/default.nix
-+++ b/pkgs/development/python-modules/pyprosegur/default.nix
-@@ -11,6 +11,8 @@
- buildPythonPackage rec {
-   pname = "pyprosegur";
-   version = "0.0.9";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.7";
+Changelog:
+- https://github.com/XKNX/xknx/releases/tag/2.8.0
+- https://github.com/XKNX/xknx/releases/tag/2.9.0
+---
+ pkgs/development/python-modules/xknx/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
+index 33857bfbb76c..3fc8fec88941 100644
+--- a/pkgs/development/python-modules/xknx/default.nix
++++ b/pkgs/development/python-modules/xknx/default.nix
+@@ -1,19 +1,19 @@
+ { lib
++, async-timeout
+ , buildPythonPackage
+ , fetchFromGitHub
+ , cryptography
+ , ifaddr
+-, voluptuous
+-, pyyaml
+ , pytest-asyncio
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
+ }:
  
-   src = fetchFromGitHub {
-@@ -37,6 +39,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python module to communicate with Prosegur Residential Alarms";
-     homepage = "https://github.com/dgomes/pyprosegur";
-+    changelog = "https://github.com/dgomes/pyprosegur/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
+ buildPythonPackage rec {
+   pname = "xknx";
+-  version = "2.7.0";
+-  format = "setuptools";
++  version = "2.9.0";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -21,10 +21,15 @@ buildPythonPackage rec {
+     owner = "XKNX";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Hr2uDFsYArU4iSK0xKZONjEgVZU0C0e4UpAD03t10zA=";
++    hash = "sha256-1Nt69lIle4vKSXfsTKWry1DXqCBEvBJz2JOOWrUYdX4=";
    };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
++    async-timeout
+     cryptography
+     ifaddr
+   ];
