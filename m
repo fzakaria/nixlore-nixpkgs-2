@@ -1,41 +1,27 @@
-From: "Rahul75-dev" <Rahul75-dev@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AZURE VM A TEAMS
-Date: Thu, 04 May 2023 16:40:07 +0000
-Message-ID: <229927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: drop leaveDotGit to not break checksums
+Date: Thu, 04 May 2023 16:41:19 +0000
+Message-ID: <229926.rc1185260960@nixpkgs.nixlore.dev>
+In-Reply-To: <229926.patch.c7d8c3a02b62@nixpkgs.nixlore.dev>
+References: <229926@nixpkgs.nixlore.dev> <229926.patch.c7d8c3a02b62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229927
-X-GitHub-Login: Rahul75-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229926#discussion_r1185260960
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+> diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+> @@ -22,11 +22,13 @@ buildDotnetModule rec {
+> [...]
+>      hash = "sha256-w5MqFIPTCAqQjdsWdscNnH2KNwUOp5SPFesyprXUvNE=";
+> -    # Required to obtain HEAD's Git commit hash
+> -    leaveDotGit = true;
+> +    # The git commit is read during the build:
+> +    # https://github.com/actions/runner/blob/22d1938ac420a4cb9e3255e47a91c2e43c38db29/src/dir.proj#L5
+> +    # But leaveDotGit actually breaks source hashes and should not be used,
+> +    # github-runner still reports the correct version after all
+> +    leaveDotGit = false;
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
-
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/229927
+What about putting the hash in `src/dir.proj` in a `postFetch` that ends with `rm -rf $out/.git`?
