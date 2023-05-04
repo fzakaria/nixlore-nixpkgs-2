@@ -1,33 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnuplot: use lib.makeBinPath to condense wrapper
-Date: Thu, 04 May 2023 19:17:30 +0000
-Message-ID: <229951.patch.e97054e30bed@nixpkgs.nixlore.dev>
-In-Reply-To: <229951@nixpkgs.nixlore.dev>
-References: <229951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: drop leaveDotGit to not break checksums
+Date: Thu, 04 May 2023 19:21:51 +0000
+Message-ID: <229926.rc1185424786@nixpkgs.nixlore.dev>
+In-Reply-To: <229926.rc1185260960@nixpkgs.nixlore.dev>
+References: <229926@nixpkgs.nixlore.dev> <229926.rc1185260960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229951/commits/e97054e30bede45e5ac55321fdd722c61434bce5
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229926#discussion_r1185424786
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/gnuplot/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+> @@ -22,11 +22,13 @@ buildDotnetModule rec {
+> [...]
+>      hash = "sha256-w5MqFIPTCAqQjdsWdscNnH2KNwUOp5SPFesyprXUvNE=";
+> -    # Required to obtain HEAD's Git commit hash
+> -    leaveDotGit = true;
+> +    # The git commit is read during the build:
+> +    # https://github.com/actions/runner/blob/22d1938ac420a4cb9e3255e47a91c2e43c38db29/src/dir.proj#L5
+> +    # But leaveDotGit actually breaks source hashes and should not be used,
+> +    # github-runner still reports the correct version after all
+> +    leaveDotGit = false;
 
-diff --git a/pkgs/tools/graphics/gnuplot/default.nix b/pkgs/tools/graphics/gnuplot/default.nix
-index c95ec79534eb..cfaae6986906 100644
---- a/pkgs/tools/graphics/gnuplot/default.nix
-+++ b/pkgs/tools/graphics/gnuplot/default.nix
-@@ -60,9 +60,7 @@ in
-   # binary wrappers don't support --run
-   postInstall = lib.optionalString withX ''
-     wrapProgramShell $out/bin/gnuplot \
--       --prefix PATH : '${gnused}/bin' \
--       --prefix PATH : '${coreutils}/bin' \
--       --prefix PATH : '${fontconfig.bin}/bin' \
-+       --prefix PATH : '${lib.makeBinPath [ gnused coreutils fontconfig.bin ]}' \
-        "''${gappsWrapperArgs[@]}" \
-        "''${qtWrapperArgs[@]}" \
-        --run '. ${./set-gdfontpath-from-fontconfig.sh}'
+I see. It still seems to be the issue though that it assumes the source is in a git repo because some tests fail otherwise.
