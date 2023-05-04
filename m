@@ -1,42 +1,73 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] tandoor-recipes: 1.4.4 -> 1.4.9
-Date: Thu, 04 May 2023 21:59:44 +0000
-Message-ID: <229999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.django-js-reverse: 2022-09-16 -> 0.10.1-b1
+Date: Thu, 04 May 2023 21:59:45 +0000
+Message-ID: <229999.patch.f9b6ab7e8837@nixpkgs.nixlore.dev>
+In-Reply-To: <229999@nixpkgs.nixlore.dev>
+References: <229999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229999/commits/f9b6ab7e8837d3266e959235f08833fa54377f7b
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Changing to a different fork, as the original is unmaintained.
 
-Updates the package that wasn't auto-updated by @r-ryantm, and address #229894 breaking the build.
+Changelog: see [1] and [2].
 
-Changelog: [1.4.4...1.4.9](https://github.com/TandoorRecipes/recipes/compare/1.4.4...1.4.9)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1]: https://github.com/BITSOLVER/django-js-reverse/releases/tag/0.10.1-b0
+[2]: https://github.com/BITSOLVER/django-js-reverse/releases/tag/0.10.1-b1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/229999
-base-commit: 5036796a2909d60b3a7239990e86edeed09425e0
+ .../django-js-reverse/default.nix             | 21 +++++++------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-js-reverse/default.nix b/pkgs/development/python-modules/django-js-reverse/default.nix
+index b06f8c89e358..a6f31a05c8f3 100644
+--- a/pkgs/development/python-modules/django-js-reverse/default.nix
++++ b/pkgs/development/python-modules/django-js-reverse/default.nix
+@@ -1,9 +1,11 @@
+ { lib
+ , buildPythonPackage
++, pythonAtLeast
+ , fetchpatch
+ , fetchFromGitHub
+ , python
+ , django
++, packaging
+ , nodejs
+ , js2py
+ , six
+@@ -11,26 +13,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-js-reverse";
+-  # Support for Django 4.0 not yet released
+-  version = "unstable-2022-09-16";
++  version = "0.10.1-b1";
+ 
+   src = fetchFromGitHub {
+-    owner = "ierror";
++    owner = "BITSOLVER";
+     repo = "django-js-reverse";
+-    rev = "7cab78c4531780ab4b32033d5104ccd5be1a246a";
+-    hash = "sha256-oA4R5MciDMcSsb+GAgWB5jhj+nl7E8t69u0qlx2G93E=";
++    rev = version;
++    hash = "sha256-i78UsxVwxyDAc8LrOVEXLG0tdidoQhvUx7GvPDaH0KY=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-requires_system_checks-list-or-tuple";
+-      url = "https://github.com/ierror/django-js-reverse/commit/1477ba44b62c419d12ebec86e56973f1ae56f712.patch";
+-      hash = "sha256-xUtCziewVhnCOaNWddJBH4/Vvhwjjq/wcQDvh2YzWMQ=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+     django
++  ] ++ lib.optionals (pythonAtLeast "3.7") [
++    packaging
+   ];
+ 
+   nativeCheckInputs = [
