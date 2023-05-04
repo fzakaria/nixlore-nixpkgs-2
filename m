@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] terraform-providers.cloudamqp: 1.25.0 -> 1.26.0
-Date: Thu, 04 May 2023 03:18:10 +0000
-Message-ID: <229794.patch.6214ae2f1ef8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] terraform-providers.datadog: 3.24.0 -> 3.24.1
+Date: Thu, 04 May 2023 03:18:11 +0000
+Message-ID: <229794.patch.93b4a61405f5@nixpkgs.nixlore.dev>
 In-Reply-To: <229794@nixpkgs.nixlore.dev>
 References: <229794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229794/commits/6214ae2f1ef871d9659a6e2c364c4bb9bd2cc9fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229794/commits/93b4a61405f59039d97837b3b623d22956a712ba
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 440d57119f2f..d30770f4b6af 100644
+index d30770f4b6af..84769190849f 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -209,13 +209,13 @@
-     "vendorHash": null
+@@ -282,11 +282,11 @@
+     "vendorHash": "sha256-ZCMSmOCPEMxCSpl3DjIUGPj1W/KNJgyjtHpmQ19JquA="
    },
-   "cloudamqp": {
--    "hash": "sha256-sXt0q6eKWk1BRm0GDsXKl/Rr3mro7FZkQcSIDan1df4=",
-+    "hash": "sha256-cFXQgB++BcTKCFuJ3bMm8Qw3Zdr9m9d6LaZMz5tKXBM=",
-     "homepage": "https://registry.terraform.io/providers/cloudamqp/cloudamqp",
-     "owner": "cloudamqp",
-     "repo": "terraform-provider-cloudamqp",
--    "rev": "v1.25.0",
-+    "rev": "v1.26.0",
+   "datadog": {
+-    "hash": "sha256-3C+jh9rGw2v2ME3PHLc+TIAY4UWcZVFdmNy4N4WyRM8=",
++    "hash": "sha256-i6v55pIooA+7L5V2yNL+T2KCgGNLU5ZrqeKzdzdvNoA=",
+     "homepage": "https://registry.terraform.io/providers/DataDog/datadog",
+     "owner": "DataDog",
+     "repo": "terraform-provider-datadog",
+-    "rev": "v3.24.0",
++    "rev": "v3.24.1",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-w7Rsr3UgijW/3RMKzhMyWCvn5b1R1oqRs87/ZPO7jHs="
-+    "vendorHash": "sha256-wyPwStUCprrnq0S6jKzDqAXeWTZW43ml+vBOuX05eRs="
+     "vendorHash": "sha256-MMPE1Urnlt7QCoiEnHqWnFZzmeSs/i4UtiotyrXZF2U="
    },
-   "cloudflare": {
-     "hash": "sha256-0bHKQe4wIieKdxPF0S7Qv8QLlg+AZzBOG8n2qiMOM0g=",
