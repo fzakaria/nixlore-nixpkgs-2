@@ -1,15 +1,30 @@
-From: "Slime90" <Slime90@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opensnitch: Add support for EPBF process monitor
-Date: Thu, 04 May 2023 17:38:52 +0000
-Message-ID: <229627.c1535161692@nixpkgs.nixlore.dev>
-In-Reply-To: <229627@nixpkgs.nixlore.dev>
-References: <229627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopware-cli: init at 0.1.62
+Date: Thu, 04 May 2023 17:58:29 +0000
+Message-ID: <229658.rc1185338564@nixpkgs.nixlore.dev>
+In-Reply-To: <229658.patch.684e9a425ee6@nixpkgs.nixlore.dev>
+References: <229658@nixpkgs.nixlore.dev> <229658.patch.684e9a425ee6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229627#issuecomment-1535161692
-X-GitHub-Login: Slime90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229658#discussion_r1185338564
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The minimum kernel version condition is to allow maximum compatibility, and you can see in other places that this is a common practice. The system can be configured for many Linux kernels ranging from 4.x to latest, even though they are not default for the release. Users should be able to build this module for every nixos supported kernel version, in this case the build breaks below 5.10 because of missing in tree dependencies so we must set that as the minimum version
+> diff --git a/pkgs/tools/misc/shopware-cli/default.nix b/pkgs/tools/misc/shopware-cli/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  '';
+> +
+> +  preFixup = ''
+> +    wrapProgram $out/bin/shopware-cli \
+> +      --prefix PATH : ${lib.makeBinPath [ dart-sass-embedded ]}
+> +  '';
+> +
+> +  CGO_ENABLED = 0;
+
+Any particular reason why you chose to disable `CGO_ENABLED`? :)
+
+In nixpkgs, CGO is usually kept enabled.
+See https://github.com/NixOS/nixpkgs/pull/224819#issuecomment-1500890578
