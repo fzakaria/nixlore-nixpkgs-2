@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mahmoudk1000" <mahmoudk1000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopware-cli: init at 0.1.62
-Date: Fri, 05 May 2023 12:37:57 +0000
-Message-ID: <229658.c1536200527@nixpkgs.nixlore.dev>
-In-Reply-To: <229658@nixpkgs.nixlore.dev>
-References: <229658@nixpkgs.nixlore.dev>
+Subject: Re: anki-bin fails to start
+Date: Fri, 05 May 2023 15:29:04 +0000
+Message-ID: <229678.c1536427152@nixpkgs.nixlore.dev>
+In-Reply-To: <229678@nixpkgs.nixlore.dev>
+References: <229678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229658#issuecomment-1536200527
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229678#issuecomment-1536427152
+X-GitHub-Login: mahmoudk1000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2174
+I'll check it out as soon as I have time.
+They seem to be using a new version of Qt now.
