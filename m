@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] skytemple: 1.3.10 -> 1.4.7
-Date: Fri, 28 Apr 2023 16:30:54 +0000
-Message-ID: <200020.merged.1682699454@nixpkgs.nixlore.dev>
-In-Reply-To: <200020@nixpkgs.nixlore.dev>
-References: <200020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: add per-user groups by default
+Date: Fri, 05 May 2023 14:44:59 +0000
+Message-ID: <199705.c1536369971@nixpkgs.nixlore.dev>
+In-Reply-To: <199705@nixpkgs.nixlore.dev>
+References: <199705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199705#issuecomment-1536369971
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9a78172682c0c991c73d88e6f77771731f7086d.
+Apologies, it completely slipped from my mind, we missed the window for this change, let's get this merged after the branch-off.
