@@ -1,25 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvncserver: make systemd support optional
-Date: Fri, 05 May 2023 22:31:55 +0000
-Message-ID: <230053.rc1186538780@nixpkgs.nixlore.dev>
-In-Reply-To: <230053.rc1185821237@nixpkgs.nixlore.dev>
-References: <230053@nixpkgs.nixlore.dev> <230053.rc1185821237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cryptomator: 1.6.14 -> 1.8.0
+Date: Fri, 05 May 2023 22:37:13 +0000
+Message-ID: <229950.rc1186540566@nixpkgs.nixlore.dev>
+In-Reply-To: <229950.rc1185810520@nixpkgs.nixlore.dev>
+References: <229950@nixpkgs.nixlore.dev> <229950.rc1185810520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230053#discussion_r1186538780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229950#discussion_r1186540566
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvncserver/default.nix b/pkgs/development/libraries/libvncserver/default.nix
-> @@ -29,12 +30,16 @@ stdenv.mkDerivation rec {
->      cmake
->    ];
+> diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
+> @@ -6,13 +6,13 @@
+> [...]
+> +  version = "1.8.0";
 >  
-> +  cmakeFlags = [
-> +    "-DWITH_SYSTEMD=${if withSystemd then "ON" else "OFF"}"
-> +  ];
-> +
+>    src = fetchFromGitHub {
+>      owner = "cryptomator";
+>      repo = "cryptomator";
+>      rev = version;
+> -    sha256 = "sha256-ArOYL3xj2HiXXu1Bymd5mciMsmikCDvxr5M3LMqZgYA=";
+> +    sha256 = "sha256-2nCaSL7OlS9f+PZPh0YiMvnjOaAqlQimkKWDSjSP+bQ=";
 
-I still think it's common practice to put `flags` after `buildInput` blocks, and committers do check that, albeit undocumented. Other orders may be less obvious, regarding `preConfigure` and `flags`, for example.
+And ofborg now reports this hash. This is so strange!
