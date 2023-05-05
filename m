@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.11] go_1_19: 1.19.8 -> 1.19.9
-Date: Fri, 05 May 2023 07:10:06 +0000
-Message-ID: <229750.merged.1683270606@nixpkgs.nixlore.dev>
-In-Reply-To: <229750@nixpkgs.nixlore.dev>
-References: <229750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocryptfs: 2.3.1 -> 2.3.2
+Date: Fri, 05 May 2023 07:11:31 +0000
+Message-ID: <230046.merged.1683270691@nixpkgs.nixlore.dev>
+In-Reply-To: <230046@nixpkgs.nixlore.dev>
+References: <230046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229750
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230046
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.11 as 544641c2439f2df710c0bb05095f9e1d183d4337.
+Merged into master as 2d66a4c49f7751d33c3dd90048c759716841ad25.
