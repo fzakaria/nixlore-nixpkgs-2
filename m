@@ -1,43 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] chromium: 112.0.5615.121 -> 112.0.5615.165
-Date: Fri, 05 May 2023 21:50:44 +0000
-Message-ID: <230213.patch.89ed44a2c6ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] Merge pull request #227500 from NixOS/backport-227245-to-release-22.11
+Date: Fri, 05 May 2023 21:50:45 +0000
+Message-ID: <230213.patch.cacdef7a35d6@nixpkgs.nixlore.dev>
 In-Reply-To: <230213@nixpkgs.nixlore.dev>
 References: <230213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/89ed44a2c6ee57d6eff0238343e7bd294f3abeb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/cacdef7a35d6e6ff292dc2f65d743354e13907aa
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2023/04/stable-channel-update-for-desktop_18.html
-
-This update includes 8 security fixes. Google is aware that an exploit
-for CVE-2023-2136 exists in the wild.
-
-CVEs:
-CVE-2023-2133 CVE-2023-2134 CVE-2023-2135 CVE-2023-2136 CVE-2023-2137
-
-(cherry picked from commit e74172b19d524e9a3327192d5011ddfdc43b5ede)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 0ac284688123..29036b1d5c65 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "112.0.5615.121",
--    "sha256": "1qbsgcsw3jgy9b76i8ypiq91fkm9zy1hy77l52w2xbw53ghjfwlw",
--    "sha256bin64": "1zh674vpczs1nyzbijpcgs2j2r0hdgp7bkwyn5l8w1hcj6az6k3n",
-+    "version": "112.0.5615.165",
-+    "sha256": "1zbrgkzcb211y1mvi9g35421dnp5bskkczwnpygzja7lm7z6530n",
-+    "sha256bin64": "16da3zi0qy2nc92jf90zvncss3xk9ggiys3ld9j0ghbsrs1jxbvm",
-     "deps": {
-       "gn": {
-         "version": "2023-02-17",
+[nixlore: commit cacdef7a35d6e6ff292dc2f65d743354e13907aa is a merge and has no patch of its own.]
