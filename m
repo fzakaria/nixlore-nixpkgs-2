@@ -1,40 +1,35 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "Giorgio Gallo" <giorgio.gallo@bitnic.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Gotemplate init
-Date: Fri, 05 May 2023 10:40:30 +0000
-Message-ID: <230086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add giorgiga
+Date: Fri, 05 May 2023 10:40:31 +0000
+Message-ID: <230086.patch.f80cd0a794a8@nixpkgs.nixlore.dev>
+In-Reply-To: <230086@nixpkgs.nixlore.dev>
+References: <230086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230086/commits/f80cd0a794a85cd796f99fb1400161741e6b5ca8
 X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds [gotemplate](https://github.com/coveooss/gotemplate/), a CLI for processing go text/template templates.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) (I think).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230086
-base-commit: 588058a0af4dd960dd46360ebed72e7c5fc2c75b
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c450ea83726c..69b37574b173 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5695,6 +5695,12 @@
+     githubId = 1713676;
+     name = "Luis G. Torres";
+   };
++  giorgiga = {
++    email = "giorgio.gallo@bitnic.it";
++    github = "giorgiga";
++    githubId = 471835;
++    name = "Giorgio Gallo";
++  };
+   GKasparov = {
+     email = "mizozahr@gmail.com";
+     github = "GKasparov";
