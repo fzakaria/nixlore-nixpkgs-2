@@ -1,15 +1,15 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedora-backgrounds.f36: init at 36.1.2
-Date: Sun, 30 Apr 2023 04:18:23 +0000
-Message-ID: <181102.closed.1682828303@nixpkgs.nixlore.dev>
-In-Reply-To: <181102@nixpkgs.nixlore.dev>
-References: <181102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot.initrd: Add fsckOptions option
+Date: Fri, 05 May 2023 15:22:14 +0000
+Message-ID: <181067.c1536419025@nixpkgs.nixlore.dev>
+In-Reply-To: <181067@nixpkgs.nixlore.dev>
+References: <181067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181102
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181067#issuecomment-1536419025
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can you mention it in the release notes? Thank you, I will merge.
