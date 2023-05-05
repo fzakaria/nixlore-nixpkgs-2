@@ -1,12 +1,12 @@
 From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] publii: init at 0.42.0
-Date: Fri, 05 May 2023 19:47:44 +0000
-Message-ID: <226522.rc1186449711@nixpkgs.nixlore.dev>
-In-Reply-To: <226522.rc1186379644@nixpkgs.nixlore.dev>
-References: <226522@nixpkgs.nixlore.dev> <226522.rc1186379644@nixpkgs.nixlore.dev>
+Date: Fri, 05 May 2023 19:48:02 +0000
+Message-ID: <226522.rc1186449894@nixpkgs.nixlore.dev>
+In-Reply-To: <226522.rc1186387908@nixpkgs.nixlore.dev>
+References: <226522@nixpkgs.nixlore.dev> <226522.rc1186387908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226522#discussion_r1186449711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226522#discussion_r1186449894
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/web/publii/default.nix b/pkgs/development/web/publii/default.nix
 > @@ -0,0 +1,109 @@
 > [...]
-> +, xorg
-> +}: let
-> +  intName = "Publii";
-> +  version = "0.42.0";
-> +
-> +in stdenv.mkDerivation {
-> +  pname = lib.strings.toLower intName;
-> +  inherit version;
+> +    # makeWrapper defaults to makeBinaryWrapper due to wrapGAppsHook
+> +    # but we need a shell wrapper specifically for xdg-fix. Make xdg-open overrideable at runtime.
+> +    # Electron is trying to open udev via dlopen()
+> +    # and for some reason that doesn't seem to be impacted from the rpath.
+> +    # Adding udev to LD_LIBRARY_PATH fixes that.
+> +    makeShellWrapper $out/opt/${intName}/${intName} $out/bin/${intName} \
+> +      "''${gappsWrapperArgs[@]}" \
+> +      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]} \
 
-What do you dislike on the solution without duplicating the name/hardcode it on multiple points?
+just changing to makeBinaryWrapper or what is it about?
