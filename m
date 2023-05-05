@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pex: 2.1.134 -> 2.1.135
-Date: Fri, 05 May 2023 06:20:15 +0000
-Message-ID: <230016.merged.1683267615@nixpkgs.nixlore.dev>
-In-Reply-To: <230016@nixpkgs.nixlore.dev>
-References: <230016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ginkgo: 2.9.2 -> 2.9.4
+Date: Fri, 05 May 2023 06:21:03 +0000
+Message-ID: <230045.r1414227959@nixpkgs.nixlore.dev>
+In-Reply-To: <230045@nixpkgs.nixlore.dev>
+References: <230045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230016
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230045#pullrequestreview-1414227959
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b6445b611472740f02eae9015150c07c5373340.
+Approved.
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
