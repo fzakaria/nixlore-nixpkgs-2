@@ -1,29 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpExtensions.relay: init at 0.6.3
-Date: Fri, 05 May 2023 07:08:34 +0000
-Message-ID: <227753.rc1185763846@nixpkgs.nixlore.dev>
-In-Reply-To: <227753.rc1185513028@nixpkgs.nixlore.dev>
-References: <227753@nixpkgs.nixlore.dev> <227753.rc1185513028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
+Date: Fri, 05 May 2023 07:18:28 +0000
+Message-ID: <227914.rc1185771027@nixpkgs.nixlore.dev>
+In-Reply-To: <227914.patch.dc975fd1b614@nixpkgs.nixlore.dev>
+References: <227914@nixpkgs.nixlore.dev> <227914.patch.dc975fd1b614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227753#discussion_r1185763846
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1185771027
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/relay/default.nix b/pkgs/development/php-packages/relay/default.nix
-> @@ -0,0 +1,113 @@
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +        "8.1" = "0fm9ppgx7qaggid134qnl9jkq5h97dac2ax21f1f1d0k8f5blmc2";
-> +        "8.2" = "0g2yqwfrigf047dqkrvfcj318lvgp38zy522ry484mrgq7iqwvb8";
-> +        "8.3" = "06mi3yr7k1a9icdljzl76xvrw6xqnvwiavgzx2g487s097mycjp4";
-> +      };
-> +    };
-> +  }.${system} or (throw "Unsupported platform for relay: ${system}");
-> +in
-> +stdenv.mkDerivation {
+> +#
+> +# To build:
+> +#
+> +#   nix-build pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix
+> +#   => ./result/stage0-posix-$version-$rev-source.nar.xz
+> +#
+> +
+> +{ pkgs ? import ../../../../.. {} }:
 
-`finalAttrs` is a good practice, but it's totally not applied all the time. In the PR I'm working on (PHP Builder), I've converted all the PHP packages into using it. That feature is also [pretty new](https://github.com/NixOS/nixpkgs/pull/119942), so this is why not all the packages has it. I guess it will become a requirement at some point.
+Just so people don't cry foul you might want to instead pass the result of this expression (a cleaned-up, all-source-code tarball) as a top-level argument to `minimal-bootstrap` -- like you do for `lib`, `hostPlatform`, and `buildPlatform`.
 
-@jtojnar Is `finalAttrs`  something that we must do or it can be optional ?
+If you do the same thing for `hex0-seed` and all the other tarballs you can even eliminate use of the Nix builtin fetchers, which would be an added win.  You could wrap them up in a single `src` attrset which becomes the top-level argument.
+
+Anybody who sits down to convince themselves that this does what it says will start by looking at the top-level arguments and auditing those to make sure they count as "source code" (which they do).  Then from that point on it's a closed system with no builtin fetchers or anything like that, so the reviewer can shift gears from looking for loopholes to trying to understand things.
