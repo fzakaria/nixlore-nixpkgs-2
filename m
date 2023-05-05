@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python310Packages.pyphen: 0.13.2 -> 0.14.0
-Date: Fri, 05 May 2023 20:38:14 +0000
-Message-ID: <230187.patch.78967a94f1d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] quark-engine: 23.2.1 -> 23.4.1
+Date: Fri, 05 May 2023 20:38:15 +0000
+Message-ID: <230187.patch.ae1ee94d486d@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/78967a94f1d54ccf696bbe99ea88b953bf5408c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/ae1ee94d486dd13ccfd503959e2f5a66ee484140
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/quark-engine/quark-engine/releases/tag/v23.4.1
 ---
- pkgs/development/python-modules/pyphen/default.nix | 4 ++--
+ pkgs/tools/security/quark-engine/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyphen/default.nix b/pkgs/development/python-modules/pyphen/default.nix
-index 81d4aa5b1c2f..a1e4b81c6ae2 100644
---- a/pkgs/development/python-modules/pyphen/default.nix
-+++ b/pkgs/development/python-modules/pyphen/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/tools/security/quark-engine/default.nix b/pkgs/tools/security/quark-engine/default.nix
+index 12e226c1ede0..82628019b4ee 100644
+--- a/pkgs/tools/security/quark-engine/default.nix
++++ b/pkgs/tools/security/quark-engine/default.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "pyphen";
--  version = "0.13.2";
-+  version = "0.14.0";
-   format = "pyproject";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "quark-engine";
+-  version = "23.2.1";
++  version = "23.4.1";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-hH9XoEOlhAjyRnCuAYT/bt+1/VcxdDIIIowCjdxRRDg=";
-+    hash = "sha256-WWyLO+HBpwQRul9lF9nM/jCDx1iuK5SkXycHNG2OZvo=";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-9WrOyBOoSif1P67Z19HW56RvsojoubeT58P0rM18XSk=";
++    sha256 = "sha256-YOI768QNAgqUy3Vc2kyJCUeJE7j0PyP5BOUelhvyHgU=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = with python3.pkgs; [
