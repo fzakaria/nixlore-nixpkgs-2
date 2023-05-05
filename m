@@ -1,27 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: python3Packages.scipy: allow overriding BLAS
-Date: Fri, 05 May 2023 16:04:54 +0000
-Message-ID: <230131.rc1186265896@nixpkgs.nixlore.dev>
-In-Reply-To: <230131.patch.28355c2c6fed@nixpkgs.nixlore.dev>
-References: <230131@nixpkgs.nixlore.dev> <230131.patch.28355c2c6fed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utm: 4.1.6 -> 4.2.5
+Date: Fri, 05 May 2023 16:08:08 +0000
+Message-ID: <230132.rc1186268823@nixpkgs.nixlore.dev>
+In-Reply-To: <230132.rc1186252084@nixpkgs.nixlore.dev>
+References: <230132@nixpkgs.nixlore.dev> <230132.rc1186252084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230131#discussion_r1186265896
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230132#discussion_r1186268823
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-> @@ -19,10 +21,15 @@
-> [...]
->  buildPythonPackage rec {
->    pname = "scipy";
->    version = "1.10.1";
-> -  format = "pyproject";
+> diff --git a/pkgs/os-specific/darwin/utm/default.nix b/pkgs/os-specific/darwin/utm/default.nix
+> @@ -33,6 +34,11 @@ stdenvNoCC.mkDerivation rec {
+>      runHook postInstall
+>    '';
+>  
+> +  passthru.updateScript = gitUpdater {
+> +    url = "https://github.com/utmapp/UTM.git";
+> +    rev-prefix = "v";
+> +  };
 > +
-> +  # Required to pass -Dblas options
-> +  # https://github.com/scipy/scipy/issues/17244
-> +  format = "build";
 
-keep it as normal, and instead add your hook in `nativeBuildInputs` and disable the other hook that does the building with an env var.
+Using `nix-update-script` instead.
