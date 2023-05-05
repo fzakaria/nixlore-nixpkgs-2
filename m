@@ -1,36 +1,48 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] nixos/netbird: allow configuring dns
-Date: Fri, 05 May 2023 21:50:24 +0000
-Message-ID: <230213.patch.e5696b470ffd@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] nextcloud: 24.0.11 -> 24.0.12, 25.0.5 -> 25.0.6, 26.0.0 -> 26.0.1
+Date: Fri, 05 May 2023 21:50:25 +0000
+Message-ID: <230213.patch.428fd61a21ca@nixpkgs.nixlore.dev>
 In-Reply-To: <230213@nixpkgs.nixlore.dev>
 References: <230213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/e5696b470ffd5f2515a7abe64c5a3ed32e44980e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/428fd61a21ca90fc4ee1c7c31becbcdf6dfd8edf
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d5bb5259e4ea86ab1e472dc4d1bcf897d0f6fba8)
+Backport of #227235.
 ---
- nixos/modules/services/networking/netbird.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/servers/nextcloud/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
-index 5bd9e9ca6169..647c0ce3e6d1 100644
---- a/nixos/modules/services/networking/netbird.nix
-+++ b/nixos/modules/services/networking/netbird.nix
-@@ -41,9 +41,10 @@ in {
-       documentation = [ "https://netbird.io/docs/" ];
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-+      path = with pkgs; [
-+        openresolv
-+      ];
-       serviceConfig = {
--        AmbientCapabilities = [ "CAP_NET_ADMIN" ];
--        DynamicUser = true;
-         Environment = [
-           "NB_CONFIG=/var/lib/netbird/config.json"
-           "NB_LOG_FILE=console"
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 050683428e99..ccc5e35886fe 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -52,18 +52,18 @@ in {
+   '';
+ 
+   nextcloud24 = generic {
+-    version = "24.0.11";
+-    sha256 = "sha256-ipsg4rulhRnatEW9VwUJLvOEtX5ZiK7MXK3AU8Q9qIo=";
++    version = "24.0.12";
++    sha256 = "sha256-Lwk73300+vONIvOKXhHzruMnRv9K3T3xfHkLmzY5CDY=";
+   };
+ 
+   nextcloud25 = generic {
+-    version = "25.0.5";
+-    sha256 = "sha256-xtxjLYPGK9V0GvUzXcE7awzeYQZNPNmlHuDmtHeMqaU=";
++    version = "25.0.6";
++    sha256 = "sha256-fYtO3CZ5oNpaIs+S+emMrxqYNlck0AC43fxdiomsjDg=";
+   };
+ 
+   nextcloud26 = generic {
+-    version = "26.0.0";
+-    sha256 = "sha256-8WMVA2Ou6TZuy1zVJZv2dW7U8HPOp4tfpRXK2noNDD0=";
++    version = "26.0.1";
++    sha256 = "sha256-b5xqEkjXyK9K1HPXOkJWX2rautRTHFz6V7w0l7K2T0g=";
+   };
+ 
+   # tip: get the sha with:
