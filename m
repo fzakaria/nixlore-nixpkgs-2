@@ -1,19 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.LatexIndent: init at 3.21
-Date: Fri, 05 May 2023 13:47:05 +0000
-Message-ID: <229708.r1414829578@nixpkgs.nixlore.dev>
-In-Reply-To: <229708@nixpkgs.nixlore.dev>
-References: <229708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bootspec: Fix cross for nixos-system systemBuilder
+Date: Fri, 05 May 2023 13:52:34 +0000
+Message-ID: <230027.c1536295204@nixpkgs.nixlore.dev>
+In-Reply-To: <230027@nixpkgs.nixlore.dev>
+References: <230027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229708#pullrequestreview-1414829578
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230027#issuecomment-1536295204
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks! I'm not well-versed with cross in Nixpkgs, so I totally missed this!
 
-LGTM
+Do you know if we'd need to do a similar thing for the CUE validation (disabled by default)? I think it will also run at build time....
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+(To test this, you'd just need to add `boot.bootspec.enableValidation = true;` to the config)
