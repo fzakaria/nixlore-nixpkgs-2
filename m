@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SharkLava" <SharkLava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.interface-meta: fix typo
-Date: Fri, 05 May 2023 00:41:46 +0000
-Message-ID: <226378.c1535562105@nixpkgs.nixlore.dev>
-In-Reply-To: <226378@nixpkgs.nixlore.dev>
-References: <226378@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Arianna
+Date: Fri, 05 May 2023 03:37:27 +0000
+Message-ID: <226403.c1535657884@nixpkgs.nixlore.dev>
+In-Reply-To: <226403@nixpkgs.nixlore.dev>
+References: <226403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226378#issuecomment-1535562105
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226403#issuecomment-1535657884
+X-GitHub-Login: SharkLava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+#227816 should close this issue
