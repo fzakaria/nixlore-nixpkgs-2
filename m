@@ -1,53 +1,32 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/25] pyqtwebengine: fix cross
-Date: Fri, 05 May 2023 19:10:37 +0000
-Message-ID: <230171.patch.2df05d9437c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/25] [DONTMERGE] pyqtwebengine: kludge: add -I flags manually
+Date: Fri, 05 May 2023 19:10:38 +0000
+Message-ID: <230171.patch.a7f9220f14a5@nixpkgs.nixlore.dev>
 In-Reply-To: <230171@nixpkgs.nixlore.dev>
 References: <230171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230171/commits/2df05d9437c1444263d6a516cecf865bac922c8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230171/commits/a7f9220f14a51bf5eead6974af94b495a87270d6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit:
-
-- adds qtwebchannel to deps
-- takes sip from buildPackages
 ---
- pkgs/development/python-modules/pyqtwebengine/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyqtwebengine/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/python-modules/pyqtwebengine/default.nix b/pkgs/development/python-modules/pyqtwebengine/default.nix
-index cc8f715dbbc6..81ab5fd2cba9 100644
+index 81ab5fd2cba9..3e37014bad02 100644
 --- a/pkgs/development/python-modules/pyqtwebengine/default.nix
 +++ b/pkgs/development/python-modules/pyqtwebengine/default.nix
-@@ -1,7 +1,8 @@
- { lib, stdenv, pythonPackages, pkg-config
--, qmake, qtbase, qtsvg, qtwebengine
-+, qmake, qtbase, qtsvg, qtwebengine, qtwebchannel
- , wrapQtAppsHook
- , darwin
-+, buildPackages
- }:
- 
- let
-@@ -29,7 +30,7 @@ in buildPythonPackage rec {
-   nativeBuildInputs = [
-     pkg-config
-     qmake
--    sip
-+    buildPackages.python3Packages.sip
-     qtbase
-     qtsvg
-     qtwebengine
-@@ -44,6 +45,7 @@ in buildPythonPackage rec {
-     qtbase
-     qtsvg
-     qtwebengine
-+    qtwebchannel
+@@ -48,6 +48,9 @@ in buildPythonPackage rec {
+     qtwebchannel
    ];
  
++  # TODO: figure out why the env hooks aren't adding these inclusions automatically
++  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev qtbase}/include/QtPrintSupport/ -I${lib.getDev qtwebchannel}/include/QtWebChannel/";
++
    propagatedBuildInputs = [ pyqt5 ];
+ 
+   dontWrapQtApps = true;
