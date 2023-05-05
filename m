@@ -1,27 +1,27 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildDartApplication: init
-Date: Fri, 05 May 2023 14:04:04 +0000
-Message-ID: <229770.rc1186137243@nixpkgs.nixlore.dev>
-In-Reply-To: <229770.patch.782c8b44ddda@nixpkgs.nixlore.dev>
-References: <229770@nixpkgs.nixlore.dev> <229770.patch.782c8b44ddda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butt: init at 0.1.37
+Date: Fri, 05 May 2023 14:04:38 +0000
+Message-ID: <229856.rc1186137905@nixpkgs.nixlore.dev>
+In-Reply-To: <229856.rc1185040514@nixpkgs.nixlore.dev>
+References: <229856@nixpkgs.nixlore.dev> <229856.rc1185040514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229770#discussion_r1186137243
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229856#discussion_r1186137905
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dart/build-dart-application/hooks/dart-install-hook.sh b/pkgs/build-support/dart/build-dart-application/hooks/dart-install-hook.sh
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/applications/audio/butt/default.nix b/pkgs/applications/audio/butt/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
+> +    cp -r usr/share $out/
+> +  '';
 > +
-> +    while IFS=$'\t' read -ra target; do
-> +        dest="${target[0]}"
-> +        # Wrap with runtime command, if it's defined
-> +        if [ -n "$dartRuntimeCommand" ]; then
-> +            install -D "$dest" "$out/share/$dest"
-> +            install -D /dev/null "$out/$dest"
-> +cat > "$out/$dest" <<EOF
+> +  meta = {
+> +    description =
+> +      "butt (broadcast using this tool) is an easy to use, multi OS streaming tool";
+> +    homepage = "https://danielnoethen.de/butt/";
+> +    license = lib.licenses.gpl2;
 
-Why not just use makeWrapper?
+It's not.
