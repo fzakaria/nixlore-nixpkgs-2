@@ -1,44 +1,31 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.hacl-star-raw: Fix darwin stdenv
-Date: Fri, 05 May 2023 09:05:12 +0000
-Message-ID: <230069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.hacl-star-raw: Fix darwin stdenv
+Date: Fri, 05 May 2023 09:05:13 +0000
+Message-ID: <230069.patch.ce5b0ba7655c@nixpkgs.nixlore.dev>
+In-Reply-To: <230069@nixpkgs.nixlore.dev>
+References: <230069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230069/commits/ce5b0ba7655c65cdcb12ccde294c91e551d5a98a
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Use a newer apple sdk.
-
-@wegank is there a cleaner way of doing this?
-
-related: https://github.com/NixOS/nixpkgs/pull/229896#issuecomment-1534870013
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230069
-base-commit: 4790140b2880dd87127435837a47e2becc5bb7c9
+ pkgs/top-level/ocaml-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 0185ed26d42f..a01bbb6aad0a 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -616,7 +616,7 @@ let
+     hack_parallel = callPackage ../development/ocaml-modules/hack_parallel { };
+ 
+     hacl-star = callPackage ../development/ocaml-modules/hacl-star { };
+-    hacl-star-raw = callPackage ../development/ocaml-modules/hacl-star/raw.nix { };
++    hacl-star-raw = callPackage ../development/ocaml-modules/hacl-star/raw.nix { stdenv = if pkgs.stdenv.isDarwin then pkgs.darwin.apple_sdk_11_0.stdenv else pkgs.stdenv; };
+ 
+     happy-eyeballs = callPackage ../development/ocaml-modules/happy-eyeballs { };
+ 
