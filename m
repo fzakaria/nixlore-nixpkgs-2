@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: evcxr
-Date: Fri, 05 May 2023 10:47:18 +0000
-Message-ID: <229524.c1536071936@nixpkgs.nixlore.dev>
-In-Reply-To: <229524@nixpkgs.nixlore.dev>
-References: <229524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmove: init at 1.2
+Date: Fri, 05 May 2023 10:49:16 +0000
+Message-ID: <229453.rc1185952765@nixpkgs.nixlore.dev>
+In-Reply-To: <229453.patch.9839666856f3@nixpkgs.nixlore.dev>
+References: <229453@nixpkgs.nixlore.dev> <229453.patch.9839666856f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229524#issuecomment-1536071936
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229453#discussion_r1185952765
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/evcxr/evcxr/issues/294
+> diff --git a/pkgs/tools/admin/proxmove/default.nix b/pkgs/tools/admin/proxmove/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  preBuild = ''
+> +    rm -R assets
+> +    rm -R artwork
+> +  '';
+> +
+> +  installCheckPhase = ''
+> +    $out/bin/${pname} --version
+> +  '';
+
+Run pre and post hooks here.
