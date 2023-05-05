@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.hacl-star-raw: Fix darwin stdenv
-Date: Fri, 05 May 2023 09:17:15 +0000
-Message-ID: <230069.c1535970485@nixpkgs.nixlore.dev>
-In-Reply-To: <230069@nixpkgs.nixlore.dev>
-References: <230069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-lambda-rie: 1.10 -> 1.11
+Date: Fri, 05 May 2023 09:21:17 +0000
+Message-ID: <230064.merged.1683278477@nixpkgs.nixlore.dev>
+In-Reply-To: <230064@nixpkgs.nixlore.dev>
+References: <230064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230069#issuecomment-1535970485
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230064
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ligo
+Merged into master as a1c2e2606c37fcddee03ab52f6256ceb1cafa320.
