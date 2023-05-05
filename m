@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvi: init at 7.3.22
-Date: Fri, 05 May 2023 12:44:19 +0000
-Message-ID: <230014.rc1186048722@nixpkgs.nixlore.dev>
-In-Reply-To: <230014.rc1185993710@nixpkgs.nixlore.dev>
-References: <230014@nixpkgs.nixlore.dev> <230014.rc1185993710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.awswrangler: 2.19.0 -> 3.0.0
+Date: Fri, 05 May 2023 12:52:58 +0000
+Message-ID: <230017.r1414735102@nixpkgs.nixlore.dev>
+In-Reply-To: <230017@nixpkgs.nixlore.dev>
+References: <230017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230014#discussion_r1186048722
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230017#pullrequestreview-1414735102
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/openvi/default.nix b/pkgs/applications/editors/openvi/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    })
-> +  ];
-> +
-> +  buildInputs = [ ncurses ];
-> +
-> +  makeFlags = [
-> +    "PREFIX=$(out)"
-> +    # command -p will yield command not found erorr
+Approved.
 
-I'm just outside 🥲 will fix in next release
+Reviewed-by: mausch <mausch@users.noreply.github.com>
