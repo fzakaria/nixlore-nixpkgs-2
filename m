@@ -1,29 +1,39 @@
-From: "mklca" <mklca@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/config/swap: improve randomEncrytion
-Date: Fri, 05 May 2023 17:54:17 +0000
-Message-ID: <230153.rc1186362783@nixpkgs.nixlore.dev>
-In-Reply-To: <230153.patch.445d7cae2aeb@nixpkgs.nixlore.dev>
-References: <230153@nixpkgs.nixlore.dev> <230153.patch.445d7cae2aeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildNpmPackage: document dontNpmBuild option
+Date: Fri, 05 May 2023 17:54:42 +0000
+Message-ID: <230157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230153#discussion_r1186362783
-X-GitHub-Login: mklca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230157
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
-> @@ -157,11 +185,11 @@ let
-> [...]
->  
-> -    config = rec {
-> +    config = {
->        device = mkIf options.label.isDefined
->          "/dev/disk/by-label/${config.label}";
->        deviceName = lib.replaceStrings ["\\"] [""] (escapeSystemdPath config.device);
-> -      realDevice = if config.randomEncryption.enable then "/dev/mapper/${deviceName}" else config.device;
-> +      realDevice = if config.randomEncryption.enable then "/dev/mapper/${config.deviceName}" else config.device;
+###### Description of changes
+- add undocumented `dontNpmBuild` option to docs
 
-This change allows the user to `mkForce` the value of `deviceName` elsewhere in the configuration rather than binding the value set here.
+###### Things done
 
-The rationale for introducing this change is that if one specifies the device by using a path under `/dev/disk/by-id`, `/dev/disk/by-partuuid`, or `/dev/disk/by-partlabel` then the resulting `deviceName` becomes rather unwieldy.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230157
+base-commit: 198bd0a4a7dbf059b4bbb307c0b389ee8d8e5d1c
