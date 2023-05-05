@@ -1,40 +1,87 @@
 From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] tor-browser-bundle-bin: fix IPC socket issue
-Date: Fri, 05 May 2023 21:50:07 +0000
-Message-ID: <230213.patch.b8cd72088607@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] tor-browser-bundle-bin: add distribution.ini & policies.json
+Date: Fri, 05 May 2023 21:50:08 +0000
+Message-ID: <230213.patch.11d1905775a5@nixpkgs.nixlore.dev>
 In-Reply-To: <230213@nixpkgs.nixlore.dev>
 References: <230213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/b8cd7208860713be836e518232a09dc075987a31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/11d1905775a540577c4df56a04b9f9f573c746d2
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dfc599c71ae1a0730dcb37477f257bf882fdc005)
+The `distribution.ini` allows for some light branding, which is also used
+by `pkgs.firefox`.
+
+The `policies.json` fixes an issue where about:preferences#general is
+empty and some other issues on about:preferences.
+
+(cherry picked from commit 77ba3505464d6ec6a86c6a1c756d64964f536137)
 ---
- .../networking/browsers/tor-browser-bundle-bin/default.nix     | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../tor-browser-bundle-bin/default.nix        | 30 ++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index edf2d17a75da..57f97df4befd 100644
+index 57f97df4befd..045d2fb1a8e9 100644
 --- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
 +++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -211,7 +211,7 @@ stdenv.mkDerivation rec {
+@@ -1,6 +1,7 @@
+ { lib, stdenv
+ , fetchurl
+ , makeDesktopItem
++, writeText
  
-     // Insist on using IPC for communicating with Tor
-     //
--    // Defaults to creating \$TBB_HOME/TorBrowser/Data/Tor/{socks,control}.socket
-+    // Defaults to creating \$XDG_RUNTIME_DIR/Tor/{socks,control}.socket
-     lockPref("extensions.torlauncher.control_port_use_ipc", true);
-     lockPref("extensions.torlauncher.socks_port_use_ipc", true);
+ # Common run-time dependencies
+ , zlib
+@@ -114,6 +115,19 @@ let
+       hash = "sha256-mi8btxI6de5iQ8HzNpvuFdJHjzi03zZJT65dsWEiDHA=";
+     };
+   };
++
++  distributionIni = writeText "distribution.ini" (lib.generators.toINI {} {
++    # Some light branding indicating this build uses our distro preferences
++    Global = {
++      id = "nixos";
++      version = "1.0";
++      about = "Tor Browser for NixOS";
++    };
++  });
++
++  policiesJson = writeText "policies.json" (builtins.toJSON {
++    policies.DisableAppUpdate = true;
++  });
+ in
+ stdenv.mkDerivation rec {
+   pname = "tor-browser-bundle-bin";
+@@ -134,7 +148,9 @@ stdenv.mkDerivation rec {
+     categories = [ "Network" "WebBrowser" "Security" ];
+   };
  
-@@ -333,6 +333,7 @@ stdenv.mkDerivation rec {
-       echo "user_pref(\"extensions.torlauncher.toronionauthdir_path\", \"\$HOME/TorBrowser/Data/Tor/onion-auth\");"
-       echo "user_pref(\"extensions.torlauncher.torrc_path\", \"\$HOME/TorBrowser/Data/Tor/torrc\");"
-       echo "user_pref(\"extensions.torlauncher.tordatadir_path\", \"\$HOME/TorBrowser/Data/Tor\");"
-+      echo "user_pref(\"network.proxy.socks\", \"file://\$XDG_RUNTIME_DIR/Tor/socks.socket\");"
-     } >> "\$HOME/TorBrowser/Data/Browser/profile.default/prefs.js"
+-  buildCommand = ''
++  buildPhase = ''
++    runHook preBuild
++
+     # For convenience ...
+     TBB_IN_STORE=$out/share/tor-browser
+     interp=$(< $NIX_CC/nix-support/dynamic-linker)
+@@ -415,6 +431,18 @@ stdenv.mkDerivation rec {
+     echo "Checking tor-browser wrapper ..."
+       TBB_HOME=$(mktemp -d) \
+       $out/bin/tor-browser --version >/dev/null
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    # Install distribution customizations
++    install -Dvm644 ${distributionIni} $out/share/tor-browser/distribution/distribution.ini
++    install -Dvm644 ${policiesJson} $out/share/tor-browser/distribution/policies.json
++
++    runHook postInstall
+   '';
  
-     # Lift-off
+   meta = with lib; {
