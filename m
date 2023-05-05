@@ -1,27 +1,15 @@
 From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cinc-client: init at 18.2.7
-Date: Thu, 04 May 2023 22:01:36 +0000
-Message-ID: <226898.rc1185556948@nixpkgs.nixlore.dev>
-In-Reply-To: <226898.rc1185532017@nixpkgs.nixlore.dev>
-References: <226898@nixpkgs.nixlore.dev> <226898.rc1185532017@nixpkgs.nixlore.dev>
+Date: Fri, 05 May 2023 02:58:11 +0000
+Message-ID: <226898.closed.1683255491@nixpkgs.nixlore.dev>
+In-Reply-To: <226898@nixpkgs.nixlore.dev>
+References: <226898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226898#discussion_r1185556948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226898
 X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/cinc-client/gemset.nix b/pkgs/tools/misc/cinc-client/gemset.nix
-> @@ -0,0 +1,1207 @@
-> [...]
-> +  };
-> +  chef = {
-> +    dependencies = ["addressable" "aws-sdk-s3" "aws-sdk-secretsmanager" "chef-config" "chef-utils" "chef-vault" "chef-zero" "corefoundation" "diff-lcs" "erubis" "ffi" "ffi-libarchive" "ffi-yajl" "iniparse" "inspec-core" "license-acceptance" "mixlib-archive" "mixlib-authentication" "mixlib-cli" "mixlib-log" "mixlib-shellout" "net-ftp" "net-sftp" "ohai" "plist" "proxifier2" "syslog-logger" "train-core" "train-rest" "train-winrm" "unf_ext" "uuidtools" "vault"];
-> +    groups = ["default"];
-> +    platforms = [];
-> +    source = {
-> +      remotes = ["https://packagecloud.io/cinc-project/stable"];
-> +      sha256 = "0yl42hjyid729a371p3xw0h4318adhx3rb39wvi6i6np8picircf";
-
-That would be extremely unfortunate. It'd make version pinning hard.
+Closed without merging.
