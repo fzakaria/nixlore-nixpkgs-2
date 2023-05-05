@@ -1,112 +1,38 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ariang: 1.3.3 -> 1.3.4
-Date: Fri, 05 May 2023 21:36:54 +0000
-Message-ID: <230204.patch.090af8c1cd9c@nixpkgs.nixlore.dev>
-In-Reply-To: <230204@nixpkgs.nixlore.dev>
-References: <230204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.types-ujson: 5.7.0.1 -> 5.7.0.5
+Date: Fri, 05 May 2023 21:38:03 +0000
+Message-ID: <230205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230204/commits/090af8c1cd9cb2b6fef3ff6cfc9873d473b02e11
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230205
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/ariang/default.nix          | 10 ++++------
- pkgs/servers/ariang/node-composition.nix |  2 +-
- pkgs/servers/ariang/node-deps.nix        |  4 ++--
- pkgs/servers/ariang/update.sh            |  8 +++-----
- 4 files changed, 10 insertions(+), 14 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/ariang/default.nix b/pkgs/servers/ariang/default.nix
-index c604bfe95307..4cca1f4f8e71 100644
---- a/pkgs/servers/ariang/default.nix
-+++ b/pkgs/servers/ariang/default.nix
-@@ -1,19 +1,19 @@
--{ lib
-+{ lib ? pkgs.lib
- , stdenv
- , pkgs
- , fetchFromGitHub
--, nodejs ? pkgs.nodejs_14
-+, nodejs ? pkgs.nodejs_18
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "ariang";
--  version = "1.3.3";
-+  version = "1.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "mayswind";
-     repo = "AriaNg";
-     rev = version;
--    hash = "sha256-kh2XdsrZhR0i+vUhTrzXu5z5Ahv9otNEEjqlCUnVmqE=";
-+    hash = "sha256-jprx1JIh+Q0Cv2NkLj9dMnGr+nR/0T08N02gXGknC1Q=";
-   };
- 
-   buildPhase =
-@@ -57,5 +57,3 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-   };
- }
--
--
-diff --git a/pkgs/servers/ariang/node-composition.nix b/pkgs/servers/ariang/node-composition.nix
-index 68f9f64e6cf3..c9f115c87bc8 100644
---- a/pkgs/servers/ariang/node-composition.nix
-+++ b/pkgs/servers/ariang/node-composition.nix
-@@ -2,7 +2,7 @@
- 
- {pkgs ? import <nixpkgs> {
-     inherit system;
--  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs_14"}:
-+  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-18_x"}:
- 
- let
-   nodeEnv = import ../../development/node-packages/node-env.nix {
-diff --git a/pkgs/servers/ariang/node-deps.nix b/pkgs/servers/ariang/node-deps.nix
-index 58d5b1f8ca46..9dd1b63bf160 100644
---- a/pkgs/servers/ariang/node-deps.nix
-+++ b/pkgs/servers/ariang/node-deps.nix
-@@ -8874,8 +8874,8 @@ let
-   args = {
-     name = "ariang";
-     packageName = "ariang";
--    version = "1.3.3";
--    src = ../../../../../../../../nix/store/3pp4ryp6vbl4bgx2g5qzqjwfzs689v1k-source;
-+    version = "1.3.4";
-+    src = ../../../../../../../../nix/store/rhbjvs607bgp8gcyp2czg18r5ygwjpl6-source;
-     dependencies = [
-       (sources."@gulp-sourcemaps/identity-map-2.0.1" // {
-         dependencies = [
-diff --git a/pkgs/servers/ariang/update.sh b/pkgs/servers/ariang/update.sh
-index 8a47163b8118..b3920e3409af 100755
---- a/pkgs/servers/ariang/update.sh
-+++ b/pkgs/servers/ariang/update.sh
-@@ -11,21 +11,19 @@ if [[ "$currentVersion" == "$latestVersion" ]]; then
-   exit 0
- fi
- 
--update-source-version ariang 0 0000000000000000000000000000000000000000000000000000000000000000
-+update-source-version ariang 0 sha256-0000000000000000000000000000000000000000000=
- update-source-version ariang "$latestVersion"
- 
- # use patched source
- store_src="$(nix-build . -A ariang.src --no-out-link)"
--echo $store_src
- 
- cd "$(dirname "${BASH_SOURCE[0]}")"
- 
- node2nix \
--  --nodejs-14 \
-+  --nodejs-18 \
-   --development \
-   --node-env ../../development/node-packages/node-env.nix \
-   --output ./node-deps.nix \
-   --input "$store_src/package.json" \
-   --lock "$store_src/package-lock.json" \
--  --composition ./node-composition.nix \
--  ;
-+  --composition ./node-composition.nix
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230205
+base-commit: d27b845c7bea3df1c5f2a212d4f47cec2f280955
