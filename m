@@ -1,38 +1,48 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvncserver: make systemd support optional
-Date: Fri, 05 May 2023 07:09:51 +0000
-Message-ID: <230053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvncserver: make systemd support optional
+Date: Fri, 05 May 2023 07:09:52 +0000
+Message-ID: <230053.patch.7e0b4143ee9e@nixpkgs.nixlore.dev>
+In-Reply-To: <230053@nixpkgs.nixlore.dev>
+References: <230053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230053/commits/7e0b4143ee9ec17dcbde903e9876b01e3d11ef33
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230053
-base-commit: 3988a551e2c1621d640a2642e8a1c8677a183d04
+ pkgs/development/libraries/libvncserver/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libvncserver/default.nix b/pkgs/development/libraries/libvncserver/default.nix
+index 7f3f945d6fde..4880c835a1eb 100644
+--- a/pkgs/development/libraries/libvncserver/default.nix
++++ b/pkgs/development/libraries/libvncserver/default.nix
+@@ -8,6 +8,7 @@
+ , zlib
+ , libgcrypt
+ , libpng
++, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
+ , systemd
+ , Carbon
+ }:
+@@ -29,12 +30,16 @@ stdenv.mkDerivation rec {
+     cmake
+   ];
+ 
++  cmakeFlags = [
++    "-DWITH_SYSTEMD=${if withSystemd then "ON" else "OFF"}"
++  ];
++
+   buildInputs = [
+     libjpeg
+     openssl
+     libgcrypt
+     libpng
+-  ] ++ lib.optionals stdenv.isLinux [
++  ] ++ lib.optionals withSystemd [
+     systemd
+   ] ++ lib.optionals stdenv.isDarwin [
+     Carbon
