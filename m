@@ -1,23 +1,27 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-hypervisor-firmware: fix build
-Date: Fri, 05 May 2023 12:43:09 +0000
-Message-ID: <228106.rc1186047563@nixpkgs.nixlore.dev>
-In-Reply-To: <228106.rc1176586947@nixpkgs.nixlore.dev>
-References: <228106@nixpkgs.nixlore.dev> <228106.rc1176586947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/netboot: repair testing
+Date: Fri, 05 May 2023 13:49:42 +0000
+Message-ID: <228346.rc1186120680@nixpkgs.nixlore.dev>
+In-Reply-To: <228346.rc1181312155@nixpkgs.nixlore.dev>
+References: <228346@nixpkgs.nixlore.dev> <228346.rc1181312155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228106#discussion_r1186047563
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228346#discussion_r1186120680
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
-> @@ -41,6 +41,9 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoSha256 = "sha256-edi6/Md6KebKM3wHArZe1htUCg0/BqMVZKA4xEH25GI=";
->  
-> +  # lld: error: unknown argument '-Wl,--undefined=AUDITABLE_VERSION_INFO'
-> +  auditable = false;
+> diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
+> @@ -29,6 +29,22 @@ with lib;
+> [...]
+> +    virtualisation.mountHostNixStore = mkDefault false;
+> +    # We need a Nix store image because the squashfs is not present
+> +    # if you perform a direct boot, for example.
+> +    virtualisation.useNixStoreImage = mkDefault true;
+> +    # Though, we still want a writable store through .rw-store
+> +    virtualisation.writableStore = mkDefault true;
+> +    # Ideally, we might not want to test the network / firmware.
+> +    virtualisation.directBoot = mkDefault true;
 
-Apologies for the confusion. I added another issue in the right place and updated the link in the code comment.
+You're right, I guarded this behind a proper check that those options actually exist as done in test-instrumentation.
