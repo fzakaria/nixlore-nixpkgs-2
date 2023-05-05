@@ -1,37 +1,39 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] haste-server: use node 18 to fix eol
-Date: Fri, 05 May 2023 20:39:08 +0000
-Message-ID: <230187.patch.c77be896a28b@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python310Packages.django-auth-ldap: 4.2.0 -> 4.3.0
+Date: Fri, 05 May 2023 20:39:09 +0000
+Message-ID: <230187.patch.1707208af1d4@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/c77be896a28b4e07a79afcfe57b9adf2d0d77115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/1707208af1d48802223d8b0dc99474e30a6a688a
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/haste-server/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/django-auth-ldap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/haste-server/default.nix b/pkgs/servers/haste-server/default.nix
-index 14ec58afa350..f1281cffb437 100644
---- a/pkgs/servers/haste-server/default.nix
-+++ b/pkgs/servers/haste-server/default.nix
-@@ -3,10 +3,13 @@
- , stdenv
- , fetchFromGitHub
- , makeWrapper
--, nodejs
-+, nodejs_18
- , pkgs
- }:
+diff --git a/pkgs/development/python-modules/django-auth-ldap/default.nix b/pkgs/development/python-modules/django-auth-ldap/default.nix
+index 57e7f45a2a81..5ff3cb09692b 100644
+--- a/pkgs/development/python-modules/django-auth-ldap/default.nix
++++ b/pkgs/development/python-modules/django-auth-ldap/default.nix
+@@ -17,14 +17,14 @@
  
-+let
-+  nodejs = nodejs_18;
-+in
- stdenv.mkDerivation rec {
-   pname = "haste-server";
-   version = "b52b394bad909ddf151073987671e843540d91d6";
+ buildPythonPackage rec {
+   pname = "django-auth-ldap";
+-  version = "4.2.0";
++  version = "4.3.0";
+   format = "pyproject";
+ 
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-qsceZbCovc/FzQi3CZfuPNw3eG/9XZdbfiz6R1ldQn8=";
++    hash = "sha256-eItbHucAVGgdf659CF3qp28vpvZMyf49152u9iwvYSE=";
+   };
+ 
+   nativeBuildInputs = [
