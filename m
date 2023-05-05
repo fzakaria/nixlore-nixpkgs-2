@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] playwright: 1.32.1 -> 1.34.0
-Date: Fri, 05 May 2023 12:50:31 +0000
-Message-ID: <230111.patch.3a4034323588@nixpkgs.nixlore.dev>
-In-Reply-To: <230111@nixpkgs.nixlore.dev>
-References: <230111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.debugpy: increase timeouts on tests
+Date: Fri, 05 May 2023 12:54:14 +0000
+Message-ID: <230112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230111/commits/3a40343235889f06c9392c62a0ccfda47e9d6d5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230112
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/playwright/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-index 35deda3f92b7..733cfe5abfed 100644
---- a/pkgs/development/python-modules/playwright/default.nix
-+++ b/pkgs/development/python-modules/playwright/default.nix
-@@ -15,7 +15,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "playwright";
--  version =  "1.32.1";
-+  version =  "1.34.0";
-   format = "setuptools";
-   disabled = pythonOlder "3.7";
- 
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "microsoft";
-     repo = "playwright-python";
-     rev = "v${version}";
--    hash = "sha256-rguobFaepTOL2duHRdFV5o2JSsBlYiA7rY3/RyHvoMc=";
-+    hash = "sha256-GIxMVuSSJsRDsHDOPnJsDsTcghGYtIFpRS5u7HJd+zY=";
-   };
- 
-   patches = [
+The tests started to flake frequently since the last update, so I scaled the default process timeouts by a factor of 4.
+
+Ideally we'd just disable them, but the upstream source doesn't support this right now without patches: https://github.com/microsoft/debugpy/pull/1286.
+
+Closes #230030
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230112
+base-commit: 00c0a2333ff02d1f4a7dbf2080648c9d969e0236
