@@ -1,98 +1,54 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] fixup! python3Packages.scipy: respect blas settings
-Date: Fri, 05 May 2023 15:08:34 +0000
-Message-ID: <230131.patch.5734bfb40e67@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] fixup! python3Packages.scipy: respect blas settings
+Date: Fri, 05 May 2023 15:08:35 +0000
+Message-ID: <230131.patch.28355c2c6fed@nixpkgs.nixlore.dev>
 In-Reply-To: <230131@nixpkgs.nixlore.dev>
 References: <230131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230131/commits/5734bfb40e67ce5712dfdd50780a2309fdbe37db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230131/commits/28355c2c6fedf6587d538b62bd3e704f0e1fc730
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scipy/default.nix          | 41 +++++++++++--------
- 1 file changed, 24 insertions(+), 17 deletions(-)
+ .../python-modules/scipy/default.nix           | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 1fb6eb15a944..0541769cbef1 100644
+index 0541769cbef1..4df681642868 100644
 --- a/pkgs/development/python-modules/scipy/default.nix
 +++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchPypi
-+, pypaBuildHook
- , python
- , pythonOlder
- , buildPythonPackage
-@@ -26,10 +27,7 @@ assert blas.provider == numpy.blas;
- buildPythonPackage rec {
-   pname = "scipy";
-   version = "1.10.1";
--
--  # Required to pass -Dblas options
--  # https://github.com/scipy/scipy/issues/17244
--  format = "build";
-+  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -43,7 +41,15 @@ buildPythonPackage rec {
+@@ -41,6 +41,20 @@ buildPythonPackage rec {
      ./disable-datasets-tests.patch
    ];
  
--  nativeBuildInputs = [ cython gfortran meson-python pythran pkg-config wheel ];
-+  nativeBuildInputs = [
-+    pypaBuildHook
-+    cython
-+    gfortran
-+    meson-python
-+    pythran
-+    pkg-config
-+    wheel
-+  ];
- 
-   buildInputs = [
-     blas
-@@ -75,6 +81,19 @@ buildPythonPackage rec {
-   #
-   hardeningDisable = lib.optionals (stdenv.isAarch64 && stdenv.isDarwin) [ "stackprotector" ];
- 
-+  dontUsePipBuild = true;
-+  pypaBuildFlags = [
-+    # Current release pins pybind11's patch version and ours is newer.
-+    # Consider restoring build-time dependency check later
-+    "--skip-dependency-check"
++  # The pybind11 issue seems to have already been address by 2.10.3
++  # https://github.com/pybind/pybind11/issues/4420
++  #
++  # We should update pythran
++  #
++  # Numpy is pinned at patch versions, probably as a way to choose from a set
++  # of wheels published in pypi?
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "pybind11==2.10.1" "pybind11>=2.10.3" \
++      --replace '"pythran>=0.12.0,<0.13.0",' "" \
++      --replace "numpy==" "numpy>="
++  '';
 +
-+    # Skip sdist
-+    "--wheel"
-+
-+    "-Csetup-args=-Dblas=cblas"
-+    "-Csetup-args=-Dlapack=lapacke"
-+  ];
-+
-   checkPhase = ''
-     runHook preCheck
-     pushd "$out"
-@@ -90,18 +109,6 @@ buildPythonPackage rec {
-     blas = numpy.blas;
-   };
+   nativeBuildInputs = [
+     pypaBuildHook
+     cython
+@@ -83,10 +97,6 @@ buildPythonPackage rec {
  
--  pypaBuildFlags = [
+   dontUsePipBuild = true;
+   pypaBuildFlags = [
 -    # Current release pins pybind11's patch version and ours is newer.
 -    # Consider restoring build-time dependency check later
 -    "--skip-dependency-check"
 -
--    # Skip sdist
--    "--wheel"
--
--    "-Csetup-args=-Dblas=cblas"
--    "-Csetup-args=-Dlapack=lapacke"
--  ];
--
-   SCIPY_USE_G77_ABI_WRAPPER = 1;
+     # Skip sdist
+     "--wheel"
  
-   meta = with lib; {
