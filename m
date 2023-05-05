@@ -1,43 +1,42 @@
-From: "superwhiskers" <whiskerdev@protonmail.com>
+From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] rakudo: 2023.02 -> 2023.04
-Date: Fri, 05 May 2023 20:37:38 +0000
-Message-ID: <230187.patch.c133650606e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] i3status-rust: 0.31.1 -> 0.31.2
+Date: Fri, 05 May 2023 20:37:39 +0000
+Message-ID: <230187.patch.ca0f772ef0ea@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/c133650606e1fa2f0b3a7a655e3cec2c2a21287a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/ca0f772ef0ea55ae73ffaffd14ea10e03736723d
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/rakudo/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/applications/window-managers/i3/status-rust.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
-index 5acec350035c..72154ce6a657 100644
---- a/pkgs/development/interpreters/rakudo/default.nix
-+++ b/pkgs/development/interpreters/rakudo/default.nix
-@@ -1,12 +1,15 @@
--{ stdenv, fetchurl, perl, icu, zlib, gmp, lib, nqp, removeReferencesTo }:
-+{ stdenv, fetchFromGitHub, perl, icu, zlib, gmp, lib, nqp, removeReferencesTo }:
+diff --git a/pkgs/applications/window-managers/i3/status-rust.nix b/pkgs/applications/window-managers/i3/status-rust.nix
+index 133b20b9f5dd..b34ba43ce725 100644
+--- a/pkgs/applications/window-managers/i3/status-rust.nix
++++ b/pkgs/applications/window-managers/i3/status-rust.nix
+@@ -15,16 +15,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "rakudo";
--  version = "2023.02";
-+  version = "2023.04";
+ rustPlatform.buildRustPackage rec {
+   pname = "i3status-rust";
+-  version = "0.31.1";
++  version = "0.31.2";
  
--  src = fetchurl {
--    url = "https://rakudo.org/dl/rakudo/rakudo-${version}.tar.gz";
--    hash = "sha256-/RaGqizzLrnw630Nb5bfyJfPU8z4ntp9Iltoc4CTqhE=";
-+  src = fetchFromGitHub {
-+    owner = "rakudo";
-+    repo = "rakudo";
-+    rev = version;
-+    hash = "sha256-m5rXriBKfp/i9AIcBGCYGfXIGBRsxgVmBbLJPXXc5AY=";
-+    fetchSubmodules = true;
+   src = fetchFromGitHub {
+     owner = "greshake";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-nAwAQUjoKeGaTixTdk9yIgdy4+j6t6cbvH4NpBdSyns=";
++    hash = "sha256-4lr2ibtBtJYXeeArBK4M35L4CUNqZcUDB+3Nm1kqp4w=";
    };
  
-   nativeBuildInputs = [ removeReferencesTo ];
+-  cargoHash = "sha256-/Z6HKOMIhQm52MlPty8ED9QPPJcM7juDpQQKgJVozyU=";
++  cargoHash = "sha256-5LIXzfYSuHOdxYxfp1eMdxsqyP+3sldBCV0mgv7SRRI=";
+ 
+   nativeBuildInputs = [ pkg-config makeWrapper ];
+ 
