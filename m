@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libvncserver: make systemd support optional
-Date: Fri, 05 May 2023 08:19:47 +0000
-Message-ID: <230053.rc1185821237@nixpkgs.nixlore.dev>
-In-Reply-To: <230053.patch.7e0b4143ee9e@nixpkgs.nixlore.dev>
-References: <230053@nixpkgs.nixlore.dev> <230053.patch.7e0b4143ee9e@nixpkgs.nixlore.dev>
+Date: Fri, 05 May 2023 08:22:03 +0000
+Message-ID: <230053.rc1185823201@nixpkgs.nixlore.dev>
+In-Reply-To: <230053.rc1185821237@nixpkgs.nixlore.dev>
+References: <230053@nixpkgs.nixlore.dev> <230053.rc1185821237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230053#discussion_r1185821237
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230053#discussion_r1185823201
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-It should probably be moved under `propagatedBuildInputs`. Otherwise, LGTM.
+I've grepped through nixpkgs before writing this and found that most put this either directly before or after `nativeBuildInputs`, but I can of course move it around. It's just not clear to me what is the convention.
