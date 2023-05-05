@@ -1,22 +1,22 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] russ: init at 0.4.0
-Date: Fri, 05 May 2023 09:56:36 +0000
-Message-ID: <229808.c1536016181@nixpkgs.nixlore.dev>
-In-Reply-To: <229808@nixpkgs.nixlore.dev>
-References: <229808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvi: init at 7.3.22
+Date: Fri, 05 May 2023 10:02:42 +0000
+Message-ID: <230014.rc1185913987@nixpkgs.nixlore.dev>
+In-Reply-To: <230014.rc1185715257@nixpkgs.nixlore.dev>
+References: <230014@nixpkgs.nixlore.dev> <230014.rc1185715257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229808#issuecomment-1536016181
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230014#discussion_r1185913987
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as per https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -32897,6 +32897,8 @@ with pkgs;
+>  
+>    opentx = libsForQt5.callPackage ../applications/misc/opentx { };
+>  
+> +  openvi = callPackage ../applications/editors/openvi { };
 
-please split into 2 commits
-
-```
-maintainers: add blusk
-russ: init at 0.4.0
-```
+What about Linux?
