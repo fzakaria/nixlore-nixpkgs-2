@@ -1,15 +1,27 @@
-From: "daemonspudguy" <daemonspudguy@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steamtinkerlaunch: Missing `xxd` dependency and write protections
-Date: Fri, 05 May 2023 18:37:14 +0000
-Message-ID: <226086.c1536631056@nixpkgs.nixlore.dev>
-In-Reply-To: <226086@nixpkgs.nixlore.dev>
-References: <226086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] publii: init at 0.42.0
+Date: Fri, 05 May 2023 19:47:44 +0000
+Message-ID: <226522.rc1186449711@nixpkgs.nixlore.dev>
+In-Reply-To: <226522.rc1186379644@nixpkgs.nixlore.dev>
+References: <226522@nixpkgs.nixlore.dev> <226522.rc1186379644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226086#issuecomment-1536631056
-X-GitHub-Login: daemonspudguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226522#discussion_r1186449711
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-ryantm you contributed the latest update for this, do you have any ideas as to why steamtinkerlaunch is having write protect issues?
+> diff --git a/pkgs/development/web/publii/default.nix b/pkgs/development/web/publii/default.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +, xorg
+> +}: let
+> +  intName = "Publii";
+> +  version = "0.42.0";
+> +
+> +in stdenv.mkDerivation {
+> +  pname = lib.strings.toLower intName;
+> +  inherit version;
+
+What do you dislike on the solution without duplicating the name/hardcode it on multiple points?
