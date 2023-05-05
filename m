@@ -1,15 +1,16 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python310Packages.debugpy
-Date: Fri, 05 May 2023 11:10:21 +0000
-Message-ID: <230030.c1536095981@nixpkgs.nixlore.dev>
-In-Reply-To: <230030@nixpkgs.nixlore.dev>
-References: <230030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 112.0.5615.165 -> 113.0.5672.64
+Date: Fri, 05 May 2023 11:13:19 +0000
+Message-ID: <229996.c1536099054@nixpkgs.nixlore.dev>
+In-Reply-To: <229996@nixpkgs.nixlore.dev>
+References: <229996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230030#issuecomment-1536095981
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229996#issuecomment-1536099054
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, my conclusion is flaky tests, they pass eventually
+/nix/store/xkmd4xdfn84j69334azl5akab5w6gxpp-ungoogled-chromium-113.0.5672.64
+/nix/store/j0rybszdf163x3m6z1dvd225wwm4d5xl-vm-test-run-chromium-ungoogled
