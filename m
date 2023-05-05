@@ -1,43 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python311Packages.dvc-studio-client: 0.8.0 -> 0.9.0
-Date: Fri, 05 May 2023 08:52:19 +0000
-Message-ID: <230066.patch.2a5ea263899c@nixpkgs.nixlore.dev>
-In-Reply-To: <230066@nixpkgs.nixlore.dev>
-References: <230066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Update slither-analyzier & crytic-compiler & echidna
+Date: Fri, 05 May 2023 08:55:16 +0000
+Message-ID: <230067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230066/commits/2a5ea263899c3ec5bc5832ee268e8e98da2ffcb3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230067
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iterative/dvc-studio-client/compare/refs/tags/0.8.0...0.9.0
+###### Description of changes
 
-Changelog: https://github.com/iterative/dvc-studio-client/releases/tag/0.9.0
+*  python311Packages.slither-analyzer: 0.9.2 -> 0.9.6
+*  python311Packages.crytic-compile: 0.3.0 -> 0.3.3
+*  echidna: 2.0.5 -> 2.2.1
+*  add @hellwolf to the maintainer list too all these packages
+
+This requires these to be merged:
+
+- https://github.com/NixOS/nixpkgs/pull/230065
+- https://github.com/NixOS/nixpkgs/pull/240007
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/dvc-studio-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dvc-studio-client/default.nix b/pkgs/development/python-modules/dvc-studio-client/default.nix
-index aaa313a5ff37..d5733cfd435e 100644
---- a/pkgs/development/python-modules/dvc-studio-client/default.nix
-+++ b/pkgs/development/python-modules/dvc-studio-client/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "dvc-studio-client";
--  version = "0.8.0";
-+  version = "0.9.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-Uk9P/QUlvu3XgGMGZF7d2dPJyYKe3/Ex68HVP8eZqU0=";
-+    hash = "sha256-yiNhvemeN3Dbs8/UvdTsy0K/FORoAy27tvT4ElwFxRk=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+GitHub: https://github.com/NixOS/nixpkgs/pull/230067
+base-commit: ebaae879a74f772ecc827d264e37960087a4b182
