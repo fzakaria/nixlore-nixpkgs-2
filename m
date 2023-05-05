@@ -1,15 +1,33 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codeberg-pages: init at 4.6.2
-Date: Fri, 05 May 2023 15:13:02 +0000
-Message-ID: <226303.merged.1683299582@nixpkgs.nixlore.dev>
-In-Reply-To: <226303@nixpkgs.nixlore.dev>
-References: <226303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] publii: init at 0.42.0
+Date: Fri, 05 May 2023 18:15:54 +0000
+Message-ID: <226522.rc1186379644@nixpkgs.nixlore.dev>
+In-Reply-To: <226522.patch.c55f97b61669@nixpkgs.nixlore.dev>
+References: <226522@nixpkgs.nixlore.dev> <226522.patch.c55f97b61669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226303
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226522#discussion_r1186379644
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a2099942b1da859c794f612b1f5c036b8679756.
+> diff --git a/pkgs/development/web/publii/default.nix b/pkgs/development/web/publii/default.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +, xorg
+> +}: let
+> +  intName = "Publii";
+> +  version = "0.42.0";
+> +
+> +in stdenv.mkDerivation {
+> +  pname = lib.strings.toLower intName;
+> +  inherit version;
+
+```suggestion
+}:
+
+stdenv.mkDerivation {
+  pname = "publii";
+  version = "0.42.0";
+```
