@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cloudscraper: 1.2.69 -> 1.2.71
-Date: Fri, 05 May 2023 10:42:27 +0000
-Message-ID: <230008.merged.1683283347@nixpkgs.nixlore.dev>
-In-Reply-To: <230008@nixpkgs.nixlore.dev>
-References: <230008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] openrgb: fix location & amd i2c
+Date: Fri, 05 May 2023 10:42:31 +0000
+Message-ID: <229891.c1536065774@nixpkgs.nixlore.dev>
+In-Reply-To: <229891@nixpkgs.nixlore.dev>
+References: <229891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230008
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229891#issuecomment-1536065774
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6487537dfc06e30ca67924be2f341d75a966b8f.
+another amend commit to improve formatting.
+```
+systemd = {
+  services.openrgb = {
+```
+to `systemd.services.openrgb` :P
