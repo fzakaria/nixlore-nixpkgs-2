@@ -1,48 +1,40 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] nextcloud: 24.0.11 -> 24.0.12, 25.0.5 -> 25.0.6, 26.0.0 -> 26.0.1
-Date: Fri, 05 May 2023 21:50:25 +0000
-Message-ID: <230213.patch.428fd61a21ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] linux: 4.14.312 -> 4.14.313
+Date: Fri, 05 May 2023 21:50:26 +0000
+Message-ID: <230213.patch.75e9ac47c64e@nixpkgs.nixlore.dev>
 In-Reply-To: <230213@nixpkgs.nixlore.dev>
 References: <230213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/428fd61a21ca90fc4ee1c7c31becbcdf6dfd8edf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/75e9ac47c64ef869ff7cc6eda5b4465830e6cf8a
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #227235.
+(cherry picked from commit 8d82c860a45e20a0d567b20d0d2afa70a32c2414)
 ---
- pkgs/servers/nextcloud/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 050683428e99..ccc5e35886fe 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -52,18 +52,18 @@ in {
-   '';
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 4e1912d6e9f5..cace5d70357b 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
-   nextcloud24 = generic {
--    version = "24.0.11";
--    sha256 = "sha256-ipsg4rulhRnatEW9VwUJLvOEtX5ZiK7MXK3AU8Q9qIo=";
-+    version = "24.0.12";
-+    sha256 = "sha256-Lwk73300+vONIvOKXhHzruMnRv9K3T3xfHkLmzY5CDY=";
+ buildLinux (args // rec {
+-  version = "4.14.312";
++  version = "4.14.313";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "03bwrnm7z8jxxn681dd5jffrj76l14ngkcccfgbg1p4a0471q436";
++    sha256 = "0k2j856niappvkp9m1wxr87xvbwdzdy03mbcj827kmpjd9gdca76";
    };
- 
-   nextcloud25 = generic {
--    version = "25.0.5";
--    sha256 = "sha256-xtxjLYPGK9V0GvUzXcE7awzeYQZNPNmlHuDmtHeMqaU=";
-+    version = "25.0.6";
-+    sha256 = "sha256-fYtO3CZ5oNpaIs+S+emMrxqYNlck0AC43fxdiomsjDg=";
-   };
- 
-   nextcloud26 = generic {
--    version = "26.0.0";
--    sha256 = "sha256-8WMVA2Ou6TZuy1zVJZv2dW7U8HPOp4tfpRXK2noNDD0=";
-+    version = "26.0.1";
-+    sha256 = "sha256-b5xqEkjXyK9K1HPXOkJWX2rautRTHFz6V7w0l7K2T0g=";
-   };
- 
-   # tip: get the sha with:
+ } // (args.argsOverride or {}))
