@@ -1,232 +1,208 @@
-From: "Mihai Fufezan" <fufexan@protonmail.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] hyprwm: update packages
-Date: Fri, 05 May 2023 20:38:36 +0000
-Message-ID: <230187.patch.9a7aa0a7eb2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] swift-format: init at 5.8
+Date: Fri, 05 May 2023 20:38:37 +0000
+Message-ID: <230187.patch.b97b602aaff2@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/9a7aa0a7eb2ecfcbceb46626a985b6cdf8ae935c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/b97b602aaff26396e444dab561038be97b1812b6
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hyprland-protocols: unstable-2023-01-13 -> 0.2
-hyprland: 0.24.0 -> 0.25.0
-hyprpaper: unstable-2023-04-05 -> 0.1.0
-hyprpicker: unstable-2023-03-31 -> 0.1.0
-xdg-desktop-portal-hyprland: unstable-2023-04-06 -> 0.3.1
 ---
- .../hyprwm/hyprland-protocols/default.nix      | 12 ++++++------
- .../hyprwm/hyprland/default.nix                | 18 +++++++++---------
- .../hyprwm/hyprland/wlroots.nix                |  4 ++--
- .../hyprwm/hyprpaper/default.nix               |  8 ++++----
- .../hyprwm/hyprpicker/default.nix              | 10 +++++-----
- .../xdg-desktop-portal-hyprland/default.nix    |  2 ++
- .../xdg-desktop-portal-hyprland/source.nix     |  9 ++++++---
- 7 files changed, 34 insertions(+), 29 deletions(-)
+ pkgs/development/compilers/swift/default.nix  |  2 +
+ pkgs/development/compilers/swift/sources.nix  |  1 +
+ .../compilers/swift/swift-format/default.nix  | 40 ++++++++++
+ .../swift/swift-format/generated/default.nix  | 10 +++
+ .../generated/workspace-state.json            | 76 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 6 files changed, 130 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/swift/swift-format/default.nix
+ create mode 100644 pkgs/development/compilers/swift/swift-format/generated/default.nix
+ create mode 100644 pkgs/development/compilers/swift/swift-format/generated/workspace-state.json
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-protocols/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-protocols/default.nix
-index c12fd29f087e..050c1c73d63c 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-protocols/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-protocols/default.nix
-@@ -4,15 +4,15 @@
- , meson
- , ninja
- }:
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprland-protocols";
--  version = "unstable-2023-01-13";
-+  version = "0.2";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
--    repo = pname;
--    rev = "eb7dcc0132ad25addc3e8d434c4bfae6bd3a8c90";
--    hash = "sha256-gkLgUg9/fP04bKCJMj/rN0r6PV/cbLShDvKQyFvVap0=";
-+    repo = finalAttrs.pname;
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-QPzwwlGKX95tl6ZEshboZbEwwAXww6lNLdVYd6T9Mrc=";
-   };
- 
-   nativeBuildInputs = [
-@@ -27,4 +27,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ fufexan ];
-     platforms = lib.platforms.linux;
-   };
--}
-+})
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
-index 63fd9bec9d8b..4d0e0cbba223 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
-@@ -36,27 +36,27 @@ let
-   '';
- in
- assert assertXWayland;
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprland" + lib.optionalString debug "-debug";
--  version = "0.24.0";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
--    repo = "hyprland";
--    rev = "v${version}";
--    hash = "sha256-zbtxX0NezuNg46PAKscmDfFfNID4rAq2qGNf1BE3Cqc=";
-+    repo = finalAttrs.pname;
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-Npf48UUfywneFYGEc7NQ59xudwvw7EJjwweT4tHguIY=";
-   };
- 
-   patches = [
-     # make meson use the provided dependencies instead of the git submodules
--    "${src}/nix/meson-build.patch"
-+    "${finalAttrs.src}/nix/meson-build.patch"
-   ];
- 
-   postPatch = ''
-     # Fix hardcoded paths to /usr installation
-     sed -i "s#/usr#$out#" src/render/OpenGL.cpp
-     substituteInPlace meson.build \
--      --replace "@GIT_COMMIT_HASH@" '${version}' \
-+      --replace "@GIT_COMMIT_HASH@" '${finalAttrs.src.rev}' \
-       --replace "@GIT_DIRTY@" ""
-   '';
- 
-@@ -71,6 +71,7 @@ stdenv.mkDerivation rec {
-   outputs = [
-     "out"
-     "man"
-+    "dev"
-   ];
- 
-   buildInputs =
-@@ -103,7 +104,6 @@ stdenv.mkDerivation rec {
-     (lib.optional withSystemd "-Dsystemd=enabled")
-   ];
- 
--
-   passthru.providedSessions = [ "hyprland" ];
- 
-   meta = with lib; {
-@@ -114,4 +114,4 @@ stdenv.mkDerivation rec {
-     mainProgram = "Hyprland";
-     platforms = wlroots.meta.platforms;
-   };
--}
-+})
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix b/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix
-index 0e053c15e34c..75502800dd71 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix
-@@ -49,8 +49,8 @@ assert (lib.assertMsg (hidpiXWayland -> enableXWayland) ''
-       domain = "gitlab.freedesktop.org";
-       owner = "wlroots";
-       repo = "wlroots";
--      rev = "7abda952d0000b72d240fe1d41457b9288f0b6e5";
--      hash = "sha256-LmI/4Yp/pOOoI4RxLRx9I90NBsiqdRLVOfbATKlgpkg=";
-+      rev = "6830bfc17fd94709e2cdd4da0af989f102a26e59";
-+      hash = "sha256-GGEjkQO9m7YLYIXIXM76HWdhjg4Ye+oafOtyaFAYKI4=";
+diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
+index 3012c9a2f177..2df883095cf1 100644
+--- a/pkgs/development/compilers/swift/default.nix
++++ b/pkgs/development/compilers/swift/default.nix
+@@ -97,6 +97,8 @@ let
+       inherit (apple_sdk.frameworks) CryptoKit LocalAuthentication;
      };
  
-     pname =
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-index 689a4c82c1d1..1b42f03c787a 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprpaper";
--  version = "unstable-2023-04-05";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
--    repo = "hyprpaper";
--    rev = "9182de9ffc8c76fbf24d16dec0ea7a9430597a06";
--    hash = "sha256-LqvhYx1Gu+rlkF4pA1NYZzwRQwz3FeWBqXqmQq86m8o=";
-+    repo = finalAttrs.pname;
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-/Kz4Qy+jx1+bfSq6e2W3MbyODkhs6GqKiiybNtqzvbc=";
++    swift-format = callPackage ./swift-format { };
++
    };
  
-   nativeBuildInputs = [
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix
-index 145486ccc7ab..3ed1b23b0a92 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix
-@@ -21,14 +21,14 @@
- , libXdmcp
- , debug ? false
- }:
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprpicker" + lib.optionalString debug "-debug";
--  version = "unstable-2023-03-31";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
--    repo = "hyprpicker";
--    rev = "cc6b3234b2966acd61c8a2e5caae947774666601";
-+    repo = finalAttrs.pname;
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-8Tc8am5+iQvzRdnTYIpD3Ewge6TIctrm8tr0H+RvcsE=";
+ in self
+diff --git a/pkgs/development/compilers/swift/sources.nix b/pkgs/development/compilers/swift/sources.nix
+index 739fe8254f30..11240f767d08 100644
+--- a/pkgs/development/compilers/swift/sources.nix
++++ b/pkgs/development/compilers/swift/sources.nix
+@@ -18,6 +18,7 @@ let
+     swift-docc-render-artifact = "sha256-vdSyICXOjlNSjZXzPRxa/5305pg6PG4xww9GYEV9m10=";
+     swift-driver = "sha256-7xsG3Bpf+wqisCMaPEuEg8CjGYO/0r8BX3pMUmRrezE=";
+     swift-experimental-string-processing = "sha256-ioXG6pQKjlAc2oF38Z7TGighyZN8w2ZAAtFUq83Ow6Q=";
++    swift-format = "sha256-uKhIcbJb0DDHKACfVrhQ4fSyXVUkAj090eUZsOrtEqw=";
+     swift-package-manager = "sha256-xd6ZpeXfMoHyVrJxz6XcDLPKBvc2nl1lgWXuLrJdq+E=";
+     swift-syntax = "sha256-gkpx/1sWWi9y917OJ1GSNFYXrJb6e2qI4JlV+38laRQ=";
    };
- 
-@@ -92,4 +92,4 @@ stdenv.mkDerivation {
-     maintainers = with maintainers; [ fufexan ];
-     platforms = wayland.meta.platforms;
-   };
--}
-+})
-diff --git a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-index 3d77b7a824e4..ece21bc53a75 100644
---- a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-@@ -9,6 +9,7 @@
- , hyprland-share-picker
- , inih
- , libdrm
-+, libuuid
- , mesa
- , pipewire
- , systemd
-@@ -36,6 +37,7 @@ stdenv.mkDerivation {
-     hyprland-protocols
-     inih
-     libdrm
-+    libuuid
-     mesa
-     pipewire
-     systemd
-diff --git a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/source.nix b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/source.nix
-index d778dac87179..92126ce9788a 100644
---- a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/source.nix
-+++ b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/source.nix
-@@ -2,14 +2,17 @@
- , fetchFromGitHub
- , wayland
- }:
+diff --git a/pkgs/development/compilers/swift/swift-format/default.nix b/pkgs/development/compilers/swift/swift-format/default.nix
+new file mode 100644
+index 000000000000..95a8f5614ab2
+--- /dev/null
++++ b/pkgs/development/compilers/swift/swift-format/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, stdenv
++, callPackage
++, swift
++, swiftpm
++, swiftpm2nix
++, Foundation
++}:
 +let
-+  version = "0.3.1";
++  sources = callPackage ../sources.nix { };
++  generated = swiftpm2nix.helpers ./generated;
 +in
- {
--  version = "unstable-2023-04-06";
-+  inherit version;
++stdenv.mkDerivation {
++  pname = "swift-format";
++
++  inherit (sources) version;
++  src = sources.swift-format;
++
++  nativeBuildInputs = [ swift swiftpm ];
++  buildInputs = [ Foundation ];
++
++  configurePhase = generated.configure;
++
++  # We only install the swift-format binary, so don't need the other products.
++  swiftpmFlags = "--product swift-format";
++
++  installPhase = ''
++    binPath="$(swiftpmBinPath)"
++    mkdir -p $out/bin
++    cp $binPath/swift-format $out/bin/
++  '';
++
++  meta = {
++    description = "Formatting technology for Swift source code";
++    homepage = "https://github.com/apple/swift-format";
++    platforms = with lib.platforms; linux ++ darwin;
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dtzWill trepetti dduan trundle stephank ];
++  };
++}
+diff --git a/pkgs/development/compilers/swift/swift-format/generated/default.nix b/pkgs/development/compilers/swift/swift-format/generated/default.nix
+new file mode 100644
+index 000000000000..ec4969bc60b5
+--- /dev/null
++++ b/pkgs/development/compilers/swift/swift-format/generated/default.nix
+@@ -0,0 +1,10 @@
++# This file was generated by swiftpm2nix.
++{
++  workspaceStateFile = ./workspace-state.json;
++  hashes = {
++    "swift-argument-parser" = "01p814snzlfpby2qj67a3dcnsa6038fbk8411npi28440w1hzpzx";
++    "swift-syntax" = "05394mzznmcrw246lyzsjsn1fmilj98jgkjyyxr2ynhnbgzp2jl2";
++    "swift-system" = "0402hkx2q2dv27gccnn8ma79ngvwiwzkhcv4zlcdldmy6cgi0px7";
++    "swift-tools-support-core" = "16kp0y1akr99v319j46x0zwc8kzh5klnqcvjhsb57ah5xr0l29bk";
++  };
++}
+diff --git a/pkgs/development/compilers/swift/swift-format/generated/workspace-state.json b/pkgs/development/compilers/swift/swift-format/generated/workspace-state.json
+new file mode 100644
+index 000000000000..b726eefc56ee
+--- /dev/null
++++ b/pkgs/development/compilers/swift/swift-format/generated/workspace-state.json
+@@ -0,0 +1,76 @@
++{
++  "object": {
++    "artifacts": [],
++    "dependencies": [
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-argument-parser",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-argument-parser.git",
++          "name": "swift-argument-parser"
++        },
++        "state": {
++          "checkoutState": {
++            "branch": "main",
++            "revision": "c5050aa63ed5bb23209e7120b7ff6618ee06e0ee"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-argument-parser"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-syntax",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-syntax.git",
++          "name": "SwiftSyntax"
++        },
++        "state": {
++          "checkoutState": {
++            "branch": "main",
++            "revision": "cd793adf5680e138bf2bcbaacc292490175d0dcd"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-syntax"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-system",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-system.git",
++          "name": "swift-system"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "836bc4557b74fe6d2660218d56e3ce96aff76574",
++            "version": "1.1.1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-system"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-tools-support-core",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-tools-support-core.git",
++          "name": "swift-tools-support-core"
++        },
++        "state": {
++          "checkoutState": {
++            "branch": "main",
++            "revision": "1296d2f11b0226c4b83540010936c7238d21c12b"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-tools-support-core"
++      }
++    ]
++  },
++  "version": 6
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6fab16545427..1baef1344464 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16455,7 +16455,7 @@ with pkgs;
+   svdtools = callPackage ../development/embedded/svdtools { };
  
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "xdg-desktop-portal-hyprland";
--    rev = "803c00db1191604d50766358dbc5be2de4fcb4e7";
--    hash = "sha256-+AagxTHrzKgngG+guIWAIV5hX1HkkvMbDxbUq2IVwAM=";
-+    rev = "v${version}";
-+    hash = "sha256-zHDa8LCZs05TZHQSIZ3ucwyMPglBGHcqTBzfkLjYXTM=";
-   };
+   swiftPackages = recurseIntoAttrs (callPackage ../development/compilers/swift { });
+-  inherit (swiftPackages) swift swiftpm sourcekit-lsp;
++  inherit (swiftPackages) swift swiftpm sourcekit-lsp swift-format;
  
-   meta = with lib; {
+   swiftpm2nix = callPackage ../development/tools/swiftpm2nix { };
+ 
