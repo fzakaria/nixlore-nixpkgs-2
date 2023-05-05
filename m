@@ -1,15 +1,15 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Cardinal: 22.12 -> 23.02
-Date: Fri, 05 May 2023 20:22:25 +0000
-Message-ID: <225753.c1536738062@nixpkgs.nixlore.dev>
-In-Reply-To: <225753@nixpkgs.nixlore.dev>
-References: <225753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: delete the NIX_COREFOUNDATION_RPATH sledgehammer
+Date: Fri, 05 May 2023 20:32:43 +0000
+Message-ID: <226048.c1536750837@nixpkgs.nixlore.dev>
+In-Reply-To: <226048@nixpkgs.nixlore.dev>
+References: <226048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225753#issuecomment-1536738062
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226048#issuecomment-1536750837
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, also, I noticed the new Mini variant isn't being installed. Not sure why, seems like it should be there.
+Well, I could've restarted the failures, but your push makes _everything_ rebuild from scratch (even successes).
