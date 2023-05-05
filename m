@@ -1,26 +1,15 @@
-From: "AngryAnt" <AngryAnt@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxmove: init at 1.2
-Date: Fri, 05 May 2023 12:48:34 +0000
-Message-ID: <229453.rc1186054319@nixpkgs.nixlore.dev>
-In-Reply-To: <229453.rc1185952878@nixpkgs.nixlore.dev>
-References: <229453@nixpkgs.nixlore.dev> <229453.rc1185952878@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: swift
+Date: Fri, 05 May 2023 12:58:09 +0000
+Message-ID: <229280.closed.1683291489@nixpkgs.nixlore.dev>
+In-Reply-To: <229280@nixpkgs.nixlore.dev>
+References: <229280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229453#discussion_r1186054319
-X-GitHub-Login: AngryAnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229280
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/proxmove/default.nix b/pkgs/tools/admin/proxmove/default.nix
-> @@ -0,0 +1,39 @@
-> +{ lib
-> +, python3
-> +, fetchFromGitHub
-> +}:
-> +
-> +python3.pkgs.buildPythonApplication rec {
-> +  pname = "proxmove";
-> +  version = "1.2";
-
-Ah excellent! Thanks :)
+Closed.
