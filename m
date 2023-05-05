@@ -1,39 +1,37 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] terraform-providers.opentelekomcloud: 1.34.2 -> 1.34.3
-Date: Fri, 05 May 2023 03:35:49 +0000
-Message-ID: <230029.patch.e925b01afc78@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] terraform-providers.vault: 3.15.1 -> 3.15.2
+Date: Fri, 05 May 2023 03:35:50 +0000
+Message-ID: <230029.patch.fd34fcd50a11@nixpkgs.nixlore.dev>
 In-Reply-To: <230029@nixpkgs.nixlore.dev>
 References: <230029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230029/commits/e925b01afc784a92dd04a6ccccbee52d702449c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230029/commits/fd34fcd50a110938d3d723a02ebec4b390e5dfb4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 1d0fd3e7998e..e113bd3e9ac4 100644
+index e113bd3e9ac4..9b75051dc5c7 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -855,13 +855,13 @@
-     "vendorHash": "sha256-62q67aaOZA3fQmyL8bEHB+W497bcx9Xy7kKrbkjkbaI="
+@@ -1180,12 +1180,12 @@
+     "vendorHash": "sha256-bNE5HxOcj0K2vdqWPVECeTojnWz0hF9mw0TnRRBhqkQ="
    },
-   "opentelekomcloud": {
--    "hash": "sha256-bRvs4IxnUObX/ChPdCn97VUQSxTjV2tfnmBmWmgAXUA=",
-+    "hash": "sha256-WgddD3gy8pTRAtkh6FHqFzN15aLkFz7KnPFUN0MS56Q=",
-     "homepage": "https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud",
-     "owner": "opentelekomcloud",
-     "repo": "terraform-provider-opentelekomcloud",
--    "rev": "v1.34.2",
-+    "rev": "v1.34.3",
+   "vault": {
+-    "hash": "sha256-etQTHPZ1bngVMpeQ/IZ8yaoe94ZPNT2IG4ip4d+73Xg=",
++    "hash": "sha256-eTHdmow16TJ/uJ4M5yFiYrwuYo4kYSnkPXymxAYVjuw=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/vault",
+     "owner": "hashicorp",
+     "proxyVendor": true,
+     "repo": "terraform-provider-vault",
+-    "rev": "v3.15.1",
++    "rev": "v3.15.2",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-VEreMBvqvBGUZz5EY5+0jbNDOVbmhYerfLYGa1rl+aw="
-+    "vendorHash": "sha256-2EuGZxHrpPwDicSrIf/Jx/c4LhOtE5HvTz9LkJ4xCSY="
+     "vendorHash": "sha256-Ox8Onq44NdE/KMrmzbOpKetJKww9T2PvEliLbWU/bLU="
    },
-   "opsgenie": {
-     "hash": "sha256-Wbe+DyK5wKuZZX8yd3DJN+2wT8KZt+YsBwJYKnZnfcI=",
