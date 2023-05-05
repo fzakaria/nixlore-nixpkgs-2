@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.responses: 0.22.0 -> 0.23.1
-Date: Fri, 05 May 2023 20:27:34 +0000
-Message-ID: <229017.merged.1683318454@nixpkgs.nixlore.dev>
-In-Reply-To: <229017@nixpkgs.nixlore.dev>
-References: <229017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.hasPythonModule: Deprecate calling with non-derivation
+Date: Fri, 05 May 2023 20:30:03 +0000
+Message-ID: <228791.c1536747385@nixpkgs.nixlore.dev>
+In-Reply-To: <228791@nixpkgs.nixlore.dev>
+References: <228791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229017
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228791#issuecomment-1536747385
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b7352f91b561449b625a133402a53efc3f5a2be5.
+I applied the suggested change - can you take another look @FRidh  ?  Thanks.
