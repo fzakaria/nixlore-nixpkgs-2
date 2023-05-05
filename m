@@ -1,15 +1,21 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: 5.0.1 -> 5.1.1
-Date: Fri, 05 May 2023 07:21:14 +0000
-Message-ID: <228372.c1535833374@nixpkgs.nixlore.dev>
-In-Reply-To: <228372@nixpkgs.nixlore.dev>
-References: <228372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.cryptography: don't depend on pytest-benchmark
+Date: Fri, 05 May 2023 09:00:33 +0000
+Message-ID: <228439.c1535948915@nixpkgs.nixlore.dev>
+In-Reply-To: <228439@nixpkgs.nixlore.dev>
+References: <228439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228372#issuecomment-1535833374
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228439#issuecomment-1535948915
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly ping to @benley, @pinpox, @Lassulus to get eyes on this 🙂
+`pytest-benchmark` tests are failing with python 3.11 now:
+ - x86_64-linux https://hydra.nixos.org/build/218492126#tabs-buildsteps
+ - aarch64-linux https://hydra.nixos.org/build/218533779#tabs-buildsteps
+ - aarch64-darwin https://hydra.nixos.org/build/218438268#tabs-buildsteps
+ - x86_64-darwin https://hydra.nixos.org/build/218555570#tabs-buildsteps
+
+/cc PR #229429
