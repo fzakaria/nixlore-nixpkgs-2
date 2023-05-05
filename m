@@ -1,62 +1,62 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] raspberrypiWirelessFirmware: 2022-07-06 -> unstable-2023-05-04
-Date: Fri, 05 May 2023 20:38:21 +0000
-Message-ID: <230187.patch.fc5ca436779b@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] linux_rpi{1,2,3,4}: 1.20230106 -> 1.20230405
+Date: Fri, 05 May 2023 20:38:22 +0000
+Message-ID: <230187.patch.1a7031af8329@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/fc5ca436779b608b15e63ec8858bc27d4a2e8335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/1a7031af8329ff5dad03139bf3f8579ea5444c75
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../firmware/raspberrypi-wireless/default.nix     | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-rpi.nix | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-index 987eb357109c..d7bfff7fc0ae 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-@@ -2,22 +2,22 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index da3fa88469d0..1bea61975297 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -2,8 +2,8 @@
  
- stdenvNoCC.mkDerivation {
-   pname = "raspberrypi-wireless-firmware";
--  version = "2022-07-06";
-+  version = "unstable-2023-05-04";
+ let
+   # NOTE: raspberrypifw & raspberryPiWirelessFirmware should be updated with this
+-  modDirVersion = "5.15.84";
+-  tag = "1.20230106";
++  modDirVersion = "6.1.21";
++  tag = "1.20230405";
+ in
+ lib.overrideDerivation (buildLinux (args // {
+   version = "${modDirVersion}-${tag}";
+@@ -13,7 +13,7 @@ lib.overrideDerivation (buildLinux (args // {
+     owner = "raspberrypi";
+     repo = "linux";
+     rev = tag;
+-    hash = "sha512-6Dcpo81JBvc8NOv1nvO8JwjUgOOviRgHmXLLcGpE/pI2lEOcSeDRlB/FZtflzXTGilapvmwOSx5NxQfAmysHqQ==";
++    hash = "sha256-ILwecHZ1BN6GhZAUB6/UwiN/rZ8gHndKON6DUhidtxI=";
+   };
  
-   srcs = [
-     (fetchFromGitHub {
-       name = "bluez-firmware";
-       owner = "RPi-Distro";
-       repo = "bluez-firmware";
--      rev = "dd840d991939f5046959b8c564596c7228f9d41d";
--      hash = "sha512-XvF6IHDoKBJkSs0Wyt8O1vcCMpSNS9WSYopn0+EyCr4btABGsHWTkgxb4nQbd+VbE6Ls2dcKr+c+X6aw/y1jhQ==";
-+      rev = "9556b08ace2a1735127894642cc8ea6529c04c90";
-+      hash = "sha256-gKGK0XzNrws5REkKg/JP6SZx3KsJduu53SfH3Dichkc=";
-     })
-     (fetchFromGitHub {
-       name = "firmware-nonfree";
-       owner = "RPi-Distro";
-       repo = "firmware-nonfree";
--      rev = "541e5a05d152e7e6f0d9be45622e4a3741e51c02";
--      hash = "sha512-0erVWiFom0V5AMu+XlolJnY9Q5/RCFlZwUovMBMNdEPb+L5rHcCdrA7zehDX1oRNe8DPb4S5gjny0iG/G7G6NQ==";
-+      rev = "2b465a10b04555b7f45b3acb85959c594922a3ce";
-+      hash = "sha256-9UgB8f2AaxG7S5Px46jOP9wUeO1VXKB0uJiPWh32oDI=";
-     })
-   ];
+   defconfig = {
+@@ -27,19 +27,6 @@ lib.overrideDerivation (buildLinux (args // {
+     efiBootStub = false;
+   } // (args.features or {});
  
-@@ -37,11 +37,6 @@ stdenvNoCC.mkDerivation {
-     # Bluetooth firmware
-     cp -rv "$NIX_BUILD_TOP/bluez-firmware/broadcom/." "$out/lib/firmware/brcm"
- 
--    # CM4 symlink must be added since it's missing from upstream
--    pushd $out/lib/firmware/brcm &>/dev/null
--    ln -s "./brcmfmac43455-sdio.txt" "$out/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,4-compute-module.txt"
--    popd &>/dev/null
+-  extraConfig = ''
+-    # ../drivers/gpu/drm/ast/ast_mode.c:851:18: error: initialization of 'void (*)(struct drm_crtc *, struct drm_atomic_state *)' from incompatible pointer type 'void (*)(struct drm_crtc *, struct drm_crtc_state *)' [-Werror=incompatible-pointer-types]
+-    #   851 |  .atomic_flush = ast_crtc_helper_atomic_flush,
+-    #       |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-    # ../drivers/gpu/drm/ast/ast_mode.c:851:18: note: (near initialization for 'ast_crtc_helper_funcs.atomic_flush')
+-    DRM_AST n
+-    # ../drivers/gpu/drm/amd/amdgpu/../display/amdgpu_dm/amdgpu_dm.c: In function 'amdgpu_dm_atomic_commit_tail':
+-    # ../drivers/gpu/drm/amd/amdgpu/../display/amdgpu_dm/amdgpu_dm.c:7757:4: error: implicit declaration of function 'is_hdr_metadata_different' [-Werror=implicit-function-declaration]
+-    #  7757 |    is_hdr_metadata_different(old_con_state, new_con_state);
+-    #       |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+-    DRM_AMDGPU n
+-  '';
 -
-     runHook postInstall
-   '';
- 
+   extraMeta = if (rpiVersion < 3) then {
+     platforms = with lib.platforms; arm;
+     hydraPlatforms = [];
