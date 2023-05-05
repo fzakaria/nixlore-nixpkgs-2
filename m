@@ -1,31 +1,21 @@
-From: "Yang, Bo" <pop.atry@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix document for freeformType
-Date: Fri, 05 May 2023 21:40:07 +0000
-Message-ID: <230208.patch.e1e4a48291e6@nixpkgs.nixlore.dev>
-In-Reply-To: <230208@nixpkgs.nixlore.dev>
-References: <230208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.velbus-aio: 2023.2.0 -> 2023.5.0
+Date: Fri, 05 May 2023 21:40:32 +0000
+Message-ID: <230197.c1536809820@nixpkgs.nixlore.dev>
+In-Reply-To: <230197@nixpkgs.nixlore.dev>
+References: <230197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230208/commits/e1e4a48291e656db1fe4d920f3a91ad6ab9cde0b
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230197#issuecomment-1536809820
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/development/freeform-modules.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 230197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/doc/manual/development/freeform-modules.section.md b/nixos/doc/manual/development/freeform-modules.section.md
-index 4f344dd80460..6c9c2e04d4c9 100644
---- a/nixos/doc/manual/development/freeform-modules.section.md
-+++ b/nixos/doc/manual/development/freeform-modules.section.md
-@@ -28,7 +28,7 @@ for a more complete example.
-   options.settings = lib.mkOption {
-     type = lib.types.submodule {
- 
--      freeformType = with lib.types; attrsOf str;
-+      _module.freeformType = with lib.types; attrsOf str;
- 
-       # We want this attribute to be checked for the correct type
-       options.port = lib.mkOption {
+  3 packages built:
+
+- home-assistant-component-tests.velbus
+- python310Packages.velbus-aio
+- python311Packages.velbus-aio
