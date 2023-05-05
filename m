@@ -1,42 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] flyctl: 0.0.553 -> 0.0.558
-Date: Fri, 05 May 2023 20:38:44 +0000
-Message-ID: <230187.patch.3d4e9e4896bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] chatterino2: 2.4.2 -> 2.4.3
+Date: Fri, 05 May 2023 20:38:45 +0000
+Message-ID: <230187.patch.7e9089812e83@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/3d4e9e4896bc345455716ae89b3ac5fd0f272c4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/7e9089812e83fbec209a2a8dcd1912e0c55cc72b
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/chatterino2/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index d4a30b697c70..c61179e700df 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+index acda0581edb6..7ad60fed6cf2 100644
+--- a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
++++ b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+@@ -2,12 +2,12 @@
  
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.0.553";
-+  version = "0.0.558";
- 
+ stdenv.mkDerivation rec {
+   pname = "chatterino2";
+-  version = "2.4.2";
++  version = "2.4.3";
    src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
+     owner = "Chatterino";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-EYb8v11laI3yh2hHWPsSu/eaFzRZpHSoJTltV3KCbTs=";
-+    hash = "sha256-L9DPj3pbWSpCWsLX09usoqmLmYzXL10Jkm1CGC7g3KQ=";
+-    sha256 = "sha256-d/rsY4pgPpA4JcMmoD6AG1DzHovfSERaeuYkMY603kA=";
++    sha256 = "sha256-M8WTgZv3+8SRGNfxCv10GldjgRYBUVo1B3X4s+QAuYs=";
+     fetchSubmodules = true;
    };
- 
--  vendorHash = "sha256-gqx7Q55AnXCUamrccm8WVxxw+YolJAEGNw5Qxr3iZK0=";
-+  vendorHash = "sha256-63GZztiH5E1c/hJEAo35JKTzkKDss7aEOhrKUBpO3ho=";
- 
-   subPackages = [ "." ];
- 
+   nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
