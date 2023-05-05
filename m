@@ -1,15 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ehllie" <ehllie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bootspec: Fix cross for nixos-system systemBuilder
-Date: Fri, 05 May 2023 20:05:44 +0000
-Message-ID: <230027.merged.1683317144@nixpkgs.nixlore.dev>
-In-Reply-To: <230027@nixpkgs.nixlore.dev>
-References: <230027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nest-cli: repackage using buildNpmPackage
+Date: Fri, 05 May 2023 20:09:36 +0000
+Message-ID: <229692.c1536724058@nixpkgs.nixlore.dev>
+In-Reply-To: <229692@nixpkgs.nixlore.dev>
+References: <229692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230027
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229692#issuecomment-1536724058
+X-GitHub-Login: ehllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b0c5fdf95e4235f94d5a4e8cd694c8b94099448.
+> Please rebase and add an alias
+
+I have done that, but I have an issue I pointed out here https://github.com/NixOS/nixpkgs/pull/229639#discussion_r1186458746. As it stands `nodePackages.@nestjs/cli` does not evaluate because it shadows the package in `node-packages.nix`, which I would like to avoid having to manually edit or re generate.
