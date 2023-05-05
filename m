@@ -1,17 +1,15 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: refactor database.createLocally
-Date: Fri, 05 May 2023 22:54:48 +0000
-Message-ID: <229159.c1536871225@nixpkgs.nixlore.dev>
-In-Reply-To: <229159@nixpkgs.nixlore.dev>
-References: <229159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple_sdks: init with 11.1, 11.3, 12.1, 12.3, 13.1, and 13.3
+Date: Fri, 05 May 2023 23:59:46 +0000
+Message-ID: <229210.c1536919432@nixpkgs.nixlore.dev>
+In-Reply-To: <229210@nixpkgs.nixlore.dev>
+References: <229210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229159#issuecomment-1536871225
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229210#issuecomment-1536919432
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems good to me (I'm okay with a commiter reverting this). Breaking changes (even with assertions) seem to not be a good idea right now.
-
-EDIT: I just wonder if we'll break nixos-unstable people's setup with a revert.
+Okay! Did some fairly major refactoring of the 13.3 SDK to genericize it and make it easier to sub in other versions. I've also added a `releases.nix` with different versions of the SDK. @reckenrode what do you think? Thoughts on the direction it took?
