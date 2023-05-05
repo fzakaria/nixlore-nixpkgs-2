@@ -1,19 +1,24 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netdata module: add automatic claim
-Date: Fri, 05 May 2023 15:23:29 +0000
-Message-ID: <228479.r1415003540@nixpkgs.nixlore.dev>
-In-Reply-To: <228479@nixpkgs.nixlore.dev>
-References: <228479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ovmf: various improvements (IPv6, TLS, debugging)
+Date: Fri, 05 May 2023 15:29:34 +0000
+Message-ID: <228348.rc1186232026@nixpkgs.nixlore.dev>
+In-Reply-To: <228348.rc1185625017@nixpkgs.nixlore.dev>
+References: <228348@nixpkgs.nixlore.dev> <228348.rc1185625017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228479#pullrequestreview-1415003540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228348#discussion_r1186232026
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+> @@ -3,6 +3,9 @@
+>  , secureBoot ? false
+>  , httpSupport ? false
+>  , tpmSupport ? false
+> +, tlsSupport ? false
+> +, debug ? false
+> +, sourceDebug ? debug
 
-LGTM
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+No worries!
