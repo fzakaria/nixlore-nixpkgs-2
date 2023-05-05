@@ -1,44 +1,29 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "mklca" <mklca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deploy-rs: unstable-2023-01-19 -> unstable-2023-05-05
-Date: Fri, 05 May 2023 17:54:02 +0000
-Message-ID: <230156.patch.c79c3562535a@nixpkgs.nixlore.dev>
-In-Reply-To: <230156@nixpkgs.nixlore.dev>
-References: <230156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/config/swap: improve randomEncrytion
+Date: Fri, 05 May 2023 17:54:17 +0000
+Message-ID: <230153.rc1186362783@nixpkgs.nixlore.dev>
+In-Reply-To: <230153.patch.445d7cae2aeb@nixpkgs.nixlore.dev>
+References: <230153@nixpkgs.nixlore.dev> <230153.patch.445d7cae2aeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230156/commits/c79c3562535ae9e51e08439293a7602e939f919b
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230153#discussion_r1186362783
+X-GitHub-Login: mklca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/serokell/deploy-rs/compare/8c9ea9605eed20528bf60fae35a2b613b901fd77...6b0b6a1c2527e8b1ef370a308b6ef8903004ac47
----
- pkgs/tools/package-management/deploy-rs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+> @@ -157,11 +185,11 @@ let
+> [...]
+>  
+> -    config = rec {
+> +    config = {
+>        device = mkIf options.label.isDefined
+>          "/dev/disk/by-label/${config.label}";
+>        deviceName = lib.replaceStrings ["\\"] [""] (escapeSystemdPath config.device);
+> -      realDevice = if config.randomEncryption.enable then "/dev/mapper/${deviceName}" else config.device;
+> +      realDevice = if config.randomEncryption.enable then "/dev/mapper/${config.deviceName}" else config.device;
 
-diff --git a/pkgs/tools/package-management/deploy-rs/default.nix b/pkgs/tools/package-management/deploy-rs/default.nix
-index cf965b1a6915..1a646204bda1 100644
---- a/pkgs/tools/package-management/deploy-rs/default.nix
-+++ b/pkgs/tools/package-management/deploy-rs/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "deploy-rs";
--  version = "unstable-2023-01-19";
-+  version = "unstable-2023-05-05";
- 
-   src = fetchFromGitHub {
-     owner = "serokell";
-     repo = "deploy-rs";
--    rev = "8c9ea9605eed20528bf60fae35a2b613b901fd77";
--    hash = "sha256-QO1xF7stu5ZMDLbHN30LFolMAwY6TVlzYvQoUs1RD68=";
-+    rev = "6b0b6a1c2527e8b1ef370a308b6ef8903004ac47";
-+    hash = "sha256-UUxpb5PMkFfP2JGoPMEUvKbxv+wCkTWy4uZs1MyyCes=";
-   };
- 
--  cargoHash = "sha256-UKiG2Muw3cT17TCl0pZQGfzVdN5tajSZ1ULyGRaZ9tQ=";
-+  cargoHash = "sha256-6/VSfCNBstr+fQPdpMl5b2MwNxRjSJvTDuTGKySPGsk=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreServices
+This change allows the user to `mkForce` the value of `deviceName` elsewhere in the configuration rather than binding the value set here.
+
+The rationale for introducing this change is that if one specifies the device by using a path under `/dev/disk/by-id`, `/dev/disk/by-partuuid`, or `/dev/disk/by-partlabel` then the resulting `deviceName` becomes rather unwieldy.
