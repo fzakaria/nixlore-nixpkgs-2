@@ -1,31 +1,27 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "evanrelf" <evanrelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/25] qtwebengine: pipewireSupport=false if cross
-Date: Fri, 05 May 2023 19:10:40 +0000
-Message-ID: <230171.patch.0cc380b17df1@nixpkgs.nixlore.dev>
-In-Reply-To: <230171@nixpkgs.nixlore.dev>
-References: <230171@nixpkgs.nixlore.dev>
+Subject: Package request: qsv
+Date: Fri, 05 May 2023 19:12:46 +0000
+Message-ID: <230172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230171/commits/0cc380b17df1570a236146c189d646944e5d3c1d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230172
+X-GitHub-Login: evanrelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-index 5f6da7eedc99..502380db997f 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-@@ -26,7 +26,7 @@
- , lib, stdenv, fetchpatch
- , version ? null
- , qtCompatVersion
--, pipewireSupport ? stdenv.isLinux
-+, pipewireSupport ? stdenv.isLinux && stdenv.hostPlatform == stdenv.buildPlatform
- , pipewire_0_2
- , postPatch ? ""
- , nspr
+> qsv is a command line program for indexing, slicing, analyzing, filtering, enriching, validating & joining CSV files.
+
+> qsv is a fork of the popular [xsv](https://github.com/BurntSushi/xsv) utility, merging several pending PRs https://github.com/BurntSushi/xsv/issues/267. On top of xsv's 20 commands, it adds numerous new features; 33 additional commands; 6 apply subcommands & 35 operations; 5 to subcommands; 3 cat subcommands; and 4 snappy subcommands (for a total of 105).
+
+**Metadata**
+
+* homepage URL: <https://github.com/jqnatividad/qsv>
+* source URL: <https://github.com/jqnatividad/qsv>
+* license: mit + unlicense
+* platforms: unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/230172
