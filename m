@@ -1,17 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cloudscraper: 1.2.69 -> 1.2.71
-Date: Fri, 05 May 2023 08:02:10 +0000
-Message-ID: <230008.c1535883712@nixpkgs.nixlore.dev>
-In-Reply-To: <230008@nixpkgs.nixlore.dev>
-References: <230008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cryptomator: 1.6.14 -> 1.8.0
+Date: Fri, 05 May 2023 08:07:36 +0000
+Message-ID: <229950.rc1185810520@nixpkgs.nixlore.dev>
+In-Reply-To: <229950.patch.8c1e14f01dcf@nixpkgs.nixlore.dev>
+References: <229950@nixpkgs.nixlore.dev> <229950.patch.8c1e14f01dcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230008#issuecomment-1535883712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229950#discussion_r1185810520
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I doubt the changelog page ever existed.
+> diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
+> @@ -6,13 +6,13 @@
+> [...]
+> +  version = "1.8.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "cryptomator";
+>      repo = "cryptomator";
+>      rev = version;
+> -    sha256 = "sha256-ArOYL3xj2HiXXu1Bymd5mciMsmikCDvxr5M3LMqZgYA=";
+> +    sha256 = "sha256-2nCaSL7OlS9f+PZPh0YiMvnjOaAqlQimkKWDSjSP+bQ=";
 
-Anyway, https://github.com/VeNoMouS/cloudscraper/compare/1.2.69...cbb3c0e looks trivial, I don't think anything could be pulled.
+Still wrong according to ofborg.
