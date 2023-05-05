@@ -1,40 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] quark-engine: 23.2.1 -> 23.4.1
-Date: Fri, 05 May 2023 20:38:15 +0000
-Message-ID: <230187.patch.ae1ee94d486d@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python311Packages.onvif-zeep-async: 2.1.1 -> 2.1.4
+Date: Fri, 05 May 2023 20:38:16 +0000
+Message-ID: <230187.patch.11de491de0a0@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/ae1ee94d486dd13ccfd503959e2f5a66ee484140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/11de491de0a04e77b286faa2f664f4576459678c
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/quark-engine/quark-engine/releases/tag/v23.4.1
 ---
- pkgs/tools/security/quark-engine/default.nix | 4 ++--
+ pkgs/development/python-modules/onvif-zeep-async/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/quark-engine/default.nix b/pkgs/tools/security/quark-engine/default.nix
-index 12e226c1ede0..82628019b4ee 100644
---- a/pkgs/tools/security/quark-engine/default.nix
-+++ b/pkgs/tools/security/quark-engine/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/onvif-zeep-async/default.nix b/pkgs/development/python-modules/onvif-zeep-async/default.nix
+index e0eef809ba98..d66d77fc77e7 100644
+--- a/pkgs/development/python-modules/onvif-zeep-async/default.nix
++++ b/pkgs/development/python-modules/onvif-zeep-async/default.nix
+@@ -8,14 +8,14 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "quark-engine";
--  version = "23.2.1";
-+  version = "23.4.1";
+ buildPythonPackage rec {
+   pname = "onvif-zeep-async";
+-  version = "2.1.1";
++  version = "2.1.4";
    format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-9WrOyBOoSif1P67Z19HW56RvsojoubeT58P0rM18XSk=";
-+    sha256 = "sha256-YOI768QNAgqUy3Vc2kyJCUeJE7j0PyP5BOUelhvyHgU=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-y4o3zsLacbOVLZpa3mljdXuzVEGRzkc+Be6pt+UMLrA=";
++    hash = "sha256-F8NqdEYz38mWSfOQ9oIjQccaGkON8skqm+ItQD71CPo=";
    };
  
-   propagatedBuildInputs = with python3.pkgs; [
+   propagatedBuildInputs = [
