@@ -1,35 +1,47 @@
-From: "R-VdP" <141248+R-VdP@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] nixos/nixos-generate-config: include new device ID for virtio_scsi
-Date: Fri, 05 May 2023 21:50:03 +0000
-Message-ID: <230213.patch.0336e3889765@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] cloud-hypervisor: 28.1 -> 28.3
+Date: Fri, 05 May 2023 21:50:04 +0000
+Message-ID: <230213.patch.0d143dedf2f8@nixpkgs.nixlore.dev>
 In-Reply-To: <230213@nixpkgs.nixlore.dev>
 References: <230213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/0336e38897651aa09ed8d9d9e46cf247c644458c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/0d143dedf2f8cfcbe742fa7a53dabe649b4311db
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Device IDs found here:
-https://devicehunt.com/view/type/pci/vendor/1AF4/device/1048
-
-(cherry picked from commit 3078cdb78027e1b84a610a9d13ec2dfa52ce3233)
 ---
- nixos/modules/installer/tools/nixos-generate-config.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../virtualization/cloud-hypervisor/default.nix             | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index 212b2b3cd23a..a6e26376750c 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -203,7 +203,7 @@ sub pciCheck {
-     }
+diff --git a/pkgs/applications/virtualization/cloud-hypervisor/default.nix b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
+index cc07505abd0b..74f814258bd2 100644
+--- a/pkgs/applications/virtualization/cloud-hypervisor/default.nix
++++ b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
+@@ -2,13 +2,13 @@
  
-     # In case this is a virtio scsi device, we need to explicitly make this available.
--    if ($vendor eq "0x1af4" && $device eq "0x1004") {
-+    if ($vendor eq "0x1af4" && ($device eq "0x1004" || $device eq "0x1048") ) {
-         push @initrdAvailableKernelModules, "virtio_scsi";
-     }
+ rustPlatform.buildRustPackage rec {
+   pname = "cloud-hypervisor";
+-  version = "28.1";
++  version = "28.3";
+ 
+   src = fetchFromGitHub {
+     owner = "cloud-hypervisor";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-cAQWtud38TtDxxcb7eGpbtBDuvlSTYCk8jjgeZWo5QY=";
++    sha256 = "UjVYVNAiPrTtFEDayIvISY1IO4ZjR6nEedPTKeM5e9Q=";
+   };
+ 
+   separateDebugInfo = true;
+@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optional stdenv.isAarch64 dtc;
+ 
+-  cargoSha256 = "sha256-lo5FxiKGpJpDiai+n31K52VDGjA1d+RDjgtUW999Oag=";
++  cargoSha256 = "TktvfO2GDc95IunC2YJhei+pihi2ctK0klnVZz/KlFw=";
+ 
+   OPENSSL_NO_VENDOR = true;
  
