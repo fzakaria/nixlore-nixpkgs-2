@@ -1,41 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] kubescape: 2.3.0 -> 2.3.1
-Date: Fri, 05 May 2023 20:37:48 +0000
-Message-ID: <230187.patch.257e9a256e32@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] dnsrecon: 1.1.3 -> 1.1.4
+Date: Fri, 05 May 2023 20:37:49 +0000
+Message-ID: <230187.patch.8a161609e85b@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/257e9a256e32252b2dd54369de8c41ef86180126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/8a161609e85b2f7e24aa43ab059e6beb2f8d6a99
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kubescape/kubescape.git/compare/refs/tags/v2.3.0...v2.3.1
-
-Changelog: https://github.com/kubescape/kubescape/releases/tag/v2.3.1
+Diff: https://github.com/darkoperator/dnsrecon/compare/1.1.3...1.1.4
 ---
- pkgs/tools/security/kubescape/default.nix | 4 ++--
+ pkgs/tools/security/dnsrecon/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/kubescape/default.nix b/pkgs/tools/security/kubescape/default.nix
-index d0ef28f33cf6..ff345a15562a 100644
---- a/pkgs/tools/security/kubescape/default.nix
-+++ b/pkgs/tools/security/kubescape/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/tools/security/dnsrecon/default.nix b/pkgs/tools/security/dnsrecon/default.nix
+index 8eb823c7f0f7..a63205d9ba06 100644
+--- a/pkgs/tools/security/dnsrecon/default.nix
++++ b/pkgs/tools/security/dnsrecon/default.nix
+@@ -5,14 +5,14 @@
  
- buildGoModule rec {
-   pname = "kubescape";
--  version = "2.3.0";
-+  version = "2.3.1";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "dnsrecon";
+-  version = "1.1.3";
++  version = "1.1.4";
+   format = "setuptools";
  
    src = fetchFromGitHub {
-     owner = "kubescape";
+     owner = "darkoperator";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xYkNwANAGWlYxGLIhIkOLKmOW/SM3Duqus4WJ6MKGZE=";
-+    hash = "sha256-TMK+9C1L+pNIjWg/lahVQk1G4CdfgRLH68XKAfszTys=";
-     fetchSubmodules = true;
+     rev = version;
+-    hash = "sha256-V4/6VUlMizy8EN8ajN56YF+COn3/dfmD0997R+iR86g=";
++    hash = "sha256-DtyYYNtv0Zk8103NN+vlnr3Etv0bAZ6+A2CXeZZgiUg=";
    };
  
+   propagatedBuildInputs = with python3.pkgs; [
