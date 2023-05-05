@@ -1,60 +1,39 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: =?utf-8?q?Bruno_Adel=C3=A9?= <brunoadele@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] lib.modules: configurationClass -> class
-Date: Fri, 05 May 2023 20:37:32 +0000
-Message-ID: <230187.patch.1878b5f1fc04@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_004/100]_maintainer-list:_Add_badele_(Bruno_Adel=C3=A9)?=
+Date: Fri, 05 May 2023 20:37:33 +0000
+Message-ID: <230187.patch.a5cf385dcac6@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/1878b5f1fc04345f427f47f63d8f808766c14b4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/a5cf385dcac6da33982ce3b65a2ba99472f600ab
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This simplifies the documentation. `configuration` is implied by `_type`.
 ---
- doc/module-system/module-system.chapter.md | 4 ++--
- lib/modules.nix                            | 2 +-
- lib/tests/modules.sh                       | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/doc/module-system/module-system.chapter.md b/doc/module-system/module-system.chapter.md
-index b82a546e4aa6..927f66073748 100644
---- a/doc/module-system/module-system.chapter.md
-+++ b/doc/module-system/module-system.chapter.md
-@@ -100,6 +100,6 @@ A portion of the configuration tree which is elided from `config`.
- 
- A nominal type marker, always `"configuration"`.
- 
--#### `configurationClass` {#module-system-lib-evalModules-return-value-_configurationClass}
-+#### `class` {#module-system-lib-evalModules-return-value-_configurationClass}
- 
--Equal to the [`class` parameter](#module-system-lib-evalModules-param-class).
-+The [`class` argument](#module-system-lib-evalModules-param-class).
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 5e7f5d7a86d4..4dc8c663b2fe 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -326,7 +326,7 @@ let
-         config = checked (removeAttrs config [ "_module" ]);
-         _module = checked (config._module);
-         inherit extendModules type;
--        configurationClass = class;
-+        class = class;
-       };
-     in result;
- 
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 0aac5b946a3b..45c247cbbea6 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -364,7 +364,7 @@ checkConfigOutput '^1$' config.sub.specialisation.value ./extendModules-168767-i
- 
- # Class checks, evalModules
- checkConfigOutput '^{ }$' config.ok.config ./class-check.nix
--checkConfigOutput '"nixos"' config.ok.configurationClass ./class-check.nix
-+checkConfigOutput '"nixos"' config.ok.class ./class-check.nix
- checkConfigError 'The module .*/module-class-is-darwin.nix was imported into nixos instead of darwin.' config.fail.config ./class-check.nix
- checkConfigError 'The module foo.nix#darwinModules.default was imported into nixos instead of darwin.' config.fail-anon.config ./class-check.nix
- 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 67666a882e51..b02a940ab8c5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1654,6 +1654,16 @@
+     githubId = 1017537;
+     name = "Bruno Bieth";
+   };
++  badele = {
++    name = "Bruno Adelé";
++    email = "brunoadele@gmail.com";
++    matrix = "@badele:matrix.org";
++    github = "badele";
++    githubId = 2806307;
++    keys = [{
++      fingerprint = "00F4 21C4 C537 7BA3 9820 E13F 6B95 E13D E469 CC5D";
++    }];
++  };
+   badmutex = {
+     email = "github@badi.sh";
+     github = "badmutex";
