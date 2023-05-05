@@ -1,32 +1,32 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] linux: 5.15.107 -> 5.15.108
-Date: Fri, 05 May 2023 21:50:29 +0000
-Message-ID: <230213.patch.3619bcab534e@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] linux: 5.4.240 -> 5.4.241
+Date: Fri, 05 May 2023 21:50:30 +0000
+Message-ID: <230213.patch.55a564f848c5@nixpkgs.nixlore.dev>
 In-Reply-To: <230213@nixpkgs.nixlore.dev>
 References: <230213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/3619bcab534e2e72b850642adcd3d18d50c036d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/55a564f848c5409c06a9cf2810ecba2e1325305a
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d300db394abba6089555914684987359be226d27)
+(cherry picked from commit a99a62f75431477d63ce6fc5400be9a3551a9d5d)
 ---
- pkgs/os-specific/linux/kernel/linux-5.15.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.15.nix b/pkgs/os-specific/linux/kernel/linux-5.15.nix
-index c1cf3d3c0ea8..b83094da725d 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.15.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
+index 94d19aafe977..125c6c191068 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "5.15.107";
-+  version = "5.15.108";
+-  version = "5.4.240";
++  version = "5.4.241";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
@@ -34,7 +34,7 @@ index c1cf3d3c0ea8..b83094da725d 100644
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1a5gqpxmzls5mp4a0cw10ldrps4pvbn19nzfri91ys25j1v0wdqr";
-+    sha256 = "1fj38bvsyr9g89qr8pcjrp0kaq44g301x46gyjibq73gljnnkswb";
+-    sha256 = "0ihf0rqhx7dav3k3igk29962sscb1xyniy2gx8chyllprr0z126w";
++    sha256 = "0z7api3qcjrd6w7fva7k6fj4zx17mg5ibn28a6qbgy27dyny1h7z";
    };
- } // (args.argsOverride or { }))
+ } // (args.argsOverride or {}))
