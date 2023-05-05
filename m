@@ -1,31 +1,17 @@
-From: "aleksana" <me@aleksana.moe>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] valent: add aleksana as maintainer
-Date: Fri, 05 May 2023 22:13:39 +0000
-Message-ID: <230217.patch.460e746cc8da@nixpkgs.nixlore.dev>
-In-Reply-To: <230217@nixpkgs.nixlore.dev>
-References: <230217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openhmd: unbreak
+Date: Fri, 05 May 2023 22:14:43 +0000
+Message-ID: <230216.c1536843960@nixpkgs.nixlore.dev>
+In-Reply-To: <230216@nixpkgs.nixlore.dev>
+References: <230216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230217/commits/460e746cc8da8c7eb5d413c19b495cba99c7c45b
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230216#issuecomment-1536843960
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/valent/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> This seems to build fine on x86_64-linux and aarch64-linux, I'm not sure why it was marked as broken.
 
-diff --git a/pkgs/applications/misc/valent/default.nix b/pkgs/applications/misc/valent/default.nix
-index bd3f1536ec32..b680a9396820 100644
---- a/pkgs/applications/misc/valent/default.nix
-+++ b/pkgs/applications/misc/valent/default.nix
-@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/andyholmes/valent/";
-     changelog = "https://github.com/andyholmes/valent/blob/${src.rev}/CHANGELOG.md";
-     license = with licenses; [ gpl3Plus cc0 ];
--    maintainers = with maintainers; [ federicoschonborn ];
-+    maintainers = with maintainers; [ federicoschonborn aleksana ];
-     platforms = platforms.linux;
-   };
- }
+Maybe it's broken at runtime?  When you're not sure why a package is marked broken, the best thing to do is git blame and see if that explains it, and if not, check out the commit that marked it broken, and try to figure out why it was marked broken, and then check that that no longer applies.
