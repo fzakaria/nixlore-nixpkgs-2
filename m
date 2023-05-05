@@ -1,15 +1,17 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abaddon: init at 0.1.10
-Date: Fri, 05 May 2023 20:33:08 +0000
-Message-ID: <227776.c1536751151@nixpkgs.nixlore.dev>
-In-Reply-To: <227776@nixpkgs.nixlore.dev>
-References: <227776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pylitterbot: 2023.1.2 -> 2023.4.0
+Date: Fri, 05 May 2023 20:40:00 +0000
+Message-ID: <227929.c1536757344@nixpkgs.nixlore.dev>
+In-Reply-To: <227929@nixpkgs.nixlore.dev>
+References: <227929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227776#issuecomment-1536751151
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227929#issuecomment-1536757344
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the double semicolon is fixed now
+> Is the postPatch still necessary @fabaff?
+
+I will remove it.
