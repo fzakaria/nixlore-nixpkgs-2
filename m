@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: Move package overrides to build-support
-Date: Fri, 05 May 2023 19:22:12 +0000
-Message-ID: <229861.closed.1683314532@nixpkgs.nixlore.dev>
-In-Reply-To: <229861@nixpkgs.nixlore.dev>
-References: <229861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.rich: 13.3.1 -> 13.3.5 , python311Packages.textual: 0.15.1 -> 0.23.0
+Date: Fri, 05 May 2023 19:24:14 +0000
+Message-ID: <229761.r1415342428@nixpkgs.nixlore.dev>
+In-Reply-To: <229761@nixpkgs.nixlore.dev>
+References: <229761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229861
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229761#pullrequestreview-1415342428
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+`python31*Packages.rich.tests` reveals no new failures, macos 10.15 & nixos x86_64 (cherry-picked to master for testing)
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
