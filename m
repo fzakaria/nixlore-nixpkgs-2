@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libbladerf: 2.4.0 -> 2.5.0
-Date: Fri, 05 May 2023 16:06:20 +0000
-Message-ID: <229954.merged.1683302780@nixpkgs.nixlore.dev>
-In-Reply-To: <229954@nixpkgs.nixlore.dev>
-References: <229954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDartApplication: init
+Date: Fri, 05 May 2023 16:15:33 +0000
+Message-ID: <229770.rc1186276177@nixpkgs.nixlore.dev>
+In-Reply-To: <229770.rc1186137243@nixpkgs.nixlore.dev>
+References: <229770@nixpkgs.nixlore.dev> <229770.rc1186137243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229954
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229770#discussion_r1186276177
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 395077ba58f4a6bf4a9c39b45d641735e35e57df.
+> diff --git a/pkgs/build-support/dart/build-dart-application/hooks/dart-install-hook.sh b/pkgs/build-support/dart/build-dart-application/hooks/dart-install-hook.sh
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +    while IFS=$'\t' read -ra target; do
+> +        dest="${target[0]}"
+> +        # Wrap with runtime command, if it's defined
+> +        if [ -n "$dartRuntimeCommand" ]; then
+> +            install -D "$dest" "$out/share/$dest"
+> +            install -D /dev/null "$out/$dest"
+> +cat > "$out/$dest" <<EOF
+
+Yeah that's the problem I had too. I remember I considered using `add-flags` like Kira mentioned, but for some reason didn't. I'll fix that in a sec
