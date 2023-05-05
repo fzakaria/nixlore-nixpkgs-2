@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ovmf: various improvements (IPv6, TLS, debugging)
-Date: Fri, 05 May 2023 14:46:19 +0000
-Message-ID: <228348.rc1186186535@nixpkgs.nixlore.dev>
+Date: Fri, 05 May 2023 15:06:19 +0000
+Message-ID: <228348.rc1186207866@nixpkgs.nixlore.dev>
 In-Reply-To: <228348.rc1185625017@nixpkgs.nixlore.dev>
 References: <228348@nixpkgs.nixlore.dev> <228348.rc1185625017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228348#discussion_r1186186535
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228348#discussion_r1186207866
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +, debug ? false
 > +, sourceDebug ? debug
 
-Usually, you'd expect that `debug` enables also source-level debugging in the binary, any reason to commit your suggestion?
+Sorry my brain was completely fried apparently.  In my head this was the literal string "debug". What you did makes perfect sense.
