@@ -1,41 +1,30 @@
-From: "selmison" <selmison@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] kbld: init at 0.37.0
-Date: Fri, 05 May 2023 20:37:29 +0000
-Message-ID: <230187@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] doc/module-system: `_module` is not internal
+Date: Fri, 05 May 2023 20:37:30 +0000
+Message-ID: <230187.patch.232e40be9cfc@nixpkgs.nixlore.dev>
+In-Reply-To: <230187@nixpkgs.nixlore.dev>
+References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/232e40be9cfce1c99b0c1ec0354ff34df155472e
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-kbld seamlessly incorporates image building and image pushing into your development and deployment workflows.
-
-[Kbld](https://carvel.dev/kbld/) is part of the [carvel](https://carvel.dev/) collection of tooling with ytt, kapp and vendir which are already in nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230187
-base-commit: fd40cef8d797670e203a27a91e4b8e6decf0b90c
+ doc/module-system/module-system.chapter.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/module-system/module-system.chapter.md b/doc/module-system/module-system.chapter.md
+index 714d8f67cfe2..9df7a1672a63 100644
+--- a/doc/module-system/module-system.chapter.md
++++ b/doc/module-system/module-system.chapter.md
+@@ -92,6 +92,6 @@ If you do reference multiple `config` (or `options`) from before and after `exte
+ 
+ #### `_module` {#module-system-lib-evalModules-return-value-_module}
+ 
+-A portion of the configuration tree which is elided from `config`. It contains some values that are mostly internal to the module system implementation.
++A portion of the configuration tree which is elided from `config`.
+ 
+ <!-- TODO: when markdown migration is complete, make _module docs visible again and reference _module docs. Maybe move those docs into this chapter? -->
