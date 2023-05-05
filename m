@@ -1,40 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pyinstrument: 4.1.1 -> 4.4.0, python311Packages.strawberry-graphql: 0.176.0 -> 0.176.3
-Date: Fri, 05 May 2023 21:02:00 +0000
-Message-ID: <230192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.pyinstrument: 4.1.1 -> 4.4.0
+Date: Fri, 05 May 2023 21:02:01 +0000
+Message-ID: <230192.patch.e43083ae663f@nixpkgs.nixlore.dev>
+In-Reply-To: <230192@nixpkgs.nixlore.dev>
+References: <230192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230192/commits/e43083ae663f21b0538c9d6ec76c97633f66c1b6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/joerick/pyinstrument/compare/v4.1.1...v4.4.0
-Changelog: https://github.com/strawberry-graphql/strawberry/blob/0.176.3/CHANGELOG.md
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230192
-base-commit: de2b5175735afda5f094c20aa421e93651dc7cbb
+ pkgs/development/python-modules/pyinstrument/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyinstrument/default.nix b/pkgs/development/python-modules/pyinstrument/default.nix
+index 45425e1d1187..acff1fba1c98 100644
+--- a/pkgs/development/python-modules/pyinstrument/default.nix
++++ b/pkgs/development/python-modules/pyinstrument/default.nix
+@@ -6,13 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyinstrument";
+-  version = "4.1.1";
++  version = "4.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "joerick";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-4gM60UhzN+VnNMTHw6NSU7/LUPHaMgg105D+dO6SDfg=";
++    hash = "sha256-0GbJkYBgSOIZrHSKM93SW93jXD+ieYN6A01kWoFbyvQ=";
+   };
+ 
+   # Module import recursion
