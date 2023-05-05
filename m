@@ -1,38 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pytest-benchmark: disable tests broken on python 3.11
-Date: Fri, 05 May 2023 19:09:27 +0000
-Message-ID: <230170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pytest-benchmark: disable tests broken on python 3.11
+Date: Fri, 05 May 2023 19:09:28 +0000
+Message-ID: <230170.patch.5f01ee56ee89@nixpkgs.nixlore.dev>
+In-Reply-To: <230170@nixpkgs.nixlore.dev>
+References: <230170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230170/commits/5f01ee56ee8999faa4949954fe51f672accb51e8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230170
-base-commit: c0860aa88ae81bea84a6e2216fad8b1ca75b388f
+ .../python-modules/pytest-benchmark/default.nix            | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pytest-benchmark/default.nix b/pkgs/development/python-modules/pytest-benchmark/default.nix
+index 4117d2e658c5..135b0c2295e3 100644
+--- a/pkgs/development/python-modules/pytest-benchmark/default.nix
++++ b/pkgs/development/python-modules/pytest-benchmark/default.nix
+@@ -12,6 +12,7 @@
+ , pytest
+ , pytestCheckHook
+ , pythonOlder
++, isPy311
+ }:
+ 
+ buildPythonPackage rec {
+@@ -68,6 +69,12 @@ buildPythonPackage rec {
+     "test_compare_2"
+     "test_regression_checks"
+     "test_rendering"
++  ]
++  # tests are broken in 3.11
++  # https://github.com/ionelmc/pytest-benchmark/issues/231
++  ++ lib.optionals isPy311 [
++    "test_abort_broken"
++    "test_clonefunc"
+   ];
+ 
+   meta = with lib; {
