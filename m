@@ -1,63 +1,30 @@
 From: "Miao, ZhiCheng" <zhicheng.miao@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python311Packages.crytic-compile: 0.3.0 -> 0.3.3
-Date: Fri, 05 May 2023 08:55:18 +0000
-Message-ID: <230067.patch.759d063ee616@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python311Packages.slither-analyzer: add new maintainer hellwolf
+Date: Fri, 05 May 2023 08:55:19 +0000
+Message-ID: <230067.patch.6c35238e62dd@nixpkgs.nixlore.dev>
 In-Reply-To: <230067@nixpkgs.nixlore.dev>
 References: <230067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230067/commits/759d063ee616fbf59b071a0e4e0d166e6c2a0fb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230067/commits/6c35238e62ddeb763a783325a2e6969577726205
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/crytic-compile/default.nix         | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/slither-analyzer/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
-index 8d1addc9b9a5..65abcedd8356 100644
---- a/pkgs/development/python-modules/crytic-compile/default.nix
-+++ b/pkgs/development/python-modules/crytic-compile/default.nix
-@@ -5,11 +5,12 @@
- , pycryptodome
- , pythonOlder
- , setuptools
-+, solc-select
- }:
- 
- buildPythonPackage rec {
-   pname = "crytic-compile";
--  version = "0.3.0";
-+  version = "0.3.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -18,20 +19,24 @@ buildPythonPackage rec {
-     owner = "crytic";
-     repo = "crytic-compile";
-     rev = "refs/tags/${version}";
--    hash = "sha256-4iTvtu2TmxvLTyWm4PV0+yV1fRLYpJHZNBgjy1MFLjM=";
-+    hash = "sha256-Nx3eKy/0BLg82o3qDHjxcHXtpX3KDdnBKYwCuTLWRUE=";
+diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
+index ef2a897de21e..e5625293c0d9 100644
+--- a/pkgs/development/python-modules/slither-analyzer/default.nix
++++ b/pkgs/development/python-modules/slither-analyzer/default.nix
+@@ -55,6 +55,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/trailofbits/slither";
+     changelog = "https://github.com/crytic/slither/releases/tag/${version}";
+     license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ arturcygan fab ];
++    maintainers = with maintainers; [ arturcygan fab hellwolf ];
    };
- 
-   propagatedBuildInputs = [
-     cbor2
-     pycryptodome
-     setuptools
-+    solc-select
-   ];
- 
-   # Test require network access
-   doCheck = false;
- 
-+  # required for import check to work
-+  # PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
-+  env.HOME = "/tmp";
-   pythonImportsCheck = [
--    "crytic_compile"
-+   "crytic_compile"
-   ];
- 
-   meta = with lib; {
+ }
