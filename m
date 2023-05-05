@@ -1,40 +1,96 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] WIP: python3Packages.scipy: allow overriding BLAS
-Date: Fri, 05 May 2023 15:08:30 +0000
-Message-ID: <230131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages: add format = "build" for pypa/build
+Date: Fri, 05 May 2023 15:08:31 +0000
+Message-ID: <230131.patch.14e9a3afc3ee@nixpkgs.nixlore.dev>
+In-Reply-To: <230131@nixpkgs.nixlore.dev>
+References: <230131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230131/commits/14e9a3afc3ee5c57c41f2ff8cfe16c3be387f4b9
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-An attempt to address https://github.com/NixOS/nixpkgs/issues/206866
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230131
-base-commit: b9d652d8a163518c041793b218c80017b20d87a0
+ .../interpreters/python/hooks/default.nix     |  9 +++++++++
+ .../python/hooks/pypa-build-hook.sh           | 19 +++++++++++++++++++
+ .../python/mk-python-derivation.nix           |  5 ++++-
+ 3 files changed, 32 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/interpreters/python/hooks/pypa-build-hook.sh
+
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index 001e477b9185..d75895b819fd 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -71,6 +71,15 @@ in {
+       };
+     } ./pip-install-hook.sh) {};
+ 
++  pypaBuildHook = callPackage ({ makePythonHook, build, wheel }:
++    makePythonHook {
++      name = "pypa-build-hook.sh";
++      propagatedBuildInputs = [ build wheel ];
++      substitutions = {
++        inherit pythonInterpreter;
++      };
++    } ./pypa-build-hook.sh) {};
++
+   pytestCheckHook = callPackage ({ makePythonHook, pytest }:
+     makePythonHook {
+       name = "pytest-check-hook";
+diff --git a/pkgs/development/interpreters/python/hooks/pypa-build-hook.sh b/pkgs/development/interpreters/python/hooks/pypa-build-hook.sh
+new file mode 100644
+index 000000000000..add5866ca374
+--- /dev/null
++++ b/pkgs/development/interpreters/python/hooks/pypa-build-hook.sh
+@@ -0,0 +1,19 @@
++# Setup hook to use for pypa/build projects
++echo "Sourcing pypa-build-hook"
++
++pypaBuildPhase() {
++    echo "Executing pypaBuildPhase"
++    runHook preBuild
++
++    echo "Creating a wheel..."
++    @pythonInterpreter@ -m build --no-isolation --outdir dist/ $pypaBuildFlags
++    echo "Finished creating a wheel..."
++
++    runHook postBuild
++    echo "Finished executing pypaBuildPhase"
++}
++
++if [ -z "${dontUsePypaBuild-}" ] && [ -z "${buildPhase-}" ]; then
++    echo "Using pypaBuildPhase"
++    buildPhase=pypaBuildPhase
++fi
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 17b5667e8ee9..6490e784961b 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -14,6 +14,7 @@
+ , flitBuildHook
+ , pipBuildHook
+ , pipInstallHook
++, pypaBuildHook
+ , pythonCatchConflictsHook
+ , pythonImportsCheckHook
+ , pythonNamespacesHook
+@@ -104,7 +105,7 @@
+ let
+   inherit (python) stdenv;
+ 
+-  withDistOutput = lib.elem format ["pyproject" "setuptools" "flit" "wheel"];
++  withDistOutput = lib.elem format ["pyproject" "setuptools" "build" "flit" "wheel"];
+ 
+   name_ = name;
+ 
+@@ -182,6 +183,8 @@ let
+       unzip
+     ] ++ lib.optionals (format == "setuptools") [
+       setuptoolsBuildHook
++    ] ++ lib.optionals (format == "build") [
++      pypaBuildHook
+     ] ++ lib.optionals (format == "flit") [
+       flitBuildHook
+     ] ++ lib.optionals (format == "pyproject") [
