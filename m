@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] probe-run: 0.3.8 -> 0.3.9
-Date: Fri, 05 May 2023 21:58:01 +0000
-Message-ID: <230175.merged.1683323881@nixpkgs.nixlore.dev>
-In-Reply-To: <230175@nixpkgs.nixlore.dev>
-References: <230175@nixpkgs.nixlore.dev>
+Subject: Re: Not specifying ACME e-mail address produces vague error
+Date: Fri, 05 May 2023 22:00:28 +0000
+Message-ID: <230161.c1536828498@nixpkgs.nixlore.dev>
+In-Reply-To: <230161@nixpkgs.nixlore.dev>
+References: <230161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230175
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230161#issuecomment-1536828498
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6df56832726e108753d1c1669e58a3d7c5d7a40b.
+I think the error there is incorrect either way; it speaks of `security.acme.email` but isn't that `security.acme.defaults.email` now?
