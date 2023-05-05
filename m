@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblxi: 1.18 -> 1.19
-Date: Fri, 05 May 2023 13:24:36 +0000
-Message-ID: <230052.merged.1683293076@nixpkgs.nixlore.dev>
-In-Reply-To: <230052@nixpkgs.nixlore.dev>
-References: <230052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.LatexIndent: init at 3.21
+Date: Fri, 05 May 2023 13:47:05 +0000
+Message-ID: <229708.r1414829578@nixpkgs.nixlore.dev>
+In-Reply-To: <229708@nixpkgs.nixlore.dev>
+References: <229708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230052
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229708#pullrequestreview-1414829578
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23a129911ced1f993703a19a96bd27b2a4ee1e08.
+Approved.
+
+LGTM
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
