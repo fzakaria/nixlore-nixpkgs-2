@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: drop leaveDotGit to not break checksums
-Date: Fri, 05 May 2023 07:15:25 +0000
-Message-ID: <229926.c1535827276@nixpkgs.nixlore.dev>
-In-Reply-To: <229926@nixpkgs.nixlore.dev>
-References: <229926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ukmm: 0.8.0 -> 0.8.1
+Date: Fri, 05 May 2023 07:21:26 +0000
+Message-ID: <230024.merged.1683271286@nixpkgs.nixlore.dev>
+In-Reply-To: <230024@nixpkgs.nixlore.dev>
+References: <230024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229926#issuecomment-1535827276
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230024
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merging because this breaking everywhere.
+Merged into master as 869a2cc320fe6d47ec37d6b0e090ff2e14df125a.
