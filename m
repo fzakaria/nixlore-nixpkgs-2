@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayback: init at 0.19.1
-Date: Fri, 05 May 2023 19:11:39 +0000
-Message-ID: <228935.rc1186423898@nixpkgs.nixlore.dev>
-In-Reply-To: <228935.patch.142ca91f3687@nixpkgs.nixlore.dev>
-References: <228935@nixpkgs.nixlore.dev> <228935.patch.142ca91f3687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libmongocrypt: init, n8n: update
+Date: Fri, 05 May 2023 19:30:29 +0000
+Message-ID: <228753.merged.1683315029@nixpkgs.nixlore.dev>
+In-Reply-To: <228753@nixpkgs.nixlore.dev>
+References: <228753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228935#discussion_r1186423898
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228753
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/wayback/default.nix b/pkgs/tools/misc/wayback/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  vendorHash = "sha256-TC4uwJswpD5oKqF/rpXqU/h+k0jErwhguT/LkdBA83Y=";
-> +
-> +  doCheck = false;
-> +
-> +  buildInputs = [
-> +    pkg-config
-> +    libtool
-> +  ];
-
-I am somewhat sure those are also nativeBuildInputs
+Merged into master as 44b72b5e51a5a251e785cbbd4a630ff43b7b65e9.
