@@ -1,41 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python311Packages.scmrepo: 1.0.2 -> 1.0.3
-Date: Fri, 05 May 2023 20:38:19 +0000
-Message-ID: <230187.patch.f71866d90ec3@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] raspberrypifw: 1.20230106 -> 1.20230405
+Date: Fri, 05 May 2023 20:38:20 +0000
+Message-ID: <230187.patch.e58cbf30d998@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/f71866d90ec3ebfb4d2548f9d5411e367fd9c0d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/e58cbf30d998bf9bc18bb62f75369b15555ae750
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/iterative/scmrepo/releases/tag/1.0.3
 ---
- pkgs/development/python-modules/scmrepo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scmrepo/default.nix b/pkgs/development/python-modules/scmrepo/default.nix
-index 8cd0e5a2fcb4..c37618c8d95b 100644
---- a/pkgs/development/python-modules/scmrepo/default.nix
-+++ b/pkgs/development/python-modules/scmrepo/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+index 950f36e5bbc4..46f05c4029b7 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+@@ -3,13 +3,13 @@
+ stdenvNoCC.mkDerivation rec {
+   # NOTE: this should be updated with linux_rpi
+   pname = "raspberrypi-firmware";
+-  version = "1.20230106";
++  version = "1.20230405";
  
- buildPythonPackage rec {
-   pname = "scmrepo";
--  version = "1.0.2";
-+  version = "1.0.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-MREY8i6FIeRyjcCKvS8gthsVql81x4Ab7gA7yFgwNoQ=";
-+    hash = "sha256-Ne0iN1rVbdxyoN8XiM9Xj8uyzlEL6WHPUZbFWt/qH40=";
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "firmware";
+     rev = version;
+-    hash = "sha512-iKUR16RipN8BGAmXteTJUzd/P+m5gnbWCJ28LEzYfOTJnGSal63zI7LDQg/HIKXx9wMTARQKObeKn+7ioS4QkA==";
++    hash = "sha256-UtUd1MbsrDFxd/1C3eOAMDKPZMx+kSMFYOJP+Kc6IU8=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+   installPhase = ''
+@@ -26,6 +26,8 @@ stdenvNoCC.mkDerivation rec {
+     homepage = "https://github.com/raspberrypi/firmware";
+     license = licenses.unfreeRedistributableFirmware; # See https://github.com/raspberrypi/firmware/blob/master/boot/LICENCE.broadcom
+     maintainers = with maintainers; [ dezgeg ];
+-    broken = stdenvNoCC.isDarwin; # Hash mismatch on source, mystery.
++    # Hash mismatch on source, mystery.
++    # Maybe due to https://github.com/NixOS/nix/issues/847
++    broken = stdenvNoCC.isDarwin;
+   };
+ }
