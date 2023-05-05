@@ -1,15 +1,26 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Merge branch 'master' into edgedb-vim
-Date: Fri, 05 May 2023 04:42:02 +0000
-Message-ID: <230033.patch.7a6810ea9a35@nixpkgs.nixlore.dev>
-In-Reply-To: <230033@nixpkgs.nixlore.dev>
-References: <230033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oculante: (really) fix wayland
+Date: Fri, 05 May 2023 04:47:15 +0000
+Message-ID: <230034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230033/commits/7a6810ea9a35b814efd0309558824b67ca64fef8
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230034
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7a6810ea9a35b814efd0309558824b67ca64fef8 is a merge and has no patch of its own.]
+###### Description of changes
+
+This commit cherry-picks a patch which is merged upstream but unreleased.  The patch reverts obnoxious behavior in all previous versions of oculante which would force X11 *even when $DISPLAY is unset*.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230034
+base-commit: fed0618057e5714b2eb0b88bedbe671ce057a41a
