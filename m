@@ -1,15 +1,29 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 112.0.5615.165 -> 113.0.5672.64
-Date: Fri, 05 May 2023 11:13:26 +0000
-Message-ID: <229996.merged.1683285206@nixpkgs.nixlore.dev>
-In-Reply-To: <229996@nixpkgs.nixlore.dev>
-References: <229996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvi: init at 7.3.22
+Date: Fri, 05 May 2023 11:41:01 +0000
+Message-ID: <230014.rc1185993710@nixpkgs.nixlore.dev>
+In-Reply-To: <230014.patch.64ec522697d4@nixpkgs.nixlore.dev>
+References: <230014@nixpkgs.nixlore.dev> <230014.patch.64ec522697d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229996
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230014#discussion_r1185993710
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb8d5f96532f963927b26ec3cf27effb776a74e0.
+> diff --git a/pkgs/applications/editors/openvi/default.nix b/pkgs/applications/editors/openvi/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    })
+> +  ];
+> +
+> +  buildInputs = [ ncurses ];
+> +
+> +  makeFlags = [
+> +    "PREFIX=$(out)"
+> +    # command -p will yield command not found erorr
+
+```suggestion
+    # command -p will yield command not found error
+```
