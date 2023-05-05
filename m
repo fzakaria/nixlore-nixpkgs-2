@@ -1,22 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.python-roborock: 0.13.2 -> 0.13.4
-Date: Fri, 05 May 2023 23:23:52 +0000
-Message-ID: <230226.c1536898452@nixpkgs.nixlore.dev>
-In-Reply-To: <230226@nixpkgs.nixlore.dev>
-References: <230226@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_treewide:_switch_builtins.fromJSON(builtins.rea?= =?utf-8?q?dFile_./file.json)_to_=E2=80=A6?=
+Date: Fri, 05 May 2023 23:26:45 +0000
+Message-ID: <230177.rc1186555021@nixpkgs.nixlore.dev>
+In-Reply-To: <230177.patch.00000001b4f4@nixpkgs.nixlore.dev>
+References: <230177@nixpkgs.nixlore.dev> <230177.patch.00000001b4f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230226#issuecomment-1536898452
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230177#discussion_r1186555021
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/invidious/videojs.nix b/pkgs/servers/invidious/videojs.nix
+> @@ -1,7 +1,7 @@
+>  { stdenvNoCC, cacert, crystal, openssl, pkg-config, invidious }:
 
-  4 packages built:
-
-- python310Packages.python-roborock
-- python310Packages.python-roborock.dist
-- python311Packages.python-roborock
-- python311Packages.python-roborock.dist
+```suggestion
+{ lib, stdenvNoCC, cacert, crystal, openssl, pkg-config, invidious }:
+```
