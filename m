@@ -1,42 +1,87 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "Miao, ZhiCheng" <zhicheng.miao@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] owncloud-client: improve nix expressions
-Date: Fri, 05 May 2023 10:00:17 +0000
-Message-ID: <230081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] owncloud-client: improve nix expressions
+Date: Fri, 05 May 2023 10:00:18 +0000
+Message-ID: <230081.patch.0fc052a4f421@nixpkgs.nixlore.dev>
+In-Reply-To: <230081@nixpkgs.nixlore.dev>
+References: <230081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230081/commits/0fc052a4f42112552ab10e27edcfa0439687beda
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Continues from https://github.com/NixOS/nixpkgs/pull/226181,
-
-improved the nix expression per @SuperSandro2000 suggestions.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230081
-base-commit: d4f08c0efbf104361d5467dafbe634db705caeb2
+ .../networking/owncloud-client/default.nix           | 12 +++++-------
+ .../libre-graph-api-cpp-qt-client.nix                |  7 ++++---
+ 2 files changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/owncloud-client/default.nix b/pkgs/applications/networking/owncloud-client/default.nix
+index 36b1b88696ff..29f9ae7eb7bd 100644
+--- a/pkgs/applications/networking/owncloud-client/default.nix
++++ b/pkgs/applications/networking/owncloud-client/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , fetchFromGitHub
+ , mkDerivation
+ , pkg-config
+@@ -7,12 +8,13 @@
+ , callPackage
+ , qtbase
+ , qtkeychain
++, wrapQtAppsHook
+ , qttools
+ , sqlite
+ , libsecret
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "owncloud-client";
+   version = "3.2.1";
+ 
+@@ -25,12 +27,8 @@ mkDerivation rec {
+     hash = "sha256-39tpvzlTy3KRxg8DzCQW2VnsaLqJ+dNQRur2TqRZytE=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config cmake extra-cmake-modules ];
+-  buildInputs = [ qtbase qttools qtkeychain sqlite libsecret libregraph ];
+-
+-  qtWrapperArgs = [
+-    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}"
+-  ];
++  nativeBuildInputs = [ pkg-config cmake extra-cmake-modules wrapQtAppsHook qttools ];
++  buildInputs = [ qtbase qtkeychain sqlite libsecret libregraph ];
+ 
+   cmakeFlags = [
+     "-UCMAKE_INSTALL_LIBDIR"
+diff --git a/pkgs/applications/networking/owncloud-client/libre-graph-api-cpp-qt-client.nix b/pkgs/applications/networking/owncloud-client/libre-graph-api-cpp-qt-client.nix
+index fb089cf09970..371432cb5fd6 100644
+--- a/pkgs/applications/networking/owncloud-client/libre-graph-api-cpp-qt-client.nix
++++ b/pkgs/applications/networking/owncloud-client/libre-graph-api-cpp-qt-client.nix
+@@ -1,11 +1,12 @@
+ { lib
++, stdenv
+ , fetchFromGitHub
+-, mkDerivation
+ , cmake
+ , qtbase
++, wrapQtAppsHook
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "libre-graph-api-cpp-qt-client";
+   version = "0.13.2";
+ 
+@@ -18,7 +19,7 @@ mkDerivation rec {
+ 
+   sourceRoot = "source/client";
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake wrapQtAppsHook ];
+   buildInputs = [ qtbase ];
+ 
+   cmakeFlags = [  ];
