@@ -1,42 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] eksctl: 0.139.0 -> 0.140.0
-Date: Fri, 05 May 2023 20:38:27 +0000
-Message-ID: <230187.patch.9074123b2d2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] konstraint: 0.27.1 -> 0.28.0
+Date: Fri, 05 May 2023 20:38:28 +0000
+Message-ID: <230187.patch.904c5f09f7ad@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/9074123b2d2e85cbf4dc8b279c687c0d7468c9a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/904c5f09f7adf350689165b8c5352296680d4b09
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/eksctl/default.nix | 6 +++---
+ pkgs/development/tools/konstraint/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-index 203de65ff207..5975d9419b3f 100644
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ b/pkgs/tools/admin/eksctl/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/konstraint/default.nix b/pkgs/development/tools/konstraint/default.nix
+index 2a3eb62f4e98..f6209fec3f21 100644
+--- a/pkgs/development/tools/konstraint/default.nix
++++ b/pkgs/development/tools/konstraint/default.nix
+@@ -2,15 +2,15 @@
  
  buildGoModule rec {
-   pname = "eksctl";
--  version = "0.139.0";
-+  version = "0.140.0";
+   pname = "konstraint";
+-  version = "0.27.1";
++  version = "0.28.0";
  
    src = fetchFromGitHub {
-     owner = "weaveworks";
+     owner = "plexsystems";
      repo = pname;
-     rev = version;
--    hash = "sha256-KIg5A1fR1AmdSPUrYXrWRNj1Vdi1LPbS1MwV77SRskA=";
-+    hash = "sha256-Y7OrEbPIDnUri5LXOpyNI/fZ+Cxxxj9hTqEXGyVHwOw=";
+     rev = "v${version}";
+-    sha256 = "sha256-Ax85ePUzwzOP0dFtNxNj7/UvoyijuCnlqZokl4rGRZk=";
++    sha256 = "sha256-d5PmWhWRBch+q+4CrYMFBf/IRoEdy7CH8kEnJ0sl+AQ=";
    };
+-  vendorHash = "sha256-9CDond0OMnqvsLipEqnxbXZD6v/w+CJkPophBUchb7s=";
++  vendorHash = "sha256-juhMRSAgvt83jF8LRefJuyPwKD392IINLOj13dBhZdQ=";
  
--  vendorHash = "sha256-ea1MXllg3i0UmikzVoFNuki+5QvJret2+cBcN3kekBY=";
-+  vendorHash = "sha256-xS8MiH9ij+lKpew02pFNpYDhLRVGRzBBy3uMhyiJ0+U=";
- 
-   doCheck = false;
- 
+   # Exclude go within .github folder
+   excludedPackages = ".github";
