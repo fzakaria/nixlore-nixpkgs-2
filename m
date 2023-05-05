@@ -1,15 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: Use API to merge / override configurations
-Date: Fri, 05 May 2023 21:10:09 +0000
-Message-ID: <230182.c1536784786@nixpkgs.nixlore.dev>
-In-Reply-To: <230182@nixpkgs.nixlore.dev>
-References: <230182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utm: 4.1.6 -> 4.2.5
+Date: Fri, 05 May 2023 21:10:23 +0000
+Message-ID: <230132.rc1186502910@nixpkgs.nixlore.dev>
+In-Reply-To: <230132.rc1186252084@nixpkgs.nixlore.dev>
+References: <230132@nixpkgs.nixlore.dev> <230132.rc1186252084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230182#issuecomment-1536784786
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230132#discussion_r1186502910
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although upstream seems to have strived to make it possible in https://github.com/syncthing/syncthing/pull/7001/files#r496121513 ... It works now! Tests pass.
+> diff --git a/pkgs/os-specific/darwin/utm/default.nix b/pkgs/os-specific/darwin/utm/default.nix
+> @@ -33,6 +34,11 @@ stdenvNoCC.mkDerivation rec {
+>      runHook postInstall
+>    '';
+>  
+> +  passthru.updateScript = gitUpdater {
+> +    url = "https://github.com/utmapp/UTM.git";
+> +    rev-prefix = "v";
+> +  };
+> +
+
+Probably worth promoting the expression to a general updater.
