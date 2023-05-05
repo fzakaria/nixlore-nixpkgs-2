@@ -1,23 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "WhiteBlackGoose" <WhiteBlackGoose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Codeowners errors
-Date: Thu, 04 May 2023 21:09:45 +0000
-Message-ID: <217312.rc1185519706@nixpkgs.nixlore.dev>
-In-Reply-To: <217312.patch.faf6d2813174@nixpkgs.nixlore.dev>
-References: <217312@nixpkgs.nixlore.dev> <217312.patch.faf6d2813174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jupyterthemes: init at 0.20.0
+Date: Fri, 05 May 2023 20:35:47 +0000
+Message-ID: <217441.c1536753648@nixpkgs.nixlore.dev>
+In-Reply-To: <217441@nixpkgs.nixlore.dev>
+References: <217441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217312#discussion_r1185519706
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217441#issuecomment-1536753648
+X-GitHub-Login: WhiteBlackGoose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -134,7 +134,7 @@
->  /pkgs/development/ruby-modules      @marsam
->  
->  # Rust
-> -/pkgs/development/compilers/rust @Mic92 @LnL7 @zowoq @winterqt @figsoda
-> +/pkgs/development/compilers/rust @Mic92 @zowoq @winterqt @figsoda
-
-I'm surprised that @LnL7 doesn't have write access. Should we grant that instead of removing here?
+Huh, [lesscpy](https://github.com/NixOS/nixpkgs/pull/207115/commits/d9587d35f40f79a0ef9a4b6889e4a8762e0d4c32) is already there. Albeit an older version and built as a python application instead of package. Any tips? Should I just use that one?
