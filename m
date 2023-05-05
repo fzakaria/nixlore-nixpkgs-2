@@ -1,41 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] firefox-esr-102-unwrapped: Drop obsolete rust-cbindgen patch
-Date: Fri, 05 May 2023 21:49:58 +0000
-Message-ID: <230213.patch.d4e440735c0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] firefox-unwrapped: Apply patch for mozbz#1803016
+Date: Fri, 05 May 2023 21:49:59 +0000
+Message-ID: <230213.patch.2e9847243ac8@nixpkgs.nixlore.dev>
 In-Reply-To: <230213@nixpkgs.nixlore.dev>
 References: <230213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/d4e440735c0df8b81e3d07789caac063ec84e09a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/2e9847243ac8e474ec6142bcbf6bb721ef6f27d3
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't have any consumer with a version older than 102.6.0 anymore.
+https://bugzilla.mozilla.org/show_bug.cgi?id=1803016
 
-(cherry picked from commit 55aa1bc36226e88765b700e16132365f269d9c67)
+Resolves crashes on wayland, when the either component of the window size
+wouldn't be divisible by the desktop scaling.
+
+Unfortunately marked wontfix for Firefox 112, so we apply this patch
+instead.
+
+Closes: #226539
+(cherry picked from commit b979f3be1f956228058179315d56203e05fd679b)
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ .../networking/browsers/firefox/common.nix             | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 74ab2ba2d9ad..28174b95bf15 100644
+index 28174b95bf15..ca3b9398bfe3 100644
 --- a/pkgs/applications/networking/browsers/firefox/common.nix
 +++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -222,14 +222,7 @@ buildStdenv.mkDerivation ({
+@@ -222,7 +222,15 @@ buildStdenv.mkDerivation ({
      "profilingPhase"
    ];
  
--  patches = lib.optionals (lib.versionOlder version "102.6.0") [
--    (fetchpatch {
--      # https://bugzilla.mozilla.org/show_bug.cgi?id=1773259
--      name = "rust-cbindgen-0.24.2-compat.patch";
--      url = "https://raw.githubusercontent.com/canonical/firefox-snap/5622734942524846fb0eb7108918c8cd8557fde3/patches/fix-ftbfs-newer-cbindgen.patch";
--      hash = "sha256-+wNZhkDB3HSknPRD4N6cQXY7zMT/DzNXx29jQH0Gb1o=";
--    })
--  ]
-+  patches = [ ]
+-  patches = [ ]
++  patches = lib.optionals (lib.versionAtLeast version "112.0" && lib.versionOlder version "113.0") [
++    (fetchpatch {
++      # Crash when desktop scaling does not divide window scale on Wayland
++      # https://bugzilla.mozilla.org/show_bug.cgi?id=1803016
++      name = "mozbz1803016.patch";
++      url = "https://hg.mozilla.org/mozilla-central/raw-rev/1068e0955cfb";
++      hash = "sha256-iPqmofsmgvlFNm+mqVPbdgMKmP68ANuzYu+PzfCpoNA=";
++    })
++  ]
    ++ lib.optional (lib.versionOlder version "111") ./env_var_for_system_dir-ff86.patch
    ++ lib.optional (lib.versionAtLeast version "111") ./env_var_for_system_dir-ff111.patch
    ++ lib.optional (lib.versionAtLeast version "96") ./no-buildconfig-ffx96.patch
