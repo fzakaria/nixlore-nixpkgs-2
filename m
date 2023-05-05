@@ -1,27 +1,21 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwaku: init at 0.16.0
-Date: Thu, 04 May 2023 12:07:07 +0000
-Message-ID: <193679.rc1184924432@nixpkgs.nixlore.dev>
-In-Reply-To: <193679.rc1153357905@nixpkgs.nixlore.dev>
-References: <193679@nixpkgs.nixlore.dev> <193679.rc1153357905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/s3fs-fuse: init
+Date: Fri, 05 May 2023 19:47:58 +0000
+Message-ID: <194034.rc1186449846@nixpkgs.nixlore.dev>
+In-Reply-To: <194034.patch.add472cb4e9f@nixpkgs.nixlore.dev>
+References: <194034@nixpkgs.nixlore.dev> <194034.patch.add472cb4e9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193679#discussion_r1184924432
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194034#discussion_r1186449846
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/nwaku/default.nix b/pkgs/tools/security/nwaku/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
+> diff --git a/nixos/modules/services/network-filesystems/s3fs-fuse.nix b/nixos/modules/services/network-filesystems/s3fs-fuse.nix
+> @@ -0,0 +1,113 @@
+> +# Inspired by: https://discourse.nixos.org/t/how-to-setup-s3fs-mount/6283/2
 > +
-> +assert nim.version == "1.6.12";
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "nwaku";
-> +  version = "0.16.0";
-> +  commit = "03f0de36";
-> +  name = "${pname}-${version}-${commit}";
 
-That's fine. I can remove it, but I will still keep it for fake `git rev-parse`, as I said.
+```suggestion
+```
