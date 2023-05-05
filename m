@@ -1,15 +1,40 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] Merge pull request #226717 from risicle/ris-pgadmin-CVE-2023-0241-r22.11
-Date: Fri, 05 May 2023 21:49:48 +0000
-Message-ID: <230213.patch.79c9211f73e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] redis: 7.0.10 -> 7.0.11
+Date: Fri, 05 May 2023 21:49:49 +0000
+Message-ID: <230213.patch.24fe445b0dde@nixpkgs.nixlore.dev>
 In-Reply-To: <230213@nixpkgs.nixlore.dev>
 References: <230213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/79c9211f73e06879bf2c03b5568005cff8a0d93b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/24fe445b0ddecfb0c73aca2f01bed05a3bf019e8
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 79c9211f73e06879bf2c03b5568005cff8a0d93b is a merge and has no patch of its own.]
+Fixes CVE-2023-28856.
+
+https://github.com/redis/redis/releases/tag/7.0.11
+(cherry picked from commit aac197ee00feae0f9e46310c394553c0279fd5a2)
+---
+ pkgs/servers/nosql/redis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index 701f34703b52..67ddfebc357e 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "redis";
+-  version = "7.0.10";
++  version = "7.0.11";
+ 
+   src = fetchurl {
+     url = "https://download.redis.io/releases/${pname}-${version}.tar.gz";
+-    hash = "sha256-He5MZIc0HK571kMv91kJBlIiFaBh/e+Hx9BAoMtgATE=";
++    hash = "sha256-ziUNH7oELGE944oV1AiJt498ttVGGifjUBe6ObByIeM=";
+   };
+ 
+   patches = [
