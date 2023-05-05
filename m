@@ -1,15 +1,24 @@
-From: "MrTarantoga" <MrTarantoga@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: 1.2.475 -> 1.3.450
-Date: Fri, 05 May 2023 10:37:52 +0000
-Message-ID: <228984.c1536061168@nixpkgs.nixlore.dev>
-In-Reply-To: <228984@nixpkgs.nixlore.dev>
-References: <228984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana-agent: add `extraFlags` option
+Date: Fri, 05 May 2023 11:12:37 +0000
+Message-ID: <228883.rc1185970912@nixpkgs.nixlore.dev>
+In-Reply-To: <228883.patch.6eff44fff53b@nixpkgs.nixlore.dev>
+References: <228883@nixpkgs.nixlore.dev> <228883.patch.6eff44fff53b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228984#issuecomment-1536061168
-X-GitHub-Login: MrTarantoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228883#discussion_r1185970912
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course, I can add someone as a maintainer which use it on ARM or on Darwin platform. The problem is, that I do not use it on the platform (also I don't have capable hardware to test) and would appreciate if someone would take responsibilities on those platforms.
+> diff --git a/nixos/modules/services/monitoring/grafana-agent.nix b/nixos/modules/services/monitoring/grafana-agent.nix
+> @@ -37,11 +32,22 @@ in
+>        };
+>      };
+>  
+> +    extraFlags = mkOption {
+> +      type = with types; listOf str;
+> +      default = [ "-config.expand-env" ];
+
+We want to make sure that `-config.expand-env` stays around even if the user provides a value because it's used to inject the $STATE_DIRECTORY below. Either keep it in the default command-line, or set it with in the config section so it sticks around.
