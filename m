@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: update, switch to qt6, clean up, etc
-Date: Fri, 05 May 2023 19:35:18 +0000
-Message-ID: <228872.c1536690418@nixpkgs.nixlore.dev>
-In-Reply-To: <228872@nixpkgs.nixlore.dev>
-References: <228872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.responses: 0.22.0 -> 0.23.1
+Date: Fri, 05 May 2023 20:27:34 +0000
+Message-ID: <229017.merged.1683318454@nixpkgs.nixlore.dev>
+In-Reply-To: <229017@nixpkgs.nixlore.dev>
+References: <229017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228872#issuecomment-1536690418
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229017
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to latest versions, supposedly there's some more optimizations.
+Merged into staging as b7352f91b561449b625a133402a53efc3f5a2be5.
