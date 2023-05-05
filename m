@@ -1,42 +1,44 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "kephas" <kephas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcxr: skip test broken by rust 1.69
-Date: Fri, 05 May 2023 10:48:19 +0000
-Message-ID: <230089.patch.0d51ca3637a3@nixpkgs.nixlore.dev>
-In-Reply-To: <230089@nixpkgs.nixlore.dev>
-References: <230089@nixpkgs.nixlore.dev>
+Subject: Can't run webpack
+Date: Fri, 05 May 2023 10:48:25 +0000
+Message-ID: <230090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230089/commits/0d51ca3637a3e5e22ac2cbddfa30bb1875f4e627
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230090
+X-GitHub-Login: kephas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #229524
-See also https://github.com/evcxr/evcxr/issues/294
+### Describe the bug
+Despite `webpack` and `webpack-cli` being available, the `webpack` command won't run, saying `webpack-cli` needs to be installed. (and installation fails)
 
-While it's unfortunate that unused variable warnings aren't detected
-properly, the core functionality of the package is still fine, so let's
-skip the test for now and wait until upstream figures out a solution.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p nodePackages.npm nodePackages.webpack --command webpack`
+2. answer "yes" or "no
+
+Also fails the same way:
+`nix-shell -p nodePackages.npm nodePackages.webpack nodePackages.webpack-cli --command webpack`
+
+### Expected behavior
+`webpack` should run and do the build.
+
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.0-7-amd64, Debian GNU/Linux, 11 (bullseye), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.6.1`
+ - channels(pierre): `"nixgl, nixos, nixos-21.05-21.05, nixpkgs"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/home/pierre/.nix-defexpr/channels/nixpkgs`
+```
+
 ---
- pkgs/development/interpreters/evcxr/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/interpreters/evcxr/default.nix b/pkgs/development/interpreters/evcxr/default.nix
-index eab1f90e5f32..f4d07df624f3 100644
---- a/pkgs/development/interpreters/evcxr/default.nix
-+++ b/pkgs/development/interpreters/evcxr/default.nix
-@@ -20,6 +20,13 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = lib.optionals stdenv.isDarwin
-     [ libiconv CoreServices Security ];
- 
-+  # test broken with rust 1.69:
-+  # * https://github.com/evcxr/evcxr/issues/294
-+  # * https://github.com/NixOS/nixpkgs/issues/229524
-+  checkFlags = [
-+    "--skip=check_for_errors"
-+  ];
-+
-   postInstall = let
-     wrap = exe: ''
-       wrapProgram $out/bin/${exe} \
+GitHub: https://github.com/NixOS/nixpkgs/issues/230090
