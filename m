@@ -1,40 +1,56 @@
-From: "elliottslaughter" <elliottslaughter@users.noreply.github.com>
+From: "Elliott Slaughter" <elliottslaughter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terra: 1.0.6 -> 1.1.0
-Date: Fri, 05 May 2023 21:16:53 +0000
-Message-ID: <230200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terra: 1.0.6 -> 1.1.0
+Date: Fri, 05 May 2023 21:16:54 +0000
+Message-ID: <230200.patch.525656f7a25d@nixpkgs.nixlore.dev>
+In-Reply-To: <230200@nixpkgs.nixlore.dev>
+References: <230200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230200/commits/525656f7a25d63c8f219606c7c4cf1ed3f4cf032
 X-GitHub-Login: elliottslaughter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
- * 1.1.0: https://github.com/terralang/terra/releases/tag/release-1.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230200
-base-commit: 63259fa75c032a21d400590ee928668965c385c4
+ pkgs/development/compilers/terra/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
+index 815f28238643..d53441a583c3 100644
+--- a/pkgs/development/compilers/terra/default.nix
++++ b/pkgs/development/compilers/terra/default.nix
+@@ -32,13 +32,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "terra";
+-  version = "1.0.6";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "terralang";
+     repo = "terra";
+     rev = "release-${version}";
+-    sha256 = "1bs76ibzb469rlqs7slw8pm65csjq1nf0lqh6i9kcvbzavmdfds7";
++    sha256 = "0v9vpxcp9ybwnfljskqn41vjq7c0srdfv7qs890a6480pnk4kavd";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -50,6 +50,7 @@ in stdenv.mkDerivation rec {
+     "-DHAS_TERRA_VERSION=0"
+     "-DTERRA_VERSION=${version}"
+     "-DTERRA_LUA=luajit"
++    "-DTERRA_SKIP_LUA_DOWNLOAD=ON"
+     "-DCLANG_RESOURCE_DIR=${llvmMerged}/lib/clang/${clangVersion}"
+   ] ++ lib.optional enableCUDA "-DTERRA_ENABLE_CUDA=ON";
+ 
+@@ -60,9 +61,6 @@ in stdenv.mkDerivation rec {
+   patches = [ ./nix-cflags.patch ];
+ 
+   postPatch = ''
+-    sed -i '/file(DOWNLOAD "''${LUAJIT_URL}" "''${LUAJIT_TAR}")/d' \
+-      cmake/Modules/GetLuaJIT.cmake
+-
+     substituteInPlace src/terralib.lua \
+       --subst-var-by NIX_LIBC_INCLUDE ${lib.getDev stdenv.cc.libc}/include
+   '';
