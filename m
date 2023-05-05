@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xemu: 0.7.87 -> 0.7.88
-Date: Fri, 05 May 2023 21:22:13 +0000
-Message-ID: <230123.merged.1683321733@nixpkgs.nixlore.dev>
-In-Reply-To: <230123@nixpkgs.nixlore.dev>
-References: <230123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pylitterbot: remove postPatch section
+Date: Fri, 05 May 2023 21:22:36 +0000
+Message-ID: <230193.c1536795096@nixpkgs.nixlore.dev>
+In-Reply-To: <230193@nixpkgs.nixlore.dev>
+References: <230193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230123
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230193#issuecomment-1536795096
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27e1e535aef170194f29a4907b25acb057d3c33e.
+Result of `nixpkgs-review pr 230193` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.litterrobot
+- python310Packages.pylitterbot
+- python310Packages.pylitterbot.dist
+- python311Packages.pylitterbot
+- python311Packages.pylitterbot.dist
