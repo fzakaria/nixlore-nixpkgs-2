@@ -1,32 +1,36 @@
-From: "Jack Leightcap" <jack@leightcap.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] verilog-12.0: installCheckPhase on supported arch
-Date: Fri, 05 May 2023 20:38:06 +0000
-Message-ID: <230187.patch.15d60dcb89ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python310Packages.pytest-sugar: 0.9.6 -> 0.9.7
+Date: Fri, 05 May 2023 20:38:07 +0000
+Message-ID: <230187.patch.150b04ba3efb@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/15d60dcb89ed77083a6af34e98406b6a520b10bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/150b04ba3efbe263dec5354bfb52e65574ea50d6
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Jack Leightcap <jack@leightcap.com>
 ---
- pkgs/applications/science/electronics/verilog/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/pytest-sugar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/verilog/default.nix b/pkgs/applications/science/electronics/verilog/default.nix
-index bf55ec982ca5..0a93759947d7 100644
---- a/pkgs/applications/science/electronics/verilog/default.nix
-+++ b/pkgs/applications/science/electronics/verilog/default.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-   # (see https://github.com/steveicarus/iverilog/issues/917)
-   # so disable the full suite for now.
-   doCheck = true;
--  doInstallCheck = false;
-+  doInstallCheck = !stdenv.isAarch64;
+diff --git a/pkgs/development/python-modules/pytest-sugar/default.nix b/pkgs/development/python-modules/pytest-sugar/default.nix
+index 16f2acda862b..785442fc14ad 100644
+--- a/pkgs/development/python-modules/pytest-sugar/default.nix
++++ b/pkgs/development/python-modules/pytest-sugar/default.nix
+@@ -9,11 +9,11 @@
  
-   nativeInstallCheckInputs = [
-     perl
+ buildPythonPackage rec {
+   pname = "pytest-sugar";
+-  version = "0.9.6";
++  version = "0.9.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-xHk0lfPDLhFPD1QWKQlGwxbrlq1aNoTc2t2pJn5Zsrg=";
++    hash = "sha256-8edMGr+lX3JBz3CIAytuN4Vm8WuTjz8IkF4s9ElO3UY=";
+   };
+ 
+   buildInputs = [ pytest ];
