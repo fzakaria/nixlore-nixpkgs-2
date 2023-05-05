@@ -1,29 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvi: init at 7.3.22
-Date: Fri, 05 May 2023 11:41:01 +0000
-Message-ID: <230014.rc1185993710@nixpkgs.nixlore.dev>
-In-Reply-To: <230014.patch.64ec522697d4@nixpkgs.nixlore.dev>
-References: <230014@nixpkgs.nixlore.dev> <230014.patch.64ec522697d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.kmonad-vim: init at unstable-2022-03-20
+Date: Fri, 05 May 2023 12:13:38 +0000
+Message-ID: <230022.c1536169893@nixpkgs.nixlore.dev>
+In-Reply-To: <230022@nixpkgs.nixlore.dev>
+References: <230022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230014#discussion_r1185993710
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230022#issuecomment-1536169893
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/openvi/default.nix b/pkgs/applications/editors/openvi/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    })
-> +  ];
-> +
-> +  buildInputs = [ ncurses ];
-> +
-> +  makeFlags = [
-> +    "PREFIX=$(out)"
-> +    # command -p will yield command not found erorr
-
-```suggestion
-    # command -p will yield command not found error
-```
+ty. Note that nixpkgs-review can submit the result directly in this thread once it completed with `nixpkgs-review post-results` or something like that
