@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "veselyn" <veselyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: fix cross
-Date: Fri, 05 May 2023 06:11:23 +0000
-Message-ID: <225121.merged.1683267083@nixpkgs.nixlore.dev>
-In-Reply-To: <225121@nixpkgs.nixlore.dev>
-References: <225121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabai: 5.0.2 -> 5.0.3
+Date: Fri, 05 May 2023 09:27:16 +0000
+Message-ID: <225475.c1535982641@nixpkgs.nixlore.dev>
+In-Reply-To: <225475@nixpkgs.nixlore.dev>
+References: <225475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225121
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225475#issuecomment-1535982641
+X-GitHub-Login: veselyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 661117e16fef233387866691c749f2427d349c1f.
+5.0.4 is [here](https://github.com/NixOS/nixpkgs/pull/229949)
