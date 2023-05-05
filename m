@@ -1,43 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] boxxy: 0.7.0 -> 0.7.1
-Date: Fri, 05 May 2023 20:38:29 +0000
-Message-ID: <230187.patch.114a4539e610@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] tile38: 1.30.2 -> 1.31.0
+Date: Fri, 05 May 2023 20:38:30 +0000
+Message-ID: <230187.patch.92e5a238e7c5@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/114a4539e610bb8477897b943cb12e1bc0949af1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/92e5a238e7c5583e99c3aa148b46a66c0efaa345
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/queer/boxxy/compare/v0.7.0...v0.7.1
 ---
- pkgs/tools/misc/boxxy/default.nix | 6 +++---
+ pkgs/servers/geospatial/tile38/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/boxxy/default.nix b/pkgs/tools/misc/boxxy/default.nix
-index d9a694f27c5a..80d71ed3035d 100644
---- a/pkgs/tools/misc/boxxy/default.nix
-+++ b/pkgs/tools/misc/boxxy/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/servers/geospatial/tile38/default.nix b/pkgs/servers/geospatial/tile38/default.nix
+index 8087d767b661..1fcb5f81b98c 100644
+--- a/pkgs/servers/geospatial/tile38/default.nix
++++ b/pkgs/servers/geospatial/tile38/default.nix
+@@ -2,16 +2,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "boxxy";
--  version = "0.7.0";
-+  version = "0.7.1";
+ buildGoModule rec {
+   pname = "tile38";
+-  version = "1.30.2";
++  version = "1.31.0";
  
    src = fetchFromGitHub {
-     owner = "queer";
-     repo = "boxxy";
-     rev = "v${version}";
--    hash = "sha256-QbXR79jmTlrqFlg5ZpXJXO/YljcCrwGrucRwASA5aK0=";
-+    hash = "sha256-cXEoY9+no+WSp/VbbKl6q/mV5+B5d54kuIRfTtQUFc4=";
+     owner = "tidwall";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-M/qH/EVe1T16XyRiUy8sfXvgxmZE+pK3zFTagFoOLN4=";
++    sha256 = "sha256-aGt5iBVT5MTbnuoZ4zd5r6sIwmNKPo1J7UjDAefKfPo=";
    };
  
--  cargoHash = "sha256-Mc6UjO3/XGIz25tHQFjRT/xf3KMfr/miiZDIR9lHnGY=";
-+  cargoHash = "sha256-PiX10Q3tYkVcbj3SX5MkaN1xQ/H7SCNpqTIgG+nJ6uo=";
+-  vendorSha256 = "sha256-KOoSIVCbWlLenFP4SFBXPbZW9KUSL9KTcLXED72tABo=";
++  vendorHash = "sha256-9KK1IRwERcJtVnK4y5l3Nr87I3hg7E8nJuJjRiCMCZk=";
  
-   nativeBuildInputs = [
-     pkg-config
+   subPackages = [ "cmd/tile38-cli" "cmd/tile38-server" ];
+ 
