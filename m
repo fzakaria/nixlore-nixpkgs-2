@@ -1,38 +1,66 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "Elian Doran" <contact@eliandoran.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hexfiend: init at 2.16.0
-Date: Fri, 05 May 2023 18:47:19 +0000
-Message-ID: <230168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hexfiend: init at 2.16.0
+Date: Fri, 05 May 2023 18:47:20 +0000
+Message-ID: <230168.patch.6e3e0b14d7e4@nixpkgs.nixlore.dev>
+In-Reply-To: <230168@nixpkgs.nixlore.dev>
+References: <230168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230168/commits/6e3e0b14d7e4c6eba75bc72967ab098473eed9db
 X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230168
-base-commit: 7939b3db2244b5e5bd00119784d3e34fdeb4af59
+ pkgs/os-specific/darwin/hexfiend/default.nix | 27 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/hexfiend/default.nix
+
+diff --git a/pkgs/os-specific/darwin/hexfiend/default.nix b/pkgs/os-specific/darwin/hexfiend/default.nix
+new file mode 100644
+index 000000000000..c35de6666fbe
+--- /dev/null
++++ b/pkgs/os-specific/darwin/hexfiend/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, lib, fetchurl, undmg }:
++
++stdenv.mkDerivation rec {
++  pname = "hexfiend";
++  version = "2.16.0";
++
++  src = fetchurl {
++    url = "https://github.com/HexFiend/HexFiend/releases/download/v${version}/Hex_Fiend_${lib.versions.majorMinor version}.dmg";
++    sha256 = "sha256-jO57bW5TyuQ0mjKKsSwDoGLp2TZ1d+m159flVGaVrLc=";
++  };
++
++  sourceRoot = "Hex Fiend.app";
++  nativeBuildInputs = [ undmg ];
++  installPhase = ''
++    mkdir -p "$out/Applications/Hex Fiend.app"
++    cp -R . "$out/Applications/Hex Fiend.app"
++  '';
++
++  meta = with lib; {
++    description = "Open-source macOS hex editor";
++    homepage = "http://hexfiend.com/";
++    changelog = "https://hexfiend.github.io/HexFiend/ReleaseNotes.html";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ eliandoran ];
++    platforms = [ "x86_64-darwin" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6bbdb9270d92..2951608e62fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3718,6 +3718,8 @@ with pkgs;
+ 
+   grandperspective = callPackage ../os-specific/darwin/grandperspective { };
+ 
++  hexfiend = callPackage ../os-specific/darwin/hexfiend { };
++
+   grb = callPackage ../applications/misc/grb { };
+ 
+   kerf   = kerf_1; /* kerf2 is WIP */
