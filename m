@@ -1,26 +1,17 @@
 From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Ocamlformat 0 25 1
-Date: Fri, 05 May 2023 08:21:19 +0000
-Message-ID: <227229.c1535904968@nixpkgs.nixlore.dev>
+Date: Fri, 05 May 2023 08:26:29 +0000
+Message-ID: <227229.r1414369348@nixpkgs.nixlore.dev>
 In-Reply-To: <227229@nixpkgs.nixlore.dev>
 References: <227229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227229#issuecomment-1535904968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227229#pullrequestreview-1414369348
 X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227229` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
-
-- ocamlformat (ocamlformat_0_25_1)
-- ocamlformat_0_19_0
-- ocamlformat_0_20_0
-- ocamlformat_0_20_1
-- ocamlformat_0_21_0
-- ocamlformat_0_22_4
-- ocamlformat_0_23_0
-- ocamlformat_0_24_1
+Reviewed-by: Alizter <Alizter@users.noreply.github.com>
