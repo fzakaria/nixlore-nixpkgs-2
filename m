@@ -1,17 +1,19 @@
-From: "Luz" <Luz@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qucs-s: 0.0.22 -> 1.0.2
-Date: Fri, 05 May 2023 18:15:59 +0000
-Message-ID: <223378.r1415244978@nixpkgs.nixlore.dev>
-In-Reply-To: <223378@nixpkgs.nixlore.dev>
-References: <223378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.toPlist: Add support for path values
+Date: Fri, 05 May 2023 19:10:32 +0000
+Message-ID: <223407.r1415321171@nixpkgs.nixlore.dev>
+In-Reply-To: <223407@nixpkgs.nixlore.dev>
+References: <223407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223378#pullrequestreview-1415244978
-X-GitHub-Login: Luz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223407#pullrequestreview-1415321171
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Luz <Luz@users.noreply.github.com>
+LGTM
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>
