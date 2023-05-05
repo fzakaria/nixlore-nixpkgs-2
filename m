@@ -1,36 +1,51 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tezos-rust-libs: fix build on darwin
-Date: Fri, 05 May 2023 11:32:18 +0000
-Message-ID: <230098.patch.0d130c22b6d9@nixpkgs.nixlore.dev>
-In-Reply-To: <230098@nixpkgs.nixlore.dev>
-References: <230098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidcheck: unstable-2020-12-19 -> unstable-2023-04-16
+Date: Fri, 05 May 2023 11:36:09 +0000
+Message-ID: <230077.c1536130347@nixpkgs.nixlore.dev>
+In-Reply-To: <230077@nixpkgs.nixlore.dev>
+References: <230077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230098/commits/0d130c22b6d9923112b7f2af33b791a8decfa204
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230077#issuecomment-1536130347
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tezos-rust-libs/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 230077` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/tezos-rust-libs/default.nix b/pkgs/development/libraries/tezos-rust-libs/default.nix
-index 72163acba83e..e59e5858eaac 100644
---- a/pkgs/development/libraries/tezos-rust-libs/default.nix
-+++ b/pkgs/development/libraries/tezos-rust-libs/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitLab, stdenv, llvmPackages_12, cargo }:
-+{ lib, fetchFromGitLab, stdenv, llvmPackages_12, cargo, libiconv }:
- 
- stdenv.mkDerivation rec {
-   version = "1.5";
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ llvmPackages_12.llvm cargo ];
-   propagatedBuildDeps = [ llvmPackages_12.libllvm ];
-+  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
- 
-   buildPhase = ''
-     runHook preBuild
+  33 packages built:
+
+- cachix
+- colmena
+- haskellPackages.cachix_1_3_3
+- haskellPackages.cachix_1_3_3.doc
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-agent.data
+- haskellPackages.hercules-ci-agent.doc
+- haskellPackages.hercules-ci-cli
+- haskellPackages.hercules-ci-cli.doc
+- haskellPackages.hercules-ci-cnix-expr
+- haskellPackages.hercules-ci-cnix-expr.data
+- haskellPackages.hercules-ci-cnix-expr.doc
+- haskellPackages.hercules-ci-cnix-store
+- haskellPackages.hercules-ci-cnix-store.doc
+- hci
+- hercules-ci-agent
+- hercules-ci-agent.data
+- nix-eval-jobs
+- nix-init
+- nixVersions.nix_2_14
+- nixVersions.nix_2_14.debug
+- nixVersions.nix_2_14.dev
+- nixVersions.nix_2_14.doc
+- nixVersions.nix_2_14.man
+- nixVersions.nix_2_15 (nixVersions.unstable)
+- nixVersions.nix_2_15.debug (nixVersions.unstable.debug)
+- nixVersions.nix_2_15.dev (nixVersions.unstable.dev)
+- nixVersions.nix_2_15.doc (nixVersions.unstable.doc)
+- nixVersions.nix_2_15.man (nixVersions.unstable.man)
+- nurl
+- rapidcheck
+- tests.haskell.cabalSdist.hercules-ci-cnix-store
+- tests.haskell.cabalSdist.hercules-ci-cnix-store.doc
