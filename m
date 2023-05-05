@@ -1,27 +1,19 @@
-From: "AngryAnt" <AngryAnt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxmove: init at 1.2
-Date: Fri, 05 May 2023 10:12:21 +0000
-Message-ID: <229453.rc1185922685@nixpkgs.nixlore.dev>
-In-Reply-To: <229453.rc1185077930@nixpkgs.nixlore.dev>
-References: <229453@nixpkgs.nixlore.dev> <229453.rc1185077930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/98] staging-next 2023-05-02
+Date: Fri, 05 May 2023 10:30:55 +0000
+Message-ID: <229429.c1536054767@nixpkgs.nixlore.dev>
+In-Reply-To: <229429@nixpkgs.nixlore.dev>
+References: <229429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229453#discussion_r1185922685
-X-GitHub-Login: AngryAnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229429#issuecomment-1536054767
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/proxmove/default.nix b/pkgs/tools/admin/proxmove/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  installCheckPhase = ''
-> +    $out/bin/${pname} --version
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "The Proxmox VM migrator: migrates VMs between different Proxmox VE clusters";
-> +    homepage = "https://github.com/ossobv/proxmove";
-> +    license = licenses.gpl3;
+Perhaps `notmuch` maintainers could look into its build regression?  @flokli @puckipedia
 
-Nice catch! I was unaware of the Plus variant there :)
+EDIT: logs differ by platform, apparently:
+- x86_64-linux https://hydra.nixos.org/log/67n5cpzsij65gqf8sv6yfz1q023mv7sb-notmuch-0.37.drv
+- aarch64-linux https://hydra.nixos.org/log/6qa6a5i49xvzddyppx4nsw4wxyv5x5bg-notmuch-0.37.drv
