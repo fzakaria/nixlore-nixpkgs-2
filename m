@@ -1,40 +1,40 @@
-From: "rogarb" <rogarb@users.noreply.github.com>
+From: "rogarb" <69053978+rogarb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.11] toot: 0.34.1 -> 0.36.0 (#227688)
-Date: Fri, 05 May 2023 19:46:20 +0000
-Message-ID: <230178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] toot: 0.34.1 -> 0.36.0 (#227688)
+Date: Fri, 05 May 2023 19:46:21 +0000
+Message-ID: <230178.patch.9fdf1d44c7d9@nixpkgs.nixlore.dev>
+In-Reply-To: <230178@nixpkgs.nixlore.dev>
+References: <230178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230178/commits/9fdf1d44c7d9b3a5918439b29a3449aba26ad68c
 X-GitHub-Login: rogarb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 4a5817c44a62c415ce3ec24ff832d12108805012)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230178
-base-commit: 3cae095ff52fe4fa67879d307a75713451a4e195
+ pkgs/applications/misc/toot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/toot/default.nix b/pkgs/applications/misc/toot/default.nix
+index 933464b62631..171e7dd56c46 100644
+--- a/pkgs/applications/misc/toot/default.nix
++++ b/pkgs/applications/misc/toot/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "toot";
+-  version = "0.28.0";
++  version = "0.36.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "ihabunek";
+     repo   = "toot";
+-    rev    = version;
+-    sha256 = "076r6l89gxjwxjpiklidcs8yajn5c2bnqjvbj4wc559iqdqj88lz";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-gEQA9PASSKAMqulOaK8ynBXX7BdptY1uwdS1tOf3/Jc=";
+   };
+ 
+   checkInputs = with python3Packages; [ pytest ];
