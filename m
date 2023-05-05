@@ -1,16 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-ui: 0.17.0 -> 0.19.0
-Date: Fri, 05 May 2023 08:14:38 +0000
-Message-ID: <230037.c1535897810@nixpkgs.nixlore.dev>
-In-Reply-To: <230037@nixpkgs.nixlore.dev>
-References: <230037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvncserver: make systemd support optional
+Date: Fri, 05 May 2023 08:19:47 +0000
+Message-ID: <230053.rc1185821237@nixpkgs.nixlore.dev>
+In-Reply-To: <230053.patch.7e0b4143ee9e@nixpkgs.nixlore.dev>
+References: <230053@nixpkgs.nixlore.dev> <230053.patch.7e0b4143ee9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230037#issuecomment-1535897810
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230053#discussion_r1185821237
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #230060
+> diff --git a/pkgs/development/libraries/libvncserver/default.nix b/pkgs/development/libraries/libvncserver/default.nix
+> @@ -29,12 +30,16 @@ stdenv.mkDerivation rec {
+>      cmake
+>    ];
+>  
+> +  cmakeFlags = [
+> +    "-DWITH_SYSTEMD=${if withSystemd then "ON" else "OFF"}"
+> +  ];
+> +
+
+It should probably be moved under `propagatedBuildInputs`. Otherwise, LGTM.
