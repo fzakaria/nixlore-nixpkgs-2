@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] civo: 1.0.50 -> 1.0.53
-Date: Fri, 05 May 2023 16:53:41 +0000
-Message-ID: <230145.patch.20276c15c9ae@nixpkgs.nixlore.dev>
-In-Reply-To: <230145@nixpkgs.nixlore.dev>
-References: <230145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utm: 4.1.6 -> 4.2.5
+Date: Fri, 05 May 2023 16:54:06 +0000
+Message-ID: <230132.rc1186310651@nixpkgs.nixlore.dev>
+In-Reply-To: <230132.rc1186252084@nixpkgs.nixlore.dev>
+References: <230132@nixpkgs.nixlore.dev> <230132.rc1186252084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230145/commits/20276c15c9ae82a378be1014df93c652fef3f862
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230132#discussion_r1186310651
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/civo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/darwin/utm/default.nix b/pkgs/os-specific/darwin/utm/default.nix
+> @@ -33,6 +34,11 @@ stdenvNoCC.mkDerivation rec {
+>      runHook postInstall
+>    '';
+>  
+> +  passthru.updateScript = gitUpdater {
+> +    url = "https://github.com/utmapp/UTM.git";
+> +    rev-prefix = "v";
+> +  };
+> +
 
-diff --git a/pkgs/applications/networking/cluster/civo/default.nix b/pkgs/applications/networking/cluster/civo/default.nix
-index 72108c3e44c3..e533c8bafe1a 100644
---- a/pkgs/applications/networking/cluster/civo/default.nix
-+++ b/pkgs/applications/networking/cluster/civo/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "civo";
--  version = "1.0.50";
-+  version = "1.0.53";
- 
-   src = fetchFromGitHub {
-     owner  = "civo";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "sha256-w1Ozj9zmeGzuokX0LgHab5TI0WcdtY29n7w4LfOWthI=";
-+    sha256 = "sha256-UE83fnP2cJuRWwyAkZhaF9N64q2Cw4oR/TTnvPbDSxc=";
-   };
- 
--  vendorHash = "sha256-7I4V4DVdHSvr/1ic/YT+Vttreg0tFasRNT/aFe4/0OY=";
-+  vendorHash = "sha256-c6Bx/+zyhvV9B1nZ7dJdIsNRSoWeHc2eE81V7Mbkwds=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+The [GitHub REST API](https://docs.github.com/en/rest/releases/releases?apiVersion=2022-11-28) seems to have this information:
+
+```console
+❯ curl -q -L -H "Accept: application/vnd.github+json" https://api.github.com/repos/utmapp/UTM/releases | jq '.[] | select(.prerelease == false) | .tag_name'
+"v4.2.5"
+"v4.2.4"
+"v4.1.6"
+"v4.1.5"
+"v4.0.9"
+"v4.0.8"
+"v3.2.4"
+"v3.2.3"
+"v3.1.5"
+"v3.1.4"
+```
+
+---
+
+For most recent:
+```bash
+curl -q -L -H "Accept: application/vnd.github+json" https://api.github.com/repos/utmapp/UTM/releases | jq '[.[] | select(.prerelease == false) | .tag_name ][0]' -r
+```
+yields: `v4.2.5`
