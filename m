@@ -1,34 +1,53 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/25] pyqtwebengine: use multiple cores, dont discard errors
-Date: Fri, 05 May 2023 19:10:36 +0000
-Message-ID: <230171.patch.30e639668774@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/25] pyqtwebengine: fix cross
+Date: Fri, 05 May 2023 19:10:37 +0000
+Message-ID: <230171.patch.2df05d9437c1@nixpkgs.nixlore.dev>
 In-Reply-To: <230171@nixpkgs.nixlore.dev>
 References: <230171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230171/commits/30e63966877474e8770cdebab97f11d4584dd13b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230171/commits/2df05d9437c1444263d6a516cecf865bac922c8f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit causes pyqtwebengine to build using -j$NIX_BUILD_CORES,
-and also adds the verbose flag which really means "don't send build
-errors to /dev/null".
+This commit:
+
+- adds qtwebchannel to deps
+- takes sip from buildPackages
 ---
- pkgs/development/python-modules/pyqtwebengine/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/pyqtwebengine/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyqtwebengine/default.nix b/pkgs/development/python-modules/pyqtwebengine/default.nix
-index c11dcad4d7d3..cc8f715dbbc6 100644
+index cc8f715dbbc6..81ab5fd2cba9 100644
 --- a/pkgs/development/python-modules/pyqtwebengine/default.nix
 +++ b/pkgs/development/python-modules/pyqtwebengine/default.nix
-@@ -21,7 +21,7 @@ in buildPythonPackage rec {
+@@ -1,7 +1,8 @@
+ { lib, stdenv, pythonPackages, pkg-config
+-, qmake, qtbase, qtsvg, qtwebengine
++, qmake, qtbase, qtsvg, qtwebengine, qtwebchannel
+ , wrapQtAppsHook
+ , darwin
++, buildPackages
+ }:
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace "[tool.sip.project]" "[tool.sip.project]''\nsip-include-dirs = [\"${pyqt5}/${python.sitePackages}/PyQt5/bindings\"]"
-+      --replace "[tool.sip.project]" "[tool.sip.builder]''\njobs = $NIX_BUILD_CORES''\n[tool.sip.project]''\nverbose = true''\nsip-include-dirs = [\"${pyqt5}/${python.sitePackages}/PyQt5/bindings\"]"
-   '';
+ let
+@@ -29,7 +30,7 @@ in buildPythonPackage rec {
+   nativeBuildInputs = [
+     pkg-config
+     qmake
+-    sip
++    buildPackages.python3Packages.sip
+     qtbase
+     qtsvg
+     qtwebengine
+@@ -44,6 +45,7 @@ in buildPythonPackage rec {
+     qtbase
+     qtsvg
+     qtwebengine
++    qtwebchannel
+   ];
  
-   outputs = [ "out" "dev" ];
+   propagatedBuildInputs = [ pyqt5 ];
