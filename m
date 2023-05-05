@@ -1,17 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.vivisect: 1.1.0 -> 1.1.1, python311Packages.viv-utils: 0.7.7 -> 0.7.9
-Date: Fri, 05 May 2023 21:14:35 +0000
-Message-ID: <229997.c1536788529@nixpkgs.nixlore.dev>
-In-Reply-To: <229997@nixpkgs.nixlore.dev>
-References: <229997@nixpkgs.nixlore.dev>
+Subject: Re: zstd is pulling gcc as a runtime dependency causing curl package to be bigger than needed
+Date: Fri, 05 May 2023 21:16:34 +0000
+Message-ID: <229921.c1536790271@nixpkgs.nixlore.dev>
+In-Reply-To: <229921@nixpkgs.nixlore.dev>
+References: <229921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229997#issuecomment-1536788529
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229921#issuecomment-1536790271
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.django-cacheops
+the default outputsToInstall is bin and man
 
-Expects `funcy` < 2.0
+you have to do `curl.all` with the old cli or `curl^*` with the new cli
