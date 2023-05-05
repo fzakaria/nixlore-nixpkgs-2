@@ -1,38 +1,90 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-22.11] discord-development: init at {0.0.216,0.0.8778}
-Date: Fri, 05 May 2023 18:22:15 +0000
-Message-ID: <230163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] discord-development: init at {0.0.216,0.0.8778}
+Date: Fri, 05 May 2023 18:22:16 +0000
+Message-ID: <230163.patch.fd5e71c41cf3@nixpkgs.nixlore.dev>
+In-Reply-To: <230163@nixpkgs.nixlore.dev>
+References: <230163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230163/commits/fd5e71c41cf3ba6a77617b3250d4aaf214737f31
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #226632
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 5333d97bdc62f120dc259bd6bca605af41ee5ff5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230163
-base-commit: daab289d52f277ba2c01edb5627973617fc02b59
+ .../instant-messengers/discord/default.nix        | 15 +++++++++++++++
+ pkgs/top-level/all-packages.nix                   |  8 +++++++-
+ 2 files changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 441b15e519f7..8790441b8bf0 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -4,10 +4,12 @@ let
+     stable = "0.0.26";
+     ptb = "0.0.42";
+     canary = "0.0.151";
++    development = "0.0.216";
+   } else {
+     stable = "0.0.273";
+     ptb = "0.0.59";
+     canary = "0.0.283";
++    development = "0.0.8778";
+   };
+   version = versions.${branch};
+   srcs = rec {
+@@ -24,6 +26,10 @@ let
+         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+         sha256 = "sha256-ZN+lEGtSajgYsyMoGRmyTZCpUGVmb9LKgVv89NA4m7U=";
+       };
++      development = fetchurl {
++        url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
++        sha256 = "sha256-lQnIQC7Wek7OYDzZvLIJfb8I4oATD8pSB+mjQMPyqYQ=";
++      };
+     };
+     x86_64-darwin = {
+       stable = fetchurl {
+@@ -38,6 +44,10 @@ let
+         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
+         sha256 = "0mqpk1szp46mih95x42ld32rrspc6jx1j7qdaxf01whzb3d4pi9l";
+       };
++      development = fetchurl {
++        url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
++        sha256 = "sha256-K4rlShYhmsjT2QHjb6+IbCXJFK+9REIx/gW68bcVSVc=";
++      };
+     };
+     aarch64-darwin = x86_64-darwin;
+   };
+@@ -83,6 +93,11 @@ let
+           binaryName = if stdenv.isLinux then "DiscordCanary" else desktopName;
+           desktopName = "Discord Canary";
+         };
++        development = rec {
++          pname = "discord-development";
++          binaryName = if stdenv.isLinux then "DiscordDevelopment" else desktopName;
++          desktopName = "Discord Development";
++        };
+       }
+   );
+ in
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce162afe707f..d26c82d443c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37813,7 +37813,13 @@ with pkgs;
+     branch = "canary";
+   };
+ 
+-  golden-cheetah = libsForQt5.callPackage ../applications/misc/golden-cheetah {};
++  discord-development = import ../applications/networking/instant-messengers/discord {
++    inherit lib stdenv;
++    inherit (pkgs) callPackage fetchurl;
++    branch = "development";
++  };
++
++  golden-cheetah = libsForQt5.callPackage ../applications/misc/golden-cheetah { };
+ 
+   linkchecker = callPackage ../tools/networking/linkchecker { };
+ 
