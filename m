@@ -1,22 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] WIP: python3Packages.scipy: allow overriding BLAS
-Date: Fri, 05 May 2023 16:04:22 +0000
-Message-ID: <230131.rc1186265420@nixpkgs.nixlore.dev>
-In-Reply-To: <230131.patch.0f3bc1c0666e@nixpkgs.nixlore.dev>
-References: <230131@nixpkgs.nixlore.dev> <230131.patch.0f3bc1c0666e@nixpkgs.nixlore.dev>
+Date: Fri, 05 May 2023 16:04:54 +0000
+Message-ID: <230131.rc1186265896@nixpkgs.nixlore.dev>
+In-Reply-To: <230131.patch.28355c2c6fed@nixpkgs.nixlore.dev>
+References: <230131@nixpkgs.nixlore.dev> <230131.patch.28355c2c6fed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230131#discussion_r1186265420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230131#discussion_r1186265896
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -182,6 +183,8 @@ let
->        unzip
->      ] ++ lib.optionals (format == "setuptools") [
->        setuptoolsBuildHook
-> +    ] ++ lib.optionals (format == "build") [
+> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+> @@ -19,10 +21,15 @@
+> [...]
+>  buildPythonPackage rec {
+>    pname = "scipy";
+>    version = "1.10.1";
+> -  format = "pyproject";
+> +
+> +  # Required to pass -Dblas options
+> +  # https://github.com/scipy/scipy/issues/17244
+> +  format = "build";
 
-We should not be doing this. Format needs to disappear and was only introduced before PEP 517/518 was there.
+keep it as normal, and instead add your hook in `nativeBuildInputs` and disable the other hook that does the building with an env var.
