@@ -1,38 +1,53 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipboard-jh: fix build on darwin
-Date: Fri, 05 May 2023 13:50:11 +0000
-Message-ID: <230119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipboard-jh: fix build on darwin
+Date: Fri, 05 May 2023 13:50:12 +0000
+Message-ID: <230119.patch.c03f37e3b3f8@nixpkgs.nixlore.dev>
+In-Reply-To: <230119@nixpkgs.nixlore.dev>
+References: <230119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230119/commits/c03f37e3b3f867846ca54326b3e9600f7e72631d
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230119
-base-commit: b3220758e0a242b4aa890892172bc3fae9d1a20d
+ pkgs/tools/misc/clipboard-jh/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix          | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/clipboard-jh/default.nix b/pkgs/tools/misc/clipboard-jh/default.nix
+index c9d26cfa69f9..5ac81b2dc6a3 100644
+--- a/pkgs/tools/misc/clipboard-jh/default.nix
++++ b/pkgs/tools/misc/clipboard-jh/default.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+   ];
+ 
+-  buildInputs = [
++  buildInputs = lib.optionals stdenv.isLinux [
+     libffi
+     wayland-protocols
+     wayland
+@@ -50,6 +50,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/Slackadays/clipboard";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ dit7ya ];
++    platforms = platforms.all;
+     mainProgram = "cb";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c666f7182614..14482a260b44 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13942,7 +13942,7 @@ with pkgs;
+   clipnotify = callPackage ../tools/misc/clipnotify { };
+ 
+   clipboard-jh = callPackage ../tools/misc/clipboard-jh {
+-    stdenv = if stdenv.isDarwin then llvmPackages_15.stdenv else stdenv;
++    stdenv = if stdenv.isDarwin then llvmPackages_16.stdenv else stdenv;
+   };
+ 
+   clipbuzz = callPackage ../tools/misc/clipbuzz { };
