@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "selmison" <selmison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] icewm: 3.3.3 -> 3.3.4
-Date: Fri, 05 May 2023 20:38:24 +0000
-Message-ID: <230187.patch.35e74efa4721@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] terraform-providers.spotinst: 1.115.0 -> 1.116.0
+Date: Fri, 05 May 2023 20:38:25 +0000
+Message-ID: <230187.patch.5a9d18c30517@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/35e74efa47213a36b1bc91373ef1e1a734281550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/5a9d18c3051704af8dc10d83bbef4c4ab90ca8a5
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/icewm/default.nix | 4 ++--
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/icewm/default.nix b/pkgs/applications/window-managers/icewm/default.nix
-index 8e2e3c9d1250..ea7c46b1ac95 100644
---- a/pkgs/applications/window-managers/icewm/default.nix
-+++ b/pkgs/applications/window-managers/icewm/default.nix
-@@ -41,13 +41,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "icewm";
--  version = "3.3.3";
-+  version = "3.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "ice-wm";
-     repo = "icewm";
-     rev = finalAttrs.version;
--    hash = "sha256-VcUc1T3uTj8fhSZ+/XWRzgoenjqA/gguxuNsj+PYzB0=";
-+    hash = "sha256-Ygu10QF+cbjA0qy3k8/A9QX5xSthXcPy0wII3tXLH68=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 618b71fb401d..9e2f4a6be243 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -1044,11 +1044,11 @@
+     "vendorHash": "sha256-NO1r/EWLgH1Gogru+qPeZ4sW7FuDENxzNnpLSKstnE8="
+   },
+   "spotinst": {
+-    "hash": "sha256-KC7A7BgGF2erEZKW/hTiveZB0GaCAkzpmkbsF21Ihsg=",
++    "hash": "sha256-RrnDjmzQIOR/dZjiNMqL4fw4nayLZrsaD5mtg+3OWMU=",
+     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
+     "owner": "spotinst",
+     "repo": "terraform-provider-spotinst",
+-    "rev": "v1.115.0",
++    "rev": "v1.116.0",
+     "spdx": "MPL-2.0",
+     "vendorHash": "sha256-6ZxurzzOa/1TXOApQNLFUrY+Ryxc7n+JwZG76JuePGc="
+   },
