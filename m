@@ -1,15 +1,37 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] Merge pull request #227415 from Ma27/backport-nextcloud
-Date: Fri, 05 May 2023 21:50:35 +0000
-Message-ID: <230213.patch.44dc472df6d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] gscan2pdf: disable failing test
+Date: Fri, 05 May 2023 21:50:36 +0000
+Message-ID: <230213.patch.d44f62c854ad@nixpkgs.nixlore.dev>
 In-Reply-To: <230213@nixpkgs.nixlore.dev>
 References: <230213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/44dc472df6d169e10e0c5b0068063ba86dde45ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/d44f62c854ad18702cd8e8ec6b6f213817e799b5
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 44dc472df6d169e10e0c5b0068063ba86dde45ef is a merge and has no patch of its own.]
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+(cherry picked from commit 26ff9ddecaa2dd7419a438df4a46a27eb484d4be)
+---
+ pkgs/applications/graphics/gscan2pdf/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/graphics/gscan2pdf/default.nix b/pkgs/applications/graphics/gscan2pdf/default.nix
+index 9f07779d264a..f301fe3ea196 100644
+--- a/pkgs/applications/graphics/gscan2pdf/default.nix
++++ b/pkgs/applications/graphics/gscan2pdf/default.nix
+@@ -130,6 +130,12 @@ perlPackages.buildPerlPackage rec {
+     #   Non-zero wait status: 139
+     rm t/0601_Dialog_Scan.t
+ 
++    # Disable a test which failed due to convert returning an exit value of 1
++    # convert: negative or zero image size `/build/KL5kTVnNCi/YfgegFM53e.pnm' @ error/resize.c/ResizeImage/3743.
++    # *** unhandled exception in callback:
++    # ***   "convert" unexpectedly returned exit value 1 at t/357_unpaper_rtl.t line 63.
++    rm t/357_unpaper_rtl.t
++
+     xvfb-run -s '-screen 0 800x600x24' \
+       make test
+   '';
