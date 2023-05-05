@@ -1,43 +1,42 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evcxr: skip test broken by rust 1.69
-Date: Fri, 05 May 2023 10:48:18 +0000
-Message-ID: <230089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evcxr: skip test broken by rust 1.69
+Date: Fri, 05 May 2023 10:48:19 +0000
+Message-ID: <230089.patch.0d51ca3637a3@nixpkgs.nixlore.dev>
+In-Reply-To: <230089@nixpkgs.nixlore.dev>
+References: <230089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230089/commits/0d51ca3637a3e5e22ac2cbddfa30bb1875f4e627
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 Closes #229524
 See also https://github.com/evcxr/evcxr/issues/294
 
-While it's unfortunate that unused variable warnings aren't detected properly, the core functionality of the package is still fine, so let's skip the test for now and wait until upstream figures out a solution.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+While it's unfortunate that unused variable warnings aren't detected
+properly, the core functionality of the package is still fine, so let's
+skip the test for now and wait until upstream figures out a solution.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230089
-base-commit: 171d3dc2ee874a419def799c2a1e959644636715
+ pkgs/development/interpreters/evcxr/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/interpreters/evcxr/default.nix b/pkgs/development/interpreters/evcxr/default.nix
+index eab1f90e5f32..f4d07df624f3 100644
+--- a/pkgs/development/interpreters/evcxr/default.nix
++++ b/pkgs/development/interpreters/evcxr/default.nix
+@@ -20,6 +20,13 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = lib.optionals stdenv.isDarwin
+     [ libiconv CoreServices Security ];
+ 
++  # test broken with rust 1.69:
++  # * https://github.com/evcxr/evcxr/issues/294
++  # * https://github.com/NixOS/nixpkgs/issues/229524
++  checkFlags = [
++    "--skip=check_for_errors"
++  ];
++
+   postInstall = let
+     wrap = exe: ''
+       wrapProgram $out/bin/${exe} \
