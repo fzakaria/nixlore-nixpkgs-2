@@ -1,26 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkNugetSource: remove mono from build closure
-Date: Fri, 05 May 2023 18:10:53 +0000
-Message-ID: <229851.rc1186375969@nixpkgs.nixlore.dev>
-In-Reply-To: <229851.patch.d347b0400c3e@nixpkgs.nixlore.dev>
-References: <229851@nixpkgs.nixlore.dev> <229851.patch.d347b0400c3e@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fish completion generator aarch64 cross-compile
+Date: Fri, 05 May 2023 18:22:35 +0000
+Message-ID: <230000.c1536616193@nixpkgs.nixlore.dev>
+In-Reply-To: <230000@nixpkgs.nixlore.dev>
+References: <230000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229851#discussion_r1186375969
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230000#issuecomment-1536616193
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/make-nuget-source/default.nix b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-> @@ -10,21 +10,21 @@ let
->      inherit name;
->  
->      meta.description = description;
-> -    nativeBuildInputs = [ dotnetPackages.Nuget xml2 ];
-> +    nativeBuildInputs = [ python3.pythonForBuild ];
+in
+https://github.com/NixOS/nixpkgs/blob/73783c45e1f9517f12911754b19bdcb313db663b/nixos/modules/programs/fish.nix#L274
 
-```suggestion
-    nativeBuildInputs = [ python3 ];
-```
-isn't this already choosing the right one?
+the `${pkgs.python3.interpreter}` should be `${pkgs.python3.pythonForBuild.interpreter}`
