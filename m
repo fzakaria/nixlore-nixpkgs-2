@@ -1,42 +1,38 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_069/100]_localsend:_1.9.0_=E2=86=92_1.9.1?=
-Date: Fri, 05 May 2023 20:38:38 +0000
-Message-ID: <230187.patch.28f3ec33ed3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] audacity: 3.3.1 -> 3.3.2
+Date: Fri, 05 May 2023 20:38:39 +0000
+Message-ID: <230187.patch.649dcdc5d82f@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/28f3ec33ed3ac082e50d1d48f5682c8c23f7bc26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/649dcdc5d82fe40a9dd1b1543c9aceb3e0028506
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/localsend/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/audacity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/localsend/default.nix b/pkgs/applications/networking/localsend/default.nix
-index ac0de9cfd5db..4bbb54d65d2f 100644
---- a/pkgs/applications/networking/localsend/default.nix
-+++ b/pkgs/applications/networking/localsend/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+index a531269bc43c..1eb5171ede22 100644
+--- a/pkgs/applications/audio/audacity/default.nix
++++ b/pkgs/applications/audio/audacity/default.nix
+@@ -61,13 +61,13 @@
  
- let
-   pname = "localsend";
--  version = "1.9.0";
-+  version = "1.9.1";
+ stdenv.mkDerivation rec {
+   pname = "audacity";
+-  version = "3.3.1";
++  version = "3.3.2";
  
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://github.com/localsend/localsend/releases/download/v${version}/LocalSend-${version}.AppImage";
--      hash = "sha256-i5/haQHsw3BAOFGsHO41oiop1JgMISTr1Dw0tAeYupU=";
-+      hash = "sha256-YAhGkJwDno8GeOepyokHv068IhY8H+L88VrKP76VHjU=";
-     };
-     x86_64-darwin = fetchurl {
-       url = "https://github.com/localsend/localsend/releases/download/v${version}/LocalSend-${version}.dmg";
--      hash = "sha256-Ibojcg5To288c+v6IKMOjuLz970osiKJU7/K0VnIs8k=";
-+      hash = "sha256-GXyFSsTK3S8nhwixDgZTQEwRt3SOcsnbARzb/BhTk8w=";
-     };
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "Audacity-${version}";
+-    hash = "sha256-4L5ggu1izm9kichZBsJHAFq74q59xWGVYC11gy3K9go=";
++    hash = "sha256-/DjTmanPzkShNoMFNbnQzzwEzk/a2uUYvVW9dsvl5uY=";
    };
-   src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   postPatch = ''
