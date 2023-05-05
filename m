@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] tile38: 1.30.2 -> 1.31.0
-Date: Fri, 05 May 2023 20:38:30 +0000
-Message-ID: <230187.patch.92e5a238e7c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python311Packages.iminuit: 2.21.0 -> 2.21.3
+Date: Fri, 05 May 2023 20:38:31 +0000
+Message-ID: <230187.patch.48dbee7a50ff@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/92e5a238e7c5583e99c3aa148b46a66c0efaa345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/48dbee7a50ff3c4a74cf1b3a0ee281204fac42a6
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/geospatial/tile38/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/iminuit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/geospatial/tile38/default.nix b/pkgs/servers/geospatial/tile38/default.nix
-index 8087d767b661..1fcb5f81b98c 100644
---- a/pkgs/servers/geospatial/tile38/default.nix
-+++ b/pkgs/servers/geospatial/tile38/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/iminuit/default.nix b/pkgs/development/python-modules/iminuit/default.nix
+index f210e9f0ab27..c1d896f698e1 100644
+--- a/pkgs/development/python-modules/iminuit/default.nix
++++ b/pkgs/development/python-modules/iminuit/default.nix
+@@ -9,14 +9,14 @@
  
- buildGoModule rec {
-   pname = "tile38";
--  version = "1.30.2";
-+  version = "1.31.0";
+ buildPythonPackage rec {
+   pname = "iminuit";
+-  version = "2.21.0";
++  version = "2.21.3";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "tidwall";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-M/qH/EVe1T16XyRiUy8sfXvgxmZE+pK3zFTagFoOLN4=";
-+    sha256 = "sha256-aGt5iBVT5MTbnuoZ4zd5r6sIwmNKPo1J7UjDAefKfPo=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-ivRsweaIvkiBceTfAI457wN+tbntJ3t4HTynWf29vAI=";
++    hash = "sha256-+zE/DMJ+IhubIhvNd5s6Zo+0x3sPkKv9UzaDPsvawBY=";
    };
  
--  vendorSha256 = "sha256-KOoSIVCbWlLenFP4SFBXPbZW9KUSL9KTcLXED72tABo=";
-+  vendorHash = "sha256-9KK1IRwERcJtVnK4y5l3Nr87I3hg7E8nJuJjRiCMCZk=";
- 
-   subPackages = [ "cmd/tile38-cli" "cmd/tile38-server" ];
- 
+   nativeBuildInputs = [
