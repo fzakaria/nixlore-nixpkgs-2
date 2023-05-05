@@ -1,48 +1,67 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] libvncserver: make systemd support optional
-Date: Fri, 05 May 2023 20:38:10 +0000
-Message-ID: <230187.patch.88393e5a0a0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python311Packages.whitenoise: 6.2.0 -> 6.4.0
+Date: Fri, 05 May 2023 20:38:11 +0000
+Message-ID: <230187.patch.fb7cf44a3f65@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/88393e5a0a0a83037d66ffe167985fa5af1b0871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/fb7cf44a3f65576a449e3c2f444a248bbd82cbca
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/evansd/whitenoise/blob/6.4.0/docs/changelog.rst
 ---
- pkgs/development/libraries/libvncserver/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../python-modules/whitenoise/default.nix        | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libvncserver/default.nix b/pkgs/development/libraries/libvncserver/default.nix
-index 7f3f945d6fde..4880c835a1eb 100644
---- a/pkgs/development/libraries/libvncserver/default.nix
-+++ b/pkgs/development/libraries/libvncserver/default.nix
-@@ -8,6 +8,7 @@
- , zlib
- , libgcrypt
- , libpng
-+, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
- , systemd
- , Carbon
+diff --git a/pkgs/development/python-modules/whitenoise/default.nix b/pkgs/development/python-modules/whitenoise/default.nix
+index e56abe4cba5e..9a6d19583455 100644
+--- a/pkgs/development/python-modules/whitenoise/default.nix
++++ b/pkgs/development/python-modules/whitenoise/default.nix
+@@ -6,12 +6,13 @@
+ , pytestCheckHook
+ , pythonOlder
+ , requests
++, setuptools
  }:
-@@ -29,12 +30,16 @@ stdenv.mkDerivation rec {
-     cmake
-   ];
  
-+  cmakeFlags = [
-+    "-DWITH_SYSTEMD=${if withSystemd then "ON" else "OFF"}"
+ buildPythonPackage rec {
+   pname = "whitenoise";
+-  version = "6.2.0";
+-  format = "setuptools";
++  version = "6.4.0";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -20,10 +21,14 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "evansd";
+     repo = pname;
+-    rev = version;
+-    hash = "sha256-HcWWWMIuU8kfcOnntgXUnHD3pFogq8OEAd3wRtCnXjQ=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-ouEoqMcNh3Vwahwaq6bGQuVUFViVN14CDJosDXC5ozI=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
 +  ];
 +
-   buildInputs = [
-     libjpeg
-     openssl
-     libgcrypt
-     libpng
--  ] ++ lib.optionals stdenv.isLinux [
-+  ] ++ lib.optionals withSystemd [
-     systemd
-   ] ++ lib.optionals stdenv.isDarwin [
-     Carbon
+   propagatedBuildInputs = [
+     brotli
+   ];
+@@ -51,8 +56,9 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    description = "Radically simplified static file serving for WSGI applications";
++    description = "Library to serve static file for WSGI applications";
+     homepage = "https://whitenoise.evans.io/";
++    changelog = "https://github.com/evansd/whitenoise/blob/${version}/docs/changelog.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
+   };
