@@ -1,35 +1,49 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] php82: 8.2.4 -> 8.2.5
-Date: Fri, 05 May 2023 21:49:36 +0000
-Message-ID: <230213.patch.b740cc08c23f@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] tcpdump: 4.99.1 -> 4.99.3
+Date: Fri, 05 May 2023 21:49:37 +0000
+Message-ID: <230213.patch.cf5b372bd2fe@nixpkgs.nixlore.dev>
 In-Reply-To: <230213@nixpkgs.nixlore.dev>
 References: <230213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/b740cc08c23f3c52398a9c976e4f2688657bb89c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230213/commits/cf5b372bd2fe7f054bec9fcd79c80d14f646e2fb
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://www.php.net/ChangeLog-8.php#8.2.5
-(cherry picked from commit b384624244ce0dd49b9c67baf6dd2d5458f82d64)
+(cherry picked from commit de5c3cb8ca5e64943c7e205983702403eacbfbb2)
 ---
- pkgs/development/interpreters/php/8.2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/tcpdump/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
-index 3b990e61bf5b..702dc7566a49 100644
---- a/pkgs/development/interpreters/php/8.2.nix
-+++ b/pkgs/development/interpreters/php/8.2.nix
-@@ -2,8 +2,8 @@
+diff --git a/pkgs/tools/networking/tcpdump/default.nix b/pkgs/tools/networking/tcpdump/default.nix
+index 6726e5b751ab..c8cebd53856e 100644
+--- a/pkgs/tools/networking/tcpdump/default.nix
++++ b/pkgs/tools/networking/tcpdump/default.nix
+@@ -2,11 +2,11 @@
  
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.2.4";
--    hash = "sha256-eRhvlL1RDbhuMeU13USCd6Hrkqh4eDA6Hq1EYC2LEZc=";
-+    version = "8.2.5";
-+    hash = "sha256-5agGY8yk9gRK2GpIl5gUfHrwN+ypb2zTV6s20oy2N1c=";
-   });
+ stdenv.mkDerivation rec {
+   pname = "tcpdump";
+-  version = "4.99.1";
++  version = "4.99.3";
  
- in
+   src = fetchurl {
+-    url = "http://www.tcpdump.org/release/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-ebNphfsnAxRmGNh8Ss3j4Gi5HFU/uT8CGjN/F1/RDr4=";
++    url = "http://www.tcpdump.org/release/tcpdump-${version}.tar.gz";
++    sha256 = "sha256-rXWm7T3A2XMpRbLlSDy0Hci0tSihaTFeSZxoYZUuc7M=";
+   };
+ 
+   postPatch = ''
+@@ -17,9 +17,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ libpcap ];
+ 
+-  configureFlags = lib.optional
+-    (stdenv.hostPlatform != stdenv.buildPlatform)
+-    "ac_cv_linux_vers=2";
++  configureFlags = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "ac_cv_linux_vers=2";
+ 
+   meta = with lib; {
+     description = "Network sniffer";
