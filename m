@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] butt: init at 0.1.37
-Date: Fri, 05 May 2023 14:04:38 +0000
-Message-ID: <229856.rc1186137905@nixpkgs.nixlore.dev>
-In-Reply-To: <229856.rc1185040514@nixpkgs.nixlore.dev>
-References: <229856@nixpkgs.nixlore.dev> <229856.rc1185040514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dde-daemon: do not create /usr/share/uadp
+Date: Fri, 05 May 2023 14:06:35 +0000
+Message-ID: <229924.c1536315912@nixpkgs.nixlore.dev>
+In-Reply-To: <229924@nixpkgs.nixlore.dev>
+References: <229924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229856#discussion_r1186137905
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229924#issuecomment-1536315912
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/butt/default.nix b/pkgs/applications/audio/butt/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    cp -r usr/share $out/
-> +  '';
-> +
-> +  meta = {
-> +    description =
-> +      "butt (broadcast using this tool) is an easy to use, multi OS streaming tool";
-> +    homepage = "https://danielnoethen.de/butt/";
-> +    license = lib.licenses.gpl2;
+![Capture d’écran 2023-05-05 à 17 06 08](https://user-images.githubusercontent.com/9713184/236480494-9385b5f9-1e2d-4a5d-b064-0d4cdb12b179.png)
 
-It's not.
+I think it works.
