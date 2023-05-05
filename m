@@ -1,19 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bootspec: Fix cross for nixos-system systemBuilder
-Date: Fri, 05 May 2023 13:52:34 +0000
-Message-ID: <230027.c1536295204@nixpkgs.nixlore.dev>
-In-Reply-To: <230027@nixpkgs.nixlore.dev>
-References: <230027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDartApplication: init
+Date: Fri, 05 May 2023 14:04:04 +0000
+Message-ID: <229770.rc1186137243@nixpkgs.nixlore.dev>
+In-Reply-To: <229770.patch.782c8b44ddda@nixpkgs.nixlore.dev>
+References: <229770@nixpkgs.nixlore.dev> <229770.patch.782c8b44ddda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230027#issuecomment-1536295204
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229770#discussion_r1186137243
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'm not well-versed with cross in Nixpkgs, so I totally missed this!
+> diff --git a/pkgs/build-support/dart/build-dart-application/hooks/dart-install-hook.sh b/pkgs/build-support/dart/build-dart-application/hooks/dart-install-hook.sh
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +    while IFS=$'\t' read -ra target; do
+> +        dest="${target[0]}"
+> +        # Wrap with runtime command, if it's defined
+> +        if [ -n "$dartRuntimeCommand" ]; then
+> +            install -D "$dest" "$out/share/$dest"
+> +            install -D /dev/null "$out/$dest"
+> +cat > "$out/$dest" <<EOF
 
-Do you know if we'd need to do a similar thing for the CUE validation (disabled by default)? I think it will also run at build time....
-
-(To test this, you'd just need to add `boot.bootspec.enableValidation = true;` to the config)
+Why not just use makeWrapper?
