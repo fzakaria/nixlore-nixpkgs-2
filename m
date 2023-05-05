@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: 1.46.6 -> 1.47.0
-Date: Fri, 05 May 2023 19:52:32 +0000
-Message-ID: <229454.c1536707154@nixpkgs.nixlore.dev>
-In-Reply-To: <229454@nixpkgs.nixlore.dev>
-References: <229454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmove: init at 1.2
+Date: Fri, 05 May 2023 20:21:16 +0000
+Message-ID: <229453.merged.1683318076@nixpkgs.nixlore.dev>
+In-Reply-To: <229453@nixpkgs.nixlore.dev>
+References: <229453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229454#issuecomment-1536707154
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229453
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These should be squashed into a single commit with the commit message `e2fsprogs: 1.46.6 -> 1.47.0`
+Merged into master as 3b66318c06115f5e1927452c6097c754a8256f15.
