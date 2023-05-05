@@ -1,41 +1,42 @@
-From: "Mikaela Allan" <me@mikaela.ca>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/config/swap: refactor startup script generation
-Date: Fri, 05 May 2023 17:45:12 +0000
-Message-ID: <230153.patch.445d7cae2aeb@nixpkgs.nixlore.dev>
-In-Reply-To: <230153@nixpkgs.nixlore.dev>
-References: <230153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.0.264 -> 0.0.265
+Date: Fri, 05 May 2023 17:51:03 +0000
+Message-ID: <230154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230153/commits/445d7cae2aebeabe4f9ba6ecd2f2177ac1be4bcb
-X-GitHub-Login: mklca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230154
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/swap.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Diff: https://github.com/charliermarsh/ruff/compare/v0.0.264...v0.0.265
 
-diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
-index 1b63741e86c4..5c812a9226e8 100644
---- a/nixos/modules/config/swap.nix
-+++ b/nixos/modules/config/swap.nix
-@@ -275,12 +275,12 @@ in
-                 ''}
-                 ${optionalString sw.randomEncryption.enable ''
-                   cryptsetup plainOpen -c ${sw.randomEncryption.cipher} -d ${sw.randomEncryption.source} \
--                '' + concatLines (filter (s: s != "") [
--                    (optionalString (sw.randomEncryption.sectorSize != null) "--sector-size=${toString sw.randomEncryption.sectorSize} \\")
--                    (optionalString (sw.randomEncryption.keySize != null) "--key-size=${toString sw.randomEncryption.keySize} \\")
--                    (optionalString sw.randomEncryption.allowDiscards "--allow-discards \\")
--                  ]) + ''
--                    ${sw.device} ${sw.deviceName}
-+                '' + concatMapStrings (arg: arg + " \\\n") (flatten [
-+                  (optional (sw.randomEncryption.sectorSize != null) "--sector-size=${toString sw.randomEncryption.sectorSize}")
-+                  (optional (sw.randomEncryption.keySize != null) "--key-size=${toString sw.randomEncryption.keySize}")
-+                  (optional sw.randomEncryption.allowDiscards "--allow-discards")
-+                ]) + ''
-+                  ${sw.device} ${sw.deviceName}
-                   mkswap ${sw.realDevice}
-                 ''}
-               '';
+Changelog: https://github.com/charliermarsh/ruff/releases/tag/v0.0.265
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230154
+base-commit: 24685bcce906b2854f6eb0b57e7e30893f74f547
