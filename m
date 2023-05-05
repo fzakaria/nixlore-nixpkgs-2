@@ -1,208 +1,42 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] swift-format: init at 5.8
-Date: Fri, 05 May 2023 20:38:37 +0000
-Message-ID: <230187.patch.b97b602aaff2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_069/100]_localsend:_1.9.0_=E2=86=92_1.9.1?=
+Date: Fri, 05 May 2023 20:38:38 +0000
+Message-ID: <230187.patch.28f3ec33ed3a@nixpkgs.nixlore.dev>
 In-Reply-To: <230187@nixpkgs.nixlore.dev>
 References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/b97b602aaff26396e444dab561038be97b1812b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187/commits/28f3ec33ed3ac082e50d1d48f5682c8c23f7bc26
 X-GitHub-Login: selmison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/swift/default.nix  |  2 +
- pkgs/development/compilers/swift/sources.nix  |  1 +
- .../compilers/swift/swift-format/default.nix  | 40 ++++++++++
- .../swift/swift-format/generated/default.nix  | 10 +++
- .../generated/workspace-state.json            | 76 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 6 files changed, 130 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/swift/swift-format/default.nix
- create mode 100644 pkgs/development/compilers/swift/swift-format/generated/default.nix
- create mode 100644 pkgs/development/compilers/swift/swift-format/generated/workspace-state.json
+ pkgs/applications/networking/localsend/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
-index 3012c9a2f177..2df883095cf1 100644
---- a/pkgs/development/compilers/swift/default.nix
-+++ b/pkgs/development/compilers/swift/default.nix
-@@ -97,6 +97,8 @@ let
-       inherit (apple_sdk.frameworks) CryptoKit LocalAuthentication;
+diff --git a/pkgs/applications/networking/localsend/default.nix b/pkgs/applications/networking/localsend/default.nix
+index ac0de9cfd5db..4bbb54d65d2f 100644
+--- a/pkgs/applications/networking/localsend/default.nix
++++ b/pkgs/applications/networking/localsend/default.nix
+@@ -2,16 +2,16 @@
+ 
+ let
+   pname = "localsend";
+-  version = "1.9.0";
++  version = "1.9.1";
+ 
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://github.com/localsend/localsend/releases/download/v${version}/LocalSend-${version}.AppImage";
+-      hash = "sha256-i5/haQHsw3BAOFGsHO41oiop1JgMISTr1Dw0tAeYupU=";
++      hash = "sha256-YAhGkJwDno8GeOepyokHv068IhY8H+L88VrKP76VHjU=";
      };
- 
-+    swift-format = callPackage ./swift-format { };
-+
+     x86_64-darwin = fetchurl {
+       url = "https://github.com/localsend/localsend/releases/download/v${version}/LocalSend-${version}.dmg";
+-      hash = "sha256-Ibojcg5To288c+v6IKMOjuLz970osiKJU7/K0VnIs8k=";
++      hash = "sha256-GXyFSsTK3S8nhwixDgZTQEwRt3SOcsnbARzb/BhTk8w=";
+     };
    };
- 
- in self
-diff --git a/pkgs/development/compilers/swift/sources.nix b/pkgs/development/compilers/swift/sources.nix
-index 739fe8254f30..11240f767d08 100644
---- a/pkgs/development/compilers/swift/sources.nix
-+++ b/pkgs/development/compilers/swift/sources.nix
-@@ -18,6 +18,7 @@ let
-     swift-docc-render-artifact = "sha256-vdSyICXOjlNSjZXzPRxa/5305pg6PG4xww9GYEV9m10=";
-     swift-driver = "sha256-7xsG3Bpf+wqisCMaPEuEg8CjGYO/0r8BX3pMUmRrezE=";
-     swift-experimental-string-processing = "sha256-ioXG6pQKjlAc2oF38Z7TGighyZN8w2ZAAtFUq83Ow6Q=";
-+    swift-format = "sha256-uKhIcbJb0DDHKACfVrhQ4fSyXVUkAj090eUZsOrtEqw=";
-     swift-package-manager = "sha256-xd6ZpeXfMoHyVrJxz6XcDLPKBvc2nl1lgWXuLrJdq+E=";
-     swift-syntax = "sha256-gkpx/1sWWi9y917OJ1GSNFYXrJb6e2qI4JlV+38laRQ=";
-   };
-diff --git a/pkgs/development/compilers/swift/swift-format/default.nix b/pkgs/development/compilers/swift/swift-format/default.nix
-new file mode 100644
-index 000000000000..95a8f5614ab2
---- /dev/null
-+++ b/pkgs/development/compilers/swift/swift-format/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, callPackage
-+, swift
-+, swiftpm
-+, swiftpm2nix
-+, Foundation
-+}:
-+let
-+  sources = callPackage ../sources.nix { };
-+  generated = swiftpm2nix.helpers ./generated;
-+in
-+stdenv.mkDerivation {
-+  pname = "swift-format";
-+
-+  inherit (sources) version;
-+  src = sources.swift-format;
-+
-+  nativeBuildInputs = [ swift swiftpm ];
-+  buildInputs = [ Foundation ];
-+
-+  configurePhase = generated.configure;
-+
-+  # We only install the swift-format binary, so don't need the other products.
-+  swiftpmFlags = "--product swift-format";
-+
-+  installPhase = ''
-+    binPath="$(swiftpmBinPath)"
-+    mkdir -p $out/bin
-+    cp $binPath/swift-format $out/bin/
-+  '';
-+
-+  meta = {
-+    description = "Formatting technology for Swift source code";
-+    homepage = "https://github.com/apple/swift-format";
-+    platforms = with lib.platforms; linux ++ darwin;
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ dtzWill trepetti dduan trundle stephank ];
-+  };
-+}
-diff --git a/pkgs/development/compilers/swift/swift-format/generated/default.nix b/pkgs/development/compilers/swift/swift-format/generated/default.nix
-new file mode 100644
-index 000000000000..ec4969bc60b5
---- /dev/null
-+++ b/pkgs/development/compilers/swift/swift-format/generated/default.nix
-@@ -0,0 +1,10 @@
-+# This file was generated by swiftpm2nix.
-+{
-+  workspaceStateFile = ./workspace-state.json;
-+  hashes = {
-+    "swift-argument-parser" = "01p814snzlfpby2qj67a3dcnsa6038fbk8411npi28440w1hzpzx";
-+    "swift-syntax" = "05394mzznmcrw246lyzsjsn1fmilj98jgkjyyxr2ynhnbgzp2jl2";
-+    "swift-system" = "0402hkx2q2dv27gccnn8ma79ngvwiwzkhcv4zlcdldmy6cgi0px7";
-+    "swift-tools-support-core" = "16kp0y1akr99v319j46x0zwc8kzh5klnqcvjhsb57ah5xr0l29bk";
-+  };
-+}
-diff --git a/pkgs/development/compilers/swift/swift-format/generated/workspace-state.json b/pkgs/development/compilers/swift/swift-format/generated/workspace-state.json
-new file mode 100644
-index 000000000000..b726eefc56ee
---- /dev/null
-+++ b/pkgs/development/compilers/swift/swift-format/generated/workspace-state.json
-@@ -0,0 +1,76 @@
-+{
-+  "object": {
-+    "artifacts": [],
-+    "dependencies": [
-+      {
-+        "basedOn": null,
-+        "packageRef": {
-+          "identity": "swift-argument-parser",
-+          "kind": "remoteSourceControl",
-+          "location": "https://github.com/apple/swift-argument-parser.git",
-+          "name": "swift-argument-parser"
-+        },
-+        "state": {
-+          "checkoutState": {
-+            "branch": "main",
-+            "revision": "c5050aa63ed5bb23209e7120b7ff6618ee06e0ee"
-+          },
-+          "name": "sourceControlCheckout"
-+        },
-+        "subpath": "swift-argument-parser"
-+      },
-+      {
-+        "basedOn": null,
-+        "packageRef": {
-+          "identity": "swift-syntax",
-+          "kind": "remoteSourceControl",
-+          "location": "https://github.com/apple/swift-syntax.git",
-+          "name": "SwiftSyntax"
-+        },
-+        "state": {
-+          "checkoutState": {
-+            "branch": "main",
-+            "revision": "cd793adf5680e138bf2bcbaacc292490175d0dcd"
-+          },
-+          "name": "sourceControlCheckout"
-+        },
-+        "subpath": "swift-syntax"
-+      },
-+      {
-+        "basedOn": null,
-+        "packageRef": {
-+          "identity": "swift-system",
-+          "kind": "remoteSourceControl",
-+          "location": "https://github.com/apple/swift-system.git",
-+          "name": "swift-system"
-+        },
-+        "state": {
-+          "checkoutState": {
-+            "revision": "836bc4557b74fe6d2660218d56e3ce96aff76574",
-+            "version": "1.1.1"
-+          },
-+          "name": "sourceControlCheckout"
-+        },
-+        "subpath": "swift-system"
-+      },
-+      {
-+        "basedOn": null,
-+        "packageRef": {
-+          "identity": "swift-tools-support-core",
-+          "kind": "remoteSourceControl",
-+          "location": "https://github.com/apple/swift-tools-support-core.git",
-+          "name": "swift-tools-support-core"
-+        },
-+        "state": {
-+          "checkoutState": {
-+            "branch": "main",
-+            "revision": "1296d2f11b0226c4b83540010936c7238d21c12b"
-+          },
-+          "name": "sourceControlCheckout"
-+        },
-+        "subpath": "swift-tools-support-core"
-+      }
-+    ]
-+  },
-+  "version": 6
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6fab16545427..1baef1344464 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16455,7 +16455,7 @@ with pkgs;
-   svdtools = callPackage ../development/embedded/svdtools { };
- 
-   swiftPackages = recurseIntoAttrs (callPackage ../development/compilers/swift { });
--  inherit (swiftPackages) swift swiftpm sourcekit-lsp;
-+  inherit (swiftPackages) swift swiftpm sourcekit-lsp swift-format;
- 
-   swiftpm2nix = callPackage ../development/tools/swiftpm2nix { };
- 
+   src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
