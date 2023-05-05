@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] birdwatcher: init at 2.2.4, alice-lg: init at 6.0.0, nixos/birdwatcher: init, nixos/alice-lg: init
-Date: Fri, 05 May 2023 14:51:05 +0000
-Message-ID: <226830.r1414950658@nixpkgs.nixlore.dev>
-In-Reply-To: <226830@nixpkgs.nixlore.dev>
-References: <226830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discord-development: init at {0.0.216,0.0.8778}
+Date: Fri, 05 May 2023 16:08:33 +0000
+Message-ID: <226632.merged.1683302913@nixpkgs.nixlore.dev>
+In-Reply-To: <226632@nixpkgs.nixlore.dev>
+References: <226632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226830#pullrequestreview-1414950658
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226632
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-UI change and good to go for merge.
+Merged into master as 8c05c47e5dde2fbcec1da029810828eea516fc74.
