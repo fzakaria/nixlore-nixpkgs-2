@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant won't start
-Date: Mon, 17 Apr 2023 21:15:56 +0000
-Message-ID: <129425.c1512097532@nixpkgs.nixlore.dev>
-In-Reply-To: <129425@nixpkgs.nixlore.dev>
-References: <129425@nixpkgs.nixlore.dev>
+Subject: Re: mariadb has gcc in runtime closure
+Date: Fri, 05 May 2023 15:24:48 +0000
+Message-ID: <129236.c1536422136@nixpkgs.nixlore.dev>
+In-Reply-To: <129236@nixpkgs.nixlore.dev>
+References: <129236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129425#issuecomment-1512097532
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129236#issuecomment-1536422136
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no `PYTHONPATH` property, it is one of the `Environment` properties.
+only a gcc.lib dependency remains which is ok
 
-The base dependencies are wrapped, the extra dependencies come from the `PYTHONPATH`, that is provided in the systemd unit.
+`/nix/store/dg8rnzij70blnn9cqxdvan1wwmqg167b-mariadb-server-10.6.12            	206.8M	453.6M`
+
+the less dependency is intentional and added in wrapProgram
