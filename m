@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openvi: init at 7.3.22
-Date: Fri, 05 May 2023 12:42:56 +0000
-Message-ID: <230014.merged.1683290576@nixpkgs.nixlore.dev>
-In-Reply-To: <230014@nixpkgs.nixlore.dev>
-References: <230014@nixpkgs.nixlore.dev>
+Date: Fri, 05 May 2023 12:44:19 +0000
+Message-ID: <230014.rc1186048722@nixpkgs.nixlore.dev>
+In-Reply-To: <230014.rc1185993710@nixpkgs.nixlore.dev>
+References: <230014@nixpkgs.nixlore.dev> <230014.rc1185993710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230014
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230014#discussion_r1186048722
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4c8a4ea3760ce126a19258feee21178b7dbecf5.
+> diff --git a/pkgs/applications/editors/openvi/default.nix b/pkgs/applications/editors/openvi/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    })
+> +  ];
+> +
+> +  buildInputs = [ ncurses ];
+> +
+> +  makeFlags = [
+> +    "PREFIX=$(out)"
+> +    # command -p will yield command not found erorr
+
+I'm just outside 🥲 will fix in next release
