@@ -1,16 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] wireshark: 4.0.4 -> 4.0.5
-Date: Sat, 06 May 2023 19:11:46 +0000
-Message-ID: <230381.c1537204958@nixpkgs.nixlore.dev>
-In-Reply-To: <230381@nixpkgs.nixlore.dev>
-References: <230381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlab: 5.5.0 -> 5.5.1
+Date: Sat, 06 May 2023 19:12:35 +0000
+Message-ID: <230356.merged.1683400355@nixpkgs.nixlore.dev>
+In-Reply-To: <230356@nixpkgs.nixlore.dev>
+References: <230356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230381#issuecomment-1537204958
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230356
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2023-1992 (https://www.wireshark.org/security/wnpa-sec-2023-09.html)
-https://nvd.nist.gov/vuln/detail/CVE-2023-1993 (https://www.wireshark.org/security/wnpa-sec-2023-10.html)
+Merged into master as 2b78e33d37eaeb4274e1006674f87fd4e15e07de.
