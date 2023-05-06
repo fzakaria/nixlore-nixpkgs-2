@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qucs-s: 0.0.22 -> 1.0.2
-Date: Sat, 06 May 2023 14:28:30 +0000
-Message-ID: <223378.merged.1683383310@nixpkgs.nixlore.dev>
-In-Reply-To: <223378@nixpkgs.nixlore.dev>
-References: <223378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Kent: add headers to the package
+Date: Sat, 06 May 2023 15:37:56 +0000
+Message-ID: <223411.c1537167144@nixpkgs.nixlore.dev>
+In-Reply-To: <223411@nixpkgs.nixlore.dev>
+References: <223411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223378
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223411#issuecomment-1537167144
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32fc1ceac6f57165c1c0bb933d8a0fb475b90d91.
+The code has been updated to remove NIX_BUILD_TOP. Also, kent have been updated since #195704 so I think it is no longer an issue and can be merged as is.
