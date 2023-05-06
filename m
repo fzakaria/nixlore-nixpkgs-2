@@ -1,15 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ghishadow" <ghishadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z3: 4.12.1
-Date: Sat, 06 May 2023 23:04:30 +0000
-Message-ID: <230298.c1537239207@nixpkgs.nixlore.dev>
-In-Reply-To: <230298@nixpkgs.nixlore.dev>
-References: <230298@nixpkgs.nixlore.dev>
+Subject: Package request: Chapel
+Date: Sat, 06 May 2023 23:05:50 +0000
+Message-ID: <230415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230298#issuecomment-1537239207
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230415
+X-GitHub-Login: ghishadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` shows everything building happily, macos 10.15 & nixos x86_64
+**Project description**
+
+Chapel is a programming language designed for productive parallel computing at scale.
+
+**Metadata**
+
+* homepage URL: https://chapel-lang.org
+* source URL: https://github.com/chapel-lang/chapel
+* license: Apache-2.0
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/230415
