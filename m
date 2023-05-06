@@ -1,20 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quark-engine: 23.2.1 -> 23.4.1
-Date: Sat, 06 May 2023 22:14:49 +0000
-Message-ID: <230405.c1537232600@nixpkgs.nixlore.dev>
-In-Reply-To: <230405@nixpkgs.nixlore.dev>
-References: <230405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] husky: init at 8.0.3
+Date: Sat, 06 May 2023 22:18:33 +0000
+Message-ID: <230346.rc1186752766@nixpkgs.nixlore.dev>
+In-Reply-To: <230346.patch.c083a76b4b84@nixpkgs.nixlore.dev>
+References: <230346@nixpkgs.nixlore.dev> <230346.patch.c083a76b4b84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230405#issuecomment-1537232600
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230346#discussion_r1186752766
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230405` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31010,6 +31010,8 @@ with pkgs;
+>  
+>    hushboard = python3.pkgs.callPackage ../applications/audio/hushboard { };
+>  
+> +  husky = callPackage ../tools/misc/husky { };
 
-  2 packages built:
+```suggestion
+  husky = callPackage ../development/tools/misc/husky { };
+```
 
-- quark-engine
-- quark-engine.dist
+This would be a better place.
