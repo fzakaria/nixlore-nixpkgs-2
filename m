@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yarsi: init at 0.1.0
-Date: Sat, 06 May 2023 05:17:08 +0000
-Message-ID: <227619.rc1186638735@nixpkgs.nixlore.dev>
+Date: Sat, 06 May 2023 05:17:22 +0000
+Message-ID: <227619.rc1186639022@nixpkgs.nixlore.dev>
 In-Reply-To: <227619.patch.cbf6ac668208@nixpkgs.nixlore.dev>
 References: <227619@nixpkgs.nixlore.dev> <227619.patch.cbf6ac668208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227619#discussion_r1186638735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227619#discussion_r1186639022
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,15 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,21 @@
 > [...]
 > +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "yarsi";
-> +  version = "0.1.0";
-> +
-> +  src = fetchCrate {
-> +    inherit pname version;
-> +    sha256 = "sha256-jyiKB2VdCRUzLjD8XaFQOIkgI6gE8uM0ztx4vqd6SrM=";
+> +  meta = with lib; {
+> +    description = "Yet another rust system info fetch. ";
+> +    homepage = "https://github.com/bytehunt/yarsi";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ mrtuxa ];
+> +  };
+> +}
 
 ```suggestion
-    hash = "sha256-jyiKB2VdCRUzLjD8XaFQOIkgI6gE8uM0ztx4vqd6SrM=";
+}
+
 ```
