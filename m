@@ -1,15 +1,23 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.11] python310Packages.django_3: 3.2.18 -> 3.2.19
-Date: Sat, 06 May 2023 22:35:21 +0000
-Message-ID: <229960.merged.1683412521@nixpkgs.nixlore.dev>
-In-Reply-To: <229960@nixpkgs.nixlore.dev>
-References: <229960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] chia: 1.7.0 -> 1.8.1
+Date: Sat, 06 May 2023 22:39:57 +0000
+Message-ID: <229854.rc1186754429@nixpkgs.nixlore.dev>
+In-Reply-To: <229854.rc1184869569@nixpkgs.nixlore.dev>
+References: <229854@nixpkgs.nixlore.dev> <229854.rc1184869569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229854#discussion_r1186754429
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.11 as 8e88d60c12fbaee36fd1859b07d2566d3fcada60.
+> diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
+> @@ -10,14 +10,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "boto3";
+> -  version = "1.26.79"; # N.B: if you change this, change botocore and awscli to a matching version
+> +  version = "1.26.111";
+
+awscli as well, as mentioned.
