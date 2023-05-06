@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mesa: 1.2.0 -> 1.2.1
-Date: Sat, 06 May 2023 08:19:05 +0000
-Message-ID: <230286.patch.f7cce1f73caf@nixpkgs.nixlore.dev>
-In-Reply-To: <230286@nixpkgs.nixlore.dev>
-References: <230286@nixpkgs.nixlore.dev>
+Subject: qt6Packages.qtwayland: not reproducible
+Date: Sat, 06 May 2023 08:20:29 +0000
+Message-ID: <230287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230286/commits/f7cce1f73caf9b12d0e59561e18437f18f91ee27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230287
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Building this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
 
-diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
-index ddf46813746e..2f441ca71106 100644
---- a/pkgs/development/python-modules/mesa/default.nix
-+++ b/pkgs/development/python-modules/mesa/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "mesa";
--  version = "1.2.0";
-+  version = "1.2.1";
-   format = "setuptools";
- 
-   # According to their docs, this library is for Python 3+.
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "Mesa";
-     inherit version;
--    hash = "sha256-Hb+iISf9Aug3JIf+3kcXwYPshAe2CkqbGPEuSY2Ij9s=";
-+    hash = "sha256-SJiAuQSnatBnsZpwF3KyBTd1oiNjCpJEepq7t0QjoAQ=";
-   };
- 
-   propagatedBuildInputs = [
+Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
+
+### Steps To Reproduce
+```
+nix-build '<nixpkgs>' -A qt6Packages.qtwayland --check --keep-failed
+```
+You can use `diffoscope` to analyze the differences in the output of the two builds.
+
+To view the build log of the build that produced the artifact in the binary cache:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A qt6Packages.qtwayland)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/230287
