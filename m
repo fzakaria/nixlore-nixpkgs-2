@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wtwitch: 2.6.1 -> 2.6.2
-Date: Sat, 06 May 2023 02:55:46 +0000
-Message-ID: <230244.patch.a45867fa2dab@nixpkgs.nixlore.dev>
-In-Reply-To: <230244@nixpkgs.nixlore.dev>
-References: <230244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: ghcWithPackages needs buildHaskellPackages scope
+Date: Sat, 06 May 2023 03:00:10 +0000
+Message-ID: <230149.rc1186603908@nixpkgs.nixlore.dev>
+In-Reply-To: <230149.patch.391a9612d81f@nixpkgs.nixlore.dev>
+References: <230149@nixpkgs.nixlore.dev> <230149.patch.391a9612d81f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230244/commits/a45867fa2dabc9c84cc48564b77a2d745956e231
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230149#discussion_r1186603908
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/wtwitch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+> @@ -281,7 +281,7 @@ in package-set { inherit pkgs lib callPackage; } self // {
+>      # GHC is setup with a package database with all the specified Haskell packages.
+>      #
+>      # ghcWithPackages :: (HaskellPkgSet -> [ HaskellPkg ]) -> Derivation
+> -    ghcWithPackages = self.callPackage ./with-packages-wrapper.nix {
 
-diff --git a/pkgs/tools/video/wtwitch/default.nix b/pkgs/tools/video/wtwitch/default.nix
-index 91182c8e179d..49d431285ac1 100644
---- a/pkgs/tools/video/wtwitch/default.nix
-+++ b/pkgs/tools/video/wtwitch/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wtwitch";
--  version = "2.6.1";
-+  version = "2.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "krathalan";
-     repo = pname;
-     rev = version;
--    hash = "sha256-CHIAxUF0kvt8iV5xRbX5zuOCIecH7NoviQOYiOK0CgY=";
-+    hash = "sha256-kXUocEBxEyjWOEUPVO1oPWEu7MAVoD2r4Umi1LPNKjc=";
-   };
- 
-   # hardcode SCRIPT_NAME because #150841
+I don't think I have enough knowledge about cross-compiling to be able to judge this PR.  But I do have a couple questions that will hopefully be helpful for my understanding:
+
+1.  I'm guessing that some of the arguments to https://github.com/NixOS/nixpkgs/blob/c66d7f97164b608972a15bc0936fce9a53bf4c66/pkgs/development/haskell-modules/with-packages-wrapper.nix specifically need to come from `buildHaskellPackages` instead of `self`.  Which arguments?  `stdenv` and `hoogleWithPackages`?
+
+2. Can you give an example of how you'd call `ghcWithPackages` in some way where it would break when using `self.callPackage` (as currently in `master`), but not when using `buildHaskellPackages.callPackage` (as in this PR)?
+
+Also, I guess it might be good to have a test for this, just so we don't accidentally lose this change.  Although I don't have a good feeling for how easy it would be to write or maintain.
