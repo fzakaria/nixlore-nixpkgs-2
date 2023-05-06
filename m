@@ -1,38 +1,37 @@
-From: "szaffarano" <szaffarano@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Zaffarano?= <sebas@zaffarano.com.ar>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] insomnia: 2022.7.5 -> 2023.2.0
-Date: Sat, 06 May 2023 14:26:12 +0000
-Message-ID: <230347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] insomnia: 2022.7.5 -> 2023.2.0
+Date: Sat, 06 May 2023 14:26:13 +0000
+Message-ID: <230347.patch.18a9f60cc420@nixpkgs.nixlore.dev>
+In-Reply-To: <230347@nixpkgs.nixlore.dev>
+References: <230347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230347/commits/18a9f60cc420c4fdbb4fc9453a7038e3681c4c23
 X-GitHub-Login: szaffarano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230347
-base-commit: 54b777d451dcf3693def274cf912060a10fb4736
+ pkgs/development/web/insomnia/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/insomnia/default.nix b/pkgs/development/web/insomnia/default.nix
+index ddede318e8a5..b82c01222d20 100644
+--- a/pkgs/development/web/insomnia/default.nix
++++ b/pkgs/development/web/insomnia/default.nix
+@@ -16,12 +16,12 @@ let
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "insomnia";
+-  version = "2022.7.5";
++  version = "2023.2.0";
+ 
+   src = fetchurl {
+     url =
+       "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.deb";
+-    sha256 = "sha256-BJAiDv+Zg+wU6ovAkuMVTGN9WElOlC96m/GEYrg6exE=";
++    sha256 = "sha256-RI7i/yfGfwmube3Utuidw9Y3OqC+5htsyx1Vi1730WQ=";
+   };
+ 
+   nativeBuildInputs = [
