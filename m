@@ -1,10 +1,10 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gegl: dev output leaks thread count and build timestamp
-Date: Sat, 06 May 2023 08:01:09 +0000
-Message-ID: <230278@nixpkgs.nixlore.dev>
+Subject: pipewire: doc output search index is not reproducible
+Date: Sat, 06 May 2023 08:03:01 +0000
+Message-ID: <230279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230279
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,19 @@ Fixing bit-by-bit reproducibility also has additional advantages, such as avoidi
 
 ### Steps To Reproduce
 ```
-nix-build '<nixpkgs>' -A gegl.dev --check --keep-failed
+nix-build '<nixpkgs>' -A pipewire.doc --check --keep-failed
 ```
 You can use `diffoscope` to analyze the differences in the output of the two builds.
 
 To view the build log of the build that produced the artifact in the binary cache:
 ```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A gegl)
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A pipewire)
 ```
 ### Additional context
 
-https://reproducible.nixos.org/nixos-iso-gnome-runtime/diff/772365d091bf360014e12d75ccec1356f69d324132a54164d35a6236e3a3efa9-535322532b56cd5259c9a401fdc672857575fe9eb4a8ce8cb7008edf8aeee0c5.html
+It seems the documentation search index is the culprit:
+
+https://reproducible.nixos.org/nixos-iso-gnome-runtime/diff/a362c2bcd1fe8aafccd19dacff2ad3e6031a6f4750ab9e08623ea854fcbd64ef-f72c10ba084a98d3dac5e9a651bee1a0f3e07964d3e973288b66ae0e907cea5b.html
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230278
+GitHub: https://github.com/NixOS/nixpkgs/issues/230279
