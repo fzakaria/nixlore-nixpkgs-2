@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] terraform-providers: update 2023-05-06
-Date: Sat, 06 May 2023 05:51:31 +0000
-Message-ID: <230253.merged.1683352291@nixpkgs.nixlore.dev>
-In-Reply-To: <230253@nixpkgs.nixlore.dev>
-References: <230253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] netbird-ui: 0.17.0 -> 0.19.0
+Date: Sat, 06 May 2023 05:56:05 +0000
+Message-ID: <230060.c1537060593@nixpkgs.nixlore.dev>
+In-Reply-To: <230060@nixpkgs.nixlore.dev>
+References: <230060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230253
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230060#issuecomment-1537060593
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8607b0587c465414ee716810cdfa8662a0ef2d9b.
+netbird needs go 1.20+ since 0.18.0
