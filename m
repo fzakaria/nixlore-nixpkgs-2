@@ -1,65 +1,38 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wavm: init at 2022-05-14
-Date: Sat, 06 May 2023 19:20:01 +0000
-Message-ID: <230382.patch.d34f3e8f3173@nixpkgs.nixlore.dev>
-In-Reply-To: <230382@nixpkgs.nixlore.dev>
-References: <230382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audacity: 3.3.1 -> 3.3.2
+Date: Sat, 06 May 2023 19:20:15 +0000
+Message-ID: <230383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230382/commits/d34f3e8f31730a7078f00c58bbc0691363824e65
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230383
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/interpreters/wavm/default.nix | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/interpreters/wavm/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/interpreters/wavm/default.nix b/pkgs/development/interpreters/wavm/default.nix
-new file mode 100644
-index 000000000000..6e73fbdf8282
---- /dev/null
-+++ b/pkgs/development/interpreters/wavm/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, llvmPackages
-+, fetchFromGitHub
-+, cmake
-+}:
-+
-+llvmPackages.stdenv.mkDerivation rec {
-+  pname = "wavm";
-+  version = "2022-05-14";
-+
-+  src = fetchFromGitHub {
-+    owner = "WAVM";
-+    repo = "WAVM";
-+    rev = "nightly/${version}";
-+    hash = "sha256-SHz+oOOkwvVZucJYFSyZc3MnOAy1VatspmZmOAXYAWA=";
-+  };
-+
-+  nativeBuildInputs = [ cmake llvmPackages.llvm ];
-+
-+  meta = with lib; {
-+    description = "WebAssembly Virtual Machine";
-+    homepage = "https://wavm.github.io";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ ereslibre ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 963c1d0769fa..606d0f7ab4d9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39567,6 +39567,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation SystemConfiguration Security;
-   };
- 
-+  wavm = callPackage ../development/interpreters/wavm { };
-+
-   yabasic = callPackage ../development/interpreters/yabasic { };
- 
-   wasm-pack = callPackage ../development/tools/wasm-pack {
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230383
+base-commit: 08faead2a3dfbe99c77d859ae79251d167b2526c
