@@ -1,30 +1,40 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] terraform-providers: update 2023-05-06
-Date: Sat, 06 May 2023 03:39:35 +0000
-Message-ID: <230253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] terraform-providers.acme: 2.13.1 -> 2.14.0
+Date: Sat, 06 May 2023 03:39:36 +0000
+Message-ID: <230253.patch.6b4b47120928@nixpkgs.nixlore.dev>
+In-Reply-To: <230253@nixpkgs.nixlore.dev>
+References: <230253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230253/commits/6b4b4712092869a76f74b8cce732fe1ef0ef9616
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
-
-https://github.com/NixOS/nixpkgs/actions/runs/4899384013
-
-These providers failed to update:
-```
-
-```
-
-Check that all providers build with:
-```
-@ofborg build terraform.full
-```
-If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230253
-base-commit: 6e500cb14cc8690dd64b72811fc75b2e30ac3d08
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index f07a7fa3ddca..a797be7b84f2 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -9,14 +9,14 @@
+     "vendorHash": null
+   },
+   "acme": {
+-    "hash": "sha256-uyycmae+OAZ/dC4GReEF5xrClQvophLX1/EZv+kpFU4=",
++    "hash": "sha256-Q8uoWKdpo6S3XHyZrMvUqxY08IOoHmRhmS/3fuShr8s=",
+     "homepage": "https://registry.terraform.io/providers/vancluever/acme",
+     "owner": "vancluever",
+     "proxyVendor": true,
+     "repo": "terraform-provider-acme",
+-    "rev": "v2.13.1",
++    "rev": "v2.14.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-C78RPGpENvn6mBm8xsnl3DXKUQ0xtdN8k25t8USigWE="
++    "vendorHash": "sha256-VizPxWLvNpZ9FAs8FGuBhXjJoxhePiB/RIzbNfiEwOQ="
+   },
+   "age": {
+     "hash": "sha256-bJrzjvkrCX93bNqCA+FdRibHnAw6cb61StqtwUY5ok4=",
