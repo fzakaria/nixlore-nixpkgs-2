@@ -1,37 +1,20 @@
-From: "Elian Doran" <contact@eliandoran.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slack: fix verbose logs
-Date: Sat, 06 May 2023 21:46:26 +0000
-Message-ID: <230400.patch.a32929329897@nixpkgs.nixlore.dev>
-In-Reply-To: <230400@nixpkgs.nixlore.dev>
-References: <230400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.11] fetchpatch: add "decoder" argument for gerrit
+Date: Sat, 06 May 2023 21:47:20 +0000
+Message-ID: <230401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230400/commits/a3292932989737f5721a0c778d41edfb51d26b8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230401
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, the desktop file of the Slack desktop client will output its
-verbose logs to the system logs. To fix this, the '-s' flag which will
-reduce the log level.
+Bot-based backport to `release-22.11`, triggered by a label in #133604.
 
-(cherry picked from commit b5292b3eedddb37aa8c2d6eeb5eaa1e7caa49373)
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- .../networking/instant-messengers/slack/default.nix            | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-index 1f0d00e63785..c317c2aaff9c 100644
---- a/pkgs/applications/networking/instant-messengers/slack/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
-@@ -177,7 +177,8 @@ let
-       # Fix the desktop link
-       substituteInPlace $out/share/applications/slack.desktop \
-         --replace /usr/bin/ $out/bin/ \
--        --replace /usr/share/ $out/share/
-+        --replace /usr/share/ $out/share/ \
-+        --replace bin/slack "bin/slack -s"
- 
-       runHook postInstall
-     '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/230401
+base-commit: d724b57823f2ab2c879a840a426a607bbab2b730
