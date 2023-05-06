@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: allow arbitrary parameters in upstream servers
-Date: Sat, 06 May 2023 17:30:26 +0000
-Message-ID: <224688.rc1186724994@nixpkgs.nixlore.dev>
+Date: Sat, 06 May 2023 17:33:31 +0000
+Message-ID: <224688.rc1186725361@nixpkgs.nixlore.dev>
 In-Reply-To: <224688.rc1186719985@nixpkgs.nixlore.dev>
 References: <224688@nixpkgs.nixlore.dev> <224688.rc1186719985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224688#discussion_r1186724994
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224688#discussion_r1186725361
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,16 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -                      requests when the primary servers are unavailable.
 > -                    '';
 
-Returned `backup` option.
-Error with use `freeformType = with types; attrOf (oneOf [ bool int str ]);`:
-```
-       error: undefined variable 'attrOf'
-
-       at /nix/store/qx77h4vzv2j8lp9s1mvm1xlda8cq45zh-nixos/modules/services/web-servers/nginx/default.nix:925:44:
-
-          924|               type = types.attrsOf (types.submodule {
-          925|                 freeformType = with types; attrOf (oneOf [ bool int str ]);
-             |                                            ^
-          926|                 options = {
-
-```
+`attrsOf`
