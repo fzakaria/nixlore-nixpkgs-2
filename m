@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix Codeowners errors
-Date: Sat, 06 May 2023 14:44:06 +0000
-Message-ID: <217312.rc1186706585@nixpkgs.nixlore.dev>
-In-Reply-To: <217312.rc1185519706@nixpkgs.nixlore.dev>
-References: <217312@nixpkgs.nixlore.dev> <217312.rc1185519706@nixpkgs.nixlore.dev>
+Date: Sat, 06 May 2023 14:44:17 +0000
+Message-ID: <217312.rc1186706611@nixpkgs.nixlore.dev>
+In-Reply-To: <217312.rc1181074245@nixpkgs.nixlore.dev>
+References: <217312@nixpkgs.nixlore.dev> <217312.rc1181074245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217312#discussion_r1186706585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217312#discussion_r1186706611
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -134,7 +134,7 @@
->  /pkgs/development/ruby-modules      @marsam
->  
->  # Rust
-> -/pkgs/development/compilers/rust @Mic92 @LnL7 @zowoq @winterqt @figsoda
-> +/pkgs/development/compilers/rust @Mic92 @zowoq @winterqt @figsoda
+> @@ -66,22 +66,22 @@
+> [...]
+> +/nixos/doc/manual/development/meta-attributes.xml
+> +/nixos/doc/manual/development/option-declarations.xml
+> +/nixos/doc/manual/development/option-def.xml
+> +/nixos/doc/manual/development/option-types.xml
+> +/nixos/doc/manual/development/replace-modules.xml
+> +/nixos/doc/manual/development/writing-modules.xml
+> +/nixos/doc/manual/man-nixos-option.xml
+> +/nixos/modules/installer/tools/nixos-option.sh
 
-That commit is already on master after a rebase, so this not really up for discussion here.
+I just dropped them. Thanks for the reminder.
