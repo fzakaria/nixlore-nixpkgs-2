@@ -1,10 +1,10 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libcamera: does not build reproducibly
-Date: Sat, 06 May 2023 08:25:25 +0000
-Message-ID: <230289@nixpkgs.nixlore.dev>
+Subject: ibus: does not build reproducibly
+Date: Sat, 06 May 2023 08:26:45 +0000
+Message-ID: <230290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230290
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,19 @@ Fixing bit-by-bit reproducibility also has additional advantages, such as avoidi
 
 ### Steps To Reproduce
 ```
-nix-build '<nixpkgs>' -A libcamera --check --keep-failed
+nix-build '<nixpkgs>' -A ibus --check --keep-failed
 ```
 You can use `diffoscope` to analyze the differences in the output of the two builds.
 
 To view the build log of the build that produced the artifact in the binary cache:
 ```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A libcamera)
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A ibus)
 ```
-https://reproducible.nixos.org/nixos-iso-gnome-runtime/diff/ca6a6c175d00d0d339adf9e2936a13f8ed3022f5f962bb230a6f58f07e0c0952-77efcdf3af00279338cf4bfa507ce57839aa38153d631243eabb8728f1e741d5.html
+### Additional context
+
+https://reproducible.nixos.org/nixos-iso-gnome-runtime/diff/04da98f125e870a6e64e22abddfb0c8a1efad28ac88a405a5542288493ba0cb5-7fd954c900f9201647b92c93c6a211adbc117d2d132b8eaebd73a8d0d5e6cbc1.html
+
+/cc @ttuegel
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230289
+GitHub: https://github.com/NixOS/nixpkgs/issues/230290
