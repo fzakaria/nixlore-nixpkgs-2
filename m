@@ -1,40 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsrecon: 1.1.3 -> 1.1.4
-Date: Sat, 06 May 2023 15:31:37 +0000
-Message-ID: <230358.patch.c9581eaf4377@nixpkgs.nixlore.dev>
-In-Reply-To: <230358@nixpkgs.nixlore.dev>
-References: <230358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/options: fix rendering of options with only a defaultText
+Date: Sat, 06 May 2023 15:40:52 +0000
+Message-ID: <230353.rc1186712997@nixpkgs.nixlore.dev>
+In-Reply-To: <230353.rc1186708724@nixpkgs.nixlore.dev>
+References: <230353@nixpkgs.nixlore.dev> <230353.rc1186708724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230358/commits/c9581eaf4377aca74cd56dceb104edcc77c16429
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230353#discussion_r1186712997
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/darkoperator/dnsrecon/compare/1.1.3...1.1.4
----
- pkgs/tools/security/dnsrecon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -280,7 +280,7 @@ rec {
+>                renderOptionValue opt.example
+>              );
+>          }
+> -        // optionalAttrs (opt ? default) {
+> +        // optionalAttrs (opt ? defaultText || opt ? default) {
 
-diff --git a/pkgs/tools/security/dnsrecon/default.nix b/pkgs/tools/security/dnsrecon/default.nix
-index 8eb823c7f0f7..a63205d9ba06 100644
---- a/pkgs/tools/security/dnsrecon/default.nix
-+++ b/pkgs/tools/security/dnsrecon/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "dnsrecon";
--  version = "1.1.3";
-+  version = "1.1.4";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "darkoperator";
-     repo = pname;
-     rev = version;
--    hash = "sha256-V4/6VUlMizy8EN8ajN56YF+COn3/dfmD0997R+iR86g=";
-+    hash = "sha256-DtyYYNtv0Zk8103NN+vlnr3Etv0bAZ6+A2CXeZZgiUg=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+No wonder it was broken then.
