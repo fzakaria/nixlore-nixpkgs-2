@@ -1,33 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: strip kernel to avoid reference cycles
-Date: Fri, 05 May 2023 21:36:26 +0000
-Message-ID: <228018.rc1186516154@nixpkgs.nixlore.dev>
-In-Reply-To: <228018.rc1181024259@nixpkgs.nixlore.dev>
-References: <228018@nixpkgs.nixlore.dev> <228018.rc1181024259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: fix diskless VMs
+Date: Sat, 06 May 2023 08:05:18 +0000
+Message-ID: <228047.c1537084775@nixpkgs.nixlore.dev>
+In-Reply-To: <228047@nixpkgs.nixlore.dev>
+References: <228047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228018#discussion_r1186516154
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228047#issuecomment-1537084775
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -376,6 +379,10 @@ stdenv.mkDerivation ({
->    preFixup = ''
->      # Don't strip $dev/lib/modules/*/vmlinux
->      stripDebugList="$(cd $dev && echo lib/modules/*/build/*/)"
-> +  '' + lib.optionalString (stdenv.hostPlatform.isPower64) ''
-> +    $STRIP -s $out/zImage || true
-> +  '' + lib.optionalString (stdenv.hostPlatform.isMips) ''
-> +    $STRIP -s $out/vmlinux || true
+This merge brought back some channel-blocking errors https://hydra.nixos.org/eval/1794619  (related to PR #229826)
 
-> I'd rather have the stripping done by the kernel build system where it supports it
-
-Okay, if that's your goal I will see what I can do.
-
-> because they'll do a better job of setting the right flags, I think.
-
-Well, I'm not sure I agree with that.  I've been dismayed at how little of the build process machinery is shared across architectures.  In a lot of places they just reimplement the same thing multiple times, and then those implementations drift out of sync with each other.  MIPS is especially bad here.
-
-But I will give it a try.
+I hope that some of you understand why, or at least better than me.
