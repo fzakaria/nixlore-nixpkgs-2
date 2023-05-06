@@ -1,66 +1,40 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "kalebpace" <kalebpace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Some files of selenium python module are not packaged
-Date: Sat, 06 May 2023 00:48:12 +0000
-Message-ID: <230232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] balena-cli: 15.2.2 -> 15.2.3
+Date: Sat, 06 May 2023 00:59:54 +0000
+Message-ID: <230233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230232
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230233
+X-GitHub-Login: kalebpace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Some files of selenium python module is not packaged. `webdriver_prefs.json` is one of they.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Running `nix shell --impure --expr 'with import <nixpkgs>{}; python3.withPackages (ps: [ ps.selenium ])' -c python -c 'from selenium import webdriver; webdriver.FirefoxProfile(".")'` produces
-```
-<string>:1: DeprecationWarning: firefox_profile has been deprecated, please use an Options object
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/nix/store/g182hmqdw2bk7bynfpb2wm20nw9sdar5-python3-3.10.9-env/lib/python3.10/site-packages/selenium/webdriver/firefox/firefox_profile.py", line 60, in __init__
-    with open(
-FileNotFoundError: [Errno 2] No such file or directory: '/nix/store/g182hmqdw2bk7bynfpb2wm20nw9sdar5-python3-3.10.9-env/lib/python3.10/site-packages/selenium/webdriver/firefox/webdriver_prefs.json'
-```
-2. This error is not found on in a fresh python container, `docker run -it --rm python bash` and `pip install selenium && python -c 'from selenium import webdriver; webdriver.FirefoxProfile(".")'`. Moreover in this python container `find / -name webdriver_prefs.json` shows
-```
-/usr/local/lib/python3.11/site-packages/selenium/webdriver/firefox/webdriver_prefs.json
-```
-While `ls "$(dirname "$(find / -name webdriver_prefs.json)")"` shows
-```
-__init__.py  extension_connection.py  firefox_profile.py  remote_connection.py  webdriver.py
-__pycache__  firefox_binary.py        options.py          service.py            webdriver_prefs.json
-```
-But on nixos `ls /nix/store/g182hmqdw2bk7bynfpb2wm20nw9sdar5-python3-3.10.9-env/lib/python3.10/site-packages/selenium/webdriver/firefox` shows
-```
-extension_connection.py  firefox_profile.py  options.py   remote_connection.py  webdriver.py
-firefox_binary.py        __init__.py         __pycache__  service.py`
-```
-### Expected behavior
-I expected `nix shell --impure --expr 'with import <nixpkgs>{}; python3.withPackages (ps: [ ps.selenium ])' -c python -c 'from selenium import webdriver; webdriver.FirefoxProfile(".")'` works.
+Added hashes for darwin
 
-### Notify maintainers
-@jraygauthier @SuperSandro2000
+###### Things done
 
-### Additional Context
-Upstream copied `webdriver_prefs.json` into `webdriver/firefox/`
-https://github.com/SeleniumHQ/selenium/blob/deceb80a74102eae1ffc56b83c4cf963ba3c0e39/py/BUILD.bazel#L91-L95
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-nix-shell -p nix-info --run "nix-info -m"
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.89, NixOS, 23.05 (Stoat), 23.05pre457777.b1f87ca164a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230232
+GitHub: https://github.com/NixOS/nixpkgs/pull/230233
+base-commit: c09f225ad50e697789b0a9e65bb2b2ce901c8516
