@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treesheets: unstable-2023-05-03 -> unstable-2023-05-04
-Date: Sat, 06 May 2023 09:58:36 +0000
-Message-ID: <230293.merged.1683367116@nixpkgs.nixlore.dev>
-In-Reply-To: <230293@nixpkgs.nixlore.dev>
-References: <230293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_latest: 3.89 -> 3.89.1
+Date: Sat, 06 May 2023 10:00:11 +0000
+Message-ID: <230228.c1537106560@nixpkgs.nixlore.dev>
+In-Reply-To: <230228@nixpkgs.nixlore.dev>
+References: <230228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230293
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230228#issuecomment-1537106560
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1138391243ca0b1b70c96466077e47caa9e5802.
+I suspect this is cert-only release really, but why not... this part isn't even a big rebuild.
