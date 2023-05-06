@@ -1,33 +1,29 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nootka: use getDev to access .dev attributes
-Date: Sat, 06 May 2023 12:46:26 +0000
-Message-ID: <230334.patch.e81a4ff2956a@nixpkgs.nixlore.dev>
-In-Reply-To: <230334@nixpkgs.nixlore.dev>
-References: <230334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: build with QT 6
+Date: Sat, 06 May 2023 12:48:34 +0000
+Message-ID: <230307.rc1186692988@nixpkgs.nixlore.dev>
+In-Reply-To: <230307.rc1186692525@nixpkgs.nixlore.dev>
+References: <230307@nixpkgs.nixlore.dev> <230307.rc1186692525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230334/commits/e81a4ff2956a843cd90f0d6cdbba2783d8d9c690
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230307#discussion_r1186692988
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To allow `libjack2` to extract headers to a separare `.dev` output
-`nootka` should refer to it via `getDev` indirection.
----
- pkgs/applications/audio/nootka/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+> @@ -108,11 +109,11 @@ stdenv.mkDerivation {
+> [...]
+> -  ] ++ lib.optionals withQt (with qt5; [ qtbase qtmultimedia qtsvg qttools ])
+> -  ++ lib.optionals (withQt && stdenv.isLinux) [ qt5.qtwayland ]
+> +  ] ++ lib.optionals withQt (with qt6; [ qtbase qtmultimedia qtsvg qttools qt5compat ])
+> +  ++ lib.optionals (withQt && stdenv.isLinux) [ qt6.qtwayland ]
+>    ++ lib.optionals stdenv.isLinux [ libcap libnl sbc ]
+>    ++ lib.optionals stdenv.isDarwin [ SystemConfiguration ApplicationServices gmp ]
+> -  ++ lib.optionals (withQt && stdenv.isDarwin) (with qt5; [ qtmacextras ]);
+> +  ++ lib.optionals (withQt && stdenv.isDarwin) (with qt6; [ qtmacextras ]);
 
-diff --git a/pkgs/applications/audio/nootka/default.nix b/pkgs/applications/audio/nootka/default.nix
-index 2b2372c6d87f..3ce835138f6d 100644
---- a/pkgs/applications/audio/nootka/default.nix
-+++ b/pkgs/applications/audio/nootka/default.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   cmakeFlags = [
--    "-DCMAKE_INCLUDE_PATH=${libjack2}/include/jack;${libpulseaudio.dev}/include/pulse"
-+    "-DCMAKE_INCLUDE_PATH=${lib.getDev libjack2}/include/jack;${lib.getDev libpulseaudio}/include/pulse"
-     "-DENABLE_JACK=ON"
-     "-DENABLE_PULSEAUDIO=ON"
-   ];
+> Looks like `qtmacextras` does not exist as a module in Qt6. Does this break WireShark on macOS using Qt6 or is this no longer required with the new version?
+
+Qtmacextras [no longer exists](https://www.qt.io/blog/qt-extras-modules-in-qt-6) in qt6, this line should be deleted.
