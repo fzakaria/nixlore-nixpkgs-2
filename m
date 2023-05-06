@@ -1,18 +1,17 @@
-From: "ovitente" <ovitente@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia drivers with linuxPackages_latest
-Date: Thu, 04 May 2023 22:02:18 +0000
-Message-ID: <221035.c1535465909@nixpkgs.nixlore.dev>
-In-Reply-To: <221035@nixpkgs.nixlore.dev>
-References: <221035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coltrane: init at 4.1.1
+Date: Sat, 06 May 2023 02:30:37 +0000
+Message-ID: <220825.c1536990237@nixpkgs.nixlore.dev>
+In-Reply-To: <220825@nixpkgs.nixlore.dev>
+References: <220825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221035#issuecomment-1535465909
-X-GitHub-Login: ovitente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220825#issuecomment-1536990237
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have lenovo legion 7 pro with intel and nvidia rtx4080.
-And before i found and read this issue - i was not able to make any graphic system work on this kernel and latest nvidia drivers.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I was desperate, but this `boot.kernelPackages = pkgs.linuxPackages_6_1;` worked for me, and now i see lightdm. Thank you!
+https://discourse.nixos.org/t/prs-already-reviewed/2617/931
