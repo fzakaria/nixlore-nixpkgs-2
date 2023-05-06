@@ -1,15 +1,29 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Gnote
-Date: Sat, 06 May 2023 02:37:57 +0000
-Message-ID: <227679.c1536994041@nixpkgs.nixlore.dev>
-In-Reply-To: <227679@nixpkgs.nixlore.dev>
-References: <227679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yarsi: init at 0.1.0
+Date: Sat, 06 May 2023 05:17:08 +0000
+Message-ID: <227619.rc1186638735@nixpkgs.nixlore.dev>
+In-Reply-To: <227619.patch.cbf6ac668208@nixpkgs.nixlore.dev>
+References: <227619@nixpkgs.nixlore.dev> <227619.patch.cbf6ac668208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227679#issuecomment-1536994041
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227619#discussion_r1186638735
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A [PR draft](https://github.com/NixOS/nixpkgs/pull/174827) exists although I am unsure if it's being worked on
+> diff --git a/pkgs/tools/misc/yarsi/default.nix b/pkgs/tools/misc/yarsi/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "yarsi";
+> +  version = "0.1.0";
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    sha256 = "sha256-jyiKB2VdCRUzLjD8XaFQOIkgI6gE8uM0ztx4vqd6SrM=";
+
+```suggestion
+    hash = "sha256-jyiKB2VdCRUzLjD8XaFQOIkgI6gE8uM0ztx4vqd6SrM=";
+```
