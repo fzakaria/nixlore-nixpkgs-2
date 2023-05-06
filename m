@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.33.1 -> 1.33.2
-Date: Sat, 06 May 2023 07:12:41 +0000
-Message-ID: <230273.patch.51c106faf8c0@nixpkgs.nixlore.dev>
-In-Reply-To: <230273@nixpkgs.nixlore.dev>
-References: <230273@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.eio:_init_at_0.10;_mtime:_1.4.0_?= =?utf-8?q?=E2=86=92_2.0.0;_iomux_init_at_0.3;_domain-local-await:_init_at?= =?utf-8?q?_0.2.0?=
+Date: Sat, 06 May 2023 07:13:49 +0000
+Message-ID: <230270.c1537075162@nixpkgs.nixlore.dev>
+In-Reply-To: <230270@nixpkgs.nixlore.dev>
+References: <230270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230273/commits/51c106faf8c04991bd5d9005e7ade765d345985c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230270#issuecomment-1537075162
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 7330e8d893f2..f5ec698c9cea 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -12,15 +12,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.33.1";
-+  version = "1.33.2";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-GQouxU48raJUXzV6IT0LSyb7z5LuICdVKD0OHqPFtGo=";
-+    hash = "sha256-YXOo3YrycsZ8Njxx20B4ySjyfI5jiDCZenYr4ONC9fM=";
-   };
--  cargoHash = "sha256-PRlNp3dF9RLxmbmzD3fdso8PD/NEQIrtywHOsKcUHAA=";
-+  cargoHash = "sha256-dQwcY8OnzW6xcmQPbteN18uqgxlq52tVZWynTv6Ci9E=";
- 
-   postPatch = ''
-     # upstream uses lld on aarch64-darwin for faster builds
+@anmonteiro I added a commit in the middle for 1.x. Does it suffice? To test, I built `ocamlPackages.progress`; `ocaml4.14.1-mtime-1.4.0` was used and it built.
