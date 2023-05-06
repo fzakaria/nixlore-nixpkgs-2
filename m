@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "btobolaski" <btobolaski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: fix installCheck on darwin
-Date: Sat, 06 May 2023 17:47:46 +0000
-Message-ID: <230348.merged.1683395266@nixpkgs.nixlore.dev>
-In-Reply-To: <230348@nixpkgs.nixlore.dev>
-References: <230348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: Add libstdc++ to the wrapper
+Date: Sat, 06 May 2023 17:49:12 +0000
+Message-ID: <230234.rc1186726982@nixpkgs.nixlore.dev>
+In-Reply-To: <230234.rc1186674259@nixpkgs.nixlore.dev>
+References: <230234@nixpkgs.nixlore.dev> <230234.rc1186674259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230348
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230234#discussion_r1186726982
+X-GitHub-Login: btobolaski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11fc1f224f53576457787d6c68ae192a0c26f279.
+> diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
+> @@ -56,7 +57,8 @@ stdenv.mkDerivation rec {
+>      makeWrapper ${electron}/bin/electron $out/bin/${pname} \
+>        --set "LOCAL_GIT_DIRECTORY" ${git} \
+>        --add-flags $out/share/${pname}/resources/app \
+> -      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+> +      --prefix LD_LIBRARY_PATH : "${gcc.cc.lib}/lib"
+
+learn something new everyday.
