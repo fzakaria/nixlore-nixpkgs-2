@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.smpplib: 2.2.2 -> 2.2.3
-Date: Sat, 06 May 2023 14:08:37 +0000
-Message-ID: <230183.merged.1683382117@nixpkgs.nixlore.dev>
-In-Reply-To: <230183@nixpkgs.nixlore.dev>
-References: <230183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update slither-analyzier & crytic-compiler & echidna
+Date: Sat, 06 May 2023 14:16:41 +0000
+Message-ID: <230067.rc1186703536@nixpkgs.nixlore.dev>
+In-Reply-To: <230067.patch.d20ff6f76423@nixpkgs.nixlore.dev>
+References: <230067@nixpkgs.nixlore.dev> <230067.patch.d20ff6f76423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230183
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230067#discussion_r1186703536
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20d18c11c2d5ff913455dd7bb1da79862e73e178.
+> diff --git a/pkgs/tools/security/echidna/default.nix b/pkgs/tools/security/echidna/default.nix
+> @@ -1,36 +1,31 @@
+>  { lib
+
+Isn't this mostly auto generated?
