@@ -1,93 +1,40 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nixos/qemu-vm: fix diskless VMs"
-Date: Sat, 06 May 2023 19:42:43 +0000
-Message-ID: <230386.patch.567490160158@nixpkgs.nixlore.dev>
-In-Reply-To: <230386@nixpkgs.nixlore.dev>
-References: <230386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages.lldb: deduplicate >10
+Date: Sat, 06 May 2023 19:44:08 +0000
+Message-ID: <230387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230386/commits/567490160158d4ffe870a62ae8ed58c271279a67
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230387
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/qemu-vm.nix | 27 +++++++-----------------
- 1 file changed, 8 insertions(+), 19 deletions(-)
+Once reviewed the commits will be squashed
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index b3f5bc7514c2..5f6bf4b39e97 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -272,7 +272,7 @@ let
-   suggestedRootDevice = {
-     "efi_bootloading_with_default_fs" = "${cfg.bootLoaderDevice}2";
-     "legacy_bootloading_with_default_fs" = "${cfg.bootLoaderDevice}1";
--    "direct_boot_with_default_fs" = lookupDriveDeviceName "root" cfg.qemu.drives;
-+    "direct_boot_with_default_fs" = cfg.bootLoaderDevice;
-     # This will enforce a NixOS module type checking error
-     # to ask explicitly the user to set a rootDevice.
-     # As it will look like `rootDevice = lib.mkDefault null;` after
-@@ -344,14 +344,14 @@ in
- 
-     virtualisation.bootLoaderDevice =
-       mkOption {
--        type = types.nullOr types.path;
--        default = if cfg.useBootLoader then lookupDriveDeviceName "root" cfg.qemu.drives else null;
--        defaultText = literalExpression ''if cfg.useBootLoader then lookupDriveDeviceName "root" cfg.qemu.drives else null;'';
-+        type = types.path;
-+        default = lookupDriveDeviceName "root" cfg.qemu.drives;
-+        defaultText = literalExpression ''lookupDriveDeviceName "root" cfg.qemu.drives'';
-         example = "/dev/vda";
-         description =
-           lib.mdDoc ''
-             The disk to be used for the boot filesystem.
--            By default, it is the same disk as the root filesystem if you use a bootloader, otherwise it's null.
-+            By default, it is the same disk as the root filesystem.
-           '';
-         };
- 
-@@ -862,16 +862,6 @@ in
-                 Invalid virtualisation.forwardPorts.<entry ${toString i}>.guest.address:
-                   The address must be in the default VLAN (10.0.2.0/24).
-               '';
--            }
--          { assertion = cfg.useBootLoader -> cfg.diskImage != null;
--            message =
--              ''
--                Currently, bootloaders cannot be used with a tmpfs disk image.
--                It would require some rework in the boot configuration mechanism
--                to detect the proper boot partition in UEFI scenarios for example.
--
--                If you are interested into this feature, please open an issue or open a pull request.
--              '';
-           }
-         ]));
- 
-@@ -899,8 +889,7 @@ in
-     # legacy and UEFI. In order to avoid this, we have to put "nodev" to force UEFI-only installs.
-     # Otherwise, we set the proper bootloader device for this.
-     # FIXME: make a sense of this mess wrt to multiple ESP present in the system, probably use boot.efiSysMountpoint?
--    boot.loader.grub.enable = cfg.useBootLoader;
--    boot.loader.grub.device = mkIf cfg.useBootLoader (mkVMOverride (if cfg.useEFIBoot then "nodev" else cfg.bootLoaderDevice));
-+    boot.loader.grub.device = mkVMOverride (if cfg.useEFIBoot then "nodev" else cfg.bootLoaderDevice);
-     boot.loader.grub.gfxmodeBios = with cfg.resolution; "${toString x}x${toString y}";
-     virtualisation.rootDevice = mkDefault suggestedRootDevice;
- 
-@@ -908,13 +897,13 @@ in
- 
-     boot.loader.supportsInitrdSecrets = mkIf (!cfg.useBootLoader) (mkVMOverride false);
- 
--    boot.initrd.extraUtilsCommands = lib.mkIf (cfg.useDefaultFilesystems && !config.boot.initrd.systemd.enable && cfg.diskImage != null)
-+    boot.initrd.extraUtilsCommands = lib.mkIf (cfg.useDefaultFilesystems && !config.boot.initrd.systemd.enable)
-       ''
-         # We need mke2fs in the initrd.
-         copy_bin_and_libs ${pkgs.e2fsprogs}/bin/mke2fs
-       '';
- 
--    boot.initrd.postDeviceCommands = lib.mkIf (cfg.useDefaultFilesystems && !config.boot.initrd.systemd.enable && cfg.diskImage != null)
-+    boot.initrd.postDeviceCommands = lib.mkIf (cfg.useDefaultFilesystems && !config.boot.initrd.systemd.enable)
-       ''
-         # If the disk image appears to be empty, run mke2fs to
-         # initialise.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230387
+base-commit: 1e237b7c3c0d544a0b1efacf22849a0ff261f7a6
