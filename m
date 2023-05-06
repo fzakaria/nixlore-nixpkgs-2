@@ -1,70 +1,15 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wamr: init at 1.2.2
-Date: Sat, 06 May 2023 19:53:32 +0000
-Message-ID: <230388.patch.cc16bceffe7f@nixpkgs.nixlore.dev>
-In-Reply-To: <230388@nixpkgs.nixlore.dev>
-References: <230388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] realesrgan-ncnn-vulkan: drop redundant libgcc dependency
+Date: Sat, 06 May 2023 19:54:40 +0000
+Message-ID: <230305.merged.1683402880@nixpkgs.nixlore.dev>
+In-Reply-To: <230305@nixpkgs.nixlore.dev>
+References: <230305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230388/commits/cc16bceffe7ff1d5e79d3f7c135781d25766d9b7
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230305
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/interpreters/wamr/default.nix | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/interpreters/wamr/default.nix
-
-diff --git a/pkgs/development/interpreters/wamr/default.nix b/pkgs/development/interpreters/wamr/default.nix
-new file mode 100644
-index 000000000000..da7f89ff1234
---- /dev/null
-+++ b/pkgs/development/interpreters/wamr/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "wamr";
-+  version = "1.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "bytecodealliance";
-+    repo = "wasm-micro-runtime";
-+    rev = "WAMR-${version}";
-+    hash = "sha256-jpT42up9HAVJpo03cFrffQQk2JiHEAEepBGlU4RUfNU=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  sourceRoot = "source/product-mini/platforms/linux";
-+
-+  meta = with lib; {
-+    description = "WebAssembly Micro Runtime";
-+    homepage = "https://github.com/bytecodealliance/wasm-micro-runtime";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ereslibre ];
-+    # TODO (ereslibre): this derivation should be improved to support
-+    # more platforms.
-+    broken = !stdenv.isLinux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 963c1d0769fa..a437f3d1e130 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39562,6 +39562,8 @@ with pkgs;
- 
-   wacomtablet = libsForQt5.callPackage ../tools/misc/wacomtablet { };
- 
-+  wamr = callPackage ../development/interpreters/wamr { };
-+
-   wasmer = callPackage ../development/interpreters/wasmer {
-     llvmPackages = llvmPackages_12;
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation SystemConfiguration Security;
+Merged into master as 2137dec76549db61decde0142c0c37a72f3c2b62.
