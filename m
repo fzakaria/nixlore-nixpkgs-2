@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix ambiguous unicode characters
-Date: Sat, 06 May 2023 14:54:55 +0000
-Message-ID: <229874.merged.1683384895@nixpkgs.nixlore.dev>
-In-Reply-To: <229874@nixpkgs.nixlore.dev>
-References: <229874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sftpgo: 2.4.5 -> 2.5.0
+Date: Sat, 06 May 2023 16:54:34 +0000
+Message-ID: <229818.c1537180901@nixpkgs.nixlore.dev>
+In-Reply-To: <229818@nixpkgs.nixlore.dev>
+References: <229818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229874
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229818#issuecomment-1537180901
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e2d4795407febe81a1893dd9f2dc602f9c1d3c2.
+What was the security flag for here?
