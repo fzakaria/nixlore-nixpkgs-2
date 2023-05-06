@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicetify-cli: 2.17.2 -> 2.18.0
+Subject: [PATCH 1/1] mob: 4.4.0 -> 4.4.1
 Date: Sat, 06 May 2023 03:38:24 +0000
-Message-ID: <230250.patch.091f07c34e54@nixpkgs.nixlore.dev>
-In-Reply-To: <230250@nixpkgs.nixlore.dev>
-References: <230250@nixpkgs.nixlore.dev>
+Message-ID: <230251.patch.6c3a1e27107b@nixpkgs.nixlore.dev>
+In-Reply-To: <230251@nixpkgs.nixlore.dev>
+References: <230251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230250/commits/091f07c34e54d7a96c711191d61f00364729ee2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230251/commits/6c3a1e27107ba8c2e3a3ba909c8e039a9e35299c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/spicetify-cli/default.nix | 4 ++--
+ pkgs/applications/misc/mob/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/spicetify-cli/default.nix b/pkgs/applications/misc/spicetify-cli/default.nix
-index 53faf60f92e6..fd8361592f99 100644
---- a/pkgs/applications/misc/spicetify-cli/default.nix
-+++ b/pkgs/applications/misc/spicetify-cli/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
+index 36855410fa65..97ab6a3354b1 100644
+--- a/pkgs/applications/misc/mob/default.nix
++++ b/pkgs/applications/misc/mob/default.nix
+@@ -9,13 +9,13 @@
  
  buildGoModule rec {
-   pname = "spicetify-cli";
--  version = "2.17.2";
-+  version = "2.18.0";
+   pname = "mob";
+-  version = "4.4.0";
++  version = "4.4.1";
  
    src = fetchFromGitHub {
-     owner = "spicetify";
+     owner = "remotemobprogramming";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-WVatvMdCp4BeCe5+hz933OAJIKaR4ChR22nVrl8tmIc=";
-+    sha256 = "sha256-k9fbChpHy997Mj+U9n/iiSGDdsHZ22AoYUkCHUMGfbo=";
+-    sha256 = "sha256-g2l/XeSyFem2Xi/lVgfbWW+nWHxAcQV/v+2AIqB0apM=";
++    sha256 = "sha256-Ovp+JsNqFcOMk054khSdvPebFsv/fQD1Ghox8J3YcgA=";
    };
  
-   vendorHash = "sha256-mAtwbYuzkHUqG4fr2JffcM8PmBsBrnHWyl4DvVzfJCw=";
+   vendorHash = null;
