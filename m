@@ -1,34 +1,30 @@
-From: "Kalle Lindqvist" <kalle.lindqvist@yutani.io>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flatpak: fix cp error in gtk-icon-cache trigger
-Date: Sat, 06 May 2023 22:18:55 +0000
-Message-ID: <230410.patch.613e71f7a2d1@nixpkgs.nixlore.dev>
-In-Reply-To: <230410@nixpkgs.nixlore.dev>
-References: <230410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] husky: init at 8.0.3
+Date: Sat, 06 May 2023 22:21:18 +0000
+Message-ID: <230346.rc1186752972@nixpkgs.nixlore.dev>
+In-Reply-To: <230346.r1415822981@nixpkgs.nixlore.dev>
+References: <230346@nixpkgs.nixlore.dev> <230346.r1415822981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230410/commits/613e71f7a2d1455d1b39a344d3ca96744584a69d
-X-GitHub-Login: ellakk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230346#discussion_r1186752972
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The file gets read only permissions which means that the trigger will
-fail on all subsequent runs after the first since its write protected.
-With -f we ignore the write protection of the file.
----
- pkgs/development/libraries/flatpak/fix-test-paths.patch | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/husky/default.nix b/pkgs/tools/misc/husky/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    hash = "sha256-KoF2+vikgFyCGjfKeaqkC720UVMuvCIn9ApDPKbudsA=";
+> +  };
+> +
+> +  npmDepsHash = "sha256-u1dndTKvInobva+71yI2vPiwrW9vqzAJ2sDAqT9YJsg=";
+> +
+> +  meta = with lib; {
+> +    description = "Git hooks made easy woof";
+> +    homepage = "https://github.com/typicode/husky";
 
-diff --git a/pkgs/development/libraries/flatpak/fix-test-paths.patch b/pkgs/development/libraries/flatpak/fix-test-paths.patch
-index 683cdbcaf18c..8aea82cf73a9 100644
---- a/pkgs/development/libraries/flatpak/fix-test-paths.patch
-+++ b/pkgs/development/libraries/flatpak/fix-test-paths.patch
-@@ -182,7 +182,7 @@ index d9fc8251..d8ddb96e 100755
-  
-  if command -v gtk-update-icon-cache >/dev/null && test -d "$1/exports/share/icons/hicolor"; then
- -    cp /usr/share/icons/hicolor/index.theme "$1/exports/share/icons/hicolor/"
--+    cp @hicolorIconTheme@/share/icons/hicolor/index.theme "$1/exports/share/icons/hicolor/"
-++    cp -f @hicolorIconTheme@/share/icons/hicolor/index.theme "$1/exports/share/icons/hicolor/"
-      for dir in "$1"/exports/share/icons/*; do
-          if test -f "$dir/index.theme"; then
- -            if ! gtk-update-icon-cache --quiet "$dir"; then
+```suggestion
+    homepage = "https://github.com/typicode/husky";
+    changelog = "https://github.com/typicode/husky/releases/tag/v${version}";
+```
