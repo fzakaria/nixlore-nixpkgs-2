@@ -1,15 +1,24 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ntfy-sh: build node dependencies with nodejs_18
-Date: Sat, 06 May 2023 13:04:33 +0000
-Message-ID: <230188.r1415772214@nixpkgs.nixlore.dev>
-In-Reply-To: <230188@nixpkgs.nixlore.dev>
-References: <230188@nixpkgs.nixlore.dev>
+Date: Sat, 06 May 2023 13:13:32 +0000
+Message-ID: <230188.rc1186696290@nixpkgs.nixlore.dev>
+In-Reply-To: <230188.rc1186694941@nixpkgs.nixlore.dev>
+References: <230188@nixpkgs.nixlore.dev> <230188.rc1186694941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230188#pullrequestreview-1415772214
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230188#discussion_r1186696290
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
+> @@ -6,7 +6,9 @@ let
+>    nodeDependencies = (import ./node-composition.nix {
+>      inherit pkgs nodejs;
+>      inherit (stdenv.hostPlatform) system;
+> -  }).nodeDependencies;
+> +  }).nodeDependencies.override {
+> +    buildInputs = with pkgs; [ pkgconfig pixman cairo pango ];
+
+`pkgconfig` does exist, and `pkg-config` is just an alias for it
