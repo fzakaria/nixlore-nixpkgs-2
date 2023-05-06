@@ -1,25 +1,42 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.zenity:_3.91.0_=E2=86=92_3.92.0?=
-Date: Sat, 06 May 2023 06:16:22 +0000
-Message-ID: <230084.c1537064173@nixpkgs.nixlore.dev>
-In-Reply-To: <230084@nixpkgs.nixlore.dev>
-References: <230084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-extension-manager: 0.4.0 -> 0.4.1
+Date: Sat, 06 May 2023 06:17:01 +0000
+Message-ID: <230265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230084#issuecomment-1537064173
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230265
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I tested:
+###### Description of changes
 
-- Budgie - Looks good, already [fixed in 10.7.2](//github.com/BuddiesOfBudgie/budgie-desktop/commit/b4949dfc1b46be44eb624c6e8d18462741915950)
-- Cinnamon - No issues yet but [muffin has no support](//github.com/linuxmint/muffin/issues/666)
-- GNOME - Looks good, not using zenity [since this PR](//gitlab.gnome.org/GNOME/mutter/-/merge_requests/2370)
-- MATE - No serious issues but xxx is not responding window [no longer shows](//github.com/mate-desktop/marco/issues/755)
-- Pantheon - Looks good, not using zenity [since this PR](https://github.com/elementary/gala/pull/1327/files)
+https://github.com/mjakeman/extension-manager/releases/tag/v0.4.1
 
-(Did not test xfce but [search result](https://github.com/search?q=org%3Axfce-mirror%20zenity&type=code) does not show zenity)
+Take note, the version string hasn't changed so it may appear as v0.4.0 in the 'About' dialog.
 
-(To be clear this PR has no breaking change, these issue came out from previous bumps)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230265
+base-commit: caf436a52b25164b71e0d48b671127ac2e2a5b75
