@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins.edgedb-vim: init at unstable-2022-10-26
-Date: Sat, 06 May 2023 01:55:50 +0000
-Message-ID: <230033.merged.1683338150@nixpkgs.nixlore.dev>
-In-Reply-To: <230033@nixpkgs.nixlore.dev>
-References: <230033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hqplayer-desktop: update tarball location and misc improvement
+Date: Sat, 06 May 2023 03:32:32 +0000
+Message-ID: <230019.merged.1683343952@nixpkgs.nixlore.dev>
+In-Reply-To: <230019@nixpkgs.nixlore.dev>
+References: <230019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230033
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230019
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9671f3924432b459378c13ccb6943df784ccaed.
+Merged into master as 6e500cb14cc8690dd64b72811fc75b2e30ac3d08.
