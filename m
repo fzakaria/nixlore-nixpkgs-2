@@ -1,40 +1,31 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: Fix lvm2 sd stage 1 tests
-Date: Sat, 06 May 2023 16:34:04 +0000
-Message-ID: <230366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: Fix lvm2 sd stage 1 tests
+Date: Sat, 06 May 2023 16:34:05 +0000
+Message-ID: <230366.patch.70660b7b43a6@nixpkgs.nixlore.dev>
+In-Reply-To: <230366@nixpkgs.nixlore.dev>
+References: <230366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230366/commits/70660b7b43a69317ee78bcc9342e9164d03a77bd
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Now that `useBootLoader` implies a whole root fs disk image, we can't just change the root device like this anymore.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230366
-base-commit: 9ce9c2940c7136e0efa3a7dde3219e7932936f66
+ nixos/tests/lvm2/systemd-stage-1.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/tests/lvm2/systemd-stage-1.nix b/nixos/tests/lvm2/systemd-stage-1.nix
+index b711cd22d7f4..656fb783a935 100644
+--- a/nixos/tests/lvm2/systemd-stage-1.nix
++++ b/nixos/tests/lvm2/systemd-stage-1.nix
+@@ -64,6 +64,8 @@ in import ../make-test-python.nix ({ pkgs, ... }: {
+     virtualisation = {
+       emptyDiskImages = [ 8192 8192 ];
+       useBootLoader = true;
++      useNixStoreImage = false;
++      mountHostNixStore = true;
+       useEFIBoot = true;
+     };
+     boot.loader.systemd-boot.enable = true;
