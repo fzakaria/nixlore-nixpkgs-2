@@ -1,35 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js: module init, zwave-js-server: init at 1.33.0
-Date: Sat, 06 May 2023 19:09:05 +0000
-Message-ID: <230380.rc1186735301@nixpkgs.nixlore.dev>
-In-Reply-To: <230380@nixpkgs.nixlore.dev>
-References: <230380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] wireshark: 4.0.4 -> 4.0.5
+Date: Sat, 06 May 2023 19:10:13 +0000
+Message-ID: <230381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230380#discussion_r1186735301
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230381
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/zwave-js-server.nix b/nixos/modules/services/home-automation/zwave-js-server.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +
-> +    users.users."${cfg.user}" = {
-> +      isSystemUser = true;
-> +      inherit (cfg) group;
-> +      extraGroups = [ "dialout" ];
-> +    };
-> +
-> +    users.groups."${cfg.group}" = {};
+Bot-based backport to `release-22.11`, triggered by a label in #227852.
 
-```nix
-systemd.services.zwave-js-server.serviceConfig = {
-  DynamicUser = true;
-  User = "zwave-js";
-  SupplementaryGroups = [ "dialout" ];
-}
-```
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Not sure why we'd need a customizable user to run as.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230381
+base-commit: adc7c6f1bbaa73cda26be2323353b63a05b42f61
