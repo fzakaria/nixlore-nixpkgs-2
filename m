@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k8sgpt: init at 0.3.5
-Date: Sat, 06 May 2023 18:26:08 +0000
-Message-ID: <230061.r1415805714@nixpkgs.nixlore.dev>
-In-Reply-To: <230061@nixpkgs.nixlore.dev>
-References: <230061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollum: 5.3.0 -> 5.3.2
+Date: Sat, 06 May 2023 18:27:12 +0000
+Message-ID: <230133.c1537197304@nixpkgs.nixlore.dev>
+In-Reply-To: <230133@nixpkgs.nixlore.dev>
+References: <230133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230061#pullrequestreview-1415805714
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230133#issuecomment-1537197304
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+This fails to build - please see  #230203 which addresses the reason for the failure.
