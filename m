@@ -1,39 +1,39 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam beta client can't find gsettings schemas
-Date: Sat, 06 May 2023 14:41:11 +0000
-Message-ID: <230246.c1537156273@nixpkgs.nixlore.dev>
-In-Reply-To: <230246@nixpkgs.nixlore.dev>
-References: <230246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password-gui: 8.10.5-10.BETA -> 8.10.6-20.BETA
+Date: Sat, 06 May 2023 14:42:05 +0000
+Message-ID: <230349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230246#issuecomment-1537156273
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230349
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to fix this by overriding steam, adding `gsettings-desktop-schemas` and setting `XDG_DATA_DIRS`:
+###### Description of changes
+Updated to latest beta in hope that it addresses random crashes (which it does from my first tests so far) I encounter and in contact with support.
 
-```nix
-# configuration.nix
-{
-# ...
-  programs.steam.package = pkgs.steam.override {
-    # Default values
-    extraLibraries = pkgs: with config.hardware.opengl;
-      if pkgs.hostPlatform.is64bit
-      then [ package ] ++ extraPackages
-      else [ package32 ] ++ extraPackages32;
+###### Things done
 
-    extraPkgs = pkgs: with pkgs; [
-      gsettings-desktop-schemas
-      xdg-user-dirs # Not obligatory, but steam tries to use it
-    ];
-    extraEnv = {
-      XDG_DATA_DIRS = "/usr/share";
-    };
-  };
-  # ...
-}
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230349
+base-commit: 67486d98ab3942f2a70fcf22797c1c42c82d8101
