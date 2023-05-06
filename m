@@ -1,15 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hqplayer-desktop: update tarball location and misc improvement
-Date: Sat, 06 May 2023 03:32:48 +0000
-Message-ID: <230019.c1537033450@nixpkgs.nixlore.dev>
-In-Reply-To: <230019@nixpkgs.nixlore.dev>
-References: <230019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butt: init at 0.1.37
+Date: Sat, 06 May 2023 05:15:48 +0000
+Message-ID: <229856.rc1186638208@nixpkgs.nixlore.dev>
+In-Reply-To: <229856.rc1185040514@nixpkgs.nixlore.dev>
+References: <229856@nixpkgs.nixlore.dev> <229856.rc1185040514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230019#issuecomment-1537033450
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229856#discussion_r1186638208
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing `hqplayerd` may also be needed
+> diff --git a/pkgs/applications/audio/butt/default.nix b/pkgs/applications/audio/butt/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    cp -r usr/share $out/
+> +  '';
+> +
+> +  meta = {
+> +    description =
+> +      "butt (broadcast using this tool) is an easy to use, multi OS streaming tool";
+> +    homepage = "https://danielnoethen.de/butt/";
+> +    license = lib.licenses.gpl2;
+
+Is it `gpl2Only`?
