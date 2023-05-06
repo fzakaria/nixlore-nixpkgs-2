@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [22.11] Backport llvmPackages_16
-Date: Sat, 06 May 2023 14:35:41 +0000
-Message-ID: <230327.merged.1683383741@nixpkgs.nixlore.dev>
-In-Reply-To: <230327@nixpkgs.nixlore.dev>
-References: <230327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] furtherance: 1.6.0 -> 1.7.0
+Date: Sat, 06 May 2023 14:37:11 +0000
+Message-ID: <230249.rc1186705820@nixpkgs.nixlore.dev>
+In-Reply-To: <230249.rc1186674493@nixpkgs.nixlore.dev>
+References: <230249@nixpkgs.nixlore.dev> <230249.rc1186674493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230327
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230249#discussion_r1186705820
+X-GitHub-Login: CaptainJawZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as adc7c6f1bbaa73cda26be2323353b63a05b42f61.
+> diff --git a/pkgs/applications/misc/furtherance/default.nix b/pkgs/applications/misc/furtherance/default.nix
+> @@ -30,13 +31,7 @@ stdenv.mkDerivation rec {
+> [...]
+> -  buildInputs = [
+> -    dbus
+> -    glib
+> -    gtk4
+> -    libadwaita
+> -    sqlite
+> -  ];
+> +  buildInputs = [ dbus glib gtk4 libadwaita sqlite ];
+
+Sorry about that, forgot to untoggle the autoformatter.
