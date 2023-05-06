@@ -1,40 +1,51 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] realesrgan-ncnn-vulkan: drop redundant libgcc dependency
-Date: Sat, 06 May 2023 10:05:39 +0000
-Message-ID: <230305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] realesrgan-ncnn-vulkan: drop redundant libgcc dependency
+Date: Sat, 06 May 2023 10:05:40 +0000
+Message-ID: <230305.patch.dd6726df6cc9@nixpkgs.nixlore.dev>
+In-Reply-To: <230305@nixpkgs.nixlore.dev>
+References: <230305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230305/commits/dd6726df6cc90532300cdac87ad229cc30d9e8ad
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libgcc` should normally be provided by `gcc` `stdenv` directly. Checked with `diffoscope` that final output did not change.
+`libgcc` should normally be provided by `gcc` `stdenv` directly.
+Checked with `diffoscope` that final output did not change.
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+While at it added all platforms to supported list.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230305
-base-commit: 2b8f1156a80abc2fc5842f34bd38f197b0935c1b
+ pkgs/tools/graphics/realesrgan-ncnn-vulkan/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/graphics/realesrgan-ncnn-vulkan/default.nix b/pkgs/tools/graphics/realesrgan-ncnn-vulkan/default.nix
+index b41f2cc49d45..d7abf3787e4a 100644
+--- a/pkgs/tools/graphics/realesrgan-ncnn-vulkan/default.nix
++++ b/pkgs/tools/graphics/realesrgan-ncnn-vulkan/default.nix
+@@ -7,7 +7,6 @@
+ , vulkan-headers
+ , vulkan-loader
+ , glslang
+-, libgcc
+ , libwebp
+ , ncnn
+ }:
+@@ -44,8 +43,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ vulkan-headers vulkan-loader glslang libwebp ncnn ]
+-    ++ lib.optional (!stdenv.isDarwin) libgcc;
++  buildInputs = [ vulkan-headers vulkan-loader glslang libwebp ncnn ];
+ 
+   postPatch = ''
+     substituteInPlace main.cpp --replace REPLACE_MODELS $out/share/models
+@@ -62,5 +60,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan";
+     license = licenses.mit;
+     maintainers = with maintainers; [ tilcreator ];
++    platforms = platforms.all;
+   };
+ }
