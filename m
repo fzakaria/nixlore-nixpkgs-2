@@ -1,21 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20230429 -> 0.10.0.20230506
-Date: Sat, 06 May 2023 13:02:02 +0000
-Message-ID: <230332.c1537137696@nixpkgs.nixlore.dev>
-In-Reply-To: <230332@nixpkgs.nixlore.dev>
-References: <230332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: build node dependencies with nodejs_18
+Date: Sat, 06 May 2023 13:04:27 +0000
+Message-ID: <230188.rc1186694941@nixpkgs.nixlore.dev>
+In-Reply-To: <230188.r1415772214@nixpkgs.nixlore.dev>
+References: <230188@nixpkgs.nixlore.dev> <230188.r1415772214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230332#issuecomment-1537137696
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230188#discussion_r1186694941
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230332` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
+> @@ -6,7 +6,9 @@ let
+>    nodeDependencies = (import ./node-composition.nix {
+>      inherit pkgs nodejs;
+>      inherit (stdenv.hostPlatform) system;
+> -  }).nodeDependencies;
+> +  }).nodeDependencies.override {
+> +    buildInputs = with pkgs; [ pkgconfig pixman cairo pango ];
 
-  3 packages built:
+`pkgs.pkgconfig` does not exist. I wonder why this does not fail in CI?
 
-- python310Packages.publicsuffixlist
-- python311Packages.publicsuffixlist
-- trustymail
+```suggestion
+    buildInputs = with pkgs; [ pkg-config pixman cairo pango ];
+```
