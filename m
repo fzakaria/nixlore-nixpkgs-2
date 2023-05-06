@@ -1,18 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ecr-credential-helper: 0.6.0 -> 0.7.0
-Date: Sat, 06 May 2023 17:59:23 +0000
-Message-ID: <230309.c1537192462@nixpkgs.nixlore.dev>
-In-Reply-To: <230309@nixpkgs.nixlore.dev>
-References: <230309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Fix lvm2 sd stage 1 tests
+Date: Sat, 06 May 2023 18:00:04 +0000
+Message-ID: <230366.c1537192594@nixpkgs.nixlore.dev>
+In-Reply-To: <230366@nixpkgs.nixlore.dev>
+References: <230366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230309#issuecomment-1537192462
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230366#issuecomment-1537192594
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```bash
-$ /nix/store/7gj3zqg4wa4frlcwnm8vdpicizxaj6w7-amazon-ecr-credential-helper-0.7.0/bin/docker-credential-ecr-login  version
- (github.com/docker/docker-credential-helpers) v0.0.0+unknown
-```
+> It only builds a system image, containing a nix store
+
+This is what I meant by store image, and what I expected to be disabled by `useNixStoreImage = false`. But if I check the derivation closure for the test, I do find a derivation called `nixos-disk-image` containing a roughly 1G disk image file.
