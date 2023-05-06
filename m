@@ -1,15 +1,17 @@
-From: "waot" <waot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `keyd` only remaps laptop keyboard
-Date: Fri, 05 May 2023 20:23:28 +0000
-Message-ID: <226346.c1536739008@nixpkgs.nixlore.dev>
-In-Reply-To: <226346@nixpkgs.nixlore.dev>
-References: <226346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.valent: init at unstable-2023-03-18
+Date: Sat, 06 May 2023 01:04:00 +0000
+Message-ID: <226336.c1536953264@nixpkgs.nixlore.dev>
+In-Reply-To: <226336@nixpkgs.nixlore.dev>
+References: <226336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226346#issuecomment-1536739008
-X-GitHub-Login: waot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226336#issuecomment-1536953264
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@woojiq Not sure if this is the right place to ask, but as the author of the service module, would you be able to confirm whether the application specific config works for keyd on NixOS?
+> Given that this software is clearly marked as unstable and has no official releases yet, is it a good idea to already package it for distribution?
+
+Valent is alredy packaged and this extension doesn't do more than provide a shortcut to the main app.
