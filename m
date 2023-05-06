@@ -1,42 +1,47 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vaultwarden.webvault: Use default nodejs version
-Date: Sat, 06 May 2023 14:04:28 +0000
-Message-ID: <230341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vaultwarden.webvault: Use default nodejs version
+Date: Sat, 06 May 2023 14:04:29 +0000
+Message-ID: <230341.patch.5dbd09e0fabe@nixpkgs.nixlore.dev>
+In-Reply-To: <230341@nixpkgs.nixlore.dev>
+References: <230341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230341/commits/5dbd09e0fabea16d3a1bd7db547bb757fe34ebe8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NodeJS 16 is going EOL soon, so let's get back onto the default version, which is at 18 right now.
-
-Related: #229910
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+NodeJS 16 is going EOL soon, so let's get back onto the default version,
+which is at 18 right now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230341
-base-commit: 9ccdf1846cc9d0e4c801146bce5132756921e87f
+ pkgs/tools/security/vaultwarden/webvault.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/vaultwarden/webvault.nix b/pkgs/tools/security/vaultwarden/webvault.nix
+index 7cc2a7e429de..50b5eb633fed 100644
+--- a/pkgs/tools/security/vaultwarden/webvault.nix
++++ b/pkgs/tools/security/vaultwarden/webvault.nix
+@@ -3,13 +3,10 @@
+ , fetchFromGitHub
+ , git
+ , nixosTests
+-, nodejs_16
+ , python3
+ }:
+ 
+ let
+-  buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_16; };
+-
+   version = "2023.3.0b";
+ 
+   bw_web_builds = fetchFromGitHub {
+@@ -18,7 +15,7 @@ let
+     rev = "v${version}";
+     hash = "sha256-3kCgT+NsYU7sRJvw56vcPXS7j+eHxgek195zZnamjJw=";
+   };
+-in buildNpmPackage' rec {
++in buildNpmPackage rec {
+   pname = "vaultwarden-webvault";
+   inherit version;
+ 
