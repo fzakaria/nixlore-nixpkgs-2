@@ -1,18 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lorenz" <lorenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some files of selenium python module are not packaged
-Date: Sat, 06 May 2023 13:33:11 +0000
-Message-ID: <230232.c1537143494@nixpkgs.nixlore.dev>
-In-Reply-To: <230232@nixpkgs.nixlore.dev>
-References: <230232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: build with QT 6
+Date: Sat, 06 May 2023 13:33:17 +0000
+Message-ID: <230307.rc1186698487@nixpkgs.nixlore.dev>
+In-Reply-To: <230307.rc1186692525@nixpkgs.nixlore.dev>
+References: <230307@nixpkgs.nixlore.dev> <230307.rc1186692525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230232#issuecomment-1537143494
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230307#discussion_r1186698487
+X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upstream copied `webdriver_prefs.json` into `webdriver/firefox/`
-> [SeleniumHQ/selenium@`deceb80`/py/BUILD.bazel#L91-L95](https://github.com/SeleniumHQ/selenium/blob/deceb80a74102eae1ffc56b83c4cf963ba3c0e39/py/BUILD.bazel#L91-L95)
+> diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+> @@ -108,11 +109,11 @@ stdenv.mkDerivation {
+> [...]
+> -  ] ++ lib.optionals withQt (with qt5; [ qtbase qtmultimedia qtsvg qttools ])
+> -  ++ lib.optionals (withQt && stdenv.isLinux) [ qt5.qtwayland ]
+> +  ] ++ lib.optionals withQt (with qt6; [ qtbase qtmultimedia qtsvg qttools qt5compat ])
+> +  ++ lib.optionals (withQt && stdenv.isLinux) [ qt6.qtwayland ]
+>    ++ lib.optionals stdenv.isLinux [ libcap libnl sbc ]
+>    ++ lib.optionals stdenv.isDarwin [ SystemConfiguration ApplicationServices gmp ]
+> -  ++ lib.optionals (withQt && stdenv.isDarwin) (with qt5; [ qtmacextras ]);
+> +  ++ lib.optionals (withQt && stdenv.isDarwin) (with qt6; [ qtmacextras ]);
 
-That all wouldn't be a problem if upstream wouldn't be using a distro hostile build system like bazel.
+Removed that line. Sadly I have no macOS to test the Darwin build on.
