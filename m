@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dvc-objects: 0.21.1 -> 0.21.2
-Date: Fri, 05 May 2023 22:11:42 +0000
-Message-ID: <228846.merged.1683324702@nixpkgs.nixlore.dev>
-In-Reply-To: <228846@nixpkgs.nixlore.dev>
-References: <228846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: fix [package] section handling
+Date: Sat, 06 May 2023 01:42:23 +0000
+Message-ID: <228928.r1415616810@nixpkgs.nixlore.dev>
+In-Reply-To: <228928@nixpkgs.nixlore.dev>
+References: <228928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228846
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228928#pullrequestreview-1415616810
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef8c39fece7b77895760124119f3942a6acc5fb7.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
