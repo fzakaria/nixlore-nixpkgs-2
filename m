@@ -1,47 +1,23 @@
-From: =?utf-8?q?Jakub_Oko=C5=84ski?= <jakub@okonski.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wakeonlan: fix Perl shebangs on darwin
-Date: Sat, 06 May 2023 22:01:08 +0000
-Message-ID: <230407.patch.660ea2988507@nixpkgs.nixlore.dev>
-In-Reply-To: <230407@nixpkgs.nixlore.dev>
-References: <230407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aionotion: 2023.05.0 -> 2023.05.1
+Date: Sat, 06 May 2023 22:01:15 +0000
+Message-ID: <230403.c1537230865@nixpkgs.nixlore.dev>
+In-Reply-To: <230403@nixpkgs.nixlore.dev>
+References: <230403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230407/commits/660ea2988507e8ab30e231f0f98388c6c3aa189e
-X-GitHub-Login: farnoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230403#issuecomment-1537230865
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #225024
----
- pkgs/tools/networking/wakeonlan/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 230403` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/wakeonlan/default.nix b/pkgs/tools/networking/wakeonlan/default.nix
-index 80147ae39ce3..b15aadcb3ee3 100644
---- a/pkgs/tools/networking/wakeonlan/default.nix
-+++ b/pkgs/tools/networking/wakeonlan/default.nix
-@@ -1,4 +1,4 @@
--{ lib, perlPackages, fetchFromGitHub, installShellFiles }:
-+{ lib, stdenv, perlPackages, fetchFromGitHub, installShellFiles, shortenPerlShebang }:
- 
- perlPackages.buildPerlPackage rec {
-   pname = "wakeonlan";
-@@ -13,7 +13,7 @@ perlPackages.buildPerlPackage rec {
- 
-   outputs = [ "out" ];
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [ installShellFiles ] ++ lib.optional stdenv.isDarwin shortenPerlShebang;
- 
-   nativeCheckInputs = [ perlPackages.TestPerlCritic perlPackages.TestPod perlPackages.TestPodCoverage ];
-   # Linting and formatting checks are of no interest for us.
-@@ -24,6 +24,8 @@ perlPackages.buildPerlPackage rec {
-   installPhase = ''
-     install -Dt $out/bin wakeonlan
-     installManPage blib/man1/wakeonlan.1
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    shortenPerlShebang $out/bin/wakeonlan
-   '';
- 
-   meta = with lib; {
+  5 packages built:
+
+- home-assistant-component-tests.notion
+- python310Packages.aionotion
+- python310Packages.aionotion.dist
+- python311Packages.aionotion
+- python311Packages.aionotion.dist
