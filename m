@@ -1,13 +1,13 @@
-From: "ehllie" <ehllie@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nodePackages: add aliases
-Date: Sat, 06 May 2023 10:37:04 +0000
-Message-ID: <229639.rc1186678093@nixpkgs.nixlore.dev>
+Date: Sat, 06 May 2023 12:07:55 +0000
+Message-ID: <229639.rc1186688040@nixpkgs.nixlore.dev>
 In-Reply-To: <229639.rc1186458746@nixpkgs.nixlore.dev>
 References: <229639@nixpkgs.nixlore.dev> <229639.rc1186458746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229639#discussion_r1186678093
-X-GitHub-Login: ehllie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229639#discussion_r1186688040
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    then throw "Alias ${n} is still in node-packages.nix"
 > +    else alias;
 
-> the check should be kept otherwise aliases might be added which don't have any effect.
+Is a short script to remove entries from both `node-packages.nix` and `node-packages.json` sufficient for you @ehllie?
 
-What do you mean by "not have any effect"? Cause atm the check is not stopping anyone from aliasing a package that has never existed. All they do is prevent you from leaving some of the dead code in `node-packages.nix` around
+I made a very hacky one last night and can open a PR with the script and instructions to use it in the comment in `aliases.nix`
