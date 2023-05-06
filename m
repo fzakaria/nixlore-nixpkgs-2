@@ -1,19 +1,32 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.gdm:_44.0_=E2=86=92_44.1?=
-Date: Sat, 06 May 2023 07:57:31 +0000
-Message-ID: <230248.r1415738474@nixpkgs.nixlore.dev>
-In-Reply-To: <230248@nixpkgs.nixlore.dev>
-References: <230248@nixpkgs.nixlore.dev>
+Subject: gegl: dev output leaks thread count and build timestamp
+Date: Sat, 06 May 2023 08:01:09 +0000
+Message-ID: <230278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230248#pullrequestreview-1415738474
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230278
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Building this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
 
-Changes look good. Upstream diff looks ok as well.
+Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
 
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+### Steps To Reproduce
+```
+nix-build '<nixpkgs>' -A gegl.dev --check --keep-failed
+```
+You can use `diffoscope` to analyze the differences in the output of the two builds.
+
+To view the build log of the build that produced the artifact in the binary cache:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A gegl)
+```
+### Additional context
+
+https://reproducible.nixos.org/nixos-iso-gnome-runtime/diff/772365d091bf360014e12d75ccec1356f69d324132a54164d35a6236e3a3efa9-535322532b56cd5259c9a401fdc672857575fe9eb4a8ce8cb7008edf8aeee0c5.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/230278
