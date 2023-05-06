@@ -1,12 +1,12 @@
 From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nodePackages.{triton,manta}: repackage using buildNpmPackage
-Date: Sat, 06 May 2023 12:28:10 +0000
-Message-ID: <230158.rc1186690257@nixpkgs.nixlore.dev>
-In-Reply-To: <230158.rc1186438813@nixpkgs.nixlore.dev>
-References: <230158@nixpkgs.nixlore.dev> <230158.rc1186438813@nixpkgs.nixlore.dev>
+Date: Sat, 06 May 2023 12:28:19 +0000
+Message-ID: <230158.rc1186690265@nixpkgs.nixlore.dev>
+In-Reply-To: <230158.rc1186440333@nixpkgs.nixlore.dev>
+References: <230158@nixpkgs.nixlore.dev> <230158.rc1186440333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230158#discussion_r1186690257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230158#discussion_r1186690265
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,9 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/admin/manta/default.nix b/pkgs/tools/admin/manta/default.nix
 > @@ -0,0 +1,62 @@
-> [...]
-> +    tests.version = testers.testVersion {
-> +      package = node-manta;
-> +    };
-> +    updateScript = ./update.sh;
-> +  };
+> +{ lib, buildNpmPackage, fetchurl, nodejs, installShellFiles, testers, node-manta }:
 > +
-> +  meta = with lib; {
-> +    description = "Manta Client CLIs and Node.js SDK (https://www.tritondatacenter.com/triton/object-storage)";
+> +let
+> +  source = builtins.fromJSON (builtins.readFile ./source.json);
 
 Fixed, thanks.
