@@ -1,38 +1,76 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3: add some modules
-Date: Sat, 06 May 2023 17:22:31 +0000
-Message-ID: <230370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python310Packages.abstract-singleton: init at 1.0.1
+Date: Sat, 06 May 2023 17:22:32 +0000
+Message-ID: <230370.patch.d2d8f408c867@nixpkgs.nixlore.dev>
+In-Reply-To: <230370@nixpkgs.nixlore.dev>
+References: <230370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230370/commits/d2d8f408c867c4e6520769262698127c49fa7191
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230370
-base-commit: 8b969e9e353806838d1c14ddf87f1bc1683e8715
+ .../abstract-singleton/default.nix            | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/abstract-singleton/default.nix
+
+diff --git a/pkgs/development/python-modules/abstract-singleton/default.nix b/pkgs/development/python-modules/abstract-singleton/default.nix
+new file mode 100644
+index 000000000000..e72006bf6685
+--- /dev/null
++++ b/pkgs/development/python-modules/abstract-singleton/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  hatchling,
++  pythonOlder,
++}:
++
++buildPythonPackage rec {
++  pname = "abstract-singleton";
++  version = "1.0.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "abstract_singleton";
++    hash = "sha256-2X0m7Ly3Qi943xsLykigPfW6BM9YhExtoDOnhAvqroI=";
++  };
++
++  nativeBuildInputs = [
++    hatchling
++  ];
++
++  pythonImportsCheck = [
++    "abstract_singleton"
++  ];
++
++  meta = {
++    changelog = "https://github.com/BillSchumacher/Abstract-Singleton/releases/tag/${version}";
++    homepage = "https://github.com/BillSchumacher/Abstract-Singleton";
++    description = "A Singleton that also enforces abstract methods are implemented";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.drupol ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1a6d936c7b4f..fe6a7cd6e308 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20,6 +20,8 @@ self: super: with self; {
+ 
+   absl-py = callPackage ../development/python-modules/absl-py { };
+ 
++  abstract-singleton = callPackage ../development/python-modules/abstract-singleton { };
++
+   accessible-pygments = callPackage ../development/python-modules/accessible-pygments { };
+ 
+   accelerate = callPackage ../development/python-modules/accelerate { };
