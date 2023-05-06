@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodePackages.{triton,manta}: repackage using buildNpmPackage
-Date: Sat, 06 May 2023 13:45:49 +0000
-Message-ID: <230158.r1415778617@nixpkgs.nixlore.dev>
-In-Reply-To: <230158@nixpkgs.nixlore.dev>
-References: <230158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlfluff: 2.0.7 -> 2.1.0
+Date: Sat, 06 May 2023 13:50:43 +0000
+Message-ID: <230322.r1415779404@nixpkgs.nixlore.dev>
+In-Reply-To: <230322@nixpkgs.nixlore.dev>
+References: <230322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230158#pullrequestreview-1415778617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230322#pullrequestreview-1415779404
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
