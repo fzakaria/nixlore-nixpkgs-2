@@ -1,25 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] russ: init at 0.4.0
-Date: Sat, 06 May 2023 21:26:04 +0000
-Message-ID: <229808.rc1186748035@nixpkgs.nixlore.dev>
-In-Reply-To: <229808.patch.bdb4f7eb373e@nixpkgs.nixlore.dev>
-References: <229808@nixpkgs.nixlore.dev> <229808.patch.bdb4f7eb373e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvncserver: make systemd support optional
+Date: Sat, 06 May 2023 21:27:16 +0000
+Message-ID: <230053.r1415819765@nixpkgs.nixlore.dev>
+In-Reply-To: <230053@nixpkgs.nixlore.dev>
+References: <230053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229808#discussion_r1186748035
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230053#pullrequestreview-1415819765
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/russ/default.nix b/pkgs/applications/networking/feedreaders/russ/default.nix
-> @@ -0,0 +1,35 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +, fetchCrate
+Approved.
 
-```suggestion
-```
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
 
-This is not used.
+Reviewed-by: risicle <risicle@users.noreply.github.com>
