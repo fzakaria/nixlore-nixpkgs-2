@@ -1,46 +1,15 @@
-From: =?utf-8?q?Carl_Thom=C3=A9?= <carlthome@gmail.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yapsy: use pytest and enable darwin
-Date: Sat, 06 May 2023 16:14:40 +0000
-Message-ID: <230364.patch.5c5a360e0884@nixpkgs.nixlore.dev>
-In-Reply-To: <230364@nixpkgs.nixlore.dev>
-References: <230364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: build with QT 6
+Date: Sat, 06 May 2023 16:19:21 +0000
+Message-ID: <230307.c1537174820@nixpkgs.nixlore.dev>
+In-Reply-To: <230307@nixpkgs.nixlore.dev>
+References: <230307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230364/commits/5c5a360e0884a2de7fb33d0fc57705dd34b9400e
-X-GitHub-Login: carlthome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230307#issuecomment-1537174820
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yapsy/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/yapsy/default.nix b/pkgs/development/python-modules/yapsy/default.nix
-index a58c14150a35..8a0e4211742e 100644
---- a/pkgs/development/python-modules/yapsy/default.nix
-+++ b/pkgs/development/python-modules/yapsy/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , buildPythonPackage
- , fetchPypi
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-@@ -14,11 +15,13 @@ buildPythonPackage rec {
-     sha256 = "12rznbnswfw0w7qfbvmmffr9r317gl1rqg36nijwzsklkjgks4fq";
-   };
- 
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "yapsy" ];
-+
-   meta = with lib; {
-     homepage = "https://yapsy.sourceforge.net/";
-     description = "Yet another plugin system";
-     license = licenses.bsd0;
--    # tests fail and are not using pytest to easily disable them
--    broken = stdenv.isDarwin;
-   };
- }
+CC @NixOS/darwin-maintainers is this a regression for x86_64-darwin and if yes how do we fix it?
