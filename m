@@ -1,35 +1,42 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfy-sh: build node dependencies with nodejs_18
-Date: Sat, 06 May 2023 13:29:37 +0000
-Message-ID: <230188.rc1186698030@nixpkgs.nixlore.dev>
-In-Reply-To: <230188.rc1186694941@nixpkgs.nixlore.dev>
-References: <230188@nixpkgs.nixlore.dev> <230188.rc1186694941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xc: 0.4.0 -> 0.4.1, fix version, add figsoda as a maintainer
+Date: Sat, 06 May 2023 13:30:10 +0000
+Message-ID: <230339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230188#discussion_r1186698030
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230339
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
-> @@ -6,7 +6,9 @@ let
->    nodeDependencies = (import ./node-composition.nix {
->      inherit pkgs nodejs;
->      inherit (stdenv.hostPlatform) system;
-> -  }).nodeDependencies;
-> +  }).nodeDependencies.override {
-> +    buildInputs = with pkgs; [ pkgconfig pixman cairo pango ];
+###### Description of changes
 
-`nixpkgs-review pr 230188` output:
-```
-error: undefined variable 'pkgconfig'
+Diff: https://github.com/joerdav/xc/compare/v0.4.0...v0.4.1
 
-       at /home/teutat3s/.cache/nixpkgs-review/pr-230188/nixpkgs/pkgs/tools/misc/ntfy-sh/default.nix:10:32:
+Changelog: https://github.com/joerdav/xc/releases/tag/v0.4.1
 
-            9|   }).nodeDependencies.override {
-           10|     buildInputs = with pkgs; [ pkgconfig pixman cairo pango ];
-             |                                ^
-           11|   };
-(use '--show-trace' to show detailed location information)
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230339
+base-commit: 5036796a2909d60b3a7239990e86edeed09425e0
