@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xz: 5.4.2 -> 5.4.3
-Date: Sat, 06 May 2023 08:07:25 +0000
-Message-ID: <230280.patch.023a7822f815@nixpkgs.nixlore.dev>
-In-Reply-To: <230280@nixpkgs.nixlore.dev>
-References: <230280@nixpkgs.nixlore.dev>
+Subject: gnome.gnome-session: outputs documentation with unreproducible ids
+Date: Sat, 06 May 2023 08:08:55 +0000
+Message-ID: <230281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230280/commits/023a7822f81558c43870dfdb414bc2975b7e6f84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230281
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/xz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Building this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
 
-diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-index 41237a953cb8..44bee00d0842 100644
---- a/pkgs/tools/compression/xz/default.nix
-+++ b/pkgs/tools/compression/xz/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xz";
--  version = "5.4.2";
-+  version = "5.4.3";
- 
-   src = fetchurl {
-     url = "https://tukaani.org/xz/xz-${version}.tar.bz2";
--    sha256 = "sha256-qkmQnL2QKMRmajX6SXX5piA+2YFU+7giPuQ++c7ul8M=";
-+    sha256 = "sha256-kkOgRZjXpwwfVnoBQ6JVWBrFxksUD9Vf1cvB4AsOb5A=";
-   };
- 
-   strictDeps = true;
+Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
+
+### Steps To Reproduce
+```
+nix-build '<nixpkgs>' -A gnome.gnome-session --check --keep-failed
+```
+You can use `diffoscope` to analyze the differences in the output of the two builds.
+
+To view the build log of the build that produced the artifact in the binary cache:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A gnome.gnome-session)
+```
+### Additional context
+
+It seems it uses unstable identifiers in the documentation output (https://reproducible.nixos.org/nixos-iso-gnome-runtime/diff/7e066b3e0a9e41d38e5dda32f2bef66c64059667317775343b19bc383f64b920-944aae10257b53d61eed0269a72038e1d57ec3d9c5a5a1e5ca0694d3e6b4cb5e.html). This can often be fixed by passing the 'generate.consistent.ids' flag to docbook (see e.g. https://marc.info/?l=bind-workers&m=144228535428181).
+
+Also, shouldn't the docs be in a separate `doc` output?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/230281
