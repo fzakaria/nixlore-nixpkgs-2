@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gregod" <gregod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xc: 0.4.0 -> 0.4.1, fix version, add figsoda as a maintainer
-Date: Sat, 06 May 2023 18:13:29 +0000
-Message-ID: <230339.merged.1683396809@nixpkgs.nixlore.dev>
-In-Reply-To: <230339@nixpkgs.nixlore.dev>
-References: <230339@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_photoprism_221118-e58fee0fb_=E2=86=92_23050?= =?utf-8?q?4-cbf48798c?=
+Date: Sat, 06 May 2023 18:14:53 +0000
+Message-ID: <230194.c1537195237@nixpkgs.nixlore.dev>
+In-Reply-To: <230194@nixpkgs.nixlore.dev>
+References: <230194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230339
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230194#issuecomment-1537195237
+X-GitHub-Login: gregod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 835ae7b308e8204d8f6e877effec73a212a1ed4b.
+I have begun drafting a pull request @ https://github.com/NixOS/nixpkgs/pull/230373
