@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: fix diskless VMs
-Date: Sat, 06 May 2023 20:14:01 +0000
-Message-ID: <228047.c1537215559@nixpkgs.nixlore.dev>
-In-Reply-To: <228047@nixpkgs.nixlore.dev>
-References: <228047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yatas: 1.3.3 -> 1.5.1
+Date: Sat, 06 May 2023 21:13:16 +0000
+Message-ID: <227949.merged.1683407596@nixpkgs.nixlore.dev>
+In-Reply-To: <227949@nixpkgs.nixlore.dev>
+References: <227949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228047#issuecomment-1537215559
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227949
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, reverted for now.  I'm trying to keep the lag of the channels short continuously, say under 48h for `-small` ones.
+Merged into master as 81f5131292ebf17115c2367fe02e15ff3b59738a.
