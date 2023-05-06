@@ -1,10 +1,10 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ibus: does not build reproducibly
-Date: Sat, 06 May 2023 08:26:45 +0000
-Message-ID: <230290@nixpkgs.nixlore.dev>
+Subject: qt6Packages.qtdeclarative: does not build reproducibly
+Date: Sat, 06 May 2023 08:27:48 +0000
+Message-ID: <230291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230291
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,17 @@ Fixing bit-by-bit reproducibility also has additional advantages, such as avoidi
 
 ### Steps To Reproduce
 ```
-nix-build '<nixpkgs>' -A ibus --check --keep-failed
+nix-build '<nixpkgs>' -A qt6Packages.qtdeclarative --check --keep-failed
 ```
 You can use `diffoscope` to analyze the differences in the output of the two builds.
 
 To view the build log of the build that produced the artifact in the binary cache:
 ```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A ibus)
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A qt6Packages.qtdeclarative)
 ```
 ### Additional context
 
-https://reproducible.nixos.org/nixos-iso-gnome-runtime/diff/04da98f125e870a6e64e22abddfb0c8a1efad28ac88a405a5542288493ba0cb5-7fd954c900f9201647b92c93c6a211adbc117d2d132b8eaebd73a8d0d5e6cbc1.html
-
-/cc @ttuegel
+https://reproducible.nixos.org/nixos-iso-gnome-runtime/diff/a1c9c89fb3168282d64c64feff4b1114a7baf686bbaf93be3559d08c1cf2b238-ba6832ff08079ae4ec355297f0e39f4114b11a77eb22315c2e5eed514494ec34.html
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230290
+GitHub: https://github.com/NixOS/nixpkgs/issues/230291
