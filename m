@@ -1,43 +1,51 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "Jack Leightcap" <jack.leightcap@trailofbits.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] z3: 4.12.1
-Date: Sat, 06 May 2023 08:56:44 +0000
-Message-ID: <230298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] z3: 4.12.1
+Date: Sat, 06 May 2023 08:56:45 +0000
+Message-ID: <230298.patch.48ac8a3bacad@nixpkgs.nixlore.dev>
+In-Reply-To: <230298@nixpkgs.nixlore.dev>
+References: <230298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230298/commits/48ac8a3bacad6452e13cf1dfe594e407680afec3
 X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+https://github.com/Z3Prover/z3/releases/tag/z3-4.12.1
 
-Include changes from current recent minor version:
+declare most recent minor version.
 
-- [z3-4.12.1](https://github.com/Z3Prover/z3/releases/tag/z3-4.12.1)
-- [z3-4.12.0](https://github.com/Z3Prover/z3/releases/tag/z3-4.12.0)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Jack Leightcap <jack.leightcap@trailofbits.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230298
-base-commit: 727ee4714970677fe57aa6838b22e77309ef10d1
+ pkgs/applications/science/logic/z3/default.nix | 4 ++++
+ pkgs/top-level/all-packages.nix                | 1 +
+ 2 files changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/science/logic/z3/default.nix b/pkgs/applications/science/logic/z3/default.nix
+index e2842d9d15a4..f36b26d9a398 100644
+--- a/pkgs/applications/science/logic/z3/default.nix
++++ b/pkgs/applications/science/logic/z3/default.nix
+@@ -87,6 +87,10 @@ let common = { version, sha256, patches ? [ ], tag ? "z3" }:
+   };
+ in
+ {
++  z3_4_12 = common {
++    version = "4.12.1";
++    sha256 = "sha256-7cuUf29TMpX62PwO1ab3ZuzmzlcrRjTKB1CyXnYgYus=";
++  };
+   z3_4_11 = common {
+     version = "4.11.0";
+     sha256 = "sha256-ItmtZHDhCeLAVtN7K80dqyAh20o7TM4xk2sTb9QgHvk=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5a46b6afe7f6..3880daf23890 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37930,6 +37930,7 @@ with pkgs;
+ 
+ 
+   inherit (callPackages ../applications/science/logic/z3 { python = python3; })
++    z3_4_12
+     z3_4_11
+     z3_4_8
+     z3_4_8_5;
