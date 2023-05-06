@@ -1,17 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: fix installCheck on darwin
-Date: Sat, 06 May 2023 14:28:28 +0000
-Message-ID: <230348.c1537153757@nixpkgs.nixlore.dev>
-In-Reply-To: <230348@nixpkgs.nixlore.dev>
-References: <230348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-router: 1.5.3 -> 1.5.4
+Date: Sat, 06 May 2023 14:28:57 +0000
+Message-ID: <230335.r1415783088@nixpkgs.nixlore.dev>
+In-Reply-To: <230335@nixpkgs.nixlore.dev>
+References: <230335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230348#issuecomment-1537153757
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230335#pullrequestreview-1415783088
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build git.tests.withInstallCheck
+Approved.
 
-edit: timeout, but passes on my system :(
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
