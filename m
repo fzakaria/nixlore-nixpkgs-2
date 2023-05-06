@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] terraform-providers.minio: 1.14.0 -> 1.15.0
-Date: Sat, 06 May 2023 03:39:43 +0000
-Message-ID: <230253.patch.b753071be323@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] terraform-providers.vsphere: 2.3.1 -> 2.4.0
+Date: Sat, 06 May 2023 03:39:44 +0000
+Message-ID: <230253.patch.bead15f24855@nixpkgs.nixlore.dev>
 In-Reply-To: <230253@nixpkgs.nixlore.dev>
 References: <230253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230253/commits/b753071be3239152350d12da5fb097ba7eaf5b66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230253/commits/bead15f248550a9f850623a1da393fd1b5381d47
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 195639645888..c14bafedd80d 100644
+index c14bafedd80d..618b71fb401d 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -728,13 +728,13 @@
-     "vendorHash": "sha256-QxbZv6YMa5/I4bTeQBNdmG3EKtLEmstnH7HMiZzFJrI="
+@@ -1226,13 +1226,13 @@
+     "vendorHash": null
    },
-   "minio": {
--    "hash": "sha256-URn6XFqKTE3nXE5ZcaXmRvGl6qLdffLLSoMRq70zh4I=",
-+    "hash": "sha256-LL3jOuNNCd5isNPyt+I35j5BdxAbnWRQ2o2RBLSOc/E=",
-     "homepage": "https://registry.terraform.io/providers/aminueza/minio",
-     "owner": "aminueza",
-     "repo": "terraform-provider-minio",
--    "rev": "v1.14.0",
-+    "rev": "v1.15.0",
-     "spdx": "Apache-2.0",
--    "vendorHash": "sha256-Mdy9uXYb7MH9XHqSNkG0QqTVzjvTy4+/Mr6VHXJBEZE="
-+    "vendorHash": "sha256-Xz6WxAxzvLfgJTD2oDgZoeHffcdA7dyfgwY1g6lFkbk="
+   "vsphere": {
+-    "hash": "sha256-VScIcK4bInS9yhIYkYRsU8Hhzex9iyVkPiyjnnjshkI=",
++    "hash": "sha256-XVMTKYb9RuK5sErVHsP0j5otUEioxp6C7GV7/J6OYVA=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/vsphere",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-vsphere",
+-    "rev": "v2.3.1",
++    "rev": "v2.4.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-guUjkk7oW+Gvu015LUAxGqUwZF4H+4xmmOaMqKixZaI="
++    "vendorHash": "sha256-wKKrBSJkbdqqnDLoS+jhvI26rOzvMWjjsN8wh67Le5U="
    },
-   "mongodbatlas": {
-     "hash": "sha256-NvKthj+rVT23v/V1C8w8CMTfOy3yNsMjg2knXECzay4=",
+   "vultr": {
+     "hash": "sha256-4Um4UyDjtamy2s15K3Idm5edZj5BOy13+kr39wl9e0Q=",
