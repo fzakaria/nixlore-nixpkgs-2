@@ -1,19 +1,31 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yarsi: init at 0.1.0
-Date: Sat, 06 May 2023 05:18:09 +0000
-Message-ID: <227619.r1415697244@nixpkgs.nixlore.dev>
-In-Reply-To: <227619@nixpkgs.nixlore.dev>
-References: <227619@nixpkgs.nixlore.dev>
+Date: Sat, 06 May 2023 13:34:39 +0000
+Message-ID: <227619.rc1186698661@nixpkgs.nixlore.dev>
+In-Reply-To: <227619.patch.cbf6ac668208@nixpkgs.nixlore.dev>
+References: <227619@nixpkgs.nixlore.dev> <227619.patch.cbf6ac668208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227619#pullrequestreview-1415697244
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227619#discussion_r1186698661
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/misc/yarsi/default.nix b/pkgs/tools/misc/yarsi/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    sha256 = "sha256-jyiKB2VdCRUzLjD8XaFQOIkgI6gE8uM0ztx4vqd6SrM=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-yr43w53SrdFR2LhYwt6lh4mdNV98vc8XEAFn2JUsfn8=";
+> +
 
-Remember to cleanup whitespaces.
+```suggestion
 
-Run `git diff --check` to see them.
+  buildInputs = with darwin.apple_sdk.frameworks; [ SystemConfiguration ];
+
+```
