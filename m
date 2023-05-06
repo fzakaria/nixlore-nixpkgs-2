@@ -1,19 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systems/architecture: add nehalem, microarchitecture levels
-Date: Sat, 06 May 2023 09:04:33 +0000
-Message-ID: <208398.r1415746016@nixpkgs.nixlore.dev>
-In-Reply-To: <208398@nixpkgs.nixlore.dev>
-References: <208398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shadow: refactor login.defs config options
+Date: Sat, 06 May 2023 14:17:22 +0000
+Message-ID: <208363.rc1186703610@nixpkgs.nixlore.dev>
+In-Reply-To: <208363.patch.c7695805ca3f@nixpkgs.nixlore.dev>
+References: <208363@nixpkgs.nixlore.dev> <208363.patch.c7695805ca3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208398#pullrequestreview-1415746016
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208363#discussion_r1186703610
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/shadow.nix b/nixos/modules/programs/shadow.nix
+> @@ -1,129 +1,210 @@
+> [...]
+> +        su = mkSetuidRoot "${pkgs.shadow.su}/bin/su";
+> +        sg = mkSetuidRoot "${pkgs.shadow.out}/bin/sg";
+> +        newgrp = mkSetuidRoot "${pkgs.shadow.out}/bin/newgrp";
+> +        newuidmap = mkSetuidRoot "${pkgs.shadow.out}/bin/newuidmap";
+> +        newgidmap = mkSetuidRoot "${pkgs.shadow.out}/bin/newgidmap";
+> +      } // optionalAttrs config.users.mutableUsers {
+> +        chsh = mkSetuidRoot "${pkgs.shadow.out}/bin/chsh";
+> +        passwd = mkSetuidRoot "${pkgs.shadow.out}/bin/passwd";
 
-Thanks for doing this!
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Should we add a package option?
