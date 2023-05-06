@@ -1,29 +1,29 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove KVM assumption
-Date: Sat, 06 May 2023 18:01:17 +0000
-Message-ID: <229361.c1537192852@nixpkgs.nixlore.dev>
-In-Reply-To: <229361@nixpkgs.nixlore.dev>
-References: <229361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: disable unlock timeout with systemd
+Date: Sat, 06 May 2023 18:16:20 +0000
+Message-ID: <229318.rc1186729612@nixpkgs.nixlore.dev>
+In-Reply-To: <229318.patch.dbb940f43314@nixpkgs.nixlore.dev>
+References: <229318@nixpkgs.nixlore.dev> <229318.patch.dbb940f43314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229361#issuecomment-1537192852
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229318#discussion_r1186729612
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> qemu_kvm is quite a poor name; qemu_small_host might be better and wouldn't cause a collision with established terminology, thus preventing my assumption
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -119,7 +119,14 @@ let
+> [...]
+> +      requiredBy = if neededForBoot then
+> +        (getPoolMounts prefix pool) ++ [ "local-fs.target" ]
+> +      else
+> +        [ ];
+> +      wantedBy = if !neededForBoot then
+> +        (getPoolMounts prefix pool) ++ [ "local-fs.target" ]
+> +      else
+> +        [ ];
 
-absolutely agree it is a bad name
+See #227208
 
-> A better approach would be to set the deadline based on machine speed
-
-When talking about timeouts, I was not talking about Hydra or overall derivation build time, but things like systemd services and service-internal timeouts in NixOS test VMs.
-We can afaik not reliably change these timeouts (except maybe if we can simulate that the system clock runs slower inside the VM?)
-
-> nixpkgs drops its insistance of KVM
-
-Okay, so you want to remove the `requiredSystemFeatures = [ "kvm" ];`?
-Consider this: When you have several remote builders, some of which have kvm support and others don't, it would be much smarter to run these derivations on the ones that _do_ have kvm support. Removing the feature flag from the derivation would make it impossible to perform this kind of scheduling.
-
-Instead, it might be better to rename the system feature to "vm" or "qemu", to signify that you can also enable this feature in nix.conf on hosts that don't have kvm, to tell Nix to run VM derivations on that host.
+In that PR, it is changed so that the import service is *always* required by the relevant mount units, and required by `zfs-import.target` instead of `local-fs.target`. Whether or not this will lead to a failed boot when the pool fails to import is then dependent on whether or not the mount is required for boot (i.e. doesn't have the `nofail` option). So I think that PR covers this in a more correct way.
