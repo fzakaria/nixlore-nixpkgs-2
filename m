@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jankaifer" <jankaifer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icewm: 3.3.3 -> 3.3.4
-Date: Sat, 06 May 2023 23:27:35 +0000
-Message-ID: <230418.patch.c36fe2ab7048@nixpkgs.nixlore.dev>
-In-Reply-To: <230418@nixpkgs.nixlore.dev>
-References: <230418@nixpkgs.nixlore.dev>
+Subject: Exercism is not included in the `PATH`
+Date: Sat, 06 May 2023 23:27:44 +0000
+Message-ID: <230419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230418/commits/c36fe2ab704822fc0f62feabd5d4a9906701e468
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230419
+X-GitHub-Login: jankaifer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/icewm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+After installing exercism I'm not able to use `exercism` and I need to specify full store path.
+This is my current workaround:
+https://github.com/JanKaifer/nixos/blob/033d62195c587fe071cc7f2c019535c54b6bd8fe/modules/common.nix#L116
 
-diff --git a/pkgs/applications/window-managers/icewm/default.nix b/pkgs/applications/window-managers/icewm/default.nix
-index 8e2e3c9d1250..ea7c46b1ac95 100644
---- a/pkgs/applications/window-managers/icewm/default.nix
-+++ b/pkgs/applications/window-managers/icewm/default.nix
-@@ -41,13 +41,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "icewm";
--  version = "3.3.3";
-+  version = "3.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "ice-wm";
-     repo = "icewm";
-     rev = finalAttrs.version;
--    hash = "sha256-VcUc1T3uTj8fhSZ+/XWRzgoenjqA/gguxuNsj+PYzB0=";
-+    hash = "sha256-Ygu10QF+cbjA0qy3k8/A9QX5xSthXcPy0wII3tXLH68=";
-   };
- 
-   nativeBuildInputs = [
+### Notify maintainers
+
+@rbasso
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.3.1, NixOS, 23.05 (Stoat), 23.05.git.3e313808bd2e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/persist/home/pearman/dev/jankaifer/nixos/modules/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/230419
