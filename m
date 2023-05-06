@@ -1,32 +1,26 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tiff: does not consistently convert UTF-8 quotes to ASCII in docs
-Date: Sat, 06 May 2023 08:15:57 +0000
-Message-ID: <230283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] noto-fonts-cjk: update noto-fonts-cjk-sans and noto-fonts-cjk-serif
+Date: Sat, 06 May 2023 08:17:08 +0000
+Message-ID: <230276.rc1186662581@nixpkgs.nixlore.dev>
+In-Reply-To: <230276.patch.b7028fd6dc03@nixpkgs.nixlore.dev>
+References: <230276@nixpkgs.nixlore.dev> <230276.patch.b7028fd6dc03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230283
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230276#discussion_r1186662581
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
+> diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
+> @@ -154,15 +154,15 @@ rec {
+>    noto-fonts-cjk-sans = mkNotoCJK {
+>      typeface = "Sans";
+>      version = "2.004";
+> -    rev = "9f7f3c38eab63e1d1fddd8d50937fe4f1eacdb1d";
+> -    sha256 = "sha256-PWpcTBnBRK87ZuRI/PsGp2UMQgCCyfkLHwvB1mOl5K0=";
+> +    rev = "Sans2.004";
 
-Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
-
-### Steps To Reproduce
+```suggestion
+    rev = "Sans${version}";
 ```
-nix-build '<nixpkgs>' -A tiff.doc --check --keep-failed
-```
-You can use `diffoscope` to analyze the differences in the output of the two builds.
-
-To view the build log of the build that produced the artifact in the binary cache:
-```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A tiff)
-```
-### Additional context
-
-it seems (https://reproducible.nixos.org/nixos-iso-gnome-runtime/diff/e0d89c3c9c4c52083c726a2c0bdcc6166e48c9b11f23d08c7aa544e585050917-5609f1850fa5ee67250ed23fd4ac56065e0f51e850e07f6b2460ba19973c9a42.html) the documentation generation is not consistent in whether it creates UTF-8 quotes (`’`) or regular ASCII ones (`'`)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/230283
