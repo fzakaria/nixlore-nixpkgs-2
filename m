@@ -1,13 +1,13 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: allow arbitrary parameters in upstream servers
-Date: Sat, 06 May 2023 17:33:31 +0000
-Message-ID: <224688.rc1186725361@nixpkgs.nixlore.dev>
+Date: Sat, 06 May 2023 17:40:12 +0000
+Message-ID: <224688.rc1186726010@nixpkgs.nixlore.dev>
 In-Reply-To: <224688.rc1186719985@nixpkgs.nixlore.dev>
 References: <224688@nixpkgs.nixlore.dev> <224688.rc1186719985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224688#discussion_r1186725361
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224688#discussion_r1186726010
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -                      requests when the primary servers are unavailable.
 > -                    '';
 
-`attrsOf`
+Thanks, fixed!
