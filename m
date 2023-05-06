@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brev-cli: 0.6.222 -> 0.6.224
-Date: Sat, 06 May 2023 13:51:05 +0000
-Message-ID: <230340.patch.c84344c0e17c@nixpkgs.nixlore.dev>
-In-Reply-To: <230340@nixpkgs.nixlore.dev>
-References: <230340@nixpkgs.nixlore.dev>
+Subject: Re: steam beta client can't find gsettings schemas
+Date: Sat, 06 May 2023 13:53:37 +0000
+Message-ID: <230246.c1537147204@nixpkgs.nixlore.dev>
+In-Reply-To: <230246@nixpkgs.nixlore.dev>
+References: <230246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230340/commits/c84344c0e17c66e4404c1499a9736331945708db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230246#issuecomment-1537147204
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/brev-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
++1 affected by this.
 
-diff --git a/pkgs/development/misc/brev-cli/default.nix b/pkgs/development/misc/brev-cli/default.nix
-index b1a7c4c9dd12..84c44e3834c0 100644
---- a/pkgs/development/misc/brev-cli/default.nix
-+++ b/pkgs/development/misc/brev-cli/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "brev-cli";
--  version = "0.6.222";
-+  version = "0.6.224";
- 
-   src = fetchFromGitHub {
-     owner = "brevdev";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-jifrO3qw/EjQt3tPYEy4vy1sj6ZwSEppEvo1clBjutw=";
-+    sha256 = "sha256-KRhUmsX//NCF4sesYdZL2Ix88b0/vAgIObLLRatIQ9Q=";
-   };
- 
-   vendorHash = "sha256-IR/tgqh8rS4uN5jSOcopCutbHCKHSU9icUfRhOgu4t8=";
+Edit: this results when you participate in Steam-beta. This is from recent update - however **recent major update worked perfectly** (new sleeker interface and all that), breakage appeared around 24 hours ago and it was pulled by Steam.   This breaks for all users in system.
+
+Removing beta flag (as in McDread solution above) works, causing Steam to downgrade. Upgrading into Steam-Beta after this will cause Steam to break again.
