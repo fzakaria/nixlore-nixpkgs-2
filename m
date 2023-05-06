@@ -1,18 +1,27 @@
-From: "tucos9" <tucos9@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox fails to load cursors on Wayland
-Date: Fri, 05 May 2023 18:08:31 +0000
-Message-ID: <207339.c1536602938@nixpkgs.nixlore.dev>
-In-Reply-To: <207339@nixpkgs.nixlore.dev>
-References: <207339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gonic: init
+Date: Sat, 06 May 2023 16:47:58 +0000
+Message-ID: <207106.rc1186720253@nixpkgs.nixlore.dev>
+In-Reply-To: <207106.rc1057346049@nixpkgs.nixlore.dev>
+References: <207106@nixpkgs.nixlore.dev> <207106.rc1057346049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207339#issuecomment-1536602938
-X-GitHub-Login: tucos9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207106#discussion_r1186720253
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those experiencing this after switching to and from Plasma (in my case back to sway), I managed to fix it by running
-`dconf reset /org/gnome/desktop/interface/cursor-theme`
+> diff --git a/nixos/modules/services/audio/gonic.nix b/nixos/modules/services/audio/gonic.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +        WorkingDirectory = "/var/lib/gonic";
+> +        RuntimeDirectory = "gonic";
+> +        RootDirectory = "/run/gonic";
+> +        ReadWritePaths = "";
+> +        BindReadOnlyPaths = [
+> +          # gonic can access scrobbling services
+> +          "${config.environment.etc."ssl/certs/ca-certificates.crt".source}:/etc/ssl/certs/ca-certificates.crt"
+> +          builtins.storeDir
 
-I found the solution here: https://discourse.nixos.org/t/gnome-broke-after-trying-plasma/16019
+done
