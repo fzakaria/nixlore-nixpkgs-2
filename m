@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] publii: init at 0.42.0
-Date: Sat, 06 May 2023 14:26:28 +0000
-Message-ID: <226522.rc1186704670@nixpkgs.nixlore.dev>
+Date: Sat, 06 May 2023 14:47:01 +0000
+Message-ID: <226522.rc1186706940@nixpkgs.nixlore.dev>
 In-Reply-To: <226522.rc1186387908@nixpkgs.nixlore.dev>
 References: <226522@nixpkgs.nixlore.dev> <226522.rc1186387908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226522#discussion_r1186704670
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226522#discussion_r1186706940
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      "''${gappsWrapperArgs[@]}" \
 > +      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]} \
 
-This line should also work with makeBinaryWrapper and makeGapssWrapper. Not sure what issue you encountered in the comment above but it shouldn't happen.
+I got it partially from here: https://github.com/NixOS/nixpkgs/blob/d69661180de00d7284bc1503fa7b61769c82309d/pkgs/applications/misc/1password-gui/linux.nix#L123 and as the errors were similar / the software-stack (electron) is I tried that.
+
+Trying atm. to change it and check if its working/how.
