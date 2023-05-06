@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kalebpace" <kalebpace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] balena-cli: 15.2.2 -> 15.2.3
-Date: Sat, 06 May 2023 10:17:24 +0000
-Message-ID: <230233.c1537109619@nixpkgs.nixlore.dev>
-In-Reply-To: <230233@nixpkgs.nixlore.dev>
-References: <230233@nixpkgs.nixlore.dev>
+Date: Sat, 06 May 2023 10:18:17 +0000
+Message-ID: <230233.rc1186675873@nixpkgs.nixlore.dev>
+In-Reply-To: <230233.rc1186674628@nixpkgs.nixlore.dev>
+References: <230233@nixpkgs.nixlore.dev> <230233.rc1186674628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230233#issuecomment-1537109619
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230233#discussion_r1186675873
+X-GitHub-Login: kalebpace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build balena-cli balena-cli.passthru.tests
+> diff --git a/pkgs/tools/admin/balena-cli/default.nix b/pkgs/tools/admin/balena-cli/default.nix
+> @@ -15,15 +15,16 @@ let
+> [...]
+>  
+> -  version = "15.2.2";
+> +  version = "15.2.3";
+>    src = fetchzip {
+>      url = "https://github.com/balena-io/balena-cli/releases/download/v${version}/balena-cli-v${version}-${plat}-standalone.zip";
+> -    inherit sha256;
+> +    # inherit sha256;
+> +    sha256 = "";
+
+Thanks for catching this 😬
