@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noaa-apt: 1.3.1 -> 1.4.0
-Date: Sat, 06 May 2023 18:16:04 +0000
-Message-ID: <230317.c1537195476@nixpkgs.nixlore.dev>
-In-Reply-To: <230317@nixpkgs.nixlore.dev>
-References: <230317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.11] go_1_20: 1.20.2 -> 1.20.4
+Date: Sat, 06 May 2023 18:20:44 +0000
+Message-ID: <230236.c1537196254@nixpkgs.nixlore.dev>
+In-Reply-To: <230236@nixpkgs.nixlore.dev>
+References: <230236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230317#issuecomment-1537195476
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230236#issuecomment-1537196254
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230317` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+~The commit you referenced in the second cherry-pick 094aeff17c046b38c54a327c73dbaaa23c9a078d isn't the final commit that made it into master.~
 
-  1 package built:
-
-- noaa-apt
+Ah I see it went to staging.
