@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gobgp: 3.13.0 -> 3.14.0
-Date: Sat, 06 May 2023 08:27:53 +0000
-Message-ID: <230292.patch.1c8efee8e3d5@nixpkgs.nixlore.dev>
-In-Reply-To: <230292@nixpkgs.nixlore.dev>
-References: <230292@nixpkgs.nixlore.dev>
+Subject: Re: Kitty fails to launch
+Date: Sat, 06 May 2023 08:33:45 +0000
+Message-ID: <230218.c1537090175@nixpkgs.nixlore.dev>
+In-Reply-To: <230218@nixpkgs.nixlore.dev>
+References: <230218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230292/commits/1c8efee8e3d5c10233af675c4e4975066a17d000
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230218#issuecomment-1537090175
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/gobgp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+greetings 
 
-diff --git a/pkgs/tools/networking/gobgp/default.nix b/pkgs/tools/networking/gobgp/default.nix
-index c01ac789b73c..cf56c48be8a8 100644
---- a/pkgs/tools/networking/gobgp/default.nix
-+++ b/pkgs/tools/networking/gobgp/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gobgp";
--  version = "3.13.0";
-+  version = "3.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "osrg";
-     repo = "gobgp";
-     rev = "v${version}";
--    sha256 = "sha256-qXLg/EZF2eU7BhILHO7Uu4juz0tVZLq37foQcSKv0P8=";
-+    sha256 = "sha256-R64Mm8fWZ8VZgsKcnc+ZqAk0V3L+TkpxTmSkx6+KVs0=";
-   };
- 
--  vendorHash = "sha256-ofPz9IX+4ylch6Qe0ksGZqrP5x6AktqF0JAs/hLBQo0=";
-+  vendorHash = "sha256-Z7vYpDQIKc4elVBLiGtxF3D9pec4QNvWFLpux/29t1Y=";
- 
-   postConfigure = ''
-     export CGO_ENABLED=0
+```
+nix run nixpkgs?rev=1a411f23ba299db155a5b45d5e145b85a7aafc42#kitty
+```
+
+works for me on gnome wayland, so maybe there is something else in your configuration ?
+
+I guess two approaches, either bisect nixpkgs or bisect your configuration. 
+if you try nixos-rebuild build-vm does it run inside qemu ?
