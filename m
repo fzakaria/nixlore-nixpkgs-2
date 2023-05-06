@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden.webvault: Use default nodejs version
-Date: Sat, 06 May 2023 17:11:07 +0000
-Message-ID: <230341.c1537184087@nixpkgs.nixlore.dev>
-In-Reply-To: <230341@nixpkgs.nixlore.dev>
-References: <230341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: 5.4.2 -> 5.4.3
+Date: Sat, 06 May 2023 17:12:31 +0000
+Message-ID: <230280.r1415798810@nixpkgs.nixlore.dev>
+In-Reply-To: <230280@nixpkgs.nixlore.dev>
+References: <230280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230341#issuecomment-1537184087
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230280#pullrequestreview-1415798810
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests use selenium with firefox to test the UI.
+Approved.
 
-And we merged #230228 earlier, so here we are.
+Reviewed-by: trofi <trofi@users.noreply.github.com>
