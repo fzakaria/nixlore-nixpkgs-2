@@ -1,76 +1,86 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python310Packages.abstract-singleton: init at 1.0.1
-Date: Sat, 06 May 2023 17:22:32 +0000
-Message-ID: <230370.patch.d2d8f408c867@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python310Packages.openapi-python-client-integration-tests: init at 0.0.1
+Date: Sat, 06 May 2023 17:22:33 +0000
+Message-ID: <230370.patch.5f85e6d1cb8a@nixpkgs.nixlore.dev>
 In-Reply-To: <230370@nixpkgs.nixlore.dev>
 References: <230370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230370/commits/d2d8f408c867c4e6520769262698127c49fa7191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230370/commits/5f85e6d1cb8aee7aa84d97074e3bc3123c9a89cd
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../abstract-singleton/default.nix            | 37 +++++++++++++++++++
+ .../default.nix                               | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/abstract-singleton/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openapi-python-client-integration-tests/default.nix
 
-diff --git a/pkgs/development/python-modules/abstract-singleton/default.nix b/pkgs/development/python-modules/abstract-singleton/default.nix
+diff --git a/pkgs/development/python-modules/openapi-python-client-integration-tests/default.nix b/pkgs/development/python-modules/openapi-python-client-integration-tests/default.nix
 new file mode 100644
-index 000000000000..e72006bf6685
+index 000000000000..31794018cc05
 --- /dev/null
-+++ b/pkgs/development/python-modules/abstract-singleton/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/openapi-python-client-integration-tests/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
-+  hatchling,
-+  pythonOlder,
++  fetchFromGitHub,
++  attrs,
++  httpx,
++  poetry-core,
++  python-dateutil,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "abstract-singleton";
-+  version = "1.0.1";
++  pname = "openapi-python-client-integration-tests";
++  version = "0.14.0";
 +  format = "pyproject";
 +
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "abstract_singleton";
-+    hash = "sha256-2X0m7Ly3Qi943xsLykigPfW6BM9YhExtoDOnhAvqroI=";
++  src = fetchFromGitHub {
++    owner = "openapi-generators";
++    repo = "openapi-python-client";
++    rev = "v${version}";
++    hash = "sha256-Etw0Iz5aAdu/K+WSmue9ux8qi0f/YKgZgVhqCbGVxE0=";
 +  };
 +
++  sourceRoot = "source/integration-tests";
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "poetry.masonry.api" "poetry.core.masonry.api"
++  '';
++
 +  nativeBuildInputs = [
-+    hatchling
++    poetry-core
 +  ];
 +
-+  pythonImportsCheck = [
-+    "abstract_singleton"
++  propagatedBuildInputs = [
++    attrs
++    httpx
++    python-dateutil
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/BillSchumacher/Abstract-Singleton/releases/tag/${version}";
-+    homepage = "https://github.com/BillSchumacher/Abstract-Singleton";
-+    description = "A Singleton that also enforces abstract methods are implemented";
++    changelog = "https://github.com/openapi-generators/openapi-python-client/blob/${src.rev}/CHANGELOG.md";
++    description = "Integration Tests subpackage of OpenAPI Python Client";
++    homepage = "https://github.com/openapi-generators/openapi-python-client";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.drupol ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1a6d936c7b4f..fe6a7cd6e308 100644
+index fe6a7cd6e308..0f44c40db5f7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20,6 +20,8 @@ self: super: with self; {
+@@ -7400,6 +7400,8 @@ self: super: with self; {
  
-   absl-py = callPackage ../development/python-modules/absl-py { };
+   openapi-core = callPackage ../development/python-modules/openapi-core { };
  
-+  abstract-singleton = callPackage ../development/python-modules/abstract-singleton { };
++  openapi-python-client-integration-tests = callPackage ../development/python-modules/openapi-python-client-integration-tests { };
 +
-   accessible-pygments = callPackage ../development/python-modules/accessible-pygments { };
+   overly = callPackage ../development/python-modules/overly { };
  
-   accelerate = callPackage ../development/python-modules/accelerate { };
+   overpy = callPackage ../development/python-modules/overpy { };
