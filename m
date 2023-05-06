@@ -1,27 +1,29 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: applied rfc42 and added some additional options
-Date: Sat, 06 May 2023 17:40:24 +0000
-Message-ID: <226088.rc1186726024@nixpkgs.nixlore.dev>
-In-Reply-To: <226088.rc1186723445@nixpkgs.nixlore.dev>
-References: <226088@nixpkgs.nixlore.dev> <226088.rc1186723445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] publii: init at 0.42.0
+Date: Sat, 06 May 2023 19:20:09 +0000
+Message-ID: <226522.rc1186736474@nixpkgs.nixlore.dev>
+In-Reply-To: <226522.patch.c55f97b61669@nixpkgs.nixlore.dev>
+References: <226522@nixpkgs.nixlore.dev> <226522.patch.c55f97b61669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226088#discussion_r1186726024
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226522#discussion_r1186736474
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -7,25 +7,20 @@ let
+> diff --git a/pkgs/development/web/publii/default.nix b/pkgs/development/web/publii/default.nix
+> @@ -0,0 +1,102 @@
 > [...]
-> -  }) cfg.devices;
-> -
-> -  folders = mapAttrsToList ( _: folder: {
-> -    inherit (folder) path id label type;
-> -    devices = map (device: { deviceId = cfg.devices.${device}.id; }) folder.devices;
-> -    rescanIntervalS = folder.rescanInterval;
-> -    fsWatcherEnabled = folder.watch;
-> -    fsWatcherDelayS = folder.watchDelay;
+> +  src = fetchurl {
+> +    url = "https://getpublii.com/download/Publii-${version}.deb";
+> +    hash = "sha256-GHGXu/z2L4aJG1O1THPIxnRBdPJOIVuQsZP0zhjTZlo=";
+> +  };
+> +
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +  # dontWrapGApps = true;
 
-ah good catch, will fix that tomorrow
+```suggestion
+   dontWrapGApps = true;
+```
