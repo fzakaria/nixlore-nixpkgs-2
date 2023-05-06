@@ -1,48 +1,78 @@
-From: "gregod" <gregod@users.noreply.github.com>
+From: "Gregor Godbersen" <git@doamo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] photoprism: 221118-e58fee0fb -> 230603-378d4746a
-Date: Sat, 06 May 2023 18:11:44 +0000
-Message-ID: <230373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] photoprism: 221118-e58fee0fb -> 230506-9de9a3540
+Date: Sat, 06 May 2023 18:11:45 +0000
+Message-ID: <230373.patch.804bb25f486e@nixpkgs.nixlore.dev>
+In-Reply-To: <230373@nixpkgs.nixlore.dev>
+References: <230373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230373/commits/804bb25f486e1e8640551532b49045f0d9c43f9e
 X-GitHub-Login: gregod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-major: 230502-c405f6eff: https://github.com/photoprism/photoprism/releases/tag/230502-c405f6eff
-minor: 230504-cbf48798c: https://github.com/photoprism/photoprism/releases/tag/230504-cbf48798c
-minor: 230506-9de9a3540: https://github.com/photoprism/photoprism/releases/tag/230506-9de9a3540
-minor: 230513-0b780defb: https://github.com/photoprism/photoprism/releases/tag/230513-0b780defb
-minor: 230603-378d4746a: https://github.com/photoprism/photoprism/releases/tag/230603-378d4746a
-
-I updated the src version, dependency hashes and added new binaries required to pkg wrapper.
-
-As stated in #230194 i'm not sure if the tensorflow or models need to be updated. It seems to me that they haven't changed upstream.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230373
-base-commit: 57d1b6f0ccea1c5f676b22c2d829ff087b10a5c1
+ pkgs/servers/photoprism/backend.nix  | 2 +-
+ pkgs/servers/photoprism/default.nix  | 9 +++++----
+ pkgs/servers/photoprism/frontend.nix | 2 +-
+ 3 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/photoprism/backend.nix b/pkgs/servers/photoprism/backend.nix
+index 2a728b058cde..dd1a78ff9dbd 100644
+--- a/pkgs/servers/photoprism/backend.nix
++++ b/pkgs/servers/photoprism/backend.nix
+@@ -19,7 +19,7 @@ buildGoModule rec {
+     substituteInPlace internal/commands/passwd.go --replace '/bin/stty' "${coreutils}/bin/stty"
+   '';
+ 
+-  vendorSha256 = "sha256-59ZwijPCcmhMPeh7v8EdqzraqRx+HhK6VnUk0JvAbbU=";
++  vendorSha256 = "sha256-OyHescVn73kNF+Ji07Ea+pQC+IRx8/ywb/RjfLHH84k=";
+ 
+   subPackages = [ "cmd/photoprism" ];
+ 
+diff --git a/pkgs/servers/photoprism/default.nix b/pkgs/servers/photoprism/default.nix
+index 1c9303ff4c53..259f999a0b8f 100644
+--- a/pkgs/servers/photoprism/default.nix
++++ b/pkgs/servers/photoprism/default.nix
+@@ -1,14 +1,14 @@
+-{ pkgs, lib, stdenv, fetchFromGitHub, fetchzip, darktable, rawtherapee, ffmpeg, libheif, exiftool, makeWrapper, testers }:
++{ pkgs, lib, stdenv, fetchFromGitHub, fetchzip, darktable, rawtherapee, ffmpeg, libheif, exiftool, imagemagick, makeWrapper, testers }:
+ 
+ let
+-  version = "221118-e58fee0fb";
++  version = "230506-9de9a3540";
+   pname = "photoprism";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Bx9SJLK97uZ/k09LIj8dHwmRetg6krI5iO7mtojV3PU=";
++    sha256 = "sha256-I7ff+AkQaPTyanEpVpQhCe1LDXdoF1LZl4j6jsPsweg=";
+   };
+ 
+   libtensorflow = pkgs.callPackage ./libtensorflow.nix { };
+@@ -62,7 +62,8 @@ stdenv.mkDerivation {
+       --set PHOTOPRISM_RAWTHERAPEE_BIN ${rawtherapee}/bin/rawtherapee-cli \
+       --set PHOTOPRISM_HEIFCONVERT_BIN ${libheif}/bin/heif-convert \
+       --set PHOTOPRISM_FFMPEG_BIN ${ffmpeg}/bin/ffmpeg \
+-      --set PHOTOPRISM_EXIFTOOL_BIN ${exiftool}/bin/exiftool
++      --set PHOTOPRISM_EXIFTOOL_BIN ${exiftool}/bin/exiftool \
++      --set PHOTOPRISM_IMAGEMAGICK_BIN ${imagemagick}/bin/convert
+ 
+     # install frontend
+     ln -s ${frontend}/assets/* ${assets_path}
+diff --git a/pkgs/servers/photoprism/frontend.nix b/pkgs/servers/photoprism/frontend.nix
+index 9bf0fc57348c..fa5f559bb529 100644
+--- a/pkgs/servers/photoprism/frontend.nix
++++ b/pkgs/servers/photoprism/frontend.nix
+@@ -8,7 +8,7 @@ buildNpmPackage {
+     cd frontend
+   '';
+ 
+-  npmDepsHash = "sha256-NAtZ85WjiQn9w0B9Y78XL+tSsshHlaXS8+WtojFJmGg";
++  npmDepsHash = "sha256-gjUt2jdk3EI+VEe10tG76J5FGKFbHwb9g0Uy8ovU99w=";
+ 
+   installPhase = ''
+     runHook preInstall
