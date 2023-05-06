@@ -1,27 +1,25 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cryptomator: 1.6.14 -> 1.8.0
-Date: Sat, 06 May 2023 21:00:15 +0000
-Message-ID: <229950.rc1186745772@nixpkgs.nixlore.dev>
-In-Reply-To: <229950.rc1185810520@nixpkgs.nixlore.dev>
-References: <229950@nixpkgs.nixlore.dev> <229950.rc1185810520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] russ: init at 0.4.0
+Date: Sat, 06 May 2023 21:26:04 +0000
+Message-ID: <229808.rc1186748035@nixpkgs.nixlore.dev>
+In-Reply-To: <229808.patch.bdb4f7eb373e@nixpkgs.nixlore.dev>
+References: <229808@nixpkgs.nixlore.dev> <229808.patch.bdb4f7eb373e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229950#discussion_r1186745772
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229808#discussion_r1186748035
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
-> @@ -6,13 +6,13 @@
-> [...]
-> +  version = "1.8.0";
->  
->    src = fetchFromGitHub {
->      owner = "cryptomator";
->      repo = "cryptomator";
->      rev = version;
-> -    sha256 = "sha256-ArOYL3xj2HiXXu1Bymd5mciMsmikCDvxr5M3LMqZgYA=";
-> +    sha256 = "sha256-2nCaSL7OlS9f+PZPh0YiMvnjOaAqlQimkKWDSjSP+bQ=";
+> diff --git a/pkgs/applications/networking/feedreaders/russ/default.nix b/pkgs/applications/networking/feedreaders/russ/default.nix
+> @@ -0,0 +1,35 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, fetchCrate
 
-I get `sha256-2nCaSL7OlS9f+PZPh0YiMvnjOaAqlQimkKWDSjSP+bQ=` as a hash when running on x86-64-linux.
+```suggestion
+```
+
+This is not used.
