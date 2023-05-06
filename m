@@ -1,44 +1,43 @@
 From: "superwhiskers" <whiskerdev@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nqp: 2023.02 -> 2023.04
-Date: Sat, 06 May 2023 00:30:08 +0000
-Message-ID: <230229.patch.047f5589fef3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rakudo: 2023.02 -> 2023.04
+Date: Sat, 06 May 2023 00:30:09 +0000
+Message-ID: <230229.patch.3e5d18e9b016@nixpkgs.nixlore.dev>
 In-Reply-To: <230229@nixpkgs.nixlore.dev>
 References: <230229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230229/commits/047f5589fef31f005c7ddb71708a74cb845e8297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230229/commits/3e5d18e9b0166ae36f4bb73cc80d88b0944cdd0d
 X-GitHub-Login: superwhiskers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/rakudo/nqp.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/development/interpreters/rakudo/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/interpreters/rakudo/nqp.nix b/pkgs/development/interpreters/rakudo/nqp.nix
-index e238e5c20450..0193e3371948 100644
---- a/pkgs/development/interpreters/rakudo/nqp.nix
-+++ b/pkgs/development/interpreters/rakudo/nqp.nix
+diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
+index 5acec350035c..72154ce6a657 100644
+--- a/pkgs/development/interpreters/rakudo/default.nix
++++ b/pkgs/development/interpreters/rakudo/default.nix
 @@ -1,12 +1,15 @@
--{ stdenv, fetchurl, perl, lib, moarvm }:
-+{ stdenv, fetchFromGitHub, perl, lib, moarvm }:
+-{ stdenv, fetchurl, perl, icu, zlib, gmp, lib, nqp, removeReferencesTo }:
++{ stdenv, fetchFromGitHub, perl, icu, zlib, gmp, lib, nqp, removeReferencesTo }:
  
  stdenv.mkDerivation rec {
-   pname = "nqp";
+   pname = "rakudo";
 -  version = "2023.02";
--
--  src = fetchurl {
--    url = "https://github.com/raku/nqp/releases/download/${version}/nqp-${version}.tar.gz";
--    hash = "sha256-417V7ZTsMqbXMO6BW/hcX8+IqGf6xlZjaMGtSf5jtT8=";
 +  version = "2023.04";
-+
+ 
+-  src = fetchurl {
+-    url = "https://rakudo.org/dl/rakudo/rakudo-${version}.tar.gz";
+-    hash = "sha256-/RaGqizzLrnw630Nb5bfyJfPU8z4ntp9Iltoc4CTqhE=";
 +  src = fetchFromGitHub {
-+    owner = "raku";
-+    repo = "nqp";
++    owner = "rakudo";
++    repo = "rakudo";
 +    rev = version;
-+    hash = "sha256-6V9d01aacDc+770XPSbQd4m1bg7Bbe47TTNOUxc2Fpw=";
++    hash = "sha256-m5rXriBKfp/i9AIcBGCYGfXIGBRsxgVmBbLJPXXc5AY=";
 +    fetchSubmodules = true;
    };
  
-   buildInputs = [ perl ];
+   nativeBuildInputs = [ removeReferencesTo ];
