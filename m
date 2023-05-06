@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-geoip: 202304270044 -> 202305040042
-Date: Sat, 06 May 2023 11:10:23 +0000
-Message-ID: <230315.patch.ec7e6d253872@nixpkgs.nixlore.dev>
-In-Reply-To: <230315@nixpkgs.nixlore.dev>
-References: <230315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/lib: hash triggers after converting them to string in systemd-lib
+Date: Sat, 06 May 2023 11:10:36 +0000
+Message-ID: <230316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230315/commits/ec7e6d2538724e2179c8ace24b4efdcc772e004d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230316
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/v2ray-geoip/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/data/misc/v2ray-geoip/default.nix b/pkgs/data/misc/v2ray-geoip/default.nix
-index 12991da94290..b9e68b0e581c 100644
---- a/pkgs/data/misc/v2ray-geoip/default.nix
-+++ b/pkgs/data/misc/v2ray-geoip/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "v2ray-geoip";
--  version = "202304270044";
-+  version = "202305040042";
- 
-   src = fetchFromGitHub {
-     owner = "v2fly";
-     repo = "geoip";
--    rev = "015e040dbd71ec79f57555d9c2721326e4254b34";
--    sha256 = "sha256-yY+mEsnc4x6zgslpu8755tGt7I17xBB1RXdAzSLtf2U=";
-+    rev = "ef62a770a54006accfdfa8e3e38e2bdf5997baf0";
-+    sha256 = "sha256-CThhxFVBIz9H0YiI3+fdy76kwq7bsMdONyRAvMQ5VrA=";
-   };
- 
-   installPhase = ''
+This change is made for two reasons:
+
+1.  If `toString config.restartTriggers` containes `\n`, systemd unit file will be ill-formed. Besides, we can inject a lot of things into it.
+2.  This change can limit length of the trigger, although it doesn't matter in most cases.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230316
+base-commit: 7975a3ce4ee218561bb6591ab1196178d0a3167d
