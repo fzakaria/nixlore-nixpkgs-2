@@ -1,40 +1,63 @@
-From: "lizelive" <lizelive@users.noreply.github.com>
+From: "lize.live" <git@lize.live>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] update starsector to 0.96a-RC7
-Date: Sat, 06 May 2023 18:21:11 +0000
-Message-ID: <230374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] update starsector to 0.96a-RC7
+Date: Sat, 06 May 2023 18:21:12 +0000
+Message-ID: <230374.patch.ec57571a0d37@nixpkgs.nixlore.dev>
+In-Reply-To: <230374@nixpkgs.nixlore.dev>
+References: <230374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230374/commits/ec57571a0d37fdc88b0c5144840ce9ceec648e2e
 X-GitHub-Login: lizelive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://fractalsoftworks.com/2023/05/05/starsector-0-96a-release/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230374
-base-commit: 8f6cd53206e2d4cc783a7df6f72d311ffc544c8f
+ maintainers/maintainer-list.nix   | 6 ++++++
+ pkgs/games/starsector/default.nix | 6 +++---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c450ea83726c..ac1b1fa1268b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8980,6 +8980,12 @@
+       fingerprint = "74F5 E5CC 19D3 B5CB 608F  6124 68FF 81E6 A785 0F49";
+     }];
+   };
++  lizelive = {
++    email = "nixpkgs@lize.live";
++    github = "lizelive";
++    githubId = 40217331;
++    name = "LizeLive";
++  };
+   lluchs = {
+     email = "lukas.werling@gmail.com";
+     github = "lluchs";
+diff --git a/pkgs/games/starsector/default.nix b/pkgs/games/starsector/default.nix
+index ed995e4a5e64..9db360d6be17 100644
+--- a/pkgs/games/starsector/default.nix
++++ b/pkgs/games/starsector/default.nix
+@@ -13,11 +13,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "starsector";
+-  version = "0.95.1a-RC6";
++  version = "0.96a-RC7";
+ 
+   src = fetchzip {
+     url = "https://s3.amazonaws.com/fractalsoftworks/starsector/starsector_linux-${version}.zip";
+-    sha256 = "sha256-+0zGJHM+SMonx3sytCQNQA/QBgzdPMEfQvOjrCDSOs8=";
++    sha256 = "sha256-QMmjUNG1cOQfNi4Ouzbtv+NnsFTXizy1pj+AFjW0CiM=";
+   };
+ 
+   nativeBuildInputs = [ copyDesktopItems makeWrapper ];
+@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://fractalsoftworks.com";
+     sourceProvenance = with sourceTypes; [ binaryBytecode ];
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ bbigras ];
++    maintainers = with maintainers; [ bbigras lizelive ];
+   };
+ 
+   passthru.updateScript = writeScript "starsector-update-script" ''
