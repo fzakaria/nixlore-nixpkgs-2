@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cbr9" <cbr9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20230429 -> 0.10.0.20230506
-Date: Sat, 06 May 2023 15:28:06 +0000
-Message-ID: <230332.merged.1683386886@nixpkgs.nixlore.dev>
-In-Reply-To: <230332@nixpkgs.nixlore.dev>
-References: <230332@nixpkgs.nixlore.dev>
+Subject: Re: 1Password: op-ssh-sign nowhere in PATH
+Date: Sat, 06 May 2023 15:29:23 +0000
+Message-ID: <230357.reopened.1683386963@nixpkgs.nixlore.dev>
+In-Reply-To: <230357@nixpkgs.nixlore.dev>
+References: <230357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230332
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230357
+X-GitHub-Login: cbr9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbfef0611bc4824fe94705fc5cd3e292f34d6642.
+Reopened.
