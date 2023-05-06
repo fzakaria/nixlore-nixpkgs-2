@@ -1,56 +1,32 @@
-From: "wrvsrx" <wrvsrx@outlook.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] noto-fonts-cjk: use typeface and version to generate git rev
-Date: Sat, 06 May 2023 07:29:39 +0000
-Message-ID: <230276.patch.b7028fd6dc03@nixpkgs.nixlore.dev>
-In-Reply-To: <230276@nixpkgs.nixlore.dev>
-References: <230276@nixpkgs.nixlore.dev>
+Subject: gtk2: not reproducible
+Date: Sat, 06 May 2023 07:57:21 +0000
+Message-ID: <230277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230276/commits/b7028fd6dc038055f2edf7ea5c41c5be413ddced
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230277
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/noto-fonts/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Building this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
 
-diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
-index 80aeabc786c1..600074002f53 100644
---- a/pkgs/data/fonts/noto-fonts/default.nix
-+++ b/pkgs/data/fonts/noto-fonts/default.nix
-@@ -89,7 +89,7 @@ rec {
-       };
-     };
- 
--  mkNotoCJK = { typeface, version, rev, sha256 }:
-+  mkNotoCJK = { typeface, version, sha256 }:
-     stdenvNoCC.mkDerivation {
-       pname = "noto-fonts-cjk-${lib.toLower typeface}";
-       inherit version;
-@@ -97,7 +97,8 @@ rec {
-       src = fetchFromGitHub {
-         owner = "googlefonts";
-         repo = "noto-cjk";
--        inherit rev sha256;
-+        rev = "${typeface}${version}";
-+        inherit sha256;
-         sparseCheckout = [ "${typeface}/Variable/OTC" ];
-       };
- 
-@@ -154,14 +155,12 @@ rec {
-   noto-fonts-cjk-sans = mkNotoCJK {
-     typeface = "Sans";
-     version = "2.004";
--    rev = "Sans2.004";
-     sha256 = "sha256-IgalJkiOAVjNxKaPAQWfb5hKeqclliR4qVXCq63FGWY=";
-   };
- 
-   noto-fonts-cjk-serif = mkNotoCJK {
-     typeface = "Serif";
-     version = "2.001";
--    rev = "Serif2.001";
-     sha256 = "sha256-y1103SS0qkZMhEL5+7kQZ+OBs5tRaqkqOcs4796Fzhg=";
-   };
- 
+Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
+
+### Steps To Reproduce
+```
+nix-build '<nixpkgs>' -A gtk2 --check --keep-failed
+```
+You can use `diffoscope` to analyze the differences in the output of the two builds.
+
+To view the build log of the build that produced the artifact in the binary cache:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A gtk2)
+```
+### Additional context
+
+https://reproducible.nixos.org/nixos-iso-gnome-runtime/diff/4253e83195b26d33cafd908507d2aea8a8c88a4f289a6c26644263525d2d95bc-e4df370b5f127ad224c9b22073efe50a89aed8cd0df0b020fd6730cf8156d45f.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/230277
