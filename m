@@ -1,45 +1,16 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libbpf: add some key reverse dependencies to passthru.tests
-Date: Sat, 06 May 2023 16:48:27 +0000
-Message-ID: <230368.patch.4ddb5778a35f@nixpkgs.nixlore.dev>
-In-Reply-To: <230368@nixpkgs.nixlore.dev>
-References: <230368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: Use API to merge / override configurations
+Date: Sat, 06 May 2023 16:49:52 +0000
+Message-ID: <230196.c1537180153@nixpkgs.nixlore.dev>
+In-Reply-To: <230196@nixpkgs.nixlore.dev>
+References: <230196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230368/commits/4ddb5778a35f1babf779a13adbeabc89f972d605
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230196#issuecomment-1537180153
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libbpf/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
-index d6bb9d4a431b..75bc6f42d296 100644
---- a/pkgs/os-specific/linux/libbpf/default.nix
-+++ b/pkgs/os-specific/linux/libbpf/default.nix
-@@ -4,7 +4,12 @@
- , stdenv
- , zlib
- , lib
-+
-+# for passthru.tests
-+, knot-dns
- , nixosTests
-+, systemd
-+, tracee
- }:
- 
- stdenv.mkDerivation rec {
-@@ -25,7 +30,9 @@ stdenv.mkDerivation rec {
-   makeFlags = [ "PREFIX=$(out)" "-C src" ];
- 
-   passthru.tests = {
-+    inherit knot-dns tracee;
-     bpf = nixosTests.bpf;
-+    systemd = systemd.override { withLibBPF = true; };
-   };
- 
-   postInstall = ''
+there is a small refactor happening in https://github.com/NixOS/nixpkgs/pull/226088 so maybe we merge that and you could rebase the PR?
+I struggle a bit with the mixing of jq and bash since it's making the code a bit harder to follow for me
