@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] module system: Improve error messages around faulty imports
-Date: Sat, 06 May 2023 16:14:52 +0000
-Message-ID: <197547.rc1186716602@nixpkgs.nixlore.dev>
-In-Reply-To: <197547.rc1179627705@nixpkgs.nixlore.dev>
-References: <197547@nixpkgs.nixlore.dev> <197547.rc1179627705@nixpkgs.nixlore.dev>
+Date: Sat, 06 May 2023 16:16:53 +0000
+Message-ID: <197547.rc1186716861@nixpkgs.nixlore.dev>
+In-Reply-To: <197547.rc1179628790@nixpkgs.nixlore.dev>
+References: <197547@nixpkgs.nixlore.dev> <197547.rc1179628790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1186716602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1186716861
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,105 @@
 > [...]
 > +
-> + - `nixos` as in `flake.nixosModules`
-> + - `nixosTest`: modules that constitute a [NixOS VM test](https://nixos.org/manual/nixos/stable/index.html#sec-nixos-tests)
 > +
+> +#### `extendModules` {#module-system-lib-evalModules-return-value-extendModules}
 > +
-> +#### `prefix` {#module-system-lib-evalModules-param-prefix}
+> +A function similar to `evalModules` but building on top of the already passed [`modules`](#module-system-lib-evalModules-param-modules). Its arguments, `modules` and `specialArgs` are added to the existing values.
 > +
-> +A list of strings representing the location at or below which all options are evaluated. This is used by `types.submodule` to improve error reporting and find the implicit `name` module argument.
+> +You can think of the current, actual `evalModules` invocation as the prototype, and the return value of `extendModules` as the instance.
+> +
 
-Not linkable because it's rendered as a stupid variable list without anchors.
-I'd change it to be all headers, but this PR has enough scope creep.
+It makes sense in the context of prototype inheritance, so I've added "If you're familiar with prototype inheritance,".
