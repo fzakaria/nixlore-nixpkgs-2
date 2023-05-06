@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlibinput_calibrator: init at 0.11
-Date: Sat, 06 May 2023 19:01:59 +0000
-Message-ID: <229324.merged.1683399719@nixpkgs.nixlore.dev>
-In-Reply-To: <229324@nixpkgs.nixlore.dev>
-References: <229324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove KVM assumption
+Date: Sat, 06 May 2023 19:14:51 +0000
+Message-ID: <229361.c1537205446@nixpkgs.nixlore.dev>
+In-Reply-To: <229361@nixpkgs.nixlore.dev>
+References: <229361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229324
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229361#issuecomment-1537205446
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 868f602ef3e85f44fa3fd292bb5b2d56852d281d.
+Hydra.nixos.org: I don't think we really utilize the tag there.  All our linux builders support it and we also have `nixos-test` feature that probably covers very similar set of jobs on Hydra.
