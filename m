@@ -1,35 +1,47 @@
 From: "Alex Andrews" <alias-dev@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add alias-dev
-Date: Sat, 06 May 2023 08:55:10 +0000
-Message-ID: <230297.patch.47fe8e15eadd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] regols: init at 0.2.2
+Date: Sat, 06 May 2023 08:55:11 +0000
+Message-ID: <230297.patch.6efcd66843c1@nixpkgs.nixlore.dev>
 In-Reply-To: <230297@nixpkgs.nixlore.dev>
 References: <230297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230297/commits/47fe8e15eadda79572d48823d99cae9e6e32acea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230297/commits/6efcd66843c155434a9514a79d8eee0e302bce5a
 X-GitHub-Login: alias-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/re/regols/package.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+ create mode 100644 pkgs/by-name/re/regols/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bfbf5aa4ccaf..3f539b7ff860 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -793,6 +793,12 @@
-     githubId = 5053729;
-     name = "Alias Gram";
-   };
-+  alias-dev = {
-+    email = "alias-dev@protonmail.com";
-+    github = "alias-dev";
-+    githubId = 30437811;
-+    name = "Alex Andrews";
+diff --git a/pkgs/by-name/re/regols/package.nix b/pkgs/by-name/re/regols/package.nix
+new file mode 100644
+index 000000000000..3b62c387d40f
+--- /dev/null
++++ b/pkgs/by-name/re/regols/package.nix
+@@ -0,0 +1,22 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "regols";
++  version = "0.2.2";
++
++  src = fetchFromGitHub {
++    owner = "kitagry";
++    repo = "regols";
++    rev = "v${version}";
++    hash = "sha256-2ZwmIlv3kJ26p15t7NvB9sX2GO+B3ypeNl50b7XA0Iw=";
 +  };
-   alibabzo = {
-     email = "alistair.bill@gmail.com";
-     github = "alistairbill";
++
++  vendorHash = "sha256-N6gtkZSNLXz3B961grM3xHzm7x4/kzcLkDOgiFLGp8U=";
++
++  meta = with lib; {
++    description = "OPA Rego language server";
++    homepage = "https://github.com/kitagry/regols";
++    license = licenses.mit;
++    maintainers = with maintainers; [ alias-dev ];
++  };
++}
