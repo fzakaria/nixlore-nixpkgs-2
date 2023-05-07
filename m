@@ -1,27 +1,29 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gegl: fix reproducibility issue
-Date: Sun, 07 May 2023 19:02:26 +0000
-Message-ID: <230429.rc1186899592@nixpkgs.nixlore.dev>
-In-Reply-To: <230429.rc1186848204@nixpkgs.nixlore.dev>
-References: <230429@nixpkgs.nixlore.dev> <230429.rc1186848204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ani-cli: cleanup package
+Date: Sun, 07 May 2023 19:03:26 +0000
+Message-ID: <230301.rc1186899733@nixpkgs.nixlore.dev>
+In-Reply-To: <230301.patch.41879a9237b3@nixpkgs.nixlore.dev>
+References: <230301@nixpkgs.nixlore.dev> <230301.patch.41879a9237b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230429#discussion_r1186899592
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230301#discussion_r1186899733
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gegl/reproducibility_fix.patch b/pkgs/development/libraries/gegl/reproducibility_fix.patch
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/applications/video/ani-cli/default.nix b/pkgs/applications/video/ani-cli/default.nix
+> @@ -4,10 +4,18 @@
 > [...]
-> +   g_object_class_install_property (gobject_class, PROP_TILE_CACHE_SIZE,
-> +                                    g_param_spec_uint64 ("tile-cache-size",
-> +@@ -380,7 +374,7 @@
-> +                                                      "Number of threads",
-> +                                                      "Number of concurrent evaluation threads",
-> +                                                      0, GEGL_MAX_THREADS,
-> +-                                                     _gegl_threads,
-> ++                                                     1,
+> +, iina
+> +, catt
+> +, syncplay
+> +, ffmpeg
+>  , aria2
+> +, player ? "mpv"
+> +, chromecastSupport ? false
+> +, sync ? false
 
-by "it" do you mean the current state?
+```suggestion
+, syncSupport ? false
+```
