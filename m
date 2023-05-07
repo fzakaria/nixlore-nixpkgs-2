@@ -1,53 +1,48 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter: Move dynamic libraries for grammar parsers into lib/
-Date: Sun, 07 May 2023 16:36:35 +0000
-Message-ID: <230547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter: Move dynamic libraries for grammar parsers into lib/
+Date: Sun, 07 May 2023 16:36:36 +0000
+Message-ID: <230547.patch.0876fcbb4676@nixpkgs.nixlore.dev>
+In-Reply-To: <230547@nixpkgs.nixlore.dev>
+References: <230547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230547/commits/0876fcbb4676fe900447cf67d1ce4d0fe774e6b8
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The previous version of the code was creating a tree-sitter "grammars"
+derivation with all parser's .so file inside the top-level
+folder. This is unusual.
 
-###### Description of changes
+Additionally, this prevents other packages from smartly
+referencing the parsers. For example, I would expect
 
-The previous version of the code was creating a tree-sitter "grammars" derivation with all parser's .so file inside the top-level folder. This is unusual.
-
-Additionally, this prevents other packages from smartly referencing the parsers. For example, I would expect
-```session
   nix-build -E 'with import ./default.nix {};
     pkgs.emacs29.pkgs.withPackages (_:
       [(pkgs.tree-sitter.withPlugins (p: pkgs.tree-sitter.allGrammars))])'
-```
-to get an emacs-packages-deps derivation with a lib/ folder and all parser's .so files there. This would make the
-```emacs
+
+to get an emacs-packages-deps derivation with a lib/ folder and all
+parser's .so files there. This would make the
+
   (add-to-list 'treesit-extra-load-path "$out/lib/")
-```
-line in `build-support/emacs/wrapper.nix` work.
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+line in build-support/emacs/wrapper.nix work.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230547
-base-commit: ccebd7e0fe8029d4a139e8dbbcf2cdfcd01cdf8c
+ pkgs/development/tools/parsing/tree-sitter/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index 9da09a10e7e4..d09b02c3eeb0 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -93,7 +93,7 @@ let
+             name = lib.strings.getName drv;
+           in
+           {
+-            name =
++            name = "lib/" +
+               (lib.strings.replaceStrings [ "-" ] [ "_" ]
+                 (lib.strings.removePrefix "tree-sitter-"
+                   (lib.strings.removeSuffix "-grammar" name)))
