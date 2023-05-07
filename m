@@ -1,42 +1,100 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "jfvillablanca" <31008330+jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnote: init at v44.0
-Date: Sun, 07 May 2023 00:10:26 +0000
-Message-ID: <230423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnote: init at v44.0
+Date: Sun, 07 May 2023 00:10:27 +0000
+Message-ID: <230423.patch.35a021de20f5@nixpkgs.nixlore.dev>
+In-Reply-To: <230423@nixpkgs.nixlore.dev>
+References: <230423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230423/commits/35a021de20f573649a9f3f7b1290671cfbfdfe5d
 X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Based on the commits and reviews on #174827. It seems like there was no activity on the pr.
-
-Resolves #227679
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230423
-base-commit: 1780cbef7286c4b62f2a0c8bf63373381fa9b31a
+ pkgs/applications/office/gnote/default.nix | 61 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/applications/office/gnote/default.nix
+
+diff --git a/pkgs/applications/office/gnote/default.nix b/pkgs/applications/office/gnote/default.nix
+new file mode 100644
+index 000000000000..43bb42ea202e
+--- /dev/null
++++ b/pkgs/applications/office/gnote/default.nix
+@@ -0,0 +1,61 @@
++{ lib
++, stdenv
++, fetchurl
++, desktop-file-utils
++, gettext
++, gspell
++, gtkmm3
++, itstool
++, libsecret
++, libuuid
++, libxml2
++, libxslt
++, meson
++, ninja
++, pkg-config
++, wrapGAppsHook
++, gnome
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gnote";
++  version = "44.0";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    hash = "sha256-3DvXkmj+mdTtVmeawHbMnZqq9ieWE403HPCIFffmSS0=";
++  };
++
++  buildInputs = [
++    gspell
++    gtkmm3
++    libsecret
++    libuuid
++    libxml2
++    libxslt
++  ];
++
++  nativeBuildInputs = [
++    desktop-file-utils
++    gettext
++    itstool
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook
++  ];
++
++  passthru = {
++    updateScript = gnome.updateScript {
++      packageName = pname;
++    };
++  };
++
++  meta = with lib; {
++    homepage = "https://wiki.gnome.org/Apps/Gnote";
++    description = "A note taking application";
++    maintainers = with maintainers; [ jfvillablanca ];
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dbca18144b4e..924c03f65d18 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20733,6 +20733,8 @@ with pkgs;
+ 
+   gnome-menus = callPackage ../development/libraries/gnome-menus { };
+ 
++  gnote = callPackage ../applications/office/gnote { };
++
+   elementary-cmake-modules = callPackage ../development/libraries/elementary-cmake-modules { };
+ 
+   gtk2 = callPackage ../development/libraries/gtk/2.x.nix {
