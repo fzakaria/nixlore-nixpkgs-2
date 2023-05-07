@@ -1,45 +1,68 @@
 From: =?utf-8?q?Carl_Thom=C3=A9?= <carlthome@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] puredata: 0.53-2 -> 0.54-0
-Date: Sun, 07 May 2023 20:10:15 +0000
-Message-ID: <230569.patch.2be1815baf80@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] gem: 2020-09-22 -> 2023-07-28
+Date: Sun, 07 May 2023 20:10:16 +0000
+Message-ID: <230569.patch.e6832908ad8d@nixpkgs.nixlore.dev>
 In-Reply-To: <230569@nixpkgs.nixlore.dev>
 References: <230569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230569/commits/2be1815baf80a56b5a1cd99b5391997f2c8a56f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230569/commits/e6832908ad8d83788d33ad97dbd5c8f6e4d72051
 X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/puredata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../audio/pd-plugins/gem/default.nix          | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/audio/puredata/default.nix b/pkgs/applications/audio/puredata/default.nix
-index dcea00413de0..b1c64617bff5 100644
---- a/pkgs/applications/audio/puredata/default.nix
-+++ b/pkgs/applications/audio/puredata/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/applications/audio/pd-plugins/gem/default.nix b/pkgs/applications/audio/pd-plugins/gem/default.nix
+index fc4c08a63aa3..070cb02dc3b1 100644
+--- a/pkgs/applications/audio/pd-plugins/gem/default.nix
++++ b/pkgs/applications/audio/pd-plugins/gem/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , autoreconfHook
+ , pkg-config
+@@ -10,17 +11,18 @@
+ , libv4l
+ , libX11
+ , file
+- }:
++}:
  
  stdenv.mkDerivation rec {
-   pname = "puredata";
--  version = "0.53-2";
-+  version = "0.54-0";
+   pname = "gem-unstable";
+-  version = "2020-09-22";
++  version = "2023-07-28";
  
-   src = fetchurl {
-     url = "http://msp.ucsd.edu/Software/pd-${version}.src.tar.gz";
--    sha256 = "sha256-Z/QAHq+22cuoxwkAUN2EuBTgAMrorSosrW0ST2Mt5ok=";
-+    sha256 = "6MFKfYV5CWxuOsm1V4LaYChIRIlx0Qcwah5SbtBFZIU=";
+   src = fetchFromGitHub {
++
+     owner = "umlaeute";
+     repo = "Gem";
+-    rev = "2edfde4f0587e72ef325e7f53681936dcc19655b";
+-    sha256 = "0k5sq128wxi2qhaidspkw310pdgysxs47agv09pkjgvch2n4d5dq";
++    rev = "4ec12eef8716822c68f7c02a5a94668d2427037d";
++    sha256 = "Y/Z7oJdKGd7+aSk8eAN9qu4ss+BOvzaXWpWGjfJqGJ8=";
    };
  
-   nativeBuildInputs = [ autoreconfHook gettext makeWrapper ];
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     homepage = "http://puredata.info";
-     license = licenses.bsd3;
-     platforms = platforms.linux ++ platforms.darwin;
--    maintainers = [ maintainers.goibhniu ];
-+    maintainers = [ maintainers.goibhniu maintainers.carlthome ];
-     mainProgram = "pd";
-     changelog = "https://msp.puredata.info/Pd_documentation/x5.htm#s1";
+   nativeBuildInputs = [
+@@ -39,11 +41,11 @@ stdenv.mkDerivation rec {
+     libX11
+   ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Graphics Environment for Multimedia";
+     homepage = "http://puredata.info/downloads/gem";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ lib.maintainers.raboof ];
+-    platforms = lib.platforms.linux;
++    license = licenses.gpl2Plus;
++    maintainers = [ maintainers.raboof maintainers.carlthome ];
++    platforms = platforms.linux;
    };
+ }
