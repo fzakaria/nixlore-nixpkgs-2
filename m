@@ -1,25 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Fast nixos test eval
-Date: Sun, 07 May 2023 14:58:15 +0000
-Message-ID: <230523.rc1186867922@nixpkgs.nixlore.dev>
-In-Reply-To: <230523.rc1186867060@nixpkgs.nixlore.dev>
-References: <230523@nixpkgs.nixlore.dev> <230523.rc1186867060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3.doc: build offline documentation
+Date: Sun, 07 May 2023 14:58:30 +0000
+Message-ID: <230533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523#discussion_r1186867922
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230533
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -77,7 +98,7 @@ in {
->  
->    _3proxy = runTest ./3proxy.nix;
->    aaaaxy = runTest ./aaaaxy.nix;
-> -  acme = runTest ./acme.nix;
-> +  acme = runTest { imports = [ ./acme.nix readOnlyPkgs ]; };
+- python3.pkgs.python_docs_theme: init at 2023.3.1
+- python3.doc: build offline documentation
 
-I think that would be best, but I can't speak for everyone.
-Most tests aren't in `runTest` style yet, and I don't know if everyone wants to switch their test to it.
-Doing it for `handleTest` is too complicated for me. Too many callbacks and alternate ways to invoke stuff.
+@FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230533
+base-commit: 1b40315504ec14e696646a260afe825929417f7e
