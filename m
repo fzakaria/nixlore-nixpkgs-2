@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pure-protobuf: 2.2.3 -> 2.3.0
-Date: Sun, 07 May 2023 17:58:47 +0000
-Message-ID: <230555.patch.5fbb31c71e18@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pure-protobuf: add changelog to meta
+Date: Sun, 07 May 2023 17:58:48 +0000
+Message-ID: <230555.patch.477143726308@nixpkgs.nixlore.dev>
 In-Reply-To: <230555@nixpkgs.nixlore.dev>
 References: <230555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230555/commits/5fbb31c71e185160200afddc802d04409768c4e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230555/commits/477143726308da9543b6e1f87bef971a3717f782
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pure-protobuf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pure-protobuf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pure-protobuf/default.nix b/pkgs/development/python-modules/pure-protobuf/default.nix
-index afd2835475cb..a8ef34342bf2 100644
+index a8ef34342bf2..c2d7f7e3d8ad 100644
 --- a/pkgs/development/python-modules/pure-protobuf/default.nix
 +++ b/pkgs/development/python-modules/pure-protobuf/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pure-protobuf";
--  version = "2.2.3";
-+  version = "2.3.0";
- 
+@@ -17,7 +17,6 @@ buildPythonPackage rec {
    format = "pyproject";
    disabled = pythonOlder "3.7";
-@@ -21,8 +21,8 @@ buildPythonPackage rec {
+ 
+-  # PyPi lacks tests.
    src = fetchFromGitHub {
      owner = "eigenein";
      repo = "protobuf";
--    rev = version;
--    hash = "sha256-FsVWlYPav4uusdEPXc5hScLeNJWfbSjGOLuZ7yZXyCw=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-nJ3F8dUrqMeWqTV9ErGqrMvofJwBKwNUDfxWIqFh4nY=";
+@@ -44,6 +43,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python implementation of Protocol Buffers with dataclass-based schemas";
+     homepage = "https://github.com/eigenein/protobuf";
++    changelog = "https://github.com/eigenein/protobuf/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ chuangzhu ];
    };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
