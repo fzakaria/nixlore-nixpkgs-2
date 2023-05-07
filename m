@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nostr-rs-relay: init at 0.8.9
-Date: Sun, 07 May 2023 03:11:18 +0000
-Message-ID: <227946.c1537277312@nixpkgs.nixlore.dev>
-In-Reply-To: <227946@nixpkgs.nixlore.dev>
-References: <227946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darling: init at unstable-2023-05-02
+Date: Sun, 07 May 2023 04:31:37 +0000
+Message-ID: <227765.rc1186780644@nixpkgs.nixlore.dev>
+In-Reply-To: <227765.rc1184471583@nixpkgs.nixlore.dev>
+References: <227765@nixpkgs.nixlore.dev> <227765.rc1184471583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227946#issuecomment-1537277312
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227765#discussion_r1186780644
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/emulators/darling/default.nix b/pkgs/applications/emulators/darling/default.nix
+> @@ -0,0 +1,229 @@
+> [...]
+> +    fontconfig
+> +    dbus
+> +    libGLU
+> +
+> +    # darling-dmg
+> +    fuse
+> +
+> +    # CoreAudio
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2176
+If you are asking about the comments, these are supposed to indicate which components the wrapped libraries are used in. I'll make that clearer.
