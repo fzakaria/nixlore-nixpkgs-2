@@ -1,38 +1,23 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wrapClangMulti: link include/c++ into gcc_multi_sysroot
-Date: Sun, 07 May 2023 08:37:02 +0000
-Message-ID: <230470.patch.62794bf2bbab@nixpkgs.nixlore.dev>
-In-Reply-To: <230470@nixpkgs.nixlore.dev>
-References: <230470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiowebostv: 0.3.2 -> 0.3.3
+Date: Sun, 07 May 2023 08:46:31 +0000
+Message-ID: <230467.c1537360810@nixpkgs.nixlore.dev>
+In-Reply-To: <230467@nixpkgs.nixlore.dev>
+References: <230467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230470/commits/62794bf2bbab395dc841db4227079e7bba86dcc8
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230467#issuecomment-1537360810
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The phoney gcc that we construct for multilib was missing the
-`$out/include/c++` directory which `cc-wrapper` needs to pass as an
-`-isystem` to `clang`.
+Result of `nixpkgs-review pr 230467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Closes #221891
----
- pkgs/development/compilers/llvm/multi.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+  5 packages built:
 
-diff --git a/pkgs/development/compilers/llvm/multi.nix b/pkgs/development/compilers/llvm/multi.nix
-index d579e001563a..136e13ba21f5 100644
---- a/pkgs/development/compilers/llvm/multi.nix
-+++ b/pkgs/development/compilers/llvm/multi.nix
-@@ -28,7 +28,9 @@ let
- 
- 
-     # includes
--    ln -s ${glibc_multi.dev}/include $out/
-+    mkdir -p $out/include
-+    ln -s ${glibc_multi.dev}/include/* $out/include
-+    ln -s ${gcc64.cc}/include/c++ $out/include/c++
- 
-     # dynamic linkers
-     mkdir -p $out/lib/32
+- home-assistant-component-tests.webostv
+- python310Packages.aiowebostv
+- python310Packages.aiowebostv.dist
+- python311Packages.aiowebostv
+- python311Packages.aiowebostv.dist
