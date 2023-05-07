@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python310Packages.mesa: 1.2.0 -> 1.2.1
-Date: Sun, 07 May 2023 08:30:15 +0000
-Message-ID: <230468.patch.f7cce1f73caf@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] wireshark: do not install redundant files
+Date: Sun, 07 May 2023 08:30:16 +0000
+Message-ID: <230468.patch.f2fba69fe67f@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/f7cce1f73caf9b12d0e59561e18437f18f91ee27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/f2fba69fe67fdeab96a100fef27fbea1fe30ee74
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The icon we were installing is an old one that should not be used these days: https://gitlab.com/wireshark/wireshark/-/merge_requests/10507
+And the CMake build script already installs the desktop file and icons in a more proper location since 2.4.0: https://gitlab.com/wireshark/wireshark/-/commit/c27404655650a3648f576663d07394105fd5ef30
 ---
- pkgs/development/python-modules/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
-index ddf46813746e..2f441ca71106 100644
---- a/pkgs/development/python-modules/mesa/default.nix
-+++ b/pkgs/development/python-modules/mesa/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+index 94bbb480663f..347e2dac66ad 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/default.nix
++++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
+@@ -138,9 +138,7 @@ stdenv.mkDerivation {
+   '' else
+     lib.optionalString withQt ''
+       pwd
+-      install -Dm644 -t $out/share/applications ../resources/freedesktop/org.wireshark.Wireshark.desktop
  
- buildPythonPackage rec {
-   pname = "mesa";
--  version = "1.2.0";
-+  version = "1.2.1";
-   format = "setuptools";
+-      install -Dm644 ../resources/icons/wsicon.svg $out/share/icons/wireshark.svg
+       mkdir -pv $dev/include/{epan/{wmem,ftypes,dfilter},wsutil/wmem,wiretap}
  
-   # According to their docs, this library is for Python 3+.
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "Mesa";
-     inherit version;
--    hash = "sha256-Hb+iISf9Aug3JIf+3kcXwYPshAe2CkqbGPEuSY2Ij9s=";
-+    hash = "sha256-SJiAuQSnatBnsZpwF3KyBTd1oiNjCpJEepq7t0QjoAQ=";
-   };
- 
-   propagatedBuildInputs = [
+       cp config.h $dev/include/wireshark/
