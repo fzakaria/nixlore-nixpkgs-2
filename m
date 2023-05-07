@@ -1,63 +1,53 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] nixos/all-tests.nix: Add readOnlyPkgs module
-Date: Sun, 07 May 2023 13:49:40 +0000
-Message-ID: <230523.patch.b213791e7e85@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] nixosTests.acme: Use a read-only pkgs
+Date: Sun, 07 May 2023 13:49:41 +0000
+Message-ID: <230523.patch.d0b0f9e441c7@nixpkgs.nixlore.dev>
 In-Reply-To: <230523@nixpkgs.nixlore.dev>
 References: <230523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523/commits/b213791e7e85ced036ac1f8c41ef07e53d89e83a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523/commits/d0b0f9e441c70253ea4ba42162b5e60057ba6883
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/testing/nodes.nix |  1 +
- nixos/tests/all-tests.nix   | 21 +++++++++++++++++++++
- 2 files changed, 22 insertions(+)
+This speeds up evaluation by a factor 2.
 
-diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
-index e9649e724c35..5a6b30b8f8d5 100644
---- a/nixos/lib/testing/nodes.nix
-+++ b/nixos/lib/testing/nodes.nix
-@@ -17,6 +17,7 @@ let
-               virtualisation.qemu.package = testModuleArgs.config.qemu.package;
-             })
-           ({
-+            key = "nodes.nix-pkgs";
-             config = {
-               # Ensure we do not use aliases. Ideally this is only set
-               # when the test framework is used by Nixpkgs NixOS tests.
+Ballpark figures from my machine:
+
+```
+$ time nix-build nixos/release.nix -A tests.acme
+/nix/store/q4fxp55k64clcarsx8xc8f6s10szlfvz-vm-test-run-acme
+/nix/store/lnfqg051sxx05hclva84bcbnjfc71c8x-vm-test-run-acme
+
+real    1m28.142s
+user    1m7.474s
+sys     0m7.932s
+
+$ time nix-build nixos/release.nix -A tests.acme
+/nix/store/q4fxp55k64clcarsx8xc8f6s10szlfvz-vm-test-run-acme
+/nix/store/lnfqg051sxx05hclva84bcbnjfc71c8x-vm-test-run-acme
+
+real    0m38.235s
+user    0m33.814s
+sys     0m2.283s
+
+```
+---
+ nixos/tests/all-tests.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 5dd39c9b142f..643162a2d863 100644
+index 643162a2d863..9abe419b1c03 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -65,6 +65,27 @@ let
-     runTestOn
-     ;
+@@ -98,7 +98,7 @@ in {
  
-+  # Using a single instance of nixpkgs makes test evaluation faster.
-+  # To make sure we don't accidentally depend on a modified pkgs, we make the
-+  # related options read-only. We need to test the right configuration.
-+  #
-+  # If your service depends on a nixpkgs setting, first try to avoid that, but
-+  # otherwise, you can remove the readOnlyPkgs import and test your service as
-+  # usual.
-+  readOnlyPkgs =
-+    # TODO: We currently accept this for nixosTests, so that the `pkgs` argument
-+    #       is consistent with `pkgs` in `pkgs.nixosTests`. Can we reinitialize
-+    #       it with `allowAliases = false`?
-+    # warnIf pkgs.config.allowAliases "nixosTests: pkgs includes aliases."
-+    {
-+      _class = "nixosTest";
-+      defaults = {
-+        nixpkgs.pkgs = pkgs;
-+        imports = [ ../modules/misc/nixpkgs/read-only.nix ];
-+        disabledModules = [{ key = "nodes.nix-pkgs"; }];
-+      };
-+    };
-+
- in {
- 
-   # Testing the test driver
+   _3proxy = runTest ./3proxy.nix;
+   aaaaxy = runTest ./aaaaxy.nix;
+-  acme = runTest ./acme.nix;
++  acme = runTest { imports = [ ./acme.nix readOnlyPkgs ]; };
+   adguardhome = runTest ./adguardhome.nix;
+   aesmd = runTestOn ["x86_64-linux"] ./aesmd.nix;
+   agate = runTest ./web-servers/agate.nix;
