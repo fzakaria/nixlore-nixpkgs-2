@@ -1,58 +1,38 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] libressl: 3.6.2 -> 3.7.2
-Date: Sun, 07 May 2023 08:30:19 +0000
-Message-ID: <230468.patch.220cb2276b58@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] slweb: 0.5 -> 0.5.4
+Date: Sun, 07 May 2023 08:30:20 +0000
+Message-ID: <230468.patch.0cad34a2eb55@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/220cb2276b58d2b01e2a872dd8dd23f3d803e3e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/0cad34a2eb550f3bb9c5e3c93211121e8557ca24
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libressl/default.nix | 5 +++++
- pkgs/top-level/all-packages.nix                 | 6 ++++--
- 2 files changed, 9 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/slweb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index b4916631058b..ed12158fc081 100644
---- a/pkgs/development/libraries/libressl/default.nix
-+++ b/pkgs/development/libraries/libressl/default.nix
-@@ -111,4 +111,9 @@ in {
-     version = "3.6.2";
-     hash = "sha256-S+gP/wc3Rs9QtKjlur4nlayumMaxMqngJRm0Rd+/0DM=";
-   };
-+
-+  libressl_3_7 = generic {
-+    version = "3.7.2";
-+    hash = "sha256-sGqlOP78nGszxNtJMaCaX1LZ0jVyGa/L/32T/hLr9vc=";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index da77f453d87a..4ef68ac32d4f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23156,9 +23156,10 @@ with pkgs;
+diff --git a/pkgs/applications/misc/slweb/default.nix b/pkgs/applications/misc/slweb/default.nix
+index baa1a88e2d15..f73f02989398 100644
+--- a/pkgs/applications/misc/slweb/default.nix
++++ b/pkgs/applications/misc/slweb/default.nix
+@@ -6,13 +6,13 @@
  
-   inherit (callPackages ../development/libraries/libressl { })
-     libressl_3_4
--    libressl_3_6;
-+    libressl_3_6
-+    libressl_3_7;
+ stdenv.mkDerivation rec {
+   pname = "slweb";
+-  version = "0.5";
++  version = "0.5.4";
  
--  libressl = libressl_3_6;
-+  libressl = libressl_3_7;
- 
-   boringssl = callPackage ../development/libraries/boringssl { };
- 
-@@ -39593,6 +39594,7 @@ with pkgs;
- 
-   wasm-pack = callPackage ../development/tools/wasm-pack {
-     inherit (darwin.apple_sdk.frameworks) Security;
-+    libressl = libressl_3_6;
+   src = fetchFromSourcehut {
+     owner = "~strahinja";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-GoDumiysqIkWj2HTPQv2gheYsf4fWjtCNPFS/1R0tzc=";
++    sha256 = "sha256-Wj9ZCs8nRBpIkX5jzTqBdo83zUBMamykk1vbBCIWyoQ=";
    };
  
-   wasynth = callPackage ../development/tools/wasynth { };
+   nativeBuildInputs = [ redo-apenwarr ];
