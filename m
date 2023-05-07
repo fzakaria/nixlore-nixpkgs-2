@@ -1,44 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] clojure-lsp: 2023.04.19-12.43.29 -> 2023.05.04-19.38.01
-Date: Sun, 07 May 2023 08:30:22 +0000
-Message-ID: <230468.patch.0cd17d282e9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python311.pkgs.dlib: fix build
+Date: Sun, 07 May 2023 08:30:23 +0000
+Message-ID: <230468.patch.38365fa07279@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/0cd17d282e9fd68b8117498c97e109b2321373aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/38365fa0727943b606035622ce61afc5a86ad8fa
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/clojure-lsp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Failing Hydra build: https://hydra.nixos.org/build/215620971
 
-diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-index 0b078f89d532..5347785328ca 100644
---- a/pkgs/development/tools/misc/clojure-lsp/default.nix
-+++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
-@@ -2,18 +2,18 @@
+Applying the patch that upgrades the vendored `pybind11` fixes the
+problem.
+---
+ .../python-modules/dlib/default.nix           | 25 +++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dlib/default.nix b/pkgs/development/python-modules/dlib/default.nix
+index f75767811c1d..cadb85f0405e 100644
+--- a/pkgs/development/python-modules/dlib/default.nix
++++ b/pkgs/development/python-modules/dlib/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, dlib, python, pytest, more-itertools
++{ stdenv, buildPythonPackage, dlib, python, pytest, more-itertools, fetchpatch
+ , sse4Support ? stdenv.hostPlatform.sse4_1Support
+ , avxSupport ? stdenv.hostPlatform.avxSupport
+ }:
+@@ -6,7 +6,28 @@
+ buildPythonPackage {
+   inherit (dlib) pname version src nativeBuildInputs buildInputs meta;
  
- buildGraalvmNativeImage rec {
-   pname = "clojure-lsp";
--  version = "2023.04.19-12.43.29";
-+  version = "2023.05.04-19.38.01";
+-  patches = [ ./build-cores.patch ];
++  patches = [
++    ./build-cores.patch
++
++    # Upgrade minimum CMake & C++ requirement. Nixpkgs is sufficiently up-to-date
++    # so that is not a problem. Applied to make sure the pybind11 patch applies cleanly.
++    (fetchpatch {
++      url = "https://github.com/davisking/dlib/commit/29288e5d895b21f5508c15294f1303b367534a63.patch";
++      sha256 = "sha256-8GsGOehTFabRf+QOZK6Ek/Xgwp8yLj8UKd7kmneBpXk=";
++    })
++    # Removes a bunch of broken python tests. Also useful to make sure the pybind11
++    # patch applies cleanly.
++    (fetchpatch {
++      url = "https://github.com/davisking/dlib/commit/a517aaa0bbb0524a1a7be3d6637aa6300c2e1dfe.patch";
++      sha256 = "sha256-31/c1ViVPdJ/gQVMV22Nnr01/Yg13s9tPowfh4BedNg=";
++    })
++    # Upgrade pybind11 to 2.4.0. Relevant to fix Python 3.11 support.
++    (fetchpatch {
++      url = "https://github.com/davisking/dlib/commit/65bce59a1512cf222dec01d3e0f29b612dd181f5.patch";
++      sha256 = "sha256-04TGJdn9p9YhDVZHAU9ncgCyR1vrnRxKkTRDSwOk/fw=";
++      excludes = [ ".github/workflows/build_python.yml" ];
++    })
++  ];
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Y3zBkNp8rTQY8yjSeZDIKHgpMEDLe3XBlEWeuc5H3mk=";
-+    sha256 = "sha256-TWbOR0/YYO0O+4w2ACADOrp8EmyEfFAq2FQOUDEafjw=";
-   };
+   nativeCheckInputs = [ pytest more-itertools ];
  
-   jar = fetchurl {
-     url = "https://github.com/clojure-lsp/clojure-lsp/releases/download/${version}/clojure-lsp-standalone.jar";
--    sha256 = "df6b582a39183c271a8d00ddf4e3cf020b9e872e6fad2c13bf7de46e940ff4d6";
-+    sha256 = "48503b147a247cef4c106084b0c15e10bb0f1de8f0b15d528ca9d66e76bba465";
-   };
- 
-   extraNativeImageBuildArgs = [
