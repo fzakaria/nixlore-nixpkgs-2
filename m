@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] efifs: init at 1.9
-Date: Fri, 28 Apr 2023 11:42:31 +0000
-Message-ID: <181598.c1527437678@nixpkgs.nixlore.dev>
-In-Reply-To: <181598@nixpkgs.nixlore.dev>
-References: <181598@nixpkgs.nixlore.dev>
+Subject: Re: gonic NixOS module
+Date: Sun, 07 May 2023 23:28:26 +0000
+Message-ID: <181965.closed.1683502106@nixpkgs.nixlore.dev>
+In-Reply-To: <181965@nixpkgs.nixlore.dev>
+References: <181965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181598#issuecomment-1527437678
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181965
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would an installer test work like I'm doing in https://github.com/NixOS/nixpkgs/pull/223412?
+Closed.
