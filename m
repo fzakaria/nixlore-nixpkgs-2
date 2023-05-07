@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.azure-keyvault-secrets: 4.6.0 -> 4.7.0
-Date: Sun, 07 May 2023 12:42:57 +0000
-Message-ID: <230514.patch.886e8db6a609@nixpkgs.nixlore.dev>
-In-Reply-To: <230514@nixpkgs.nixlore.dev>
-References: <230514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gegl: fix reproducibility issue
+Date: Sun, 07 May 2023 12:44:02 +0000
+Message-ID: <230429.rc1186847021@nixpkgs.nixlore.dev>
+In-Reply-To: <230429.rc1186817489@nixpkgs.nixlore.dev>
+References: <230429@nixpkgs.nixlore.dev> <230429.rc1186817489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230514/commits/886e8db6a60932ad74e764138ac3bb40fc79e4a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230429#discussion_r1186847021
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-keyvault-secrets/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
+> @@ -47,6 +47,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "CkzbQWNeQGoISc0NPwPK99l8q4qhPShwfVMtAInVYSY=";
+>    };
+>  
+> +  patches = [
+> +    ./reproducibility_fix.patch
 
-diff --git a/pkgs/development/python-modules/azure-keyvault-secrets/default.nix b/pkgs/development/python-modules/azure-keyvault-secrets/default.nix
-index 627f6ba7f4da..ddb5d440b0b3 100644
---- a/pkgs/development/python-modules/azure-keyvault-secrets/default.nix
-+++ b/pkgs/development/python-modules/azure-keyvault-secrets/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-keyvault-secrets";
--  version = "4.6.0";
-+  version = "4.7.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    hash = "sha256-+owR1P9XpAteQgegJSx90p0Kk5logFa0nX4rTENtOlo=";
-+    hash = "sha256-d+4lNLplGh8wbIXXtQW8PM7o/qd0UOuvr8Jq7BblRF0=";
-   };
- 
-   propagatedBuildInputs = [
+Well, reproducibility is not really a NixOS specific concern so it would better be addressed upstream.
+
+And I would expect this to have serious effect on performance-critical code so in case, I think we should eschew reproducibility until we can do it in a way that does not affect performance.
