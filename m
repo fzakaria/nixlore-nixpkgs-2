@@ -1,33 +1,62 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python311Packages.cle: use binaries 9.2.49
-Date: Sun, 07 May 2023 08:30:25 +0000
-Message-ID: <230468.patch.242f70a32280@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] ppp: specify statedir for .pid file
+Date: Sun, 07 May 2023 08:30:26 +0000
+Message-ID: <230468.patch.ef42b9754764@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/242f70a32280c575c5066571ad69ff16621ee125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/ef42b9754764aaebd1ac1a6ba7b3ccf3790a582a
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/ppp/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index 1db25e345907..7e1868142f58 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -22,8 +22,8 @@ let
-   binaries = fetchFromGitHub {
-     owner = "angr";
-     repo = "binaries";
--    rev = "v${version}";
--    hash = "sha256-LpYi5Ty6OBcW0zokCliMDhujJ7tPPl1XdPs5ad1tv5s=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-03DyvPht4E4uysKqgyfu8hxu1qh+YzWsTI09E4ftiSs=";
+diff --git a/pkgs/tools/networking/ppp/default.nix b/pkgs/tools/networking/ppp/default.nix
+index 9364d10b1171..535545f42bc2 100644
+--- a/pkgs/tools/networking/ppp/default.nix
++++ b/pkgs/tools/networking/ppp/default.nix
+@@ -23,14 +23,16 @@ stdenv.mkDerivation rec {
    };
  
- in
+   configureFlags = [
+-    "--with-openssl=${openssl.dev}"
++    "--localstatedir=/var"
+     "--sysconfdir=/etc"
++    "--with-openssl=${openssl.dev}"
+   ];
+ 
+   nativeBuildInputs = [
+     pkg-config
+     autoreconfHook
+   ];
++
+   buildInputs = [
+     libpcap
+     libxcrypt
+@@ -47,6 +49,8 @@ stdenv.mkDerivation rec {
+       scripts/{pon,poff,plog}
+   '';
+ 
++  enableParallelBuilding = true;
++
+   makeFlags = [
+     "CC=${stdenv.cc.targetPrefix}cc"
+   ];
+@@ -57,11 +61,8 @@ stdenv.mkDerivation rec {
+     "sysconfdir=$(out)/etc"
+   ];
+ 
+-  preInstall = ''
+-    mkdir -p $out/bin
+-  '';
+   postInstall = ''
+-    install -D -m 755 scripts/{pon,poff,plog} $out/bin
++    install -Dm755 -t $out/bin scripts/{pon,poff,plog}
+   '';
+ 
+   postFixup = ''
