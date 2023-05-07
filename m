@@ -1,84 +1,72 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] nixos/testing: Add node.pkgs option
-Date: Sun, 07 May 2023 13:49:42 +0000
-Message-ID: <230523.patch.f659db7ba28e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] nixos/testing: Add node.pkgsReadOnly escape hatch
+Date: Sun, 07 May 2023 13:49:43 +0000
+Message-ID: <230523.patch.0f83261f0e2c@nixpkgs.nixlore.dev>
 In-Reply-To: <230523@nixpkgs.nixlore.dev>
 References: <230523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523/commits/f659db7ba28e8474df72cb505c790ff2cf92c1a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523/commits/0f83261f0e2ccfa116076d1848550d1b6bccc852
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By factoring out this logic, it's easier for other projects to make
-use of it this optimization too (and do it correctly).
+By adding this option indirection, a test can declare all by itself
+that it needs a custom nixpkgs. This is a more convenient way of
+going about this when the caller of the test framework receives a
+`node.pkgs` unconditionally.
 ---
- nixos/lib/testing/nodes.nix | 22 +++++++++++++++++++++-
- nixos/tests/all-tests.nix   |  6 +-----
- 2 files changed, 22 insertions(+), 6 deletions(-)
+ nixos/lib/testing/nodes.nix | 25 +++++++++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
-index 5a6b30b8f8d5..d1238a374f24 100644
+index d1238a374f24..0197097e8884 100644
 --- a/nixos/lib/testing/nodes.nix
 +++ b/nixos/lib/testing/nodes.nix
-@@ -1,7 +1,7 @@
+@@ -1,7 +1,17 @@
  testModuleArgs@{ config, lib, hostPkgs, nodes, ... }:
  
  let
--  inherit (lib) mkOption mkForce optional types mapAttrs mkDefault mdDoc;
-+  inherit (lib) mkOption mkForce optional types mapAttrs mkDefault mkIf mdDoc;
+-  inherit (lib) mkOption mkForce optional types mapAttrs mkDefault mkIf mdDoc;
++  inherit (lib)
++    literalExpression
++    literalMD
++    mapAttrs
++    mdDoc
++    mkDefault
++    mkIf
++    mkOption mkForce
++    optional
++    types
++    ;
  
    baseOS =
      import ../eval-config.nix {
-@@ -72,6 +72,19 @@ in
-       default = { };
+@@ -85,6 +95,17 @@ in
+       '';
      };
  
-+    node.pkgs = mkOption {
++    node.pkgsReadOnly = mkOption {
 +      description = mdDoc ''
-+        The Nixpkgs to use for the nodes.
++        Whether to make the `nixpkgs.*` options read-only. This is only relevant when [`node.pkgs`](#test-opt-node.pkgs) is set.
 +
-+        Setting this will make the `nixpkgs.*` options read-only, to avoid mistakenly testing with a Nixpkgs configuration that diverges from regular use.
++        Set this to `false` when any of the [`nodes`](#test-opt-nodes) needs to configure any of the `nixpkgs.*` options. This will slow down evaluation of your test a bit.
 +      '';
-+      type = types.nullOr types.pkgs;
-+      default = null;
-+      defaultText = literalMD ''
-+        `null`, so construct `pkgs` according to the `nixpkgs.*` options as usual.
-+      '';
++      type = types.bool;
++      default = config.node.pkgs != null;
++      defaultText = literalExpression ''node.pkgs != null'';
 +    };
 +
      node.specialArgs = mkOption {
        type = types.lazyAttrsOf types.raw;
        default = { };
-@@ -104,5 +117,12 @@ in
-         config.nodes;
+@@ -118,7 +139,7 @@ in
  
      passthru.nodes = config.nodesCompat;
-+
-+    defaults = mkIf (config.node.pkgs != null) {
-+      nixpkgs.pkgs = config.node.pkgs;
-+      imports = [ ../../modules/misc/nixpkgs/read-only.nix ];
-+      disabledModules = [{ key = "nodes.nix-pkgs"; }];
-+    };
-+
-   };
- }
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 9abe419b1c03..ccdd572e5ece 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -79,11 +79,7 @@ let
-     # warnIf pkgs.config.allowAliases "nixosTests: pkgs includes aliases."
-     {
-       _class = "nixosTest";
--      defaults = {
--        nixpkgs.pkgs = pkgs;
--        imports = [ ../modules/misc/nixpkgs/read-only.nix ];
--        disabledModules = [{ key = "nodes.nix-pkgs"; }];
--      };
-+      node.pkgs = pkgs;
-     };
  
- in {
+-    defaults = mkIf (config.node.pkgs != null) {
++    defaults = mkIf config.node.pkgsReadOnly {
+       nixpkgs.pkgs = config.node.pkgs;
+       imports = [ ../../modules/misc/nixpkgs/read-only.nix ];
+       disabledModules = [{ key = "nodes.nix-pkgs"; }];
