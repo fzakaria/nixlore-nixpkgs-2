@@ -1,15 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `gnome-control-center` does not launch
-Date: Sun, 07 May 2023 11:34:19 +0000
-Message-ID: <230493.c1537417741@nixpkgs.nixlore.dev>
-In-Reply-To: <230493@nixpkgs.nixlore.dev>
-References: <230493@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.freetype-py:_2.1.0.post1_?= =?utf-8?q?=E2=86=92_2.4.0?=
+Date: Sun, 07 May 2023 11:34:56 +0000
+Message-ID: <230494.c1537417853@nixpkgs.nixlore.dev>
+In-Reply-To: <230494@nixpkgs.nixlore.dev>
+References: <230494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230493#issuecomment-1537417741
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230494#issuecomment-1537417853
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see anything new when I launch `gnome-control-center`.
+cc @goertzenator as maintainer of freetype-py
