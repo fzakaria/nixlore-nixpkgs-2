@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] directx-headers: 1.610.0 -> 1.610.2
-Date: Sun, 07 May 2023 09:49:56 +0000
-Message-ID: <230479.patch.ee4b582f3f41@nixpkgs.nixlore.dev>
-In-Reply-To: <230479@nixpkgs.nixlore.dev>
-References: <230479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: add TransmitQueues and TransmitQueueLength
+Date: Sun, 07 May 2023 09:53:35 +0000
+Message-ID: <230256.merged.1683453215@nixpkgs.nixlore.dev>
+In-Reply-To: <230256@nixpkgs.nixlore.dev>
+References: <230256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230479/commits/ee4b582f3f41d23883553d6594d8e113790a24e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230256
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/directx-headers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/directx-headers/default.nix b/pkgs/development/libraries/directx-headers/default.nix
-index 233b96304a02..946385ab0917 100644
---- a/pkgs/development/libraries/directx-headers/default.nix
-+++ b/pkgs/development/libraries/directx-headers/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub, meson, ninja }:
- stdenv.mkDerivation rec {
-   pname = "directx-headers";
--  version = "1.610.0";
-+  version = "1.610.2";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "DirectX-Headers";
-     rev = "v${version}";
--    hash = "sha256-lPYXAMFSyU3FopWdE6dDRWD6sVKcjxDVsTbgej/T2sk=";
-+    hash = "sha256-se+/TgqKdatTnBlHcBC1K4aOGGfPEW+E1efpP34+xc0=";
-   };
- 
-   nativeBuildInputs = [ meson ninja ];
+Merged into master as cd0f4fc67c14aa129d6f6b6bb87a3aa94afaec65.
