@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kops_1_26: 1.26.2 -> 1.26.3
-Date: Sun, 07 May 2023 08:00:57 +0000
-Message-ID: <230447.merged.1683446457@nixpkgs.nixlore.dev>
-In-Reply-To: <230447@nixpkgs.nixlore.dev>
-References: <230447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpufetch: 1.03 -> 1.04
+Date: Sun, 07 May 2023 08:01:23 +0000
+Message-ID: <230460.r1415862351@nixpkgs.nixlore.dev>
+In-Reply-To: <230460@nixpkgs.nixlore.dev>
+References: <230460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230447
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230460#pullrequestreview-1415862351
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a895add5aac4e6d6d20c18edd99adf9495a541df.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
