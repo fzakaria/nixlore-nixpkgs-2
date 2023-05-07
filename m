@@ -1,38 +1,40 @@
-From: "takov751" <40316768+takov751@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] obs-studio-plugins.advanced-scene-switcher: 1.20.5 -> 1.21.1
-Date: Sun, 07 May 2023 08:30:07 +0000
-Message-ID: <230468.patch.c346a8c0d51f@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python310Packages.archinfo: 9.2.48 -> 9.2.49
+Date: Sun, 07 May 2023 08:30:08 +0000
+Message-ID: <230468.patch.0dfbd852605a@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/c346a8c0d51fff13d8690efd3431237d936b4c5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/0dfbd852605a42cefcaeaade901c0f021b62605a
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../obs-studio/plugins/advanced-scene-switcher/default.nix    | 4 ++--
+ pkgs/development/python-modules/archinfo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-index ffd7cd600d56..1fd743f32d5d 100644
---- a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index e4f04001eaf1..6249a0a6270c 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -8,7 +8,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "advanced-scene-switcher";
--  version = "1.20.5";
-+  version = "1.21.1";
+ buildPythonPackage rec {
+   pname = "archinfo";
+-  version = "9.2.48";
++  version = "9.2.49";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "WarmUpTill";
-     repo = "SceneSwitcher";
-     rev = version;
--    sha256 = "04k7f7v756vdsan95g73cc29lrs61jis738v37a3ihi3ivps3ma3";
-+    sha256 = "1p6fl1fy39hrm7yasjhv6z79bnjk2ib3yg9dvf1ahwzkd9bpyfyl";
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-WQkIw/tuT/KwRBVQ2+u2NXioAzisV0hCvTN8tfN+lRY=";
++    hash = "sha256-FbI2XX5/gc3bTW28alT8qEEQ46UEkQf5cO37jJcFVBs=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [
