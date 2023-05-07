@@ -1,36 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.yojson: 2.0.2 -> 2.1.0
-Date: Sun, 07 May 2023 19:49:18 +0000
-Message-ID: <230567.patch.77a317d6565c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] framac: fix build
+Date: Sun, 07 May 2023 19:49:19 +0000
+Message-ID: <230567.patch.a296146f8059@nixpkgs.nixlore.dev>
 In-Reply-To: <230567@nixpkgs.nixlore.dev>
 References: <230567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230567/commits/77a317d6565c9b005da89a96c3f4f908718b2423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230567/commits/a296146f8059963d918c39e4887f235efe30c5a5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/yojson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/analysis/frama-c/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/yojson/default.nix b/pkgs/development/ocaml-modules/yojson/default.nix
-index 38960dceb5e3..ca7b893ebc8e 100644
---- a/pkgs/development/ocaml-modules/yojson/default.nix
-+++ b/pkgs/development/ocaml-modules/yojson/default.nix
-@@ -2,11 +2,11 @@
- 
- buildDunePackage rec {
-   pname = "yojson";
--  version = "2.0.2";
-+  version = "2.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml-community/yojson/releases/download/${version}/yojson-${version}.tbz";
--    sha256 = "sha256-h2u284r3OoSilDij2jXkhXxgoUVWpgZSWxSMb9vlRhs=";
-+    sha256 = "sha256-n8sf8ttYqyWfkih5awraR5Tq6XF3sYMzcTgMTk+QsV0=";
+diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
+index 491da08310bf..6652ee134f92 100644
+--- a/pkgs/development/tools/analysis/frama-c/default.nix
++++ b/pkgs/development/tools/analysis/frama-c/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, makeWrapper, writeText
++{ lib, stdenv, fetchurl, fetchpatch, makeWrapper, writeText
+ , graphviz, doxygen
+ , ocamlPackages, ltl2ba, coq, why3
+ , gdk-pixbuf, wrapGAppsHook
+@@ -53,6 +53,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-UT7ajIyu8e5vzrz2oBKDDrtZqUacgUP/TRi0/kz9Qkg=";
    };
  
-   nativeBuildInputs = [ cppo ];
++  patches = [
++    (fetchpatch {
++      name = "fixes-yojson-2_1-support.patch";
++      url = "https://git.frama-c.com/pub/frama-c/-/commit/647eace02ed8dac46e75452898c3470f82576818.patch";
++      hash = "sha256-XfLi4kW1Y2MCLjHHQZAD8DvXvfZuDH3OKd9hlTV0XCw=";
++    })
++  ];
++
+   postConfigure = "patchShebangs src/plugins/eva/gen-api.sh";
+ 
+   strictDeps = true;
