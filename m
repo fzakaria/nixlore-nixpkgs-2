@@ -1,43 +1,36 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
-Date: Sun, 07 May 2023 17:09:53 +0000
-Message-ID: <218020.c1537495912@nixpkgs.nixlore.dev>
+Date: Sun, 07 May 2023 23:25:25 +0000
+Message-ID: <218020.c1537566252@nixpkgs.nixlore.dev>
 In-Reply-To: <218020@nixpkgs.nixlore.dev>
 References: <218020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#issuecomment-1537495912
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#issuecomment-1537566252
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just loaded my gitea which I open almost every day and none of the assets where cached
+> You should look into why your browser isn't caching those static assets.
+> Because mine does. You might have to fix your nginx config or whatever you are using.
 
-You should look into why your browser isn't caching those static assets.
-Because mine does. You might have to fix your nginx config or whatever you are using.
+The config is correct, I suspect that I deployed gitea recently and it wasn't cached yet. The main takeaway is that the files are downloaded more often than once in an eternity making better transporting more worthwhile.
 
-> and a x8 compression ratio (eg for the index.css stylesheet from ~880 kb to 100kb) is nothing to laugh at.
+> Diverging from upstream will render things redundant or even break such future updates.
 
-Sure. But they get cached.
-Also, Gitea might add serving pre-compressed upstream.
-See go-gitea/gitea#17352 and go-gitea/gitea#22887.
-Funnily enough, I've had the same idea when I worked on #226974, unaware of that PR.
+None of those issues are resolved and the PRs don't look like they will be included in the next update.
 
-There is also go-gitea/gitea#20918.
+> And this PR here is missing a VM test.
 
-Diverging from upstream will render things redundant or even break such future updates.
-And this PR here is missing a VM test.
+I don't think we can write a robust VM test that would have high confidence catching resource related issues without going completely overboard. The best test we can do is that someone deploys an update to their own instance and clicks around it for 10 seconds to see if anything major breaks.  
 
-> > I am also not keen of the idea of adding nginx/caddy/whatever options to every nixos service in nixpkgs in general.
-> 
-> If more config is required than just proxying a port then there should be an option for the most common usecases for nginx.
+Also VM tests are not a hard requirement for services.
 
-Which isn't the case for Gitea.
+> Which isn't the case for Gitea.
+
+The standard acme block is probably included but gitea specific there is nothing.
 
 ---
 
-I stand what I said. IMHO, this isn't worth the added complexity and additional maintenance burden.
-Guess we just have to agree to disagree on that. Which is perfectly fine.
-Just because I don't approve this PR, does not mean this PR can't be merged. It's just one approval less.
-But it also won't prevent me from being vocal about my concerns.
+We can reduce complexity by not loading the files directly from disk. I don't think that this would make a real difference because we are only loading small files.
