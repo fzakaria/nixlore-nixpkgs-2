@@ -1,27 +1,15 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mainsail: init at 2.4.1
-Date: Sun, 07 May 2023 05:31:43 +0000
-Message-ID: <220148.rc1186785434@nixpkgs.nixlore.dev>
-In-Reply-To: <220148.rc1129720412@nixpkgs.nixlore.dev>
-References: <220148@nixpkgs.nixlore.dev> <220148.rc1129720412@nixpkgs.nixlore.dev>
+Date: Sun, 07 May 2023 05:31:47 +0000
+Message-ID: <220148.merged.1683437507@nixpkgs.nixlore.dev>
+In-Reply-To: <220148@nixpkgs.nixlore.dev>
+References: <220148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220148#discussion_r1186785434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220148
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mainsail/default.nix b/pkgs/applications/misc/mainsail/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +}:
-> +
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "mainsail";
-> +  version = "2.4.1";
-> +
-> +  src = fetchzip {
-> +    url = "https://github.com/mainsail-crew/mainsail/releases/download/v${version}/mainsail.zip";
-
-It's not worth the effort
+Merged into master as 78963777a40a63333520c5c8f4567b4059b68c4d.
