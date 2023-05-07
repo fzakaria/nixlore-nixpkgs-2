@@ -1,92 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python310Packages.vat-moss: init at 0.11.0
-Date: Sun, 07 May 2023 08:30:54 +0000
-Message-ID: <230468.patch.cd9a466b20c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] signalbackup-tools: 20230429 -> 20230508-1
+Date: Sun, 07 May 2023 08:30:55 +0000
+Message-ID: <230468.patch.8950bdb5fa94@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/cd9a466b20c597bc8ab2c3aed5ea61579afb7483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/8950bdb5fa94acdecb7d5ee3dedcb37ebdd76742
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And apply a patch that updates the EU API endpoint to use HTTPS.
+Diff: https://github.com/bepaald/signalbackup-tools/compare/20230429...20230508-1
 ---
- .../python-modules/vat-moss/default.nix       | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/vat-moss/default.nix
+ .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vat-moss/default.nix b/pkgs/development/python-modules/vat-moss/default.nix
-new file mode 100644
-index 000000000000..1bf0879d3427
---- /dev/null
-+++ b/pkgs/development/python-modules/vat-moss/default.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, fetchpatch
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "vat-moss";
-+  version = "0.11.0";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "raphaelm";
-+    repo = "vat_moss-python";
-+    rev = version;
-+    hash = "sha256-c0lcyeW8IUhWKcfn3BmsbNmHyAzm8T0sdYp0Zp0FbFw=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      # Update API URL to HTTPS
-+      url = "https://github.com/raphaelm/vat_moss-python/commit/ed32b7d893da101332d3bb202d17b1bf89e5d9ed.patch";
-+      hash = "sha256-GpxaQ6/1LdFdxzXT/p4HS7FHU0WeM0i3LbdRFeqnFdw=";
-+    })
-+  ];
-+
-+  pythonImportsCheck = [
-+    "vat_moss"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    "test_fetch"
-+  ];
-+
-+  disabledTestPaths = [
-+    # network access
-+    "tests/test_id.py"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A Python library for dealing with VAT MOSS and Norway VAT on digital services. Includes VAT ID validation, rate calculation based on place of supply, exchange rate and currency tools for invoices";
-+    homepage = "https://github.com/raphaelm/vat_moss-python";
-+    changelog = "https://github.com/raphaelm/vat_moss-python/blob/${src.rev}/changelog.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 057280146377..46759a821780 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12542,6 +12542,8 @@ self: super: with self; {
+diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+index 5e9940e43a31..835ef8a70bc4 100644
+--- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+@@ -2,13 +2,13 @@
  
-   varint = callPackage ../development/python-modules/varint { };
+ (if stdenv.isDarwin then darwin.apple_sdk_11_0.clang14Stdenv else stdenv).mkDerivation rec {
+   pname = "signalbackup-tools";
+-  version = "20230429";
++  version = "20230508-1";
  
-+  vat-moss = callPackage ../development/python-modules/vat-moss { };
-+
-   vcrpy = callPackage ../development/python-modules/vcrpy { };
+   src = fetchFromGitHub {
+     owner = "bepaald";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-uOZfEZ5Wf+4lz5FxPqsockAIA/um61OZ6mvjj51BGkg=";
++    hash = "sha256-0kkbJGZEnB6bL+aNhHpSI2oHpsVmju3OEFG7mitKBsc=";
+   };
  
-   vcver = callPackage ../development/python-modules/vcver { };
+   postPatch = ''
