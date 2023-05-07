@@ -1,40 +1,48 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.authcaptureproxy: 1.1.4 -> 1.1.5
-Date: Sun, 07 May 2023 10:15:08 +0000
-Message-ID: <230487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.authcaptureproxy: 1.1.4 -> 1.1.5
+Date: Sun, 07 May 2023 10:15:09 +0000
+Message-ID: <230487.patch.43fcb9de3673@nixpkgs.nixlore.dev>
+In-Reply-To: <230487@nixpkgs.nixlore.dev>
+References: <230487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230487/commits/43fcb9de3673afb62aba08cbea4384eb559c5180
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/alandtse/auth_capture_proxy/releases/tag/v1.1.5
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230487
-base-commit: 6a751fe806098228663473e08620f60cb7edd635
+ pkgs/development/python-modules/authcaptureproxy/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/authcaptureproxy/default.nix b/pkgs/development/python-modules/authcaptureproxy/default.nix
+index 82444d0d7263..74844231a032 100644
+--- a/pkgs/development/python-modules/authcaptureproxy/default.nix
++++ b/pkgs/development/python-modules/authcaptureproxy/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "authcaptureproxy";
+-  version = "1.1.4";
++  version = "1.1.5";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "alandtse";
+     repo = "auth_capture_proxy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-4IPBulzRoAAplyM/1MPE40IW4IXBIGYLydzpY64Gl0c=";
++    hash = "sha256-HYqbOyJlP1rd8jpqbN9I4JuVpBKxR9/Nvoh544t40uo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -45,6 +45,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/alandtse/auth_capture_proxy/releases/tag/v${version}";
+     description = "A proxy to capture authentication information from a webpage";
+     homepage = "https://github.com/alandtse/auth_capture_proxy";
+     license = licenses.asl20;
