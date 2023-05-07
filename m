@@ -1,22 +1,34 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] remmina: Use the system's cert store
-Date: Sun, 07 May 2023 20:06:10 +0000
-Message-ID: <229485.rc1186907313@nixpkgs.nixlore.dev>
-In-Reply-To: <229485.patch.fdfe19932f5b@nixpkgs.nixlore.dev>
-References: <229485@nixpkgs.nixlore.dev> <229485.patch.fdfe19932f5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] initrd: Include hostname in udhcpc DHCP options
+Date: Sun, 07 May 2023 20:12:13 +0000
+Message-ID: <229488.rc1186908007@nixpkgs.nixlore.dev>
+In-Reply-To: <229488.rc1186867851@nixpkgs.nixlore.dev>
+References: <229488@nixpkgs.nixlore.dev> <229488.rc1186867851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229485#discussion_r1186907313
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229488#discussion_r1186908007
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/remmina/default.nix b/pkgs/applications/networking/remote/remmina/default.nix
-> @@ -56,6 +56,7 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
+> @@ -39,6 +39,9 @@ let
+>        fi
+>      '';
 >  
->    preFixup = ''
->      gappsWrapperArgs+=(
-> +      --set SSL_CERT_DIR "/etc/ssl/certs/"
+> +  udhcpcHostnameArg = if cfg.udhcpc.hostName != ""
+> +                        then  "-x hostname:${config.networking.hostName}"
+> +                        else "";
 
-Is there a use-case for overriding this without having to rebuild the derivation? If so, we can use`--set-default` instead of `--set`.
+I've applied your suggestion, it's certainly cleaner.
+
+> Also this should probably be rather a default 
+
+What do you mean here? The value of the option has a sensible default already, no? Are you talking about some function I should be using that simplifies this?
+
+> or apply option.
+
+I'm not sure what you mean by this. Some searching reveals a `apply` argument, but it doesn't seem official as per https://nixos.org/manual/nixos/unstable/index.html#sec-option-declarations
+
+Does using it mean that value of `cfg.udhcpc.hostName` will be the string `-x hostname:...` ? If so, that makes re-use hard, no?
