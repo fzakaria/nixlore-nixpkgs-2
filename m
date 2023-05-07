@@ -1,94 +1,92 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python310Packages.static3: init at 0.7.0
-Date: Sun, 07 May 2023 08:30:53 +0000
-Message-ID: <230468.patch.35f4603c864c@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python310Packages.vat-moss: init at 0.11.0
+Date: Sun, 07 May 2023 08:30:54 +0000
+Message-ID: <230468.patch.cd9a466b20c5@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/35f4603c864c2e16b9ea24a8e724eda65f973b5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/cd9a466b20c597bc8ab2c3aed5ea61579afb7483
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+And apply a patch that updates the EU API endpoint to use HTTPS.
 ---
- .../python-modules/static3/default.nix        | 55 +++++++++++++++++++
+ .../python-modules/vat-moss/default.nix       | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/static3/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vat-moss/default.nix
 
-diff --git a/pkgs/development/python-modules/static3/default.nix b/pkgs/development/python-modules/static3/default.nix
+diff --git a/pkgs/development/python-modules/vat-moss/default.nix b/pkgs/development/python-modules/vat-moss/default.nix
 new file mode 100644
-index 000000000000..9156ea6d6089
+index 000000000000..1bf0879d3427
 --- /dev/null
-+++ b/pkgs/development/python-modules/static3/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/vat-moss/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+
-+# optionals
-+, genshi
-+
-+# tests
++, fetchpatch
 +, pytestCheckHook
-+, webtest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "static3";
-+  version = "0.7.0";
++  pname = "vat-moss";
++  version = "0.11.0";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "rmohr";
-+    repo = "static3";
-+    rev = "v${version}";
-+    hash = "sha256-uFgv+57/UZs4KoOdkFxbvTEDQrJbb0iYJ5JoWWN4yFY=";
++    owner = "raphaelm";
++    repo = "vat_moss-python";
++    rev = version;
++    hash = "sha256-c0lcyeW8IUhWKcfn3BmsbNmHyAzm8T0sdYp0Zp0FbFw=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace ", 'pytest-cov'" ""
-+  '';
-+
-+  passthru.optional-dependencies = {
-+    KidMagic = [
-+      # TODO: kid
-+    ];
-+    Genshimagic = [
-+      genshi
-+    ];
-+  };
-+
-+  pythonImportsCheck = [
-+    "static"
++  patches = [
++    (fetchpatch {
++      # Update API URL to HTTPS
++      url = "https://github.com/raphaelm/vat_moss-python/commit/ed32b7d893da101332d3bb202d17b1bf89e5d9ed.patch";
++      hash = "sha256-GpxaQ6/1LdFdxzXT/p4HS7FHU0WeM0i3LbdRFeqnFdw=";
++    })
 +  ];
 +
-+  nativeCheckInputs  = [
++  pythonImportsCheck = [
++    "vat_moss"
++  ];
++
++  nativeCheckInputs = [
 +    pytestCheckHook
-+    webtest
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++  ];
++
++  disabledTests = [
++    "test_fetch"
++  ];
++
++  disabledTestPaths = [
++    # network access
++    "tests/test_id.py"
++  ];
 +
 +  meta = with lib; {
-+    changelog = "https://github.com/rmohr/static3/releases/tag/v${version}";
-+    description = "A really simple WSGI way to serve static (or mixed) content";
-+    homepage = "https://github.com/rmohr/static3";
-+    license = licenses.lgpl21Only;
++    description = "A Python library for dealing with VAT MOSS and Norway VAT on digital services. Includes VAT ID validation, rate calculation based on place of supply, exchange rate and currency tools for invoices";
++    homepage = "https://github.com/raphaelm/vat_moss-python";
++    changelog = "https://github.com/raphaelm/vat_moss-python/blob/${src.rev}/changelog.md";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ca2bbddd4519..057280146377 100644
+index 057280146377..46759a821780 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11485,6 +11485,8 @@ self: super: with self; {
+@@ -12542,6 +12542,8 @@ self: super: with self; {
  
-   stashy = callPackage ../development/python-modules/stashy { };
+   varint = callPackage ../development/python-modules/varint { };
  
-+  static3 = callPackage ../development/python-modules/static3 { };
++  vat-moss = callPackage ../development/python-modules/vat-moss { };
 +
-   staticjinja = callPackage ../development/python-modules/staticjinja { };
+   vcrpy = callPackage ../development/python-modules/vcrpy { };
  
-   statistics = callPackage ../development/python-modules/statistics { };
+   vcver = callPackage ../development/python-modules/vcver { };
