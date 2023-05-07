@@ -1,40 +1,63 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] boost: remove unused pkgs and cleanup
-Date: Sun, 07 May 2023 16:47:03 +0000
-Message-ID: <230548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] boost165: remove unused pkg
+Date: Sun, 07 May 2023 16:47:04 +0000
+Message-ID: <230548.patch.c72178cf2bcc@nixpkgs.nixlore.dev>
+In-Reply-To: <230548@nixpkgs.nixlore.dev>
+References: <230548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230548/commits/c72178cf2bcccb31c0709488ebd3ec3f5b62bd0d
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Remove old boost165 and boost166, which are not used in nixpkgs any more.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230548
-base-commit: 6a751fe806098228663473e08620f60cb7edd635
+ pkgs/development/libraries/boost/1.65.nix    | 12 ------------
+ pkgs/development/libraries/boost/default.nix |  1 -
+ pkgs/top-level/all-packages.nix              |  1 -
+ 3 files changed, 14 deletions(-)
+ delete mode 100644 pkgs/development/libraries/boost/1.65.nix
+
+diff --git a/pkgs/development/libraries/boost/1.65.nix b/pkgs/development/libraries/boost/1.65.nix
+deleted file mode 100644
+index 6238a88424ff..000000000000
+--- a/pkgs/development/libraries/boost/1.65.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-{ callPackage, fetchurl, ... } @ args:
+-
+-callPackage ./generic.nix (args // rec {
+-  version = "1.65.1";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/boost/boost_${builtins.replaceStrings ["."] ["_"] version}.tar.bz2";
+-    # SHA256 from http://www.boost.org/users/history/version_1_65_1.html
+-    sha256 = "9807a5d16566c57fd74fb522764e0b134a8bbe6b6e8967b83afefd30dcd3be81";
+-  };
+-
+-})
+diff --git a/pkgs/development/libraries/boost/default.nix b/pkgs/development/libraries/boost/default.nix
+index b9b2c8ff7e6b..b759e5b123eb 100644
+--- a/pkgs/development/libraries/boost/default.nix
++++ b/pkgs/development/libraries/boost/default.nix
+@@ -16,7 +16,6 @@ let
+       }
+     );
+ in {
+-  boost165 = makeBoost ./1.65.nix;
+   boost166 = makeBoost ./1.66.nix;
+   boost167 = makeBoost ./1.67.nix;
+   boost168 = makeBoost ./1.68.nix;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 17d65f3e7438..80e80b2ed9a0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19584,7 +19584,6 @@ with pkgs;
+   boolstuff = callPackage ../development/libraries/boolstuff { };
+ 
+   inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
+-    boost165
+     boost166
+     boost168
+     boost169
