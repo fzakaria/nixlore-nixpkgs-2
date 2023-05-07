@@ -1,50 +1,46 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `gnome-control-center` does not launch
-Date: Sun, 07 May 2023 10:46:04 +0000
-Message-ID: <230493@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_python3Packages.freetype-py:_2.1.0.post1_=E2=86=92_?= =?utf-8?q?2.4.0?=
+Date: Sun, 07 May 2023 10:48:57 +0000
+Message-ID: <230494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230493
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230494
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix shell nixpkgs#gnome.gnome-control-center`
-2. `gnome-control-center`
-3. The program doesn't launch and has exit code 1.
+New upstream release with various improvements and fixes, it appears to be API compatible:
+https://github.com/rougier/freetype-py/releases/tag/v2.2.0
+https://github.com/rougier/freetype-py/releases/tag/v2.3.0
+https://github.com/rougier/freetype-py/releases/tag/v2.4.0
 
-### Expected behavior
-The control center launches.
+In particular, it includes this commit adding variable font support which is needed for some other Python libraries in the Google Fonts ecosystem that I am trying to package:
+https://github.com/rougier/freetype-py/commit/cbcdac654b03b2942c44eda082e1010f06b74c9c
 
-### Screenshots
-![image](https://user-images.githubusercontent.com/36706276/236672762-10e6a27f-8f7e-49fe-9807-c44b9e85c499.png)
+###### Things done
 
-### Additional context
-I believe I have the necessary options enabled to facilitate the launch of this program
-```nix
-    # needed for GNOME services outside of GNOME Desktop
-    dbus.packages = [pkgs.gcr];
-    udev.packages = with pkgs; [gnome.gnome-settings-daemon];
-```
-### Notify maintainers
-@jtojnar
-
-### Metadata
-```console
-[mihai@io:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.12-xanmod1, NixOS, 23.05 (Stoat), 23.05.20230505.3e31380`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/store/0i243yr22p3wsg2d229bicj0c98x29hr-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- ~[ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))~
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- ~[ ] Tested basic functionality of all binary files (usually in `./result/bin/`)~
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - ~[ ] (Package updates) Added a release notes entry if the change is major or breaking~
+  - ~[ ] (Module updates) Added a release notes entry if the change is significant~
+  - ~[ ] (Module addition) Added a release notes entry if adding a new NixOS module~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230493
+GitHub: https://github.com/NixOS/nixpkgs/pull/230494
+base-commit: 088a0a7c9e805ea00e97578e56fea737b78c0f1e
