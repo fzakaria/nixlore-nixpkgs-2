@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python310Packages.weasyprint: 58.0 -> 58.1
-Date: Sun, 07 May 2023 08:31:22 +0000
-Message-ID: <230468.patch.698c087c46d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python310Packages.jaxlib: mark as broken on darwin
+Date: Sun, 07 May 2023 08:31:23 +0000
+Message-ID: <230468.patch.866b031bb7d2@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/698c087c46d2be2592a9fc85379360701ac9fee6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/866b031bb7d241bd17fff5a27a45b6a9272b11ca
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/weasyprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jaxlib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-index a6f3c6844546..22c87ac209fb 100644
---- a/pkgs/development/python-modules/weasyprint/default.nix
-+++ b/pkgs/development/python-modules/weasyprint/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "weasyprint";
--  version = "58.0";
-+  version = "58.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "weasyprint";
--    hash = "sha256-cPSCytjlPCw+rpz4avQS65NAWxash4G1GeozJtR1vW8=";
-+    hash = "sha256-YXMAnjE75lgH/vv3ioBRzrepN3bv2n67uIwT9XaXlPM=";
+diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+index cc4a7fe8b16f..1e8a81799ae7 100644
+--- a/pkgs/development/python-modules/jaxlib/default.nix
++++ b/pkgs/development/python-modules/jaxlib/default.nix
+@@ -63,7 +63,7 @@ let
+     # aarch64-darwin is broken because of https://github.com/bazelbuild/rules_cc/pull/136
+     # however even with that fix applied, it doesn't work for everyone:
+     # https://github.com/NixOS/nixpkgs/pull/184395#issuecomment-1207287129
+-    broken = stdenv.isAarch64;
++    broken = stdenv.isAarch64 || stdenv.isDarwin;
    };
  
-   patches = [
+   cudatoolkit_joined = symlinkJoin {
