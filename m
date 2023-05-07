@@ -1,29 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "heinwol" <heinwol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.jinja2: build offline documentation in separate derivation
-Date: Sun, 07 May 2023 05:44:50 +0000
-Message-ID: <229569.rc1186786531@nixpkgs.nixlore.dev>
-In-Reply-To: <229569.patch.39b095c6a19d@nixpkgs.nixlore.dev>
-References: <229569@nixpkgs.nixlore.dev> <229569.patch.39b095c6a19d@nixpkgs.nixlore.dev>
+Subject: Re: clipboard-jh package: Opening libcbx11.so to look for setX11Clipboard failed, aborting operation
+Date: Sun, 07 May 2023 08:54:08 +0000
+Message-ID: <229659.c1537362100@nixpkgs.nixlore.dev>
+In-Reply-To: <229659@nixpkgs.nixlore.dev>
+References: <229659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229569#discussion_r1186786531
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229659#issuecomment-1537362100
+X-GitHub-Login: heinwol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
-> @@ -10,60 +11,77 @@
-> [...]
-> +
-> +    pytestFlagsArray = [
-> +      # Avoid failure due to deprecation warning
-> +      # Fixed in https://github.com/python/cpython/pull/28153
-> +      # Remove after cpython 3.9.8
-> +      "-p no:warnings"
-> +    ];
-> +
+I'm not proficient at compiling and building software at all, but maybe what I paste below will make sense.
 
-`passthru = { inherit doc; };` instead
+```console
+$ readelf -d result/bin/cb | rg PATH
+ 0x000000000000001d (RUNPATH)            Library runpath: [/nix/store/0z5kcds7b6qmm373s3b5w9ykvqbgw87i-glibc-2.37-8/lib:/nix/store/vaxgqbm6h3zvhpgk9xqqk97hqjp9gzvs-gcc-12.2.0-lib/lib]
+```
 
-Do note that overriding with `overridePythonAttrs` won't update doc. That is currently unavoidable.
+So, it seems like the required libraries are missing from runtime path of `cb`?
+
+And here's another interesting line which I found in nix logs (during the install phase):
+```log
+Clipboard> -- Set runtime path of "/nix/store/rk6w6qagw773hjz4ibbzzi5z1l0yh4nf-Clipboard-0.7.0/bin/cb" to "/nix/store/rk6w6qagw773hjz4ibbzzi5z1l0yh4nf-Clipboard-0.7.0//nix/store/rk6w6qagw773hjz4ibbzzi5z1l0yh4nf-Clipboard-0.7.0/lib"
+```
+
+The rhs path seems broken to me.
+
+Maybe I should add the full log?
