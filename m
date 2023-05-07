@@ -1,28 +1,28 @@
 From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.pyqt3d: init at 5.15.6
-Date: Sun, 07 May 2023 16:21:02 +0000
-Message-ID: <230545.patch.82070ce6fd7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pyqtdatavisualization: init at 5.15.5
+Date: Sun, 07 May 2023 16:21:03 +0000
+Message-ID: <230545.patch.de21e91ff9b4@nixpkgs.nixlore.dev>
 In-Reply-To: <230545@nixpkgs.nixlore.dev>
 References: <230545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230545/commits/82070ce6fd7b96e9581551d26e9d205d144be4eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230545/commits/de21e91ff9b48480b382f2787e3769b86f190efb
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyqt3d/default.nix         | 77 +++++++++++++++++++
+ .../pyqtdatavisualization/default.nix         | 77 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  5 ++
  2 files changed, 82 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyqt3d/default.nix
+ create mode 100644 pkgs/development/python-modules/pyqtdatavisualization/default.nix
 
-diff --git a/pkgs/development/python-modules/pyqt3d/default.nix b/pkgs/development/python-modules/pyqt3d/default.nix
+diff --git a/pkgs/development/python-modules/pyqtdatavisualization/default.nix b/pkgs/development/python-modules/pyqtdatavisualization/default.nix
 new file mode 100644
-index 000000000000..c6129a08680e
+index 000000000000..1561e9d4be51
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyqt3d/default.nix
++++ b/pkgs/development/python-modules/pyqtdatavisualization/default.nix
 @@ -0,0 +1,77 @@
 +{ lib
 +, stdenv
@@ -32,22 +32,22 @@ index 000000000000..c6129a08680e
 +, pyqt-builder
 +, python
 +, pythonOlder
-+, qt3d
++, qtdatavis3d
 +, setuptools
 +, sip
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyqt3d";
-+  version = "5.15.6";
++  pname = "pyqtdatavisualization";
++  version = "5.15.5";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchPypi {
-+    pname = "PyQt3D";
++    pname = "PyQtDataVisualization";
 +    inherit version;
-+    hash = "sha256-fWxtVc2PwiGzE8mVwPhymjdxFJJvA3f46QEdRevziBw=";
++    hash = "sha256-iSf496pwhX7wDFHj379vg92fOFX0FuDVMVknYcu53H8=";
 +  };
 +
 +  postPatch = ''
@@ -72,13 +72,13 @@ index 000000000000..c6129a08680e
 +
 +  nativeBuildInputs = [
 +    sip
-+    qt3d
++    qtdatavis3d
 +    setuptools
 +    pyqt-builder
 +  ];
 +
 +  buildInputs = [
-+    qt3d
++    qtdatavis3d
 +  ];
 +
 +  propagatedBuildInputs = [
@@ -91,29 +91,29 @@ index 000000000000..c6129a08680e
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "PyQt5.Qt3DCore"
++    "PyQt5.QtDataVisualization"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python bindings for the Qt 3D framework";
++    description = "Python bindings for the Qt Data Visualization library";
 +    homepage = "https://riverbankcomputing.com/";
 +    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ panicgh ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a027439e6912..32e8b1416c8c 100644
+index 32e8b1416c8c..11438c5fa6e4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9171,6 +9171,11 @@ self: super: with self; {
+@@ -9181,6 +9181,11 @@ self: super: with self; {
+       setuptools sip;
+   };
  
-   pyqt6-webengine = callPackage ../development/python-modules/pyqt6-webengine.nix { };
- 
-+  pyqt3d = pkgs.libsForQt5.callPackage ../development/python-modules/pyqt3d {
++  pyqtdatavisualization = pkgs.libsForQt5.callPackage ../development/python-modules/pyqtdatavisualization {
 +    inherit (self) buildPythonPackage pyqt5 pyqt-builder python pythonOlder
 +      setuptools sip;
 +  };
 +
-   pyqtchart = pkgs.libsForQt5.callPackage ../development/python-modules/pyqtchart {
-     inherit (self) buildPythonPackage pyqt5 pyqt-builder python pythonOlder
-       setuptools sip;
+   pyqtgraph = callPackage ../development/python-modules/pyqtgraph { };
+ 
+   pyqtwebengine = pkgs.libsForQt5.callPackage ../development/python-modules/pyqtwebengine {
