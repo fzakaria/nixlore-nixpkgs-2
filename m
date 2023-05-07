@@ -1,45 +1,31 @@
-From: "hikari" <HikariNee@protonmail.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add hikari
-Date: Sun, 07 May 2023 12:37:10 +0000
-Message-ID: <230512.patch.c48aae965e04@nixpkgs.nixlore.dev>
-In-Reply-To: <230512@nixpkgs.nixlore.dev>
-References: <230512@nixpkgs.nixlore.dev>
+Subject: Re: gtk2: not reproducible
+Date: Sun, 07 May 2023 12:38:08 +0000
+Message-ID: <230277.c1537431651@nixpkgs.nixlore.dev>
+In-Reply-To: <230277@nixpkgs.nixlore.dev>
+References: <230277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230512/commits/c48aae965e046dc41d11fc58234ce48dece3b385
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230277#issuecomment-1537431651
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> I wonder if gtk2 might instead get removed from important closures (e.g. gnome ISO in this case).
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 904390ef0b59..611fa0c9c56a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6274,6 +6274,14 @@
-     github = "higebu";
-     githubId = 733288;
-   };
-+
-+  hikari = {
-+    email = "HikariNee@protonmail.com";
-+    github = "HikariNee";
-+    githubId = 72349937;
-+    name = "Hikari";
-+  };
-+
-   hiljusti = {
-     name = "J.R. Hill";
-     email = "hiljusti@so.dang.cool";
-@@ -6286,6 +6294,7 @@
-     githubId = 19825977;
-     name = "Hiren Shah";
-   };
-+
-   hiro98 = {
-     email = "hiro@protagon.space";
-     github = "vale981";
+That's a great point. It looks like the dependency comes in via gnome-shell, gdm and ibus:
+
+```
+/nix/store/rjxg4g44r06c62akmqyg21ssqa7agr2y-gnome-shell-44.1.drv
+  /nix/store/dq9iakxlpr5mklqbal418s4r19jdzgsi-gdm-44.0.drv
+    /nix/store/kfd8hj3qq0jwgx3vc0751s46k2vagnaf-ibus-1.5.28.drv
+      /nix/store/k91mii00hays5hzybdwwmgbcihgdrj15-gtk+-2.24.33.drv
+```
+
+and also gnome-themes-extra:
+
+```
+/nix/store/ydmj7681xzy79v6a3idjwh4nby1akphv-gnome-themes-extra-3.28.drv
+  /nix/store/k91mii00hays5hzybdwwmgbcihgdrj15-gtk+-2.24.33.drv
+```
