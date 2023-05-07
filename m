@@ -1,41 +1,38 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wrapClangMulti: set gcc_multi_sysroot.langCC
-Date: Sun, 07 May 2023 08:37:01 +0000
-Message-ID: <230470.patch.c02c5f0860ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] wrapClangMulti: link include/c++ into gcc_multi_sysroot
+Date: Sun, 07 May 2023 08:37:02 +0000
+Message-ID: <230470.patch.62794bf2bbab@nixpkgs.nixlore.dev>
 In-Reply-To: <230470@nixpkgs.nixlore.dev>
 References: <230470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230470/commits/c02c5f0860ee5ea791a1a839fbbb872ef7072b73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230470/commits/62794bf2bbab395dc841db4227079e7bba86dcc8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The phoney gcc that we construct for multilib was missing the
-`langCC` attribute, which `cc-wrapper` needs in order to decide
-whether or not to add gcc's `libstdc++` headers as an `-isystem` for
-`clang`.
+`$out/include/c++` directory which `cc-wrapper` needs to pass as an
+`-isystem` to `clang`.
+
+Closes #221891
 ---
- pkgs/development/compilers/llvm/multi.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/llvm/multi.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/llvm/multi.nix b/pkgs/development/compilers/llvm/multi.nix
-index 7906f2b2bd6c..d579e001563a 100644
+index d579e001563a..136e13ba21f5 100644
 --- a/pkgs/development/compilers/llvm/multi.nix
 +++ b/pkgs/development/compilers/llvm/multi.nix
-@@ -46,7 +46,13 @@ let
-       libc = gcc_multi_sysroot;
-     };
+@@ -28,7 +28,9 @@ let
  
--    gccForLibs = gcc_multi_sysroot // { inherit (glibc_multi) libgcc; };
-+    gccForLibs = gcc_multi_sysroot // {
-+      inherit (glibc_multi) libgcc;
-+      langCC =
-+        assert (gcc64.cc.langCC != gcc32.cc.langCC)
-+               -> throw "(gcc64.cc.langCC=${gcc64.cc.langCC}) != (gcc32.cc.langCC=${gcc32.cc.langCC})";
-+        gcc64.cc.langCC;
-+    };
-   };
  
- in clangMulti
+     # includes
+-    ln -s ${glibc_multi.dev}/include $out/
++    mkdir -p $out/include
++    ln -s ${glibc_multi.dev}/include/* $out/include
++    ln -s ${gcc64.cc}/include/c++ $out/include/c++
+ 
+     # dynamic linkers
+     mkdir -p $out/lib/32
