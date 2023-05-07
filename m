@@ -1,64 +1,84 @@
 From: "Dmitry Bogatov" <serenity@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3.pkgs.python_docs_theme: init at 2023.3.1
-Date: Sun, 07 May 2023 14:58:32 +0000
-Message-ID: <230533.patch.d7341fd6a614@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3.doc: build offline documentation
+Date: Sun, 07 May 2023 14:58:33 +0000
+Message-ID: <230533.patch.6ca790941415@nixpkgs.nixlore.dev>
 In-Reply-To: <230533@nixpkgs.nixlore.dev>
 References: <230533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230533/commits/d7341fd6a614a596c2f6ef90d2adf636137df040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230533/commits/6ca7909414155c94b899805807645c0d1808043c
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python_docs_theme/default.nix             | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/python_docs_theme/default.nix
+Since python documentation requires Sphinx to build, documentation is built in
+separate derivation to avoid hard recursion/bootstrapping questions and plugged
+into main derivation. Care is taken that "python3.doc" derivation feels and
+looks as close as possible to as if it were main derivation were multi-output
+one.
 
-diff --git a/pkgs/development/python-modules/python_docs_theme/default.nix b/pkgs/development/python-modules/python_docs_theme/default.nix
-new file mode 100644
-index 000000000000..4e7f9ff84884
---- /dev/null
-+++ b/pkgs/development/python-modules/python_docs_theme/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, sphinx }:
-+
-+buildPythonPackage rec {
-+  pname = "python_docs_theme";
-+  version = "2023.3.1";
-+  format = "flit";
-+
-+  src = fetchFromGitHub {
-+    owner = "python";
-+    repo = "python-docs-theme";
-+    rev = version;
-+    sha256 = "sha256-WyO5Xc67k5ExB4eCFd17sZCBMaV5djle9BAM0tn5CPc=";
+This change does not cause rebuild of python3 itself.
+---
+ .../interpreters/python/cpython/default.nix   | 30 +++++++++++++++----
+ 1 file changed, 24 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 3f48b2c6eb20..f240d7426492 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -141,6 +141,11 @@ let
+     "$out/bin/python"
+   else pythonForBuild.interpreter;
+ 
++  src = fetchurl {
++    url = with sourceVersion; "https://www.python.org/ftp/python/${major}.${minor}.${patch}/Python-${version}.tar.xz";
++    inherit hash;
 +  };
 +
-+  propagatedBuildInputs = [ sphinx ];
+   # The CPython interpreter contains a _sysconfigdata_<platform specific suffix>
+   # module that is imported by the sysconfig and distutils.sysconfig modules.
+   # The sysconfigdata module is generated at build time and contains settings
+@@ -216,15 +221,11 @@ let
+ 
+ in with passthru; stdenv.mkDerivation {
+   pname = "python3";
+-  inherit version;
++  inherit src version;
+ 
+   inherit nativeBuildInputs;
+   buildInputs = [ bash ] ++ buildInputs; # bash is only for patchShebangs
+ 
+-  src = fetchurl {
+-    url = with sourceVersion; "https://www.python.org/ftp/python/${major}.${minor}.${patch}/Python-${version}.tar.xz";
+-    inherit hash;
+-  };
+ 
+   prePatch = optionalString stdenv.isDarwin ''
+     substituteInPlace configure --replace '`/usr/bin/arch`' '"i386"'
+@@ -513,7 +514,24 @@ in with passthru; stdenv.mkDerivation {
+ 
+   separateDebugInfo = true;
+ 
+-  inherit passthru;
++  passthru = passthru // {
++    doc = stdenv.mkDerivation {
++      inherit src;
++      name = "python${pythonVersion}-${version}-doc";
 +
-+  pythonImportsCheck = [ "python_docs_theme" ];
++      dontConfigure = true;
 +
-+  meta = with lib; {
-+    homepage = "https://github.com/python/python-docs-theme";
-+    description = "Sphinx theme for CPython project";
-+    license = licenses.psfl;
-+    maintainers = with maintainers; [ kaction ];
++      dontBuild = true;
++
++      sphinxRoot = "Doc";
++
++      postInstallSphinx = ''
++        mv $out/share/doc/* $out/share/doc/python${pythonVersion}-${version}
++      '';
++
++      nativeBuildInputs = with pkgsBuildBuild.python3.pkgs; [ sphinxHook python_docs_theme ];
++    };
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5bddaeaf20fd..4a490a2c7725 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7104,6 +7104,8 @@ self: super: with self; {
  
-   pallets-sphinx-themes = callPackage ../development/python-modules/pallets-sphinx-themes { };
+   enableParallelBuilding = true;
  
-+  python_docs_theme = callPackage ../development/python-modules/python_docs_theme { };
-+
-   pamela = callPackage ../development/python-modules/pamela { };
- 
-   pamqp = callPackage ../development/python-modules/pamqp { };
