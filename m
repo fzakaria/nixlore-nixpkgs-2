@@ -1,50 +1,77 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] release-cross.nix: fix the fix in #188339
-Date: Sun, 07 May 2023 08:30:17 +0000
-Message-ID: <230468.patch.5838729f9e97@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] libressl_3_5: remove
+Date: Sun, 07 May 2023 08:30:18 +0000
+Message-ID: <230468.patch.760f00091cf5@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/5838729f9e97689554d994fe59521f9a2ea35ce1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/760f00091cf53c03e8175bc7132602265358ad77
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `bootstrapTools.bootstrapTools` attribute, which *unpacks* the
-bootstrapFiles, lies about its `system`:
-
-  https://github.com/NixOS/nixpkgs/blob/78963777a40a63333520c5c8f4567b4059b68c4d/pkgs/stdenv/linux/make-bootstrap-tools.nix#L236
-
-Unfortunately because of this, when building `bootstrapTools.*`,
-Hydra will try to execute the cross-compiled bootstrapFiles'
-`busybox` on the wrong architecture, and fail.
-
-I originally submitted a fix for this, by filtering out the
-`.bootstrapTools` attribute, in
-https://github.com/NixOS/nixpkgs/pull/188339
-
-Unfortunately my fix filtered at the wrong level of the attrset
-hierarchy, and neglected to filter the `test` attribute as well.
-This PR corrects those mistakes
 ---
- pkgs/top-level/release-cross.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libressl/default.nix | 14 --------------
+ pkgs/top-level/aliases.nix                      |  1 +
+ pkgs/top-level/all-packages.nix                 |  2 --
+ 3 files changed, 1 insertion(+), 16 deletions(-)
 
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index 663c35335df2..cecf9e8fbe33 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -242,8 +242,9 @@ in
-     # so it will fail unless buildPlatform.canExecute hostPlatform.
-     # Unfortunately `bootstrapTools` also clobbers its own `system`
-     # attribute, so there is no way to detect this -- we must add it
--    # as a special case.
--    (builtins.removeAttrs tools ["bootstrapTools"]);
-+    # as a special case.  We filter the "test" attribute (only from
-+     # *cross*-built bootstrapTools) for the same reason.
-+    (builtins.mapAttrs (_: v: builtins.removeAttrs v ["bootstrapTools" "test"]) tools);
+diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
+index bb8271cfb44e..b4916631058b 100644
+--- a/pkgs/development/libraries/libressl/default.nix
++++ b/pkgs/development/libraries/libressl/default.nix
+@@ -107,20 +107,6 @@ in {
+     ];
+   };
  
-   # Cross-built nixStatic for platforms for enabled-but-unsupported platforms
-   mips64el-nixCrossStatic = mapTestOnCross lib.systems.examples.mips64el-linux-gnuabi64 nixCrossStatic;
+-  libressl_3_5 = generic {
+-    version = "3.5.4";
+-    hash = "sha256-A3naE0Si9xrUpOO+MO+dgu7N3Of43CrmZjGh3+FDQ6w=";
+-
+-    patches = [
+-      # Fix endianness detection on aarch64-darwin, issue #181187
+-      (fetchpatch {
+-        name = "fix-endian-header-detection.patch";
+-        url = "https://patch-diff.githubusercontent.com/raw/libressl-portable/portable/pull/771.patch";
+-        sha256 = "sha256-in5U6+sl0HB9qMAtUL6Py4X2rlv0HsqRMIQhhM1oThE=";
+-      })
+-    ];
+-  };
+-
+   libressl_3_6 = generic {
+     version = "3.6.2";
+     hash = "sha256-S+gP/wc3Rs9QtKjlur4nlayumMaxMqngJRm0Rd+/0DM=";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 12281c39e343..aa2dd6c2f956 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -866,6 +866,7 @@ mapAliases ({
+   librdf = lrdf; # Added 2020-03-22
+   librecad2 = throw "'librecad2' has been renamed to/replaced by 'librecad'"; # Converted to throw 2022-02-22
+   libressl_3_2 = throw "'libressl_3_2' has reached end-of-life "; # Added 2022-03-19
++  libressl_3_5 = throw "'libressl_3_5' has reached end-of-life "; # Added 2023-05-07
+   librevisa = throw "librevisa has been removed because its website and source have disappeared upstream"; # Added 2022-09-23
+   librsync_0_9 = throw "librsync_0_9 has been removed"; # Added 2021-07-24
+   librtlsdr = rtl-sdr; # Added 2023-02-18
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dbca18144b4e..da77f453d87a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23156,7 +23156,6 @@ with pkgs;
+ 
+   inherit (callPackages ../development/libraries/libressl { })
+     libressl_3_4
+-    libressl_3_5
+     libressl_3_6;
+ 
+   libressl = libressl_3_6;
+@@ -39594,7 +39593,6 @@ with pkgs;
+ 
+   wasm-pack = callPackage ../development/tools/wasm-pack {
+     inherit (darwin.apple_sdk.frameworks) Security;
+-    libressl = libressl_3_5;
+   };
+ 
+   wasynth = callPackage ../development/tools/wasynth { };
