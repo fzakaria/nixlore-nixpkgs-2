@@ -1,15 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install script 'mount: command not found'
-Date: Fri, 05 May 2023 19:58:25 +0000
-Message-ID: <220211.closed.1683316705@nixpkgs.nixlore.dev>
-In-Reply-To: <220211@nixpkgs.nixlore.dev>
-References: <220211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mainsail: init at 2.4.1
+Date: Sun, 07 May 2023 05:31:43 +0000
+Message-ID: <220148.rc1186785434@nixpkgs.nixlore.dev>
+In-Reply-To: <220148.rc1129720412@nixpkgs.nixlore.dev>
+References: <220148@nixpkgs.nixlore.dev> <220148.rc1129720412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220211
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220148#discussion_r1186785434
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/misc/mainsail/default.nix b/pkgs/applications/misc/mainsail/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "mainsail";
+> +  version = "2.4.1";
+> +
+> +  src = fetchzip {
+> +    url = "https://github.com/mainsail-crew/mainsail/releases/download/v${version}/mainsail.zip";
+
+It's not worth the effort
