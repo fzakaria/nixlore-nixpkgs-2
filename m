@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haste-server: use node 18 to fix eol
-Date: Sun, 07 May 2023 12:36:37 +0000
-Message-ID: <230502.merged.1683462997@nixpkgs.nixlore.dev>
-In-Reply-To: <230502@nixpkgs.nixlore.dev>
-References: <230502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lightly-boehs: init at 0.4.1
+Date: Sun, 07 May 2023 12:37:08 +0000
+Message-ID: <230512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230502
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230512
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66b04e0b18ea6d170e7ffafffab20d74e7bd85a9.
+The fork of Lightly by Boehs actively accepts pull requests while the upstream does not and seems unmaintained.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230512
+base-commit: 25603863bc045c5a6762b4f69acc2cc7312b5d57
