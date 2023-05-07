@@ -1,23 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] russ: init at 0.4.0
-Date: Sun, 07 May 2023 09:54:39 +0000
-Message-ID: <229808.rc1186820695@nixpkgs.nixlore.dev>
-In-Reply-To: <229808.patch.bdb4f7eb373e@nixpkgs.nixlore.dev>
-References: <229808@nixpkgs.nixlore.dev> <229808.patch.bdb4f7eb373e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] router: 1.15.1 -> 1.18.0
+Date: Sun, 07 May 2023 13:42:40 +0000
+Message-ID: <229911.merged.1683466960@nixpkgs.nixlore.dev>
+In-Reply-To: <229911@nixpkgs.nixlore.dev>
+References: <229911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229808#discussion_r1186820695
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229911
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/russ/default.nix b/pkgs/applications/networking/feedreaders/russ/default.nix
-> @@ -0,0 +1,32 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +, rustPlatform
-> +, xorg
-
-no need to do anything now, but in future we can remove this
+Merged into master as 9757bdca3bfc13fd21d9e9d28517793bfc5143a8.
