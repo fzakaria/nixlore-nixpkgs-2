@@ -1,40 +1,84 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moonlander: init at unstable-2021-05-23
-Date: Sun, 07 May 2023 17:51:34 +0000
-Message-ID: <230554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moonlander: init at unstable-2021-05-23
+Date: Sun, 07 May 2023 17:51:35 +0000
+Message-ID: <230554.patch.fc5922aa6630@nixpkgs.nixlore.dev>
+In-Reply-To: <230554@nixpkgs.nixlore.dev>
+References: <230554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230554/commits/fc5922aa663069870e026f7cb3eeef94e7043f07
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Fixes: #230028
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230554
-base-commit: 4e243a2e2be0d59a6693d9b44ed97f98fbed9bb5
+ .../browsers/moonlander/default.nix           | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/moonlander/default.nix
+
+diff --git a/pkgs/applications/networking/browsers/moonlander/default.nix b/pkgs/applications/networking/browsers/moonlander/default.nix
+new file mode 100644
+index 000000000000..94bbbadecc91
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/moonlander/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, stdenv
++, fetchFromSourcehut
++, rustPlatform
++, atk
++, cairo
++, gdk-pixbuf
++, glib
++, gtk3
++, pango
++, pkg-config
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "moonlander";
++  version = "unstable-2021-05-23";
++
++  src = fetchFromSourcehut {
++    owner = "~admicos";
++    repo = "moonlander";
++    rev = "abfb9cd421092b73609a32d0a04d110294a48f5e";
++    hash = "sha256-kpaJRZPPVj8QTFfOx7nq3wN2jmyYASou7cgf+XY2RVU=";
++  };
++
++  cargoHash = "sha256-DL/EtZomrZlOFjUgNm6qnrB1MpXApkYKGubi+dB8aho=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    atk
++    cairo
++    gdk-pixbuf
++    glib
++    gtk3
++    pango
++  ];
++
++  meta = with lib; {
++    description = "Just another \"fancy\" Gemini client";
++    homepage = "https://sr.ht/~admicos/moonlander/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ azahi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 17d65f3e7438..80c05e319990 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32277,6 +32277,8 @@ with pkgs;
+ 
+   moolticute = libsForQt5.callPackage ../applications/misc/moolticute { };
+ 
++  moonlander = callPackage ../applications/networking/browsers/moonlander { };
++
+   moonlight-embedded = callPackage ../applications/misc/moonlight-embedded { };
+ 
+   moonlight-qt = libsForQt5.callPackage ../applications/misc/moonlight-qt {
