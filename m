@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.homeassistant-stubs: 2023.5.0 -> 2023.5.2
-Date: Sun, 07 May 2023 10:08:08 +0000
-Message-ID: <230485.patch.9a6a9283fbc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.homeassistant-stubs: 2023.5.0 -> 2023.5.2
+Date: Sun, 07 May 2023 10:09:26 +0000
+Message-ID: <230485.merged.1683454166@nixpkgs.nixlore.dev>
 In-Reply-To: <230485@nixpkgs.nixlore.dev>
 References: <230485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230485/commits/9a6a9283fbc784feeed7eee4cd1e92e3e3fdd335
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230485
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index dd2674843cfa..a4ad5b06b1f0 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2023.5.0";
-+  version = "2023.5.2";
-   format = "pyproject";
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-5aWt+x1KpLzC9ApV9n/lSJb6HweKMIJGZzAwvbFel1k=";
-+    hash = "sha256-JWPVubhKLXwY877fbRej04g27vaJTM8qgScLq9IjdiE=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 088a0a7c9e805ea00e97578e56fea737b78c0f1e.
