@@ -1,17 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.lldb: deduplicate >10
-Date: Sun, 07 May 2023 14:52:23 +0000
-Message-ID: <230387.r1415919134@nixpkgs.nixlore.dev>
-In-Reply-To: <230387@nixpkgs.nixlore.dev>
-References: <230387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Fast nixos test eval
+Date: Sun, 07 May 2023 14:52:37 +0000
+Message-ID: <230523.rc1186867060@nixpkgs.nixlore.dev>
+In-Reply-To: <230523.patch.16e3647337b4@nixpkgs.nixlore.dev>
+References: <230523@nixpkgs.nixlore.dev> <230523.patch.16e3647337b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230387#pullrequestreview-1415919134
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523#discussion_r1186867060
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another more general point I am wondering about if the common expression shouldn't be a function that returns a package function. That way we could have a distinction between overrideable inputs (e.g. `monorepoSrc` and arguments that just customize the common expression (like `patches`), but are not an interface, really.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -77,7 +98,7 @@ in {
+>  
+>    _3proxy = runTest ./3proxy.nix;
+>    aaaaxy = runTest ./aaaaxy.nix;
+> -  acme = runTest ./acme.nix;
+> +  acme = runTest { imports = [ ./acme.nix readOnlyPkgs ]; };
 
-This could also save us extreme version comparison awkwardness. An example for this could be GHC's `common-hadrian.nix` or the SBCL common expression.
+Is the plan to set this for all tests?
