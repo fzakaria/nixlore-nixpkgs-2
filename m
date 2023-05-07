@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.0.553 -> 0.0.558
-Date: Sun, 07 May 2023 07:54:57 +0000
-Message-ID: <230438.merged.1683446097@nixpkgs.nixlore.dev>
-In-Reply-To: <230438@nixpkgs.nixlore.dev>
-References: <230438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatterino2: 2.4.2 -> 2.4.3
+Date: Sun, 07 May 2023 07:56:13 +0000
+Message-ID: <230442.merged.1683446173@nixpkgs.nixlore.dev>
+In-Reply-To: <230442@nixpkgs.nixlore.dev>
+References: <230442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230442
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b51702442a83c341b99ba430acfdc2091d441b4a.
+Merged into master as 848ba879c475c0033763bb15a69b28010a24685a.
