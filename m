@@ -1,15 +1,15 @@
-From: "dio-rz" <dio-rz@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.magma-nvim
-Date: Sat, 06 May 2023 23:29:18 +0000
-Message-ID: <205797.c1537242630@nixpkgs.nixlore.dev>
-In-Reply-To: <205797@nixpkgs.nixlore.dev>
-References: <205797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "noto-fonts-cjk: switch back to variable font"
+Date: Sun, 07 May 2023 17:22:03 +0000
+Message-ID: <205641.c1537498382@nixpkgs.nixlore.dev>
+In-Reply-To: <205641@nixpkgs.nixlore.dev>
+References: <205641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205797#issuecomment-1537242630
-X-GitHub-Login: dio-rz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205641#issuecomment-1537498382
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really need the plugin anymore, but checking the repositories, I think the upstream still has more activity (not in commits, but in issues and PR), so if you could do the PR and it doesn't take you too much time, I think it could be helpful for someone else!
+@drupol I think this PR is still relevant because packages in 22.11 probably don't include fixes to render variable Noto CJK correctly.
