@@ -1,40 +1,90 @@
-From: "carlthome" <carlthome@users.noreply.github.com>
+From: =?utf-8?q?Carl_Thom=C3=A9?= <carlthome@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] puredata: upgrade to 0.54-0 and enable darwin
-Date: Sun, 07 May 2023 20:10:11 +0000
-Message-ID: <230569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] puredata: add darwin support
+Date: Sun, 07 May 2023 20:10:12 +0000
+Message-ID: <230569.patch.32d226f79770@nixpkgs.nixlore.dev>
+In-Reply-To: <230569@nixpkgs.nixlore.dev>
+References: <230569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230569/commits/32d226f7977027debb8de9ae5dfa1cb5e1953b72
 X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade Pure Data to latest and fix Darwin support.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230569
-base-commit: f99ca8cc8a1e4465bf68b1058e193eaf84ec2b48
+ pkgs/applications/audio/puredata/default.nix | 42 +++++++++++++++-----
+ 1 file changed, 32 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/audio/puredata/default.nix b/pkgs/applications/audio/puredata/default.nix
+index ebdc0388b965..3e39f18202d2 100644
+--- a/pkgs/applications/audio/puredata/default.nix
++++ b/pkgs/applications/audio/puredata/default.nix
+@@ -1,8 +1,17 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, gettext, makeWrapper
+-, alsa-lib, libjack2, tk, fftw
++{ lib
++, stdenv
++, fetchurl
++, autoreconfHook
++, gettext
++, makeWrapper
++, alsa-lib
++, libjack2
++, tk
++, fftw
++, portaudio
+ }:
+ 
+-stdenv.mkDerivation  rec {
++stdenv.mkDerivation rec {
+   pname = "puredata";
+   version = "0.50-2";
+ 
+@@ -13,18 +22,30 @@ stdenv.mkDerivation  rec {
+ 
+   nativeBuildInputs = [ autoreconfHook gettext makeWrapper ];
+ 
+-  buildInputs = [ alsa-lib libjack2 fftw ];
++  buildInputs = [
++    fftw
++    libjack2
++  ] ++ lib.optionals stdenv.isLinux [
++    alsa-lib
++  ] ++ lib.optionals stdenv.isDarwin [
++    portaudio
++  ];
+ 
+   configureFlags = [
+-    "--enable-alsa"
+-    "--enable-jack"
++    "--enable-universal"
+     "--enable-fftw"
+-    "--disable-portaudio"
+-    "--disable-oss"
++    "--enable-jack"
++  ] ++ lib.optionals stdenv.isLinux [
++    "--enable-alsa"
++  ] ++ lib.optionals stdenv.isDarwin [
++    "--enable-portaudio"
++    "--without-local-portaudio"
++    "--disable-jack-framework"
++    "--with-wish=${tk}/bin/wish8.6"
+   ];
+ 
+   postInstall = ''
+-    wrapProgram $out/bin/pd --prefix PATH : ${tk}/bin
++    wrapProgram $out/bin/pd --prefix PATH : ${lib.makeBinPath [ tk ]}
+   '';
+ 
+   meta = with lib; {
+@@ -32,7 +53,8 @@ stdenv.mkDerivation  rec {
+                     audio, video, and graphical processing'';
+     homepage = "http://puredata.info";
+     license = licenses.bsd3;
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = [ maintainers.goibhniu ];
++    mainProgram = "pd";
+   };
+ }
