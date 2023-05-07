@@ -1,27 +1,27 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js: module init, zwave-js-server: init at 1.33.0
-Date: Sun, 07 May 2023 19:05:32 +0000
-Message-ID: <230380.rc1186899971@nixpkgs.nixlore.dev>
-In-Reply-To: <230380.rc1186735170@nixpkgs.nixlore.dev>
-References: <230380@nixpkgs.nixlore.dev> <230380.rc1186735170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gegl: fix reproducibility issue
+Date: Sun, 07 May 2023 19:05:50 +0000
+Message-ID: <230429.rc1186899994@nixpkgs.nixlore.dev>
+In-Reply-To: <230429.rc1186848204@nixpkgs.nixlore.dev>
+References: <230429@nixpkgs.nixlore.dev> <230429.rc1186848204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230380#discussion_r1186899971
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230429#discussion_r1186899994
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/zwave-js-server.nix b/nixos/modules/services/home-automation/zwave-js-server.nix
-> @@ -0,0 +1,139 @@
+> diff --git a/pkgs/development/libraries/gegl/reproducibility_fix.patch b/pkgs/development/libraries/gegl/reproducibility_fix.patch
+> @@ -0,0 +1,26 @@
 > [...]
-> +in {
-> +
-> +  options.services.zwave-js-server = {
-> +    enable = mkEnableOption (mdDoc "Start the zwave-js-server on boot");
-> +
-> +    package = mkOption {
-> +      type = types.package;
-> +      default = pkgs.nodePackages."@zwave-js/server";
+> +   g_object_class_install_property (gobject_class, PROP_TILE_CACHE_SIZE,
+> +                                    g_param_spec_uint64 ("tile-cache-size",
+> +@@ -380,7 +374,7 @@
+> +                                                      "Number of threads",
+> +                                                      "Number of concurrent evaluation threads",
+> +                                                      0, GEGL_MAX_THREADS,
+> +-                                                     _gegl_threads,
+> ++                                                     1,
 
-Is `buildNpmPackage` actually used? I could only find a couple of hits in nixpkgs, unless I'm missing something?
+Yeah, for the `threads`, at least.
