@@ -1,32 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
-Date: Sun, 07 May 2023 15:48:30 +0000
-Message-ID: <218020.c1537474476@nixpkgs.nixlore.dev>
+Date: Sun, 07 May 2023 17:09:53 +0000
+Message-ID: <218020.c1537495912@nixpkgs.nixlore.dev>
 In-Reply-To: <218020@nixpkgs.nixlore.dev>
 References: <218020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#issuecomment-1537474476
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#issuecomment-1537495912
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Those static assets, no matter if pre-compressed or not, are already cached perfectly by your browser.
+> I just loaded my gitea which I open almost every day and none of the assets where cached
 
-Not on first page load and serving compressed assets reduces bandwidth. Precompressing them saves CPU by only encoding them once.
+You should look into why your browser isn't caching those static assets.
+Because mine does. You might have to fix your nginx config or whatever you are using.
 
-I just loaded my gitea which I open almost every day and none of the assets where cached and a x8 compression ratio (eg for the index.css stylesheet from ~880 kb to 100kb) is nothing to laugh at.
+> and a x8 compression ratio (eg for the index.css stylesheet from ~880 kb to 100kb) is nothing to laugh at.
 
-> Also, I did not manage to find any benchmarks (comparing with/without `STATIC_URL_PREFIX`), backing up the claim that this is, in fact, measurably faster.
-> I've seen things like that, where one would expect speed improvements, not make a difference at all, or even completely backfire.
+Sure. But they get cached.
+Also, Gitea might add serving pre-compressed upstream.
+See go-gitea/gitea#17352 and go-gitea/gitea#22887.
+Funnily enough, I've had the same idea when I worked on #226974, unaware of that PR.
 
-Serving static files with nginx from disk is faster than first streaming them from the application but the difference should be negligible for small files.
+There is also go-gitea/gitea#20918.
 
-> At the very least, the simple setup from [docs.gitea.io/en-us/administration/reverse-proxies/#nginx](https://docs.gitea.io/en-us/administration/reverse-proxies/#nginx) should be preferred.
+Diverging from upstream will render things redundant or even break such future updates.
+And this PR here is missing a VM test.
 
-The examples there are very basic and only contain the bare minimum required options to get things working. Our nginx default config already includes more lines.
+> > I am also not keen of the idea of adding nginx/caddy/whatever options to every nixos service in nixpkgs in general.
+> 
+> If more config is required than just proxying a port then there should be an option for the most common usecases for nginx.
 
-> I am also not keen of the idea of adding nginx/caddy/whatever options to every nixos service in nixpkgs in general.
+Which isn't the case for Gitea.
 
-If more config is required than just proxying a port then there should be an option for the most common usecases for nginx.
+---
+
+I stand what I said. IMHO, this isn't worth the added complexity and additional maintenance burden.
+Guess we just have to agree to disagree on that. Which is perfectly fine.
+Just because I don't approve this PR, does not mean this PR can't be merged. It's just one approval less.
+But it also won't prevent me from being vocal about my concerns.
