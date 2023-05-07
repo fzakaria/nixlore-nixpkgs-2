@@ -1,13 +1,13 @@
-From: "GeorgesAlkhouri" <GeorgesAlkhouri@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/shadow: refactor login.defs config options
-Date: Sat, 06 May 2023 14:21:25 +0000
-Message-ID: <208363.rc1186704027@nixpkgs.nixlore.dev>
+Date: Sun, 07 May 2023 14:24:42 +0000
+Message-ID: <208363.rc1186862824@nixpkgs.nixlore.dev>
 In-Reply-To: <208363.rc1186703610@nixpkgs.nixlore.dev>
 References: <208363@nixpkgs.nixlore.dev> <208363.rc1186703610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208363#discussion_r1186704027
-X-GitHub-Login: GeorgesAlkhouri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208363#discussion_r1186862824
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        chsh = mkSetuidRoot "${pkgs.shadow.out}/bin/chsh";
 > +        passwd = mkSetuidRoot "${pkgs.shadow.out}/bin/passwd";
 
-Could you elaborate more?
+see https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/nexttrace.nix#L11
