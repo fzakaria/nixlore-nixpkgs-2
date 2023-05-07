@@ -1,33 +1,28 @@
-From: "Marek Fajkus" <marek.faj@gmail.com>
+From: "renatoGarcia" <renatoGarcia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elmPackages: Use nodejs 18
-Date: Sun, 07 May 2023 16:02:15 +0000
-Message-ID: <230543.patch.4e8cbf953163@nixpkgs.nixlore.dev>
-In-Reply-To: <230543@nixpkgs.nixlore.dev>
-References: <230543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snakemake: 7.14.2 -> 7.25.3
+Date: Sun, 07 May 2023 16:05:42 +0000
+Message-ID: <230524.c1537479344@nixpkgs.nixlore.dev>
+In-Reply-To: <230524@nixpkgs.nixlore.dev>
+References: <230524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230543/commits/4e8cbf953163b9d070a80b6a30a74eaca93861ee
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230524#issuecomment-1537479344
+X-GitHub-Login: renatoGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to issue #229910
-This bumps nodejs to 18 since 16 is soon to EOL.
----
- pkgs/development/compilers/elm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 230524` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-index 4d049d0b34c1..506037221779 100644
---- a/pkgs/development/compilers/elm/default.nix
-+++ b/pkgs/development/compilers/elm/default.nix
-@@ -3,7 +3,7 @@
- let
- 
-   # To control nodejs version we pass down
--  nodejs = pkgs.nodejs_16;
-+  nodejs = pkgs.nodejs_18;
- 
-   fetchElmDeps = pkgs.callPackage ./fetchElmDeps.nix { };
- 
+  10 packages built:
+
+- python310Packages.reretry
+- python310Packages.reretry.dist
+- python310Packages.throttler
+- python310Packages.throttler.dist
+- python311Packages.reretry
+- python311Packages.reretry.dist
+- python311Packages.throttler
+- python311Packages.throttler.dist
+- snakemake
+- snakemake.dist
