@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: 6.2.0 -> 6.3.0
-Date: Sat, 06 May 2023 18:16:13 +0000
-Message-ID: <228918.merged.1683396973@nixpkgs.nixlore.dev>
-In-Reply-To: <228918@nixpkgs.nixlore.dev>
-References: <228918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.wandb: disable more tests
+Date: Sun, 07 May 2023 03:02:05 +0000
+Message-ID: <228803.c1537276304@nixpkgs.nixlore.dev>
+In-Reply-To: <228803@nixpkgs.nixlore.dev>
+References: <228803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228918
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228803#issuecomment-1537276304
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d760529eddb4ff5a94e205342f45cc7a00403f6d.
+On my `x86_64-linux` machine, `tests/pytest_tests/unit_tests/test_artifacts/test_storage.py` is not reproducible, sometimes passing and sometimes failing.
