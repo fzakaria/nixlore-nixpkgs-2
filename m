@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slweb: 0.5 -> 0.5.4
-Date: Sun, 07 May 2023 22:51:40 +0000
-Message-ID: <230590.patch.0cad34a2eb55@nixpkgs.nixlore.dev>
-In-Reply-To: <230590@nixpkgs.nixlore.dev>
-References: <230590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.openstacksdk: 1.0.1 -> 1.1.0
+Date: Sun, 07 May 2023 22:54:16 +0000
+Message-ID: <230557.merged.1683500056@nixpkgs.nixlore.dev>
+In-Reply-To: <230557@nixpkgs.nixlore.dev>
+References: <230557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230590/commits/0cad34a2eb550f3bb9c5e3c93211121e8557ca24
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230557
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/slweb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/slweb/default.nix b/pkgs/applications/misc/slweb/default.nix
-index baa1a88e2d15..f73f02989398 100644
---- a/pkgs/applications/misc/slweb/default.nix
-+++ b/pkgs/applications/misc/slweb/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "slweb";
--  version = "0.5";
-+  version = "0.5.4";
- 
-   src = fetchFromSourcehut {
-     owner = "~strahinja";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-GoDumiysqIkWj2HTPQv2gheYsf4fWjtCNPFS/1R0tzc=";
-+    sha256 = "sha256-Wj9ZCs8nRBpIkX5jzTqBdo83zUBMamykk1vbBCIWyoQ=";
-   };
- 
-   nativeBuildInputs = [ redo-apenwarr ];
+Merged into master as b12e23df623e88ad982229bdf9ea8fe81702a9ba.
