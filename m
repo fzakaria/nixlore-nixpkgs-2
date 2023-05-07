@@ -1,44 +1,35 @@
-From: "rickvanprim" <rickvanprim@users.noreply.github.com>
+From: "James Leitch" <jleitch@consumingchaos.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cargo-bazel: init at 0.8.0
-Date: Sun, 07 May 2023 07:03:58 +0000
-Message-ID: <230459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add rickvanprim
+Date: Sun, 07 May 2023 07:03:59 +0000
+Message-ID: <230459.patch.faa21821a725@nixpkgs.nixlore.dev>
+In-Reply-To: <230459@nixpkgs.nixlore.dev>
+References: <230459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230459/commits/faa21821a7253cc88bc003def16c1ef200ec2311
 X-GitHub-Login: rickvanprim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add `cargo-bazel` tool from Bazel's `rules_rust`'s `crate_universe`.
-
-See:
-https://crates.io/crates/cargo-bazel
-https://bazelbuild.github.io/rules_rust/crate_universe.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230459
-base-commit: 857f57ffd8202674eeaf602004a987c32efc0773
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5b1c63beb1c6..2405f86fb3cd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14343,6 +14343,12 @@
+     githubId = 42619;
+     name = "Wei-Ming Yang";
+   };
++  rickvanprim = {
++    email = "me@rickvanprim.com";
++    github = "rickvanprim";
++    githubId = 13792812;
++    name = "James Leitch";
++  };
+   rickynils = {
+     email = "rickynils@gmail.com";
+     github = "rickynils";
