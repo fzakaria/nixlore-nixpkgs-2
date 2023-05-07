@@ -1,72 +1,78 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python310packages.pyuca: init at 1.2
-Date: Sun, 07 May 2023 08:30:51 +0000
-Message-ID: <230468.patch.2e546199d3aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python310Packages.slimit: init at unstable-2018-08-08
+Date: Sun, 07 May 2023 08:30:52 +0000
+Message-ID: <230468.patch.7857ee842e0a@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/2e546199d3aaa361a37c9dc64f083a3072b6a97b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/7857ee842e0ac32e494311a12f250722731eeb35
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyuca/default.nix          | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyuca/default.nix
+ .../python-modules/slimit/default.nix         | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/slimit/default.nix
 
-diff --git a/pkgs/development/python-modules/pyuca/default.nix b/pkgs/development/python-modules/pyuca/default.nix
+diff --git a/pkgs/development/python-modules/slimit/default.nix b/pkgs/development/python-modules/slimit/default.nix
 new file mode 100644
-index 000000000000..94b29dc80f9b
+index 000000000000..1166db2639c4
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyuca/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/slimit/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, unittestCheckHook
++, ply
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyuca";
-+  version = "1.2";
++  pname = "slimit";
++  version = "unstable-2018-08-08";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "jtauber";
-+    repo = "pyuca";
-+    rev = "v${version}";
-+    hash = "sha256-KIWk+/o1MX5J9cO7xITvjHrYg0NdgdTetOzfGVwAI/4=";
++    owner = "rspivak";
++    repo = "slimit";
++    rev = "3533eba9ad5b39f3a015ae6269670022ab310847";
++    hash = "sha256-J+8RGENM/+eaTNvoC54XXPP+aWmazlssjnZAY88J/F0=";
 +  };
 +
++  propagatedBuildInputs = [
++    ply
++  ];
++
 +  pythonImportsCheck = [
-+    "pyuca"
++    "slimit"
 +  ];
 +
 +  nativeCheckInputs = [
-+    unittestCheckHook
++    pytestCheckHook
 +  ];
 +
 +  meta = with lib; {
-+    description = "A Python implementation of the Unicode Collation Algorithm";
-+    homepage = "https://github.com/jtauber/pyuca";
++    description = "SlimIt -  a JavaScript minifier/parser in Python";
++    homepage = "https://github.com/rspivak/slimit";
++    changelog = "https://github.com/rspivak/slimit/blob/${src.rev}/CHANGES";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ca6a4ed5e426..b2be05678147 100644
+index b2be05678147..ca2bbddd4519 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7665,6 +7665,8 @@ self: super: with self; {
+@@ -11061,6 +11061,8 @@ self: super: with self; {
  
-   pytomorrowio = callPackage ../development/python-modules/pytomorrowio { };
+   slither-analyzer = callPackage ../development/python-modules/slither-analyzer { };
  
-+  pyuca = callPackage ../development/python-modules/pyuca { };
++  slimit = callPackage ../development/python-modules/slimit { };
 +
-   pyutil = callPackage ../development/python-modules/pyutil { };
- 
-   pyzbar = callPackage ../development/python-modules/pyzbar { };
+   slixmpp = callPackage ../development/python-modules/slixmpp {
+     inherit (pkgs) gnupg;
+   };
