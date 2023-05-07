@@ -1,40 +1,50 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] update-python-libraries: Fix some issues
-Date: Sun, 07 May 2023 10:24:49 +0000
-Message-ID: <230489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] update-python-libraries: Fix some issues
+Date: Sun, 07 May 2023 10:24:50 +0000
+Message-ID: <230489.patch.d237a92e63aa@nixpkgs.nixlore.dev>
+In-Reply-To: <230489@nixpkgs.nixlore.dev>
+References: <230489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230489/commits/d237a92e63aafab6d63ebb5f5e2d96b77c3727aa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 discovered by ruff and pyright.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230489
-base-commit: 088a0a7c9e805ea00e97578e56fea737b78c0f1e
+ .../update-python-libraries/update-python-libraries.py      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+index 42ebd89143ee..970da7c5c5a4 100755
+--- a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
++++ b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+@@ -65,7 +65,7 @@ def _get_values(attribute, text):
+ 
+     :returns: List of matches.
+     """
+-    regex = '{}\s+=\s+"(.*)";'.format(re.escape(attribute))
++    regex = fr'{re.escape(attribute)}\s+=\s+"(.*)";'
+     regex = re.compile(regex)
+     values = regex.findall(text)
+     return values
+@@ -430,7 +430,7 @@ def _update_package(path, target):
+     if fetcher == 'fetchFromGitHub':
+         # in the case of fetchFromGitHub, it's common to see `rev = version;` or `rev = "v${version}";`
+         # in which no string value is meant to be substituted. However, we can just overwrite the previous value.
+-        regex = '(rev\s+=\s+[^;]*;)'
++        regex = r'(rev\s+=\s+[^;]*;)'
+         regex = re.compile(regex)
+         matches = regex.findall(text)
+         n = len(matches)
+@@ -519,7 +519,7 @@ environment variables:
+ 
+     if len(packages) > 1:
+         global BULK_UPDATE
+-        BULK_UPDATE = true
++        BULK_UPDATE = True
+ 
+     logging.info("Updating packages...")
+ 
