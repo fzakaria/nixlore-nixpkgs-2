@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pulumi-aws: 5.30.0 -> 5.40.0
-Date: Sun, 07 May 2023 15:15:59 +0000
-Message-ID: <230535.patch.97c641330aa3@nixpkgs.nixlore.dev>
-In-Reply-To: <230535@nixpkgs.nixlore.dev>
-References: <230535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Fast nixos test eval
+Date: Sun, 07 May 2023 15:18:09 +0000
+Message-ID: <230523.rc1186871061@nixpkgs.nixlore.dev>
+In-Reply-To: <230523.rc1186867060@nixpkgs.nixlore.dev>
+References: <230523@nixpkgs.nixlore.dev> <230523.rc1186867060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230535/commits/97c641330aa3bec417e45ce044479f7c5594adc4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523#discussion_r1186871061
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pulumi-aws/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -77,7 +98,7 @@ in {
+>  
+>    _3proxy = runTest ./3proxy.nix;
+>    aaaaxy = runTest ./aaaaxy.nix;
+> -  acme = runTest ./acme.nix;
+> +  acme = runTest { imports = [ ./acme.nix readOnlyPkgs ]; };
 
-diff --git a/pkgs/development/python-modules/pulumi-aws/default.nix b/pkgs/development/python-modules/pulumi-aws/default.nix
-index ae388396fd3f..78766baadcb5 100644
---- a/pkgs/development/python-modules/pulumi-aws/default.nix
-+++ b/pkgs/development/python-modules/pulumi-aws/default.nix
-@@ -12,7 +12,7 @@
- buildPythonPackage rec {
-   pname = "pulumi-aws";
-   # Version is independant of pulumi's.
--  version = "5.30.0";
-+  version = "5.40.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "pulumi";
-     repo = "pulumi-aws";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XRn5kMbbbbk5+X8vah44cAHv2MMySK0ToO8ga5FWSuA=";
-+    hash = "sha256-DMSBQhBxbVfU7ULkLI8KV7JJLBsaVb/Z9BZZG2GEOzQ=";
-   };
- 
-   sourceRoot = "${src.name}/sdk/python";
+Some modules will set something in `nixpkgs.config`, or add an overlay. Wouldn't recommend, but that means that we can't apply this everywhere. I don't mind if "leaky" things like this are repeated. It's good to be reminded of it.
