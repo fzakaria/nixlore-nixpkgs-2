@@ -1,15 +1,23 @@
-From: "jaen" <jaen@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_5: init
-Date: Sun, 07 May 2023 09:41:19 +0000
-Message-ID: <226429.c1537371548@nixpkgs.nixlore.dev>
-In-Reply-To: <226429@nixpkgs.nixlore.dev>
-References: <226429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: applied rfc42 and added some additional options
+Date: Sun, 07 May 2023 13:10:44 +0000
+Message-ID: <226088.rc1186851105@nixpkgs.nixlore.dev>
+In-Reply-To: <226088.rc1186723670@nixpkgs.nixlore.dev>
+References: <226088@nixpkgs.nixlore.dev> <226088.rc1186723670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226429#issuecomment-1537371548
-X-GitHub-Login: jaen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226088#discussion_r1186851105
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MagicRB you might want to consider bumping it to 1.5.5 – https://github.com/hashicorp/nomad/releases.
+> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+> @@ -530,6 +520,10 @@ in {
+>        This option was removed because Syncthing now has the inotify functionality included under the name "fswatcher".
+>        It can be enabled on a per-folder basis through the web interface.
+>      '')
+> +    (mkRenamedOptionModule [ "services" "syncthing" "extraOptions" ] [ "services" "syncthing" "settings" ])
+> +    (mkRenamedOptionModule [ "services" "syncthing" "folders" ] [ "services" "syncthing" "settings" "folders" ])
+
+hmm, this gives me an eval error. not sure how we can fix that
