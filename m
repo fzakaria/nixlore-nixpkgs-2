@@ -1,24 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acl: backport patch for musl 1.2.4
-Date: Sun, 07 May 2023 10:35:27 +0000
-Message-ID: <229440.r1415883968@nixpkgs.nixlore.dev>
-In-Reply-To: <229440@nixpkgs.nixlore.dev>
-References: <229440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/98] staging-next 2023-05-02
+Date: Sun, 07 May 2023 12:55:58 +0000
+Message-ID: <229429.c1537435399@nixpkgs.nixlore.dev>
+In-Reply-To: <229429@nixpkgs.nixlore.dev>
+References: <229429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229440#pullrequestreview-1415883968
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229429#issuecomment-1537435399
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built on
-- [x] `x86_64-linux`
-- [x] `powerpc64le-linux`
-- [x] `mips64el-linux-gnuabi64`
-- [x] `mips64el-linux-gnuabin32`
-- [x] `aarch64-linux`
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Well, the bad tests are skipped in `notmuch` now, but I think it would be still nice if someone looked into that...
