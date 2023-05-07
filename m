@@ -1,15 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "hadriencaron" <hadriencaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] raspberrypi updates
-Date: Sun, 07 May 2023 01:53:36 +0000
-Message-ID: <229947.merged.1683424416@nixpkgs.nixlore.dev>
-In-Reply-To: <229947@nixpkgs.nixlore.dev>
-References: <229947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add Gaupol application
+Date: Sun, 07 May 2023 05:23:42 +0000
+Message-ID: <229802.rc1186784778@nixpkgs.nixlore.dev>
+In-Reply-To: <229802.rc1186701938@nixpkgs.nixlore.dev>
+References: <229802@nixpkgs.nixlore.dev> <229802.rc1186701938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229947
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229802#discussion_r1186784778
+X-GitHub-Login: hadriencaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84549cb05490969177550ecd88fc6641a7bf7aa7.
+> diff --git a/pkgs/applications/video/gaupol/default.nix b/pkgs/applications/video/gaupol/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  ];
+> +
+> +  checkInputs = [
+> +    glibcLocales
+> +  ];
+> +
+> +  checkPhase = ''
+> +    env HOME=$TEMPDIR  \
+
+Indeed, sorry: bad copy/paste
