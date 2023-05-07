@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sssd: 2.8.2 -> 2.9.0
-Date: Sun, 07 May 2023 05:44:19 +0000
-Message-ID: <230450.patch.fbb80b65c52f@nixpkgs.nixlore.dev>
-In-Reply-To: <230450@nixpkgs.nixlore.dev>
-References: <230450@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/45] staging-next-22.11 - iteration 8 - 2023-05-07
+Date: Sun, 07 May 2023 05:48:03 +0000
+Message-ID: <230451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230450/commits/fbb80b65c52fa84aeaf4ee3e6ea13adedaa1df34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230451
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/sssd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- workflow docs: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-22.11/unstable#tabs-constituents
+- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-22.11
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-22.11 PR: https://github.com/NixOS/nixpkgs/pull/226003
+- - - 
+##### Significant breakages
+(will be edited in future)
 
-diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-index b56748a94697..6a02bd43aa89 100644
---- a/pkgs/os-specific/linux/sssd/default.nix
-+++ b/pkgs/os-specific/linux/sssd/default.nix
-@@ -13,13 +13,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "sssd";
--  version = "2.8.2";
-+  version = "2.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "SSSD";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-nEMfwOvWd3FRk+1RS1NPT+LcfWi4lDLCGYqH7KuPw7o=";
-+    sha256 = "sha256-H9Snh2RzbnjGPqvC9fJHeZvAkGX/O/vmVsl143yb194=";
-   };
- 
-   postPatch = ''
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230451
+base-commit: f2e827cbac90dc046f902c96ee9e0da3e45fb452
