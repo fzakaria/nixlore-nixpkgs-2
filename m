@@ -1,30 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mox: init at 0.0.5
-Date: Sun, 07 May 2023 00:23:46 +0000
-Message-ID: <230406.c1537251877@nixpkgs.nixlore.dev>
-In-Reply-To: <230406@nixpkgs.nixlore.dev>
-References: <230406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: Build tests in Linux VM
+Date: Sun, 07 May 2023 00:25:24 +0000
+Message-ID: <230425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230406#issuecomment-1537251877
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230425
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please set actual version:
-```sh
-results/mox/bin/mox version
-(devel)
-```
-Result of `nixpkgs-review pr 230406` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This adds a package that is functionally equivalent to the `systemd` package, except that it's built in a Linux VM so that its tests can run. Surprisingly, out of the box, all but a few of these tests pass. This is a draft PR because the derivation obviously doesn't build yet. But it'd be nice to have an indicator in Hydra of whether or not systemd's tests are passing.
 
-  1 package built:
-
-- mox
-
-Result of `nixpkgs-review pr 230406` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mox
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230425
+base-commit: 590d05ac6cef6ff3fc471095490d6e26631b4813
