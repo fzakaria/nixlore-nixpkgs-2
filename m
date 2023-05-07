@@ -1,15 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [pkgs.linux_rpi4] Out-of-date & cannot build.
-Date: Thu, 20 Apr 2023 04:47:13 +0000
-Message-ID: <141470.closed.1681966033@nixpkgs.nixlore.dev>
-In-Reply-To: <141470@nixpkgs.nixlore.dev>
-References: <141470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swift-format: init at 0.50400.0
+Date: Sun, 07 May 2023 00:01:50 +0000
+Message-ID: <141422.c1537247909@nixpkgs.nixlore.dev>
+In-Reply-To: <141422@nixpkgs.nixlore.dev>
+References: <141422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141470
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141422#issuecomment-1537247909
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This should also be superseded by https://github.com/NixOS/nixpkgs/pull/230372
+
+cc @wegank
