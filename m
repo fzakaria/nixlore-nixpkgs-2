@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] psitransfer: 2.0.1 -> 2.1.2
-Date: Sun, 07 May 2023 04:42:33 +0000
-Message-ID: <230392.r1415844035@nixpkgs.nixlore.dev>
+Date: Sun, 07 May 2023 04:42:38 +0000
+Message-ID: <230392.merged.1683434558@nixpkgs.nixlore.dev>
 In-Reply-To: <230392@nixpkgs.nixlore.dev>
 References: <230392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230392#pullrequestreview-1415844035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230392
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 1c246cb33f142a349be7218c1c86be526b9b1b17.
