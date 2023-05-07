@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _4ti2: 1.6.9 -> 1.6.10
-Date: Sun, 07 May 2023 17:30:02 +0000
-Message-ID: <230552.patch.a43a9a3d18a7@nixpkgs.nixlore.dev>
-In-Reply-To: <230552@nixpkgs.nixlore.dev>
-References: <230552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcxtools: 6.2.9 -> 6.3.0
+Date: Sun, 07 May 2023 17:31:54 +0000
+Message-ID: <230462.merged.1683480714@nixpkgs.nixlore.dev>
+In-Reply-To: <230462@nixpkgs.nixlore.dev>
+References: <230462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230552/commits/a43a9a3d18a702fb2eec9b0579de16b2dad92f37
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230462
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b9216e3e4f02ebbfe4ba15a30713fb2a0885c00c)
----
- pkgs/applications/science/math/4ti2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/math/4ti2/default.nix b/pkgs/applications/science/math/4ti2/default.nix
-index bb6a89385ce0..9424612c7587 100644
---- a/pkgs/applications/science/math/4ti2/default.nix
-+++ b/pkgs/applications/science/math/4ti2/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec{
-   pname = "4ti2";
--  version = "1.6.9";
-+  version = "1.6.10";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "Release_${builtins.replaceStrings ["."] ["_"] version}";
--    hash = "sha256-cywneIM0sHt1iQsNfjyQDoDfdRjxpz4l3rfysi9YN20=";
-+    hash = "sha256-Rz8O1Tf81kzpTGPq7dkZJvv444F1/VqKu7VuRvH59kQ=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 4e243a2e2be0d59a6693d9b44ed97f98fbed9bb5.
