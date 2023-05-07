@@ -1,42 +1,41 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "renatoGarcia" <renatoGarcia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] nixos/all-tests: Enable readOnlyPkgs by default for runTest
-Date: Sun, 07 May 2023 13:49:45 +0000
-Message-ID: <230523.patch.16e3647337b4@nixpkgs.nixlore.dev>
-In-Reply-To: <230523@nixpkgs.nixlore.dev>
-References: <230523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snakemake: 7.14.2 -> 7.25.3
+Date: Sun, 07 May 2023 13:52:06 +0000
+Message-ID: <230524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523/commits/16e3647337b4cacb8f9200d4e2dfbf2f0ba87a98
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230524
+X-GitHub-Login: renatoGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most tests are not affected by this because they use the `handleTest`
-function instead.
----
- nixos/tests/all-tests.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index ccdd572e5ece..ae21f60c03dc 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -46,7 +46,7 @@ let
-   inherit
-     (rec {
-       doRunTest = arg: ((import ../lib/testing-python.nix { inherit system pkgs; }).evalTest {
--        imports = [ arg ];
-+        imports = [ arg readOnlyPkgs ];
-       }).config.result;
-       findTests = tree:
-         if tree?recurseForDerivations && tree.recurseForDerivations
-@@ -94,7 +94,7 @@ in {
- 
-   _3proxy = runTest ./3proxy.nix;
-   aaaaxy = runTest ./aaaaxy.nix;
--  acme = runTest { imports = [ ./acme.nix readOnlyPkgs ]; };
-+  acme = runTest ./acme.nix;
-   adguardhome = runTest ./adguardhome.nix;
-   aesmd = runTestOn ["x86_64-linux"] ./aesmd.nix;
-   agate = runTest ./web-servers/agate.nix;
+Updating to a new release.
+Fix #213024
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230524
+base-commit: 9757bdca3bfc13fd21d9e9d28517793bfc5143a8
