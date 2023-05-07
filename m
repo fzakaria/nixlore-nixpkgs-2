@@ -1,82 +1,94 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python310Packages.django-i18nfield: init at 1.9.4
-Date: Sun, 07 May 2023 08:30:45 +0000
-Message-ID: <230468.patch.3a6716ccb9c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python310Packages.drf-ujson2: init at 1.7.2
+Date: Sun, 07 May 2023 08:30:46 +0000
+Message-ID: <230468.patch.38e83e440407@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/3a6716ccb9c18ca2b8b9abad0775fe9bcc9498b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/38e83e44040757950e69a358ec82c65bedad03c9
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-i18nfield/default.nix              | 43 +++++++++++++++++++
+ .../python-modules/drf-ujson2/default.nix     | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-i18nfield/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/drf-ujson2/default.nix
 
-diff --git a/pkgs/development/python-modules/django-i18nfield/default.nix b/pkgs/development/python-modules/django-i18nfield/default.nix
+diff --git a/pkgs/development/python-modules/drf-ujson2/default.nix b/pkgs/development/python-modules/drf-ujson2/default.nix
 new file mode 100644
-index 000000000000..62d0770a693a
+index 000000000000..58277fca7ed6
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-i18nfield/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/drf-ujson2/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +
-+# tests
++# dependencies
++, django
 +, djangorestframework
-+, html5lib
-+, lxml
++, ujson
++
++# tests
 +, pytest-django
++, pytest-mock
 +, pytestCheckHook
-+, pyyaml
 +}:
 +
-+buildPythonPackage {
-+  pname = "django-i18nfield";
-+  version = "1.9.4";
++buildPythonPackage rec {
++  pname = "drf-ujson2";
++  version = "1.7.2";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "raphaelm";
-+    repo = "django-i18nfield";
-+    rev = "10488eb6c673be50e50387c76085a7c8d84e9157";
-+    hash = "sha256-FF980LTw7RFuG9QgxA96yJsSczCNNMq9WsbacQqIReE=";
++    owner = "Amertz08";
++    repo = "drf_ujson2";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-kbpZN1zOXHvRPcn+Sjbelq74cWgvCUeMXZy1eFSa6rA=";
 +  };
++
++  postPatch = ''
++    sed -i '/--cov/d' setup.cfg
++  '';
++
++  buildInputs = [
++    django
++  ];
++
++  propagatedBuildInputs = [
++    djangorestframework
++    ujson
++  ];
 +
 +  env.DJANGO_SETTINGS_MODULE = "tests.settings";
 +
 +  nativeCheckInputs = [
-+    djangorestframework
-+    html5lib
-+    lxml
 +    pytest-django
++    pytest-mock
 +    pytestCheckHook
-+    pyyaml
 +  ];
 +
 +  meta = with lib; {
-+    description = "Store internationalized strings in Django models";
-+    homepage = "https://github.com/raphaelm/django-i18nfield";
-+    license = licenses.asl20;
++    changelog = "https://github.com/Amertz08/drf_ujson2/releases/tag/v${version}";
++    description = "JSON parser and renderer using ujson for Django Rest Framework";
++    homepage = "https://github.com/Amertz08/drf_ujson2";
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 11dd3ffd0346..c08bfb75af49 100644
+index c08bfb75af49..c6bb28dcb8c2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2671,6 +2671,8 @@ self: super: with self; {
-   django_hijack = callPackage ../development/python-modules/django-hijack { };
-   # This package may need an older version of Django. Override the package set and set e.g. `django = super.django_1_9`. See the Nixpkgs manual for examples on how to override the package set.
+@@ -2949,6 +2949,8 @@ self: super: with self; {
  
-+  django-i18nfield = callPackage ../development/python-modules/django-i18nfield { };
+   drf-spectacular-sidecar = callPackage ../development/python-modules/drf-spectacular-sidecar { };
+ 
++  drf-ujson2 = callPackage ../development/python-modules/drf-ujson2 { };
 +
-   django-import-export = callPackage ../development/python-modules/django-import-export { };
+   drf-writable-nested = callPackage ../development/python-modules/drf-writable-nested { };
  
-   django-ipware = callPackage ../development/python-modules/django-ipware { };
+   drf-yasg = callPackage ../development/python-modules/drf-yasg { };
