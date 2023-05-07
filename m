@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightning: 2.2.1 -> 2.2.2
-Date: Sun, 07 May 2023 13:04:08 +0000
-Message-ID: <230518.patch.d5a991ee7187@nixpkgs.nixlore.dev>
-In-Reply-To: <230518@nixpkgs.nixlore.dev>
-References: <230518@nixpkgs.nixlore.dev>
+Subject: Re: `gnome-control-center` does not launch
+Date: Sun, 07 May 2023 13:09:27 +0000
+Message-ID: <230493.c1537438821@nixpkgs.nixlore.dev>
+In-Reply-To: <230493@nixpkgs.nixlore.dev>
+References: <230493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230518/commits/d5a991ee718727848ed38855017bef54b31dea2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230493#issuecomment-1537438821
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lightning/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Please try to run it with `G_MESSAGES_DEBUG=all`
 
-diff --git a/pkgs/development/libraries/lightning/default.nix b/pkgs/development/libraries/lightning/default.nix
-index f8d7ee2e6521..c7a3b31a9032 100644
---- a/pkgs/development/libraries/lightning/default.nix
-+++ b/pkgs/development/libraries/lightning/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lightning";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   src = fetchurl {
-     url = "mirror://gnu/lightning/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
--    hash = "sha256-mGcWgdVoR3DMsGoH+juPAypFS9tW6vwY5vqwRFnqPKo=";
-+    hash = "sha256-CsqCQt6tF9YhF7z8sHjmqeqFbMgXQoE8noOUvM5zs+I=";
-   };
- 
-   nativeCheckInputs = [ libopcodes ];
+What `XDG_CURRENT_DESKTOP` environment variable do you have? -> https://gitlab.gnome.org/GNOME/gnome-control-center/-/commit/fbf8886b91b597b7bacfa93623d0c6c176ae3e9a
