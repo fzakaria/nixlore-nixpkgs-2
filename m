@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gegl: fix reproducibility issue
-Date: Sun, 07 May 2023 14:34:54 +0000
-Message-ID: <230429.rc1186864377@nixpkgs.nixlore.dev>
-In-Reply-To: <230429.rc1186848204@nixpkgs.nixlore.dev>
-References: <230429@nixpkgs.nixlore.dev> <230429.rc1186848204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.lldb: deduplicate >10
+Date: Sun, 07 May 2023 14:36:47 +0000
+Message-ID: <230387.rc1186864589@nixpkgs.nixlore.dev>
+In-Reply-To: <230387.patch.d53d5a8b38f8@nixpkgs.nixlore.dev>
+References: <230387@nixpkgs.nixlore.dev> <230387.patch.d53d5a8b38f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230429#discussion_r1186864377
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230387#discussion_r1186864589
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gegl/reproducibility_fix.patch b/pkgs/development/libraries/gegl/reproducibility_fix.patch
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
+> @@ -134,11 +134,22 @@ let
 > [...]
-> +   g_object_class_install_property (gobject_class, PROP_TILE_CACHE_SIZE,
-> +                                    g_param_spec_uint64 ("tile-cache-size",
-> +@@ -380,7 +374,7 @@
-> +                                                      "Number of threads",
-> +                                                      "Number of concurrent evaluation threads",
-> +                                                      0, GEGL_MAX_THREADS,
-> +-                                                     _gegl_threads,
-> ++                                                     1,
+> +            substitute '${./lldb/resource-dir.patch}' "$out" --subst-var clangLibDir
+> +          '')) { };
+> +        in
+> +        [
+> +          ./lldb/procfs.patch
+> +          resourceDirPatch
+> +          ./lldb/gnu-install-dirs.patch
+> +        ];
 
-After discussing on `#gtk` channel, it is probably fine: https://matrix.to/#/!aUhETchlgthwWVQzhi:matrix.org/$16834682892339QAddp:libera.chat?via=gnome.org&via=matrix.org&via=libera.chat
+What about `./cpu_subtype_arm64e_replacement.patch`?
