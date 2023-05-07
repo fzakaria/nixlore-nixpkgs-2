@@ -1,15 +1,23 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: 0.28 -> 0.29
-Date: Sun, 07 May 2023 14:24:51 +0000
-Message-ID: <226492.c1537454512@nixpkgs.nixlore.dev>
-In-Reply-To: <226492@nixpkgs.nixlore.dev>
-References: <226492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: applied rfc42 and added some additional options
+Date: Sun, 07 May 2023 15:00:23 +0000
+Message-ID: <226088.rc1186868207@nixpkgs.nixlore.dev>
+In-Reply-To: <226088.rc1186723670@nixpkgs.nixlore.dev>
+References: <226088@nixpkgs.nixlore.dev> <226088.rc1186723670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226492#issuecomment-1537454512
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226088#discussion_r1186868207
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-verilog was updated in Nixpkgs, so I just rebased onto the latest master and now the tests pass.
+> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+> @@ -530,6 +520,10 @@ in {
+>        This option was removed because Syncthing now has the inotify functionality included under the name "fswatcher".
+>        It can be enabled on a per-folder basis through the web interface.
+>      '')
+> +    (mkRenamedOptionModule [ "services" "syncthing" "extraOptions" ] [ "services" "syncthing" "settings" ])
+> +    (mkRenamedOptionModule [ "services" "syncthing" "folders" ] [ "services" "syncthing" "settings" "folders" ])
+
+Because the folder's path is supposed to be in between the `"folders"` and the `rescanIntervalS`... I'm not sure how to do that, as the path can be anything of course.
