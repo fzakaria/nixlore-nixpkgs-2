@@ -1,30 +1,19 @@
-From: "MaxHearnden" <maxoscarhearnden@gmail.com>
+From: "cloudlena" <cloudlena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kcgi: add changelog
-Date: Sun, 07 May 2023 21:09:48 +0000
-Message-ID: <230577.patch.4cbf1499d992@nixpkgs.nixlore.dev>
-In-Reply-To: <230577@nixpkgs.nixlore.dev>
-References: <230577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add Hyprland to GnuPG configuration for default Pinentry flavor
+Date: Sun, 07 May 2023 21:37:10 +0000
+Message-ID: <230578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230577/commits/4cbf1499d99251562b7b1adf34a2197a2d4c4bef
-X-GitHub-Login: MaxHearnden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230578
+X-GitHub-Login: cloudlena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/kcgi/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/development/web/kcgi/default.nix b/pkgs/development/web/kcgi/default.nix
-index 9f864b30aa28..7864ef60d716 100644
---- a/pkgs/development/web/kcgi/default.nix
-+++ b/pkgs/development/web/kcgi/default.nix
-@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://kristaps.bsd.lv/kcgi";
-     description = "Minimal CGI and FastCGI library for C/C++";
-     license = licenses.isc;
-+    changelog = "https://kristaps.bsd.lv/kcgi/archive.html";
-     platforms = platforms.all;
-     maintainers = [ maintainers.leenaars ];
-     mainProgram = "kfcgi";
+This adds [Hyprland](https://hyprland.org/) as a potential condition for enabling `gnome3` as the GnuPG Pinentry flavor by default. Without this, users of Hyprland will be defaulted to the `ncurses` flavor, which will not work outside the terminal.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230578
+base-commit: 3207005942b872f6e7fc34caa9c20c98b511feb1
