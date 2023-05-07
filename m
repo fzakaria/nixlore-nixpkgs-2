@@ -1,15 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/45] Merge pull request #228683 from LeSuisse/22.11-sqlparse-CVE-2023-30608
-Date: Sun, 07 May 2023 05:48:24 +0000
-Message-ID: <230451.patch.bb24d9845d72@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/45] go_1_19: 1.19.8 -> 1.19.9
+Date: Sun, 07 May 2023 05:48:25 +0000
+Message-ID: <230451.patch.87e0e3c74744@nixpkgs.nixlore.dev>
 In-Reply-To: <230451@nixpkgs.nixlore.dev>
 References: <230451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230451/commits/bb24d9845d72d9e9328ef64f0e67399bb6865c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230451/commits/87e0e3c74744fc2639c11fbf6f354974e45d1c7c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bb24d9845d72d9e9328ef64f0e67399bb6865c90 is a merge and has no patch of its own.]
+Changelog: https://go.dev/doc/devel/release#go1.19
+(cherry picked from commit e54dd6b30a89bb7a92566509eac76c9e9be99721)
+---
+ pkgs/development/compilers/go/1.19.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
+index 4f9d211f5a35..98b8baa9b9d0 100644
+--- a/pkgs/development/compilers/go/1.19.nix
++++ b/pkgs/development/compilers/go/1.19.nix
+@@ -45,11 +45,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.19.8";
++  version = "1.19.9";
+ 
+   src = fetchurl {
+     url = "https://go.dev/dl/go${version}.src.tar.gz";
+-    hash = "sha256-HXpnkp3Mr+r4op5VmFvCt4ngSZyxoXEAA58ITjI42i8=";
++    hash = "sha256-ExGQpGl6cMWx0jLfXT9Vo/nsDnjkBRYZb/s/Ca5qV0Q=";
+   };
+ 
+   strictDeps = true;
