@@ -1,54 +1,36 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] lib.types.pkgs: init
-Date: Sun, 07 May 2023 13:49:35 +0000
-Message-ID: <230523.patch.16d594a0e201@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] nixos/nixpkgs: Use types.pkgs
+Date: Sun, 07 May 2023 13:49:36 +0000
+Message-ID: <230523.patch.6e594fedb353@nixpkgs.nixlore.dev>
 In-Reply-To: <230523@nixpkgs.nixlore.dev>
 References: <230523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523/commits/16d594a0e2017bfa8b24051f4697d8debc240bfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523/commits/6e594fedb353d8c75e0ee0527e2d821d30568c82
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A nominal type.
 ---
- lib/types.nix                                        | 8 ++++++++
- nixos/doc/manual/development/option-types.section.md | 4 ++++
- 2 files changed, 12 insertions(+)
+ nixos/modules/misc/nixpkgs.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index e0da18a2febb..373d0ce7876f 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -476,6 +476,14 @@ rec {
-       check = x: isDerivation x && hasAttr "shellPath" x;
-     };
+diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+index 7f44c3f6f3f0..55ec08acf445 100644
+--- a/nixos/modules/misc/nixpkgs.nix
++++ b/nixos/modules/misc/nixpkgs.nix
+@@ -49,10 +49,10 @@ let
+     merge = lib.mergeOneOption;
+   };
  
-+    pkgs = addCheck
-+      (unique { message = "A Nixpkgs pkgs set can not be merged with another pkgs set."; } attrs // {
-+        name = "pkgs";
-+        descriptionClass = "noun";
-+        description = "Nixpkgs package set";
-+      })
-+      (x: (x._type or null) == "pkgs");
-+
-     path = mkOptionType {
-       name = "path";
-       descriptionClass = "noun";
-diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
-index 9e2ecb8e3562..9e156ebff9d3 100644
---- a/nixos/doc/manual/development/option-types.section.md
-+++ b/nixos/doc/manual/development/option-types.section.md
-@@ -99,6 +99,10 @@ merging is handled.
-     problems.
-     :::
+-  pkgsType = mkOptionType {
+-    name = "nixpkgs";
++  pkgsType = types.pkgs // {
++    # This type is only used by itself, so let's elaborate the description a bit
++    # for the purpose of documentation.
+     description = "An evaluation of Nixpkgs; the top level attribute set of packages";
+-    check = builtins.isAttrs;
+   };
  
-+`types.pkgs`
-+
-+:   A type for the top level Nixpkgs package set.
-+
- ### Numeric types {#sec-option-types-numeric}
- 
- `types.int`
+   # Whether `pkgs` was constructed by this module - not if nixpkgs.pkgs or
