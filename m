@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] way-displays: 1.7.1 -> 1.8.1
-Date: Sun, 07 May 2023 06:26:34 +0000
-Message-ID: <230454.patch.d960eac81589@nixpkgs.nixlore.dev>
-In-Reply-To: <230454@nixpkgs.nixlore.dev>
-References: <230454@nixpkgs.nixlore.dev>
+Subject: Re: update-python-libraries should use PyPI for determining latest versions
+Date: Sun, 07 May 2023 06:34:09 +0000
+Message-ID: <230424.c1537332217@nixpkgs.nixlore.dev>
+In-Reply-To: <230424@nixpkgs.nixlore.dev>
+References: <230424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230454/commits/d960eac81589b3a1b4d147ec4e764dab9b1667d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230424#issuecomment-1537332217
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/way-displays/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't think we should stop actually fetching from GitHub. For GitHub-fetched libraries, I think we should get the list of tags from GitHub instead of the list of releases, get the latest version from PyPI (because there might be tags that don't correspond to releases), find the tag that, after stripping prefixes, matches the version we got from PyPI, and fetch that tag from GitHub per usual.
 
-diff --git a/pkgs/tools/wayland/way-displays/default.nix b/pkgs/tools/wayland/way-displays/default.nix
-index 60f2b3e83746..d17cf825ea67 100644
---- a/pkgs/tools/wayland/way-displays/default.nix
-+++ b/pkgs/tools/wayland/way-displays/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "way-displays";
--  version = "1.7.1";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "alex-courtis";
-     repo = "way-displays";
-     rev = "${version}";
--    sha256 = "sha256-o8fju0EQy2KS5yxe9DP3A8ewYgA2GzJtMY41BGJUZis=";
-+    sha256 = "sha256-rR181sxaddtn3yFtF1exSGPBU0Yp3VBRyucfuxyXI+Q=";
-   };
- 
-   strictDeps = true;
+I guess we could use Repology for this instead of PyPI? But it'd be one more layer of indirection and potential delay, and I don't really see what it gets us.
