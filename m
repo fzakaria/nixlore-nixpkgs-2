@@ -1,15 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] passphrase2pgp: 1.2.1 -> 1.3.0, add check
-Date: Sun, 07 May 2023 15:08:36 +0000
-Message-ID: <223114.c1537463780@nixpkgs.nixlore.dev>
-In-Reply-To: <223114@nixpkgs.nixlore.dev>
-References: <223114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clazy: init at 1.11
+Date: Sun, 07 May 2023 15:12:12 +0000
+Message-ID: <223254.merged.1683472332@nixpkgs.nixlore.dev>
+In-Reply-To: <223254@nixpkgs.nixlore.dev>
+References: <223254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223114#issuecomment-1537463780
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223254
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Can you please merge this?
+Merged into master as 3a5de06a7de0ea8140aedd0bb66a1583f77eb5ad.
