@@ -1,41 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.enaml: 0.16.0 -> 0.16.1
-Date: Sun, 07 May 2023 10:45:00 +0000
-Message-ID: <230492.patch.b4a1ef35196b@nixpkgs.nixlore.dev>
-In-Reply-To: <230492@nixpkgs.nixlore.dev>
-References: <230492@nixpkgs.nixlore.dev>
+Subject: `gnome-control-center` does not launch
+Date: Sun, 07 May 2023 10:46:04 +0000
+Message-ID: <230493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230492/commits/b4a1ef35196ba8011435a6e6e3a8b81d2c9a26d7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230493
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nucleic/enaml/releases/tag/0.16.1
----
- pkgs/development/python-modules/enaml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/development/python-modules/enaml/default.nix b/pkgs/development/python-modules/enaml/default.nix
-index 6d6d596e80b4..e46361adb1e0 100644
---- a/pkgs/development/python-modules/enaml/default.nix
-+++ b/pkgs/development/python-modules/enaml/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "enaml";
--  version = "0.16.0";
-+  version = "0.16.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "nucleic";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-0W5FWGS4vu5+O6/C4El60QDsRNj+P4xGQ62NdkfJd5I=";
-+    hash = "sha256-bXbexHd/SJjfAAREhQ8V4PekI9mle3GcUPjMn0zDAyw=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix shell nixpkgs#gnome.gnome-control-center`
+2. `gnome-control-center`
+3. The program doesn't launch and has exit code 1.
+
+### Expected behavior
+The control center launches.
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/36706276/236672762-10e6a27f-8f7e-49fe-9807-c44b9e85c499.png)
+
+### Additional context
+I believe I have the necessary options enabled to facilitate the launch of this program
+```nix
+    # needed for GNOME services outside of GNOME Desktop
+    dbus.packages = [pkgs.gcr];
+    udev.packages = with pkgs; [gnome.gnome-settings-daemon];
+```
+### Notify maintainers
+@jtojnar
+
+### Metadata
+```console
+[mihai@io:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.12-xanmod1, NixOS, 23.05 (Stoat), 23.05.20230505.3e31380`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/nix/store/0i243yr22p3wsg2d229bicj0c98x29hr-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/230493
