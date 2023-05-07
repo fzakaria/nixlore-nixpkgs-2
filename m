@@ -1,40 +1,97 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [wip] create maintainers/categories-set.nix
-Date: Sun, 07 May 2023 03:40:10 +0000
-Message-ID: <230439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] [wip] create maintainers/categories-set.nix with a skeleton
+Date: Sun, 07 May 2023 03:40:11 +0000
+Message-ID: <230439.patch.6a5ec7d405e0@nixpkgs.nixlore.dev>
+In-Reply-To: <230439@nixpkgs.nixlore.dev>
+References: <230439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230439/commits/6a5ec7d405e00a17b1ef4669f84e4a8132175725
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 As a proof-of-concept for https://github.com/NixOS/rfcs/pull/146
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230439
-base-commit: 67565cf9735f4fadf2fb70e419f4239ffc470971
+ lib/default.nix                |  1 +
+ maintainers/categories-set.nix | 58 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 maintainers/categories-set.nix
+
+diff --git a/lib/default.nix b/lib/default.nix
+index 136f4a4a4637..605ec7755952 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -25,6 +25,7 @@ let
+     customisation = callLibs ./customisation.nix;
+     derivations = callLibs ./derivations.nix;
+     maintainers = import ../maintainers/maintainer-list.nix;
++    categories =  import ../maintainers/categories-set.nix;
+     teams = callLibs ../maintainers/team-list.nix;
+     meta = callLibs ./meta.nix;
+     versions = callLibs ./versions.nix;
+diff --git a/maintainers/categories-set.nix b/maintainers/categories-set.nix
+new file mode 100644
+index 000000000000..b21edc36fa39
+--- /dev/null
++++ b/maintainers/categories-set.nix
+@@ -0,0 +1,58 @@
++/* List of categories
++    ```nix
++    handle = {
++      # Required
++      name = "Category Name";
++      description = ''
++        Description of category
++      '';
++      relatedCategories = [ related01 related02 . . . ];
++    };
++    ```
++
++    where
++
++    - `handle` is the handle you are going to use in nixpkgs expressions;
++       usually the same as the name but in camelCase
++    - `name` is the category name
++    - `description` is a description of the category
++    - `relatedCategories` is a (possibly empty) list of related categories (like
++      the `handle` above)
++
++    More fields may be added in the future.
++
++    When editing this file:
++     * do not modify any of
++         - mainCategories
++         - additionalCategories
++         - reservedCategories
++       except by reasons of force majeure (e.g. an update on the Freedesktop.org
++       Desktop Menu Specification);
++     * keep the lists alphabetically sorted;
++     * test the validity of the format with:
++         nix-build lib/tests/categories.nix
++*/
++{ lib }:
++
++let
++  mainCategories = {
++  };
++
++  additionalCategories = {
++  };
++
++  reservedCategories = {
++  };
++
++  # "Custom" list of categories for the use of Nixpkgs
++  nixpkgsAdditionalCategories = {
++  };
++
++  allCategories = lib.foldl lib.recursiveUpdate {} [
++    mainCategories
++    additionalCategories
++    reservedCategories
++    nixpkgsAdditionalCategories
++  ];
++in
++allCategories
