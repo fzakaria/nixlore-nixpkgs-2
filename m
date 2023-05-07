@@ -1,33 +1,15 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] [wip] doc/stdenv/meta.chapter.md: document meta.categories
-Date: Sun, 07 May 2023 03:40:18 +0000
-Message-ID: <230439.patch.b45a1d39355e@nixpkgs.nixlore.dev>
-In-Reply-To: <230439@nixpkgs.nixlore.dev>
-References: <230439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: update 2023-05-07
+Date: Sun, 07 May 2023 03:58:59 +0000
+Message-ID: <230434.merged.1683431939@nixpkgs.nixlore.dev>
+In-Reply-To: <230434@nixpkgs.nixlore.dev>
+References: <230434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230439/commits/b45a1d39355eead61a697d6b3fd72fc003efda4b
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230434
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/meta.chapter.md | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index f6da0bb84be0..4e99a42d4b02 100644
---- a/doc/stdenv/meta.chapter.md
-+++ b/doc/stdenv/meta.chapter.md
-@@ -244,6 +244,10 @@ Unfree package that cannot be redistributed. You can build it yourself, but you
- 
- This package supplies unfree, redistributable firmware. This is a separate value from `unfree-redistributable` because not everybody cares whether firmware is free.
- 
-+## Categories {#sec-meta-categories}
-+
-+The `meta.categories` attribute of the package should contain a value from `lib.categories` set defined in [`nixpkgs/lib/categories-set.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/categories-set.nix).
-+
- ## Source provenance {#sec-meta-sourceProvenance}
- 
- The value of a package's `meta.sourceProvenance` attribute specifies the provenance of the package's derivation outputs.
+Merged into master as 3fe147ea09dc4ea28d31d0dac76a3c609dd1b246.
