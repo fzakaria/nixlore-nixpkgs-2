@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] router: 1.15.1 -> 1.18.0
-Date: Sun, 07 May 2023 06:00:22 +0000
-Message-ID: <229911.c1537300299@nixpkgs.nixlore.dev>
-In-Reply-To: <229911@nixpkgs.nixlore.dev>
-References: <229911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koreader: 2022.08 -> 2023.04
+Date: Sun, 07 May 2023 06:08:04 +0000
+Message-ID: <229766.r1415849647@nixpkgs.nixlore.dev>
+In-Reply-To: <229766@nixpkgs.nixlore.dev>
+References: <229766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229911#issuecomment-1537300299
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229766#pullrequestreview-1415849647
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2177
+`nix build "github:rrix/nixpkgs/59a6d6a#koreader"` builds on my headless Linux machine. But I haven't ran it in a machine with GUI. I reckon it is in good shape.
+
+Reviewed-by: contrun <contrun@users.noreply.github.com>
