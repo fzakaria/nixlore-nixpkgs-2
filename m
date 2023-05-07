@@ -1,62 +1,54 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Fast nixos test eval
-Date: Sun, 07 May 2023 13:49:34 +0000
-Message-ID: <230523@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] lib.types.pkgs: init
+Date: Sun, 07 May 2023 13:49:35 +0000
+Message-ID: <230523.patch.16d594a0e201@nixpkgs.nixlore.dev>
+In-Reply-To: <230523@nixpkgs.nixlore.dev>
+References: <230523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523/commits/16d594a0e2017bfa8b24051f4697d8debc240bfb
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Speed up `nixosTests` evaluation by reusing nixpkgs.
-
- - Add a module that makes `nixpkgs.*` options read-only (except `nixpkgs.pkgs` which is set-once)
- - Add a module for nixpkgs sharing in `all-tests.nix`. Use the preceding module to make sure we don't test the wrong thing.
- - Some minor improvements; see commit list.
-
-As for the performance improvement in acme: about **90 seconds** down to **40 seconds**
-
-Heap stats
-
-Vanilla: **5.2G** final heap, **9.5G** total allocations
-```
-  "gc": {
-    "heapSize": 5235208192,
-    "totalBytes": 9486783456
-  }
-```
-Read only **2.3G** final heap, **5.3G** total allocations
-```
-  "gc": {
-    "heapSize": 2299195392,
-    "totalBytes": 5271224720
-  }
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A nominal type.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230523
-base-commit: 4159685adfca8a710cf7826a314cc564ccd327b9
+ lib/types.nix                                        | 8 ++++++++
+ nixos/doc/manual/development/option-types.section.md | 4 ++++
+ 2 files changed, 12 insertions(+)
+
+diff --git a/lib/types.nix b/lib/types.nix
+index e0da18a2febb..373d0ce7876f 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -476,6 +476,14 @@ rec {
+       check = x: isDerivation x && hasAttr "shellPath" x;
+     };
+ 
++    pkgs = addCheck
++      (unique { message = "A Nixpkgs pkgs set can not be merged with another pkgs set."; } attrs // {
++        name = "pkgs";
++        descriptionClass = "noun";
++        description = "Nixpkgs package set";
++      })
++      (x: (x._type or null) == "pkgs");
++
+     path = mkOptionType {
+       name = "path";
+       descriptionClass = "noun";
+diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+index 9e2ecb8e3562..9e156ebff9d3 100644
+--- a/nixos/doc/manual/development/option-types.section.md
++++ b/nixos/doc/manual/development/option-types.section.md
+@@ -99,6 +99,10 @@ merging is handled.
+     problems.
+     :::
+ 
++`types.pkgs`
++
++:   A type for the top level Nixpkgs package set.
++
+ ### Numeric types {#sec-option-types-numeric}
+ 
+ `types.int`
