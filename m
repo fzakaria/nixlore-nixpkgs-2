@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] profile-cleaner: 2.44 -> 2.45
-Date: Sun, 07 May 2023 12:51:43 +0000
-Message-ID: <230516.patch.2b4fb262ad7f@nixpkgs.nixlore.dev>
-In-Reply-To: <230516@nixpkgs.nixlore.dev>
-References: <230516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gegl: fix reproducibility issue
+Date: Sun, 07 May 2023 12:51:47 +0000
+Message-ID: <230429.rc1186848204@nixpkgs.nixlore.dev>
+In-Reply-To: <230429.patch.9b726e9ceedd@nixpkgs.nixlore.dev>
+References: <230429@nixpkgs.nixlore.dev> <230429.patch.9b726e9ceedd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230516/commits/2b4fb262ad7f8df1f010a5f7cd2ae13be5feceee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230429#discussion_r1186848204
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/profile-cleaner/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/gegl/reproducibility_fix.patch b/pkgs/development/libraries/gegl/reproducibility_fix.patch
+> @@ -0,0 +1,26 @@
+> [...]
+> +   g_object_class_install_property (gobject_class, PROP_TILE_CACHE_SIZE,
+> +                                    g_param_spec_uint64 ("tile-cache-size",
+> +@@ -380,7 +374,7 @@
+> +                                                      "Number of threads",
+> +                                                      "Number of concurrent evaluation threads",
+> +                                                      0, GEGL_MAX_THREADS,
+> +-                                                     _gegl_threads,
+> ++                                                     1,
 
-diff --git a/pkgs/tools/misc/profile-cleaner/default.nix b/pkgs/tools/misc/profile-cleaner/default.nix
-index 6680fbde2ad0..a33199efa7da 100644
---- a/pkgs/tools/misc/profile-cleaner/default.nix
-+++ b/pkgs/tools/misc/profile-cleaner/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, makeWrapper, parallel, sqlite, bc, file }:
- 
- stdenv.mkDerivation rec {
--  version = "2.44";
-+  version = "2.45";
-   pname = "profile-cleaner";
- 
-   src = fetchFromGitHub {
-     owner = "graysky2";
-     repo = "profile-cleaner";
-     rev = "v${version}";
--    sha256 = "sha256-OkrZb8skglczJEjwJSZINELeStdsILQO4GfZ1uLSnQY=";
-+    sha256 = "sha256-10e1S+li7SXKJX2lETSdx84GavWqQYQqyLoBIVToTBI=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+I think this might still affect the runtime default in some cases, e.g. in runtime bindings like PyGObject. I would really suggest only changing the value when GIR file is being generated.
