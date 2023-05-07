@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: 3.2.2 -> 3.3.1
-Date: Sun, 07 May 2023 18:55:22 +0000
-Message-ID: <230511.merged.1683485722@nixpkgs.nixlore.dev>
-In-Reply-To: <230511@nixpkgs.nixlore.dev>
-References: <230511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gegl: fix reproducibility issue
+Date: Sun, 07 May 2023 19:02:26 +0000
+Message-ID: <230429.rc1186899592@nixpkgs.nixlore.dev>
+In-Reply-To: <230429.rc1186848204@nixpkgs.nixlore.dev>
+References: <230429@nixpkgs.nixlore.dev> <230429.rc1186848204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230511
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230429#discussion_r1186899592
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 494f8e2a53ce7d6b413070d7a1e1ef5f92114cb3.
+> diff --git a/pkgs/development/libraries/gegl/reproducibility_fix.patch b/pkgs/development/libraries/gegl/reproducibility_fix.patch
+> @@ -0,0 +1,26 @@
+> [...]
+> +   g_object_class_install_property (gobject_class, PROP_TILE_CACHE_SIZE,
+> +                                    g_param_spec_uint64 ("tile-cache-size",
+> +@@ -380,7 +374,7 @@
+> +                                                      "Number of threads",
+> +                                                      "Number of concurrent evaluation threads",
+> +                                                      0, GEGL_MAX_THREADS,
+> +-                                                     _gegl_threads,
+> ++                                                     1,
+
+by "it" do you mean the current state?
