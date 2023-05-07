@@ -1,39 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texmaker: 5.1.3 -> 5.1.4
-Date: Sun, 07 May 2023 14:00:11 +0000
-Message-ID: <230527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texmaker: 5.1.3 -> 5.1.4
+Date: Sun, 07 May 2023 14:00:12 +0000
+Message-ID: <230527.patch.fcf5b127a9af@nixpkgs.nixlore.dev>
+In-Reply-To: <230527@nixpkgs.nixlore.dev>
+References: <230527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230527/commits/fcf5b127a9af2a7fbf19fd527c94c61f3e0affbb
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Changelog: https://www.xm1math.net/texmaker/log.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230527
-base-commit: 9757bdca3bfc13fd21d9e9d28517793bfc5143a8
+ pkgs/applications/editors/texmaker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/texmaker/default.nix b/pkgs/applications/editors/texmaker/default.nix
+index 01c2e8e74ae1..3cec9808ed4d 100644
+--- a/pkgs/applications/editors/texmaker/default.nix
++++ b/pkgs/applications/editors/texmaker/default.nix
+@@ -2,11 +2,11 @@
+ 
+ mkDerivation rec {
+   pname = "texmaker";
+-  version = "5.1.3";
++  version = "5.1.4";
+ 
+   src = fetchurl {
+     url = "http://www.xm1math.net/texmaker/${pname}-${version}.tar.bz2";
+-    sha256 = "0qczc2r01vhap11xmqizwbq21ggn4yjrxim8iqjxaq9w1rg2x9dz";
++    sha256 = "sha256-MgUE1itxtZHAa30LEgKsdQoxEv4soyjjBYAFXrMI/qY=";
+   };
+ 
+   buildInputs = [ qtbase qtscript poppler zlib qtwebengine ];
