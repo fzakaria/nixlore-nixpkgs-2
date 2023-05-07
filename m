@@ -1,17 +1,27 @@
-From: "repomansez" <repomansez@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PANGO - Some fonts don't work on nixos 22.11
-Date: Sun, 07 May 2023 16:59:49 +0000
-Message-ID: <229585.c1537493210@nixpkgs.nixlore.dev>
-In-Reply-To: <229585@nixpkgs.nixlore.dev>
-References: <229585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: backport patch for musl 1.2.4
+Date: Sun, 07 May 2023 18:23:50 +0000
+Message-ID: <229673.r1415946320@nixpkgs.nixlore.dev>
+In-Reply-To: <229673@nixpkgs.nixlore.dev>
+References: <229673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229585#issuecomment-1537493210
-X-GitHub-Login: repomansez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229673#pullrequestreview-1415946320
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I now tried mononoki as the default font for a while on some 22.11 without issues. I had to run `fc-cache -fr` to get it to appear among font choices (in `xfce4-appearance-settings`).
+Approved.
 
-I did run fc-cache many times, and both fonts were showing up just fine on fc-list.
+Built on
+- [x] `x86_64-linux`
+- [x] `powerpc64le-linux`
+- [x] `mips64el-linux-gnuabi64`
+- [ ] ~`mips64el-linux-gnuabin32`~ (needs `boost`)
+- [x] `aarch64-linux`
+
+Rolled eyes at
+- [x] crimes concealed by the C preprocessor
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
