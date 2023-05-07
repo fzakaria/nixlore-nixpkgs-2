@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] verilog: 11.0 -> 12.0
-Date: Sat, 06 May 2023 20:47:31 +0000
-Message-ID: <229364.merged.1683406051@nixpkgs.nixlore.dev>
-In-Reply-To: <229364@nixpkgs.nixlore.dev>
-References: <229364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] discord: add option to install Vencord
+Date: Sun, 07 May 2023 01:02:00 +0000
+Message-ID: <229173.c1537258015@nixpkgs.nixlore.dev>
+In-Reply-To: <229173@nixpkgs.nixlore.dev>
+References: <229173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229364
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229173#issuecomment-1537258015
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f4308a4324b72a6132a3a6f4aaae2072faa4e01.
+Has this been tested in combination with OpenASAR?
