@@ -1,21 +1,29 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] kbld: init at 0.37.0
-Date: Sun, 07 May 2023 17:22:12 +0000
-Message-ID: <230187.rc1186887350@nixpkgs.nixlore.dev>
-In-Reply-To: <230187.r1415940094@nixpkgs.nixlore.dev>
-References: <230187@nixpkgs.nixlore.dev> <230187.r1415940094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/harmonia: init service
+Date: Sun, 07 May 2023 17:22:14 +0000
+Message-ID: <230550.rc1186887352@nixpkgs.nixlore.dev>
+In-Reply-To: <230550.patch.76ffeaf06cf5@nixpkgs.nixlore.dev>
+References: <230550@nixpkgs.nixlore.dev> <230550.patch.76ffeaf06cf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187#discussion_r1186887350
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230550#discussion_r1186887352
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kbld/default.nix b/pkgs/development/tools/kbld/default.nix
-> @@ -0,0 +1,34 @@
-> +{ lib, buildGoModule, fetchFromGitHub, installShellFiles, testers, kbld }:
+> diff --git a/nixos/modules/services/networking/harmonia.nix b/nixos/modules/services/networking/harmonia.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +        default = null;
+> +        description = lib.mdDoc "Path to the signing key to use for signing the cache";
+> +      };
+> +
+> +      settings = lib.mkOption {
+> +        type = lib.types.submodule {
+> +          freeformType = format.type;
+> +        };
 
 ```suggestion
-{ lib, buildGoModule, fetchFromGitHub, testers, kbld }:
+        inherit (format) type;
 ```
