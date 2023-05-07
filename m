@@ -1,15 +1,15 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.26 -> 0.0.27
-Date: Sun, 07 May 2023 04:27:13 +0000
-Message-ID: <230427.merged.1683433633@nixpkgs.nixlore.dev>
-In-Reply-To: <230427@nixpkgs.nixlore.dev>
-References: <230427@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_Discord_Linux_Stable_0.0.26_=E2=86=92_0.0.2?= =?utf-8?q?7?=
+Date: Sun, 07 May 2023 04:27:15 +0000
+Message-ID: <230363.closed.1683433635@nixpkgs.nixlore.dev>
+In-Reply-To: <230363@nixpkgs.nixlore.dev>
+References: <230363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230363
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 810f05d91f58dcccc310c425626a79ace8ee5c86.
+Closed.
