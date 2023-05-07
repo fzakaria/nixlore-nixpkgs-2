@@ -1,43 +1,54 @@
-From: "booniepepper" <booniepepper@users.noreply.github.com>
+From: =?utf-8?q?=EF=BD=88=EF=BD=89=EF=BD=8C=EF=BD=8A=EF=BD=95=EF=BD=93=EF=BD=94?= =?utf-8?q?=EF=BD=89?= <hiljusti@so.dang.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] findup: 1.0 -> 1.1
-Date: Sun, 07 May 2023 22:25:51 +0000
-Message-ID: <230584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] findup: 1.0 -> 1.1
+Date: Sun, 07 May 2023 22:25:52 +0000
+Message-ID: <230584.patch.42fa5c370397@nixpkgs.nixlore.dev>
+In-Reply-To: <230584@nixpkgs.nixlore.dev>
+References: <230584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230584/commits/42fa5c37039717af4fa0e2536d9b535476d3d2e7
 X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Minor changes; now builds with Zig 0.10.x
-
-* https://github.com/hiljusti/findup/releases/tag/v1.1
-* https://github.com/hiljusti/findup/compare/v1.0...v1.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230584
-base-commit: 884ffbd847e015e0d6cb2767ba72f7e7320bf8ef
+ pkgs/tools/misc/findup/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix    | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/findup/default.nix b/pkgs/tools/misc/findup/default.nix
+index 0b7d687922f4..44a9d505ce88 100644
+--- a/pkgs/tools/misc/findup/default.nix
++++ b/pkgs/tools/misc/findup/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "findup";
+-  version = "1.0";
++  version = "1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "hiljusti";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-erlKIiYYlWnhoeD3FnKdxnHjfGmmJVXk44DUja5Unig=";
++    sha256 = "sha256-fafMBC/ibCHgC3JwCNEh74Qw/yZ+KQF//z1e+OpeGus=";
+   };
+ 
+   nativeBuildInputs = [ zig ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f8b6ffab9979..7c5256eae7ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7473,9 +7473,7 @@ with pkgs;
+ 
+   findutils = callPackage ../tools/misc/findutils { };
+ 
+-  findup = callPackage ../tools/misc/findup {
+-    zig = buildPackages.zig_0_9;
+-  };
++  findup = callPackage ../tools/misc/findup { };
+ 
+   fingerprintx = callPackage ../tools/security/fingerprintx { };
+ 
