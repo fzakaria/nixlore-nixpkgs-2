@@ -1,47 +1,42 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] ocamlPackages.ocp-indent: use Dune 3
-Date: Sun, 07 May 2023 08:31:00 +0000
-Message-ID: <230468.patch.757ec67f0282@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] flyctl: 0.0.558 -> 0.0.559
+Date: Sun, 07 May 2023 08:31:01 +0000
+Message-ID: <230468.patch.7c108d80e430@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/757ec67f0282bde982a50acc29989ea5366fc7aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/7c108d80e430c4e3a7baa9c08ff1a269b2b42ea1
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/ocp-indent/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/web/flyctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/ocp-indent/default.nix b/pkgs/development/tools/ocaml/ocp-indent/default.nix
-index aae650fbdc25..649e1bcd3559 100644
---- a/pkgs/development/tools/ocaml/ocp-indent/default.nix
-+++ b/pkgs/development/tools/ocaml/ocp-indent/default.nix
-@@ -1,10 +1,10 @@
--{ lib, fetchFromGitHub, buildDunePackage, cmdliner }:
-+{ lib, fetchFromGitHub, buildDunePackage, cmdliner, findlib }:
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+index c61179e700df..cd4f1238e0f2 100644
+--- a/pkgs/development/web/flyctl/default.nix
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -2,16 +2,16 @@
  
- buildDunePackage rec {
-   version = "1.8.2";
-   pname = "ocp-indent";
- 
--  useDune2 = true;
-+  duneVersion = "3";
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.0.558";
++  version = "0.0.559";
  
    src = fetchFromGitHub {
-     owner = "OCamlPro";
-@@ -13,9 +13,10 @@ buildDunePackage rec {
-     sha256 = "sha256-IyvURw/6R0eKrnahV1fqLV0iIeypykrmxDbliECgbLc=";
+     owner = "superfly";
+     repo = "flyctl";
+     rev = "v${version}";
+-    hash = "sha256-L9DPj3pbWSpCWsLX09usoqmLmYzXL10Jkm1CGC7g3KQ=";
++    hash = "sha256-pvIh5eECKyK+xa9HV6oGF6X10xfJOYfyOufalvmfFv8=";
    };
  
--  minimumOCamlVersion = "4.02";
-+  minimalOCamlVersion = "4.03";
+-  vendorHash = "sha256-63GZztiH5E1c/hJEAo35JKTzkKDss7aEOhrKUBpO3ho=";
++  vendorHash = "sha256-5UXq22ea+m2KJ+XX/MLu/vDk3B4M+og0ws+p9bDuIxk=";
  
-   buildInputs = [ cmdliner ];
-+  propagatedBuildInputs = [ findlib ];
+   subPackages = [ "." ];
  
-   meta = with lib; {
-     homepage = "https://www.typerex.org/ocp-indent.html";
