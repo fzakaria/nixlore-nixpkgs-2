@@ -1,23 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] chia: 1.7.0 -> 1.8.1
-Date: Sat, 06 May 2023 22:39:57 +0000
-Message-ID: <229854.rc1186754429@nixpkgs.nixlore.dev>
-In-Reply-To: <229854.rc1184869569@nixpkgs.nixlore.dev>
-References: <229854@nixpkgs.nixlore.dev> <229854.rc1184869569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprwm: update packages
+Date: Sun, 07 May 2023 00:12:37 +0000
+Message-ID: <229751.c1537249886@nixpkgs.nixlore.dev>
+In-Reply-To: <229751@nixpkgs.nixlore.dev>
+References: <229751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229854#discussion_r1186754429
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229751#issuecomment-1537249886
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-> @@ -10,14 +10,14 @@
->  
->  buildPythonPackage rec {
->    pname = "boto3";
-> -  version = "1.26.79"; # N.B: if you change this, change botocore and awscli to a matching version
-> +  version = "1.26.111";
+Result of `nixpkgs-review pr 229751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-awscli as well, as mentioned.
+  8 packages built:
+
+- hyprland
+- hyprland-protocols
+- hyprland-share-picker
+- hyprland.dev
+- hyprland.man
+- hyprpaper
+- hyprpicker
+- xdg-desktop-portal-hyprland
