@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_Discord_Linux_Stable_0.0.26_=E2=86=92_0.0.2?= =?utf-8?q?7?=
-Date: Sun, 07 May 2023 04:27:15 +0000
-Message-ID: <230363.closed.1683433635@nixpkgs.nixlore.dev>
-In-Reply-To: <230363@nixpkgs.nixlore.dev>
-References: <230363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.139.0 -> 0.140.0
+Date: Sun, 07 May 2023 04:31:49 +0000
+Message-ID: <230440.r1415843429@nixpkgs.nixlore.dev>
+In-Reply-To: <230440@nixpkgs.nixlore.dev>
+References: <230440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230363
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230440#pullrequestreview-1415843429
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
