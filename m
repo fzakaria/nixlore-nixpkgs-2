@@ -1,17 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_20 20.0.0 -> 20.1.0
-Date: Sun, 07 May 2023 01:47:45 +0000
-Message-ID: <229774.r1415835018@nixpkgs.nixlore.dev>
-In-Reply-To: <229774@nixpkgs.nixlore.dev>
-References: <229774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raspberrypi updates
+Date: Sun, 07 May 2023 01:53:36 +0000
+Message-ID: <229947.merged.1683424416@nixpkgs.nixlore.dev>
+In-Reply-To: <229947@nixpkgs.nixlore.dev>
+References: <229947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229774#pullrequestreview-1415835018
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229947
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ivan <ivan@users.noreply.github.com>
+Merged into master as 84549cb05490969177550ecd88fc6641a7bf7aa7.
