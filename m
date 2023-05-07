@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: Add libstdc++ to the wrapper
-Date: Sun, 07 May 2023 08:19:06 +0000
-Message-ID: <230234.r1415864783@nixpkgs.nixlore.dev>
-In-Reply-To: <230234@nixpkgs.nixlore.dev>
-References: <230234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Sun, 07 May 2023 08:22:17 +0000
+Message-ID: <230227.merged.1683447737@nixpkgs.nixlore.dev>
+In-Reply-To: <230227@nixpkgs.nixlore.dev>
+References: <230227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230234#pullrequestreview-1415864783
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230227
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Merged into master as 65ee372b884a23211c54dffea4f43771b362806d.
