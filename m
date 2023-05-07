@@ -1,47 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] inql: fix invalid version specifier
-Date: Sun, 07 May 2023 08:30:32 +0000
-Message-ID: <230468.patch.03bdcc5042f6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_029/100]_ocamlPackages.lambdasoup:_0.7.3_=E2=86=92_1.0.0?=
+Date: Sun, 07 May 2023 08:30:33 +0000
+Message-ID: <230468.patch.6c7265cae4f7@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/03bdcc5042f66fe88b9a2caf5d196a214cd2a9e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/6c7265cae4f78a17ac5202bf7c21fc235ebf426b
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/inql/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../development/ocaml-modules/lambdasoup/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/security/inql/default.nix b/pkgs/tools/security/inql/default.nix
-index 97781e42d5f1..272e28292ac8 100644
---- a/pkgs/tools/security/inql/default.nix
-+++ b/pkgs/tools/security/inql/default.nix
-@@ -11,9 +11,15 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "doyensec";
+diff --git a/pkgs/development/ocaml-modules/lambdasoup/default.nix b/pkgs/development/ocaml-modules/lambdasoup/default.nix
+index d7d0028b2c15..c01faa3eec0a 100644
+--- a/pkgs/development/ocaml-modules/lambdasoup/default.nix
++++ b/pkgs/development/ocaml-modules/lambdasoup/default.nix
+@@ -1,21 +1,21 @@
+-{ lib, fetchFromGitHub, buildDunePackage, ocaml, markup, ounit2 }:
++{ lib, fetchFromGitHub, buildDunePackage, ocaml, camlp-streams, markup, ounit2 }:
+ 
+ buildDunePackage rec {
+   pname = "lambdasoup";
+-  version = "0.7.3";
++  version = "1.0.0";
+ 
+-  minimalOCamlVersion = "4.02";
++  minimalOCamlVersion = "4.03";
+ 
+-  useDune2 = true;
++  duneVersion = "3";
+ 
+   src = fetchFromGitHub {
+     owner = "aantron";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-DFGJHqdrCmOZn8GdY5SZ1PrOhuIsMLoK+2Fry9WkRiY=";
-+    hash = "sha256-DFGJHqdrCmOZn8GdY5SZ1PrOhuIsMLoK+2Fry9WkRiY=";
+     rev = version;
+-    sha256 = "sha256:1wclkn1pl0d150dw0xswb29jc7y1q9mhipff1pnsc1hli3pyvvb7";
++    hash = "sha256-PZkhN5vkkLu8A3gYrh5O+nq9wFtig0Q4qD8zLGUGTRI=";
    };
  
-+  postPatch = ''
-+    # To set the version a full git checkout would be needed
-+    substituteInPlace setup.py \
-+      --replace "version=version()," "version='${version}',"
-+  '';
-+
-   propagatedBuildInputs = with python3.pkgs; [
-     stickytape
-   ];
-@@ -28,6 +34,7 @@ python3.pkgs.buildPythonApplication rec {
-   meta = with lib; {
-     description = "Security testing tool for GraphQL";
-     homepage = "https://github.com/doyensec/inql";
-+    changelog = "https://github.com/doyensec/inql/releases/tag/v${version}";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
-   };
+-  propagatedBuildInputs = [ markup ];
++  propagatedBuildInputs = [ camlp-streams markup ];
+ 
+   doCheck = lib.versionAtLeast ocaml.version "4.04";
+   checkInputs = [ ounit2 ];
