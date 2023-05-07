@@ -1,19 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam: fix missing gsettings-schemas dependency
-Date: Sun, 07 May 2023 02:01:36 +0000
-Message-ID: <230375.r1415835717@nixpkgs.nixlore.dev>
-In-Reply-To: <230375@nixpkgs.nixlore.dev>
-References: <230375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktunnel: 1.5.2 -> 1.5.3
+Date: Sun, 07 May 2023 02:13:12 +0000
+Message-ID: <230420.merged.1683425592@nixpkgs.nixlore.dev>
+In-Reply-To: <230420@nixpkgs.nixlore.dev>
+References: <230420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230375#pullrequestreview-1415835717
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230420
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/unityhub/default.nix#L25 looks like it's at least the second time XDG_DATA_DIRS in buildfhsenv has been noticed. That change was part of https://github.com/NixOS/nixpkgs/pull/204005 though XDG_DATA_DIRS is not directly referenced. I don't think that needs to be updated in this PR.
-
-Reviewed-by: anund <anund@users.noreply.github.com>
+Merged into master as e886f6d0a7319705d1e0c619da2c2c3f7b290f5e.
