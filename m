@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PANGO - Some fonts don't work on nixos 22.11
-Date: Sun, 07 May 2023 13:20:36 +0000
-Message-ID: <229585.c1537441176@nixpkgs.nixlore.dev>
-In-Reply-To: <229585@nixpkgs.nixlore.dev>
-References: <229585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.jinja2: build offline documentation in separate derivation
+Date: Sun, 07 May 2023 15:06:45 +0000
+Message-ID: <229569.rc1186869196@nixpkgs.nixlore.dev>
+In-Reply-To: <229569.rc1186786531@nixpkgs.nixlore.dev>
+References: <229569@nixpkgs.nixlore.dev> <229569.rc1186786531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229585#issuecomment-1537441176
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229569#discussion_r1186869196
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you able to try a build with [this patch](https://github.com/NixOS/nixpkgs/blob/adc7c6f1bbaa73cda26be2323353b63a05b42f61/pkgs/development/libraries/harfbuzz/default.nix#L48) removed?
+> diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
+> @@ -10,60 +11,77 @@
+> [...]
+> +
+> +    pytestFlagsArray = [
+> +      # Avoid failure due to deprecation warning
+> +      # Fixed in https://github.com/python/cpython/pull/28153
+> +      # Remove after cpython 3.9.8
+> +      "-p no:warnings"
+> +    ];
+> +
+
+Updated to use passthru and make patch smaller. Is there functional difference between `passthru` and `//`, or it is just matter of code style?
