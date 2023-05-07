@@ -1,17 +1,40 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: update-python-libraries should use PyPI for determining latest versions
-Date: Sun, 07 May 2023 06:34:09 +0000
-Message-ID: <230424.c1537332217@nixpkgs.nixlore.dev>
-In-Reply-To: <230424@nixpkgs.nixlore.dev>
-References: <230424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release-cross.nix: fix the fix in #188339
+Date: Sun, 07 May 2023 06:34:15 +0000
+Message-ID: <230455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230424#issuecomment-1537332217
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230455
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we should stop actually fetching from GitHub. For GitHub-fetched libraries, I think we should get the list of tags from GitHub instead of the list of releases, get the latest version from PyPI (because there might be tags that don't correspond to releases), find the tag that, after stripping prefixes, matches the version we got from PyPI, and fetch that tag from GitHub per usual.
+###### Description of changes
 
-I guess we could use Repology for this instead of PyPI? But it'd be one more layer of indirection and potential delay, and I don't really see what it gets us.
+The `bootstrapTools.bootstrapTools` attribute, which *unpacks* the bootstrapFiles, lies about its `system`:
+
+https://github.com/NixOS/nixpkgs/blob/78963777a40a63333520c5c8f4567b4059b68c4d/pkgs/stdenv/linux/make-bootstrap-tools.nix#L247
+
+Unfortunately because of this, when building `bootstrapTools.*`, Hydra will try to execute the cross-compiled bootstrapFiles' `busybox` on the wrong architecture, and fail.
+
+I originally submitted a fix for this, by filtering out the `.bootstrapTools` attribute, in https://github.com/NixOS/nixpkgs/pull/188339
+
+Unfortunately my fix filtered at the wrong level of the attrset hierarchy, and neglected to filter the `test` attribute as well. This PR corrects those mistakes
+
+
+This PR should fix 16 of the current Hydra failures: 
+![hydra-fails](https://user-images.githubusercontent.com/54836058/236661870-9b3a1f17-1fc5-4d82-b856-4b9aff718158.png)
+
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230455
+base-commit: eb751d65225ec53de9cf3d88acbf08d275882389
