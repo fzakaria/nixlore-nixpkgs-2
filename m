@@ -1,43 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/45] python310Packages.django_3: 3.2.18 -> 3.2.19
-Date: Sun, 07 May 2023 05:48:28 +0000
-Message-ID: <230451.patch.8980f8886190@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/45] Merge release-22.11 into staging-next-22.11
+Date: Sun, 07 May 2023 05:48:29 +0000
+Message-ID: <230451.patch.9ee8795cba69@nixpkgs.nixlore.dev>
 In-Reply-To: <230451@nixpkgs.nixlore.dev>
 References: <230451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230451/commits/8980f88861908c2a6e6e64b7e674f09ee28502d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230451/commits/9ee8795cba6950bc570484af0c110f906d66a52e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/dev/releases/3.2.19/
-
-Fixes: CVE-2023-31047
-(cherry picked from commit 6538d97fd4bdb2104f397d245614c46fe7d14629)
----
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index de1424bb0ec4..cd07c13358d5 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "3.2.18";
-+  version = "3.2.19";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "Django";
-     inherit version;
--    hash = "sha256-CCCN/okutk//BzynQ7O5UjERBPk55/ba6VT+ctzFM7o=";
-+    hash = "sha256-AxNluuloFNoZwQcGIYxE3/O2VMxN4gqYvS0pub3kafA=";
-   };
- 
-   patches = [
+[nixlore: commit 9ee8795cba6950bc570484af0c110f906d66a52e is a merge and has no patch of its own.]
