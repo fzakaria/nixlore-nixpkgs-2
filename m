@@ -1,97 +1,41 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] [wip] create maintainers/categories-set.nix with a skeleton
-Date: Sun, 07 May 2023 03:40:11 +0000
-Message-ID: <230439.patch.6a5ec7d405e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] [wip] create base category `software`
+Date: Sun, 07 May 2023 03:40:12 +0000
+Message-ID: <230439.patch.cbd5790b590c@nixpkgs.nixlore.dev>
 In-Reply-To: <230439@nixpkgs.nixlore.dev>
 References: <230439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230439/commits/6a5ec7d405e00a17b1ef4669f84e4a8132175725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230439/commits/cbd5790b590cba72863c317f235e968c4aa822f1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a proof-of-concept for https://github.com/NixOS/rfcs/pull/146
 ---
- lib/default.nix                |  1 +
- maintainers/categories-set.nix | 58 ++++++++++++++++++++++++++++++++++
- 2 files changed, 59 insertions(+)
- create mode 100644 maintainers/categories-set.nix
+ maintainers/categories-set.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/lib/default.nix b/lib/default.nix
-index 136f4a4a4637..605ec7755952 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -25,6 +25,7 @@ let
-     customisation = callLibs ./customisation.nix;
-     derivations = callLibs ./derivations.nix;
-     maintainers = import ../maintainers/maintainer-list.nix;
-+    categories =  import ../maintainers/categories-set.nix;
-     teams = callLibs ../maintainers/team-list.nix;
-     meta = callLibs ./meta.nix;
-     versions = callLibs ./versions.nix;
 diff --git a/maintainers/categories-set.nix b/maintainers/categories-set.nix
-new file mode 100644
-index 000000000000..b21edc36fa39
---- /dev/null
+index b21edc36fa39..7ae015f60886 100644
+--- a/maintainers/categories-set.nix
 +++ b/maintainers/categories-set.nix
-@@ -0,0 +1,58 @@
-+/* List of categories
-+    ```nix
-+    handle = {
-+      # Required
-+      name = "Category Name";
+@@ -46,6 +46,18 @@ let
+ 
+   # "Custom" list of categories for the use of Nixpkgs
+   nixpkgsAdditionalCategories = {
++    software = {
++      name = "Software";
 +      description = ''
-+        Description of category
++        Any piece of software, here understood as a set of data, routines and
++        programs associated with the operation of a computer system.
++
++        This category is a catch-all placeholder for situations in which a more
++        specific category is not possible or desired - such as automatically
++        generated packages.
 +      '';
-+      relatedCategories = [ related01 related02 . . . ];
++      relatedCategories = [ /* Always empty*/ ];
 +    };
-+    ```
-+
-+    where
-+
-+    - `handle` is the handle you are going to use in nixpkgs expressions;
-+       usually the same as the name but in camelCase
-+    - `name` is the category name
-+    - `description` is a description of the category
-+    - `relatedCategories` is a (possibly empty) list of related categories (like
-+      the `handle` above)
-+
-+    More fields may be added in the future.
-+
-+    When editing this file:
-+     * do not modify any of
-+         - mainCategories
-+         - additionalCategories
-+         - reservedCategories
-+       except by reasons of force majeure (e.g. an update on the Freedesktop.org
-+       Desktop Menu Specification);
-+     * keep the lists alphabetically sorted;
-+     * test the validity of the format with:
-+         nix-build lib/tests/categories.nix
-+*/
-+{ lib }:
-+
-+let
-+  mainCategories = {
-+  };
-+
-+  additionalCategories = {
-+  };
-+
-+  reservedCategories = {
-+  };
-+
-+  # "Custom" list of categories for the use of Nixpkgs
-+  nixpkgsAdditionalCategories = {
-+  };
-+
-+  allCategories = lib.foldl lib.recursiveUpdate {} [
-+    mainCategories
-+    additionalCategories
-+    reservedCategories
-+    nixpkgsAdditionalCategories
-+  ];
-+in
-+allCategories
+   };
+ 
+   allCategories = lib.foldl lib.recursiveUpdate {} [
