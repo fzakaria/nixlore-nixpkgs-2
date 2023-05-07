@@ -1,15 +1,19 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "JaxonWright" <JaxonWright@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: update-python-libraries should use PyPI for determining latest versions
-Date: Sun, 07 May 2023 00:59:47 +0000
-Message-ID: <230424.c1537257579@nixpkgs.nixlore.dev>
-In-Reply-To: <230424@nixpkgs.nixlore.dev>
-References: <230424@nixpkgs.nixlore.dev>
+Subject: Re: steam beta client can't find gsettings schemas
+Date: Sun, 07 May 2023 01:02:27 +0000
+Message-ID: <230246.c1537258075@nixpkgs.nixlore.dev>
+In-Reply-To: <230246@nixpkgs.nixlore.dev>
+References: <230246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230424#issuecomment-1537257579
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230246#issuecomment-1537258075
+X-GitHub-Login: JaxonWright
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, to be clear, I'm volunteering to do the work; I just wanted feedback on the idea first.
+> Exporting GSETTINGS_SCHEMA_DIR manually did not work for me.
+> 
+> I left beta participation by removing the file: ~/.local/share/Steam/package/beta
+
+For me, this was in the location `~/snap/steam/common/.steam/steam/package/beta`. Removing that file worked.
