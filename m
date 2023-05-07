@@ -1,54 +1,63 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] nixos/all-tests.nix: Set nixpkgs.system
-Date: Sun, 07 May 2023 13:49:39 +0000
-Message-ID: <230523.patch.cd358fe24eb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] nixos/all-tests.nix: Add readOnlyPkgs module
+Date: Sun, 07 May 2023 13:49:40 +0000
+Message-ID: <230523.patch.b213791e7e85@nixpkgs.nixlore.dev>
 In-Reply-To: <230523@nixpkgs.nixlore.dev>
 References: <230523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523/commits/cd358fe24eb50358ef5a72c35c92adc62f984ff3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523/commits/b213791e7e85ced036ac1f8c41ef07e53d89e83a
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/testing/nodes.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ nixos/lib/testing/nodes.nix |  1 +
+ nixos/tests/all-tests.nix   | 21 +++++++++++++++++++++
+ 2 files changed, 22 insertions(+)
 
 diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
-index c538ab468c52..e9649e724c35 100644
+index e9649e724c35..5a6b30b8f8d5 100644
 --- a/nixos/lib/testing/nodes.nix
 +++ b/nixos/lib/testing/nodes.nix
-@@ -3,11 +3,9 @@ testModuleArgs@{ config, lib, hostPkgs, nodes, ... }:
- let
-   inherit (lib) mkOption mkForce optional types mapAttrs mkDefault mdDoc;
- 
--  system = hostPkgs.stdenv.hostPlatform.system;
--
-   baseOS =
-     import ../eval-config.nix {
--      inherit system;
-+      system = null; # use modularly defined system
-       inherit (config.node) specialArgs;
-       modules = [ config.defaults ];
-       baseModules = (import ../../modules/module-list.nix) ++
-@@ -17,11 +15,16 @@ let
-           ({ config, ... }:
-             {
+@@ -17,6 +17,7 @@ let
                virtualisation.qemu.package = testModuleArgs.config.qemu.package;
--
-+            })
-+          ({
-+            config = {
+             })
+           ({
++            key = "nodes.nix-pkgs";
+             config = {
                # Ensure we do not use aliases. Ideally this is only set
                # when the test framework is used by Nixpkgs NixOS tests.
-               nixpkgs.config.allowAliases = false;
--            })
-+              # TODO: switch to nixpkgs.hostPlatform and make sure containers-imperative test still evaluates.
-+              nixpkgs.system = hostPkgs.stdenv.hostPlatform.system;
-+            };
-+          })
-           testModuleArgs.config.extraBaseModules
-         ];
-     };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5dd39c9b142f..643162a2d863 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -65,6 +65,27 @@ let
+     runTestOn
+     ;
+ 
++  # Using a single instance of nixpkgs makes test evaluation faster.
++  # To make sure we don't accidentally depend on a modified pkgs, we make the
++  # related options read-only. We need to test the right configuration.
++  #
++  # If your service depends on a nixpkgs setting, first try to avoid that, but
++  # otherwise, you can remove the readOnlyPkgs import and test your service as
++  # usual.
++  readOnlyPkgs =
++    # TODO: We currently accept this for nixosTests, so that the `pkgs` argument
++    #       is consistent with `pkgs` in `pkgs.nixosTests`. Can we reinitialize
++    #       it with `allowAliases = false`?
++    # warnIf pkgs.config.allowAliases "nixosTests: pkgs includes aliases."
++    {
++      _class = "nixosTest";
++      defaults = {
++        nixpkgs.pkgs = pkgs;
++        imports = [ ../modules/misc/nixpkgs/read-only.nix ];
++        disabledModules = [{ key = "nodes.nix-pkgs"; }];
++      };
++    };
++
+ in {
+ 
+   # Testing the test driver
