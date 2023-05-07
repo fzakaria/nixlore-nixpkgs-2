@@ -1,58 +1,42 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libressl: 3.6.2 -> 3.7.2
-Date: Sun, 07 May 2023 18:47:53 +0000
-Message-ID: <230562.patch.220cb2276b58@nixpkgs.nixlore.dev>
-In-Reply-To: <230562@nixpkgs.nixlore.dev>
-References: <230562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jql: 6.0.6 -> 6.0.7
+Date: Sun, 07 May 2023 18:48:57 +0000
+Message-ID: <230563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230562/commits/220cb2276b58d2b01e2a872dd8dd23f3d803e3e8
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230563
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libressl/default.nix | 5 +++++
- pkgs/top-level/all-packages.nix                 | 6 ++++--
- 2 files changed, 9 insertions(+), 2 deletions(-)
+Diff: https://github.com/yamafaktory/jql/compare/jql-v6.0.6...jql-v6.0.7
 
-diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index b4916631058b..ed12158fc081 100644
---- a/pkgs/development/libraries/libressl/default.nix
-+++ b/pkgs/development/libraries/libressl/default.nix
-@@ -111,4 +111,9 @@ in {
-     version = "3.6.2";
-     hash = "sha256-S+gP/wc3Rs9QtKjlur4nlayumMaxMqngJRm0Rd+/0DM=";
-   };
-+
-+  libressl_3_7 = generic {
-+    version = "3.7.2";
-+    hash = "sha256-sGqlOP78nGszxNtJMaCaX1LZ0jVyGa/L/32T/hLr9vc=";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index da77f453d87a..4ef68ac32d4f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23156,9 +23156,10 @@ with pkgs;
- 
-   inherit (callPackages ../development/libraries/libressl { })
-     libressl_3_4
--    libressl_3_6;
-+    libressl_3_6
-+    libressl_3_7;
- 
--  libressl = libressl_3_6;
-+  libressl = libressl_3_7;
- 
-   boringssl = callPackage ../development/libraries/boringssl { };
- 
-@@ -39593,6 +39594,7 @@ with pkgs;
- 
-   wasm-pack = callPackage ../development/tools/wasm-pack {
-     inherit (darwin.apple_sdk.frameworks) Security;
-+    libressl = libressl_3_6;
-   };
- 
-   wasynth = callPackage ../development/tools/wasynth { };
+Changelog: https://github.com/yamafaktory/jql/releases/tag/jql-v6.0.7
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230563
+base-commit: 105efb3ad0d82bbcb5c6b522c5295ea666d7ae9a
