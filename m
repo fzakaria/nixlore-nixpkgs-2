@@ -1,38 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] sarasa-gothic: 0.40.6 -> 0.40.7
-Date: Sun, 07 May 2023 08:30:43 +0000
-Message-ID: <230468.patch.91c469d82390@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python310Packages.defusedcsv: init at 2.0.0
+Date: Sun, 07 May 2023 08:30:44 +0000
+Message-ID: <230468.patch.d7550058e027@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/91c469d823909da481d9944541120d47e323b000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/d7550058e0276613b3a2cdddd9cdd4f2f30d9e7f
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/sarasa-gothic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/defusedcsv/default.nix     | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/defusedcsv/default.nix
 
-diff --git a/pkgs/data/fonts/sarasa-gothic/default.nix b/pkgs/data/fonts/sarasa-gothic/default.nix
-index 417008490bcb..5511b921c0a6 100644
---- a/pkgs/data/fonts/sarasa-gothic/default.nix
-+++ b/pkgs/data/fonts/sarasa-gothic/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/defusedcsv/default.nix b/pkgs/development/python-modules/defusedcsv/default.nix
+new file mode 100644
+index 000000000000..5e44ce731748
+--- /dev/null
++++ b/pkgs/development/python-modules/defusedcsv/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++# tests
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "defusedcsv";
++  version =  "2.0.0";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "raphaelm";
++    repo = "defusedcsv";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-y8qLVfdkxRrDjtrTOLK5Zvi/1Vyv8eOnCueUkaRp4sQ=";
++  };
++
++  pythonImportsCheck = [
++    "defusedcsv.csv"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "Python library to protect your users from Excel injections in CSV-format exports, drop-in replacement for standard library's csv module";
++    homepage = "https://github.com/raphaelm/defusedcsv";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 06e00fe5b650..11dd3ffd0346 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2408,6 +2408,8 @@ self: super: with self; {
  
- stdenvNoCC.mkDerivation rec {
-   pname = "sarasa-gothic";
--  version = "0.40.6";
-+  version = "0.40.7";
+   deform = callPackage ../development/python-modules/deform { };
  
-   src = fetchurl {
-     # Use the 'ttc' files here for a smaller closure size.
-     # (Using 'ttf' files gives a closure size about 15x larger, as of November 2021.)
-     url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${version}/sarasa-gothic-ttc-${version}.7z";
--    hash = "sha256-AHslDiYBQXcxo8XVh1GMZDR8LJXvzJHl4hrisfhltEM=";
-+    hash = "sha256-muxmoTfAZWLhPp4rx91PDnYogBGHuD4esYjE2kZiOAY=";
-   };
++  defusedcsv = callPackage ../development/python-modules/defusedcsv { };
++
+   defusedxml = callPackage ../development/python-modules/defusedxml { };
  
-   sourceRoot = ".";
+   deid = callPackage ../development/python-modules/deid { };
