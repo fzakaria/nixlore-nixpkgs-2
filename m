@@ -1,41 +1,49 @@
-From: "MrTarantoga" <MrTarantoga@users.noreply.github.com>
+From: "Goetz" <goetz-dev@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texstudio: 4.5.1 -> 4.5.2
-Date: Sun, 07 May 2023 14:30:42 +0000
-Message-ID: <230531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texstudio: 4.5.1 -> 4.5.2
+Date: Sun, 07 May 2023 14:30:43 +0000
+Message-ID: <230531.patch.3f229e3f9db3@nixpkgs.nixlore.dev>
+In-Reply-To: <230531@nixpkgs.nixlore.dev>
+References: <230531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230531/commits/3f229e3f9db391a03b5c0b122eb4a34cf5bfe134
 X-GitHub-Login: MrTarantoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Version update and change build system, because qmake is not the current build system. They switched to cmake.
-See more in [changelog](https://texstudio-org.github.io/CHANGELOG.html).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230531
-base-commit: 6a751fe806098228663473e08620f60cb7edd635
+ pkgs/applications/editors/texstudio/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
+index d162261116c0..35b06fde1f2c 100644
+--- a/pkgs/applications/editors/texstudio/default.nix
++++ b/pkgs/applications/editors/texstudio/default.nix
+@@ -1,22 +1,20 @@
+-{ lib, mkDerivation, fetchFromGitHub, qmake, qtbase, qtscript, qtsvg,
++{ lib, mkDerivation, fetchFromGitHub, cmake, qtbase, qtscript, qtsvg,
+   wrapQtAppsHook, poppler, zlib, pkg-config }:
+ 
+ mkDerivation rec {
+   pname = "texstudio";
+-  version = "4.5.1";
++  version = "4.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "${pname}-org";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-QBPWelCqh8Ggp0IjH37QGYGu5Ya2fpsiSEkKh3Ee7PM=";
++    hash = "sha256-L+q4+k4XWywnxIvhfXPCBeCqnGj4E9BhAmgcAZhm7S8=";
+   };
+ 
+-  nativeBuildInputs = [ qmake wrapQtAppsHook pkg-config ];
++  nativeBuildInputs = [ cmake wrapQtAppsHook pkg-config ];
+   buildInputs = [ qtbase qtscript qtsvg poppler zlib ];
+ 
+-  qmakeFlags = [ "NO_APPDATA=True" ];
+-
+   meta = with lib; {
+     description = "TeX and LaTeX editor";
+     longDescription=''
