@@ -1,23 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: applied rfc42 and added some additional options
-Date: Sun, 07 May 2023 13:10:44 +0000
-Message-ID: <226088.rc1186851105@nixpkgs.nixlore.dev>
-In-Reply-To: <226088.rc1186723670@nixpkgs.nixlore.dev>
-References: <226088@nixpkgs.nixlore.dev> <226088.rc1186723670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] publii: init at 0.42.0
+Date: Sun, 07 May 2023 14:22:20 +0000
+Message-ID: <226522.rc1186862419@nixpkgs.nixlore.dev>
+In-Reply-To: <226522.rc1186736474@nixpkgs.nixlore.dev>
+References: <226522@nixpkgs.nixlore.dev> <226522.rc1186736474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226088#discussion_r1186851105
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226522#discussion_r1186862419
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -530,6 +520,10 @@ in {
->        This option was removed because Syncthing now has the inotify functionality included under the name "fswatcher".
->        It can be enabled on a per-folder basis through the web interface.
->      '')
-> +    (mkRenamedOptionModule [ "services" "syncthing" "extraOptions" ] [ "services" "syncthing" "settings" ])
-> +    (mkRenamedOptionModule [ "services" "syncthing" "folders" ] [ "services" "syncthing" "settings" "folders" ])
+> diff --git a/pkgs/development/web/publii/default.nix b/pkgs/development/web/publii/default.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "https://getpublii.com/download/Publii-${version}.deb";
+> +    hash = "sha256-GHGXu/z2L4aJG1O1THPIxnRBdPJOIVuQsZP0zhjTZlo=";
+> +  };
+> +
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +  # dontWrapGApps = true;
 
-hmm, this gives me an eval error. not sure how we can fix that
+It works without disabling the wraps gapps hook itself but then we double wrap which is undesired (Mainly because it is slower and sets argv0 wrong).
