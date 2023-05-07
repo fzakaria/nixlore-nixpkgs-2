@@ -1,62 +1,38 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python311.pkgs.dlib: fix build
-Date: Sun, 07 May 2023 08:30:23 +0000
-Message-ID: <230468.patch.38365fa07279@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] praat: 6.3.09 -> 6.3.10
+Date: Sun, 07 May 2023 08:30:24 +0000
+Message-ID: <230468.patch.2cd1e7370b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <230468@nixpkgs.nixlore.dev>
 References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/38365fa0727943b606035622ce61afc5a86ad8fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468/commits/2cd1e7370b2be33aab230924d70d26b6e3db66d0
 X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/215620971
-
-Applying the patch that upgrades the vendored `pybind11` fixes the
-problem.
 ---
- .../python-modules/dlib/default.nix           | 25 +++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/praat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dlib/default.nix b/pkgs/development/python-modules/dlib/default.nix
-index f75767811c1d..cadb85f0405e 100644
---- a/pkgs/development/python-modules/dlib/default.nix
-+++ b/pkgs/development/python-modules/dlib/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, dlib, python, pytest, more-itertools
-+{ stdenv, buildPythonPackage, dlib, python, pytest, more-itertools, fetchpatch
- , sse4Support ? stdenv.hostPlatform.sse4_1Support
- , avxSupport ? stdenv.hostPlatform.avxSupport
- }:
-@@ -6,7 +6,28 @@
- buildPythonPackage {
-   inherit (dlib) pname version src nativeBuildInputs buildInputs meta;
+diff --git a/pkgs/applications/audio/praat/default.nix b/pkgs/applications/audio/praat/default.nix
+index 1d9dbc590739..7faa8fcc6b13 100644
+--- a/pkgs/applications/audio/praat/default.nix
++++ b/pkgs/applications/audio/praat/default.nix
+@@ -2,13 +2,13 @@
  
--  patches = [ ./build-cores.patch ];
-+  patches = [
-+    ./build-cores.patch
-+
-+    # Upgrade minimum CMake & C++ requirement. Nixpkgs is sufficiently up-to-date
-+    # so that is not a problem. Applied to make sure the pybind11 patch applies cleanly.
-+    (fetchpatch {
-+      url = "https://github.com/davisking/dlib/commit/29288e5d895b21f5508c15294f1303b367534a63.patch";
-+      sha256 = "sha256-8GsGOehTFabRf+QOZK6Ek/Xgwp8yLj8UKd7kmneBpXk=";
-+    })
-+    # Removes a bunch of broken python tests. Also useful to make sure the pybind11
-+    # patch applies cleanly.
-+    (fetchpatch {
-+      url = "https://github.com/davisking/dlib/commit/a517aaa0bbb0524a1a7be3d6637aa6300c2e1dfe.patch";
-+      sha256 = "sha256-31/c1ViVPdJ/gQVMV22Nnr01/Yg13s9tPowfh4BedNg=";
-+    })
-+    # Upgrade pybind11 to 2.4.0. Relevant to fix Python 3.11 support.
-+    (fetchpatch {
-+      url = "https://github.com/davisking/dlib/commit/65bce59a1512cf222dec01d3e0f29b612dd181f5.patch";
-+      sha256 = "sha256-04TGJdn9p9YhDVZHAU9ncgCyR1vrnRxKkTRDSwOk/fw=";
-+      excludes = [ ".github/workflows/build_python.yml" ];
-+    })
-+  ];
+ stdenv.mkDerivation rec {
+   pname = "praat";
+-  version = "6.3.09";
++  version = "6.3.10";
  
-   nativeCheckInputs = [ pytest more-itertools ];
+   src = fetchFromGitHub {
+     owner = "praat";
+     repo = "praat";
+     rev = "v${version}";
+-    sha256 = "sha256-oidYxG3A0yZGAJzjf5WvspEIbh1d/SXNHJsxKsSRifI=";
++    sha256 = "sha256-wnw8GKMukiraZgMMzd3S2NldC/cnRSILNo+D1Rqhr4k=";
+   };
  
+   configurePhase = ''
