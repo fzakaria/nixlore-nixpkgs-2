@@ -1,59 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvirt: 9.4.0 -> 9.5.0
-Date: Sun, 07 May 2023 00:09:30 +0000
-Message-ID: <230422.patch.af0cd7a997b6@nixpkgs.nixlore.dev>
-In-Reply-To: <230422@nixpkgs.nixlore.dev>
-References: <230422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnote: init at v44.0
+Date: Sun, 07 May 2023 00:10:26 +0000
+Message-ID: <230423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230422/commits/af0cd7a997b69c8ff9e42044599e5cb12fa43c6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230423
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libvirt/default.nix      | 4 ++--
- pkgs/development/python-modules/libvirt/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-index 74e2d858a722..8621838d5b16 100644
---- a/pkgs/development/libraries/libvirt/default.nix
-+++ b/pkgs/development/libraries/libvirt/default.nix
-@@ -114,13 +114,13 @@ stdenv.mkDerivation rec {
-   # NOTE: You must also bump:
-   # <nixpkgs/pkgs/development/python-modules/libvirt/default.nix>
-   # SysVirt in <nixpkgs/pkgs/top-level/perl-packages.nix>
--  version = "9.4.0";
-+  version = "9.5.0";
- 
-   src = fetchFromGitLab {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-aYLXiZtbNXwJ8qmTHXv2OnyrYWK7KbwQWulTeuTbe0k=";
-+    sha256 = "sha256-u+J1ejv7JH6Lcwk8zDVUS8Vk806WvG59rLAZr0UOqj0=";
-     fetchSubmodules = true;
-   };
- 
-diff --git a/pkgs/development/python-modules/libvirt/default.nix b/pkgs/development/python-modules/libvirt/default.nix
-index e83778c9a4eb..de9d25e7349c 100644
---- a/pkgs/development/python-modules/libvirt/default.nix
-+++ b/pkgs/development/python-modules/libvirt/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "libvirt";
--  version = "9.4.0";
-+  version = "9.5.0";
- 
-   src = fetchFromGitLab {
-     owner = "libvirt";
-     repo = "libvirt-python";
-     rev = "v${version}";
--    hash = "sha256-P5IfH93qCEIJScDRkSOAnA5D82PV1T1eUlPCQYbK0d8=";
-+    hash = "sha256-DhScwkbyCluLc/V26Y6wbZfzo1WBcLswBVzLCGs0PPs=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Based on the commits and reviews on #174827. It seems like there was no activity on the pr.
+
+Resolves #227679
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230423
+base-commit: 1780cbef7286c4b62f2a0c8bf63373381fa9b31a
