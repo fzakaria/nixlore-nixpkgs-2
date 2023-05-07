@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Codeowners errors
-Date: Sat, 06 May 2023 14:44:17 +0000
-Message-ID: <217312.rc1186706611@nixpkgs.nixlore.dev>
-In-Reply-To: <217312.rc1181074245@nixpkgs.nixlore.dev>
-References: <217312@nixpkgs.nixlore.dev> <217312.rc1181074245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-cli: combine temporal-cli and tctl
+Date: Sun, 07 May 2023 14:57:04 +0000
+Message-ID: <217280.rc1186867783@nixpkgs.nixlore.dev>
+In-Reply-To: <217280.rc1181924202@nixpkgs.nixlore.dev>
+References: <217280@nixpkgs.nixlore.dev> <217280.rc1181924202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217312#discussion_r1186706611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217280#discussion_r1186867783
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -66,22 +66,22 @@
+> diff --git a/pkgs/applications/networking/cluster/temporal-cli/default.nix b/pkgs/applications/networking/cluster/temporal-cli/default.nix
+> @@ -1,35 +1,83 @@
 > [...]
-> +/nixos/doc/manual/development/meta-attributes.xml
-> +/nixos/doc/manual/development/option-declarations.xml
-> +/nixos/doc/manual/development/option-def.xml
-> +/nixos/doc/manual/development/option-types.xml
-> +/nixos/doc/manual/development/replace-modules.xml
-> +/nixos/doc/manual/development/writing-modules.xml
-> +/nixos/doc/manual/man-nixos-option.xml
-> +/nixos/modules/installer/tools/nixos-option.sh
+> +      installShellCompletion --cmd tctl \
+> +        --bash <($out/bin/tctl completion bash) \
+> +        --zsh <($out/bin/tctl completion zsh)
+> +    '';
+>    };
+> +in
+> +symlinkJoin {
+> +  name = "temporal-cli-${tctl.version}";
 
-I just dropped them. Thanks for the reminder.
+Yes but if we are treating temporal-cli like a package then it is expected that it has pname+version.
