@@ -1,15 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davmail: 6.0.1 -> 6.1.0
-Date: Mon, 08 May 2023 10:52:10 +0000
-Message-ID: <230646.merged.1683543130@nixpkgs.nixlore.dev>
-In-Reply-To: <230646@nixpkgs.nixlore.dev>
-References: <230646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phantomsocks: fix build tag
+Date: Mon, 08 May 2023 10:56:20 +0000
+Message-ID: <230615.c1538173579@nixpkgs.nixlore.dev>
+In-Reply-To: <230615@nixpkgs.nixlore.dev>
+References: <230615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230646
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230615#issuecomment-1538173579
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7911717ffb070b5a950fd523bb8483b2b10d3f66.
+Result of `nixpkgs-review pr 230615` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- phantomsocks
