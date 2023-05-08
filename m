@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.eio:_init_at_0.10;_mtime:_1.4.0_?= =?utf-8?q?=E2=86=92_2.0.0;_iomux_init_at_0.3;_domain-local-await:_init_at?= =?utf-8?q?_0.2.0?=
-Date: Mon, 08 May 2023 06:23:14 +0000
-Message-ID: <230270.c1537820731@nixpkgs.nixlore.dev>
-In-Reply-To: <230270@nixpkgs.nixlore.dev>
-References: <230270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] boost: remove unused pkgs and cleanup
+Date: Mon, 08 May 2023 06:23:45 +0000
+Message-ID: <230548.r1416188928@nixpkgs.nixlore.dev>
+In-Reply-To: <230548@nixpkgs.nixlore.dev>
+References: <230548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230270#issuecomment-1537820731
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230548#pullrequestreview-1416188928
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ligo` in my comment above actually is i `irmin-test` that is getting both `mtime@2` and `mtime@1.x`
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
