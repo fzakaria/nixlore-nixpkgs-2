@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: 6.4.2 -> 6.4.3
-Date: Mon, 08 May 2023 00:11:03 +0000
-Message-ID: <229892.merged.1683504663@nixpkgs.nixlore.dev>
-In-Reply-To: <229892@nixpkgs.nixlore.dev>
-References: <229892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sftpgo: 2.4.5 -> 2.5.0
+Date: Mon, 08 May 2023 00:25:21 +0000
+Message-ID: <229818.c1537583526@nixpkgs.nixlore.dev>
+In-Reply-To: <229818@nixpkgs.nixlore.dev>
+References: <229818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229892
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229818#issuecomment-1537583526
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5927ca92695dc20ff9f30669daff18e5e7e647eb.
+> Thanks to Polina Zvorykina, VK for reporting an XSS vulnerability in the new IP lists page before the official release, although we are not pleased that they don't support the project and they use a private SFTPGo fork.
+
+https://github.com/drakkan/sftpgo/commit/084d4109b88b9209d0720b26acdfc415d71611b7
