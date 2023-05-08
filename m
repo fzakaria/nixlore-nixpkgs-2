@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] temporal-cli: combine temporal-cli and tctl
-Date: Sun, 07 May 2023 14:57:04 +0000
-Message-ID: <217280.rc1186867783@nixpkgs.nixlore.dev>
+Date: Mon, 08 May 2023 03:18:12 +0000
+Message-ID: <217280.rc1186989473@nixpkgs.nixlore.dev>
 In-Reply-To: <217280.rc1181924202@nixpkgs.nixlore.dev>
 References: <217280@nixpkgs.nixlore.dev> <217280.rc1181924202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217280#discussion_r1186867783
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217280#discussion_r1186989473
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +symlinkJoin {
 > +  name = "temporal-cli-${tctl.version}";
 
-Yes but if we are treating temporal-cli like a package then it is expected that it has pname+version.
+Done.
