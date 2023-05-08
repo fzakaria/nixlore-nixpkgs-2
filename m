@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gabutdm: init at 2.1.5
-Date: Mon, 08 May 2023 19:54:09 +0000
-Message-ID: <230759.rc1187834122@nixpkgs.nixlore.dev>
-In-Reply-To: <230759.patch.d9385a3df161@nixpkgs.nixlore.dev>
-References: <230759@nixpkgs.nixlore.dev> <230759.patch.d9385a3df161@nixpkgs.nixlore.dev>
+Date: Mon, 08 May 2023 19:55:16 +0000
+Message-ID: <230759.rc1187835143@nixpkgs.nixlore.dev>
+In-Reply-To: <230759.rc1187834122@nixpkgs.nixlore.dev>
+References: <230759@nixpkgs.nixlore.dev> <230759.rc1187834122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230759#discussion_r1187834122
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230759#discussion_r1187835143
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/gabutakut/gabutdm";
 > +    license = licenses.lgpl2;
 
-```suggestion
-    license = licenses.lgpl21Plus;
-```
+Okay, my bad again...
