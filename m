@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "noto-fonts-cjk: switch back to variable font"
-Date: Sun, 07 May 2023 23:09:51 +0000
-Message-ID: <205641.c1537563262@nixpkgs.nixlore.dev>
-In-Reply-To: <205641@nixpkgs.nixlore.dev>
-References: <205641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] insync: 3.3.5.40925 -> 3.8.5.50499
+Date: Mon, 08 May 2023 20:16:21 +0000
+Message-ID: <205954.c1538991807@nixpkgs.nixlore.dev>
+In-Reply-To: <205954@nixpkgs.nixlore.dev>
+References: <205954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205641#issuecomment-1537563262
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205954#issuecomment-1538991807
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea but since the next stable is almost around the corner I would just sit this one out.
+Now things segfault using or not using steam-run:
+
+```
+$ ./result/lib/insync/insync start --no-daemon
+Segmentation fault (core dumped)
+$ ./result/bin/insync start --no-daemon
+$ # nothing
+```
+
+to be continued...
