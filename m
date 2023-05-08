@@ -1,19 +1,17 @@
-From: "Rampoina" <Rampoina@users.noreply.github.com>
+From: "liketechnik" <liketechnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenHV (OpenRA based real-time strategy game)
-Date: Sun, 02 Apr 2023 11:42:08 +0000
-Message-ID: <189615.c1493308429@nixpkgs.nixlore.dev>
-In-Reply-To: <189615@nixpkgs.nixlore.dev>
-References: <189615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rush: look for rush.rc in /etc
+Date: Mon, 08 May 2023 23:30:00 +0000
+Message-ID: <189915.c1539190648@nixpkgs.nixlore.dev>
+In-Reply-To: <189915@nixpkgs.nixlore.dev>
+References: <189915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189615#issuecomment-1493308429
-X-GitHub-Login: Rampoina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189915#issuecomment-1539190648
+X-GitHub-Login: liketechnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a heads up for anybody that wants to try packaging this before they hit the same roadblocks I did:
+Is there anything blocking this PR, or did it just fly under the radar? 
 
-- The existing OpenRA package relies on old engine versions and does things that don't work on the current engines (the thirdparty directory doesn't exist for example)
-- OpenHV uses dotnet which downloads NuGet packages as part of the build, probably the way to go is to use `buildDotnetModule`
-- There's a [PR](https://github.com/NixOS/nixpkgs/pull/220888) for OpenRA that builds newer engines with ` buildDotnetModule`
+I'd like to be able to configure rush via /etc, so getting this fix into nixpkgs would be great.
