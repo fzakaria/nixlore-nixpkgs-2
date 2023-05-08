@@ -1,42 +1,549 @@
-From: "HLudmann" <HLudmann@users.noreply.github.com>
+From: "Hugo Ludmann" <ludmann.h@jutendo.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] netdata: backport security patches contained in 1.37.0
-Date: Mon, 08 May 2023 19:25:30 +0000
-Message-ID: <230758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netdata: backport security patches from 1.37.0
+Date: Mon, 08 May 2023 19:25:31 +0000
+Message-ID: <230758.patch.fc54fec5fbd3@nixpkgs.nixlore.dev>
+In-Reply-To: <230758@nixpkgs.nixlore.dev>
+References: <230758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230758/commits/fc54fec5fbd3e217cf72ebac58f4d50faea3be42
 X-GitHub-Login: HLudmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Applying security patches contained in the [1.37.0 release](https://github.com/netdata/netdata/releases/tag/v1.37.0).
-PRs identified as fixing the vulnerabilites:
-- https://github.com/netdata/netdata/pull/14063
-- https://github.com/netdata/netdata/pull/14064
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230758
-base-commit: c6d2f3dc0d3efd4285eebe4f8a36a47ba438138e
+ pkgs/tools/system/netdata/default.nix         |  12 +
+ .../fix-alarm-notification-commands.patch     | 493 ++++++++++++++++++
+ 2 files changed, 505 insertions(+)
+ create mode 100644 pkgs/tools/system/netdata/fix-alarm-notification-commands.patch
+
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+index d27ebc4e2a64..33c8061d5625 100644
+--- a/pkgs/tools/system/netdata/default.nix
++++ b/pkgs/tools/system/netdata/default.nix
+@@ -12,6 +12,7 @@
+ , withConnPrometheus ? false, snappy
+ , withSsl ? true, openssl
+ , withDebug ? false
++, fetchpatch
+ }:
+ 
+ with lib;
+@@ -59,6 +60,17 @@ in stdenv.mkDerivation rec {
+     # Avoid build-only inputs in closure leaked by configure command:
+     #   https://github.com/NixOS/nixpkgs/issues/175693#issuecomment-1143344162
+     ./skip-CONFIGURE_COMMAND.patch
++
++    (fetchpatch {
++      # https://github.com/netdata/netdata/pull/14063
++      name = "fix-stream-authentication.patch";
++      url = "https://github.com/netdata/netdata/commit/811028aea2f146cc0ac2bc403f7d692add400d63.patch";
++      hash = "sha256-Evp5EXcBrdqNwigofequALxOvmUr62hCC5YtXcvBhao=";
++    })
++
++      # Fixing injection vulnerability: https://github.com/netdata/netdata/pull/14064
++      ## The patch cannot be made directly from the commmit with fetchpatch
++      ./fix-alarm-notification-commands.patch
+   ];
+ 
+   # Guard against unused buld-time development inputs in closure. Without
+diff --git a/pkgs/tools/system/netdata/fix-alarm-notification-commands.patch b/pkgs/tools/system/netdata/fix-alarm-notification-commands.patch
+new file mode 100644
+index 000000000000..c52b5b161851
+--- /dev/null
++++ b/pkgs/tools/system/netdata/fix-alarm-notification-commands.patch
+@@ -0,0 +1,493 @@
++diff --git a/daemon/main.c b/daemon/main.c
++index ada3c14f2..a615b66a7 100644
++--- a/daemon/main.c
+++++ b/daemon/main.c
++@@ -1013,6 +1013,9 @@ int main(int argc, char **argv) {
++                             fprintf(stderr, "\n\nALL TESTS PASSED\n\n");
++                             return 0;
++                         }
+++                        else if(strcmp(optarg, "escapetest") == 0) {
+++                            return command_argument_sanitization_tests();
+++                        }
++ #ifdef ENABLE_ML_TESTS
++                         else if(strcmp(optarg, "mltest") == 0) {
++                             return test_ml(argc, argv);
++diff --git a/daemon/unit_test.c b/daemon/unit_test.c
++index 8ba251b9a..7287ab665 100644
++--- a/daemon/unit_test.c
+++++ b/daemon/unit_test.c
++@@ -2,6 +2,61 @@
++ 
++ #include "common.h"
++ 
+++static bool cmd_arg_sanitization_test(const char *expected, const char *src, char *dst, size_t dst_size) {
+++    bool ok = sanitize_command_argument_string(dst, src, dst_size);
+++
+++    if (!expected)
+++        return ok == false;
+++
+++    return strcmp(expected, dst) == 0;
+++}
+++
+++bool command_argument_sanitization_tests() {
+++    char dst[1024];
+++
+++    for (size_t i = 0; i != 5; i++)  {
+++        const char *expected = i == 4 ? "'\\''" : NULL;
+++        if (cmd_arg_sanitization_test(expected, "'", dst, i) == false) {
+++            fprintf(stderr, "expected: >>>%s<<<, got: >>>%s<<<\n", expected, dst);
+++            return 1;
+++        }
+++    }
+++
+++    for (size_t i = 0; i != 9; i++)  {
+++        const char *expected = i == 8 ? "'\\'''\\''" : NULL;
+++        if (cmd_arg_sanitization_test(expected, "''", dst, i) == false) {
+++            fprintf(stderr, "expected: >>>%s<<<, got: >>>%s<<<\n", expected, dst);
+++            return 1;
+++        }
+++    }
+++
+++    for (size_t i = 0; i != 7; i++)  {
+++        const char *expected = i == 6 ? "'\\''a" : NULL;
+++        if (cmd_arg_sanitization_test(expected, "'a", dst, i) == false) {
+++            fprintf(stderr, "expected: >>>%s<<<, got: >>>%s<<<\n", expected, dst);
+++            return 1;
+++        }
+++    }
+++
+++    for (size_t i = 0; i != 7; i++)  {
+++        const char *expected = i == 6 ? "a'\\''" : NULL;
+++        if (cmd_arg_sanitization_test(expected, "a'", dst, i) == false) {
+++            fprintf(stderr, "expected: >>>%s<<<, got: >>>%s<<<\n", expected, dst);
+++            return 1;
+++        }
+++    }
+++
+++    for (size_t i = 0; i != 22; i++)  {
+++        const char *expected = i == 21 ? "foo'\\''a'\\'''\\'''\\''b" : NULL;
+++        if (cmd_arg_sanitization_test(expected, "--foo'a'''b", dst, i) == false) {
+++            fprintf(stderr, "expected: >>>%s<<<, got: >>>%s<<<\n length: %zu\n", expected, dst, strlen(dst));
+++            return 1;
+++        }
+++    }
+++
+++    return 0;
+++}
+++
++ static int check_number_printing(void) {
++     struct {
++         NETDATA_DOUBLE n;
++diff --git a/daemon/unit_test.h b/daemon/unit_test.h
++index 2d2533afe..bdd31c67d 100644
++--- a/daemon/unit_test.h
+++++ b/daemon/unit_test.h
++@@ -3,6 +3,8 @@
++ #ifndef NETDATA_UNIT_TEST_H
++ #define NETDATA_UNIT_TEST_H 1
++ 
+++#include "stdbool.h"
+++
++ extern int unit_test_storage(void);
++ extern int unit_test(long delay, long shift);
++ extern int run_all_mockup_tests(void);
++@@ -19,4 +21,6 @@ extern void dbengine_stress_test(unsigned TEST_DURATION_SEC, unsigned DSET_CHART
++ 
++ #endif
++ 
+++bool command_argument_sanitization_tests();
+++
++ #endif /* NETDATA_UNIT_TEST_H */
++diff --git a/health/health.c b/health/health.c
++index 9eb36a9c6..5dc0ee87e 100644
++--- a/health/health.c
+++++ b/health/health.c
++@@ -2,6 +2,159 @@
++ 
++ #include "health.h"
++ 
+++#define WORKER_HEALTH_JOB_RRD_LOCK           0
+++#define WORKER_HEALTH_JOB_HOST_LOCK          1
+++#define WORKER_HEALTH_JOB_DB_QUERY           2
+++#define WORKER_HEALTH_JOB_CALC_EVAL          3
+++#define WORKER_HEALTH_JOB_WARNING_EVAL       4
+++#define WORKER_HEALTH_JOB_CRITICAL_EVAL      5
+++#define WORKER_HEALTH_JOB_ALARM_LOG_ENTRY    6
+++#define WORKER_HEALTH_JOB_ALARM_LOG_PROCESS  7
+++
+++#if WORKER_UTILIZATION_MAX_JOB_TYPES < 8
+++#error WORKER_UTILIZATION_MAX_JOB_TYPES has to be at least 8
+++#endif
+++
+++static bool prepare_command(BUFFER *wb,
+++                            const char *exec,
+++                            const char *recipient,
+++                            const char *registry_hostname,
+++                            uint32_t unique_id,
+++                            uint32_t alarm_id,
+++                            uint32_t alarm_event_id,
+++                            uint32_t when,
+++                            const char *alert_name,
+++                            const char *alert_chart_name,
+++                            const char *alert_family,
+++                            const char *new_status,
+++                            const char *old_status,
+++                            NETDATA_DOUBLE new_value,
+++                            NETDATA_DOUBLE old_value,
+++                            const char *alert_source,
+++                            uint32_t duration,
+++                            uint32_t non_clear_duration,
+++                            const char *alert_units,
+++                            const char *alert_info,
+++                            const char *new_value_string,
+++                            const char *old_value_string,
+++                            const char *source,
+++                            const char *error_msg,
+++                            int n_warn,
+++                            int n_crit,
+++                            const char *warn_alarms,
+++                            const char *crit_alarms,
+++                            const char *classification,
+++                            const char *edit_command,
+++                            const char *machine_guid)
+++{
+++    char buf[8192];
+++    size_t n = 8192 - 1;
+++
+++    buffer_strcat(wb, "exec");
+++
+++    if (!sanitize_command_argument_string(buf, exec, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, recipient, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, registry_hostname, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    buffer_sprintf(wb, " '%u'", unique_id);
+++
+++    buffer_sprintf(wb, " '%u'", alarm_id);
+++
+++    buffer_sprintf(wb, " '%u'", alarm_event_id);
+++
+++    buffer_sprintf(wb, " '%u'", when);
+++
+++    if (!sanitize_command_argument_string(buf, alert_name, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, alert_chart_name, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, alert_family, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, new_status, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, old_status, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    buffer_sprintf(wb, " '" NETDATA_DOUBLE_FORMAT_ZERO "'", new_value);
+++
+++    buffer_sprintf(wb, " '" NETDATA_DOUBLE_FORMAT_ZERO "'", old_value);
+++
+++    if (!sanitize_command_argument_string(buf, alert_source, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    buffer_sprintf(wb, " '%u'", duration);
+++
+++    buffer_sprintf(wb, " '%u'", non_clear_duration);
+++
+++    if (!sanitize_command_argument_string(buf, alert_units, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, alert_info, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, new_value_string, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, old_value_string, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, source, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, error_msg, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    buffer_sprintf(wb, " '%d'", n_warn);
+++
+++    buffer_sprintf(wb, " '%d'", n_crit);
+++
+++    if (!sanitize_command_argument_string(buf, warn_alarms, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, crit_alarms, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, classification, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, edit_command, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    if (!sanitize_command_argument_string(buf, machine_guid, n))
+++        return false;
+++    buffer_sprintf(wb, " '%s'", buf);
+++
+++    return true;
+++}
+++
++ unsigned int default_health_enabled = 1;
++ char *silencers_filename;
++ 
++@@ -250,7 +403,6 @@ static inline RRDCALC_STATUS rrdcalc_value2status(NETDATA_DOUBLE n) {
++     return RRDCALC_STATUS_CLEAR;
++ }
++ 
++-#define ALARM_EXEC_COMMAND_LENGTH 8192
++ #define ACTIVE_ALARMS_LIST_EXAMINE 500
++ #define ACTIVE_ALARMS_LIST 15
++ 
++@@ -316,8 +468,6 @@ static inline void health_alarm_execute(RRDHOST *host, ALARM_ENTRY *ae) {
++         goto done;
++     }
++ 
++-    static char command_to_run[ALARM_EXEC_COMMAND_LENGTH + 1];
++-
++     const char *exec      = (ae->exec)      ? ae->exec      : host->health_default_exec;
++     const char *recipient = (ae->recipient) ? ae->recipient : host->health_default_recipient;
++ 
++@@ -381,49 +531,53 @@ static inline void health_alarm_execute(RRDHOST *host, ALARM_ENTRY *ae) {
++ 
++     char *edit_command = ae->source ? health_edit_command_from_source(ae->source) : strdupz("UNKNOWN=0=UNKNOWN");
++ 
++-    snprintfz(command_to_run, ALARM_EXEC_COMMAND_LENGTH, "exec %s '%s' '%s' '%u' '%u' '%u' '%lu' '%s' '%s' '%s' '%s' '%s' '" NETDATA_DOUBLE_FORMAT_ZERO
++-        "' '" NETDATA_DOUBLE_FORMAT_ZERO
++-        "' '%s' '%u' '%u' '%s' '%s' '%s' '%s' '%s' '%s' '%d' '%d' '%s' '%s' '%s' '%s' '%s'",
++-              exec,
++-              recipient,
++-              host->registry_hostname,
++-              ae->unique_id,
++-              ae->alarm_id,
++-              ae->alarm_event_id,
++-              (unsigned long)ae->when,
++-              ae->name,
++-              ae->chart?ae->chart:"NOCHART",
++-              ae->family?ae->family:"NOFAMILY",
++-              rrdcalc_status2string(ae->new_status),
++-              rrdcalc_status2string(ae->old_status),
++-              ae->new_value,
++-              ae->old_value,
++-              ae->source?ae->source:"UNKNOWN",
++-              (uint32_t)ae->duration,
++-              (uint32_t)ae->non_clear_duration,
++-              ae->units?ae->units:"",
++-              ae->info?ae->info:"",
++-              ae->new_value_string,
++-              ae->old_value_string,
++-              (expr && expr->source)?expr->source:"NOSOURCE",
++-              (expr && expr->error_msg)?buffer_tostring(expr->error_msg):"NOERRMSG",
++-              n_warn,
++-              n_crit,
++-              buffer_tostring(warn_alarms),
++-              buffer_tostring(crit_alarms),
++-              ae->classification?ae->classification:"Unknown",
++-              edit_command,
++-              host != localhost ? host->machine_guid:""
++-    );
++-
++-    ae->flags |= HEALTH_ENTRY_FLAG_EXEC_RUN;
++-    ae->exec_run_timestamp = now_realtime_sec(); /* will be updated by real time after spawning */
++-
++-    debug(D_HEALTH, "executing command '%s'", command_to_run);
++-    ae->flags |= HEALTH_ENTRY_FLAG_EXEC_IN_PROGRESS;
++-    ae->exec_spawn_serial = spawn_enq_cmd(command_to_run);
++-    enqueue_alarm_notify_in_progress(ae);
++-
+++    BUFFER *wb = buffer_create(8192);
+++    bool ok = prepare_command(wb,
+++                              exec,
+++                              recipient,
+++                              host->registry_hostname,
+++                              ae->unique_id,
+++                              ae->alarm_id,
+++                              ae->alarm_event_id,
+++                              (unsigned long)ae->when,
+++                              ae->name,
+++                              ae->chart?ae->chart:"NOCHART",
+++                              ae->family?ae->family:"NOFAMILY",
+++                              rrdcalc_status2string(ae->new_status),
+++                              rrdcalc_status2string(ae->old_status),
+++                              ae->new_value,
+++                              ae->old_value,
+++                              ae->source?ae->source:"UNKNOWN",
+++                              (uint32_t)ae->duration,
+++                              (uint32_t)ae->non_clear_duration,
+++                              ae->units?ae->units:"",
+++                              ae->info?ae->info:"",
+++                              ae->new_value_string,
+++                              ae->old_value_string,
+++                              (expr && expr->source)?expr->source:"NOSOURCE",
+++                              (expr && expr->error_msg)?buffer_tostring(expr->error_msg):"NOERRMSG",
+++                              n_warn,
+++                              n_crit,
+++                              buffer_tostring(warn_alarms),
+++                              buffer_tostring(crit_alarms),
+++                              ae->classification?ae->classification:"Unknown",
+++                              edit_command,
+++                              host != localhost ? host->machine_guid:"");
+++
+++    const char *command_to_run = buffer_tostring(wb);
+++    if (ok) {
+++        ae->flags |= HEALTH_ENTRY_FLAG_EXEC_RUN;
+++        ae->exec_run_timestamp = now_realtime_sec(); /* will be updated by real time after spawning */
+++
+++        debug(D_HEALTH, "executing command '%s'", command_to_run);
+++        ae->flags |= HEALTH_ENTRY_FLAG_EXEC_IN_PROGRESS;
+++        ae->exec_spawn_serial = spawn_enq_cmd(command_to_run);
+++        enqueue_alarm_notify_in_progress(ae);
+++    } else {
+++        error("Failed to format command arguments");
+++    }
+++ 
+++    buffer_free(wb);
++     freez(edit_command);
++     buffer_free(warn_alarms);
++     buffer_free(crit_alarms);
++@@ -729,19 +883,6 @@ static void init_pending_foreach_alarms(RRDHOST *host) {
++  * @return It always returns NULL
++  */
++ 
++-#define WORKER_HEALTH_JOB_RRD_LOCK           0
++-#define WORKER_HEALTH_JOB_HOST_LOCK          1
++-#define WORKER_HEALTH_JOB_DB_QUERY           2
++-#define WORKER_HEALTH_JOB_CALC_EVAL          3
++-#define WORKER_HEALTH_JOB_WARNING_EVAL       4
++-#define WORKER_HEALTH_JOB_CRITICAL_EVAL      5
++-#define WORKER_HEALTH_JOB_ALARM_LOG_ENTRY    6
++-#define WORKER_HEALTH_JOB_ALARM_LOG_PROCESS  7
++-
++-#if WORKER_UTILIZATION_MAX_JOB_TYPES < 8
++-#error WORKER_UTILIZATION_MAX_JOB_TYPES has to be at least 8
++-#endif
++-
++ void *health_main(void *ptr) {
++     worker_register("HEALTH");
++     worker_register_job_name(WORKER_HEALTH_JOB_RRD_LOCK, "rrd lock");
++diff --git a/health/notifications/alarm-notify.sh.in b/health/notifications/alarm-notify.sh.in
++index 0dfecade5..d22397ee9 100755
++--- a/health/notifications/alarm-notify.sh.in
+++++ b/health/notifications/alarm-notify.sh.in
++@@ -250,7 +250,7 @@ fi
++ # -----------------------------------------------------------------------------
++ # find a suitable hostname to use, if netdata did not supply a hostname
++ 
++-if [ -z ${args_host} ]; then
+++if [ -z "${args_host}" ]; then
++   this_host=$(hostname -s 2>/dev/null)
++   host="${this_host}"
++   args_host="${this_host}"
++diff --git a/libnetdata/inlined.h b/libnetdata/inlined.h
++index 5c265fc01..faf36924f 100644
++--- a/libnetdata/inlined.h
+++++ b/libnetdata/inlined.h
++@@ -182,6 +182,42 @@ static inline void sanitize_json_string(char *dst, const char *src, size_t dst_s
++     *dst = '\0';
++ }
++ 
+++static inline bool sanitize_command_argument_string(char *dst, const char *src, size_t dst_size) {
+++    // skip leading dashes
+++    while (src[0] == '-')
+++        src++;
+++
+++    // escape single quotes
+++    while (src[0] != '\0') {
+++        if (src[0] == '\'') {
+++            if (dst_size < 4)
+++                return false;
+++
+++            dst[0] = '\''; dst[1] = '\\'; dst[2] = '\''; dst[3] = '\'';
+++
+++            dst += 4;
+++            dst_size -= 4;
+++        } else {
+++            if (dst_size < 1)
+++                return false;
+++
+++            dst[0] = src[0];
+++
+++            dst += 1;
+++            dst_size -= 1;
+++        }
+++
+++        src++;
+++    }
+++
+++    // make sure we have space to terminate the string
+++    if (dst_size == 0)
+++        return false;
+++    *dst = '\0';
+++
+++    return true;
+++}
+++
++ static inline int read_file(const char *filename, char *buffer, size_t size) {
++     if(unlikely(!size)) return 3;
++ 
++diff --git a/spawn/spawn.c b/spawn/spawn.c
++index 051955e88..f326f8881 100644
++--- a/spawn/spawn.c
+++++ b/spawn/spawn.c
++@@ -8,7 +8,7 @@ int spawn_thread_shutdown;
++ 
++ struct spawn_queue spawn_cmd_queue;
++ 
++-static struct spawn_cmd_info *create_spawn_cmd(char *command_to_run)
+++static struct spawn_cmd_info *create_spawn_cmd(const char *command_to_run)
++ {
++     struct spawn_cmd_info *cmdinfo;
++ 
++@@ -57,7 +57,7 @@ static void init_spawn_cmd_queue(void)
++ /*
++  * Returns serial number of the enqueued command
++  */
++-uint64_t spawn_enq_cmd(char *command_to_run)
+++uint64_t spawn_enq_cmd(const char *command_to_run)
++ {
++     unsigned queue_size;
++     uint64_t serial;
++diff --git a/spawn/spawn.h b/spawn/spawn.h
++index a9f1a0744..6e9e51ef0 100644
++--- a/spawn/spawn.h
+++++ b/spawn/spawn.h
++@@ -84,7 +84,7 @@ void spawn_init(void);
++ void spawn_server(void);
++ void spawn_client(void *arg);
++ void destroy_spawn_cmd(struct spawn_cmd_info *cmdinfo);
++-uint64_t spawn_enq_cmd(char *command_to_run);
+++uint64_t spawn_enq_cmd(const char *command_to_run);
++ void spawn_wait_cmd(uint64_t serial, int *exit_status, time_t *exec_run_timestamp);
++ void spawn_deq_cmd(struct spawn_cmd_info *cmdinfo);
++ struct spawn_cmd_info *spawn_get_unprocessed_cmd(void);
