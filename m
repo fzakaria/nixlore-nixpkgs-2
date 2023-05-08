@@ -1,60 +1,24 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioesphomeapi: 13.7.3 -> 13.7.4
-Date: Mon, 08 May 2023 08:41:05 +0000
-Message-ID: <230631.c1537978477@nixpkgs.nixlore.dev>
-In-Reply-To: <230631@nixpkgs.nixlore.dev>
-References: <230631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fakeredis: 2.11.2 -> 2.12.0
+Date: Mon, 08 May 2023 08:41:49 +0000
+Message-ID: <230632.c1537979312@nixpkgs.nixlore.dev>
+In-Reply-To: <230632@nixpkgs.nixlore.dev>
+References: <230632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230631#issuecomment-1537978477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230632#issuecomment-1537979312
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230631` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 230632` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  6 packages built:
 
-- home-assistant-component-tests.snooz
-
-  38 packages built:
-
-- esphome
-- esphome.dist
-- home-assistant-component-tests.airthings_ble
-- home-assistant-component-tests.aranet
-- home-assistant-component-tests.bluemaestro
-- home-assistant-component-tests.bluetooth_adapters
-- home-assistant-component-tests.bluetooth_le_tracker
-- home-assistant-component-tests.bthome
-- home-assistant-component-tests.dormakaba_dkey
-- home-assistant-component-tests.esphome
-- home-assistant-component-tests.eufylife_ble
-- home-assistant-component-tests.fjaraskupan
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.homekit_controller
-- home-assistant-component-tests.ibeacon
-- home-assistant-component-tests.inkbird
-- home-assistant-component-tests.kegtron
-- home-assistant-component-tests.keymitt_ble
-- home-assistant-component-tests.ld2410_ble
-- home-assistant-component-tests.led_ble
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.mopeka
-- home-assistant-component-tests.oralb
-- home-assistant-component-tests.qingping
-- home-assistant-component-tests.rapt_ble
-- home-assistant-component-tests.ruuvitag_ble
-- home-assistant-component-tests.sensorpro
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.switchbot
-- home-assistant-component-tests.thermobeacon
-- home-assistant-component-tests.thermopro
-- home-assistant-component-tests.tilt_ble
-- home-assistant-component-tests.xiaomi_ble
-- home-assistant-component-tests.yalexs_ble
-- python310Packages.aioesphomeapi
-- python310Packages.aioesphomeapi.dist
-- python311Packages.aioesphomeapi
-- python311Packages.aioesphomeapi.dist
+- baserow
+- python310Packages.celery-redbeat
+- python310Packages.fakeredis
+- python310Packages.fastapi-mail
+- python311Packages.fakeredis
+- python311Packages.fastapi-mail
