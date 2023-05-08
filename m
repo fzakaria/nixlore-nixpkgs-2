@@ -1,15 +1,27 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `jellyfin-web` 10.8.10 is unable to be used on Chrome versions lower than 80
-Date: Mon, 08 May 2023 14:45:41 +0000
-Message-ID: <229899.c1538481920@nixpkgs.nixlore.dev>
-In-Reply-To: <229899@nixpkgs.nixlore.dev>
-References: <229899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cryptomator: 1.6.14 -> 1.8.0
+Date: Mon, 08 May 2023 19:07:14 +0000
+Message-ID: <229950.rc1187793461@nixpkgs.nixlore.dev>
+In-Reply-To: <229950.rc1185810520@nixpkgs.nixlore.dev>
+References: <229950@nixpkgs.nixlore.dev> <229950.rc1185810520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229899#issuecomment-1538481920
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229950#discussion_r1187793461
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just built locally and this operator no longer seems to be used in that minified bundle, so I think this issue can be closed: I'll assign it to @willox to confirm though. Thanks for the report!
+> diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
+> @@ -6,13 +6,13 @@
+> [...]
+> +  version = "1.8.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "cryptomator";
+>      repo = "cryptomator";
+>      rev = version;
+> -    sha256 = "sha256-ArOYL3xj2HiXXu1Bymd5mciMsmikCDvxr5M3LMqZgYA=";
+> +    sha256 = "sha256-2nCaSL7OlS9f+PZPh0YiMvnjOaAqlQimkKWDSjSP+bQ=";
+
+@discite You most probably also need to change the hash of the dependencies. See line 40.
