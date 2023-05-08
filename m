@@ -1,15 +1,25 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 1Password: op-ssh-sign nowhere in PATH
-Date: Mon, 08 May 2023 20:38:22 +0000
-Message-ID: <230357.c1539018305@nixpkgs.nixlore.dev>
-In-Reply-To: <230357@nixpkgs.nixlore.dev>
-References: <230357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/harmonia: init service
+Date: Mon, 08 May 2023 21:18:25 +0000
+Message-ID: <230550.rc1187907219@nixpkgs.nixlore.dev>
+In-Reply-To: <230550.patch.76ffeaf06cf5@nixpkgs.nixlore.dev>
+References: <230550@nixpkgs.nixlore.dev> <230550.patch.76ffeaf06cf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230357#issuecomment-1539018305
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230550#discussion_r1187907219
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, that feature seems to have a bit of a subpar UX right now, I wonder if 1p would be open to fixing that on Nix specifically. See #230767 for a fix, lemme know if that works.
+> diff --git a/pkgs/tools/package-management/harmonia/default.nix b/pkgs/tools/package-management/harmonia/default.nix
+> @@ -35,6 +36,7 @@ rustPlatform.buildRustPackage rec {
+>      updateScript = nix-update-script {
+>        extraArgs = [ "--version-regex" "harmonia-v(.*)" ];
+>      };
+> +    tests = { inherit (nixosTests) harmonia; };
+>    };
+>  
+>    meta = with lib; {
+
+I just noticed that the meta section needs an update
