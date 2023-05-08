@@ -1,17 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cage: upgrade to wlroots 0_15
-Date: Mon, 08 May 2023 09:26:58 +0000
-Message-ID: <229711.c1538050791@nixpkgs.nixlore.dev>
-In-Reply-To: <229711@nixpkgs.nixlore.dev>
-References: <229711@nixpkgs.nixlore.dev>
+Subject: Re: wiki-js fails to start with Postgresql
+Date: Mon, 08 May 2023 09:59:57 +0000
+Message-ID: <229722.c1538100703@nixpkgs.nixlore.dev>
+In-Reply-To: <229722@nixpkgs.nixlore.dev>
+References: <229722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229711#issuecomment-1538050791
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229722#issuecomment-1538100703
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have you tried with `virtualisation.qemu.options = [ "-vga qxl" ]` ?
-
-I tested it locally (nix-build . -A nixosTests.cage)， cage still doesn't start normally
+@mpashton the username for the database is supposed to be `wiki-js` (note the dash). That's because we do socket authentication by default against postgresql and the user of `wiki-js.service` is also called `wiki-js` (because of the `DynamicUser` setting). So I'm pretty sure that this is not a bug and can be closed.
