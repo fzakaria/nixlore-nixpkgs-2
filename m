@@ -1,35 +1,36 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuplot: fix cross-compilation by disabling docs and demos
-Date: Mon, 08 May 2023 17:13:48 +0000
-Message-ID: <230734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuplot: fix cross-compilation by disabling docs and demos
+Date: Mon, 08 May 2023 17:13:49 +0000
+Message-ID: <230734.patch.e9d434cd0354@nixpkgs.nixlore.dev>
+In-Reply-To: <230734@nixpkgs.nixlore.dev>
+References: <230734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230734/commits/e9d434cd0354f3d9da4b310c57dfbacfb9735219
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Support cross-compilation for gnuplot.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (native)
-  - [x] aarch64-linux (cross)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Now we can cross-build rtl_433 completely!
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230734
-base-commit: 63695ed2076c33918243c5c695f150a1d45e0998
+ pkgs/tools/graphics/gnuplot/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/tools/graphics/gnuplot/default.nix b/pkgs/tools/graphics/gnuplot/default.nix
+index c95ec79534eb..2334aa6fdae0 100644
+--- a/pkgs/tools/graphics/gnuplot/default.nix
++++ b/pkgs/tools/graphics/gnuplot/default.nix
+@@ -68,6 +68,12 @@ in
+        --run '. ${./set-gdfontpath-from-fontconfig.sh}'
+   '';
+ 
++  # When cross-compiling, don't build docs and demos.
++  # Inspiration taken from https://sourceforge.net/p/gnuplot/gnuplot-main/merge-requests/10/
++  makeFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    "-C src"
++  ];
++
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
