@@ -1,116 +1,40 @@
-From: "Jonathan Zielinski" <jozi@dbc.dk>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/devpi-server: init
-Date: Mon, 08 May 2023 14:46:56 +0000
-Message-ID: <230696.patch.0c26ebe5e204@nixpkgs.nixlore.dev>
-In-Reply-To: <230696@nixpkgs.nixlore.dev>
-References: <230696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.into-dbus-python: 0.08 -> 0.8.2
+Date: Mon, 08 May 2023 14:49:50 +0000
+Message-ID: <230697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230696/commits/0c26ebe5e204966cd343298f678414a4225bd786
-X-GitHub-Login: 0z13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230697
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |  1 +
- .../services/web-servers/devpi-server.nix     | 78 +++++++++++++++++++
- 2 files changed, 79 insertions(+)
- create mode 100644 nixos/modules/services/web-servers/devpi-server.nix
+Diff: https://github.com/stratis-storage/into-dbus-python/compare/v0.08...v0.8.2
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 158762170714..c95de8fda729 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1253,6 +1253,7 @@
-   ./services/web-servers/apache-httpd/default.nix
-   ./services/web-servers/caddy/default.nix
-   ./services/web-servers/darkhttpd.nix
-+  ./services/web-servers/devpi-server.nix
-   ./services/web-servers/fcgiwrap.nix
-   ./services/web-servers/garage.nix
-   ./services/web-servers/hitch/default.nix
-diff --git a/nixos/modules/services/web-servers/devpi-server.nix b/nixos/modules/services/web-servers/devpi-server.nix
-new file mode 100644
-index 000000000000..e757546db372
---- /dev/null
-+++ b/nixos/modules/services/web-servers/devpi-server.nix
-@@ -0,0 +1,78 @@
-+{ pkgs, lib, config, ... }:
-+with lib;
-+let
-+  serviceName = "devpi-server";
-+  cfg = config.services.${serviceName};
-+  serverDir = "/var/lib/devpi";
-+in {
-+  options.services.devpi-server = {
-+    enable = mkEnableOption (mdDoc "Devpi Server");
-+
-+    primaryUrl = mkOption {
-+      type = types.str;
-+      description = mdDoc "Url for the primary node. Required option for replica nodes.";
-+    };
-+
-+    replica = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = mdDoc ''
-+        Run node as a replica.
-+        Requires the secretFile option and the primaryUrl to be enabled.
-+      '';
-+    };
-+
-+    secretFile = mkOption {
-+      type = types.str;
-+      description = mdDoc ''
-+        Path to a shared secret file used for synchronization,
-+        Required for all nodes in a replica/primary setup.
-+      '';
-+    };
-+
-+    server.port = mkOption {
-+      type = types.port;
-+      default = 3141;
-+      description = mdDoc "The port on which Devpi Server will listen.";
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+
-+    systemd.services."${serviceName}" = {
-+      enable = true;
-+      wants = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      after    = [ "network-online.target" ];
-+      preStart = ''
-+        if [ -f ${serverDir}/.nodeinfo ]; then
-+          # already initialized the package index, exit gracefully
-+          exit 0
-+        fi
-+        ${pkgs.devpi-server}/bin/devpi-init --serverdir ${serverDir} '' +
-+        strings.optionalString cfg.replica
-+        "--role=replica --master-url=${cfg.primaryUrl}";
-+
-+      serviceConfig = {
-+        Restart = "always";
-+        ExecStart = let
-+          args = [
-+            "--request-timeout=5"
-+            "--serverdir=${serverDir}"
-+            "--secretfile=\${CREDENTIALS_DIRECTORY}/devpi-secret-file"
-+          ] ++
-+          (if cfg.replica
-+          then [
-+             "--role=replica"
-+             "--master-url=${cfg.primaryUrl}"
-+           ]
-+           else [ "--role=master" ]);
-+        in
-+          "${pkgs.devpi-server}/bin/devpi-server ${concatStringsSep " " args}";
-+        DynamicUser = true;
-+        StateDirectory = "devpi";
-+        LoadCredential = [ "devpi-secret-file:${cfg.secretFile}" ];
-+      };
-+    };
-+  };
-+}
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230697
+base-commit: 69b81aff5f43bd2490221209f636316949faee9e
