@@ -1,40 +1,83 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.m3u8: 0.9.0 -> 3.4.0
-Date: Mon, 08 May 2023 13:20:16 +0000
-Message-ID: <230682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.m3u8: 0.9.0 -> 3.4.0
+Date: Mon, 08 May 2023 13:20:17 +0000
+Message-ID: <230682.patch.c8fed841a9a5@nixpkgs.nixlore.dev>
+In-Reply-To: <230682@nixpkgs.nixlore.dev>
+References: <230682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230682/commits/c8fed841a9a5f35fdec7eb4fa53c706ef7b2beb2
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Diff: https://github.com/globocom/m3u8/compare/0.9.0...3.4.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230682
-base-commit: c0c84d52922776b0eebd8ede2ccaad3661014de6
+ .../python-modules/m3u8/default.nix           | 39 +++++++++++--------
+ 1 file changed, 23 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/m3u8/default.nix b/pkgs/development/python-modules/m3u8/default.nix
+index 6bb735e6de72..a1f2a0dd4d96 100644
+--- a/pkgs/development/python-modules/m3u8/default.nix
++++ b/pkgs/development/python-modules/m3u8/default.nix
+@@ -1,32 +1,40 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, fetchpatch, requests, iso8601, bottle, pytestCheckHook }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, iso8601
++, bottle
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "m3u8";
+-  version = "0.9.0";
++  version = "3.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "globocom";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-EfHhmV2otEgEy2OVohS+DF7dk97GFdWZ4cFCERZBmlA=";
++    hash = "sha256-jfCmvAb7bF6nYFNUPXVG61x0RiO4vcyR+x7WzgPRLxI=";
+   };
+ 
+-  patches = [
+-    # Fix hardcoded /tmp dir (fix build on Hydra)
+-    (fetchpatch {
+-      url = "https://github.com/globocom/m3u8/commit/cf7ae5fda4681efcea796cd7c51c02f152c36009.patch";
+-      hash = "sha256-SEETpIJQddid8D//6DVrSGs/BqDeMOzufE0bBrm+/xY=";
+-    })
++  propagatedBuildInputs = [
++    iso8601
+   ];
+ 
+-  propagatedBuildInputs = [ requests iso8601 ];
++  nativeCheckInputs = [
++    bottle
++    pytestCheckHook
++  ];
+ 
+-  nativeCheckInputs = [ bottle pytestCheckHook ];
++  disabledTests = [
++    # Tests require network access
++    "test_load_should_create_object_from_uri"
++    "test_load_should_create_object_from_uri_with_relative_segments"
++    "test_load_should_remember_redirect"
++  ];
+ 
+-  pytestFlagsArray = [
+-    "tests/test_parser.py"
+-    "tests/test_model.py"
+-    "tests/test_variant_m3u8.py"
++  pythonImportsCheck = [
++    "m3u8"
+   ];
+ 
+   meta = with lib; {
+@@ -36,4 +44,3 @@ buildPythonPackage rec {
+     maintainers = with maintainers; [ Scriptkiddi ];
+   };
+ }
+-
