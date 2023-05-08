@@ -1,28 +1,20 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: fix inputDerivation with passAsFile
-Date: Mon, 08 May 2023 20:54:55 +0000
-Message-ID: <230666.rc1187890094@nixpkgs.nixlore.dev>
-In-Reply-To: <230666.rc1187616670@nixpkgs.nixlore.dev>
-References: <230666@nixpkgs.nixlore.dev> <230666.rc1187616670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.libhwy: fix build
+Date: Mon, 08 May 2023 21:06:17 +0000
+Message-ID: <230761.c1539050631@nixpkgs.nixlore.dev>
+In-Reply-To: <230761@nixpkgs.nixlore.dev>
+References: <230761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230666#discussion_r1187890094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230761#issuecomment-1539050631
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -545,7 +545,12 @@ lib.extendDerivation
->         # binaries). By writing this to $out, Nix can find and register
->         # them as runtime dependencies (since Nix greps for store paths
->         # through $out to find them)
-> -       args = [ "-c" "export > $out" ];
-> +       args = [ "-c" ''
-> +         export > $out
-> +         for var in $passAsFile; do
-> +             eval echo "\$(< \$${var}Path)" >> $out
+```
+nix-repl> pkgsCross.aarch64-multiplatform.stdenv.hostPlatform.extensions.library
+".so"
+```
 
-> `_` to avoid clobbering
-
-Avoid clobbering what?
+It was a more recent addition — you weren't checking an older Nixpkgs, were you?
