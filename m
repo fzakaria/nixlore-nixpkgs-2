@@ -1,43 +1,38 @@
-From: "Hugo Ludmann" <ludmann.h@protonmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [Backports] netdata: from 1.36.1 to 1.37.1
-Date: Mon, 08 May 2023 18:16:10 +0000
-Message-ID: <230748.patch.b488ca0d4451@nixpkgs.nixlore.dev>
-In-Reply-To: <230748@nixpkgs.nixlore.dev>
-References: <230748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsForQt5.qtconnectivity: fix build on darwin
+Date: Mon, 08 May 2023 18:17:01 +0000
+Message-ID: <230749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230748/commits/b488ca0d44516e4d09aa4787c177384eef42b495
-X-GitHub-Login: HLudmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230749
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security / Patch updates:
+###### Description of changes
 
-- 2 security patches in 1.37.0: https://github.com/netdata/netdata/releases/tag/v1.37.0
-- crash patches in 1.37.1: https://github.com/netdata/netdata/releases/tag/v1.37.1
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/system/netdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index d27ebc4e2a64..ac84f095f36f 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -19,14 +19,14 @@ with lib;
- let
-   go-d-plugin = callPackage ./go.d.plugin.nix {};
- in stdenv.mkDerivation rec {
--  version = "1.36.1";
-+  version = "1.37.1";
-   pname = "netdata";
- 
-   src = fetchFromGitHub {
-     owner = "netdata";
-     repo = "netdata";
-     rev = "v${version}";
--    sha256 = "sha256-Msbzfcxq9hqerA9eXuMle+pAhDAAWWE/v0DKXgnhEnM=";
-+    sha256-SsrdjFENPkI7Ed1gKt28sygJ5NgZ5un+5baIQ3Kv7yE=
-     fetchSubmodules = true;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/230749
+base-commit: bac54b0a472cfbc08af11ff337cd9c3d736959ad
