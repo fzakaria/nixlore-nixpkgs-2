@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: backport patch for musl 1.2.4
-Date: Sun, 07 May 2023 21:43:08 +0000
-Message-ID: <229673.merged.1683495788@nixpkgs.nixlore.dev>
-In-Reply-To: <229673@nixpkgs.nixlore.dev>
-References: <229673@nixpkgs.nixlore.dev>
+Subject: Re: PANGO - Some fonts don't work on nixos 22.11
+Date: Mon, 08 May 2023 07:54:07 +0000
+Message-ID: <229585.c1537914897@nixpkgs.nixlore.dev>
+In-Reply-To: <229585@nixpkgs.nixlore.dev>
+References: <229585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229673
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229585#issuecomment-1537914897
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ad28c1ebcb3720cbda10a03442aab55331ae2738.
+Fun fact, this seems to be present in nixos-unstable too.
