@@ -1,17 +1,29 @@
-From: "gr4phite" <gr4phite@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xivauncher
-Date: Mon, 08 May 2023 09:02:05 +0000
-Message-ID: <229476.c1538015169@nixpkgs.nixlore.dev>
-In-Reply-To: <229476@nixpkgs.nixlore.dev>
-References: <229476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] killport: init at 0.8.0
+Date: Mon, 08 May 2023 09:39:09 +0000
+Message-ID: <229259.rc1187244056@nixpkgs.nixlore.dev>
+In-Reply-To: <229259.rc1187051321@nixpkgs.nixlore.dev>
+References: <229259@nixpkgs.nixlore.dev> <229259.rc1187051321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229476#issuecomment-1538015169
-X-GitHub-Login: gr4phite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229259#discussion_r1187244056
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Having this same issue on kernel 6.3.1
+> diff --git a/pkgs/tools/misc/killport/default.nix b/pkgs/tools/misc/killport/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    hash = "sha256-sPmHrq/VVSwgUczNdDkgx/+aSETjry4WJ6YfIeIrjGU=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-u5HJLBT8hYKaJQBFaJUb2yyQrmPsN6+P0mTH+iHDPu0=";
+> +
+> +  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
 
-Same here after upgrading the kernel.
+> This suggestion seems to break build on `x86_64-darwin`
+
+Yes, sorry about this. I guess the global SDK bump is really an urgent need on that platform.
