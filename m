@@ -1,17 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add LTS version of GnuPG and update libgcrypt to latest LTS version
-Date: Sun, 07 May 2023 17:50:51 +0000
-Message-ID: <226006.c1537503346@nixpkgs.nixlore.dev>
-In-Reply-To: <226006@nixpkgs.nixlore.dev>
-References: <226006@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.4.0_=E2=86=92_4.5.0?=
+Date: Mon, 08 May 2023 18:59:18 +0000
+Message-ID: <225735.rc1187786532@nixpkgs.nixlore.dev>
+In-Reply-To: <225735.patch.d0329be29789@nixpkgs.nixlore.dev>
+References: <225735@nixpkgs.nixlore.dev> <225735.patch.d0329be29789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226006#issuecomment-1537503346
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225735#discussion_r1187786532
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It makes sense to me that an LTS version of a package, in this case `gnupg22` depends on other LTS packages, here `libgcrypt_1_8`, rather than current versions.
+> diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
+> @@ -22,19 +20,32 @@ ocamlPackages.buildDunePackage {
+> [...]
+>      digestif
+> +    dune-site
+>      ezjsonm
+>      fileutils
+>      fmt
+>      jingoo
+> -    lambdasoup
+> +    (lambdasoup.overrideAttrs (old: rec {
 
-ℹ️ https://github.com/NixOS/nixpkgs/pull/230553
+This local override is not needed, see: #230755.
