@@ -1,32 +1,32 @@
 From: "fetsorn" <fetsorn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/29] perf-linux: fix typo
-Date: Mon, 08 May 2023 18:25:29 +0000
-Message-ID: <230753.patch.849897fa300d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/29] polypane: fix typo
+Date: Mon, 08 May 2023 18:25:30 +0000
+Message-ID: <230753.patch.0d90723fb036@nixpkgs.nixlore.dev>
 In-Reply-To: <230753@nixpkgs.nixlore.dev>
 References: <230753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230753/commits/849897fa300db00a7957d7d94ef88459d7bd4afc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230753/commits/0d90723fb0363a5e991d8e5ac58ebea8214add2b
 X-GitHub-Login: fetsorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"embeded" -> "embedded"
+"acessibility" -> "accessibility"
 ---
- pkgs/os-specific/linux/kernel/perf/default.nix | 2 +-
+ pkgs/applications/networking/browsers/polypane/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
-index 1ae1bae26fd6..620ecfc43df2 100644
---- a/pkgs/os-specific/linux/kernel/perf/default.nix
-+++ b/pkgs/os-specific/linux/kernel/perf/default.nix
-@@ -148,7 +148,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/applications/networking/browsers/polypane/default.nix b/pkgs/applications/networking/browsers/polypane/default.nix
+index 40c7fda9dbad..6d264e9abc49 100644
+--- a/pkgs/applications/networking/browsers/polypane/default.nix
++++ b/pkgs/applications/networking/browsers/polypane/default.nix
+@@ -27,7 +27,7 @@ in appimageTools.wrapType2 {
+   '';
  
-   preFixup = ''
-     # Pull in 'objdump' into PATH to make annotations work.
--    # The embeded Python interpreter will search PATH to calculate the Python path configuration(Should be fixed by upstream).
-+    # The embedded Python interpreter will search PATH to calculate the Python path configuration(Should be fixed by upstream).
-     # Add python.interpreter to PATH for now.
-     wrapProgram $out/bin/perf \
-       --prefix PATH : ${lib.makeBinPath [ binutils-unwrapped python3 ]}
+   meta = with lib; {
+-    description = "Browser with unified devtools targeting responsability and acessibility";
++    description = "Browser with unified devtools targeting responsability and accessibility";
+     longDescription = ''
+       The stand-alone browser for ambitious developers that want to build responsive,
+       accessible and performant websites in a fraction of the time it takes with other browsers.
