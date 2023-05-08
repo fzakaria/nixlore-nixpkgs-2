@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert #224474, git completion command patching
-Date: Mon, 08 May 2023 20:01:22 +0000
-Message-ID: <229540.merged.1683576082@nixpkgs.nixlore.dev>
-In-Reply-To: <229540@nixpkgs.nixlore.dev>
-References: <229540@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gnome-obfuscate_0.0.7_=E2=86=92_0.0.9?=
+Date: Mon, 08 May 2023 20:52:22 +0000
+Message-ID: <229506.closed.1683579142@nixpkgs.nixlore.dev>
+In-Reply-To: <229506@nixpkgs.nixlore.dev>
+References: <229506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229506
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cc8e3e9c1f52395c996a6ec1924b21ec17bff86a.
+Closed.
