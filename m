@@ -1,40 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/iso-image: targetPlatform -> hostPlatform
-Date: Mon, 08 May 2023 11:51:25 +0000
-Message-ID: <230665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/iso-image: targetPlatform -> hostPlatform
+Date: Mon, 08 May 2023 11:51:26 +0000
+Message-ID: <230665.patch.bf7de549b97e@nixpkgs.nixlore.dev>
+In-Reply-To: <230665@nixpkgs.nixlore.dev>
+References: <230665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230665/commits/bf7de549b97ed64658b2d90d7a3f3c3cb0c64984
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is not a compiler, and therefore does not need to care about the target platform.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is not a compiler, and therefore does not need to care about the
+target platform.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230665
-base-commit: db8212648590e22de0c278fb6e0d85376cf5aa82
+ nixos/modules/installer/cd-dvd/iso-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+index ea17e2a705ed..fcdee1bc0960 100644
+--- a/nixos/modules/installer/cd-dvd/iso-image.nix
++++ b/nixos/modules/installer/cd-dvd/iso-image.nix
+@@ -473,7 +473,7 @@ in
+     };
+ 
+     isoImage.squashfsCompression = mkOption {
+-      default = with pkgs.stdenv.targetPlatform; "xz -Xdict-size 100% "
++      default = with pkgs.stdenv.hostPlatform; "xz -Xdict-size 100% "
+                 + lib.optionalString isx86 "-Xbcj x86"
+                 # Untested but should also reduce size for these platforms
+                 + lib.optionalString isAarch "-Xbcj arm"
