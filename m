@@ -1,67 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `rocm-llvm-llvm` build failure on x86_64-linux as of `852f4bea`
-Date: Mon, 08 May 2023 03:25:41 +0000
-Message-ID: <230608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkd3d: 1.7 -> 1.7.1
+Date: Mon, 08 May 2023 03:45:53 +0000
+Message-ID: <230571.merged.1683517553@nixpkgs.nixlore.dev>
+In-Reply-To: <230571@nixpkgs.nixlore.dev>
+References: <230571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230608
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230571
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Issue description
-Build of `rocm-llvm-llvm` failed on x86_64-linux as of 852f4bea7f8c89dee6088f5264c1dee8b120122e. This is currently breaking `python3Packages.wandb`.
-
-```
-error: builder for '/nix/store/6smlshbv8pmfc4vxlnj0hbw9azmh1s1n-rocm-llvm-llvm-5.4.4.drv' failed with exit code 1;
-       last 10 log lines:
-       > [2138/3027] Building CXX object tools/llvm-dwarfutil/CMakeFiles/llvm-dwarfutil.dir/llvm-dwarfutil.cpp.o
-       > [2139/3027] Building CXX object tools/llvm-dwp/CMakeFiles/llvm-dwp.dir/llvm-dwp.cpp.o
-       > [2140/3027] Linking CXX executable bin/llvm-dwarfutil
-       > [2141/3027] Linking CXX executable bin/llvm-dwp
-       > FAILED: bin/llvm-dwp
-       > : && /nix/store/gm9kmfgrx7v1vzabd3i4qh4k8fdq5vf2-gcc-wrapper-12.2.0/bin/g++ -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -pedantic -Wno-long-long -Wimplicit-fallthrough -Wno-maybe-uninitialized -Wno-class-memaccess -Wno-redundant-move -Wno-pessimizing-move -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wmisleading-indentation -fdiagnostics-color -ffunction-sections -fdata-sections -O3 -DNDEBUG -Wl,-rpath-link,/build/source/llvm/build/./lib  -Wl,--gc-sections tools/llvm-dwp/CMakeFiles/llvm-dwp.dir/llvm-dwp.cpp.o -o bin/llvm-dwp  -Wl,-rpath,"\$ORIGIN/../lib"  lib/libLLVMAMDGPUCodeGen.a  lib/libLLVMX86CodeGen.a  lib/libLLVMNVPTXCodeGen.a  lib/libLLVMAMDGPUDesc.a  lib/libLLVMX86Desc.a  lib/libLLVMNVPTXDesc.a  lib/libLLVMAMDGPUInfo.a  lib/libLLVMX86Info.a  lib/libLLVMNVPTXInfo.a  lib/libLLVMDebugInfoDWARF.a  lib/libLLVMDWP.a  lib/libLLVMMC.a  lib/libLLVMObject.a  lib/libLLVMSupport.a  lib/libLLVMPasses.a  lib/libLLVMCoroutines.a  lib/libLLVMObjCARCOpts.a  lib/libLLVMAMDGPUUtils.a  lib/libLLVMMIRParser.a  lib/libLLVMMCDisassembler.a  lib/libLLVMGlobalISel.a  lib/libLLVMCFGuard.a  lib/libLLVMAsmPrinter.a  lib/libLLVMipo.a  lib/libLLVMInstrumentation.a  lib/libLLVMFrontendOpenMP.a  lib/libLLVMIRReader.a  lib/libLLVMAsmParser.a  lib/libLLVMLinker.a  lib/libLLVMSelectionDAG.a  lib/libLLVMCodeGen.a  lib/libLLVMScalarOpts.a  lib/libLLVMAggressiveInstCombine.a  lib/libLLVMInstCombine.a  lib/libLLVMBitWriter.a  lib/libLLVMVectorize.a  lib/libLLVMTransformUtils.a  lib/libLLVMTarget.a  lib/libLLVMAnalysis.a  lib/libLLVMProfileData.a  lib/libLLVMSymbolize.a  lib/libLLVMDebugInfoDWARF.a  lib/libLLVMDebugInfoPDB.a  lib/libLLVMObject.a  lib/libLLVMBitReader.a  lib/libLLVMMCParser.a  lib/libLLVMMC.a  lib/libLLVMTextAPI.a  lib/libLLVMDebugInfoCodeView.a  lib/libLLVMDebugInfoMSF.a  lib/libLLVMCore.a  lib/libLLVMBinaryFormat.a  lib/libLLVMRemarks.a  lib/libLLVMBitstreamReader.a  lib/libLLVMSupport.a  -lrt  -ldl  -lm  /nix/store/ccdhnam1h7nsv87q0lhg94rzp12581sk-zlib-1.2.13/lib/libz.so  /nix/store/7a130nswgdwka09kgs0qimi4ln2lfjnb-ncurses-6.4/lib/libtinfo.so  lib/libLLVMDemangle.a && :
-       > /nix/store/0l09gpc2xpadn5qfbanaisllibacijfz-binutils-2.40/bin/ld: final link failed: No space left on device
-       > collect2: error: ld returned 1 exit status
-       > [2142/3027] Building CXX object tools/llvm-exegesis/CMakeFiles/llvm-exegesis.dir/llvm-exegesis.cpp.o
-       > ninja: build stopped: subcommand failed.
-       For full logs, run 'nix log /nix/store/6smlshbv8pmfc4vxlnj0hbw9azmh1s1n-rocm-llvm-llvm-5.4.4.drv'.
-error: 1 dependencies of derivation '/nix/store/b27ms5vpsafqjcrr6w42k2k7nhma967v-python3.10-triton-2.0.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/38m0dswcsa403ba0wglfmv88nxb599gf-python3.10-torch-2.0.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/bn31xnv5379q8i3ag5x04x23apigi62x-python3.10-wandb-0.15.0.drv' failed to build
-```
-
-[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/4910011226)
-
-python3Packages.wandb maintainers cc: @samuela
-rocm-llvm-llvm maintainers cc: 
-Other cc: n/a
-
-### Steps to reproduce
-1. Checkout nixpkgs at commit 852f4bea7f8c89dee6088f5264c1dee8b120122e
-2. Run `nix-build -A rocm-llvm-llvm`
-
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-1036-azure, Ubuntu, 22.04.2 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.0`
- - nixpkgs: `/nix/store/c29xdsyzw1alhfcrm9zlgww669ws52gb-source`
-```
-
-Contents of `~/.config/nixpkgs/config.nix`:
-```
-{ allowUnfree = true; cudaSupport = true; cudaCapabilities = ["8.0"]; }
-```
-
-## Misc.
-This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
-- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/4910011226) that created this issue.
-- Internal tags: -7739510477942632434 -4570416799985087267
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/230608
+Merged into master as f3e3c94786a6a1aaecc5b309f35777f0e61ad59b.
