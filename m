@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fetsorn" <fetsorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.haskell-snake: fix typo
-Date: Mon, 08 May 2023 16:31:15 +0000
-Message-ID: <230724.merged.1683563475@nixpkgs.nixlore.dev>
-In-Reply-To: <230724@nixpkgs.nixlore.dev>
-References: <230724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.test-sandbox-compose: fix typo
+Date: Mon, 08 May 2023 16:31:28 +0000
+Message-ID: <230726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230724
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230726
+X-GitHub-Login: fetsorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fda0d66608da62d1d65f0611dc4fd38a9352da9d.
+###### Description of changes
+
+Fixed a typo "enviroments" -> "environments"
+
+###### Things done
+
+- [X] all "built", "tested" and "release notes" not applicable
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230726
+base-commit: fda0d66608da62d1d65f0611dc4fd38a9352da9d
