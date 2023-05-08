@@ -1,17 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texstudio: 4.5.1 -> 4.5.2
-Date: Mon, 08 May 2023 06:06:50 +0000
-Message-ID: <230531.r1416171376@nixpkgs.nixlore.dev>
-In-Reply-To: <230531@nixpkgs.nixlore.dev>
-References: <230531@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.eio:_init_at_0.10;_mtime:_1.4.0_?= =?utf-8?q?=E2=86=92_2.0.0;_iomux_init_at_0.3;_domain-local-await:_init_at?= =?utf-8?q?_0.2.0?=
+Date: Mon, 08 May 2023 06:15:21 +0000
+Message-ID: <230270.c1537812578@nixpkgs.nixlore.dev>
+In-Reply-To: <230270@nixpkgs.nixlore.dev>
+References: <230270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230531#pullrequestreview-1416171376
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230270#issuecomment-1537812578
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 230270` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+  2 packages failed to build:
+
+- acgtk
+- ligo
+
+  4 packages built:
+
+- comby
+- dune-release
+- jackline
+- liquidsoap
