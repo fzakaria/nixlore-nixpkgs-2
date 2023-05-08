@@ -1,42 +1,109 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skjold: 0.4.1 -> 0.6.1
-Date: Mon, 08 May 2023 17:57:03 +0000
-Message-ID: <230742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skjold: 0.4.1 -> 0.6.1
+Date: Mon, 08 May 2023 17:57:04 +0000
+Message-ID: <230742.patch.cfb2f8e38e8f@nixpkgs.nixlore.dev>
+In-Reply-To: <230742@nixpkgs.nixlore.dev>
+References: <230742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230742/commits/cfb2f8e38e8f5e39dd63a720be10fe6a5fc6b054
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/twu/skjold/releases/tag/v0.6.1
-
-###### Description of changes
-
-ZHF: #230712
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230742
-base-commit: bac54b0a472cfbc08af11ff337cd9c3d736959ad
+ pkgs/development/tools/skjold/default.nix | 48 ++++++++++++-----------
+ 1 file changed, 25 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/tools/skjold/default.nix b/pkgs/development/tools/skjold/default.nix
+index a8334a0a5ed0..e827e727a957 100644
+--- a/pkgs/development/tools/skjold/default.nix
++++ b/pkgs/development/tools/skjold/default.nix
+@@ -1,53 +1,54 @@
+ { lib
+ , fetchFromGitHub
+-, fetchpatch
+ , python3
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++let
++  py = python3.override {
++    packageOverrides = self: super: {
++      packaging = super.packaging.overridePythonAttrs (oldAttrs: rec {
++        version = "21.3";
++        src = oldAttrs.src.override {
++          inherit version;
++          hash = "sha256-3UfEKSfYmrkR5gZRiQfMLTofOLvQJjhZcGQ/nFuOz+s=";
++        };
++        nativeBuildInputs = with python3.pkgs; [ setuptools ];
++        propagatedBuildInputs = with python3.pkgs; [ pyparsing six ];
++      });
++    };
++  };
++in
++with py.pkgs;
++
++buildPythonApplication rec {
+   pname = "skjold";
+-  version = "0.4.1";
++  version = "0.6.1";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "twu";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-xz6N7/LS3wOymh9tet8OLgsSaretzuMU4hQd+LeUPJ4=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-rsdstzNZvokYfTjEyPrWR+0SJpf9wL0HAesq8+A+tPY=";
+   };
+ 
+-  nativeBuildInputs = with python3.pkgs; [
++  nativeBuildInputs = with py.pkgs; [
+     poetry-core
+   ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  propagatedBuildInputs = with py.pkgs; [
+     click
+     packaging
+     pyyaml
+     toml
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [
++  nativeCheckInputs = with py.pkgs; [
+     pytest-mock
+     pytest-watch
+     pytestCheckHook
+   ];
+ 
+-  patches = [
+-    # Switch to poetry-core, https://github.com/twu/skjold/pull/91
+-    (fetchpatch {
+-      name = "switch-poetry-core.patch";
+-      url = "https://github.com/twu/skjold/commit/b341748c9b11798b6a5182d659a651b0f200c6f5.patch";
+-      sha256 = "sha256-FTZTbIudO6lYO9tLD4Lh1h5zsTeKYtflR2tbbHZ5auM=";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'packaging = "^21.0"' 'packaging = "*"' \
+-      --replace 'pyyaml = "^5.3"' 'pyyaml = "*"'
+-  '';
+-
+   disabledTestPaths = [
+     # Too sensitive to pass
+     "tests/test_cli.py"
+@@ -73,6 +74,7 @@ python3.pkgs.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Tool to Python dependencies against security advisory databases";
+     homepage = "https://github.com/twu/skjold";
++    changelog = "https://github.com/twu/skjold/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
