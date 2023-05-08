@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fetsorn" <fetsorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elm: fix typo
-Date: Mon, 08 May 2023 16:27:59 +0000
-Message-ID: <230715.merged.1683563279@nixpkgs.nixlore.dev>
-In-Reply-To: <230715@nixpkgs.nixlore.dev>
-References: <230715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.haskell-snake: fix typo
+Date: Mon, 08 May 2023 16:28:17 +0000
+Message-ID: <230724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230715
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230724
+X-GitHub-Login: fetsorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9baee13bc63bff69029bbc44fbf09a3d227fe3a0.
+###### Description of changes
+
+Fixed a typo "implemetation" -> "implementation"
+
+###### Things done
+
+- [X] all "built", "tested" and "release notes" not applicable
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230724
+base-commit: 9baee13bc63bff69029bbc44fbf09a3d227fe3a0
