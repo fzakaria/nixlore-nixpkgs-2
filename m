@@ -1,33 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.ipu6-drivers: Mark broken on 6.3+
-Date: Mon, 08 May 2023 20:09:21 +0000
-Message-ID: <230762.patch.17189a599679@nixpkgs.nixlore.dev>
-In-Reply-To: <230762@nixpkgs.nixlore.dev>
-References: <230762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ukmm: 0.8.1 -> 0.8.2
+Date: Mon, 08 May 2023 20:10:46 +0000
+Message-ID: <230701.merged.1683576646@nixpkgs.nixlore.dev>
+In-Reply-To: <230701@nixpkgs.nixlore.dev>
+References: <230701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230762/commits/17189a599679df90dcb192d55e041f42c07caa69
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230701
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build because of removed functions in the kernel.
----
- pkgs/os-specific/linux/ipu6-drivers/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/ipu6-drivers/default.nix b/pkgs/os-specific/linux/ipu6-drivers/default.nix
-index 5c3d20b7e54f..f8eac493b18d 100644
---- a/pkgs/os-specific/linux/ipu6-drivers/default.nix
-+++ b/pkgs/os-specific/linux/ipu6-drivers/default.nix
-@@ -52,6 +52,8 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl2;
-     maintainers = with lib.maintainers; [ hexa ];
-     platforms = [ "x86_64-linux" ];
--    broken = kernel.kernelOlder "6.1.7";
-+    # requires 6.1.7 https://github.com/intel/ipu6-drivers/pull/84
-+    # fails to build on 6.3 https://github.com/intel/ipu6-drivers/issues/140
-+    broken = kernel.kernelOlder "6.1.7" || kernel.kernelAtLeast "6.3";
-   };
- }
+Merged into master as 985aeabef066ef92e247be2b18c2c4bbc75b8e48.
