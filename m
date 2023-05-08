@@ -1,38 +1,65 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "Aaron Bieber" <aaron@bolddaemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coze: init at 0.0.3
-Date: Mon, 08 May 2023 23:55:33 +0000
-Message-ID: <230783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coze: init at 0.0.3
+Date: Mon, 08 May 2023 23:55:34 +0000
+Message-ID: <230783.patch.5e692f20ab3b@nixpkgs.nixlore.dev>
+In-Reply-To: <230783@nixpkgs.nixlore.dev>
+References: <230783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230783/commits/5e692f20ab3b66d780231565caa735412b412a39
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds `coze`, a command line tool for working with Coze messages.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230783
-base-commit: edefe53eaaa277c8b5f9598b912f13690f7274de
+ pkgs/tools/security/coze/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/security/coze/default.nix
+
+diff --git a/pkgs/tools/security/coze/default.nix b/pkgs/tools/security/coze/default.nix
+new file mode 100644
+index 000000000000..03da09c19e91
+--- /dev/null
++++ b/pkgs/tools/security/coze/default.nix
+@@ -0,0 +1,26 @@
++{ lib, fetchFromGitHub, buildGoModule  }:
++
++buildGoModule rec {
++  pname = "coze";
++  version = "0.0.3";
++
++  src = fetchFromGitHub {
++    owner = "Cyphrme";
++    repo = "Coze_cli";
++    rev = "v${version}";
++    hash = "sha256-/Cznx5Q0a9vVrC4oAoBmAkejT1505AQzzCW/wi3itv4=";
++  };
++
++  vendorHash = "sha256-MdU6fls9jQ51uCa+nB8RF8XDoZ3XgGowUGcSOAK/k+4=";
++
++  postInstall = ''
++    mv $out/bin/coze_cli $out/bin/coze
++  '';
++
++  meta = with lib; {
++    description = "CLI client for Coze, a cryptographic JSON messaging specification.";
++    homepage = "https://github.com/Cyphrme/coze_cli";
++    license = with licenses; [ bsd3 ];
++    maintainers = with maintainers; [ qbit ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c74ecdcfda78..f6cb053697c3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3213,6 +3213,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) PCSC;
+   };
+ 
++  coze = callPackage ../tools/security/coze { } ;
++
+   cozy = callPackage ../applications/audio/cozy { };
+ 
+   cpptoml = callPackage ../development/libraries/cpptoml { };
