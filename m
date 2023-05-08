@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] steam: fix missing gsettings-schemas dependency
-Date: Mon, 08 May 2023 19:33:39 +0000
-Message-ID: <230375.rc1187816110@nixpkgs.nixlore.dev>
+Date: Mon, 08 May 2023 19:34:21 +0000
+Message-ID: <230375.rc1187816748@nixpkgs.nixlore.dev>
 In-Reply-To: <230375.patch.8aafc553aeeb@nixpkgs.nixlore.dev>
 References: <230375@nixpkgs.nixlore.dev> <230375.patch.8aafc553aeeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230375#discussion_r1187816110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230375#discussion_r1187816748
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
