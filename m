@@ -1,20 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: 5.0.1 -> 5.1.1
-Date: Mon, 08 May 2023 11:31:19 +0000
-Message-ID: <228372.c1538209661@nixpkgs.nixlore.dev>
-In-Reply-To: <228372@nixpkgs.nixlore.dev>
-References: <228372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.lenovo-legion: init at 2023-04-02-16-53-51
+Date: Mon, 08 May 2023 12:48:44 +0000
+Message-ID: <228506.c1538303788@nixpkgs.nixlore.dev>
+In-Reply-To: <228506@nixpkgs.nixlore.dev>
+References: <228506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228372#issuecomment-1538209661
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228506#issuecomment-1538303788
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to help out and provide a PR to update yubioath-flutter to 6.2.0, unfortunately I'm uncertain how to update `src.hash` and `vendorHash` for `yubioath-flutter` as 
+@SuperSandro2000 Thank you for your thorough reviews!
 
-```
-% /usr/bin/env NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix shell --impure nixpkgs#yubioath-flutter
-error: unsupported version/system: 2.19.6/aarch64-darwin
-```
+The last open question is that it seems to be broken when running via `pkexec` in the `.desktop` file. It complains about not being able to load the Qt libraries and therefor crashes. What is the protocol to move this forward? I've done a lot of different takes on this to try to fix it but I'm currently at my wits end and just want to get this merged with or without the `.desktop` file.
