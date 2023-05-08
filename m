@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "2gn" <2gn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latte-dock: fix dependencies
-Date: Mon, 08 May 2023 21:59:31 +0000
-Message-ID: <228578.c1539107992@nixpkgs.nixlore.dev>
-In-Reply-To: <228578@nixpkgs.nixlore.dev>
-References: <228578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayback: init at 0.19.1
+Date: Mon, 08 May 2023 22:39:33 +0000
+Message-ID: <228935.c1539154115@nixpkgs.nixlore.dev>
+In-Reply-To: <228935@nixpkgs.nixlore.dev>
+References: <228935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228578#issuecomment-1539107992
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228935#issuecomment-1539154115
+X-GitHub-Login: 2gn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2185
+Thank you!
