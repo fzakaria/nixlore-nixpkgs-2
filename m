@@ -1,40 +1,81 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "Tungsten842" <886724vf@anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nnn: add desktop file, fix nerd icons, add option to build with emojis
-Date: Mon, 08 May 2023 20:23:59 +0000
-Message-ID: <230764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nnn: add desktop file, fix nerd icons, add option to build with emojis
+Date: Mon, 08 May 2023 20:24:00 +0000
+Message-ID: <230764.patch.504893d0ead5@nixpkgs.nixlore.dev>
+In-Reply-To: <230764@nixpkgs.nixlore.dev>
+References: <230764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230764/commits/504893d0ead59885305bef50b6b1f345755ab938
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-resolves https://github.com/NixOS/nixpkgs/issues/230466
-Adding a desktop file, fixing nerd icons that broke with: https://github.com/NixOS/nixpkgs/pull/229817, and adding support to build with emojis
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230764
-base-commit: b303d98840c89f90c62a84d24d2f64d5da2b8612
+ .../file-managers/nnn/default.nix             | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/file-managers/nnn/default.nix b/pkgs/applications/file-managers/nnn/default.nix
+index 27fbcfa4f0b7..4c3fab6484c9 100644
+--- a/pkgs/applications/file-managers/nnn/default.nix
++++ b/pkgs/applications/file-managers/nnn/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , installShellFiles
+ , makeWrapper
+ , pkg-config
+@@ -9,15 +10,17 @@
+ , readline
+ , which
+ , musl-fts
+-# options
++  # options
+ , conf ? null
+ , withIcons ? false
+ , withNerdIcons ? false
++, withEmojis ? false
+ }:
+ 
+ # Mutually exclusive options
+-assert withIcons -> withNerdIcons == false;
+-assert withNerdIcons -> withIcons == false;
++assert withIcons -> (withNerdIcons == false && withEmojis == false);
++assert withNerdIcons -> (withIcons == false && withEmojis == false);
++assert withEmojis -> (withIcons == false && withNerdIcons == false);
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nnn";
+@@ -30,6 +33,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-QbKW2wjhUNej3zoX18LdeUHqjNLYhEKyvPH2MXzp/iQ=";
+   };
+ 
++  patches = [
++    # FIXME: remove for next release
++    (fetchpatch {
++      url = "https://github.com/jarun/nnn/commit/20e944f5e597239ed491c213a634eef3d5be735e.patch";
++      hash = "sha256-RxG3AU8i3lRPCjRVZPnej4m1No/SKtsHwbghj9JQ7RQ=";
++    })
++  ];
++
+   configFile = lib.optionalString (conf != null) (builtins.toFile "nnn.h" conf);
+   preBuild = lib.optionalString (conf != null) "cp ${finalAttrs.configFile} src/nnn.h";
+ 
+@@ -41,10 +52,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   makeFlags = [ "PREFIX=$(out)" ]
+     ++ lib.optionals withIcons [ "O_ICONS=1" ]
+-    ++ lib.optionals withNerdIcons [ "O_NERD=1" ];
++    ++ lib.optionals withNerdIcons [ "O_NERD=1" ]
++    ++ lib.optionals withEmojis [ "O_EMOJI=1" ];
+ 
+   binPath = lib.makeBinPath [ file which ];
+ 
++  installTargets = [ "install" "install-desktop" ];
++
+   postInstall = ''
+     installShellCompletion --bash --name nnn.bash misc/auto-completion/bash/nnn-completion.bash
+     installShellCompletion --fish misc/auto-completion/fish/nnn.fish
