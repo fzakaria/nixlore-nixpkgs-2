@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] activitywatch: init at 0.12.2
-Date: Sun, 07 May 2023 15:29:06 +0000
-Message-ID: <202935.r1415927376@nixpkgs.nixlore.dev>
-In-Reply-To: <202935@nixpkgs.nixlore.dev>
-References: <202935@nixpkgs.nixlore.dev>
+Date: Mon, 08 May 2023 05:03:29 +0000
+Message-ID: <202935.rc1187025988@nixpkgs.nixlore.dev>
+In-Reply-To: <202935.rc1178273896@nixpkgs.nixlore.dev>
+References: <202935@nixpkgs.nixlore.dev> <202935.rc1178273896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202935#pullrequestreview-1415927376
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202935#discussion_r1187025988
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/persist-queue/default.nix b/pkgs/development/python-modules/persist-queue/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  checkPhase = ''
+> +    runHook preCheck
+> +
+> +    # Don't run MySQL tests, as they require a MySQL server running
+> +    rm persistqueue/tests/test_mysqlqueue.py
+> +
+> +    nose2
 
-Please add a pythonImportsCheck to all packages. I think the rest is looking good.
+I was able to convert `TakeTheTime` to use `pytest`, but it seems persist-queue uses some `nose2` specific tools, i.e. [`nose2.tools.params`](https://github.com/peter-wangxu/persist-queue/blob/00ed89fa7e241df8d3873c356a48939110f0905b/persistqueue/tests/test_queue.py#L11).
