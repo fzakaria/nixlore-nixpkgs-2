@@ -1,32 +1,32 @@
 From: "fetsorn" <fetsorn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/29] d2codingfont: fix typo
-Date: Mon, 08 May 2023 18:25:47 +0000
-Message-ID: <230753.patch.c712d1ef195a@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/29] nixos/apparmor: fix typo
+Date: Mon, 08 May 2023 18:25:48 +0000
+Message-ID: <230753.patch.ac5f6d910072@nixpkgs.nixlore.dev>
 In-Reply-To: <230753@nixpkgs.nixlore.dev>
 References: <230753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230753/commits/c712d1ef195add7811d641e56976701e3f8e133d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230753/commits/ac5f6d91007282440bc2aa3b6840024bb0fe2a91
 X-GitHub-Login: fetsorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"verion" -> "version"
+"usualy" -> "usually"
 ---
- pkgs/data/fonts/d2coding/default.nix | 2 +-
+ nixos/modules/security/apparmor/includes.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/data/fonts/d2coding/default.nix b/pkgs/data/fonts/d2coding/default.nix
-index 84af3d18bfe4..be6f0809ed97 100644
---- a/pkgs/data/fonts/d2coding/default.nix
-+++ b/pkgs/data/fonts/d2coding/default.nix
-@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation rec {
-       D2Coding is a monospace font developed by a Korean IT Company called Naver.
-       Font is good for displaying both Korean characters and latin characters,
-       as sometimes these two languages could share some similar strokes.
--      Since verion 1.3, D2Coding font is officially supported by the font
-+      Since version 1.3, D2Coding font is officially supported by the font
-       creator, with symbols for Powerline.
-     '';
-     homepage = "https://github.com/naver/d2codingfont";
+diff --git a/nixos/modules/security/apparmor/includes.nix b/nixos/modules/security/apparmor/includes.nix
+index f290e95a296d..adfca04426ca 100644
+--- a/nixos/modules/security/apparmor/includes.nix
++++ b/nixos/modules/security/apparmor/includes.nix
+@@ -22,7 +22,7 @@ in
+ # some may even be completely useless.
+ config.security.apparmor.includes = {
+   # This one is included by <tunables/global>
+-  # which is usualy included before any profile.
++  # which is usually included before any profile.
+   "abstractions/tunables/alias" = ''
+     alias /bin -> /run/current-system/sw/bin,
+     alias /lib/modules -> /run/current-system/kernel/lib/modules,
