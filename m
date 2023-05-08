@@ -1,94 +1,142 @@
 From: "Paul Dettorer Hervot" <dettorer@dettorer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.anki: init at 2.1.63
-Date: Mon, 08 May 2023 15:15:47 +0000
-Message-ID: <230705.patch.2c22b388f775@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.aqt: init at 2.1.63
+Date: Mon, 08 May 2023 15:15:48 +0000
+Message-ID: <230705.patch.60783ad858f2@nixpkgs.nixlore.dev>
 In-Reply-To: <230705@nixpkgs.nixlore.dev>
 References: <230705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230705/commits/2c22b388f77527e0304ae56102212138cce557d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230705/commits/60783ad858f27bd69f21f9c69dd5c9f3a703894f
 X-GitHub-Login: Dettorer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/anki/addon_demo.py         | 37 ++++++++++
- .../python-modules/anki/default.nix           | 73 +++++++++++++++++++
- .../development/python-modules/anki/tests.nix | 13 ++++
+ .../python-modules/aqt/addon_demo.py          | 78 +++++++++++++++++
+ .../python-modules/aqt/default.nix            | 83 +++++++++++++++++++
+ pkgs/development/python-modules/aqt/tests.nix | 13 +++
  pkgs/top-level/python-packages.nix            |  2 +
- 4 files changed, 125 insertions(+)
- create mode 100644 pkgs/development/python-modules/anki/addon_demo.py
- create mode 100644 pkgs/development/python-modules/anki/default.nix
- create mode 100644 pkgs/development/python-modules/anki/tests.nix
+ 4 files changed, 176 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aqt/addon_demo.py
+ create mode 100644 pkgs/development/python-modules/aqt/default.nix
+ create mode 100644 pkgs/development/python-modules/aqt/tests.nix
 
-diff --git a/pkgs/development/python-modules/anki/addon_demo.py b/pkgs/development/python-modules/anki/addon_demo.py
+diff --git a/pkgs/development/python-modules/aqt/addon_demo.py b/pkgs/development/python-modules/aqt/addon_demo.py
 new file mode 100644
-index 000000000000..c01a21dab245
+index 000000000000..9b27775bbc2d
 --- /dev/null
-+++ b/pkgs/development/python-modules/anki/addon_demo.py
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/aqt/addon_demo.py
+@@ -0,0 +1,78 @@
++# -*- coding: utf-8 -*-
 +# Copyright: Ankitects Pty Ltd and contributors
 +# License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 +
 +# This file was modified by Paul Hervot (not affiliated with Ankitects) on may
 +# 8th 2023 to make it pass a mypy check with the intent of using it as a test
 +# case for the nixpkgs packaging of aqt, it isn't functional beyond that.
-+# Original from https://github.com/ankitects/anki-addons/blob/main/demos/card_did_render/__init__.py
++# original from https://github.com/ankitects/anki-addons/blob/main/demos/av_player/__init__.py
 +
 +"""
-+An example of how you can transform the rendered card content in Anki 2.1.20.
++Some quick examples of audio handling in 2.1.20.
 +"""
 +
-+from typing import Tuple
++from typing import Any, Callable, List, Optional, Tuple
 +
-+# explicit collection import to avoid a circular dependency when importing hooks
-+import anki.collection
++#  from anki.sound import AVTag, SoundOrVideoTag
++from aqt import gui_hooks, mw
++from aqt.sound import (
++    MpvManager,
++    SimpleMplayerSlaveModePlayer,
++    SimpleProcessPlayer,
++    SoundOrVideoPlayer,
++    av_player,
++)
 +
-+from anki import hooks
-+from anki.template import TemplateRenderContext, TemplateRenderOutput
++# Play files faster in mpv/mplayer
++######################################
 +
 +
-+def on_card_did_render(output: TemplateRenderOutput, context: TemplateRenderContext):
-+    # let's uppercase the characters of the front text
-+    output.question_text = output.question_text.upper()
++def set_speed(player: Any, speed: float) -> None:
++    if isinstance(player, MpvManager):
++        player.set_property("speed", speed)
++    elif isinstance(player, SimpleMplayerSlaveModePlayer):
++        player.command("speed_set", speed)
 +
-+    # if the note is tagged "easy", show the answer in green
-+    # otherwise, in red
-+    if context.note().has_tag("easy"):
-+        colour = "green"
++
++# automatically play fast
++
++
++def did_begin_playing(player: Any, _: Any) -> None:
++    # mplayer seems to lose commands sent to it immediately after startup,
++    # so we add a delay for it - an alternate approach would be to adjust
++    # the command line arguments passed to it
++    if mw is None:
++        return
++    if isinstance(player, SimpleMplayerSlaveModePlayer):
++        mw.progress.timer(500, lambda: set_speed(player, 1.25), False)
 +    else:
-+        colour = "red"
-+
-+    output.answer_text += f"<style>.card {{ color: {colour}; }}</style>"
++        set_speed(player, 1.25)
 +
 +
-+# register our function to be called when the hook fires
-+hooks.card_did_render.append(on_card_did_render)
-diff --git a/pkgs/development/python-modules/anki/default.nix b/pkgs/development/python-modules/anki/default.nix
++gui_hooks.av_player_did_begin_playing.append(did_begin_playing)
++
++# shortcut key to make slower
++
++
++def on_shortcuts_change(state: str, shortcuts: List[Tuple[str, Callable]]) -> None:
++    if state == "review":
++        shortcuts.append(("8", lambda: set_speed(av_player.current_player, 0.75)))
++
++
++gui_hooks.state_shortcuts_will_change.append(on_shortcuts_change)
++
++# Play .ogg files in the external program 'myplayer'
++########################################################
++
++
++class MyPlayer(SimpleProcessPlayer, SoundOrVideoPlayer):
++    args = ["myplayer"]
++
++    #  def rank_for_tag(self, tag: AVTag) -> Optional[int]:
++        #  if isinstance(tag, SoundOrVideoTag) and tag.filename.endswith(".ogg"):
++            #  return 100
++        #  return None
++
++
++if mw is not None:
++    av_player.players.append(MyPlayer(mw.taskman))
+diff --git a/pkgs/development/python-modules/aqt/default.nix b/pkgs/development/python-modules/aqt/default.nix
 new file mode 100644
-index 000000000000..a0ffe3282af0
+index 000000000000..de0814176429
 --- /dev/null
-+++ b/pkgs/development/python-modules/anki/default.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/development/python-modules/aqt/default.nix
+@@ -0,0 +1,83 @@
 +{ lib
++, anki
 +, beautifulsoup4
 +, buildPythonPackage
 +, callPackage
-+, decorator
-+, distro
 +, fetchPypi
-+, markdown
-+, orjson
-+, protobuf
++, flask
++, flask-cors
++, jsonschema
++, pyqt5
++, pyqt5_sip
++, pyqt6
++, pyqt6-sip
++, pyqt6-webengine
++, pyqtwebengine
 +, pytestCheckHook
 +, pythonOlder
 +, requests
++, send2trash
 +, setuptools-scm
++, waitress
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "anki";
++  pname = "aqt";
 +  version = "2.1.63";
 +  format = "wheel";
 +
@@ -96,27 +144,30 @@ index 000000000000..a0ffe3282af0
 +
 +  src = fetchPypi {
 +    inherit format pname version;
-+    dist = "cp39";
-+    python = "cp39";
-+    abi = "abi3";
-+    # TODO: also available for windows (amd64), manylinux_2_31 (aarch64) and
-+    # macosx (10.13 for and x86_64 and 11.0 for arm64)
-+    platform = "manylinux_2_28_x86_64";
-+    hash = "sha256-7Hi5Os/GoOX93uKvRQfo3WP1tjZ2BnmrkB4yLWHaPYw=";
++    dist = "py3";
++    python = "py3";
++    hash = "sha256-GxPKoRRTfNEN7Llo2qcoy9mFK23f+kDxnJmGFH0wdwU=";
 +  };
 +
 +  propagatedBuildInputs = [
++    anki
 +    beautifulsoup4
-+    decorator
-+    distro
-+    markdown
-+    orjson
-+    protobuf
++    flask
++    flask-cors
++    jsonschema
++    pyqt5
++    pyqt5_sip
++    pyqt6
++    pyqt6-sip
++    pyqt6-webengine
++    pyqtwebengine
 +    requests
++    send2trash
++    waitress
 +  ];
 +
 +  pythonImportsCheck = [
-+    "anki"
++    "aqt"
 +  ];
 +
 +  passthru.tests = {
@@ -125,7 +176,7 @@ index 000000000000..a0ffe3282af0
 +  };
 +
 +  meta = with lib; {
-+    description = "Spaced repetition flashcard program (exported backend functions)";
++    description = "Spaced repetition flashcard program (exported GUI functions)";
 +    homepage = "https://apps.ankiweb.net/";
 +    longDescription = ''
 +      Anki is a program which makes remembering things easy. Because it is a lot
@@ -144,19 +195,19 @@ index 000000000000..a0ffe3282af0
 +    maintainers = with maintainers; [ Dettorer ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/anki/tests.nix b/pkgs/development/python-modules/anki/tests.nix
+diff --git a/pkgs/development/python-modules/aqt/tests.nix b/pkgs/development/python-modules/aqt/tests.nix
 new file mode 100644
-index 000000000000..b4ddc4d809ef
+index 000000000000..ebc30ac596a9
 --- /dev/null
-+++ b/pkgs/development/python-modules/anki/tests.nix
++++ b/pkgs/development/python-modules/aqt/tests.nix
 @@ -0,0 +1,13 @@
-+{ runCommand, anki, python39 }:
++{ runCommand, aqt, python39 }:
 +
 +let
-+  inherit (anki) pname version;
++  inherit (aqt) pname version;
 +in
 +  runCommand "${pname}-tests" {
-+    nativeBuildInputs = [ (python39.withPackages (ps: [ ps.anki ps.mypy ])) ];
++    nativeBuildInputs = [ (python39.withPackages (ps: [ ps.aqt ps.mypy ])) ];
 +  } ''
 +    mypy ${./addon_demo.py}
 +    if [ $? -eq 0 ]; then
@@ -164,15 +215,15 @@ index 000000000000..b4ddc4d809ef
 +    fi
 +  ''
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 45d17225dffd..cd4950fa4615 100644
+index cd4950fa4615..19df6af2a397 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -514,6 +514,8 @@ self: super: with self; {
+@@ -616,6 +616,8 @@ self: super: with self; {
  
-   aniso8601 = callPackage ../development/python-modules/aniso8601 { };
+   aqipy-atmotech = callPackage ../development/python-modules/aqipy-atmotech { };
  
-+  anki = callPackage ../development/python-modules/anki { };
++  aqt = callPackage ../development/python-modules/aqt { };
 +
-   annexremote = callPackage ../development/python-modules/annexremote { };
+   aqualogic = callPackage ../development/python-modules/aqualogic { };
  
-   annotated-types = callPackage ../development/python-modules/annotated-types { };
+   arabic-reshaper = callPackage ../development/python-modules/arabic-reshaper { };
