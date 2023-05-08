@@ -1,29 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/62] With lib is bad
-Date: Mon, 08 May 2023 00:17:29 +0000
-Message-ID: <229030.rc1186939216@nixpkgs.nixlore.dev>
-In-Reply-To: <229030@nixpkgs.nixlore.dev>
-References: <229030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.wandb: disable more tests
+Date: Mon, 08 May 2023 07:43:51 +0000
+Message-ID: <228803.c1537904106@nixpkgs.nixlore.dev>
+In-Reply-To: <228803@nixpkgs.nixlore.dev>
+References: <228803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030#discussion_r1186939216
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228803#issuecomment-1537904106
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/pgjwt.nix b/nixos/tests/pgjwt.nix
-> @@ -1,17 +1,13 @@
-> [...]
->  
->    nodes = {
->      master = { ... }:
->      {
->        services.postgresql = {
->          enable = true;
-> -        extraPlugins = [ pgjwt pgtap ];
-> +        extraPlugins = [ pkgs.pgjwt pkgs.pgtap ];
-
-```suggestion
-        extraPlugins = with pkgs; [ pgjwt pgtap ];
-```
+Reported in wandb/wandb#5423.
