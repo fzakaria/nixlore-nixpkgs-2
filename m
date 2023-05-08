@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/62] With lib is bad
-Date: Mon, 08 May 2023 16:19:01 +0000
-Message-ID: <229030.rc1187634276@nixpkgs.nixlore.dev>
-In-Reply-To: <229030.rc1186938937@nixpkgs.nixlore.dev>
-References: <229030@nixpkgs.nixlore.dev> <229030.rc1186938937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: fix dependencies
+Date: Mon, 08 May 2023 21:59:31 +0000
+Message-ID: <228578.c1539107992@nixpkgs.nixlore.dev>
+In-Reply-To: <228578@nixpkgs.nixlore.dev>
+References: <228578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030#discussion_r1187634276
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228578#issuecomment-1539107992
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
-> @@ -40,10 +36,10 @@ in {
-> [...]
-> -      systemd.services.gitlab.serviceConfig.Restart = mkForce "no";
-> -      systemd.services.gitlab-workhorse.serviceConfig.Restart = mkForce "no";
-> -      systemd.services.gitaly.serviceConfig.Restart = mkForce "no";
-> -      systemd.services.gitlab-sidekiq.serviceConfig.Restart = mkForce "no";
-> +      systemd.services.gitlab.serviceConfig.Restart = lib.mkForce "no";
-> +      systemd.services.gitlab-workhorse.serviceConfig.Restart = lib.mkForce "no";
-> +      systemd.services.gitaly.serviceConfig.Restart = lib.mkForce "no";
-> +      systemd.services.gitlab-sidekiq.serviceConfig.Restart = lib.mkForce "no";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Inherit them once when used >= 3 times.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2185
