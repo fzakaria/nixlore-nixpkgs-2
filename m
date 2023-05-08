@@ -1,24 +1,32 @@
-From: "fetsorn" <fetsorn@users.noreply.github.com>
+From: "fetsorn" <fetsorn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mu: fix typo
-Date: Mon, 08 May 2023 17:18:14 +0000
-Message-ID: <230735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mu: fix typo
+Date: Mon, 08 May 2023 17:18:15 +0000
+Message-ID: <230735.patch.cb3cb2eb334f@nixpkgs.nixlore.dev>
+In-Reply-To: <230735@nixpkgs.nixlore.dev>
+References: <230735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230735/commits/cb3cb2eb334f70f3e7d377a63f54c752b055a283
 X-GitHub-Login: fetsorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixed a typo "utilties" -> "utilities"
-
-###### Things done
-
-- [X] all "built", "tested" and "release notes" not applicable
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+"utilties" -> "utilities"
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230735
-base-commit: 75c6b807a7c2d1e9c023efca3ade904cedcaedb1
+ pkgs/tools/networking/mu/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
+index 7326242371a3..774e5c62b779 100644
+--- a/pkgs/tools/networking/mu/default.nix
++++ b/pkgs/tools/networking/mu/default.nix
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+ 
+   meta = with lib; {
+-    description = "A collection of utilties for indexing and searching Maildirs";
++    description = "A collection of utilities for indexing and searching Maildirs";
+     license = licenses.gpl3Plus;
+     homepage = "https://www.djcbsoftware.nl/code/mu/";
+     changelog = "https://github.com/djcb/mu/releases/tag/v${version}";
