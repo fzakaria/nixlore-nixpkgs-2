@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.25.3 -> 1.25.4
-Date: Mon, 08 May 2023 12:51:20 +0000
-Message-ID: <230661.merged.1683550280@nixpkgs.nixlore.dev>
-In-Reply-To: <230661@nixpkgs.nixlore.dev>
-References: <230661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtest86plus: 6.10 -> 6.20
+Date: Mon, 08 May 2023 12:51:37 +0000
+Message-ID: <230670.c1538307002@nixpkgs.nixlore.dev>
+In-Reply-To: <230670@nixpkgs.nixlore.dev>
+References: <230670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230661
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230670#issuecomment-1538307002
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae888b0b18f364860c7bc65e8340f26fe89f6e4b.
+While we are at it, it would be nice to have the option of using this in `boot.loader.{grub,systemd-boot}.memtest86.enable` or something similar.
