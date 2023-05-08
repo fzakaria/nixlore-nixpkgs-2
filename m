@@ -1,20 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.libhwy: fix build
-Date: Mon, 08 May 2023 21:06:17 +0000
-Message-ID: <230761.c1539050631@nixpkgs.nixlore.dev>
-In-Reply-To: <230761@nixpkgs.nixlore.dev>
-References: <230761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] base16384: init at 2.2.2
+Date: Mon, 08 May 2023 21:15:59 +0000
+Message-ID: <230703.r1417527913@nixpkgs.nixlore.dev>
+In-Reply-To: <230703@nixpkgs.nixlore.dev>
+References: <230703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230761#issuecomment-1539050631
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230703#pullrequestreview-1417527913
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-repl> pkgsCross.aarch64-multiplatform.stdenv.hostPlatform.extensions.library
-".so"
-```
+Approved.
 
-It was a more recent addition — you weren't checking an older Nixpkgs, were you?
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
