@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnu-efi: 3.0.15 -> 3.0.17
-Date: Mon, 08 May 2023 01:36:22 +0000
-Message-ID: <230601.patch.6efc3981aab2@nixpkgs.nixlore.dev>
-In-Reply-To: <230601@nixpkgs.nixlore.dev>
-References: <230601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm.ui: use buildNpmPackage
+Date: Mon, 08 May 2023 01:44:11 +0000
+Message-ID: <230560.rc1186959424@nixpkgs.nixlore.dev>
+In-Reply-To: <230560.rc1186935716@nixpkgs.nixlore.dev>
+References: <230560@nixpkgs.nixlore.dev> <230560.rc1186935716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230601/commits/6efc3981aab2b94545beef6e17a467bedfe748cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230560#discussion_r1186959424
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gnu-efi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/ArchiSteamFarm/web-ui/default.nix b/pkgs/applications/misc/ArchiSteamFarm/web-ui/default.nix
+> @@ -15,20 +13,13 @@ let
+> [...]
+> -  inherit src;
+> -
+> -  # upstream isn't tagged, but we are using the latest official commit for that specific asf version (assuming both get updated at the same time)
+> -  version = ArchiSteamFarm.version;
+> +  npmDepsHash = "sha256-AY1DFuZkB8tOQd2FzHuNZ31rtLlWujP+3AqsMMB2BhU=";
+>  
+> -  nativeBuildInputs = [ pkgs.nodePackages.node-gyp-build ];
+> +  nativeBuildInputs = [ nodePackages.node-gyp-build nodePackages.webpack-cli ];
 
-diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
-index 1bdd6890ab21..4da4eec78580 100644
---- a/pkgs/development/libraries/gnu-efi/default.nix
-+++ b/pkgs/development/libraries/gnu-efi/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnu-efi";
--  version = "3.0.15";
-+  version = "3.0.17";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gnu-efi/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-kxole5xcG6Zf9Rnxg3PEOKJoJfLbeGaxY+ltGxaPIOo=";
-+    sha256 = "sha256-eAfpAzSTQ6ehQuu5NHA6KHIjXolojPWGwDKwoQh7yvQ=";
-   };
- 
-   buildInputs = [ pciutils ];
+You're right, fixed!
