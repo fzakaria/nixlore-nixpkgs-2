@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: implement PEP 668
-Date: Mon, 08 May 2023 15:24:07 +0000
-Message-ID: <229166.c1538564198@nixpkgs.nixlore.dev>
-In-Reply-To: <229166@nixpkgs.nixlore.dev>
-References: <229166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-cryptography: include missing source files
+Date: Mon, 08 May 2023 15:46:45 +0000
+Message-ID: <229505.c1538618630@nixpkgs.nixlore.dev>
+In-Reply-To: <229505@nixpkgs.nixlore.dev>
+References: <229505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229166#issuecomment-1538564198
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229505#issuecomment-1538618630
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-^ fixed the flit build by disabling the tests, but I don't know flit well enough to know if it makes sense.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2183
