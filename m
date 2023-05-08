@@ -1,17 +1,17 @@
-From: "Ninlives" <Ninlives@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] stdenv: wrap phase running actions of genericBuild into a function
-Date: Mon, 08 May 2023 09:42:12 +0000
-Message-ID: <230468.c1538068493@nixpkgs.nixlore.dev>
-In-Reply-To: <230468@nixpkgs.nixlore.dev>
-References: <230468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] kbld: init at 0.37.0
+Date: Mon, 08 May 2023 10:10:42 +0000
+Message-ID: <230187.c1538117950@nixpkgs.nixlore.dev>
+In-Reply-To: <230187@nixpkgs.nixlore.dev>
+References: <230187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468#issuecomment-1538068493
-X-GitHub-Login: Ninlives
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230187#issuecomment-1538117950
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can use something like `declare -F runPhase > /dev/null && runPhase build || eval "${!buildPhase:-$buildPhase}"` as a starting point, then drop the legacy method once the latest nixpkgs version that does not export `runPhase` enters EOL.
+Hi, it looks like you accidentally pushed a lot of commits, which accidentally pinged a bunch of people. Since they can't be unpinged, please open a new pull request with your changes.
 
-By the way, maybe it is a little bit late now, but IMHO since the implementation of `nix develop` is coupling with `stdenv`, we should standarize a set of stable interface that will be implemented by `stdenv` and can be safely used by externel tools, to avoid more compatibility issues.
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md also contains instructions for how to properly rebase or change target branches without mass-pinging people.
