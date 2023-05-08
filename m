@@ -1,15 +1,29 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] puredata: upgrade to 0.54-0 and enable darwin
-Date: Mon, 08 May 2023 13:58:46 +0000
-Message-ID: <230569.c1538406646@nixpkgs.nixlore.dev>
-In-Reply-To: <230569@nixpkgs.nixlore.dev>
-References: <230569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] yubioath-flutter: 6.1.0 -> 6.2.0
+Date: Mon, 08 May 2023 14:01:03 +0000
+Message-ID: <230674.c1538410598@nixpkgs.nixlore.dev>
+In-Reply-To: <230674@nixpkgs.nixlore.dev>
+References: <230674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230569#issuecomment-1538406646
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230674#issuecomment-1538410598
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks great, thank you for this nice work. Could you please add this changelog url to the meta section? https://msp.puredata.info/Pd_documentation/x5.htm#s1
+```
+error: builder for '/nix/store/j92zv22vpqglrb2swsknyqayrsvx4w0q-yubioath-flutter-helper-6.2.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > Finished creating a wheel...
+       > Finished executing pipBuildPhase
+       > installing
+       > Executing pipInstallPhase
+       > /build/source/helper/dist /build/source/helper
+       > Processing ./authenticator_helper-0.1.0-py3-none-any.whl
+       > Requirement already satisfied: zxing-cpp in /nix/store/lj52z8f3cmlll6bl6sgrmwvi7kcn0a3a-python3.10-zxing_cpp-1.4.0/lib/python3.10/site-packages (from authenticator-helper==0.1.0) (1.4.0)
+       > ERROR: Could not find a version that satisfies the requirement yubikey-manager==5.1.0 (from authenticator-helper) (from versions: none)
+       > ERROR: No matching distribution found for yubikey-manager==5.1.0
+       >
+       For full logs, run 'nix log /nix/store/j92zv22vpqglrb2swsknyqayrsvx4w0q-yubioath-flutter-helper-6.2.0.drv'
+```
