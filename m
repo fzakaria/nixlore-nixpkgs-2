@@ -1,43 +1,89 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nwchem: 7.0.2 -> 7.2.0
-Date: Mon, 08 May 2023 12:29:26 +0000
-Message-ID: <230671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nwchem: 7.0.2 -> 7.2.0
+Date: Mon, 08 May 2023 12:29:27 +0000
+Message-ID: <230671.patch.621e086136a1@nixpkgs.nixlore.dev>
+In-Reply-To: <230671@nixpkgs.nixlore.dev>
+References: <230671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230671/commits/621e086136a176088d2531d583aff8384ed4d4da
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Changelog: https://raw.githubusercontent.com/nwchemgit/nwchem/master/release.notes.7.2.0
-
-* Update version
-* Build with ILP64 support. Note, the build itself is now faster, as no source code needs to be converted to 32bit integers (this took a significant amount of time).
-* Enabled new features/dependencies (dftd3, libxc, plumed). We pull in directly the sources as NWChem expects specific version (plumed) and/or wants a tarball of the package (dftd3, libxc).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230671
-base-commit: c96ede28d62e7a1e04d017a3762876861a103629
+ .../science/chemistry/nwchem/default.nix      | 24 ++++++++-----------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/science/chemistry/nwchem/default.nix b/pkgs/applications/science/chemistry/nwchem/default.nix
+index 1e76a3059534..4fd60259ca61 100644
+--- a/pkgs/applications/science/chemistry/nwchem/default.nix
++++ b/pkgs/applications/science/chemistry/nwchem/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , pkgs
+ , fetchFromGitHub
+-, fetchpatch
+ , which
+ , openssh
+ , gcc
+@@ -23,36 +22,27 @@
+ assert blas.isILP64 == lapack.isILP64;
+ 
+ let
+-  versionGA = "5.7.2"; # Fixed by nwchem
++  versionGA = "5.8.2"; # Fixed by nwchem
+ 
+   ga_src = fetchFromGitHub {
+     owner = "GlobalArrays";
+     repo = "ga";
+     rev = "v${versionGA}";
+-    sha256 = "0c1y9a5jpdw9nafzfmvjcln1xc2gklskaly0r1alm18ng9zng33i";
++    hash = "sha256-2ffQIg9topqKX7ygnWaa/UunL9d0Lj9qr9xucsjLuoY=";
+   };
+ 
+ in
+ stdenv.mkDerivation rec {
+   pname = "nwchem";
+-  version = "7.0.2";
++  version = "7.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nwchemgit";
+     repo = "nwchem";
+     rev = "v${version}-release";
+-    sha256 = "1ckhcjaw1hzdsmm1x2fva27c4rs3r0h82qivg72v53idz880hbp3";
++    hash = "sha256-/biwHOSMGpdnYRGrGlDounKKLVaG2XkBgCmpE0IKR/Y=";
+   };
+ 
+-  patches = [
+-    # Fix Python 3.10 compatibility
+-    (fetchpatch {
+-      name = "python3.10";
+-      url = "https://github.com/nwchemgit/nwchem/commit/638401361c6f294164a4f820ff867a62ac836fd5.patch";
+-      sha256 = "sha256-yUZb3wWYZm1dX0HwvffksFwhVdb7ix1p8ooJnqiSgEg=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     perl
+     automake
+@@ -114,11 +104,17 @@ stdenv.mkDerivation rec {
+     export LAPACK_LIB="-L${lapack}/lib -llapack"
+     export BLAS_SIZE=${if blas.isILP64 then "8" else "4"}
+ 
++    # Requires DFT-D3 tgz file
++    # See nwchem/src/nwpw/nwpwlib/nwpwxc/build_dftd3a.sh
++    export NO_NWPWXC_VDW3A=1
++
+     # extra TCE related options
+     export MRCC_METHODS="y"
+     export EACCSD="y"
+     export IPCCSD="y"
+ 
++    export CCSDTQ="y"
++
+     export NWCHEM_TOP="$(pwd)"
+ 
+     runHook postConfigure
