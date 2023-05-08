@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trino-cli: 413 -> 416
-Date: Mon, 08 May 2023 12:57:38 +0000
-Message-ID: <230500.merged.1683550658@nixpkgs.nixlore.dev>
-In-Reply-To: <230500@nixpkgs.nixlore.dev>
-References: <230500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages.{triton,manta}: repackage using buildNpmPackage
+Date: Mon, 08 May 2023 12:58:43 +0000
+Message-ID: <230158.rc1187417055@nixpkgs.nixlore.dev>
+In-Reply-To: <230158.rc1187280227@nixpkgs.nixlore.dev>
+References: <230158@nixpkgs.nixlore.dev> <230158.rc1187280227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230158#discussion_r1187417055
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 136c30ca4d6d6e8513776300e6fab6777f9f987a.
+> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+> @@ -37,4 +37,5 @@ mapAliases {
+>    "@antora/cli" = pkgs.antora;
+>    "@githubnext/github-copilot-cli" = pkgs.github-copilot-cli; # Added 2023-05-02
+>    "@nestjs/cli" = pkgs.nest-cli;
+> +  trito = pkgs.triton; # Added 2023-05-06
+
+#230676
