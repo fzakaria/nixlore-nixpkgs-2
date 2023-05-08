@@ -1,113 +1,38 @@
-From: "2brownc" <2brownc@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: blocky: unexpected behaviour with blacklists and whitelists
-Date: Mon, 08 May 2023 14:53:35 +0000
-Message-ID: <230698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dbus-client-gen: 0.5 -> 0.5.1
+Date: Mon, 08 May 2023 14:55:30 +0000
+Message-ID: <230699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230698
-X-GitHub-Login: 2brownc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230699
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-[`blocky`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/networking/blocky.nix) is a DNS proxy and ad-blocker for the local network
+###### Description of changes
 
-**I regret the confusion. Please ignore I will close this.**
+###### Things done
 
-~~It will take a list of "blacklists" and deny access to the domains in the list.~~
-
-~~But the opposite behavior is observed. Domains on the blacklist are allowed while domains in the whitelist are blocked.~~
-
-### Steps To Reproduce
-```
-services.blocky = {
-  enable = true;
-  settings = {
-    ports.dns = ["127.0.0.10:53"];
-    upstream = {
-      default = [
-                  "https://security.cloudflare-dns.com/dns-query"
-                  "https://dns.google/dns-query"
-                  "tcp-tls:dns.quad9.net"
-                ];
-    };
-
-    blocking = {
-      whiteLists = {
-        addedToBlackList = [
-          "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/hosts/ultimate.txt"
-        ];
-      };
-
-      blackLists = {
-        addedToWhiteList = [ 
-          "https://raw.githubusercontent.com/nextdns/click-tracking-domains/main/domains"
-        ];
-      };
-
-    
-      clientGroupsBlock = {
-        default = [ "addedToBlackList" ];
-      };
-    };
-
-    bootstrapDns = {
-      upstream = "tcp-tls:dns.google";
-      ips = [ "8.8.4.4"  ]; # google public dns
-    };
-
-    hostsFile = {
-      filePath = "/etc/hosts";
-    };
-
-   log.level = "debug";
-  };
-};
-```
-### Expected behavior
-~~I expect the domains in the "whitelist" be allowed but they are in fact blocked as if they are in the "blacklist". And ones in the whitelist are denied.~~
-```
-$ sudo journalctl --unit blocky -r
-
-May 08 20:32:46 PC0 blocky[23343]: [2023-05-08 20:32:46] DEBUG server: -> caching: disabled
-May 08 20:32:46 PC0 blocky[23343]: [2023-05-08 20:32:46]  INFO server:        TOTAL: 1111071 entries
-May 08 20:32:46 PC0 blocky[23343]: [2023-05-08 20:32:46]  INFO server:        addedToBlackList: 1111071 entries
-May 08 20:32:46 PC0 blocky[23343]: [2023-05-08 20:32:46]  INFO server:      whitelist cache entries:
-May 08 20:32:46 PC0 blocky[23343]: [2023-05-08 20:32:46]  INFO server:        TOTAL: 467 entries
-May 08 20:32:46 PC0 blocky[23343]: [2023-05-08 20:32:46]  INFO server:        addedToWhiteList: 467 entries
-May 08 20:32:46 PC0 blocky[23343]: [2023-05-08 20:32:46]  INFO server:      blacklist cache entries:
-May 08 20:32:46 PC0 blocky[23343]: [2023-05-08 20:32:46]  INFO server:           - https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/hosts/ultimate.txt
-May 08 20:32:46 PC0 blocky[23343]: [2023-05-08 20:32:46]  INFO server:        addedToBlackList:
-May 08 20:32:46 PC0 blocky[23343]: [2023-05-08 20:32:46]  INFO server:      whitelist:
-May 08 20:32:46 PC0 blocky[23343]: [2023-05-08 20:32:46]  INFO server:           - https://raw.githubusercontent.com/nextdns/click-tracking-domains/main/domains
-May 08 20:32:46 PC0 blocky[23343]: [2023-05-08 20:32:46]  INFO server:        addedToWhiteList:
-May 08 20:32:46 PC0 blocky[23343]: [2023-05-08 20:32:46]  INFO server:      blacklist:
-```
-There is a bit of a confusion because using the `-r` switch means the log is displayed in reverse.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@bjornfor
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.27, NixOS, 23.05 (Stoat), 23.05pre480849.f73acb57332`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"home-manager, nixos"`
- - channels(moss): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230698
+GitHub: https://github.com/NixOS/nixpkgs/pull/230699
+base-commit: 69b81aff5f43bd2490221209f636316949faee9e
