@@ -1,20 +1,25 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: package fixups
-Date: Mon, 08 May 2023 21:38:30 +0000
-Message-ID: <230767.c1539089023@nixpkgs.nixlore.dev>
-In-Reply-To: <230767@nixpkgs.nixlore.dev>
-References: <230767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitscheme: use texinfo6
+Date: Mon, 08 May 2023 21:38:43 +0000
+Message-ID: <230642.rc1187919800@nixpkgs.nixlore.dev>
+In-Reply-To: <230642.patch.44591b6e8ac0@nixpkgs.nixlore.dev>
+References: <230642@nixpkgs.nixlore.dev> <230642.patch.44591b6e8ac0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230767#issuecomment-1539089023
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230642#discussion_r1187919800
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230767` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15739,7 +15739,10 @@ with pkgs;
+>    mitama-cpp-result = callPackage ../development/libraries/mitama-cpp-result { };
+>  
+>    mitscheme = callPackage ../development/compilers/mit-scheme
+> -    { texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; }; };
+> +    {
+> +      texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; };
+> +      texinfo = texinfo6;
 
-  2 packages built:
-
-- _1password-gui
-- _1password-gui-beta
+Should we use a different version of texinfo in texlive?
