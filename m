@@ -1,17 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: SimpleX chat smp server
-Date: Sun, 07 May 2023 22:46:11 +0000
-Message-ID: <229843.c1537557059@nixpkgs.nixlore.dev>
-In-Reply-To: <229843@nixpkgs.nixlore.dev>
-References: <229843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openai-whisper-cpp: 1.2.1 -> 1.4.0. add hughobrien as maintainer.
+Date: Mon, 08 May 2023 00:09:40 +0000
+Message-ID: <229756.merged.1683504580@nixpkgs.nixlore.dev>
+In-Reply-To: <229756@nixpkgs.nixlore.dev>
+References: <229756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229843#issuecomment-1537557059
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229756
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd suggest opening an issue upstream asking if they can release SimpleX to https://hackage.haskell.org/ (the upstream Hackage package repository).  Haskell packages that have been uploaded to https://hackage.haskell.org/ are automatically available in Nixpkgs, so they are much easier to maintain than Haskell packages not on https://hackage.haskell.org.
-
-If upstream doesn't want to upload to Hackage, then you could package SimpleX similar to an existing Nixpkgs package like `hasura-graphql-engine` (and related packages) or `spago`.
+Merged into master as 852f4bea7f8c89dee6088f5264c1dee8b120122e.
