@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Support `--` in `cc-wrapper`
-Date: Mon, 08 May 2023 10:55:53 +0000
-Message-ID: <229754.merged.1683543353@nixpkgs.nixlore.dev>
-In-Reply-To: <229754@nixpkgs.nixlore.dev>
-References: <229754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutagen: 0.16 -> 0.17
+Date: Mon, 08 May 2023 11:07:21 +0000
+Message-ID: <229834.merged.1683544041@nixpkgs.nixlore.dev>
+In-Reply-To: <229834@nixpkgs.nixlore.dev>
+References: <229834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229754
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229834
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f4868c6c7da2f28aca762f69759f07ffe9536356.
+Merged into master as e1d0a1fe61b6c5b6d4894eebf6b3947933be7216.
