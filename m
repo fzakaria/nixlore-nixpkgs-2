@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SnO2WMaN" <SnO2WMaN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zmusic: 1.1.11 -> 1.1.12
-Date: Mon, 08 May 2023 08:59:09 +0000
-Message-ID: <229264.c1538010371@nixpkgs.nixlore.dev>
-In-Reply-To: <229264@nixpkgs.nixlore.dev>
-References: <229264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] killport: init at 0.8.0
+Date: Mon, 08 May 2023 09:00:26 +0000
+Message-ID: <229259.rc1187207004@nixpkgs.nixlore.dev>
+In-Reply-To: <229259.rc1187051321@nixpkgs.nixlore.dev>
+References: <229259@nixpkgs.nixlore.dev> <229259.rc1187051321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229264#issuecomment-1538010371
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229259#discussion_r1187207004
+X-GitHub-Login: SnO2WMaN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/misc/killport/default.nix b/pkgs/tools/misc/killport/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    hash = "sha256-sPmHrq/VVSwgUczNdDkgx/+aSETjry4WJ6YfIeIrjGU=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-u5HJLBT8hYKaJQBFaJUb2yyQrmPsN6+P0mTH+iHDPu0=";
+> +
+> +  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2181
+This suggestion seems to break build on `x86_64-darwin` (I can't check on local), I will revert.
