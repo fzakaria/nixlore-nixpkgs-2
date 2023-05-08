@@ -1,15 +1,15 @@
-From: "ashgillman" <ashgillman@users.noreply.github.com>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix NSS name service (libnss_8.so) is incompatible with Debian/Ubuntu
-Date: Mon, 08 May 2023 23:41:38 +0000
-Message-ID: <229486.c1539196765@nixpkgs.nixlore.dev>
-In-Reply-To: <229486@nixpkgs.nixlore.dev>
-References: <229486@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xivauncher
+Date: Mon, 08 May 2023 23:57:18 +0000
+Message-ID: <229476.c1539204447@nixpkgs.nixlore.dev>
+In-Reply-To: <229476@nixpkgs.nixlore.dev>
+References: <229476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229486#issuecomment-1539196765
-X-GitHub-Login: ashgillman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229476#issuecomment-1539204447
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(If not a Nixpkgs problem, apologies for using your time but thank you very much for teaching me some socket debugging tools - Google search didn't find me any useful tooks like `sockdump`)
+Chiming in to say I'm getting this issue with `Linux 6.1.26 #1-NixOS SMP PREEMPT_DYNAMIC Wed Apr 26 12:28:44 UTC 2023 x86_64 GNU/Linux`
