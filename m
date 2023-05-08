@@ -1,20 +1,15 @@
-From: "renatoGarcia" <renatoGarcia@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: snakemake should be moved to python-modules and built with buildPythonPackage
-Date: Sat, 06 May 2023 19:22:16 +0000
-Message-ID: <228356.c1537206817@nixpkgs.nixlore.dev>
-In-Reply-To: <228356@nixpkgs.nixlore.dev>
-References: <228356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-shaderfilter: init at v1.22
+Date: Mon, 08 May 2023 00:06:13 +0000
+Message-ID: <228414.merged.1683504373@nixpkgs.nixlore.dev>
+In-Reply-To: <228414@nixpkgs.nixlore.dev>
+References: <228414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228356#issuecomment-1537206817
-X-GitHub-Login: renatoGarcia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228414
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When first adding Snakemake to nixpkgs, we had a discussion like this. The understanding at the time was that Snakemake, same as [deluge](https://github.com/NixOS/nixpkgs/blob/nixos-22.11/pkgs/applications/networking/p2p/deluge/default.nix) for example, is more an application incidentally written in Python than a Python library.
-
-Because that, we have decided put it not as a Python module. The Snakemake [last version](https://snakemake.readthedocs.io/en/stable/index.html) not even has the Python API on his documentation.
-
-About the `buildPythonPackage`, would exist any advantage of using it over `buildPythonApplication`?
-Maybe are you having the same bug as me? As reported on #230376?
+Merged into master as 9e9446ff6b02d40896f13585c815693e86fb2038.
