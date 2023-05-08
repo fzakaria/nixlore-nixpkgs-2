@@ -1,89 +1,62 @@
-From: "Tyler Langlois" <tjl@byu.net>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentelemetry-collector-contrib: 0.66.0 -> 0.76.1
-Date: Mon, 08 May 2023 18:11:09 +0000
-Message-ID: <230746.patch.c1519635ae36@nixpkgs.nixlore.dev>
-In-Reply-To: <230746@nixpkgs.nixlore.dev>
-References: <230746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] update-python-libraries: always check PyPI
+Date: Mon, 08 May 2023 18:12:42 +0000
+Message-ID: <230747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230746/commits/c1519635ae365ed51de7494dd6688b16e58e0501
-X-GitHub-Login: tylerjl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230747
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream updates required a few additional changes aside from version
-and hash bumps:
+###### Description of changes
 
-- The otelcontribcol cmd is now a nested go.mod command, which forced
-a switch from subPackages to sourceRoot
-- Tests now include a journald/journalctl invocation. These are
-injected into nativeCheckInputs.
-- The related journald receiver usually functions correctly by relying
-on the system-level installation of systemd, but we expose withSystemd
-to optionally inject it into propagatedBuildInputs if we want a
-guarantee that the command is present.
+Also support more Git-based fetchers. Logic for handling Git-based
+fetchers is rewritten to first check PyPI for releases, then fall back
+to GitHub releases and Git tags. `meta.pypiName` is added to some
+packages with Git-based fetchers to facilitate this; if absent, `pname`
+is used as the PyPI name by default.
 
-opentelemetry-collector-contrib: fix check on darwin
+Close #230424.
 
-opentelemetry-collector-contrib: inject systemd into check inputs
+Other than the packages touched here directly, a few examples that didn't update before but do now:
+```
+# releases on PyPI but not GH
+nix-shell maintainers/scripts/update.nix --argstr package python310Packages.aria2p
+nix-shell maintainers/scripts/update.nix --argstr package python310Packages.eth-account
 
-opentelemetry-collector-contrib: optional withSystemd argument
+# use attr_path more consistently
+nix-shell maintainers/scripts/update.nix --argstr package python310Packages.django_treebeard
+nix-shell maintainers/scripts/update.nix --argstr package python310Packages.flask_marshmallow
+
+# support more Git-based fetchers
+nix-shell maintainers/scripts/update.nix --argstr package python310Packages.nbxmpp
+
+# support Python applications not in `python3Packages`:
+nix-shell maintainers/scripts/update.nix --argstr package aws-sam-cli
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../misc/opentelemetry-collector/contrib.nix  | 25 ++++++++++++++++---
- 1 file changed, 21 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/misc/opentelemetry-collector/contrib.nix b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-index f5e3e8891d8b..93b2fde32a29 100644
---- a/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-@@ -2,28 +2,45 @@
- , fetchFromGitHub
- , lib
- , stdenv
-+, systemdMinimal
-+, withSystemd ? false
- }:
- 
- buildGoModule rec {
-   pname = "opentelemetry-collector-contrib";
--  version = "0.66.0";
-+  version = "0.76.1";
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-collector-contrib";
-     rev = "v${version}";
--    sha256 = "sha256-FT5AoqCHNf2sdKyejALOsL/zHrrxP7vdntagR9vA00I=";
-+    sha256 = "sha256-Aeiq9IJReUxJUpeq5mSReK5foC5aY4fMSZli0ZUjYPc=";
-   };
-   # proxy vendor to avoid hash missmatches between linux and macOS
-   proxyVendor = true;
--  vendorSha256 = "sha256-65bfTCMRJ8iL5ABGPqvkayw4zSn4KkCriEkWYa0Pe68=";
-+  vendorSha256 = "sha256-vLbx/qmSZuteuvChnyA/wcEcIjU3zWkxSjfk8VBdgU4=";
- 
--  subPackages = [ "cmd/otelcontribcol" ];
-+  # there is a nested go.mod
-+  sourceRoot = "source/cmd/otelcontribcol";
- 
-   # CGO_ENABLED=0 required for mac - "error: 'TARGET_OS_MAC' is not defined, evaluates to 0"
-   # https://github.com/shirou/gopsutil/issues/976
-   CGO_ENABLED = if stdenv.isLinux then 1 else 0;
- 
-+  # journalctl is required in-$PATH for the journald receiver tests.
-+  nativeCheckInputs = lib.optionals stdenv.isLinux [ systemdMinimal ];
-+
-+  # We don't inject the package into propagatedBuildInputs unless
-+  # asked to avoid hard-requiring a large package. For the journald
-+  # receiver to work, journalctl will need to be available in-$PATH,
-+  # so expose this as an option for those who want more control over
-+  # it instead of trusting the global $PATH.
-+  propagatedBuildInputs = lib.optionals withSystemd [ systemdMinimal ];
-+
-+  # This test fails on darwin for mysterious reasons.
-+  checkFlags = lib.optionals stdenv.isDarwin
-+    [ "-skip" "TestDefaultExtensions/memory_ballast" ];
-+
-   ldflags = [
-     "-s"
-     "-w"
+GitHub: https://github.com/NixOS/nixpkgs/pull/230747
+base-commit: 9f74725df1466e0575cc9f5e8fd17cb15946c5ae
