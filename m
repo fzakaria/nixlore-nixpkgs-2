@@ -1,33 +1,25 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vitables: init at 3.0.2
-Date: Tue, 02 May 2023 17:56:26 +0000
-Message-ID: <207972.rc1182869808@nixpkgs.nixlore.dev>
-In-Reply-To: <207972.patch.7f8a478ceba5@nixpkgs.nixlore.dev>
-References: <207972@nixpkgs.nixlore.dev> <207972.patch.7f8a478ceba5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iay: add module; iay: add myself as a maintainer
+Date: Mon, 08 May 2023 09:23:59 +0000
+Message-ID: <207797.c1538047244@nixpkgs.nixlore.dev>
+In-Reply-To: <207797@nixpkgs.nixlore.dev>
+References: <207797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207972#discussion_r1182869808
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207797#issuecomment-1538047244
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/vitables/default.nix b/pkgs/tools/misc/vitables/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  version = "3.0.2";
-> +
-> +  src = fetchFromGitHub {
-> +      inherit version;
-> +      owner = "uvemas";
-> +      repo = "ViTables";
-> +      rev = "08709d4dcf9266c8ed6d8669a27a18637c27d35e";
-> +      sha256 = "sha256-oxMlFP8NHM4TGlLtpRxX9joPeW3VNv3CKzKBTdw2e7U=";
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-```suggestion
-    inherit version;
-    owner = "uvemas";
-    repo = "ViTables";
-    rev = "08709d4dcf9266c8ed6d8669a27a18637c27d35e";
-    sha256 = "sha256-oxMlFP8NHM4TGlLtpRxX9joPeW3VNv3CKzKBTdw2e7U=";
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-207797-to-release-22.11 origin/release-22.11
+cd .worktree/backport-207797-to-release-22.11
+git checkout -b backport-207797-to-release-22.11
+ancref=$(git merge-base d72cf7be4825be52c905c816f8d49e1a25bfddc7 93224c214eb3340e2c7c9cb9f063c2220cd9ab74)
+git cherry-pick -x $ancref..93224c214eb3340e2c7c9cb9f063c2220cd9ab74
 ```
