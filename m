@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Simpler pure nixpkgs
-Date: Mon, 08 May 2023 09:35:41 +0000
-Message-ID: <223545.c1538061075@nixpkgs.nixlore.dev>
-In-Reply-To: <223545@nixpkgs.nixlore.dev>
-References: <223545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notes: init at 2.2.0
+Date: Mon, 08 May 2023 11:28:45 +0000
+Message-ID: <223554.c1538206859@nixpkgs.nixlore.dev>
+In-Reply-To: <223554@nixpkgs.nixlore.dev>
+References: <223554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223545#issuecomment-1538061075
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223554#issuecomment-1538206859
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that they are not going away. We have `builtins.currentSystem` and flakes, and they are conveniently short. So it's better to embrace and extend.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/932
