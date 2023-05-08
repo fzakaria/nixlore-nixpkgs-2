@@ -1,13 +1,13 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cryptomator: 1.6.14 -> 1.8.0
-Date: Mon, 08 May 2023 19:07:14 +0000
-Message-ID: <229950.rc1187793461@nixpkgs.nixlore.dev>
+Date: Mon, 08 May 2023 19:16:22 +0000
+Message-ID: <229950.rc1187801312@nixpkgs.nixlore.dev>
 In-Reply-To: <229950.rc1185810520@nixpkgs.nixlore.dev>
 References: <229950@nixpkgs.nixlore.dev> <229950.rc1185810520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229950#discussion_r1187793461
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229950#discussion_r1187801312
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "sha256-ArOYL3xj2HiXXu1Bymd5mciMsmikCDvxr5M3LMqZgYA=";
 > +    sha256 = "sha256-2nCaSL7OlS9f+PZPh0YiMvnjOaAqlQimkKWDSjSP+bQ=";
 
-@discite You most probably also need to change the hash of the dependencies. See line 40.
+#230757
