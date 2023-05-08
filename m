@@ -1,109 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jumpy: fix build on aarch64-linux
-Date: Mon, 08 May 2023 15:07:08 +0000
-Message-ID: <230702.patch.03b85bb69740@nixpkgs.nixlore.dev>
-In-Reply-To: <230702@nixpkgs.nixlore.dev>
-References: <230702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] base16384: init at 2.2.2
+Date: Mon, 08 May 2023 15:07:32 +0000
+Message-ID: <230703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230702/commits/03b85bb69740f10e11e119955758bdbe8273b3fc
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230703
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/jumpy/Cargo.lock            |  8 +++---
- pkgs/games/jumpy/default.nix           |  6 +++++
- pkgs/games/jumpy/update-mimalloc.patch | 37 ++++++++++++++++++++++++++
- 3 files changed, 47 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/games/jumpy/update-mimalloc.patch
+###### Description of changes
 
-diff --git a/pkgs/games/jumpy/Cargo.lock b/pkgs/games/jumpy/Cargo.lock
-index be21d00f86d0..b01d46510f70 100644
---- a/pkgs/games/jumpy/Cargo.lock
-+++ b/pkgs/games/jumpy/Cargo.lock
-@@ -2945,9 +2945,9 @@ checksum = "348108ab3fba42ec82ff6e9564fc4ca0247bdccdc68dd8af9764bbc79c3c8ffb"
- 
- [[package]]
- name = "libmimalloc-sys"
--version = "0.1.31"
-+version = "0.1.33"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ef2c45001fb108f37d41bed8efd715769acb14674c1ce3e266ef0e317ef5f877"
-+checksum = "f4ac0e912c8ef1b735e92369695618dc5b1819f5a7bf3f167301a3ba1cea515e"
- dependencies = [
-  "cc",
-  "libc",
-@@ -3117,9 +3117,9 @@ dependencies = [
- 
- [[package]]
- name = "mimalloc"
--version = "0.1.35"
-+version = "0.1.37"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "92666043c712f7f5c756d07443469ddcda6dd971cc15258bb7f3c3216fd1b7aa"
-+checksum = "4e2894987a3459f3ffb755608bd82188f8ed00d0ae077f1edea29c068d639d98"
- dependencies = [
-  "libmimalloc-sys",
- ]
-diff --git a/pkgs/games/jumpy/default.nix b/pkgs/games/jumpy/default.nix
-index 1cab49b3d74f..8839c01085d6 100644
---- a/pkgs/games/jumpy/default.nix
-+++ b/pkgs/games/jumpy/default.nix
-@@ -33,6 +33,12 @@ rustPlatform.buildRustPackage rec {
-     };
-   };
- 
-+  patches = [
-+    # jumpy uses an outdated version of mimalloc
-+    # which fails to build on aarch64-linux
-+    ./update-mimalloc.patch
-+  ];
-+
-   nativeBuildInputs = [
-     makeWrapper
-     pkg-config
-diff --git a/pkgs/games/jumpy/update-mimalloc.patch b/pkgs/games/jumpy/update-mimalloc.patch
-new file mode 100644
-index 000000000000..cd602e3af1d8
---- /dev/null
-+++ b/pkgs/games/jumpy/update-mimalloc.patch
-@@ -0,0 +1,37 @@
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -2945,9 +2945,9 @@ checksum = "348108ab3fba42ec82ff6e9564fc4ca0247bdccdc68dd8af9764bbc79c3c8ffb"
-+ 
-+ [[package]]
-+ name = "libmimalloc-sys"
-+-version = "0.1.31"
-++version = "0.1.33"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "ef2c45001fb108f37d41bed8efd715769acb14674c1ce3e266ef0e317ef5f877"
-++checksum = "f4ac0e912c8ef1b735e92369695618dc5b1819f5a7bf3f167301a3ba1cea515e"
-+ dependencies = [
-+  "cc",
-+  "libc",
-+@@ -3117,9 +3117,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "mimalloc"
-+-version = "0.1.35"
-++version = "0.1.37"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "92666043c712f7f5c756d07443469ddcda6dd971cc15258bb7f3c3216fd1b7aa"
-++checksum = "4e2894987a3459f3ffb755608bd82188f8ed00d0ae077f1edea29c068d639d98"
-+ dependencies = [
-+  "libmimalloc-sys",
-+ ]
-+--- a/Cargo.toml
-++++ b/Cargo.toml
-+@@ -75,7 +75,7 @@ web-sys      = { version = "0.3", features = ["Window", "Location", "Storage"] }
-+ 
-+ [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-+ bevy_dylib = "0.9.1"
-+-mimalloc   = { version = "0.1.32", default-features = false }
-++mimalloc   = { version = "0.1.37", default-features = false }
-+ # Networking deps
-+ ggrs                   = { version = "0.9.3", features = ["sync-send"] }
-+ bitfield               = "0.14.0"
+https://github.com/fumiama/base16384
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230703
+base-commit: 59778972bfded6a25bbe23cee96ee5d8ba56a931
