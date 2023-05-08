@@ -1,28 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] init labplot, cantor and supporting libraries
-Date: Thu, 04 May 2023 21:24:16 +0000
-Message-ID: <179752.rc1185533198@nixpkgs.nixlore.dev>
-In-Reply-To: <179752.patch.842704c7cf14@nixpkgs.nixlore.dev>
-References: <179752@nixpkgs.nixlore.dev> <179752.patch.842704c7cf14@nixpkgs.nixlore.dev>
+Date: Mon, 08 May 2023 12:40:51 +0000
+Message-ID: <179752.r1416725109@nixpkgs.nixlore.dev>
+In-Reply-To: <179752@nixpkgs.nixlore.dev>
+References: <179752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179752#discussion_r1185533198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179752#pullrequestreview-1416725109
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/labplot/default.nix b/pkgs/applications/science/math/labplot/default.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +    netcdf
-> +    cfitsio
-> +    libcerf
-> +    cantor
-> +    zlib
-> +    lz4
-> +    readstat
-> +    # liborigin
+Approved.
 
-```suggestion
-```
+when I have the meta without typos I will merge this
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
