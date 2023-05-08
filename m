@@ -1,42 +1,35 @@
-From: "alinnow" <alinnow@users.noreply.github.com>
+From: "Alan Pearce" <alan@alanpearce.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hblock: init at 3.4.1
-Date: Mon, 08 May 2023 15:07:57 +0000
-Message-ID: <230704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add alanpearce
+Date: Mon, 08 May 2023 15:07:58 +0000
+Message-ID: <230704.patch.d206e6b03a50@nixpkgs.nixlore.dev>
+In-Reply-To: <230704@nixpkgs.nixlore.dev>
+References: <230704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230704/commits/d206e6b03a50de7dc8f837e822f81a48981eeccd
 X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tool to collate security/privacy-focused blocklists outputting a hosts file or other formats such as [RPZ](https://en.wikipedia.org/wiki/Response_policy_zone).
-
-https://github.com/hectorm/hblock
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230704
-base-commit: b303d98840c89f90c62a84d24d2f64d5da2b8612
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1f205747dccb..6c34d6277570 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -579,6 +579,12 @@
+     githubId = 20405311;
+     name = "Aksh Gupta";
+   };
++  alanpearce = {
++    email = "alan@alanpearce.eu";
++    github = "alanpearce";
++    githubId = 850317;
++    name = "Alan Pearce";
++  };
+   alapshin = {
+     email = "alapshin@fastmail.com";
+     github = "alapshin";
