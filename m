@@ -1,90 +1,46 @@
-From: "gautaz" <gautaz@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Neovim module: Filetype seems detected by filetype.lua but is not applied
-Date: Mon, 08 May 2023 10:12:07 +0000
-Message-ID: <230649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ejabberd: Add awk to ejabberdctl path
+Date: Mon, 08 May 2023 10:15:46 +0000
+Message-ID: <230650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230649
-X-GitHub-Login: gautaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230650
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Bug description
+###### Description of changes
 
-Hello,
-
-This issue is related to https://github.com/neovim/neovim/issues/23522.
-The initial analysis of this neovim issue seems to point a `nixpkgs` specific issue.
-
-Here is the description of the original issue:
-
-> I have the following line in my init.lua: `vim.filetype.add({ extension = { nosj = "json" } })`
-> So I am expecting neovim to display all files with a .nosj extension as a JSON file.
->
-> Currently it does not (at least on my workstation).
-> For instance, opening a file named file.nosj and issuing `:echo &filetype` shows nothing (issuing the same command on a file named `file.json` shows `json`).
-> 
-> But issuing `:lua print(vim.filetype.match({ filename = 'file.nosj' }))` shows `json nil` which is the same result as `:lua print(vim.filetype.match({ filename = 'file.json' }))` so `filetype.lua` seems to detect the extension as expected.
-
-### Steps To Reproduce
-
-Here is the minimal configuration reproducing the issue (issue.lua):
-
-```lua
-vim.filetype.add({ extension = { nosj = "json" } })
+ejabberdctl requires awk[^1], but it currently is not present in NixOS, sometimes showing up as a warning/error in the logs:
 ```
-
-```console
-nvim --clean -u issue.lua
-:lua print(vim.filetype.match({ filename = 'file.nosj' })) # shows "json nil"
-:e file.nosj
-:echo &filetype # shows nothing
-:e file.json
-:echo &filetype # shows "json"
+/nix/store/jgl7b43di9qgrarirwsl1f7a1ngl8cd5-ejabberd-23.01/bin/ejabberdctl: line 219: awk: command not found
 ```
+This PR fixes this by adding awk to the ejabberdctl path.
 
-### Expected behavior
+[^1]: https://github.com/processone/ejabberd/blob/dd2efc360b7f6371f870c56a1cf8c4a6c50b87df/ejabberdctl.template#L218
 
-```console
-nvim --clean -u issue.lua
-:e file.nosj
-:echo &filetype # shows "json"
-```
+###### Things done
 
-### Screenshots
-N/A
-
-### Additional context
-
-See https://github.com/neovim/neovim/issues/23522.
-
-I am willing to debug the issue provided that:
-- I am quite new to Nix
-- I need directions on how to obtain a Nix derivation using a local repository of Neovim sources.
-
-### Notify maintainers
-
-Identified maintainers:
-@rvolosatovs 
-@manveru 
-
-Recent contributors:
-@Ma27
-@doronbehar
-@tssm
-
-### Metadata
-
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.27, NixOS, 23.05 (Stoat), 23.05.20230503.fe591de`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230649
+GitHub: https://github.com/NixOS/nixpkgs/pull/230650
+base-commit: fd40cef8d797670e203a27a91e4b8e6decf0b90c
