@@ -1,59 +1,15 @@
-From: "Niols" <niols@niols.fr>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ppx_deriving_qcheck: init at 0.20
-Date: Mon, 08 May 2023 13:56:58 +0000
-Message-ID: <230691.patch.770dcc34b358@nixpkgs.nixlore.dev>
-In-Reply-To: <230691@nixpkgs.nixlore.dev>
-References: <230691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: Fix darwin build
+Date: Mon, 08 May 2023 13:57:44 +0000
+Message-ID: <230681.c1538404855@nixpkgs.nixlore.dev>
+In-Reply-To: <230681@nixpkgs.nixlore.dev>
+References: <230681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230691/commits/770dcc34b358a1c9a6cbef080a6c267152451c56
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230681#issuecomment-1538404855
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../qcheck/ppx_deriving_qcheck.nix            | 20 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/qcheck/ppx_deriving_qcheck.nix
-
-diff --git a/pkgs/development/ocaml-modules/qcheck/ppx_deriving_qcheck.nix b/pkgs/development/ocaml-modules/qcheck/ppx_deriving_qcheck.nix
-new file mode 100644
-index 000000000000..82dc5399f282
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/qcheck/ppx_deriving_qcheck.nix
-@@ -0,0 +1,20 @@
-+{ buildDunePackage, qcheck-core
-+, qcheck, ppxlib, ppx_deriving }:
-+
-+buildDunePackage {
-+  pname = "ppx_deriving_qcheck";
-+
-+  inherit (qcheck-core) version src patches;
-+
-+  duneVersion = "3";
-+
-+  propagatedBuildInputs = [
-+    qcheck
-+    ppxlib
-+    ppx_deriving
-+  ];
-+
-+  meta = qcheck-core.meta // {
-+    description = "PPX Deriver for QCheck";
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 0185ed26d42f..efe610cbd0d4 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1356,6 +1356,8 @@ let
- 
-     ppx_deriving_protobuf = callPackage ../development/ocaml-modules/ppx_deriving_protobuf {};
- 
-+    ppx_deriving_qcheck = callPackage ../development/ocaml-modules/qcheck/ppx_deriving_qcheck.nix {};
-+
-     ppx_deriving_rpc = callPackage ../development/ocaml-modules/ppx_deriving_rpc { };
- 
-     ppx_deriving_yaml = callPackage ../development/ocaml-modules/ppx_deriving_yaml {};
+Dunno but ofborg already built the packages so there's no eval issue
