@@ -1,15 +1,15 @@
-From: "fetsorn" <fetsorn@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpkgconf: fix typo
-Date: Mon, 08 May 2023 18:26:49 +0000
-Message-ID: <230729.closed.1683570409@nixpkgs.nixlore.dev>
-In-Reply-To: <230729@nixpkgs.nixlore.dev>
-References: <230729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.treesit-grammars: init fake package
+Date: Mon, 08 May 2023 18:27:27 +0000
+Message-ID: <230751.c1538841833@nixpkgs.nixlore.dev>
+In-Reply-To: <230751@nixpkgs.nixlore.dev>
+References: <230751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230729
-X-GitHub-Login: fetsorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230751#issuecomment-1538841833
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 230751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
