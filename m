@@ -1,62 +1,40 @@
-From: "timkwist-afresh" <timkwist-afresh@users.noreply.github.com>
+From: "carlthome" <carlthome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: tfupdate
-Date: Mon, 08 May 2023 20:35:35 +0000
-Message-ID: <230765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ml-dtypes: init at 0.1.0
+Date: Mon, 08 May 2023 20:35:44 +0000
+Message-ID: <230766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230765
-X-GitHub-Login: timkwist-afresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230766
+X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Description of changes
 
-Update version constraints in your Terraform configurations
+Add new ml-dtypes package in preparation for JAX upgrades.
 
-**Metadata**
+###### Things done
 
-* homepage URL: https://github.com/minamijoyo/tfupdate
-* source URL: https://github.com/minamijoyo/tfupdate
-* license: mit
-* platforms: darwin_arm64, linux_arm64, windows_arm64
-
---------
-
-Release page: https://github.com/minamijoyo/tfupdate/releases
-
-Copied install info from readme: 
-
-### macOS
-
-If you are a macOS user, you can install `tfupdate` via either [Homebrew](https://brew.sh) or [MacPorts](https://www.macports.org):
-
-#### Homebrew
-
-```bash
-$ brew install minamijoyo/tfupdate/tfupdate
-```
-
-#### MacPorts
-
-```bash
-$ sudo port install tfupdate
-```
-
-### Download
-
-Download the latest compiled binaries and put it anywhere in your executable path.
-
-https://github.com/minamijoyo/tfupdate/releases
-
-### Source
-
-If you have Go 1.19+ development environment:
-
-```
-$ go install github.com/minamijoyo/tfupdate@latest
-$ tfupdate --version
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230765
+GitHub: https://github.com/NixOS/nixpkgs/pull/230766
+base-commit: 9c63dd372dcf22705f1777c71f7f325afd6b4000
