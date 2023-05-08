@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "0z13" <0z13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.deprecated: build offline documentation
-Date: Sun, 07 May 2023 22:51:01 +0000
-Message-ID: <208963.merged.1683499861@nixpkgs.nixlore.dev>
-In-Reply-To: <208963@nixpkgs.nixlore.dev>
-References: <208963@nixpkgs.nixlore.dev>
+Subject: Re: devpi-server: add devpi-web plugin
+Date: Mon, 08 May 2023 14:50:42 +0000
+Message-ID: <209053.c1538489133@nixpkgs.nixlore.dev>
+In-Reply-To: <209053@nixpkgs.nixlore.dev>
+References: <209053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208963
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209053#issuecomment-1538489133
+X-GitHub-Login: 0z13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 34629fce5f0708fc2d6e833ef82252826d2bfbca.
+@adrosa 
+made this flake with an overlay you can use if you want, closing this, don't think there's a good way to make this fit in nixpkgs unfortunately :(  
+https://github.com/DBCDK/devpi-web
