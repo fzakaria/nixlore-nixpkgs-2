@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure-lsp: 2023.04.19-12.43.29 -> 2023.05.04-19.38.01
-Date: Mon, 08 May 2023 03:00:29 +0000
-Message-ID: <230605.patch.0cd17d282e9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2023.04.19-12.43.29 -> 2023.05.04-19.38.01
+Date: Mon, 08 May 2023 03:01:24 +0000
+Message-ID: <230605.r1416060256@nixpkgs.nixlore.dev>
 In-Reply-To: <230605@nixpkgs.nixlore.dev>
 References: <230605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230605/commits/0cd17d282e9fd68b8117498c97e109b2321373aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230605#pullrequestreview-1416060256
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/clojure-lsp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-index 0b078f89d532..5347785328ca 100644
---- a/pkgs/development/tools/misc/clojure-lsp/default.nix
-+++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "clojure-lsp";
--  version = "2023.04.19-12.43.29";
-+  version = "2023.05.04-19.38.01";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Y3zBkNp8rTQY8yjSeZDIKHgpMEDLe3XBlEWeuc5H3mk=";
-+    sha256 = "sha256-TWbOR0/YYO0O+4w2ACADOrp8EmyEfFAq2FQOUDEafjw=";
-   };
- 
-   jar = fetchurl {
-     url = "https://github.com/clojure-lsp/clojure-lsp/releases/download/${version}/clojure-lsp-standalone.jar";
--    sha256 = "df6b582a39183c271a8d00ddf4e3cf020b9e872e6fad2c13bf7de46e940ff4d6";
-+    sha256 = "48503b147a247cef4c106084b0c15e10bb0f1de8f0b15d528ca9d66e76bba465";
-   };
- 
-   extraNativeImageBuildArgs = [
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
