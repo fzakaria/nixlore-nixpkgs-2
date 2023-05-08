@@ -1,27 +1,27 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/stratis: initrd support for stratis root volumes
-Date: Mon, 08 May 2023 11:24:42 +0000
-Message-ID: <229767.rc1187331649@nixpkgs.nixlore.dev>
-In-Reply-To: <229767.patch.feb5a3cdcd52@nixpkgs.nixlore.dev>
-References: <229767@nixpkgs.nixlore.dev> <229767.patch.feb5a3cdcd52@nixpkgs.nixlore.dev>
+Date: Mon, 08 May 2023 11:25:36 +0000
+Message-ID: <229767.rc1187332583@nixpkgs.nixlore.dev>
+In-Reply-To: <229767.patch.765349d3450b@nixpkgs.nixlore.dev>
+References: <229767@nixpkgs.nixlore.dev> <229767.patch.765349d3450b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229767#discussion_r1187331649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229767#discussion_r1187332583
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -1017,4 +1021,54 @@ in {
+> diff --git a/nixos/modules/system/boot/stratisroot.nix b/nixos/modules/system/boot/stratisroot.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +    amendConfig = ''
-> +      # This comment is here for Python indentation purposes
-> +          (header, pool_line) = machine.succeed("stratis pool list").splitlines()
-> +          index = header.find("UUID")
-> +          uuid = pool_line[index - 32: index + 4]
-> +          amendments = f"""{{ modulesPath, ... }}: {{
-> +            imports = [
-> +              (modulesPath + "/system/boot/stratisroot.nix")
+> +      type = types.uniq types.str;
+> +      description = lib.mdoc ''
+> +        UUID of the stratis pool that the root fs is located in
+> +      '';
+> +      example = "04c68063-90a5-4235-b9dd-6180098a20d9";
+> +    };
+> +  };
+> +  config = {
 
-ditto
+This will need to be behind a `mkIf` depending on if stratis is used in the config.
