@@ -1,24 +1,32 @@
-From: "fetsorn" <fetsorn@users.noreply.github.com>
+From: "fetsorn" <fetsorn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpkgconf: fix typo
-Date: Mon, 08 May 2023 16:54:53 +0000
-Message-ID: <230729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpkgconf: fix typo
+Date: Mon, 08 May 2023 16:54:54 +0000
+Message-ID: <230729.patch.378b03fb6726@nixpkgs.nixlore.dev>
+In-Reply-To: <230729@nixpkgs.nixlore.dev>
+References: <230729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230729/commits/378b03fb6726f56688b9e3281b2b7412c6beacff
 X-GitHub-Login: fetsorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixed a typo "someting" -> "something"
-
-###### Things done
-
-- [X] all "built", "tested" and "release notes" not applicable
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+"someting" -> "something"
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230729
-base-commit: b966b6feb51d07b6730e368c5ecbfbf78466c1e7
+ pkgs/development/tools/misc/pkgconf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/pkgconf/default.nix b/pkgs/development/tools/misc/pkgconf/default.nix
+index b80def838887..0aefac801360 100644
+--- a/pkgs/development/tools/misc/pkgconf/default.nix
++++ b/pkgs/development/tools/misc/pkgconf/default.nix
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+   # reason, but in this case the dev output is for the `libpkgconf` library,
+   # while the aclocal stuff is for the tool. The tool is already for use during
+   # development, so there is no reason to have separate "dev-bin" and "dev-lib"
+-  # outputs or someting.
++  # outputs or something.
+   + ''
+     mv ${placeholder "dev"}/share ${placeholder "out"}
+   '';
