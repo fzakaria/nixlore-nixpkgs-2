@@ -1,78 +1,30 @@
-From: "Alan Pearce" <alan@alanpearce.eu>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hblock: init at v3.4.1
-Date: Mon, 08 May 2023 15:07:59 +0000
-Message-ID: <230704.patch.6fbca348755d@nixpkgs.nixlore.dev>
-In-Reply-To: <230704@nixpkgs.nixlore.dev>
-References: <230704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.latex2mathml: 3.75.3 -> 3.75.5
+Date: Mon, 08 May 2023 15:09:34 +0000
+Message-ID: <230700.c1538526285@nixpkgs.nixlore.dev>
+In-Reply-To: <230700@nixpkgs.nixlore.dev>
+References: <230700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230704/commits/6fbca348755d5f9c69066f024a3b9de72ee3f2c3
-X-GitHub-Login: alinnow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230700#issuecomment-1538526285
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/hblock/default.nix | 39 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/tools/networking/hblock/default.nix
+Result of `nixpkgs-review pr 230700` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/hblock/default.nix b/pkgs/tools/networking/hblock/default.nix
-new file mode 100644
-index 000000000000..3505429724dc
---- /dev/null
-+++ b/pkgs/tools/networking/hblock/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, makeWrapper
-+, coreutils
-+, gawk
-+, curl
-+, gnugrep
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "hblock";
-+  version = "3.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "hectorm";
-+    repo = "hblock";
-+    rev = "v${version}";
-+    hash = "sha256-yOX/CsWs5HVH9s0KCzZm6PPqlDJHxz46jJB6KKC7Hsg=";
-+  };
-+
-+  buildInputs = [ coreutils curl gnugrep gawk ];
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installFlags = [
-+    "prefix=$(out)"
-+  ];
-+  postInstall = ''
-+    wrapProgram "$out/bin/hblock" \
-+      --prefix PATH : ${lib.makeBinPath [ coreutils curl gnugrep gawk ]}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Improve your security and privacy by blocking ads, tracking and malware domains";
-+    homepage = "https://github.com/hectorm/hblock";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ alanpearce ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9d602e43c06a..09c5de57c33a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1567,6 +1567,8 @@ with pkgs;
- 
-   fwbuilder = libsForQt5.callPackage ../tools/security/fwbuilder { };
- 
-+  hblock = callPackage ../tools/networking/hblock { };
-+
-   headsetcontrol = callPackage ../tools/audio/headsetcontrol { };
- 
-   headset-charge-indicator = callPackage ../tools/audio/headset-charge-indicator { };
+  12 packages built:
+
+- latex2mathml (python310Packages.latex2mathml)
+- latex2mathml.dist (python310Packages.latex2mathml.dist)
+- python310Packages.schemdraw
+- python310Packages.schemdraw.dist
+- python310Packages.ziamath
+- python310Packages.ziamath.dist
+- python311Packages.latex2mathml
+- python311Packages.latex2mathml.dist
+- python311Packages.schemdraw
+- python311Packages.schemdraw.dist
+- python311Packages.ziamath
+- python311Packages.ziamath.dist
