@@ -1,38 +1,92 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.wandb: 0.15.0 -> 0.15.2
-Date: Mon, 08 May 2023 06:42:06 +0000
-Message-ID: <230619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.wandb: 0.15.0 -> 0.15.2
+Date: Mon, 08 May 2023 06:42:07 +0000
+Message-ID: <230619.patch.593100029e5c@nixpkgs.nixlore.dev>
+In-Reply-To: <230619@nixpkgs.nixlore.dev>
+References: <230619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230619/commits/593100029e5cae7e20015c917390086fb8b59cb7
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230619
-base-commit: 8fb30e1471ed7c83f9e1a59c5b6c3c973cb885b1
+ pkgs/development/python-modules/wandb/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+index 462eb2e7a8ca..6316846f96e7 100644
+--- a/pkgs/development/python-modules/wandb/default.nix
++++ b/pkgs/development/python-modules/wandb/default.nix
+@@ -29,6 +29,7 @@
+ , protobuf
+ , psutil
+ , pydantic
++, pyfakefs
+ , pytest-mock
+ , pytest-xdist
+ , pytestCheckHook
+@@ -50,7 +51,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "wandb";
+-  version = "0.15.0";
++  version = "0.15.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+@@ -59,7 +60,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-UULsvvk9BsWUrJ8eD7uD2UnUJqmPrmjrJvCA7WRC/Cw=";
++    hash = "sha256-cAmX3r6XhCBUnC/fNNPakZUNEcDFke0DJMi2PW7sOho=";
+   };
+ 
+   patches = [
+@@ -111,6 +112,7 @@ buildPythonPackage rec {
+     pandas
+     parameterized
+     pydantic
++    pyfakefs
+     pytest-mock
+     pytest-xdist
+     pytestCheckHook
+@@ -131,6 +133,7 @@ buildPythonPackage rec {
+ 
+   disabledTestPaths = [
+     # Tests that try to get chatty over sockets or spin up servers, not possible in the nix build environment.
++    "tests/pytest_tests/system_tests/test_notebooks/test_notebooks.py"
+     "tests/pytest_tests/unit_tests_old/test_cli.py"
+     "tests/pytest_tests/unit_tests_old/test_data_types.py"
+     "tests/pytest_tests/unit_tests_old/test_file_stream.py"
+@@ -156,7 +159,6 @@ buildPythonPackage rec {
+     "tests/pytest_tests/unit_tests_old/tests_launch/test_launch_docker.py"
+     "tests/pytest_tests/unit_tests_old/tests_launch/test_launch_kubernetes.py"
+     "tests/pytest_tests/unit_tests_old/tests_launch/test_launch.py"
+-    "tests/pytest_tests/unit_tests_old/tests_s_nb/test_notebooks.py"
+     "tests/pytest_tests/unit_tests/test_cli.py"
+     "tests/pytest_tests/unit_tests/test_data_types.py"
+     "tests/pytest_tests/unit_tests/test_internal_api.py"
+@@ -206,9 +208,11 @@ buildPythonPackage rec {
+     "tests/pytest_tests/system_tests/test_importers/test_import_mlflow.py"
+     "tests/pytest_tests/system_tests/test_sweep/test_public_api.py"
+     "tests/pytest_tests/system_tests/test_sweep/test_sweep_scheduler.py"
++    "tests/pytest_tests/system_tests/test_sweep/test_sweep_utils.py"
+     "tests/pytest_tests/system_tests/test_sweep/test_wandb_agent_full.py"
+     "tests/pytest_tests/system_tests/test_sweep/test_wandb_agent.py"
+     "tests/pytest_tests/system_tests/test_sweep/test_wandb_sweep.py"
++    "tests/pytest_tests/system_tests/test_system_metrics/test_open_metrics.py"
+     "tests/pytest_tests/system_tests/tests_launch/test_github_reference.py"
+     "tests/pytest_tests/system_tests/tests_launch/test_job.py"
+     "tests/pytest_tests/system_tests/tests_launch/test_launch_add.py"
+@@ -216,6 +220,7 @@ buildPythonPackage rec {
+     "tests/pytest_tests/system_tests/tests_launch/test_launch_kubernetes.py"
+     "tests/pytest_tests/system_tests/tests_launch/test_launch_local_container.py"
+     "tests/pytest_tests/system_tests/tests_launch/test_launch_run.py"
++    "tests/pytest_tests/system_tests/tests_launch/test_launch_sweep_cli.py"
+     "tests/pytest_tests/system_tests/tests_launch/test_launch_sweep.py"
+     "tests/pytest_tests/system_tests/tests_launch/test_launch.py"
+     "tests/pytest_tests/system_tests/tests_launch/test_wandb_reference.py"
