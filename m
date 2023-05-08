@@ -1,117 +1,65 @@
-From: "Luiz Irber" <contact+github@luizirber.org>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sourmash: init at 4.8.3
-Date: Sun, 07 May 2023 23:56:53 +0000
-Message-ID: <230596.patch.e17a9b76d749@nixpkgs.nixlore.dev>
-In-Reply-To: <230596@nixpkgs.nixlore.dev>
-References: <230596@nixpkgs.nixlore.dev>
+Subject: `python39Packages.aiohttp` build failure on x86_64-linux as of `852f4bea`
+Date: Mon, 08 May 2023 00:37:53 +0000
+Message-ID: <230597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230596/commits/e17a9b76d749068078a5e5b6e16f1b8bd0b0912b
-X-GitHub-Login: luizirber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230597
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sourmash/default.nix       | 78 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/development/python-modules/sourmash/default.nix
 
-diff --git a/pkgs/development/python-modules/sourmash/default.nix b/pkgs/development/python-modules/sourmash/default.nix
-new file mode 100644
-index 000000000000..62e048639273
---- /dev/null
-+++ b/pkgs/development/python-modules/sourmash/default.nix
-@@ -0,0 +1,78 @@
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, pythonOlder
-+, rustPlatform
-+, bitstring
-+, cachetools
-+, cffi
-+, deprecation
-+, iconv
-+, matplotlib
-+, numpy
-+, scipy
-+, screed
-+, hypothesis
-+, pytest-xdist
-+, pyyaml
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "sourmash";
-+  version = "4.8.3";
-+  format = "pyproject";
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-LIMpL9cLafytRFyPam/FBNi757j1v6o1FG/K2JknDQY=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-mcJzFRYkdxuqqXH+ryg5v+9tQtuN1hkEeW2DF+wEJ/w=";
-+  };
-+
-+  nativeBuildInputs = with rustPlatform; [
-+    cargoSetupHook
-+    maturinBuildHook
-+  ];
-+
-+  buildInputs = [ iconv ];
-+
-+  propagatedBuildInputs = [
-+    bitstring
-+    cachetools
-+    cffi
-+    deprecation
-+    matplotlib
-+    numpy
-+    scipy
-+    screed
-+  ];
-+
-+  pythonImportsCheck = [ "sourmash" ];
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytest-xdist
-+    pytestCheckHook
-+    pyyaml
-+  ];
-+
-+  # TODO(luizirber): Working on fixing these upstream
-+  disabledTests = [
-+    "test_compare_no_such_file"
-+    "test_do_sourmash_index_multiscaled_rescale_fail"
-+    "test_metagenome_kreport_out_fail"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Quickly search, compare, and analyze genomic and metagenomic data sets";
-+    homepage = "https://sourmash.bio";
-+    changelog = "https://github.com/sourmash-bio/sourmash/releases/tag/v${version}";
-+    maintainers = with maintainers; [ luizirber ];
-+    license = licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f70eb2f4e90e..884dbeefbc75 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11879,6 +11879,8 @@ self: super: with self; {
- 
-   soupsieve = callPackage ../development/python-modules/soupsieve { };
- 
-+  sourmash = callPackage ../development/python-modules/sourmash { };
-+
-   soxr = callPackage ../development/python-modules/soxr {
-     libsoxr = pkgs.soxr;
-   };
+## Issue description
+Build of `python39Packages.aiohttp` failed on x86_64-linux as of 852f4bea7f8c89dee6088f5264c1dee8b120122e. This is currently breaking `python39Packages.tensorflow-bin`.
+```
+error: builder for '/nix/store/6rv77grzal0cwpkl1cp06qf31gjzm9sh-python3.9-aiohttp-3.8.4.drv' failed with exit code 1;
+       last 10 log lines:
+       > ERROR test_web_sendfile_functional.py::test_static_file_if_modified_since_past_date[sendfile-pyloop] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
+       > ERROR test_web_sendfile_functional.py::test_static_file_if_match[sendfile-pyloop-Fri, 31 Dec 0000 23:59:59 GMT] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
+       > ERROR test_web_sendfile_functional.py::test_static_file_if_match[no_sendfile-pyloop-] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
+       > ERROR test_web_sendfile_functional.py::test_static_file_if_match[no_sendfile-pyloop-Fri, 31 Dec 0000 23:59:59 GMT] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
+       > ERROR test_web_sendfile_functional.py::test_static_file_if_match_custom_tags[sendfile-pyloop-etags0-200-] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
+       > ERROR test_web_sendfile_functional.py::test_static_file_if_none_match[no_sendfile-pyloop-additional_etags0-] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
+       > ERROR test_web_sendfile_functional.py::test_static_file_if_none_match[no_sendfile-pyloop-additional_etags1-] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
+       > ERROR test_web_sendfile_functional.py::test_static_file_if_none_match_star[sendfile-pyloop] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
+       > ====== 2556 passed, 17 skipped, 7 xfailed, 9 errors in 118.13s (0:01:58) =======
+       > /nix/store/smcpmkfc7bx90ry7wmr6nckg83anjj0k-stdenv-linux/setup: line 1594: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/6rv77grzal0cwpkl1cp06qf31gjzm9sh-python3.9-aiohttp-3.8.4.drv'.
+error: 1 dependencies of derivation '/nix/store/j0kj4vg2778m9m84dh5hbc6wp5wdghxc-python3.9-google-auth-2.17.3.drv' failed to build
+building '/nix/store/vj9xdan3kyq2k4zf40r41cx1gzmh5lfb-python3.9-etils-1.1.0.drv'...
+error: 1 dependencies of derivation '/nix/store/c0fqhglga0iagl7dh4g8jcyxncvmq4zy-python3.9-google-auth-oauthlib-1.0.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/fk0620v11yz08lm7vy9ibp46anxpy58b-python3.9-tensorboard-2.11.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/020z9ldkj8lafvxs9rfyfnwwbqr5vf5q-python3.9-tensorflow-gpu-2.12.0.drv' failed to build
+```
+[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/4910011226)
+
+python39Packages.tensorflow-bin maintainers cc: @jyp @abbradar @cdepillabout
+python39Packages.aiohttp maintainers cc: @dotlambda
+Other cc: n/a
+
+### Steps to reproduce
+1. Checkout nixpkgs at commit 852f4bea7f8c89dee6088f5264c1dee8b120122e
+2. Run `nix-build -A python39Packages.aiohttp`
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-1036-azure, Ubuntu, 22.04.2 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.0`
+ - nixpkgs: `/nix/store/c29xdsyzw1alhfcrm9zlgww669ws52gb-source`
+```
+Contents of `~/.config/nixpkgs/config.nix`:
+```
+{ allowUnfree = true; cudaSupport = true; cudaCapabilities = ["8.0"]; }
+```
+## Misc.
+This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
+- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/4910011226) that created this issue.
+- Internal tags: -1668416117559436193 4771535410148887830
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/230597
