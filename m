@@ -1,20 +1,29 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] discord: add option to install Vencord
-Date: Mon, 08 May 2023 05:49:30 +0000
-Message-ID: <229173.r1416150638@nixpkgs.nixlore.dev>
-In-Reply-To: <229173@nixpkgs.nixlore.dev>
-References: <229173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] killport: init at 0.8.0
+Date: Mon, 08 May 2023 05:57:05 +0000
+Message-ID: <229259.rc1187051321@nixpkgs.nixlore.dev>
+In-Reply-To: <229259.patch.9d75d8de5e27@nixpkgs.nixlore.dev>
+References: <229259@nixpkgs.nixlore.dev> <229259.patch.9d75d8de5e27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229173#pullrequestreview-1416150638
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229259#discussion_r1187051321
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/misc/killport/default.nix b/pkgs/tools/misc/killport/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    hash = "sha256-sPmHrq/VVSwgUczNdDkgx/+aSETjry4WJ6YfIeIrjGU=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-u5HJLBT8hYKaJQBFaJUb2yyQrmPsN6+P0mTH+iHDPu0=";
+> +
+> +  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
 
-Overall, great PR! Everything seems to be working on my machine.
-Just a couple nitpicks about commits:
-- To my knowledge, adding yourself as a maintainer to a package should be done as their own commits.
-- It might be a good idea to separate the refactoring of webcord-vencord into its own commit, though that I'm unsure about. It would definitely be a good idea to explain in the commit message why things were moved around, though.
+```suggestion
+  nativeBuildInputs = [ rustPlatform.bindgenHook ];
+```
