@@ -1,42 +1,59 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "Niols" <niols@niols.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ppx_deriving_qcheck: init at 0.20
-Date: Mon, 08 May 2023 13:56:57 +0000
-Message-ID: <230691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ppx_deriving_qcheck: init at 0.20
+Date: Mon, 08 May 2023 13:56:58 +0000
+Message-ID: <230691.patch.770dcc34b358@nixpkgs.nixlore.dev>
+In-Reply-To: <230691@nixpkgs.nixlore.dev>
+References: <230691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230691/commits/770dcc34b358a1c9a6cbef080a6c267152451c56
 X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A missing package provided by the [github:c-cube/qcheck](https://github.com/c-cube/qcheck) repository otherwise providing `qcheck`, `qcheck-core`, `qcheck-ounit` and `qcheck-alcotest`.
-
-https://github.com/c-cube/qcheck/blob/v0.20/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230691
-base-commit: 49d0950476f9ffad84f565569f2e2ec6fa7e8e9e
+ .../qcheck/ppx_deriving_qcheck.nix            | 20 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/qcheck/ppx_deriving_qcheck.nix
+
+diff --git a/pkgs/development/ocaml-modules/qcheck/ppx_deriving_qcheck.nix b/pkgs/development/ocaml-modules/qcheck/ppx_deriving_qcheck.nix
+new file mode 100644
+index 000000000000..82dc5399f282
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/qcheck/ppx_deriving_qcheck.nix
+@@ -0,0 +1,20 @@
++{ buildDunePackage, qcheck-core
++, qcheck, ppxlib, ppx_deriving }:
++
++buildDunePackage {
++  pname = "ppx_deriving_qcheck";
++
++  inherit (qcheck-core) version src patches;
++
++  duneVersion = "3";
++
++  propagatedBuildInputs = [
++    qcheck
++    ppxlib
++    ppx_deriving
++  ];
++
++  meta = qcheck-core.meta // {
++    description = "PPX Deriver for QCheck";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 0185ed26d42f..efe610cbd0d4 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1356,6 +1356,8 @@ let
+ 
+     ppx_deriving_protobuf = callPackage ../development/ocaml-modules/ppx_deriving_protobuf {};
+ 
++    ppx_deriving_qcheck = callPackage ../development/ocaml-modules/qcheck/ppx_deriving_qcheck.nix {};
++
+     ppx_deriving_rpc = callPackage ../development/ocaml-modules/ppx_deriving_rpc { };
+ 
+     ppx_deriving_yaml = callPackage ../development/ocaml-modules/ppx_deriving_yaml {};
