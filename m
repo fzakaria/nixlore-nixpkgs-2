@@ -1,49 +1,44 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stdenv: fix inputDerivation with passAsFile
-Date: Mon, 08 May 2023 12:01:37 +0000
-Message-ID: <230666.patch.a295c4566e43@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tests.stdenv.test-inputDerivation: init
+Date: Mon, 08 May 2023 12:01:38 +0000
+Message-ID: <230666.patch.2023766e31d9@nixpkgs.nixlore.dev>
 In-Reply-To: <230666@nixpkgs.nixlore.dev>
 References: <230666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230666/commits/a295c4566e43e71d3944ee435629cf7ec5e181f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230666/commits/2023766e31d99080ae615fc3a9293fd0228703cc
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-passAsFile passes the values of Nix bindings to the builder as
-files, so if those values contained references, they wouldn't end up
-in the inputDerivation output.  To fix that, append the contents of
-every such passed file to the output.
-
-We only have shell builtins in this derivation, so we can't use cat.
-The only way I know of appending the contents of one file to another
-using only shell builtins is as I've done here, but it requires
-putting the contents of the file on echo's argv.  This might end up
-causing problems with large files.  Regardless, I think we should try
-this, as a failure is better than silently producing an incorrect
-result like the previous behavior.
 ---
- pkgs/stdenv/generic/make-derivation.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/test/stdenv/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 0515494ec982..70e5d4a7e945 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -545,7 +545,13 @@ lib.extendDerivation
-        # binaries). By writing this to $out, Nix can find and register
-        # them as runtime dependencies (since Nix greps for store paths
-        # through $out to find them)
--       args = [ "-c" "export > $out" ];
-+       args = [ "-c" ''
-+         export > $out
-+         for var in $passAsFile; do
-+             pathVar="''${var}Path"
-+             printf "%s" "$(< "''${!pathVar}")" >> $out
-+         done
-+       '' ];
+diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+index 7648b430c5f8..0fa87cccc219 100644
+--- a/pkgs/test/stdenv/default.nix
++++ b/pkgs/test/stdenv/default.nix
+@@ -142,6 +142,21 @@ in
+     '';
+   };
  
-        # inputDerivation produces the inputs; not the outputs, so any
-        # restrictions on what used to be the outputs don't serve a purpose
++  test-inputDerivation = let
++    inherit (stdenv.mkDerivation {
++      dep1 = derivation { name = "dep1"; builder = "/bin/sh"; args = [ "-c" ": > $out" ]; system = builtins.currentSystem; };
++      dep2 = derivation { name = "dep2"; builder = "/bin/sh"; args = [ "-c" ": > $out" ]; system = builtins.currentSystem; };
++      passAsFile = [ "dep2" ];
++    }) inputDerivation;
++  in
++    runCommand "test-inputDerivation" {
++      exportReferencesGraph = [ "graph" inputDerivation ];
++    } ''
++      grep ${inputDerivation.dep1} graph
++      grep ${inputDerivation.dep2} graph
++      touch $out
++    '';
++
+   test-prepend-append-to-var = testPrependAndAppendToVar {
+     name = "test-prepend-append-to-var";
+     stdenv' = bootStdenv;
