@@ -1,17 +1,24 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fetsorn" <fetsorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ueberzugpp: init at 2.8.0
-Date: Mon, 08 May 2023 17:16:29 +0000
-Message-ID: <230692.r1417188391@nixpkgs.nixlore.dev>
-In-Reply-To: <230692@nixpkgs.nixlore.dev>
-References: <230692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mu: fix typo
+Date: Mon, 08 May 2023 17:18:14 +0000
+Message-ID: <230735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230692#pullrequestreview-1417188391
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230735
+X-GitHub-Login: fetsorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Fixed a typo "utilties" -> "utilities"
+
+###### Things done
+
+- [X] all "built", "tested" and "release notes" not applicable
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230735
+base-commit: 75c6b807a7c2d1e9c023efca3ade904cedcaedb1
