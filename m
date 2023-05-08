@@ -1,32 +1,25 @@
-From: "fetsorn" <fetsorn@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.dclabel: fix typo
-Date: Mon, 08 May 2023 16:26:52 +0000
-Message-ID: <230723.patch.1f7f2e8907ca@nixpkgs.nixlore.dev>
-In-Reply-To: <230723@nixpkgs.nixlore.dev>
-References: <230723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctags: fix typo
+Date: Mon, 08 May 2023 16:26:58 +0000
+Message-ID: <230711.rc1187642085@nixpkgs.nixlore.dev>
+In-Reply-To: <230711.patch.c0644db26ec9@nixpkgs.nixlore.dev>
+References: <230711@nixpkgs.nixlore.dev> <230711.patch.c0644db26ec9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230723/commits/1f7f2e8907cab5886f5febcda999ccb12f0c9eac
-X-GitHub-Login: fetsorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230711#discussion_r1187642085
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"packge" -> "package"
----
- pkgs/development/haskell-modules/hackage-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/misc/ctags/wrapped.nix b/pkgs/development/tools/misc/ctags/wrapped.nix
+> @@ -53,7 +53,7 @@ with pkgs.lib;
+>      "--regex-PHP=/function[ \\t]+([^ (]*)/\\1/f/"
+>    ];
+>  
+> -  # Javascript: also find unnamed functions and funtions beeing passed within a dict.
+> +  # Javascript: also find unnamed functions and functions beeing passed within a dict.
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 21d065b4a97d..ea41fb63ea45 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -77844,7 +77844,7 @@ self: {
-          base bytestring cereal containers criterion QuickCheck
-          quickcheck-instances
-        ];
--       description = "This packge is deprecated. See the the \"LIO.DCLabel\" in the \"lio\" package.";
-+       description = "This package is deprecated. See the the \"LIO.DCLabel\" in the \"lio\" package.";
-        license = lib.licenses.bsd3;
-        hydraPlatforms = lib.platforms.none;
-        broken = true;
+```suggestion
+  # Javascript: also find unnamed functions and functions being passed within a dict.
+```
