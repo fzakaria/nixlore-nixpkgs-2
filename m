@@ -1,24 +1,22 @@
-From: "farnoy" <farnoy@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakeonlan: fix Perl shebangs on darwin
-Date: Mon, 08 May 2023 14:41:40 +0000
-Message-ID: <230407.rc1187532186@nixpkgs.nixlore.dev>
-In-Reply-To: <230407.rc1186862517@nixpkgs.nixlore.dev>
-References: <230407@nixpkgs.nixlore.dev> <230407.rc1186862517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytorch-lightning: 1.9.3 -> 2.0.2
+Date: Mon, 08 May 2023 15:14:37 +0000
+Message-ID: <230521.c1538539227@nixpkgs.nixlore.dev>
+In-Reply-To: <230521@nixpkgs.nixlore.dev>
+References: <230521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230407#discussion_r1187532186
-X-GitHub-Login: farnoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230521#issuecomment-1538539227
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wakeonlan/default.nix b/pkgs/tools/networking/wakeonlan/default.nix
-> @@ -13,6 +13,7 @@ perlPackages.buildPerlPackage rec {
->  
->    outputs = [ "out" ];
->  
-> +  buildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
+Result of `nixpkgs-review pr 230521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'll raise another PR to update the manual and start a discussion there.
+  4 packages built:
 
-For now, I've moved it to `nativeBuildInputs` and tested on both darwin & NixOS, it works on both.
+- larynx-train (python310Packages.larynx-train)
+- larynx-train.dist (python310Packages.larynx-train.dist)
+- python310Packages.pytorch-lightning
+- python310Packages.pytorch-lightning.dist
