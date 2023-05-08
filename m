@@ -1,46 +1,62 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spark: 3.2.2 -> 3.4.0
-Date: Mon, 08 May 2023 17:22:50 +0000
-Message-ID: <230737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spark: 3.2.2 -> 3.4.0
+Date: Mon, 08 May 2023 17:22:51 +0000
+Message-ID: <230737.patch.a740532ae550@nixpkgs.nixlore.dev>
+In-Reply-To: <230737@nixpkgs.nixlore.dev>
+References: <230737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230737/commits/a740532ae5501f06f7fdd7fdf2688414f65ffec0
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2023-22946
-
-Removed older versions, can't find any remaining users of them.
-
-`nixosTests.spark` passes for me, x86_64.
-
-For stable I reckon just mark all versions with `knownVulnerabilities` - it's a binary package, we can't do much more.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230737
-base-commit: 75c6b807a7c2d1e9c023efca3ade904cedcaedb1
+ pkgs/applications/networking/cluster/spark/default.nix | 8 +++++++-
+ pkgs/top-level/all-packages.nix                        | 3 ++-
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/spark/default.nix b/pkgs/applications/networking/cluster/spark/default.nix
+index 3312f957023a..7c51716f44b1 100644
+--- a/pkgs/applications/networking/cluster/spark/default.nix
++++ b/pkgs/applications/networking/cluster/spark/default.nix
+@@ -31,7 +31,8 @@ let
+         mkdir -p $out/{lib/${untarDir}/conf,bin,/share/java}
+         mv * $out/lib/${untarDir}
+ 
+-        cp $out/lib/${untarDir}/conf/log4j.properties{.template,}
++        cp $out/lib/${untarDir}/conf/log4j.properties{.template,} || \
++          cp $out/lib/${untarDir}/conf/log4j2.properties{.template,}
+ 
+         cat > $out/lib/${untarDir}/conf/spark-env.sh <<- EOF
+         export JAVA_HOME="${jdk}"
+@@ -70,6 +71,11 @@ let
+     };
+ in
+ {
++  spark_3_4 = spark rec {
++    pname = "spark";
++    version = "3.4.0";
++    sha256 = "sha256-0y80dRYzb6Ceu6MlGQHtpMdzOob/TBg6kf8dtF6KyCk=";
++  };
+   spark_3_2 = spark rec {
+     pname = "spark";
+     version = "3.2.2";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9f1eab70884f..90d66957aee9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17172,10 +17172,11 @@ with pkgs;
+   smiley-sans = callPackage ../data/fonts/smiley-sans { };
+ 
+   inherit (callPackages ../applications/networking/cluster/spark { })
++    spark_3_4
+     spark_3_2
+     spark_3_1
+     spark_2_4;
+-  spark3 = spark_3_2;
++  spark3 = spark_3_4;
+   spark2 = spark_2_4;
+   spark = spark3;
+ 
