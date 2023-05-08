@@ -1,15 +1,26 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: 1.38.1 -> 1.39.0
-Date: Mon, 08 May 2023 16:58:22 +0000
-Message-ID: <230731.c1538725632@nixpkgs.nixlore.dev>
-In-Reply-To: <230731@nixpkgs.nixlore.dev>
-References: <230731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] base16384: init at 2.2.2
+Date: Mon, 08 May 2023 17:00:31 +0000
+Message-ID: <230703.rc1187673722@nixpkgs.nixlore.dev>
+In-Reply-To: <230703.patch.d2e06ffe205c@nixpkgs.nixlore.dev>
+References: <230703@nixpkgs.nixlore.dev> <230703.patch.d2e06ffe205c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230731#issuecomment-1538725632
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230703#discussion_r1187673722
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing on my infrastructure.
+> diff --git a/pkgs/tools/text/base16384/default.nix b/pkgs/tools/text/base16384/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +}:
+
+```suggestion
+, installShellFiles
+}:
+```
