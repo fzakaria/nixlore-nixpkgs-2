@@ -1,22 +1,62 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "timkwist-afresh" <timkwist-afresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.avion: fix specifier
-Date: Mon, 08 May 2023 20:29:01 +0000
-Message-ID: <230763.c1539006607@nixpkgs.nixlore.dev>
-In-Reply-To: <230763@nixpkgs.nixlore.dev>
-References: <230763@nixpkgs.nixlore.dev>
+Subject: Package request: tfupdate
+Date: Mon, 08 May 2023 20:35:35 +0000
+Message-ID: <230765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230763#issuecomment-1539006607
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230765
+X-GitHub-Login: timkwist-afresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230763` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  4 packages built:
+Update version constraints in your Terraform configurations
 
-- python310Packages.avion
-- python310Packages.avion.dist
-- python311Packages.avion
-- python311Packages.avion.dist
+**Metadata**
+
+* homepage URL: https://github.com/minamijoyo/tfupdate
+* source URL: https://github.com/minamijoyo/tfupdate
+* license: mit
+* platforms: darwin_arm64, linux_arm64, windows_arm64
+
+--------
+
+Release page: https://github.com/minamijoyo/tfupdate/releases
+
+Copied install info from readme: 
+
+### macOS
+
+If you are a macOS user, you can install `tfupdate` via either [Homebrew](https://brew.sh) or [MacPorts](https://www.macports.org):
+
+#### Homebrew
+
+```bash
+$ brew install minamijoyo/tfupdate/tfupdate
+```
+
+#### MacPorts
+
+```bash
+$ sudo port install tfupdate
+```
+
+### Download
+
+Download the latest compiled binaries and put it anywhere in your executable path.
+
+https://github.com/minamijoyo/tfupdate/releases
+
+### Source
+
+If you have Go 1.19+ development environment:
+
+```
+$ go install github.com/minamijoyo/tfupdate@latest
+$ tfupdate --version
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/230765
