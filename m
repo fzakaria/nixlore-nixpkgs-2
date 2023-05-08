@@ -1,27 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] base16384: init at 2.2.2
-Date: Mon, 08 May 2023 17:43:49 +0000
-Message-ID: <230703.rc1187714193@nixpkgs.nixlore.dev>
-In-Reply-To: <230703.rc1187706560@nixpkgs.nixlore.dev>
-References: <230703@nixpkgs.nixlore.dev> <230703.rc1187706560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jumpy: fix build on aarch64-linux
+Date: Mon, 08 May 2023 17:46:10 +0000
+Message-ID: <230702.merged.1683567970@nixpkgs.nixlore.dev>
+In-Reply-To: <230702@nixpkgs.nixlore.dev>
+References: <230702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230703#discussion_r1187714193
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230702
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/base16384/default.nix b/pkgs/tools/text/base16384/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    hash = "sha256-5Dfu88aAVtpNAwHAo+LOxe+jpgDhNdHYkWex42dCK0s=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake installShellFiles ];
-> +
-> +  postInstall = ''
-> +    installManPage base16384.1
-> +  '';
-
-My bad, I missed that
+Merged into master as 59778972bfded6a25bbe23cee96ee5d8ba56a931.
