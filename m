@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-cryptography: include missing source files
-Date: Mon, 08 May 2023 15:46:45 +0000
-Message-ID: <229505.c1538618630@nixpkgs.nixlore.dev>
-In-Reply-To: <229505@nixpkgs.nixlore.dev>
-References: <229505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert #224474, git completion command patching
+Date: Mon, 08 May 2023 16:17:04 +0000
+Message-ID: <229540.c1538674011@nixpkgs.nixlore.dev>
+In-Reply-To: <229540@nixpkgs.nixlore.dev>
+References: <229540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229505#issuecomment-1538618630
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229540#issuecomment-1538674011
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2183
+Can we merge this? I don't think a revert needs much testing since we're just back where we started...
