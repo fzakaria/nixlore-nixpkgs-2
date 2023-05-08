@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdds: 2.0.3 -> 2.1.1
-Date: Mon, 08 May 2023 02:04:34 +0000
-Message-ID: <214781.c1537635962@nixpkgs.nixlore.dev>
-In-Reply-To: <214781@nixpkgs.nixlore.dev>
-References: <214781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fusesoc: init at 1.12.0
+Date: Mon, 08 May 2023 10:43:50 +0000
+Message-ID: <215001.rc1187298849@nixpkgs.nixlore.dev>
+In-Reply-To: <215001.rc1186929888@nixpkgs.nixlore.dev>
+References: <215001@nixpkgs.nixlore.dev> <215001.rc1186929888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214781#issuecomment-1537635962
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215001#discussion_r1187298849
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Twelve breakages??
+> diff --git a/pkgs/development/python-modules/okonomiyaki/default.nix b/pkgs/development/python-modules/okonomiyaki/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  propagatedBuildInputs = [ distro attrs jsonschema six zipfile2 ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace okonomiyaki/runtimes/tests/test_runtime.py \
+> +      --replace 'runtime_info = PythonRuntime.from_running_python()' 'raise unittest.SkipTest() #'
+> +  '';
+> +
+> +  checkInputs = [ hypothesis mock packaging testfixtures ];
+
+an `optionalString` appended to `postPatch`?
