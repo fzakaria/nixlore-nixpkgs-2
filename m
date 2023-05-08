@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ukmm: 0.8.1 -> 0.8.2
-Date: Mon, 08 May 2023 20:10:46 +0000
-Message-ID: <230701.merged.1683576646@nixpkgs.nixlore.dev>
-In-Reply-To: <230701@nixpkgs.nixlore.dev>
-References: <230701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conceal: mark as broken on darwin
+Date: Mon, 08 May 2023 20:15:08 +0000
+Message-ID: <230741.merged.1683576908@nixpkgs.nixlore.dev>
+In-Reply-To: <230741@nixpkgs.nixlore.dev>
+References: <230741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230701
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230741
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 985aeabef066ef92e247be2b18c2c4bbc75b8e48.
+Merged into master as 13f44bf09fe6723fd81ce432ed0660b057252e0a.
