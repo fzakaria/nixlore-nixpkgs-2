@@ -1,135 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Reem334" <Reem334@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] frei0r: 1.7.0 -> 1.8.0, and fix/add cudaSupport
-Date: Mon, 08 May 2023 18:10:00 +0000
-Message-ID: <226666.c1538818511@nixpkgs.nixlore.dev>
-In-Reply-To: <226666@nixpkgs.nixlore.dev>
-References: <226666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Emacs deps info
+Date: Mon, 08 May 2023 21:21:13 +0000
+Message-ID: <226870.c1539068729@nixpkgs.nixlore.dev>
+In-Reply-To: <226870@nixpkgs.nixlore.dev>
+References: <226870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226666#issuecomment-1538818511
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226870#issuecomment-1539068729
+X-GitHub-Login: Reem334
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226666 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages failed to build:
-
-- manim
-- manim.dist
-- obs-studio-plugins.obs-ndi
-- pixinsight
-- python310Packages.dm-sonnet
-- python310Packages.dm-sonnet.dist
-- python310Packages.tensorflow-datasets
-- python310Packages.tensorflow-datasets.dist
-
-  106 packages built:
-
-- MIDIVisualizer
-- arcanPackages.all-wrapped
-- arcanPackages.arcan
-- arcanPackages.arcan-wrapped
-- arcanPackages.cat9-wrapped
-- arcanPackages.durden-wrapped
-- arcanPackages.ffmpeg
-- arcanPackages.ffmpeg.bin
-- arcanPackages.ffmpeg.data
-- arcanPackages.ffmpeg.dev
-- arcanPackages.ffmpeg.doc
-- arcanPackages.ffmpeg.lib
-- arcanPackages.ffmpeg.man
-- arcanPackages.pipeworld-wrapped
-- arcanPackages.prio-wrapped
-- arcanPackages.xarcan
-- audiobookshelf
-- corrscope
-- corrscope.dist
-- ffcast
-- ffmpeg_4-full
-- ffmpeg_4-full.bin
-- ffmpeg_4-full.data
-- ffmpeg_4-full.dev
-- ffmpeg_4-full.doc
-- ffmpeg_4-full.lib
-- ffmpeg_4-full.man
-- ffmpeg_6-full
-- ffmpeg_6-full.bin
-- ffmpeg_6-full.data
-- ffmpeg_6-full.dev
-- ffmpeg_6-full.doc
-- ffmpeg_6-full.lib
-- ffmpeg_6-full.man
-- flowblade
-- frei0r
-- handbrake
-- haruna
-- hikounomizu
-- imagination
-- jellyfin
-- jellyfin-ffmpeg
-- jellyfin-ffmpeg.bin
-- jellyfin-ffmpeg.data
-- jellyfin-ffmpeg.dev
-- jellyfin-ffmpeg.doc
-- jellyfin-ffmpeg.lib
-- jellyfin-ffmpeg.man
-- libsForQt5.kdenlive
-- libsForQt5.mlt
-- libsForQt5.mlt.dev
-- libsForQt5.soundkonverter
-- liquidsoap
-- mlt
-- obs-studio
-- obs-studio-plugins.advanced-scene-switcher
-- obs-studio-plugins.droidcam-obs
-- obs-studio-plugins.input-overlay
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-3d-effect
-- obs-studio-plugins.obs-backgroundremoval
-- obs-studio-plugins.obs-command-source
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-hyperion
-- obs-studio-plugins.obs-livesplit-one
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.obs-nvfbc
-- obs-studio-plugins.obs-pipewire-audio-capture
-- obs-studio-plugins.obs-shaderfilter
-- obs-studio-plugins.obs-source-clone
-- obs-studio-plugins.obs-source-record
-- obs-studio-plugins.obs-teleport
-- obs-studio-plugins.obs-vaapi
-- obs-studio-plugins.obs-vintage-filter
-- obs-studio-plugins.obs-vkcapture
-- obs-studio-plugins.wlrobs
-- ocamlPackages.frei0r
-- olive-editor
-- peek
-- printrun
-- printrun.dist
-- python310Packages.mlt
-- python310Packages.moderngl-window
-- python310Packages.moderngl-window.dist
-- python310Packages.pydub
-- python310Packages.pydub.dist
-- python310Packages.pyglet
-- python310Packages.pyglet.dist
-- python310Packages.pytmx
-- python310Packages.pytmx.dist
-- python311Packages.mlt
-- python311Packages.moderngl-window
-- python311Packages.moderngl-window.dist
-- python311Packages.pydub
-- python311Packages.pydub.dist
-- python311Packages.pyglet
-- python311Packages.pyglet.dist
-- python311Packages.pytmx
-- python311Packages.pytmx.dist
-- restream
-- shotcut
-- sunshine
-- synfigstudio
-- tone
-- video-trimmer
+GIT CIONE
