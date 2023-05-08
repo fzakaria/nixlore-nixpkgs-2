@@ -1,35 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fetsorn" <fetsorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: fix inputDerivation with passAsFile
-Date: Mon, 08 May 2023 16:00:46 +0000
-Message-ID: <230666.rc1187616670@nixpkgs.nixlore.dev>
-In-Reply-To: <230666.patch.a295c4566e43@nixpkgs.nixlore.dev>
-References: <230666@nixpkgs.nixlore.dev> <230666.patch.a295c4566e43@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: fix typo
+Date: Mon, 08 May 2023 16:03:30 +0000
+Message-ID: <230713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230666#discussion_r1187616670
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230713
+X-GitHub-Login: fetsorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -545,7 +545,12 @@ lib.extendDerivation
->         # binaries). By writing this to $out, Nix can find and register
->         # them as runtime dependencies (since Nix greps for store paths
->         # through $out to find them)
-> -       args = [ "-c" "export > $out" ];
-> +       args = [ "-c" ''
-> +         export > $out
-> +         for var in $passAsFile; do
-> +             eval echo "\$(< \$${var}Path)" >> $out
+###### Description of changes
 
-Two suggestions basically,
- - `_` to avoid clobbering
- - `${!` as a better meta-variable name dereferencing syntax. (eval is evil)
-```suggestion
-         for _var in $passAsFile; do
-             _fullVarName="${var}Path"
-             echo "$(<"${!_fullVarName}")" >> $out
-```
-I hope I got it right.
-We have some tests in `pkgs/test/stdenv/default.nix`. It'd be amazing if you could add one that checks that such a reference exists.
+Fixed a typo "becuase" -> "because"
+
+###### Things done
+
+- [X] all "built", "tested" and "release notes" not applicable
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230713
+base-commit: 0cf8791b0da91b1e40e380a8e54dfb99634062f7
