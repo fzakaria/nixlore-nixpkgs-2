@@ -1,31 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] shibboleth-sp: fix build on darwin
-Date: Tue, 09 May 2023 16:57:19 +0000
-Message-ID: <230908.patch.93e65e975f36@nixpkgs.nixlore.dev>
-In-Reply-To: <230908@nixpkgs.nixlore.dev>
-References: <230908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-dist: 0.0.6 -> 0.0.7
+Date: Tue, 09 May 2023 17:00:00 +0000
+Message-ID: <230909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230908/commits/93e65e975f363b7c8c051ae86b4c5bc02c98dd7c
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230909
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/shibboleth-sp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/axodotdev/cargo-dist/compare/v0.0.6...v0.0.7
 
-diff --git a/pkgs/development/libraries/shibboleth-sp/default.nix b/pkgs/development/libraries/shibboleth-sp/default.nix
-index 84a165956d99..964d15e9546b 100644
---- a/pkgs/development/libraries/shibboleth-sp/default.nix
-+++ b/pkgs/development/libraries/shibboleth-sp/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     "--with-fastcgi"
-   ];
- 
--  env.NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.isDarwin) "-std=c++14";
- 
-   enableParallelBuilding = true;
- 
+Changelog: https://github.com/axodotdev/cargo-dist/blob/v0.0.7/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230909
+base-commit: 1e237b7c3c0d544a0b1efacf22849a0ff261f7a6
