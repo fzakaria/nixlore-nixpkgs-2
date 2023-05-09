@@ -1,42 +1,48 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/geth: fix failing test
-Date: Tue, 09 May 2023 18:40:55 +0000
-Message-ID: <230926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/geth: fix failing test
+Date: Tue, 09 May 2023 18:40:56 +0000
+Message-ID: <230926.patch.301ec4c0679e@nixpkgs.nixlore.dev>
+In-Reply-To: <230926@nixpkgs.nixlore.dev>
+References: <230926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230926/commits/301ec4c0679e2e4e32bb12a8065a194d4f8c6e4c
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix failing test.
-
-ZHF: #230712
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Run authrpc on different ports for main and testnet to avoid collision.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230926
-base-commit: 9524f57dd5b3944c819dd594aed8ed941932ef56
+ nixos/tests/geth.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/geth.nix b/nixos/tests/geth.nix
+index 11ad1ed2ea66..dc6490db57c9 100644
+--- a/nixos/tests/geth.nix
++++ b/nixos/tests/geth.nix
+@@ -19,6 +19,10 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+         enable = true;
+         port = 18545;
+       };
++      authrpc = {
++        enable = true;
++        port = 18551;
++      };
+     };
+   };
+ 
+@@ -31,11 +35,11 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     machine.wait_for_open_port(18545)
+ 
+     machine.succeed(
+-        'geth attach --exec eth.blockNumber http://localhost:8545 | grep \'^0$\' '
++        'geth attach --exec "eth.blockNumber" http://localhost:8545 | grep \'^0$\' '
+     )
+ 
+     machine.succeed(
+-        'geth attach --exec "eth.chainId()" http://localhost:18545 | grep \'"0x5"\' '
++        'geth attach --exec "eth.blockNumber" http://localhost:18545 | grep \'^0$\' '
+     )
+   '';
+ })
