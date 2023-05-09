@@ -1,42 +1,39 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.stem: disable for Python >= 3.11
-Date: Tue, 09 May 2023 19:52:49 +0000
-Message-ID: <230940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.stem: disable for Python >= 3.11
+Date: Tue, 09 May 2023 19:52:50 +0000
+Message-ID: <230940.patch.f27432537421@nixpkgs.nixlore.dev>
+In-Reply-To: <230940@nixpkgs.nixlore.dev>
+References: <230940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230940/commits/f27432537421d6c67977a4e50e16269df5a14484
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-See comment in PR.
-
-ZHF: #230712
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230940
-base-commit: 11a10a9c49cecb543a9dfe57f2dd2c9b75d93ad6
+ pkgs/development/python-modules/stem/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/stem/default.nix b/pkgs/development/python-modules/stem/default.nix
+index 97e5dfa4e51f..2d72d751f2c8 100644
+--- a/pkgs/development/python-modules/stem/default.nix
++++ b/pkgs/development/python-modules/stem/default.nix
+@@ -1,9 +1,15 @@
+-{ lib, buildPythonPackage, fetchPypi, python, mock }:
++{ lib, buildPythonPackage, fetchPypi, python, mock, pythonAtLeast }:
+ 
+ buildPythonPackage rec {
+   pname = "stem";
+   version = "1.8.1";
+ 
++  # As of May 2023, the master branch of stem contains fixes for Python 3.11
++  # that the last release (1.8.1) doesn't. The test suite fails on both master
++  # and the 1.8.1 release, so disabling rather than switching to an unstable
++  # source.
++  disabled = pythonAtLeast "3.11";
++
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-gdQ6fGaLqde8EQOy56kR6dFIKUs3PSelmujaee96Pi8=";
