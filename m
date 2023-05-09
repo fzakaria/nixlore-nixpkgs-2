@@ -1,23 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nftables: Make ruleset.conf be rulesetFile to fix preCheckRuleset
-Date: Tue, 09 May 2023 10:24:03 +0000
-Message-ID: <230745.rc1188449215@nixpkgs.nixlore.dev>
-In-Reply-To: <230745.rc1188099788@nixpkgs.nixlore.dev>
-References: <230745@nixpkgs.nixlore.dev> <230745.rc1188099788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd-repart definitions in initrd
+Date: Tue, 09 May 2023 10:24:04 +0000
+Message-ID: <230777.merged.1683627844@nixpkgs.nixlore.dev>
+In-Reply-To: <230777@nixpkgs.nixlore.dev>
+References: <230777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230745#discussion_r1188449215
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230777
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
-> @@ -142,7 +142,7 @@ in
->              '' else cfg.ruleset}
->            '';
->            checkPhase = lib.optionalString cfg.checkRuleset ''
-> -            cp $out ruleset.conf
-> +            cp ${cfg.rulesetFile or "$out"} ruleset.conf
-
-I think it should, because it is `types.path` and not `types.str`. So it would be copied to the nix store at eval time.
+Merged into master as 6c9bef6b0f2a2f1526452b624167f250fe94090b.
