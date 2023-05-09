@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ashuffle: 3.13.6 -> 3.14.3
-Date: Tue, 09 May 2023 09:34:48 +0000
-Message-ID: <230842.patch.0e25a27eed6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ashuffle: fix build on darwin
+Date: Tue, 09 May 2023 09:34:49 +0000
+Message-ID: <230842.patch.a8278bd1ce00@nixpkgs.nixlore.dev>
 In-Reply-To: <230842@nixpkgs.nixlore.dev>
 References: <230842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230842/commits/0e25a27eed6e21a3f2c698213187f4c810469bc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230842/commits/a8278bd1ce00c49ff82b5aa9a8333083c534948c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/ashuffle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/ashuffle/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/audio/ashuffle/default.nix b/pkgs/applications/audio/ashuffle/default.nix
-index 0184b042888b..fba63edcb4e0 100644
+index fba63edcb4e0..a543dbc7691a 100644
 --- a/pkgs/applications/audio/ashuffle/default.nix
 +++ b/pkgs/applications/audio/ashuffle/default.nix
-@@ -11,13 +11,13 @@
+@@ -7,6 +7,7 @@
+ , ninja
+ , libmpdclient
+ , yaml-cpp
++, darwin
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "ashuffle";
--  version = "3.13.6";
-+  version = "3.14.3";
+@@ -23,7 +24,8 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "joshkunz";
-     repo = "ashuffle";
-     rev = "v${version}";
--    sha256 = "sha256-8XjLs4MI5MXvA6veCoTAj8tlYDe7YTggutO3F9eNyMM=";
-+    hash = "sha256-C7LClzVganE2DvucHw6euNRw2r36vhhCQlhWlkwWPwk=";
-     fetchSubmodules = true;
-   };
+   dontUseCmakeConfigure = true;
+   nativeBuildInputs = [ cmake pkg-config meson ninja ];
+-  buildInputs = [ libmpdclient yaml-cpp ];
++  buildInputs = [ libmpdclient yaml-cpp ]
++    ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.CoreFoundation ];
+ 
+   mesonFlags = [ "-Dunsupported_use_system_yamlcpp=true" ];
  
