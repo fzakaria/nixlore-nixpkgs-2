@@ -1,35 +1,36 @@
 From: "lize.live" <git@lize.live>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add lizelive
-Date: Tue, 09 May 2023 21:21:43 +0000
-Message-ID: <230958.patch.c7075b7e579c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] starsector: 0.95.1a-RC6 -> 0.96a-RC8
+Date: Tue, 09 May 2023 21:21:44 +0000
+Message-ID: <230958.patch.1c65a8c088cb@nixpkgs.nixlore.dev>
 In-Reply-To: <230958@nixpkgs.nixlore.dev>
 References: <230958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230958/commits/c7075b7e579caa896f5e876c328da6eec388d635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230958/commits/1c65a8c088cbec417d8513e2ea32ce5da43c642e
 X-GitHub-Login: lizelive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/games/starsector/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6f77026243e6..ccce06276110 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9026,6 +9026,12 @@
-       fingerprint = "74F5 E5CC 19D3 B5CB 608F  6124 68FF 81E6 A785 0F49";
-     }];
+diff --git a/pkgs/games/starsector/default.nix b/pkgs/games/starsector/default.nix
+index ed995e4a5e64..3951f36f83bf 100644
+--- a/pkgs/games/starsector/default.nix
++++ b/pkgs/games/starsector/default.nix
+@@ -13,11 +13,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "starsector";
+-  version = "0.95.1a-RC6";
++  version = "0.96a-RC8";
+ 
+   src = fetchzip {
+     url = "https://s3.amazonaws.com/fractalsoftworks/starsector/starsector_linux-${version}.zip";
+-    sha256 = "sha256-+0zGJHM+SMonx3sytCQNQA/QBgzdPMEfQvOjrCDSOs8=";
++    sha256 = "sha256-RDXqFqiWpBG3kasofzbOl7Zp0a9LiMpJKsHcFaJtm2Y=";
    };
-+  lizelive = {
-+    email = "nixpkgs@lize.live";
-+    github = "lizelive";
-+    githubId = 40217331;
-+    name = "LizeLive";
-+  };
-   lluchs = {
-     email = "lukas.werling@gmail.com";
-     github = "lluchs";
+ 
+   nativeBuildInputs = [ copyDesktopItems makeWrapper ];
