@@ -1,19 +1,23 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix some JUCE packages on Darwin
-Date: Tue, 09 May 2023 08:00:49 +0000
-Message-ID: <230730.r1418094929@nixpkgs.nixlore.dev>
-In-Reply-To: <230730@nixpkgs.nixlore.dev>
-References: <230730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] several typos
+Date: Tue, 09 May 2023 08:01:00 +0000
+Message-ID: <230753.rc1188276114@nixpkgs.nixlore.dev>
+In-Reply-To: <230753@nixpkgs.nixlore.dev>
+References: <230753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230730#pullrequestreview-1418094929
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230753#discussion_r1188276114
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+> @@ -622,7 +622,7 @@ sub getEfiTarget {
+>          if (($grubTarget eq "") || ($grubTargetEfi eq "")) { die }
+>          else { return "both" }
+>      } elsif (($grub ne "") && ($grubEfi eq "")) {
+> -        # TODO: It would be safer to disallow non-EFI grub installation if no taget is given.
+> +        # TODO: It would be safer to disallow non-EFI grub installation if no target is given.
 
-I don't have any darwin to test, but there is little risk to break anything with a simple additional dependency. Good for me.
-
-Reviewed-by: tobiasBora <tobiasBora@users.noreply.github.com>
+This could trigger package rebuilds.
