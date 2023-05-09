@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-backend-git: install shell completions and fix version
-Date: Tue, 09 May 2023 15:17:43 +0000
-Message-ID: <229568.merged.1683645463@nixpkgs.nixlore.dev>
-In-Reply-To: <229568@nixpkgs.nixlore.dev>
-References: <229568@nixpkgs.nixlore.dev>
+Subject: Re: clipboard-jh package: Opening libcbx11.so to look for setX11Clipboard failed, aborting operation
+Date: Tue, 09 May 2023 17:35:10 +0000
+Message-ID: <229659.c1540589953@nixpkgs.nixlore.dev>
+In-Reply-To: <229659@nixpkgs.nixlore.dev>
+References: <229659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229568
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229659#issuecomment-1540589953
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e09faf615512461b2e955657a6ed642362c9fd9.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-add-library-to-rpath/27984/1
