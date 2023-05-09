@@ -1,106 +1,61 @@
-From: "Matthieu Coudron" <mcoudron@hotmail.com>
+From: "mohnishkodnani" <mohnishkodnani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memento: init at v1.1.0
-Date: Tue, 09 May 2023 00:13:54 +0000
-Message-ID: <230786.patch.1f008595bacd@nixpkgs.nixlore.dev>
-In-Reply-To: <230786@nixpkgs.nixlore.dev>
-References: <230786@nixpkgs.nixlore.dev>
+Subject: VSCodium patching error
+Date: Tue, 09 May 2023 00:14:43 +0000
+Message-ID: <230787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230786/commits/1f008595bacd4310d06c82a2ddb180c465aa966d
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230787
+X-GitHub-Login: mohnishkodnani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a reader with kanji reading
+### Describe the bug
+When using VSCodium on MAC aarch64 darwin, the patching for the sources fails. 
+```console
+error: builder for '/nix/store/hwnjakcz1rbayxsqs2zx5jll8a4ncky6-vscodium-1.77.3.23102.drv' failed with exit code 1;
+       last 7 log lines:
+       > unpacking sources
+       > unpacking source archive /nix/store/a9rw5anrxqj3vxn7d2jvl0m3n4n6qc0v-VSCodium-darwin-arm64-1.77.3.23102.zip
+       > source root is VSCodium.app
+       > setting SOURCE_DATE_EPOCH to timestamp 1681330400 of file VSCodium.app/Contents/_CodeSignature/CodeResources
+       > patching sources
+       > chmod: cannot access 'resources/app/node_modules/node-pty/build/Release/spawn-helper': No such file or directory
+       > /nix/store/w71caj9pkfsin952sslh62rn7kxqx5h4-stdenv-darwin/setup: line 145: pop_var_context: head of shell_variables not a function context
+```
 
-There is an optional manga-ocr dependency that I would like to support
-but in a second time see https://github.com/ripose-jp/Memento/issues/159
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Create a flake with nix-unstable.
+2. Add vscodium with extensions as dependency for devShells.
+3. build the flake.
+
+### Expected behavior
+Build should be successful to create vscodium with the requested extensions.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+I am using nix-vscode-extensions to install extensions, however, in this case this fails with VSCodium build itself.
+Also, nix-22.11 works with that version of vscodium . I believe its 1.72 in 22.11. 
+### Notify maintainers
+
+@r-ryantm 
+
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.4.0, macOS 13.3.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/acdw88ki5wlgx4r893q19blrjmbggpfh-source`
+```
+
 ---
- pkgs/applications/video/memento/default.nix | 63 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/applications/video/memento/default.nix
-
-diff --git a/pkgs/applications/video/memento/default.nix b/pkgs/applications/video/memento/default.nix
-new file mode 100644
-index 000000000000..fabcc84fef3a
---- /dev/null
-+++ b/pkgs/applications/video/memento/default.nix
-@@ -0,0 +1,63 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, qtbase
-+, qtx11extras ? null # qt5 only
-+, wrapQtAppsHook
-+
-+# before that => zeal
-+, sqlite
-+, json_c
-+, mecab
-+, libzip
-+, mpv
-+, yt-dlp
-+# optional
-+, makeWrapper}:
-+
-+let
-+  isQt5 = lib.versions.major qtbase.version == "5";
-+
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "memento";
-+  version = "v1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ripose-jp";
-+    repo = "Memento";
-+    rev = finalAttrs.version;
-+    hash = "sha256-29AzQ+Z2PNs65Tvmt2Z5Ra2G3Yhm4LVBpAqvnSsnE0Y=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    makeWrapper
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    sqlite
-+    json_c
-+    libzip
-+    mecab
-+  ] ++ lib.optionals isQt5 [ qtx11extras ];
-+
-+  propagatedBuildInputs = [ mpv  ];
-+
-+  preFixup = ''
-+     wrapProgram "$out/bin/memento" \
-+       --prefix PATH : "${yt-dlp}/bin" \
-+  '';
-+
-+  meta = with lib; {
-+    description = "An mpv-based video player for studying Japanese";
-+    homepage = "https://ripose-jp.github.io/Memento/";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ teto ];
-+    platforms = platforms.linux;
-+  };
-+})
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dbca18144b4e..bae7da9cdbfa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32402,6 +32402,8 @@ with pkgs;
- 
-   mailspring = callPackage ../applications/networking/mailreaders/mailspring { };
- 
-+  memento = libsForQt5.callPackage ../applications/video/memento { };
-+
-   mm = callPackage ../applications/networking/instant-messengers/mm { };
- 
-   mm-common = callPackage ../development/libraries/mm-common { };
+GitHub: https://github.com/NixOS/nixpkgs/issues/230787
