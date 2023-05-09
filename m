@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] health: init at 0.94.0
-Date: Tue, 09 May 2023 19:15:21 +0000
-Message-ID: <230896.rc1189036604@nixpkgs.nixlore.dev>
-In-Reply-To: <230896.rc1189025438@nixpkgs.nixlore.dev>
-References: <230896@nixpkgs.nixlore.dev> <230896.rc1189025438@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Howdy
+Date: Tue, 09 May 2023 19:15:36 +0000
+Message-ID: <230828.closed.1683659736@nixpkgs.nixlore.dev>
+In-Reply-To: <230828@nixpkgs.nixlore.dev>
+References: <230828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230896#discussion_r1189036604
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230828
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/health/default.nix b/pkgs/applications/misc/health/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    patches = [ ./update_gtk4_cargo_deps.patch ];
-> +    name = "${pname}-${version}";
-> +    hash = "sha256-j0I0vKoGaf2pce2C/xkz+nJYCfLvHB5F6Q9XpJtABMI=";
-> +  };
-> +
-> +  patches = [
-> +    ./max_size_tightending_thresh.patch
-> +    ./password_entry_max_value.patch
-
-You've noticed it 🤣
+Closed.
