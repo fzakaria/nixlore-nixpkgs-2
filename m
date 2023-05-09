@@ -1,50 +1,40 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: singularity cannot use nvidia gpu.
-Date: Tue, 09 May 2023 16:13:14 +0000
-Message-ID: <230851.c1540478462@nixpkgs.nixlore.dev>
-In-Reply-To: <230851@nixpkgs.nixlore.dev>
-References: <230851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hcledit: init at 0.2.7
+Date: Tue, 09 May 2023 16:13:25 +0000
+Message-ID: <230902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230851#issuecomment-1540478462
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230902
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does setting the `ldconfig path` to make ldconfig search in `/run/opengl-driver/lib` help?
+###### Description of changes
 
-```nix
-{ config, lib, pkgs, ...}:
-{
-  nixpkgs.overlays = [ (final: prev: {
-    _singularity =
-      let
-        _ldconfig = final.writeShellScript "ldconfig" ''
-          cleanup() {
-            rm -f "$TMP"
-          }
-          trap cleanup EXIT
+resolves https://github.com/NixOS/nixpkgs/issues/230768
 
-          TMP=$(mktemp)
-          ldconfig -C "$TMP" /run/opengl-driver/lib
-          ldconfig -C "$TMP" $@
-        '';
-      in
-      prev.singularity.overrideAttrs (old: {
-        postFixup = old.postFixup + lib.optionalString true ''
-          substituteInPlace "$out/etc/singularity/singularity.conf" \
-            --replace "# nvidia-container-cli path =" "nvidia-container-cli path = ${prev.nvidia-docker}/bin/nvidia-container-cli" \
-            --replace "# ldconfig path =" "ldconfig path = ${_ldconfig}"
-        '';
-      });
+###### Things done
 
-    singularity = config.programs.singularity.packageOverriden;
-  }) ];
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  programs.singularity.enable = true;
-  programs.singularity.package = pkgs._singularity;
-}
-```
-
-This is modified from the configuration proposed by @SomeoneSerge (https://github.com/NixOS/nixpkgs/pull/158486#issuecomment-1104385813). There's also [an SO question](https://stackoverflow.com/questions/59970017/how-is-the-libs-path-run-opengl-driver-injected-into-nix-binaries-like-compto) (probably) related to this topic.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230902
+base-commit: 7e14b746c01a1a8123c9d78fe01e638872a9720f
