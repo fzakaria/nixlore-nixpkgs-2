@@ -1,24 +1,27 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botamusique: move to fetchNpmDeps
-Date: Tue, 09 May 2023 00:00:44 +0000
-Message-ID: <230092.rc1187996535@nixpkgs.nixlore.dev>
-In-Reply-To: <230092.rc1186722499@nixpkgs.nixlore.dev>
-References: <230092@nixpkgs.nixlore.dev> <230092.rc1186722499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: build node dependencies with nodejs_18
+Date: Tue, 09 May 2023 00:02:19 +0000
+Message-ID: <230188.rc1187997206@nixpkgs.nixlore.dev>
+In-Reply-To: <230188@nixpkgs.nixlore.dev>
+References: <230188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230092#discussion_r1187996535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230188#discussion_r1187997206
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/botamusique/default.nix b/pkgs/tools/audio/botamusique/default.nix
-> @@ -59,17 +53,28 @@ stdenv.mkDerivation rec {
->      ./no-runtime-update.patch
->    ];
+> diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
+> @@ -1,12 +1,15 @@
+> [...]
 >  
-> +  prePatch = ''
-> +    postPatchHooks=("''${postPatchHooks[@]/npmConfigHook}")
-> +  '';
+>  let
+>    nodeDependencies = (import ./node-composition.nix {
+>      inherit pkgs nodejs;
+>      inherit (stdenv.hostPlatform) system;
+> -  }).nodeDependencies;
+> +  }).nodeDependencies.override {
+> +    buildInputs = [ pkg-config pixman cairo pango ];
 
-I think we could probably add an `npmRoot` kinda like `cargoRoot`. Would you like for me to work on that @winterqt?
+`pkg-config` should be a `nativeBuildInput`, right?
