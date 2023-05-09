@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gowitness: 2.4.2 -> 2.5.0
-Date: Tue, 09 May 2023 08:53:22 +0000
-Message-ID: <230837.patch.7cdeac99a29d@nixpkgs.nixlore.dev>
-In-Reply-To: <230837@nixpkgs.nixlore.dev>
-References: <230837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghcjs: misc fixes
+Date: Tue, 09 May 2023 08:58:56 +0000
+Message-ID: <230673.rc1188342727@nixpkgs.nixlore.dev>
+In-Reply-To: <230673.patch.92d0ae8f5ae8@nixpkgs.nixlore.dev>
+References: <230673@nixpkgs.nixlore.dev> <230673.patch.92d0ae8f5ae8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230837/commits/7cdeac99a29da2c3cea7a7b15c58c22f9fb1de4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230673#discussion_r1188342727
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gowitness/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1604,6 +1604,7 @@ self: super: {
+>    # Also, we need QuickCheck-2.14.x to build the test suite, which isn't easy in LTS-16.x.
+>    # So let's not go there and just disable the tests altogether.
+>    hspec-core = dontCheck super.hspec-core;
+> +  hspec-core_2_7_10 = dontCheck super.hspec-core_2_7_10;
 
-diff --git a/pkgs/tools/security/gowitness/default.nix b/pkgs/tools/security/gowitness/default.nix
-index 80bc40f450e0..a361c141d3a0 100644
---- a/pkgs/tools/security/gowitness/default.nix
-+++ b/pkgs/tools/security/gowitness/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gowitness";
--  version = "2.4.2";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "sensepost";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-e4J+W5VHVy/ngC5FDsDBStIaIR7jODWPt8VGTfAse44=";
-+    sha256 = "sha256-rylft6v6Np8xOm2AUtH7e/zDZQ87WNPeerXEtziSrDw=";
-   };
- 
--  vendorSha256 = "sha256-NFQbulW07sljskjLn6A4f+PMMCJxploYqAHE+K7XxH8=";
-+  vendorHash = "sha256-l6jdVsKKLqEyFpz7JhkLLjVTWX1pZenlCY5UqSZVMdc=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+This will make the regular package set also test this (for an ordinary GHC) which is neat for regression testing.
+
+```suggestion
+  hspec-core_2_7_10 = doDistribute (dontCheck super.hspec-core_2_7_10);
+```
