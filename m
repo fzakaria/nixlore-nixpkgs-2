@@ -1,33 +1,26 @@
-From: "Antoine Labarussias" <antoinelabarussias@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3packages.ruyaml: fix tests
-Date: Tue, 09 May 2023 14:01:29 +0000
-Message-ID: <230878.patch.06dcb2cd9ed6@nixpkgs.nixlore.dev>
-In-Reply-To: <230878@nixpkgs.nixlore.dev>
-References: <230878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: fix inputDerivation with passAsFile
+Date: Tue, 09 May 2023 14:01:33 +0000
+Message-ID: <230666.rc1188650803@nixpkgs.nixlore.dev>
+In-Reply-To: <230666.rc1187616670@nixpkgs.nixlore.dev>
+References: <230666@nixpkgs.nixlore.dev> <230666.rc1187616670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230878/commits/06dcb2cd9ed65177ea5244d009fbb259dc776341
-X-GitHub-Login: Intuinewin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230666#discussion_r1188650803
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ruyaml/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -545,7 +545,12 @@ lib.extendDerivation
+>         # binaries). By writing this to $out, Nix can find and register
+>         # them as runtime dependencies (since Nix greps for store paths
+>         # through $out to find them)
+> -       args = [ "-c" "export > $out" ];
+> +       args = [ "-c" ''
+> +         export > $out
+> +         for var in $passAsFile; do
+> +             eval echo "\$(< \$${var}Path)" >> $out
 
-diff --git a/pkgs/development/python-modules/ruyaml/default.nix b/pkgs/development/python-modules/ruyaml/default.nix
-index 3ddede9d8c5a..8779325d9b23 100644
---- a/pkgs/development/python-modules/ruyaml/default.nix
-+++ b/pkgs/development/python-modules/ruyaml/default.nix
-@@ -37,6 +37,10 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  pytestFlagsArray = [
-+    "-W" "ignore::DeprecationWarning"
-+  ];
-+
-   pythonImportsCheck = [
-     "ruyaml"
-   ];
+I just switched it out for printf.
