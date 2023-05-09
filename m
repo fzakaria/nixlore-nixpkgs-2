@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] houdini: 18.5.596 -> 19.5.569
-Date: Tue, 09 May 2023 13:55:11 +0000
-Message-ID: <230832.r1418689215@nixpkgs.nixlore.dev>
-In-Reply-To: <230832@nixpkgs.nixlore.dev>
-References: <230832@nixpkgs.nixlore.dev>
+Subject: Re: `buildDotnetModule` with `ReadyToRun` restricts the derivation to a single platform
+Date: Tue, 09 May 2023 14:00:22 +0000
+Message-ID: <230848.c1540184682@nixpkgs.nixlore.dev>
+In-Reply-To: <230848@nixpkgs.nixlore.dev>
+References: <230848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230832#pullrequestreview-1418689215
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230848#issuecomment-1540184682
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for the clarification. It looks like `dotnet restore` picks the corssgen2 nuget based on the platform, not the passed runtime variable. I'll inwestigate if there's a way to override that behaviour.
