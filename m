@@ -1,31 +1,24 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "permahorse" <permahorse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.snowflake-sqlalchemy: broken with SQLAlchemy 2
-Date: Tue, 09 May 2023 23:43:04 +0000
-Message-ID: <230977.patch.af6cab28602d@nixpkgs.nixlore.dev>
-In-Reply-To: <230977@nixpkgs.nixlore.dev>
-References: <230977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] houdini: 18.5.596 -> 19.5.569
+Date: Tue, 09 May 2023 23:44:34 +0000
+Message-ID: <230832.rc1189224049@nixpkgs.nixlore.dev>
+In-Reply-To: <230832.rc1188634672@nixpkgs.nixlore.dev>
+References: <230832@nixpkgs.nixlore.dev> <230832.rc1188634672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230977/commits/af6cab28602d657fdafbf86f3ca35744e54d360e
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230832#discussion_r1189224049
+X-GitHub-Login: permahorse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/snowflake-sqlalchemy/default.nix            | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/applications/misc/houdini/default.nix b/pkgs/applications/misc/houdini/default.nix
+> @@ -1,22 +1,45 @@
+> -{ lib, stdenv, writeScript, callPackage, buildFHSEnv, unwrapped ? callPackage ./runtime.nix {} }:
+> -
+> -buildFHSEnv rec {
+> +{ lib, stdenv, writeScript, callPackage, buildFHSEnvChroot, bubblewrap, unwrapped ? callPackage ./runtime.nix {} }:
+> +let
+> +  make_empty_ocl_in_etc = stdenv.mkDerivation{  # a cheat to have OpenCL/vendors dir to bind at runtime
 
-diff --git a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-index 1764f561169a..8f1f2cb95423 100644
---- a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-@@ -38,5 +38,8 @@ buildPythonPackage rec {
-     homepage = "https://github.com/snowflakedb/snowflake-sqlalchemy";
-     license = licenses.asl20;
-     maintainers = [ ];
-+
-+    # https://github.com/snowflakedb/snowflake-sqlalchemy/issues/380
-+    broken = versionAtLeast sqlalchemy.version "2";
-   };
- }
+fixed
