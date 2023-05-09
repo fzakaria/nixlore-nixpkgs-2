@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] acpica-tools: 20221020 -> 20230331 + fix i686-linux builds
-Date: Tue, 09 May 2023 15:39:13 +0000
-Message-ID: <230769.merged.1683646753@nixpkgs.nixlore.dev>
-In-Reply-To: <230769@nixpkgs.nixlore.dev>
-References: <230769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/pam: Allow password changing via sssd
+Date: Tue, 09 May 2023 15:41:55 +0000
+Message-ID: <230857.rc1188799678@nixpkgs.nixlore.dev>
+In-Reply-To: <230857.rc1188735566@nixpkgs.nixlore.dev>
+References: <230857@nixpkgs.nixlore.dev> <230857.rc1188735566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230769
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230857#discussion_r1188799678
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43aabff99b5ac57569794b053be43c1e0f5815c9.
+> diff --git a/nixos/tests/sssd-ldap.nix b/nixos/tests/sssd-ldap.nix
+> @@ -6,96 +6,165 @@ let
+> [...]
+> +  import ./make-test-python.nix ({pkgs, ...}: {
+> +    name = "sssd-ldap";
+>  
+> -  meta = with pkgs.lib.maintainers; {
+> -    maintainers = [ bbigras ];
+> -  };
+> +    meta = with pkgs.lib.maintainers; {
+> +      maintainers = [bbigras];
+
+please that would be awesome
