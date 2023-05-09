@@ -1,77 +1,57 @@
 From: "xapkohheh" <xapkohheh@something.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] houdini: expanded lists
-Date: Tue, 09 May 2023 08:29:50 +0000
-Message-ID: <230832.patch.4c7a5f76de11@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] houdini: added missing libs to targetPkgs
+Date: Tue, 09 May 2023 08:29:51 +0000
+Message-ID: <230832.patch.23b7205f46eb@nixpkgs.nixlore.dev>
 In-Reply-To: <230832@nixpkgs.nixlore.dev>
 References: <230832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230832/commits/4c7a5f76de115e1d1b4e8ddadb557e1e119b42b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230832/commits/23b7205f46eb29b4e6e6e8d210dd6270e056c9d8
 X-GitHub-Login: permahorse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-one entry per line for targetPkgs, executables - for simpler diffs
 ---
- pkgs/applications/misc/houdini/default.nix | 39 +++++++++++++++++++---
- 1 file changed, 34 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/houdini/default.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/applications/misc/houdini/default.nix b/pkgs/applications/misc/houdini/default.nix
-index 9c560b7f8313..62e4630dc04f 100644
+index 62e4630dc04f..a1c78118e710 100644
 --- a/pkgs/applications/misc/houdini/default.nix
 +++ b/pkgs/applications/misc/houdini/default.nix
-@@ -4,11 +4,36 @@ buildFHSEnv rec {
-   name = "houdini-${unwrapped.version}";
- 
-   targetPkgs = pkgs: with pkgs; [
--    libGLU libGL alsa-lib fontconfig zlib libpng dbus nss nspr expat pciutils
--    libxkbcommon libudev0-shim tbb
-+    libGLU
-+    libGL
-+    alsa-lib
-+    fontconfig
-+    zlib
-+    libpng
-+    dbus
-+    nss
-+    nspr
-+    expat
-+    pciutils
-+    libxkbcommon
-+    libudev0-shim
-+    tbb
+@@ -18,11 +18,19 @@ buildFHSEnv rec {
+     libxkbcommon
+     libudev0-shim
+     tbb
++    xwayland
++    qt5.qtwayland
++    nettools  # needed by licensing tools
++    bintools  # needed for ld and other tools, so ctypes can find/load sos from python
++    ocl-icd  # needed for opencl
++    numactl  # needed by hfs ocl backend
++    ncurses5  # needed by hfs ocl backend
    ] ++ (with xorg; [
--    libICE libSM libXmu libXi libXext libX11 libXrender libXcursor libXfixes
--    libXrender libXcomposite libXdamage libXtst libxcb libXScrnSaver
-+    libICE
-+    libSM
-+    libXmu
-+    libXi
-+    libXext
-+    libX11
-+    libXrender
-+    libXcursor
-+    libXfixes
-+    libXrender
-+    libXcomposite
-+    libXdamage
-+    libXtst
+     libICE
+     libSM
+     libXmu
+     libXi
++    libXt
+     libXext
+     libX11
+     libXrender
+@@ -34,6 +42,14 @@ buildFHSEnv rec {
+     libXtst
+     libxcb
+     libXScrnSaver
++    libXrandr
 +    libxcb
-+    libXScrnSaver
++    xcbutil
++    xcbutilimage
++    xcbutilrenderutil
++    xcbutilcursor
++    xcbutilkeysyms
++    xcbutilwm
    ]);
  
    passthru = {
-@@ -16,7 +41,11 @@ buildFHSEnv rec {
-   };
- 
-   extraInstallCommands = let
--    executables = [ "bin/houdini" "bin/hkey" "houdini/sbin/sesinetd" ];
-+    executables = [
-+      "bin/houdini"
-+      "bin/hkey"
-+      "houdini/sbin/sesinetd"
-+    ];
-   in ''
-     WRAPPER=$out/bin/${name}
-     EXECUTABLES="${lib.concatStringsSep " " executables}"
