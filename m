@@ -1,40 +1,32 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mariadb: Fix test on i686
-Date: Tue, 09 May 2023 07:16:44 +0000
-Message-ID: <230822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mariadb: Fix test on i686
+Date: Tue, 09 May 2023 07:16:45 +0000
+Message-ID: <230822.patch.20e186b7e25c@nixpkgs.nixlore.dev>
+In-Reply-To: <230822@nixpkgs.nixlore.dev>
+References: <230822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230822/commits/20e186b7e25cf384168b73cd0c5ba9efd4981a38
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 RocksDB is not built on that platform and the .so is missing
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230822
-base-commit: 849e9aa221faf64a5a60c346b36c2a3bb7dc1608
+ nixos/tests/mysql/mysql.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/mysql/mysql.nix b/nixos/tests/mysql/mysql.nix
+index 197e6da80e24..6ddc49f86f7c 100644
+--- a/nixos/tests/mysql/mysql.nix
++++ b/nixos/tests/mysql/mysql.nix
+@@ -15,7 +15,7 @@ let
+     name ? mkTestName package,
+     useSocketAuth ? true,
+     hasMroonga ? true,
+-    hasRocksDB ? true
++    hasRocksDB ? pkgs.stdenv.hostPlatform.is64bit
+   }: makeTest {
+     inherit name;
+     meta = with lib.maintainers; {
