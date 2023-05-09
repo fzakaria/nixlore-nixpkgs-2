@@ -1,21 +1,44 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "johannwagner" <johannwagner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [suggestion/idea]: would it be better to base not on stdenv but on one that is based on llvm/clang?
-Date: Tue, 09 May 2023 08:11:08 +0000
-Message-ID: <230829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updated cve-bin-tool to 3.2
+Date: Tue, 09 May 2023 08:18:25 +0000
+Message-ID: <230830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230829
-X-GitHub-Login: ppenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230830
+X-GitHub-Login: johannwagner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paveloom 
+###### Description of changes
 
-Great to see this in `nixpkgs`!
-I just wanted to test-drive `codon` and noticed the derivation is based on `stdenv`, which AFAIK depends on `gcc` etc, which is arguably not needed. If this derivation would instead be based on `llvm/clang` it would probably not only avoid unnecessary deps but at the same time avoid hard-coded/manual setting of `DCMAKE_...` (not 100% sure though)?
+Updated cve-bin-tool to 3.2
+Resolved build problems with packaging version
 
-I'm doing something similar for a `mkShell` [here](https://github.com/ppenguin/nixenvs/blob/main/dev/devshell-flutter-go.nix) which could probably work the same for `mkDerivation`?
+It was neccessary to update cve-bin-tool to a newer version to resolve problems
+with building. cve-bin-tool<3.2 uses LegacyVersion which was removed from packaging>23.0, which is currently packaged in unstable.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230829
+GitHub: https://github.com/NixOS/nixpkgs/pull/230830
+base-commit: a64acfce6f737a5599efe2356bb928b896fd080a
