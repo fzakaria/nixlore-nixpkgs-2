@@ -1,42 +1,288 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rocfft: split kernel compilation into separate derivations
-Date: Tue, 09 May 2023 14:31:31 +0000
-Message-ID: <230881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rocfft: revert split output workaround intended to fix hydra caching
+Date: Tue, 09 May 2023 14:31:32 +0000
+Message-ID: <230881.patch.e88bc03e4bda@nixpkgs.nixlore.dev>
+In-Reply-To: <230881@nixpkgs.nixlore.dev>
+References: <230881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230881/commits/e88bc03e4bda196eb901fbbd38a684f45d0bc029
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I managed to find a way to get around the [output limit exceeded error](https://hydra.nixos.org/build/219107158) on hydra! - by building kernel device libs in separate derivations for each GPU target.
-
-(I verified this compiling for one GPU target, but just waiting on a `nixpkgs-review` run to verify the complete build)
-
- ###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230881
-base-commit: 99d37f54f002290eb32c5a06451d05572af8ee45
+ pkgs/development/libraries/rocfft/default.nix | 242 ++++++------------
+ 1 file changed, 77 insertions(+), 165 deletions(-)
+
+diff --git a/pkgs/development/libraries/rocfft/default.nix b/pkgs/development/libraries/rocfft/default.nix
+index 535d27feff6f..ecbaa77b5aa3 100644
+--- a/pkgs/development/libraries/rocfft/default.nix
++++ b/pkgs/development/libraries/rocfft/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , fetchFromGitHub
+ , rocmUpdateScript
+-, runCommand
+ , cmake
+ , rocm-cmake
+ , rocrand
+@@ -18,136 +17,9 @@
+ , buildBenchmarks ? false
+ }:
+ 
+-let
+-  name-zero = "librocfft-device-0.so.0.1";
+-  name-one = "librocfft-device-1.so.0.1";
+-  name-two = "librocfft-device-2.so.0.1";
+-  name-three = "librocfft-device-3.so.0.1";
+-
+-  # This is over 3GB, to allow hydra caching we separate it
+-  rf = stdenv.mkDerivation (finalAttrs: {
+-    pname = "rocfft";
+-    version = "5.4.3";
+-
+-    outputs = [
+-      "out"
+-      "libzero"
+-      "libone"
+-      "libtwo"
+-      "libthree"
+-    ] ++ lib.optionals buildTests [
+-      "test"
+-    ] ++ lib.optionals buildBenchmarks [
+-      "benchmark"
+-    ];
+-
+-    src = fetchFromGitHub {
+-      owner = "ROCmSoftwarePlatform";
+-      repo = "rocFFT";
+-      rev = "rocm-${finalAttrs.version}";
+-      hash = "sha256-FsefE0B2hF5ZcHDB6TscwFeZ1NKFkWX7VDpEvvbDbOk=";
+-    };
+-
+-    nativeBuildInputs = [
+-      cmake
+-      rocm-cmake
+-      hip
+-    ];
+-
+-    buildInputs = [
+-      sqlite
+-      python3
+-    ] ++ lib.optionals buildTests [
+-      gtest
+-    ] ++ lib.optionals (buildTests || buildBenchmarks) [
+-      rocrand
+-      boost
+-      fftw
+-      fftwFloat
+-      openmp
+-    ];
+-
+-    propagatedBuildInputs = lib.optionals buildTests [
+-      fftw
+-      fftwFloat
+-    ];
+-
+-    cmakeFlags = [
+-      "-DCMAKE_C_COMPILER=hipcc"
+-      "-DCMAKE_CXX_COMPILER=hipcc"
+-      "-DUSE_HIP_CLANG=ON"
+-      "-DSQLITE_USE_SYSTEM_PACKAGE=ON"
+-      # Manually define CMAKE_INSTALL_<DIR>
+-      # See: https://github.com/NixOS/nixpkgs/pull/197838
+-      "-DCMAKE_INSTALL_BINDIR=bin"
+-      "-DCMAKE_INSTALL_LIBDIR=lib"
+-      "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-    ] ++ lib.optionals buildTests [
+-      "-DBUILD_CLIENTS_TESTS=ON"
+-    ] ++ lib.optionals buildBenchmarks [
+-      "-DBUILD_CLIENTS_RIDER=ON"
+-      "-DBUILD_CLIENTS_SAMPLES=ON"
+-    ];
+-
+-    postInstall = ''
+-      mv $out/lib/${name-zero} $libzero
+-      mv $out/lib/${name-one} $libone
+-      mv $out/lib/${name-two} $libtwo
+-      mv $out/lib/${name-three} $libthree
+-      ln -s $libzero $out/lib/${name-zero}
+-      ln -s $libone $out/lib/${name-one}
+-      ln -s $libtwo $out/lib/${name-two}
+-      ln -s $libthree $out/lib/${name-three}
+-    '' + lib.optionalString buildTests ''
+-      mkdir -p $test/{bin,lib/fftw}
+-      cp -a $out/bin/* $test/bin
+-      ln -s ${fftw}/lib/libfftw*.so $test/lib/fftw
+-      ln -s ${fftwFloat}/lib/libfftw*.so $test/lib/fftw
+-      rm -r $out/lib/fftw
+-      rm $test/bin/{rocfft_rtc_helper,*-rider} || true
+-    '' + lib.optionalString buildBenchmarks ''
+-      mkdir -p $benchmark/bin
+-      cp -a $out/bin/* $benchmark/bin
+-      rm $benchmark/bin/{rocfft_rtc_helper,*-test} || true
+-    '' + lib.optionalString (buildTests || buildBenchmarks ) ''
+-      mv $out/bin/rocfft_rtc_helper $out
+-      rm -r $out/bin/*
+-      mv $out/rocfft_rtc_helper $out/bin
+-    '';
+-
+-    passthru.updateScript = rocmUpdateScript {
+-      name = finalAttrs.pname;
+-      owner = finalAttrs.src.owner;
+-      repo = finalAttrs.src.repo;
+-    };
+-
+-    meta = with lib; {
+-      description = "FFT implementation for ROCm ";
+-      homepage = "https://github.com/ROCmSoftwarePlatform/rocFFT";
+-      license = with licenses; [ mit ];
+-      maintainers = teams.rocm.members;
+-      platforms = platforms.linux;
+-      broken = versions.minor finalAttrs.version != versions.minor hip.version;
+-    };
+-  });
+-
+-  rf-zero = runCommand name-zero { preferLocalBuild = true; } ''
+-    cp -a ${rf.libzero} $out
+-  '';
+-
+-  rf-one = runCommand name-one { preferLocalBuild = true; } ''
+-    cp -a ${rf.libone} $out
+-  '';
+-
+-  rf-two = runCommand name-two { preferLocalBuild = true; } ''
+-    cp -a ${rf.libtwo} $out
+-  '';
+-
+-  rf-three = runCommand name-three { preferLocalBuild = true; } ''
+-    cp -a ${rf.libthree} $out
+-  '';
+-in stdenv.mkDerivation {
+-  inherit (rf) pname version src passthru meta;
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rocfft";
++  version = "5.4.3";
+ 
+   outputs = [
+     "out"
+@@ -157,43 +29,83 @@ in stdenv.mkDerivation {
+     "benchmark"
+   ];
+ 
+-  dontUnpack = true;
+-  dontPatch = true;
+-  dontConfigure = true;
+-  dontBuild = true;
++  src = fetchFromGitHub {
++    owner = "ROCmSoftwarePlatform";
++    repo = "rocFFT";
++    rev = "rocm-${finalAttrs.version}";
++    hash = "sha256-FsefE0B2hF5ZcHDB6TscwFeZ1NKFkWX7VDpEvvbDbOk=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    rocm-cmake
++    hip
++  ];
+ 
+-  installPhase = ''
+-    runHook preInstall
++  buildInputs = [
++    sqlite
++    python3
++  ] ++ lib.optionals buildTests [
++    gtest
++  ] ++ lib.optionals (buildTests || buildBenchmarks) [
++    rocrand
++    boost
++    fftw
++    fftwFloat
++    openmp
++  ];
+ 
+-    mkdir -p $out/lib
+-    ln -sf ${rf-zero} $out/lib/${name-zero}
+-    ln -sf ${rf-one} $out/lib/${name-one}
+-    ln -sf ${rf-two} $out/lib/${name-two}
+-    ln -sf ${rf-three} $out/lib/${name-three}
+-    cp -an ${rf}/* $out
+-  '' + lib.optionalString buildTests ''
+-    cp -a ${rf.test} $test
+-  '' + lib.optionalString buildBenchmarks ''
+-    cp -a ${rf.benchmark} $benchmark
+-  '' + ''
+-    runHook postInstall
+-  '';
++  propagatedBuildInputs = lib.optionals buildTests [
++    fftw
++    fftwFloat
++  ];
+ 
+-  # Fix paths
+-  preFixup = ''
+-    substituteInPlace $out/include/*.h $out/rocfft/include/*.h \
+-      --replace "${rf}" "$out"
++  cmakeFlags = [
++    "-DCMAKE_C_COMPILER=hipcc"
++    "-DCMAKE_CXX_COMPILER=hipcc"
++    "-DUSE_HIP_CLANG=ON"
++    "-DSQLITE_USE_SYSTEM_PACKAGE=ON"
++    # Manually define CMAKE_INSTALL_<DIR>
++    # See: https://github.com/NixOS/nixpkgs/pull/197838
++    "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++  ] ++ lib.optionals buildTests [
++    "-DBUILD_CLIENTS_TESTS=ON"
++  ] ++ lib.optionals buildBenchmarks [
++    "-DBUILD_CLIENTS_RIDER=ON"
++    "-DBUILD_CLIENTS_SAMPLES=ON"
++  ];
+ 
+-    patchelf --set-rpath \
+-      $(patchelf --print-rpath $out/lib/librocfft.so | sed 's,${rf}/lib,'"$out/lib"',') \
+-      $out/lib/librocfft.so
+-  '' + lib.optionalString buildTests ''
+-    patchelf --set-rpath \
+-      $(patchelf --print-rpath $test/bin/rocfft-test | sed 's,${rf}/lib,'"$out/lib"',') \
+-      $test/bin/rocfft-test
++  postInstall = lib.optionalString buildTests ''
++    mkdir -p $test/{bin,lib/fftw}
++    cp -a $out/bin/* $test/bin
++    ln -s ${fftw}/lib/libfftw*.so $test/lib/fftw
++    ln -s ${fftwFloat}/lib/libfftw*.so $test/lib/fftw
++    rm -r $out/lib/fftw
++    rm $test/bin/{rocfft_rtc_helper,*-rider} || true
+   '' + lib.optionalString buildBenchmarks ''
+-    patchelf --set-rpath \
+-      $(patchelf --print-rpath $benchmark/bin/rocfft-rider | sed 's,${rf}/lib,'"$out/lib"',') \
+-      $benchmark/bin/rocfft-rider
++    mkdir -p $benchmark/bin
++    cp -a $out/bin/* $benchmark/bin
++    rm $benchmark/bin/{rocfft_rtc_helper,*-test} || true
++  '' + lib.optionalString (buildTests || buildBenchmarks ) ''
++    mv $out/bin/rocfft_rtc_helper $out
++    rm -r $out/bin/*
++    mv $out/rocfft_rtc_helper $out/bin
+   '';
+-}
++
++  passthru.updateScript = rocmUpdateScript {
++    name = finalAttrs.pname;
++    owner = finalAttrs.src.owner;
++    repo = finalAttrs.src.repo;
++  };
++
++  meta = with lib; {
++    description = "FFT implementation for ROCm ";
++    homepage = "https://github.com/ROCmSoftwarePlatform/rocFFT";
++    license = with licenses; [ mit ];
++    maintainers = teams.rocm.members;
++    platforms = platforms.linux;
++    broken = versions.minor finalAttrs.version != versions.minor hip.version;
++  };
++})
