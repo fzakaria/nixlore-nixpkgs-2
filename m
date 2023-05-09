@@ -1,34 +1,27 @@
-From: "Janik H" <janik@aq0.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qdmr: fixing udev rule build failure
-Date: Tue, 09 May 2023 15:30:22 +0000
-Message-ID: <230894.patch.7b7f6d2ea7f5@nixpkgs.nixlore.dev>
-In-Reply-To: <230894@nixpkgs.nixlore.dev>
-References: <230894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onioncircuits: 0.5 -> 0.7
+Date: Tue, 09 May 2023 15:30:43 +0000
+Message-ID: <230885.rc1188785264@nixpkgs.nixlore.dev>
+In-Reply-To: <230885.patch.bac1ad867fb8@nixpkgs.nixlore.dev>
+References: <230885@nixpkgs.nixlore.dev> <230885.patch.bac1ad867fb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230894/commits/7b7f6d2ea7f506565331b37c2fd4964663a80a4a
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230885#discussion_r1188785264
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/qdmr/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/security/onioncircuits/default.nix b/pkgs/tools/security/onioncircuits/default.nix
+> @@ -1,31 +1,54 @@
+> [...]
+> +}:
+>  
+>  python3.pkgs.buildPythonApplication rec {
+>    pname = "onioncircuits";
+> -  version = "0.5";
+> +  version = "0.7";
+>  
+>    src = fetchgit {
 
-diff --git a/pkgs/applications/radio/qdmr/default.nix b/pkgs/applications/radio/qdmr/default.nix
-index aa89d8819751..3b9641672413 100644
---- a/pkgs/applications/radio/qdmr/default.nix
-+++ b/pkgs/applications/radio/qdmr/default.nix
-@@ -52,7 +52,10 @@ stdenv.mkDerivation rec {
-       --replace /usr/share/xml/docbook/stylesheet/docbook-xsl/manpages/docbook\.xsl ${docbook_xsl_ns}/xml/xsl/docbook/manpages/docbook.xsl
-   '';
- 
--  cmakeFlags = [ "-DBUILD_MAN=ON" ];
-+  cmakeFlags = [
-+    "-DBUILD_MAN=ON"
-+    "-DINSTALL_UDEV_RULES=OFF"
-+  ];
- 
-   postInstall = ''
-     installManPage doc/dmrconf.1 doc/qdmr.1
+Can we use `fetchFromGitLab` here?
