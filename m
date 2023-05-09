@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-containerregistry: 0.14.0 -> 0.15.1
-Date: Tue, 09 May 2023 05:26:21 +0000
-Message-ID: <230812.patch.2c74bcf6147e@nixpkgs.nixlore.dev>
-In-Reply-To: <230812@nixpkgs.nixlore.dev>
-References: <230812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gabutdm: init at 2.1.5
+Date: Tue, 09 May 2023 05:39:17 +0000
+Message-ID: <230759.c1539440213@nixpkgs.nixlore.dev>
+In-Reply-To: <230759@nixpkgs.nixlore.dev>
+References: <230759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230812/commits/2c74bcf6147e717cd92ede59af28d574c7d99855
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230759#issuecomment-1539440213
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-containerregistry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 230759` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/go-containerregistry/default.nix b/pkgs/development/tools/go-containerregistry/default.nix
-index 26dc735d3558..2cfe32cd4348 100644
---- a/pkgs/development/tools/go-containerregistry/default.nix
-+++ b/pkgs/development/tools/go-containerregistry/default.nix
-@@ -4,13 +4,13 @@ let bins = [ "crane" "gcrane" ]; in
- 
- buildGoModule rec {
-   pname = "go-containerregistry";
--  version = "0.14.0";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rnlxvvHZYkWgmRP++ZRFHt2B6ZBdG1jojg/+9FYqJ4w=";
-+    sha256 = "sha256-yXIFPLuqyWaWgbGbGOuBwWg/KWM9vuMnXnTBcgluzhI=";
-   };
-   vendorHash = null;
- 
+  1 package built:
+
+- gabutdm
