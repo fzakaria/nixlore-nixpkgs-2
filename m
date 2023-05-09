@@ -1,12 +1,12 @@
 From: "IndeedNotJames" <git@indeednotjames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixosTests.gitea,nixosTests.forgejo: fix test on `i686-linux`
-Date: Tue, 09 May 2023 13:28:42 +0000
-Message-ID: <230871.patch.0cbeb283cff6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.wiki-js: fix test on `i686-linux`
+Date: Tue, 09 May 2023 13:28:43 +0000
+Message-ID: <230871.patch.260ddac14644@nixpkgs.nixlore.dev>
 In-Reply-To: <230871@nixpkgs.nixlore.dev>
 References: <230871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230871/commits/0cbeb283cff63669b9f19bdec6267cd6f34cca0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230871/commits/260ddac1464432abac6f6784d299012d6f9c046b
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,19 +26,19 @@ BrokenPipeError: [Errno 32] Broken pipe
 
 (Took me a while to consider those lines are related)
 ---
- nixos/tests/gitea.nix | 2 +-
+ nixos/tests/wiki-js.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
-index c38aad1f44ec..4e6f9c79a6f9 100644
---- a/nixos/tests/gitea.nix
-+++ b/nixos/tests/gitea.nix
-@@ -30,7 +30,7 @@ let
+diff --git a/nixos/tests/wiki-js.nix b/nixos/tests/wiki-js.nix
+index c3541be5d8b5..fd054a9c5909 100644
+--- a/nixos/tests/wiki-js.nix
++++ b/nixos/tests/wiki-js.nix
+@@ -5,7 +5,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
+   };
  
-     nodes = {
-       server = { config, pkgs, ... }: {
--        virtualisation.memorySize = 2048;
-+        virtualisation.memorySize = 2047;
-         services.gitea = {
-           enable = true;
-           database = { inherit type; };
+   nodes.machine = { pkgs, ... }: {
+-    virtualisation.memorySize = 2048;
++    virtualisation.memorySize = 2047;
+     services.wiki-js = {
+       enable = true;
+       settings.db.host = "/run/postgresql";
