@@ -1,45 +1,54 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bitwarden: 2023.3.2 -> 2023.4.0; backport update to build against Node 18
-Date: Tue, 09 May 2023 23:23:14 +0000
-Message-ID: <230971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] bitwarden: 2023.3.2 -> 2023.4.0
+Date: Tue, 09 May 2023 23:23:15 +0000
+Message-ID: <230971.patch.9a8475c634b6@nixpkgs.nixlore.dev>
+In-Reply-To: <230971@nixpkgs.nixlore.dev>
+References: <230971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230971/commits/9a8475c634b669680dc1b9e62482c3bf97ff371b
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Backport patch from Bitwarden master to achieve this as they have done
-  (unreleased) upgrade 16→18, and have several other changes along with
-  it. We want this now because Node 16 is being marked insecure soon for
-  NixOS 23.05; see https://github.com/NixOS/nixpkgs/pull/229910.
-- These changes should be in the next release in a few weeks
-- `npm bin` no longer exists, use `npm exec` instead
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230971
-base-commit: 473ef198a96044577de0db3ccda3d59e86921327
+ pkgs/tools/security/bitwarden/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
+index f638c4bfca81..95351c1b0e13 100644
+--- a/pkgs/tools/security/bitwarden/default.nix
++++ b/pkgs/tools/security/bitwarden/default.nix
+@@ -24,19 +24,19 @@ let
+ 
+   buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_16; };
+ 
+-  version = "2023.3.2";
++  version = "2023.4.0";
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     rev = "desktop-v${version}";
+-    sha256 = "sha256-KQDM7XDUA+yRv8y1K//rMCs4J36df42RVsiAXazJeYQ=";
++    sha256 = "sha256-TTKDl6Py3k+fAy/kcyiMbAAKQdhVnZTyRXV8D/VpKBE=";
+   };
+ 
+   desktop-native = rustPlatform.buildRustPackage {
+     pname = "bitwarden-desktop-native";
+     inherit src version;
+     sourceRoot = "source/apps/desktop/desktop_native";
+-    cargoSha256 = "sha256-XsAmVYWPPnY0cgBzpO2aWx/fh85fKr8kMO98cDMzOKk=";
++    cargoSha256 = "sha256-VW9DmSh9jvqFCZjH1SAYkydSGjXSVEbv4CmtoJBiw5Y=";
+ 
+     patchFlags = [ "-p4" ];
+ 
+@@ -91,7 +91,7 @@ buildNpmPackage' {
+   npmBuildFlags = [
+     "--workspace apps/desktop"
+   ];
+-  npmDepsHash = "sha256-RmkTWhakZstCCMLQ3iJ8KD5Yt5ZafXc8NDgncJMLaxs=";
++  npmDepsHash = "sha256-Y7yGM1poNMALipa0mr/iiTLP1zk3K1BqVBdopy6f6fE=";
+ 
+   ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
