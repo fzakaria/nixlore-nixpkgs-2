@@ -1,42 +1,42 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildLuaPackage: fix cross
-Date: Tue, 09 May 2023 21:23:12 +0000
-Message-ID: <230959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildLuaPackage: fix cross
+Date: Tue, 09 May 2023 21:23:13 +0000
+Message-ID: <230959.patch.d128d473187e@nixpkgs.nixlore.dev>
+In-Reply-To: <230959@nixpkgs.nixlore.dev>
+References: <230959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230959/commits/d128d473187e1ef3600a02ec6bf51d630bf5bf2e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-buildLuaPackage accesses lua.pkgs.luarocks, which became unspliced at some point.  Let's use callPackage to get it, so we can be sure it will be spliced.
-
-CC: @Artturin
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+buildLuaPackage accesses lua.pkgs.luarocks, which became unspliced
+at some point.  Let's use callPackage to get it, so we can be sure
+it will be spliced.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230959
-base-commit: 2be2bef644eb3ff306941916f49bdde19f94af09
+ pkgs/development/interpreters/lua-5/build-lua-package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/lua-5/build-lua-package.nix b/pkgs/development/interpreters/lua-5/build-lua-package.nix
+index eeca9b11ad05..3b49b60ca5d3 100644
+--- a/pkgs/development/interpreters/lua-5/build-lua-package.nix
++++ b/pkgs/development/interpreters/lua-5/build-lua-package.nix
+@@ -2,6 +2,7 @@
+ { lib
+ , lua
+ , wrapLua
++, luarocks
+ 
+ # Whether the derivation provides a lua module or not.
+ , luarocksCheckHook
+@@ -89,7 +90,7 @@ let
+ 
+   nativeBuildInputs = [
+     wrapLua
+-    lua.pkgs.luarocks
++    luarocks
+   ];
+ 
+   inherit doCheck extraVariables rockspecFilename knownRockspec externalDeps nativeCheckInputs;
