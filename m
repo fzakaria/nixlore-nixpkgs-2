@@ -1,32 +1,27 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zenpower: fix homepage
-Date: Tue, 09 May 2023 09:13:42 +0000
-Message-ID: <230839.patch.6c8516595872@nixpkgs.nixlore.dev>
-In-Reply-To: <230839@nixpkgs.nixlore.dev>
-References: <230839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: 9.7.20230406 -> 9.7.20230505
+Date: Tue, 09 May 2023 09:13:59 +0000
+Message-ID: <230688.rc1188360678@nixpkgs.nixlore.dev>
+In-Reply-To: <230688.patch.84573e6c79b2@nixpkgs.nixlore.dev>
+References: <230688@nixpkgs.nixlore.dev> <230688.patch.84573e6c79b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230839/commits/6c8516595872171142ec208b6ae879cb8f441f5e
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230688#discussion_r1188360678
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zenpower/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/haskell/hadrian/default.nix b/pkgs/development/tools/haskell/hadrian/default.nix
+> @@ -35,6 +35,7 @@ mkDerivation {
+>    executableHaskellDepends = [
+>      base bytestring Cabal containers directory extra filepath mtl
+>      parsec shake text transformers unordered-containers
+> +    cryptohash-sha256 base16-bytestring
 
-diff --git a/pkgs/os-specific/linux/zenpower/default.nix b/pkgs/os-specific/linux/zenpower/default.nix
-index 7a4facebcee8..bf1240610f8c 100644
---- a/pkgs/os-specific/linux/zenpower/default.nix
-+++ b/pkgs/os-specific/linux/zenpower/default.nix
-@@ -23,8 +23,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
-+    inherit (src.meta) homepage;
-     description = "Linux kernel driver for reading temperature, voltage(SVI2), current(SVI2) and power(SVI2) for AMD Zen family CPUs.";
--    homepage = "https://github.com/Ta180m/zenpower3";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ alexbakker artturin ];
-     platforms = [ "x86_64-linux" ];
+These conditionals are inevitable anyways and this should prevent an unnecessary rebuild of GHC 9.6.
+
+```suggestion
+  ] ++ lib.optionals (lib.versionAtLeast ghcVersion "9.7") [
+    cryptohash-sha256 base16-bytestring
+```
