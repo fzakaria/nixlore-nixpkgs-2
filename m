@@ -1,38 +1,43 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] coqPackages.coqeal: 1.1.1 -> 1.1.3
-Date: Tue, 09 May 2023 15:15:30 +0000
-Message-ID: <230891.patch.52c9e5c8f900@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Mathcomp 1.16.0 -> 1.17.0
+Date: Tue, 09 May 2023 15:15:31 +0000
+Message-ID: <230891.patch.ed1f52d4c256@nixpkgs.nixlore.dev>
 In-Reply-To: <230891@nixpkgs.nixlore.dev>
 References: <230891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230891/commits/52c9e5c8f900e25b4188676e1f86ea6248476e58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230891/commits/ed1f52d4c256ef2785249c58b9db6b9c9675f426
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/coqeal/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/coq-modules/mathcomp/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/coqeal/default.nix b/pkgs/development/coq-modules/coqeal/default.nix
-index 65c516d30221..c222d78da334 100644
---- a/pkgs/development/coq-modules/coqeal/default.nix
-+++ b/pkgs/development/coq-modules/coqeal/default.nix
-@@ -8,6 +8,7 @@
- 
-   inherit version;
-   defaultVersion = with lib.versions; lib.switch [ coq.version mathcomp.version ]  [
-+      { cases = [ (range "8.15" "8.17") (isGe "1.15.0") ]; out = "1.1.3"; }
-       { cases = [ (range "8.13" "8.17") (isGe "1.13.0") ]; out = "1.1.1"; }
-       { cases = [ (range "8.10" "8.15") (isGe "1.12.0") ]; out = "1.1.0"; }
-       { cases = [ (isGe "8.10") (range "1.11.0" "1.12.0") ]; out = "1.0.5"; }
-@@ -15,6 +16,7 @@
-       { cases = [ (isGe "8.7") "1.10.0" ]; out = "1.0.3"; }
+diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
+index f2eb0a4963dd..772920b8e540 100644
+--- a/pkgs/development/coq-modules/mathcomp/default.nix
++++ b/pkgs/development/coq-modules/mathcomp/default.nix
+@@ -19,8 +19,9 @@ let
+   owner = "math-comp";
+   withDoc = single && (args.withDoc or false);
+   defaultVersion = with versions; lib.switch coq.coq-version [
+-      { case = range "8.13" "8.17"; out = "1.16.0"; }
++      { case = isGe "8.15"; out = "1.17.0"; }
+       { case = range "8.16" "8.17"; out = "2.0.0"; }
++      { case = range "8.13" "8.17"; out = "1.16.0"; }
+       { case = range "8.14" "8.16"; out = "1.15.0"; }
+       { case = range "8.11" "8.15"; out = "1.14.0"; }
+       { case = range "8.11" "8.15"; out = "1.13.0"; }
+@@ -33,7 +34,8 @@ let
+       { case = range "8.5" "8.7";   out = "1.6.4";  }
      ] null;
- 
-+  release."1.1.3".sha256 = "sha256-xhqWpg86xbU1GbDtXXInNCTArjjPnWZctWiiasq1ScU=";
-   release."1.1.1".sha256 = "sha256-ExAdC3WuArNxS+Sa1r4x5aT7ylbCvP/BZXfkdQNAvZ8=";
-   release."1.1.0".sha256 = "1vyhfna5frkkq2fl1fkg2mwzpg09k3sbzxxpyp14fjay81xajrxr";
-   release."1.0.6".sha256 = "0lqkyfj4qbq8wr3yk8qgn7mclw582n3fjl9l19yp8cnchspzywx0";
+   release = {
+-    "2.0.0".sha256 = "sha256-dpOmrHYUXBBS9kmmz7puzufxlbNpIZofpcTvJFLG5DI=";
++    "2.0.0".sha256  = "sha256-dpOmrHYUXBBS9kmmz7puzufxlbNpIZofpcTvJFLG5DI=";
++    "1.17.0".sha256 = "sha256-bUfoSTMiW/GzC1jKFay6DRqGzKPuLOSUsO6/wPSFwNg=";
+     "1.16.0".sha256 = "sha256-gXTKhRgSGeRBUnwdDezMsMKbOvxdffT+kViZ9e1gEz0=";
+     "1.15.0".sha256 = "1bp0jxl35ms54s0mdqky15w9af03f3i0n06qk12k4gw1xzvwqv21";
+     "1.14.0".sha256 = "07yamlp1c0g5nahkd2gpfhammcca74ga2s6qr7a3wm6y6j5pivk9";
