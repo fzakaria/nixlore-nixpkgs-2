@@ -1,18 +1,16 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] koreader: 2022.08 -> 2023.04
-Date: Tue, 09 May 2023 19:43:18 +0000
-Message-ID: <230938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] koreader: fix startup
+Date: Tue, 09 May 2023 19:43:19 +0000
+Message-ID: <230938.patch.34ec28a9c062@nixpkgs.nixlore.dev>
+In-Reply-To: <230938@nixpkgs.nixlore.dev>
+References: <230938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230938/commits/34ec28a9c0628dd3eab6e1e43851e4331b11d4fa
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
-
-[koreader: fix startup](https://github.com/NixOS/nixpkgs/commit/dfd449b9588fae491e5d92d565e1e2e2472d6c5e)
 
 koreader looks for fonts/NotoSans-Regular.ttf at startup but our version
 of noto fonts provide different files under different names (eg
@@ -20,37 +18,61 @@ NotoSans[wdth,wght].ttf) so koreader crashes.
 
 Let's use the font files provided in the source repo instead. (they are
 not in the debian package it seems)
-
-[koreader: 2022.08 -> 2023.04](https://github.com/NixOS/nixpkgs/commit/e12f96e61edad2f8011a2b92c241d19e191f2e58)
-
-changelogs:
-https://github.com/koreader/koreader/releases/tag/v2022.10
-https://github.com/koreader/koreader/releases/tag/v2022.11
-https://github.com/koreader/koreader/releases/tag/v2023.01
-https://github.com/koreader/koreader/releases/tag/v2023.03
-https://github.com/koreader/koreader/releases/tag/v2023.04
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230938
-base-commit: f96c763702900f0e38f9c320d3fb4e8677ce9545
+ pkgs/applications/misc/koreader/default.nix | 23 ++++++++++++---------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/misc/koreader/default.nix b/pkgs/applications/misc/koreader/default.nix
+index e1785065b0a8..e23b23167146 100644
+--- a/pkgs/applications/misc/koreader/default.nix
++++ b/pkgs/applications/misc/koreader/default.nix
+@@ -1,17 +1,15 @@
+ { lib, stdenv
+ , fetchurl
+ , makeWrapper
++, fetchFromGitHub
+ , dpkg
+ , glib
+ , gnutar
+ , gtk3-x11
+ , luajit
+ , sdcv
+-, SDL2
+-, noto-fonts
+-, nerdfonts }:
+-let font-droid = nerdfonts.override { fonts = [ "DroidSansMono" ]; };
+-in stdenv.mkDerivation rec {
++, SDL2 }:
++stdenv.mkDerivation rec {
+   pname = "koreader";
+   version = "2022.08";
+ 
+@@ -21,6 +19,14 @@ in stdenv.mkDerivation rec {
+     sha256 = "sha256-+JBJNJTAnC5gpuo8cehfe/3YwGIW5iFA8bZ8nfz9qsk=";
+   };
+ 
++  src_repo = fetchFromGitHub {
++    repo = "koreader";
++    owner = "koreader";
++    rev = "v${version}";
++    fetchSubmodules = true;
++    sha256 = "sha256-MHQYEzMyZMEQrzR8+Rvci8XjDK2DMUPxjsiWTrrKiAw=";
++  };
++
+   sourceRoot = ".";
+   nativeBuildInputs = [ makeWrapper dpkg ];
+   buildInputs = [
+@@ -42,11 +48,8 @@ in stdenv.mkDerivation rec {
+     ln -sf ${luajit}/bin/luajit $out/lib/koreader/luajit
+     ln -sf ${sdcv}/bin/sdcv $out/lib/koreader/sdcv
+     ln -sf ${gnutar}/bin/tar $out/lib/koreader/tar
+-    find $out -xtype l -delete
+-    for i in ${noto-fonts}/share/fonts/truetype/noto/*; do
+-        ln -s "$i" $out/lib/koreader/fonts/noto/
+-    done
+-    ln -s "${font-droid}/share/fonts/opentype/NerdFonts/Droid Sans Mono Nerd Font Complete Mono.otf" $out/lib/koreader/fonts/droid/DroidSansMono.ttf
++    find ${src_repo}/resources/fonts -type d -execdir cp -r '{}' $out/lib/koreader/fonts \;
++    find $out -xtype l -print -delete
+     wrapProgram $out/bin/koreader --prefix LD_LIBRARY_PATH : ${
+       lib.makeLibraryPath [ gtk3-x11 SDL2 glib ]
+     }
