@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive: impure glibc error when building formats
-Date: Tue, 09 May 2023 15:16:20 +0000
-Message-ID: <230519.closed.1683645380@nixpkgs.nixlore.dev>
-In-Reply-To: <230519@nixpkgs.nixlore.dev>
-References: <230519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: Move dynamic libraries for grammar parsers into lib/
+Date: Tue, 09 May 2023 15:32:06 +0000
+Message-ID: <230547.c1540401908@nixpkgs.nixlore.dev>
+In-Reply-To: <230547@nixpkgs.nixlore.dev>
+References: <230547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230519
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230547#issuecomment-1540401908
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg build vimPlugins.nvim-treesitter.tests
