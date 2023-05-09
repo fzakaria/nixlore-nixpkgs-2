@@ -1,19 +1,17 @@
 From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] authy: 2.2.2 -> 2.3.0
-Date: Tue, 09 May 2023 09:19:57 +0000
-Message-ID: <230793.c1539763347@nixpkgs.nixlore.dev>
+Date: Tue, 09 May 2023 09:20:17 +0000
+Message-ID: <230793.r1418236309@nixpkgs.nixlore.dev>
 In-Reply-To: <230793@nixpkgs.nixlore.dev>
 References: <230793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230793#issuecomment-1539763347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230793#pullrequestreview-1418236309
 X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230793` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- authy
+Reviewed-by: iAmMrinal0 <iAmMrinal0@users.noreply.github.com>
