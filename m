@@ -1,25 +1,15 @@
-From: "oomfiee" <oomfiee@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: DownZemAll
-Date: Tue, 09 May 2023 10:16:13 +0000
-Message-ID: <230850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-raze: fix build on darwin
+Date: Tue, 09 May 2023 10:16:24 +0000
+Message-ID: <230728.merged.1683627384@nixpkgs.nixlore.dev>
+In-Reply-To: <230728@nixpkgs.nixlore.dev>
+References: <230728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230850
-X-GitHub-Login: oomfiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230728
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-DownZemAll! is a mass download manager. It helps you to select, organize, prioritize and run your downloads in parallel. (A rewrite of the legacy software DownThemAll!)
-
-**Metadata**
-
-* homepage URL: https://setvisible.github.io/DownZemAll/
-* source URL: https://github.com/setvisible/DownZemAll
-* license: LGPL v3.0
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/230850
+Merged into master as 0bd1c265177e4b43fbfcbbe79656f1700ceecade.
