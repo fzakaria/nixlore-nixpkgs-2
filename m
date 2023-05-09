@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notes: init at 2.2.0
-Date: Mon, 08 May 2023 11:28:45 +0000
-Message-ID: <223554.c1538206859@nixpkgs.nixlore.dev>
-In-Reply-To: <223554@nixpkgs.nixlore.dev>
-References: <223554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: 2.10.4 -> 2.10.18
+Date: Tue, 09 May 2023 12:41:14 +0000
+Message-ID: <223134.c1540046435@nixpkgs.nixlore.dev>
+In-Reply-To: <223134@nixpkgs.nixlore.dev>
+References: <223134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223554#issuecomment-1538206859
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223134#issuecomment-1540046435
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/932
+Hey @mayjs, apparently I missed your ping. Can you update to 2.10.17?
