@@ -1,22 +1,28 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] team-list: add connorbaker to cuda team
-Date: Tue, 09 May 2023 09:06:01 +0000
-Message-ID: <230805.rc1188352026@nixpkgs.nixlore.dev>
-In-Reply-To: <230805.patch.d86acdf9f3c4@nixpkgs.nixlore.dev>
-References: <230805@nixpkgs.nixlore.dev> <230805.patch.d86acdf9f3c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-mitm: move to top level
+Date: Tue, 09 May 2023 09:06:45 +0000
+Message-ID: <230834.rc1188352855@nixpkgs.nixlore.dev>
+In-Reply-To: <230834@nixpkgs.nixlore.dev>
+References: <230834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230805#discussion_r1188352026
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230834#discussion_r1188352855
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -152,6 +152,7 @@ with lib.maintainers; {
->    cuda = {
->      members = [
->        SomeoneSerge
-> +      connorbaker
+> diff --git a/pkgs/tools/security/ssh-audit/default.nix b/pkgs/tools/security/ssh-audit/default.nix
+> @@ -1,23 +1,53 @@
+> [...]
+> +      });
+> +    };
+> +  };
+> +in
+> +with py.pkgs;
+> +
+> +buildPythonApplication rec {
+> +
 
-On the second thought, lexicographical order
+```suggestion
+```
