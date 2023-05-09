@@ -1,15 +1,27 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs_14: is EOL on 2023-04-30, nodejs_16: goes EOL during 23.05 release
-Date: Tue, 09 May 2023 03:48:15 +0000
-Message-ID: <229910.c1539354855@nixpkgs.nixlore.dev>
-In-Reply-To: <229910@nixpkgs.nixlore.dev>
-References: <229910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] openrgb: fix location & amd i2c
+Date: Tue, 09 May 2023 11:12:17 +0000
+Message-ID: <229891.rc1188500690@nixpkgs.nixlore.dev>
+In-Reply-To: <229891.rc1187989852@nixpkgs.nixlore.dev>
+References: <229891@nixpkgs.nixlore.dev> <229891.rc1187989852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229910#issuecomment-1539354855
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229891#discussion_r1188500690
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm no longer able to maintain mx-puppet-discord. Perhaps @GovanifY would care to take over?
+> diff --git a/nixos/modules/services/hardware/openrgb.nix b/nixos/modules/services/hardware/openrgb.nix
+> @@ -34,13 +34,13 @@ in {
+> [...]
+> +     ++ lib.optionals (cfg.motherboard == "amd") [ "i2c-piix4" ]
+>       ++ lib.optionals (cfg.motherboard == "intel") [ "i2c-i801" ];
+>  
+>      systemd.services.openrgb = {
+>        description = "OpenRGB server daemon";
+>        wantedBy = [ "multi-user.target" ];
+> -
+> +      environment.XDG_CONFIG_HOME = "/var/lib/";
+
+Systemd I believe should create it for you if you add `serviceConfig.StateDirectory = "OpenRGB"` too
