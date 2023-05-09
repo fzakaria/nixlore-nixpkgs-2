@@ -1,15 +1,15 @@
-From: "fetsorn" <fetsorn@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.test-sandbox-compose: fix typo
-Date: Tue, 09 May 2023 12:10:53 +0000
-Message-ID: <230726.c1540020038@nixpkgs.nixlore.dev>
-In-Reply-To: <230726@nixpkgs.nixlore.dev>
-References: <230726@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: perlPackages.TextWrapI18N on *-darwin
+Date: Tue, 09 May 2023 12:22:20 +0000
+Message-ID: <230776.c1540025777@nixpkgs.nixlore.dev>
+In-Reply-To: <230776@nixpkgs.nixlore.dev>
+References: <230776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230726#issuecomment-1540020038
-X-GitHub-Login: fetsorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230776#issuecomment-1540025777
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good to know, contacted package maintainers on hackage instead. Thank you for taking time to review.
+Darwin has `locale` in `darwin.adv_cmds`. It would be better to use that instead of the impure one from the system, which might have sandbox issues. (I tried commenting on the PR, but GitHub won’t let me.)
