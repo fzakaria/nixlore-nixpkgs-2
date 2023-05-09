@@ -1,78 +1,42 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nerdfonts: fontconfig has some fonts registered for which the font files don't exist
-Date: Tue, 09 May 2023 15:57:54 +0000
-Message-ID: <230895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] health: init at 0.94.0
+Date: Tue, 09 May 2023 16:02:17 +0000
+Message-ID: <230896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230895
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230896
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-$ fc-list --format "%{file}\n" | grep Nerd | xargs --delimiter="\n" ls
-ls: cannot access '/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexic Bold Nerd Font Complete Mono.otf': No such file or directory
-ls: cannot access '/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexicAlta Italic Nerd Font Complete Mono.otf': No such file or directory
-ls: cannot access '/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexic Regular Nerd Font Complete Mono.otf': No such file or directory
-ls: cannot access '/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexicAlta Bold Italic Nerd Font Complete Mono.otf': No such file or directory
-ls: cannot access '/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexic Bold Italic Nerd Font Complete Mono.otf': No such file or directory
-ls: cannot access '/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexic Italic Nerd Font Complete Mono.otf': No such file or directory
-ls: cannot access '/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexicAlta Bold Nerd Font Complete Mono.otf': No such file or directory
-ls: cannot access '/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexicAlta Regular Nerd Font Complete Mono.otf': No such file or directory
-'/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexicAlta Bold Italic Nerd Font Complete.otf'
-'/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexicAlta Bold Nerd Font Complete.otf'
-'/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexicAlta Italic Nerd Font Complete.otf'
-'/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexicAlta Regular Nerd Font Complete.otf'
-'/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexic Bold Italic Nerd Font Complete.otf'
-'/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexic Bold Nerd Font Complete.otf'
-'/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexic Italic Nerd Font Complete.otf'
-'/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexicMono Regular Nerd Font Complete Mono.otf'
-'/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexicMono Regular Nerd Font Complete.otf'
-'/home/mightyiam/.nix-profile/share/fonts/opentype/NerdFonts/OpenDyslexic Regular Nerd Font Complete.otf'
-'/nix/store/2qq91b4m18hci4263icklyzd0q6h8c3x-home-manager-path/share/fonts/opentype/NerdFonts/OpenDyslexicAlta Bold Italic Nerd Font Complete.otf'
-'/nix/store/2qq91b4m18hci4263icklyzd0q6h8c3x-home-manager-path/share/fonts/opentype/NerdFonts/OpenDyslexicAlta Bold Nerd Font Complete.otf'
-'/nix/store/2qq91b4m18hci4263icklyzd0q6h8c3x-home-manager-path/share/fonts/opentype/NerdFonts/OpenDyslexicAlta Italic Nerd Font Complete.otf'
-'/nix/store/2qq91b4m18hci4263icklyzd0q6h8c3x-home-manager-path/share/fonts/opentype/NerdFonts/OpenDyslexicAlta Regular Nerd Font Complete.otf'
-'/nix/store/2qq91b4m18hci4263icklyzd0q6h8c3x-home-manager-path/share/fonts/opentype/NerdFonts/OpenDyslexic Bold Italic Nerd Font Complete.otf'
-'/nix/store/2qq91b4m18hci4263icklyzd0q6h8c3x-home-manager-path/share/fonts/opentype/NerdFonts/OpenDyslexic Bold Nerd Font Complete.otf'
-'/nix/store/2qq91b4m18hci4263icklyzd0q6h8c3x-home-manager-path/share/fonts/opentype/NerdFonts/OpenDyslexic Italic Nerd Font Complete.otf'
-'/nix/store/2qq91b4m18hci4263icklyzd0q6h8c3x-home-manager-path/share/fonts/opentype/NerdFonts/OpenDyslexicMono Regular Nerd Font Complete Mono.otf'
-'/nix/store/2qq91b4m18hci4263icklyzd0q6h8c3x-home-manager-path/share/fonts/opentype/NerdFonts/OpenDyslexicMono Regular Nerd Font Complete.otf'
-'/nix/store/2qq91b4m18hci4263icklyzd0q6h8c3x-home-manager-path/share/fonts/opentype/NerdFonts/OpenDyslexic Regular Nerd Font Complete.otf'
-```
-### Steps To Reproduce
+###### Description of changes
 
-This seems to be a result of
-```nix
-nerdfonts.override {fonts = ["OpenDyslexic"];}
-```
-### Expected behavior
+Resolves https://github.com/NixOS/nixpkgs/issues/208915
 
-Font files exist for all configured fonts.
+https://gitlab.gnome.org/World/Health/
 
-### Additional context
+###### Things done
 
-I first noticed this issue a few days ago on the nixos-unstable channel.
-
-### Notify maintainers
-
-@doronbehar @samuelgrf @garbas @msfjarvis @dezgeg @Profpatsch
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.27, NixOS, 23.05 (Stoat), 23.05pre481752.897876e4c48`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(mightyiam): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230895
+GitHub: https://github.com/NixOS/nixpkgs/pull/230896
+base-commit: 775ad8942dd6250427f3b99f0913650f5880891b
