@@ -1,29 +1,33 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf4: enable fortran and netcdf support
-Date: Tue, 09 May 2023 10:42:08 +0000
-Message-ID: <230845.rc1188470136@nixpkgs.nixlore.dev>
-In-Reply-To: <230845.patch.4a33d3980cb7@nixpkgs.nixlore.dev>
-References: <230845@nixpkgs.nixlore.dev> <230845.patch.4a33d3980cb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: fix inputDerivation with passAsFile
+Date: Tue, 09 May 2023 10:43:02 +0000
+Message-ID: <230666.rc1188470976@nixpkgs.nixlore.dev>
+In-Reply-To: <230666.rc1187616670@nixpkgs.nixlore.dev>
+References: <230666@nixpkgs.nixlore.dev> <230666.rc1187616670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230845#discussion_r1188470136
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230666#discussion_r1188470976
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
-> @@ -50,15 +52,16 @@ stdenv.mkDerivation rec {
-> [...]
->      libjpeg
->      zlib
->    ]
->    ++ lib.optional javaSupport jdk
->    ++ lib.optional szipSupport szip
-> -  ++ lib.optional uselibtirpc libtirpc;
-> +  ++ lib.optional uselibtirpc libtirpc
-> +  ;
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -545,7 +545,12 @@ lib.extendDerivation
+>         # binaries). By writing this to $out, Nix can find and register
+>         # them as runtime dependencies (since Nix greps for store paths
+>         # through $out to find them)
+> -       args = [ "-c" "export > $out" ];
+> +       args = [ "-c" ''
+> +         export > $out
+> +         for var in $passAsFile; do
+> +             eval echo "\$(< \$${var}Path)" >> $out
 
+Maybe put a newline in front so files can start with `-` without triggering echo flag handling?
 ```suggestion
-  ++ lib.optional uselibtirpc libtirpc;
+         newline='
+         '
+         for var in $passAsFile; do
+             pathVar="${var}Path"
+             echo "${newline}$(<"${!pathVar}")" >> $out
 ```
