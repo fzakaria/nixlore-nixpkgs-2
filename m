@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: tfupdate
-Date: Tue, 09 May 2023 18:44:10 +0000
-Message-ID: <230765.closed.1683657850@nixpkgs.nixlore.dev>
-In-Reply-To: <230765@nixpkgs.nixlore.dev>
-References: <230765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add lizelive
+Date: Tue, 09 May 2023 18:45:59 +0000
+Message-ID: <230913.c1540709923@nixpkgs.nixlore.dev>
+In-Reply-To: <230913@nixpkgs.nixlore.dev>
+References: <230913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230765
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230913#issuecomment-1540709923
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I asked for two commits in a PR, not two PRs.
