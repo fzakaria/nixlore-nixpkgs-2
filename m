@@ -1,63 +1,31 @@
-From: "Emil \"AngryAnt\" Johansen" <git@eej.dk>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rusty-psn-gui: fix build, lib.optionals
-Date: Tue, 09 May 2023 10:40:50 +0000
-Message-ID: <230854.patch.69fce48b0d66@nixpkgs.nixlore.dev>
-In-Reply-To: <230854@nixpkgs.nixlore.dev>
-References: <230854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: fix inputDerivation with passAsFile
+Date: Tue, 09 May 2023 10:41:47 +0000
+Message-ID: <230666.rc1188469787@nixpkgs.nixlore.dev>
+In-Reply-To: <230666.rc1187616670@nixpkgs.nixlore.dev>
+References: <230666@nixpkgs.nixlore.dev> <230666.rc1187616670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230854/commits/69fce48b0d6654ab74618fcbf575a2e6d9498bac
-X-GitHub-Login: AngryAnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230666#discussion_r1188469787
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/rusty-psn/default.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -545,7 +545,12 @@ lib.extendDerivation
+>         # binaries). By writing this to $out, Nix can find and register
+>         # them as runtime dependencies (since Nix greps for store paths
+>         # through $out to find them)
+> -       args = [ "-c" "export > $out" ];
+> +       args = [ "-c" ''
+> +         export > $out
+> +         for var in $passAsFile; do
+> +             eval echo "\$(< \$${var}Path)" >> $out
 
-diff --git a/pkgs/applications/misc/rusty-psn/default.nix b/pkgs/applications/misc/rusty-psn/default.nix
-index fbea2a7b8037..d9e713b0abf7 100644
---- a/pkgs/applications/misc/rusty-psn/default.nix
-+++ b/pkgs/applications/misc/rusty-psn/default.nix
-@@ -5,6 +5,11 @@
- , makeDesktopItem
- , copyDesktopItems
- , pkg-config
-+, cmake
-+, fontconfig
-+, glib
-+, gtk3
-+, freetype
- , openssl
- , xorg
- , libGL
-@@ -26,10 +31,18 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [
-     pkg-config
-+  ] ++ lib.optionals withGui [
-     copyDesktopItems
-+    cmake
-   ];
- 
--  buildInputs = if withGui then [
-+  buildInputs = [
-+    openssl
-+  ] ++ lib.optionals withGui [
-+    fontconfig
-+    glib
-+    gtk3
-+    freetype
-     openssl
-     xorg.libxcb
-     xorg.libX11
-@@ -39,8 +52,6 @@ rustPlatform.buildRustPackage rec {
-     xorg.libxcb
-     libGL
-     libGL.dev
--  ] else [
--    openssl
-   ];
- 
-   buildNoDefaultFeatures = true;
+The global variable namespace, but you're right, that's not necessary. The only relevant variables end in `Path`, so we can take advantage of that.
+```suggestion
+         for var in $passAsFile; do
+             pathVar="${var}Path"
+             echo "$(<"${!pathVar}")" >> $out
+```
