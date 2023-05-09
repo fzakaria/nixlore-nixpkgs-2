@@ -1,27 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.4.0_=E2=86=92_4.5.0?=
-Date: Mon, 08 May 2023 19:58:41 +0000
-Message-ID: <225735.rc1187838275@nixpkgs.nixlore.dev>
-In-Reply-To: <225735.rc1162807602@nixpkgs.nixlore.dev>
-References: <225735@nixpkgs.nixlore.dev> <225735.rc1162807602@nixpkgs.nixlore.dev>
+Subject: Re: openrgb module: creates `OpenRGB.json` and `logs/` in root of filesystem
+Date: Tue, 09 May 2023 02:11:24 +0000
+Message-ID: <225762.c1539290101@nixpkgs.nixlore.dev>
+In-Reply-To: <225762@nixpkgs.nixlore.dev>
+References: <225762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225735#discussion_r1187838275
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225762#issuecomment-1539290101
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/soupault/camomile-2_0_0.nix b/pkgs/tools/typesetting/soupault/camomile-2_0_0.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  buildInputs = with ocamlPackages; [
-> +    camlp-streams
-> +    dune-site
-> +  ];
-> +
-> +  meta = {
-> +    license = lib.licenses.lgpl21;
-> +  };
-
-meta must be completed with at least license and maintainers and better also with description and homepage.
+attempted to make a pr for this, githubs made it a nightmare so ill leave the relavent change here
+```
+systemd = {
+      tmpfiles.rules = ["d /var/lib/OpenRGB 0755 root root -"];
+      services.openrgb = {
+        description = "OpenRGB server daemon";
+        wantedBy = [ "multi-user.target" ];
+        WorkingDirectory = "/var/lib/OpenRGB";
+        serviceConfig = {
+          ExecStart = "${cfg.package}/bin/openrgb --server --server-port ${toString cfg.server.port}";
+          Restart = "always";
+        };
+```
+an unrelated to this issue change from that PR attempt is amd i2c module name is `i2c-piix4` not `i2c-piix`
