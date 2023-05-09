@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] stdenv: wrap phase running actions of genericBuild into a function
-Date: Tue, 09 May 2023 13:28:40 +0000
-Message-ID: <230468.closed.1683638920@nixpkgs.nixlore.dev>
-In-Reply-To: <230468@nixpkgs.nixlore.dev>
-References: <230468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.langchain: 0.0.158 -> 0.0.163
+Date: Tue, 09 May 2023 14:01:24 +0000
+Message-ID: <230436.c1540186671@nixpkgs.nixlore.dev>
+In-Reply-To: <230436@nixpkgs.nixlore.dev>
+References: <230436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230436#issuecomment-1540186671
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@happysalada san, I would be happy to check when you have time.
