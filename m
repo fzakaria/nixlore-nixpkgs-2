@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Mirdorph
-Date: Tue, 09 May 2023 17:09:07 +0000
-Message-ID: <209342.c1540555008@nixpkgs.nixlore.dev>
-In-Reply-To: <209342@nixpkgs.nixlore.dev>
-References: <209342@nixpkgs.nixlore.dev>
+Subject: Re: Lilypond build may need FONTCONFIG configuration
+Date: Tue, 09 May 2023 20:21:10 +0000
+Message-ID: <209525.c1540839564@nixpkgs.nixlore.dev>
+In-Reply-To: <209525@nixpkgs.nixlore.dev>
+References: <209525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209342#issuecomment-1540555008
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209525#issuecomment-1540839564
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't build this for you but there are also `gtkcord4` and `abaddon` (https://github.com/NixOS/nixpkgs/pull/227776)
+Yeah, should have been fixed in #229456. Make sure you're pointing to a recent enough nixpkgs commit from the master branch, such as a23730167676c5aac4a0ac710162220e104e1336
