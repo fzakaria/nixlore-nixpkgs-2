@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: apply patch to fix the `#gsub!` directive
-Date: Mon, 08 May 2023 19:09:07 +0000
-Message-ID: <226323.r1417354439@nixpkgs.nixlore.dev>
-In-Reply-To: <226323@nixpkgs.nixlore.dev>
-References: <226323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atuin: 14.0.0 -> 14.0.1
+Date: Tue, 09 May 2023 10:28:30 +0000
+Message-ID: <226495.c1539897181@nixpkgs.nixlore.dev>
+In-Reply-To: <226495@nixpkgs.nixlore.dev>
+References: <226495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226323#pullrequestreview-1417354439
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226495#issuecomment-1539897181
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 226495` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-there is no release in 3 weeks and not sure when one is happening, so lets rather fix this now
+  1 package built:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+- atuin
