@@ -1,32 +1,25 @@
-From: "tlpred" <tlpred@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightdm-mini-greeter not starting none+bspwm session
-Date: Fri, 28 Apr 2023 22:35:54 +0000
-Message-ID: <108289.c1528162863@nixpkgs.nixlore.dev>
-In-Reply-To: <108289@nixpkgs.nixlore.dev>
-References: <108289@nixpkgs.nixlore.dev>
+Subject: Re: Cannot change file type associations in KDE
+Date: Tue, 09 May 2023 19:04:48 +0000
+Message-ID: <108240.c1540740775@nixpkgs.nixlore.dev>
+In-Reply-To: <108240@nixpkgs.nixlore.dev>
+References: <108240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108289#issuecomment-1528162863
-X-GitHub-Login: tlpred
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108240#issuecomment-1540740775
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
-so the trick with `extraSeatDefaults = ''user-session = ${config.services.xserver.displayManager.defaultSession}'';` doesn't work anymore with tiny and slick greeters. It still logs "Cannot find session 'default'" to logs.
+Can't reproduce. It has probably been fixed.
 
-To fight this issue now you need to explicitly create a session, named "default".
 ```
-services.xserver.displayManager = {
-      defaultSession = "default";
-      session = [
-        {
-          manage = "desktop";
-          name = "default";
-          start = ''exec openbox-session'';
-        }
-      ];
-}
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.12-xanmod1, NixOS, 23.05 (Stoat), 23.05.20230503.0d373d5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
-
-This ugly fix works for both slick and tiny greeters and openbox session.
