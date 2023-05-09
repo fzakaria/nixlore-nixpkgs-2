@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
-Date: Tue, 09 May 2023 20:14:41 +0000
-Message-ID: <227914.merged.1683663281@nixpkgs.nixlore.dev>
-In-Reply-To: <227914@nixpkgs.nixlore.dev>
-References: <227914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nostr-rs-relay: init at 0.8.9
+Date: Tue, 09 May 2023 21:39:56 +0000
+Message-ID: <227946.merged.1683668396@nixpkgs.nixlore.dev>
+In-Reply-To: <227946@nixpkgs.nixlore.dev>
+References: <227946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227946
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47d50c95869c035ee6535f4b9069d12cdfc1a2d7.
+Merged into master as 688e2b8c0288e307e6a9792682a9f357d419f441.
