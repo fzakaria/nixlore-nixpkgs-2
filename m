@@ -1,40 +1,45 @@
-From: "NULLx76" <NULLx76@users.noreply.github.com>
+From: "Victor" <victor@xirion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazarr: 1.2.0 -> 1.2.1
-Date: Tue, 09 May 2023 07:17:45 +0000
-Message-ID: <230823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazarr: 1.2.0 -> 1.2.1
+Date: Tue, 09 May 2023 07:17:46 +0000
+Message-ID: <230823.patch.23e98ed600e9@nixpkgs.nixlore.dev>
+In-Reply-To: <230823@nixpkgs.nixlore.dev>
+References: <230823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230823/commits/23e98ed600e902cdec403246339b77243e1076a1
 X-GitHub-Login: NULLx76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Updates bazarr to latest and add `pillow` as a dependency to resolve https://github.com/NixOS/nixpkgs/pull/229603#issuecomment-1533591287
-
-closes #229603
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230823
-base-commit: 849e9aa221faf64a5a60c346b36c2a3bb7dc1608
+ pkgs/servers/bazarr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/bazarr/default.nix b/pkgs/servers/bazarr/default.nix
+index 4269df35d27b..4c30406579e9 100644
+--- a/pkgs/servers/bazarr/default.nix
++++ b/pkgs/servers/bazarr/default.nix
+@@ -8,19 +8,19 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "bazarr";
+-  version = "1.2.0";
++  version = "1.2.1";
+ 
+   sourceRoot = ".";
+ 
+   src = fetchurl {
+     url = "https://github.com/morpheus65535/bazarr/releases/download/v${version}/bazarr.zip";
+-    sha256 = "sha256-rlph8On/dc9Xyx8/KQzp4vX49wY4fr1oTtBEyfVhrsc=";
++    sha256 = "sha256-PuVK1jrNjxagESYvgqRBfxzsV/KxFhTdOyliO8smwec=";
+   };
+ 
+   nativeBuildInputs = [ unzip makeWrapper ];
+ 
+   buildInputs = [
+-    (python3.withPackages (ps: [ ps.lxml ps.numpy ps.gevent ps.gevent-websocket ]))
++    (python3.withPackages (ps: [ ps.lxml ps.numpy ps.gevent ps.gevent-websocket ps.pillow ]))
+   ] ++ runtimeProgDeps;
+ 
+   installPhase = ''
