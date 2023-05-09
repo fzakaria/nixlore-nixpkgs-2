@@ -1,36 +1,38 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] coqPackages.coquelicot: 3.3.0 -> 3.3.1
-Date: Tue, 09 May 2023 15:15:28 +0000
-Message-ID: <230891.patch.e5264e45b7d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] coqPackages.multinomials: 1.5.6 -> 1.6.0
+Date: Tue, 09 May 2023 15:15:29 +0000
+Message-ID: <230891.patch.7a3bc4f18f6d@nixpkgs.nixlore.dev>
 In-Reply-To: <230891@nixpkgs.nixlore.dev>
 References: <230891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230891/commits/e5264e45b7d69cb994bab8117da192c568666d98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230891/commits/7a3bc4f18f6dd9d60d350081390a9495266fff81
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/coquelicot/default.nix | 2 ++
+ pkgs/development/coq-modules/multinomials/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/coq-modules/coquelicot/default.nix b/pkgs/development/coq-modules/coquelicot/default.nix
-index 526ba4985c93..91b202272476 100644
---- a/pkgs/development/coq-modules/coquelicot/default.nix
-+++ b/pkgs/development/coq-modules/coquelicot/default.nix
-@@ -7,11 +7,13 @@ mkCoqDerivation {
-   domain = "gitlab.inria.fr";
+diff --git a/pkgs/development/coq-modules/multinomials/default.nix b/pkgs/development/coq-modules/multinomials/default.nix
+index 24ca5f77cf3b..8f7c9d462ea5 100644
+--- a/pkgs/development/coq-modules/multinomials/default.nix
++++ b/pkgs/development/coq-modules/multinomials/default.nix
+@@ -9,6 +9,7 @@
+ 
    inherit version;
-   defaultVersion = with lib.versions; lib.switch coq.coq-version [
-+    { case = range "8.12" "8.17"; out = "3.3.1"; }
-     { case = range "8.12" "8.17"; out = "3.3.0"; }
-     { case = range "8.8" "8.16"; out = "3.2.0"; }
-     { case = range "8.8" "8.13"; out = "3.1.0"; }
-     { case = range "8.5" "8.9";  out = "3.0.2"; }
-   ] null;
-+  release."3.3.1".sha256 = "sha256-YCvd4aIt2BxLKBYSWzN7aqo0AuY7z8oADmKvybhYBQI=";
-   release."3.3.0".sha256 = "sha256-bh9qP/EhWrHpTe2GMGG3S2vgBSSK088mFfhAIGejVoU=";
-   release."3.2.0".sha256 = "07w7dbl8x7xxnbr2q39wrdh054gvi3daqjpdn1jm53crsl1fjxm4";
-   release."3.1.0".sha256 = "02i0djar13yk01hzaqprcldhhscn9843x9nf6x3jkv4wv1jwnx9f";
+   defaultVersion =  with lib.versions; lib.switch [ coq.version mathcomp.version ] [
++      { cases = [ (isGe "8.15") (isGe "1.15.0") ];      out = "1.6.0"; }
+       { cases = [ (isGe "8.10") (isGe "1.13.0") ];      out = "1.5.6"; }
+       { cases = [ (range "8.10" "8.16") (range "1.12.0" "1.15.0") ]; out = "1.5.5"; }
+       { cases = [ (range "8.10" "8.12") "1.12.0" ];             out = "1.5.3"; }
+@@ -18,6 +19,7 @@
+       { cases = [ "8.6"                 (range "1.6" "1.7") ];  out = "1.1"; }
+     ] null;
+   release = {
++    "1.6.0".sha256 = "sha256-lEM+sjqajIOm1c3lspHqcSIARgMR9RHbTQH4veHLJfU=";
+     "1.5.6".sha256 = "sha256-cMixgc34T9Ic6v+tYmL49QUNpZpPV5ofaNuHqblX6oY=";
+     "1.5.5".sha256 = "sha256-VdXA51vr7DZl/wT/15YYMywdD7Gh91dMP9t7ij47qNQ=";
+     "1.5.4".sha256 = "0s4sbh4y88l125hdxahr56325hdhxxdmqmrz7vv8524llyv3fciq";
