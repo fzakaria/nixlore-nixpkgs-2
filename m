@@ -1,30 +1,23 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] team-list: add connorbaker to cuda team
-Date: Tue, 09 May 2023 04:14:46 +0000
-Message-ID: <230805.patch.d86acdf9f3c4@nixpkgs.nixlore.dev>
-In-Reply-To: <230805@nixpkgs.nixlore.dev>
-References: <230805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: Make ruleset.conf be rulesetFile to fix preCheckRuleset
+Date: Tue, 09 May 2023 04:16:18 +0000
+Message-ID: <230745.rc1188099788@nixpkgs.nixlore.dev>
+In-Reply-To: <230745.patch.fb308b90f45d@nixpkgs.nixlore.dev>
+References: <230745@nixpkgs.nixlore.dev> <230745.patch.fb308b90f45d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230805/commits/d86acdf9f3c4aefa6ab90c363d58b2e9a3f5b53f
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230745#discussion_r1188099788
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+> @@ -142,7 +142,7 @@ in
+>              '' else cfg.ruleset}
+>            '';
+>            checkPhase = lib.optionalString cfg.checkRuleset ''
+> -            cp $out ruleset.conf
+> +            cp ${cfg.rulesetFile or "$out"} ruleset.conf
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 9a6e32e8e2f8..58c940af97b2 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -151,6 +151,7 @@ with lib.maintainers; {
- 
-   cuda = {
-     members = [
-+      connorbaker
-       SomeoneSerge
-     ];
-     scope = "Maintain CUDA-enabled packages";
+Does this actually work?  I do not think `cfg.rulesetFile` can be accessed in this sandbox.
