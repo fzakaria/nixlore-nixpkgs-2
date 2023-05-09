@@ -1,40 +1,24 @@
-From: "purin" <purin@aurelia.cafe>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/openrgb: fix data dir & amd i2c
-Date: Tue, 09 May 2023 13:50:32 +0000
-Message-ID: <230876.patch.95951134807b@nixpkgs.nixlore.dev>
-In-Reply-To: <230876@nixpkgs.nixlore.dev>
-References: <230876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] houdini: 18.5.596 -> 19.5.569
+Date: Tue, 09 May 2023 13:50:55 +0000
+Message-ID: <230832.rc1188634672@nixpkgs.nixlore.dev>
+In-Reply-To: <230832.patch.af171a550170@nixpkgs.nixlore.dev>
+References: <230832@nixpkgs.nixlore.dev> <230832.patch.af171a550170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230876/commits/95951134807baa62b5488898cb62aa54991c1f5e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230832#discussion_r1188634672
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/openrgb.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/houdini/default.nix b/pkgs/applications/misc/houdini/default.nix
+> @@ -1,22 +1,45 @@
+> -{ lib, stdenv, writeScript, callPackage, buildFHSEnv, unwrapped ? callPackage ./runtime.nix {} }:
+> -
+> -buildFHSEnv rec {
+> +{ lib, stdenv, writeScript, callPackage, buildFHSEnvChroot, bubblewrap, unwrapped ? callPackage ./runtime.nix {} }:
+> +let
+> +  make_empty_ocl_in_etc = stdenv.mkDerivation{  # a cheat to have OpenCL/vendors dir to bind at runtime
 
-diff --git a/nixos/modules/services/hardware/openrgb.nix b/nixos/modules/services/hardware/openrgb.nix
-index 12438f01e524..310615ecc539 100644
---- a/nixos/modules/services/hardware/openrgb.nix
-+++ b/nixos/modules/services/hardware/openrgb.nix
-@@ -34,14 +34,15 @@ in {
-     services.udev.packages = [ cfg.package ];
- 
-     boot.kernelModules = [ "i2c-dev" ]
--     ++ lib.optionals (cfg.motherboard == "amd") [ "i2c-piix" ]
-+     ++ lib.optionals (cfg.motherboard == "amd") [ "i2c-piix4" ]
-      ++ lib.optionals (cfg.motherboard == "intel") [ "i2c-i801" ];
- 
-     systemd.services.openrgb = {
-       description = "OpenRGB server daemon";
-       wantedBy = [ "multi-user.target" ];
--
-       serviceConfig = {
-+        StateDirectory = "OpenRGB";
-+        WorkingDirectory = "/var/lib/OpenRGB";
-         ExecStart = "${cfg.package}/bin/openrgb --server --server-port ${toString cfg.server.port}";
-         Restart = "always";
-       };
+`pkgs.runCommand`
