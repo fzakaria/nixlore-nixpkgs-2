@@ -1,15 +1,15 @@
-From: "necauqua" <necauqua@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update starsector to 0.96a-RC7
-Date: Tue, 09 May 2023 12:16:00 +0000
-Message-ID: <230374.c1540022637@nixpkgs.nixlore.dev>
-In-Reply-To: <230374@nixpkgs.nixlore.dev>
-References: <230374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv: wrap phase running actions of genericBuild into a function
+Date: Tue, 09 May 2023 12:16:54 +0000
+Message-ID: <230468.c1540023088@nixpkgs.nixlore.dev>
+In-Reply-To: <230468@nixpkgs.nixlore.dev>
+References: <230468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230374#issuecomment-1540022637
-X-GitHub-Login: necauqua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230468#issuecomment-1540023088
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi a hotfix [RC8](https://fractalsoftworks.com/2023/05/05/starsector-0-96a-release/) has been released
+Commit name wrong and should target staging, check CONTRIBUTING.md for how to rebase
