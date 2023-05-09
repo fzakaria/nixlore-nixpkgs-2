@@ -1,27 +1,17 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fusesoc: init at 1.12.0
-Date: Mon, 08 May 2023 10:43:50 +0000
-Message-ID: <215001.rc1187298849@nixpkgs.nixlore.dev>
-In-Reply-To: <215001.rc1186929888@nixpkgs.nixlore.dev>
-References: <215001@nixpkgs.nixlore.dev> <215001.rc1186929888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.apache-airflow: 2.5.0 -> 2.5.1
+Date: Tue, 09 May 2023 10:38:26 +0000
+Message-ID: <214565.c1539921078@nixpkgs.nixlore.dev>
+In-Reply-To: <214565@nixpkgs.nixlore.dev>
+References: <214565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215001#discussion_r1187298849
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214565#issuecomment-1539921078
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/okonomiyaki/default.nix b/pkgs/development/python-modules/okonomiyaki/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  propagatedBuildInputs = [ distro attrs jsonschema six zipfile2 ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace okonomiyaki/runtimes/tests/test_runtime.py \
-> +      --replace 'runtime_info = PythonRuntime.from_running_python()' 'raise unittest.SkipTest() #'
-> +  '';
-> +
-> +  checkInputs = [ hypothesis mock packaging testfixtures ];
+https://www.openwall.com/lists/oss-security/2023/05/08/2
 
-an `optionalString` appended to `postPatch`?
+IMO: No maintainer feedback for months, let's mark it insecure and drop it a few months down the road.
