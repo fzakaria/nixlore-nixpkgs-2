@@ -1,21 +1,26 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [suggestion/idea]: would it be better to base not on stdenv but on one that is based on llvm/clang?
-Date: Tue, 09 May 2023 09:38:36 +0000
-Message-ID: <230829.c1539794245@nixpkgs.nixlore.dev>
-In-Reply-To: <230829@nixpkgs.nixlore.dev>
-References: <230829@nixpkgs.nixlore.dev>
+Subject: Re: Cross compilation of gfortran failed for riscv64
+Date: Tue, 09 May 2023 09:43:14 +0000
+Message-ID: <230626.c1539800827@nixpkgs.nixlore.dev>
+In-Reply-To: <230626@nixpkgs.nixlore.dev>
+References: <230626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230829#issuecomment-1539794245
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230626#issuecomment-1539800827
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello there!
+Thank you! I'm seeing
 
-I am using LLVM's `stdenv`, as can be seen here:
+```
+libtool.m4: error: problem compiling FC test program
+...
+checking whether the GNU Fortran compiler is working... no
+configure: error: GNU Fortran is not working; please report a bug in http://gcc.gnu.org/bugzilla, attaching /build/build/riscv64-unknown-linux-gnu/libgfortran/config.log
+```
 
-https://github.com/NixOS/nixpkgs/blob/805ff35106cde011000c1ea0be3c9f94054b6ef8/pkgs/top-level/all-packages.nix#L14513-L14515
+Looks like [Bug 85019](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=85019) or [Bug 97692](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=97692). Maybe @amjoseph-nixpkgs ?
 
-You're probably right that the `DCMAKE` flags for the compiler aren't necessary, though.
+Also, it would be nice to have `/build/build/riscv64-unknown-linux-gnu/libgfortran/config.log`.
