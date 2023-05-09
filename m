@@ -1,59 +1,42 @@
-From: "jzbor" <jzbor@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pam_mount: allow_discard not working
-Date: Tue, 09 May 2023 18:14:40 +0000
-Message-ID: <230920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nil: 2023-05-02 -> 2023-05-09
+Date: Tue, 09 May 2023 18:20:01 +0000
+Message-ID: <230921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230920
-X-GitHub-Login: jzbor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230921
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-It seems like the `allow_discard` option for crypt devices is not working properly. This prohibits users users from manually trimming encrypted ssds mounted via `pam_mount`.
+Diff: https://github.com/oxalica/nil/compare/2023-05-02...2023-05-09
 
-Maybe this is due to `%(OPTIONS)` missing from [the config](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/pam_mount.nix) in the `cryptmount` tag, although I am not quite sure..
+Changelog: https://github.com/oxalica/nil/releases/tag/2023-05-09
 
-### Steps To Reproduce
-I used the following in [my NixOS config](https://github.com/jzbor/nixos-config):
-```nix
-  # Automount encrypted drives on login
-  security.pam.mount = {
-    enable = true;
-    extraVolumes = [
-      "<volume user=\"jzbor\" fstype=\"crypt\" path=\"/dev/disk/by-label/crypt0-home\" mountpoint=\"~\" options=\"crypto_name=crypt0,allow_discard,fstype=ext4\"/>"
-      # extra drive on desktop-i5
-      "<volume user=\"jzbor\" fstype=\"crypt\" path=\"/dev/disk/by-uuid/2fb1ab80-c89e-419a-96f3-ec89edbd4f16\" mountpoint=\"~/.bigdata\" options=\"crypto_name=crypt1,allow_discard,fstype=ext4\"/>"
-    ];
-    createMountPoints = true;
+###### Description of changes
 
-    # Kill remaining processes after final logout
-    #logoutTerm = true;
-    #logoutWait = 0;  # seconds
-  };
-```
-### Expected behavior
-If I run fstrim manually I would expect the device to perform the expected trim. Instead I get the following error message:
-```
-[jzbor@desktop-i5] ~ doas fstrim -v /home/jzbor
-fstrim: /home/jzbor: the discard operation is not supported
-```
-The `mount` command also does not show anything special, although I am not sure if it should:
-```
-[jzbor@desktop-i5] ~ mount | grep /home                                                        
-/dev/mapper/_dev_nvme0n1p3 on /home/jzbor type ext4 (rw,relatime,helper=crypt)
-```
-### Notify maintainers
-@NetaliDev
+###### Things done
 
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.0, NixOS, 23.05 (Stoat), 23.05.20230502.44f30ed`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/etc/channels/nixpkgs`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230920
+GitHub: https://github.com/NixOS/nixpkgs/pull/230921
+base-commit: 5d74e13d2c1b0c92e791c8f2f07f58d854a4bd31
