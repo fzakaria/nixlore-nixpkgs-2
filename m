@@ -1,28 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openrgb module: creates `OpenRGB.json` and `logs/` in root of filesystem
-Date: Tue, 09 May 2023 02:11:24 +0000
-Message-ID: <225762.c1539290101@nixpkgs.nixlore.dev>
-In-Reply-To: <225762@nixpkgs.nixlore.dev>
-References: <225762@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.4.0_=E2=86=92_4.5.0?=
+Date: Tue, 09 May 2023 06:59:11 +0000
+Message-ID: <225735.rc1188215455@nixpkgs.nixlore.dev>
+In-Reply-To: <225735.rc1187837801@nixpkgs.nixlore.dev>
+References: <225735@nixpkgs.nixlore.dev> <225735.rc1187837801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225762#issuecomment-1539290101
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225735#discussion_r1188215455
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-attempted to make a pr for this, githubs made it a nightmare so ill leave the relavent change here
-```
-systemd = {
-      tmpfiles.rules = ["d /var/lib/OpenRGB 0755 root root -"];
-      services.openrgb = {
-        description = "OpenRGB server daemon";
-        wantedBy = [ "multi-user.target" ];
-        WorkingDirectory = "/var/lib/OpenRGB";
-        serviceConfig = {
-          ExecStart = "${cfg.package}/bin/openrgb --server --server-port ${toString cfg.server.port}";
-          Restart = "always";
-        };
-```
-an unrelated to this issue change from that PR attempt is amd i2c module name is `i2c-piix4` not `i2c-piix`
+> diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
+> @@ -22,19 +20,32 @@ ocamlPackages.buildDunePackage {
+> [...]
+> +    sha256 = "sha256-LrDP3IX+UARUN98O8yP7lbyWGg2JT7+MtJumW00IiYw=";
+>    };
+>  
+>    buildInputs = with ocamlPackages; [
+>      base64
+> -    camomile
+> +    camlp-streams
+> +    (import ./camomile-2_0_0.nix { inherit lib ocamlPackages fetchFromGitHub; })
+
+good call
