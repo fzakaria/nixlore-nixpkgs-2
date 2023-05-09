@@ -1,61 +1,42 @@
-From: "mohnishkodnani" <mohnishkodnani@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VSCodium patching error
-Date: Tue, 09 May 2023 00:14:43 +0000
-Message-ID: <230787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.afdko: Disable failing test on i686-linux
+Date: Tue, 09 May 2023 00:22:59 +0000
+Message-ID: <230788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230787
-X-GitHub-Login: mohnishkodnani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230788
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using VSCodium on MAC aarch64 darwin, the patching for the sources fails. 
-```console
-error: builder for '/nix/store/hwnjakcz1rbayxsqs2zx5jll8a4ncky6-vscodium-1.77.3.23102.drv' failed with exit code 1;
-       last 7 log lines:
-       > unpacking sources
-       > unpacking source archive /nix/store/a9rw5anrxqj3vxn7d2jvl0m3n4n6qc0v-VSCodium-darwin-arm64-1.77.3.23102.zip
-       > source root is VSCodium.app
-       > setting SOURCE_DATE_EPOCH to timestamp 1681330400 of file VSCodium.app/Contents/_CodeSignature/CodeResources
-       > patching sources
-       > chmod: cannot access 'resources/app/node_modules/node-pty/build/Release/spawn-helper': No such file or directory
-       > /nix/store/w71caj9pkfsin952sslh62rn7kxqx5h4-stdenv-darwin/setup: line 145: pop_var_context: head of shell_variables not a function context
-```
+https://hydra.nixos.org/build/218867704
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a flake with nix-unstable.
-2. Add vscodium with extensions as dependency for devShells.
-3. build the flake.
+ZHF: #230712
+###### Description of changes
 
-### Expected behavior
-Build should be successful to create vscodium with the requested extensions.
+###### Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-I am using nix-vscode-extensions to install extensions, however, in this case this fails with VSCodium build itself.
-Also, nix-22.11 works with that version of vscodium . I believe its 1.72 in 22.11. 
-### Notify maintainers
-
-@r-ryantm 
-
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.4.0, macOS 13.3.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `""`
- - nixpkgs: `/nix/store/acdw88ki5wlgx4r893q19blrjmbggpfh-source`
-```
+- Built on platform(s)
+  - [x] i686-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230787
+GitHub: https://github.com/NixOS/nixpkgs/pull/230788
+base-commit: cf0327810b63f88ed8b2f3fdcdcf8e60e58b7b85
