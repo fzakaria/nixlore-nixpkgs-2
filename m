@@ -1,87 +1,51 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] bitwarden: update to use Node 18
-Date: Tue, 09 May 2023 23:23:17 +0000
-Message-ID: <230971.patch.b38795a22e10@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] bitwarden: verify Electron version matches expected
+Date: Tue, 09 May 2023 23:23:18 +0000
+Message-ID: <230971.patch.7e50f350d309@nixpkgs.nixlore.dev>
 In-Reply-To: <230971@nixpkgs.nixlore.dev>
 References: <230971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230971/commits/b38795a22e1028127a9e2f2be1c8d9b11d31bd26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230971/commits/7e50f350d3099403a3a3c00aa362125e1fad3bc6
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Backport patch from Bitwarden master to achieve this as they have done
-  (unreleased) upgrade 16→18, and have several other changes along with
-  it. We want this now because Node 16 is being marked insecure soon for
-  NixOS 23.05; see https://github.com/NixOS/nixpkgs/pull/229910.
-- These changes should be in the next release in a few weeks
-- `npm bin` no longer exists, use `npm exec` instead
 ---
- pkgs/tools/security/bitwarden/default.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/tools/security/bitwarden/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index f3a98cc6d55f..2785a4d928a5 100644
+index 2785a4d928a5..9a78b698f7af 100644
 --- a/pkgs/tools/security/bitwarden/default.nix
 +++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -4,6 +4,7 @@
+@@ -2,7 +2,7 @@
+ , applyPatches
+ , buildNpmPackage
  , dbus
- , electron
+-, electron
++, electron_24
  , fetchFromGitHub
-+, fetchpatch
+ , fetchpatch
  , glib
- , gnome
- , gtk3
-@@ -12,7 +13,7 @@
- , makeDesktopItem
- , makeWrapper
- , moreutils
--, nodejs_16
-+, nodejs_18
- , pkg-config
- , python3
- , rustPlatform
-@@ -23,7 +24,7 @@ let
-   description = "A secure and free password manager for all of your devices";
+@@ -25,6 +25,7 @@ let
    icon = "bitwarden";
  
--  buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_16; };
-+  buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_18; };
+   buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_18; };
++  electron = electron_24;
  
    version = "2023.4.0";
    src = applyPatches {
-@@ -34,7 +35,13 @@ let
-       sha256 = "sha256-TTKDl6Py3k+fAy/kcyiMbAAKQdhVnZTyRXV8D/VpKBE=";
-     };
- 
--    patches = [ ];
-+    patches = [
-+      # Bump electron to 24 and node to 18
-+      (fetchpatch {
-+        url = "https://github.com/bitwarden/clients/pull/5205.patch";
-+        hash = "sha256-sKSrh8RHXtxGczyZScjTeiGZgTZCQ7f45ULj/j9cp6M=";
-+      })
-+    ];
-   };
- 
-   desktop-native = rustPlatform.buildRustPackage {
-@@ -94,7 +101,7 @@ buildNpmPackage' {
-   npmBuildFlags = [
-     "--workspace apps/desktop"
+@@ -113,6 +114,11 @@ buildNpmPackage' {
    ];
--  npmDepsHash = "sha256-Y7yGM1poNMALipa0mr/iiTLP1zk3K1BqVBdopy6f6fE=";
-+  npmDepsHash = "sha256-UXDn09qyM8GwfUiWLDhhyrGFZeKtTRmQArstw+tm5iE=";
  
-   ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
-@@ -114,7 +121,7 @@ buildNpmPackage' {
-   postBuild = ''
-     pushd apps/desktop
- 
--    "$(npm bin)"/electron-builder \
-+    npm exec electron-builder -- \
-       --dir \
-       -c.electronDist=${electron}/lib/electron \
-       -c.electronVersion=${electron.version}
+   preBuild = ''
++    if [[ $(jq --raw-output '.devDependencies.electron' < package.json | grep -E --only-matching '^[0-9]+') != ${lib.escapeShellArg (lib.versions.major electron.version)} ]]; then
++      echo 'ERROR: electron version mismatch'
++      exit 1
++    fi
++
+     jq 'del(.scripts.postinstall)' apps/desktop/package.json | sponge apps/desktop/package.json
+     jq '.scripts.build = ""' apps/desktop/desktop_native/package.json | sponge apps/desktop/desktop_native/package.json
+     cp ${desktop-native}/lib/libdesktop_native.so apps/desktop/desktop_native/desktop_native.linux-x64-musl.node
