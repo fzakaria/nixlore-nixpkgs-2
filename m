@@ -1,42 +1,323 @@
-From: "tm-drtina" <tm-drtina@users.noreply.github.com>
+From: "s1341" <github@shmarya.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rdkafka: rename repo owner
-Date: Tue, 09 May 2023 10:52:40 +0000
-Message-ID: <230858@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/test/sssd-ldap: nixpkgs-fmt
+Date: Tue, 09 May 2023 10:52:41 +0000
+Message-ID: <230857.patch.73811d22bb5c@nixpkgs.nixlore.dev>
+In-Reply-To: <230857@nixpkgs.nixlore.dev>
+References: <230857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230858
-X-GitHub-Login: tm-drtina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230857/commits/73811d22bb5c3a992813b66aa4bbbedf8f629ce6
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-`rdkafka` has changed repo owner from `edenhill` to `confluentinc`
-https://github.com/edenhill/librdkafka now HTTP 301 to https://github.com/confluentinc/librdkafka
-
-Shouldn't cause any rebuilds since hashes remained the same
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230858
-base-commit: 587f569eb7ce690137dfff3a8af9ab1247d73990
+ nixos/tests/sssd-ldap.nix | 276 +++++++++++++++++++-------------------
+ 1 file changed, 138 insertions(+), 138 deletions(-)
+
+diff --git a/nixos/tests/sssd-ldap.nix b/nixos/tests/sssd-ldap.nix
+index 0762545f5b7f..e1e6b5140915 100644
+--- a/nixos/tests/sssd-ldap.nix
++++ b/nixos/tests/sssd-ldap.nix
+@@ -9,162 +9,162 @@ let
+   testPassword = "foobar";
+   testNewPassword = "barfoo";
+ in
+-  import ./make-test-python.nix ({pkgs, ...}: {
+-    name = "sssd-ldap";
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "sssd-ldap";
+ 
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [bbigras];
+-    };
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ bbigras ];
++  };
+ 
+-    nodes.machine = {pkgs, ...}: {
+-      security.pam.services.systemd-user.makeHomeDir = true;
+-      environment.etc."cert.pem".text = builtins.readFile ./common/acme/server/acme.test.cert.pem;
+-      environment.etc."key.pem".text = builtins.readFile ./common/acme/server/acme.test.key.pem;
+-      services.openldap = {
+-        enable = true;
+-        urlList = [ "ldap:///" "ldaps:///" ];
+-        settings = {
+-          attrs = {
+-            olcLogLevel = "conns config";
+-            olcTLSCACertificateFile = "/etc/cert.pem";
+-            olcTLSCertificateFile = "/etc/cert.pem";
+-            olcTLSCertificateKeyFile = "/etc/key.pem";
+-            olcTLSCipherSuite = "HIGH:MEDIUM:+3DES:+RC4:+aNULL";
+-            olcTLSCRLCheck = "none";
+-            olcTLSVerifyClient = "never";
+-            olcTLSProtocolMin = "3.1";
+-          };
+-          children = {
+-            "cn=schema".includes = [
+-              "${pkgs.openldap}/etc/schema/core.ldif"
+-              "${pkgs.openldap}/etc/schema/cosine.ldif"
+-              "${pkgs.openldap}/etc/schema/inetorgperson.ldif"
+-              "${pkgs.openldap}/etc/schema/nis.ldif"
+-            ];
+-            "olcDatabase={1}mdb" = {
+-              attrs = {
+-                objectClass = ["olcDatabaseConfig" "olcMdbConfig"];
+-                olcDatabase = "{1}mdb";
+-                olcDbDirectory = "/var/lib/openldap/db";
+-                olcSuffix = dbSuffix;
+-                olcRootDN = "cn=${ldapRootUser},${dbSuffix}";
+-                olcRootPW = ldapRootPassword;
+-                olcAccess = [
+-                  /*
++  nodes.machine = { pkgs, ... }: {
++    security.pam.services.systemd-user.makeHomeDir = true;
++    environment.etc."cert.pem".text = builtins.readFile ./common/acme/server/acme.test.cert.pem;
++    environment.etc."key.pem".text = builtins.readFile ./common/acme/server/acme.test.key.pem;
++    services.openldap = {
++      enable = true;
++      urlList = [ "ldap:///" "ldaps:///" ];
++      settings = {
++        attrs = {
++          olcLogLevel = "conns config";
++          olcTLSCACertificateFile = "/etc/cert.pem";
++          olcTLSCertificateFile = "/etc/cert.pem";
++          olcTLSCertificateKeyFile = "/etc/key.pem";
++          olcTLSCipherSuite = "HIGH:MEDIUM:+3DES:+RC4:+aNULL";
++          olcTLSCRLCheck = "none";
++          olcTLSVerifyClient = "never";
++          olcTLSProtocolMin = "3.1";
++        };
++        children = {
++          "cn=schema".includes = [
++            "${pkgs.openldap}/etc/schema/core.ldif"
++            "${pkgs.openldap}/etc/schema/cosine.ldif"
++            "${pkgs.openldap}/etc/schema/inetorgperson.ldif"
++            "${pkgs.openldap}/etc/schema/nis.ldif"
++          ];
++          "olcDatabase={1}mdb" = {
++            attrs = {
++              objectClass = [ "olcDatabaseConfig" "olcMdbConfig" ];
++              olcDatabase = "{1}mdb";
++              olcDbDirectory = "/var/lib/openldap/db";
++              olcSuffix = dbSuffix;
++              olcRootDN = "cn=${ldapRootUser},${dbSuffix}";
++              olcRootPW = ldapRootPassword;
++              olcAccess = [
++                /*
+                   custom access rules for userPassword attributes
+                   */
+-                  ''
+-                    {0}to attrs=userPassword
+-                                      by self write
+-                                      by anonymous auth
+-                                      by * none''
++                ''
++                  {0}to attrs=userPassword
++                                    by self write
++                                    by anonymous auth
++                                    by * none''
+ 
+-                  /*
++                /*
+                   allow read on anything else
+                   */
+-                  ''
+-                    {1}to *
+-                                      by * read''
+-                ];
+-              };
++                ''
++                  {1}to *
++                                    by * read''
++              ];
+             };
+           };
+         };
+-        declarativeContents = {
+-          ${dbSuffix} = ''
+-            dn: ${dbSuffix}
+-            objectClass: top
+-            objectClass: dcObject
+-            objectClass: organization
+-            o: ${dbDomain}
++      };
++      declarativeContents = {
++        ${dbSuffix} = ''
++          dn: ${dbSuffix}
++          objectClass: top
++          objectClass: dcObject
++          objectClass: organization
++          o: ${dbDomain}
+ 
+-            dn: ou=posix,${dbSuffix}
+-            objectClass: top
+-            objectClass: organizationalUnit
++          dn: ou=posix,${dbSuffix}
++          objectClass: top
++          objectClass: organizationalUnit
+ 
+-            dn: ou=accounts,ou=posix,${dbSuffix}
+-            objectClass: top
+-            objectClass: organizationalUnit
++          dn: ou=accounts,ou=posix,${dbSuffix}
++          objectClass: top
++          objectClass: organizationalUnit
+ 
+-            dn: uid=${testUser},ou=accounts,ou=posix,${dbSuffix}
+-            objectClass: person
+-            objectClass: posixAccount
+-            userPassword: ${testPassword}
+-            homeDirectory: /home/${testUser}
+-            uidNumber: 1234
+-            gidNumber: 1234
+-            cn: ""
+-            sn: ""
+-          '';
+-        };
++          dn: uid=${testUser},ou=accounts,ou=posix,${dbSuffix}
++          objectClass: person
++          objectClass: posixAccount
++          userPassword: ${testPassword}
++          homeDirectory: /home/${testUser}
++          uidNumber: 1234
++          gidNumber: 1234
++          cn: ""
++          sn: ""
++        '';
+       };
++    };
+ 
+-      services.sssd = {
+-        enable = true;
+-        # just for testing purposes, don't put this into the Nix store in production!
+-        environmentFile = "${pkgs.writeText "ldap-root" "LDAP_BIND_PW=${ldapRootPassword}"}";
+-        config = ''
+-          [sssd]
+-          config_file_version = 2
+-          services = nss, pam, sudo
+-          domains = ${dbDomain}
++    services.sssd = {
++      enable = true;
++      # just for testing purposes, don't put this into the Nix store in production!
++      environmentFile = "${pkgs.writeText "ldap-root" "LDAP_BIND_PW=${ldapRootPassword}"}";
++      config = ''
++        [sssd]
++        config_file_version = 2
++        services = nss, pam, sudo
++        domains = ${dbDomain}
+ 
+-          [domain/${dbDomain}]
+-          auth_provider = ldap
+-          id_provider = ldap
+-          ldap_uri = ldaps://127.0.0.1:636
+-          ldap_tls_reqcert = allow
+-          ldap_tls_cacert = /etc/cert.pem
+-          ldap_search_base = ${dbSuffix}
+-          ldap_default_bind_dn = cn=${ldapRootUser},${dbSuffix}
+-          ldap_default_authtok_type = password
+-          ldap_default_authtok = $LDAP_BIND_PW
+-        '';
+-      };
++        [domain/${dbDomain}]
++        auth_provider = ldap
++        id_provider = ldap
++        ldap_uri = ldaps://127.0.0.1:636
++        ldap_tls_reqcert = allow
++        ldap_tls_cacert = /etc/cert.pem
++        ldap_search_base = ${dbSuffix}
++        ldap_default_bind_dn = cn=${ldapRootUser},${dbSuffix}
++        ldap_default_authtok_type = password
++        ldap_default_authtok = $LDAP_BIND_PW
++      '';
+     };
++  };
+ 
+-    testScript = ''
+-      machine.start()
+-      machine.wait_for_unit("openldap.service")
+-      machine.wait_for_unit("sssd.service")
+-      result = machine.execute("getent passwd ${testUser}")
+-      if result[0] == 0:
+-        assert "${testUser}" in result[1]
+-      else:
+-        machine.wait_for_console_text("Backend is online")
+-        machine.succeed("getent passwd ${testUser}")
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("openldap.service")
++    machine.wait_for_unit("sssd.service")
++    result = machine.execute("getent passwd ${testUser}")
++    if result[0] == 0:
++      assert "${testUser}" in result[1]
++    else:
++      machine.wait_for_console_text("Backend is online")
++      machine.succeed("getent passwd ${testUser}")
+ 
+-      with subtest("Log in as ${testUser}"):
+-          machine.wait_until_tty_matches("1", "login: ")
+-          machine.send_chars("${testUser}\n")
+-          machine.wait_until_tty_matches("1", "login: ${testUser}")
+-          machine.wait_until_succeeds("pgrep login")
+-          machine.wait_until_tty_matches("1", "Password: ")
+-          machine.send_chars("${testPassword}\n")
+-          machine.wait_until_succeeds("pgrep -u ${testUser} bash")
+-          machine.send_chars("touch done\n")
+-          machine.wait_for_file("/home/${testUser}/done")
++    with subtest("Log in as ${testUser}"):
++        machine.wait_until_tty_matches("1", "login: ")
++        machine.send_chars("${testUser}\n")
++        machine.wait_until_tty_matches("1", "login: ${testUser}")
++        machine.wait_until_succeeds("pgrep login")
++        machine.wait_until_tty_matches("1", "Password: ")
++        machine.send_chars("${testPassword}\n")
++        machine.wait_until_succeeds("pgrep -u ${testUser} bash")
++        machine.send_chars("touch done\n")
++        machine.wait_for_file("/home/${testUser}/done")
+ 
+-      with subtest("Change ${testUser}'s password"):
+-          machine.send_chars("passwd\n")
+-          machine.wait_until_tty_matches("1", "Current Password: ")
+-          machine.send_chars("${testPassword}\n")
+-          machine.wait_until_tty_matches("1", "New Password: ")
+-          machine.send_chars("${testNewPassword}\n")
+-          machine.wait_until_tty_matches("1", "Reenter new Password: ")
+-          machine.send_chars("${testNewPassword}\n")
+-          machine.wait_until_tty_matches("1", "passwd: password updated successfully")
+-          machine.send_chars("exit\n")
++    with subtest("Change ${testUser}'s password"):
++        machine.send_chars("passwd\n")
++        machine.wait_until_tty_matches("1", "Current Password: ")
++        machine.send_chars("${testPassword}\n")
++        machine.wait_until_tty_matches("1", "New Password: ")
++        machine.send_chars("${testNewPassword}\n")
++        machine.wait_until_tty_matches("1", "Reenter new Password: ")
++        machine.send_chars("${testNewPassword}\n")
++        machine.wait_until_tty_matches("1", "passwd: password updated successfully")
++        machine.send_chars("exit\n")
+ 
+-      with subtest("Log in as ${testUser} with new password"):
+-          machine.wait_until_tty_matches("1", "login: ")
+-          machine.send_chars("${testUser}\n")
+-          machine.wait_until_tty_matches("1", "login: ${testUser}")
+-          machine.wait_until_succeeds("pgrep login")
+-          machine.wait_until_tty_matches("1", "Password: ")
+-          machine.send_chars("${testNewPassword}\n")
+-          machine.wait_until_succeeds("pgrep -u ${testUser} bash")
+-          machine.send_chars("touch done2\n")
+-          machine.wait_for_file("/home/${testUser}/done2")
+-    '';
+-  })
++    with subtest("Log in as ${testUser} with new password"):
++        machine.wait_until_tty_matches("1", "login: ")
++        machine.send_chars("${testUser}\n")
++        machine.wait_until_tty_matches("1", "login: ${testUser}")
++        machine.wait_until_succeeds("pgrep login")
++        machine.wait_until_tty_matches("1", "Password: ")
++        machine.send_chars("${testNewPassword}\n")
++        machine.wait_until_succeeds("pgrep -u ${testUser} bash")
++        machine.send_chars("touch done2\n")
++        machine.wait_for_file("/home/${testUser}/done2")
++  '';
++})
