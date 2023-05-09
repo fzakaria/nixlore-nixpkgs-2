@@ -1,323 +1,40 @@
-From: "s1341" <github@shmarya.net>
+From: "Tomas Drtina" <tdrtina-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/test/sssd-ldap: nixpkgs-fmt
+Subject: [PATCH 1/1] rdkafka: rename repo owner
 Date: Tue, 09 May 2023 10:52:41 +0000
-Message-ID: <230857.patch.73811d22bb5c@nixpkgs.nixlore.dev>
-In-Reply-To: <230857@nixpkgs.nixlore.dev>
-References: <230857@nixpkgs.nixlore.dev>
+Message-ID: <230858.patch.ab4ec73b9947@nixpkgs.nixlore.dev>
+In-Reply-To: <230858@nixpkgs.nixlore.dev>
+References: <230858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230857/commits/73811d22bb5c3a992813b66aa4bbbedf8f629ce6
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230858/commits/ab4ec73b99473730d02073089326ccece6e599b5
+X-GitHub-Login: tm-drtina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/sssd-ldap.nix | 276 +++++++++++++++++++-------------------
- 1 file changed, 138 insertions(+), 138 deletions(-)
+ pkgs/development/libraries/rdkafka/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/sssd-ldap.nix b/nixos/tests/sssd-ldap.nix
-index 0762545f5b7f..e1e6b5140915 100644
---- a/nixos/tests/sssd-ldap.nix
-+++ b/nixos/tests/sssd-ldap.nix
-@@ -9,162 +9,162 @@ let
-   testPassword = "foobar";
-   testNewPassword = "barfoo";
- in
--  import ./make-test-python.nix ({pkgs, ...}: {
--    name = "sssd-ldap";
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "sssd-ldap";
+diff --git a/pkgs/development/libraries/rdkafka/default.nix b/pkgs/development/libraries/rdkafka/default.nix
+index 5bacc5784355..6ac47efce8a5 100644
+--- a/pkgs/development/libraries/rdkafka/default.nix
++++ b/pkgs/development/libraries/rdkafka/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "2.0.2";
  
--    meta = with pkgs.lib.maintainers; {
--      maintainers = [bbigras];
--    };
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ bbigras ];
-+  };
+   src = fetchFromGitHub {
+-    owner = "edenhill";
++    owner = "confluentinc";
+     repo = "librdkafka";
+     rev = "v${version}";
+     sha256 = "sha256-iEW+n1PSnDoCzQCVfl4T1nchc0kL2q/M3jKNYW2f9/8=";
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
  
--    nodes.machine = {pkgs, ...}: {
--      security.pam.services.systemd-user.makeHomeDir = true;
--      environment.etc."cert.pem".text = builtins.readFile ./common/acme/server/acme.test.cert.pem;
--      environment.etc."key.pem".text = builtins.readFile ./common/acme/server/acme.test.key.pem;
--      services.openldap = {
--        enable = true;
--        urlList = [ "ldap:///" "ldaps:///" ];
--        settings = {
--          attrs = {
--            olcLogLevel = "conns config";
--            olcTLSCACertificateFile = "/etc/cert.pem";
--            olcTLSCertificateFile = "/etc/cert.pem";
--            olcTLSCertificateKeyFile = "/etc/key.pem";
--            olcTLSCipherSuite = "HIGH:MEDIUM:+3DES:+RC4:+aNULL";
--            olcTLSCRLCheck = "none";
--            olcTLSVerifyClient = "never";
--            olcTLSProtocolMin = "3.1";
--          };
--          children = {
--            "cn=schema".includes = [
--              "${pkgs.openldap}/etc/schema/core.ldif"
--              "${pkgs.openldap}/etc/schema/cosine.ldif"
--              "${pkgs.openldap}/etc/schema/inetorgperson.ldif"
--              "${pkgs.openldap}/etc/schema/nis.ldif"
--            ];
--            "olcDatabase={1}mdb" = {
--              attrs = {
--                objectClass = ["olcDatabaseConfig" "olcMdbConfig"];
--                olcDatabase = "{1}mdb";
--                olcDbDirectory = "/var/lib/openldap/db";
--                olcSuffix = dbSuffix;
--                olcRootDN = "cn=${ldapRootUser},${dbSuffix}";
--                olcRootPW = ldapRootPassword;
--                olcAccess = [
--                  /*
-+  nodes.machine = { pkgs, ... }: {
-+    security.pam.services.systemd-user.makeHomeDir = true;
-+    environment.etc."cert.pem".text = builtins.readFile ./common/acme/server/acme.test.cert.pem;
-+    environment.etc."key.pem".text = builtins.readFile ./common/acme/server/acme.test.key.pem;
-+    services.openldap = {
-+      enable = true;
-+      urlList = [ "ldap:///" "ldaps:///" ];
-+      settings = {
-+        attrs = {
-+          olcLogLevel = "conns config";
-+          olcTLSCACertificateFile = "/etc/cert.pem";
-+          olcTLSCertificateFile = "/etc/cert.pem";
-+          olcTLSCertificateKeyFile = "/etc/key.pem";
-+          olcTLSCipherSuite = "HIGH:MEDIUM:+3DES:+RC4:+aNULL";
-+          olcTLSCRLCheck = "none";
-+          olcTLSVerifyClient = "never";
-+          olcTLSProtocolMin = "3.1";
-+        };
-+        children = {
-+          "cn=schema".includes = [
-+            "${pkgs.openldap}/etc/schema/core.ldif"
-+            "${pkgs.openldap}/etc/schema/cosine.ldif"
-+            "${pkgs.openldap}/etc/schema/inetorgperson.ldif"
-+            "${pkgs.openldap}/etc/schema/nis.ldif"
-+          ];
-+          "olcDatabase={1}mdb" = {
-+            attrs = {
-+              objectClass = [ "olcDatabaseConfig" "olcMdbConfig" ];
-+              olcDatabase = "{1}mdb";
-+              olcDbDirectory = "/var/lib/openldap/db";
-+              olcSuffix = dbSuffix;
-+              olcRootDN = "cn=${ldapRootUser},${dbSuffix}";
-+              olcRootPW = ldapRootPassword;
-+              olcAccess = [
-+                /*
-                   custom access rules for userPassword attributes
-                   */
--                  ''
--                    {0}to attrs=userPassword
--                                      by self write
--                                      by anonymous auth
--                                      by * none''
-+                ''
-+                  {0}to attrs=userPassword
-+                                    by self write
-+                                    by anonymous auth
-+                                    by * none''
- 
--                  /*
-+                /*
-                   allow read on anything else
-                   */
--                  ''
--                    {1}to *
--                                      by * read''
--                ];
--              };
-+                ''
-+                  {1}to *
-+                                    by * read''
-+              ];
-             };
-           };
-         };
--        declarativeContents = {
--          ${dbSuffix} = ''
--            dn: ${dbSuffix}
--            objectClass: top
--            objectClass: dcObject
--            objectClass: organization
--            o: ${dbDomain}
-+      };
-+      declarativeContents = {
-+        ${dbSuffix} = ''
-+          dn: ${dbSuffix}
-+          objectClass: top
-+          objectClass: dcObject
-+          objectClass: organization
-+          o: ${dbDomain}
- 
--            dn: ou=posix,${dbSuffix}
--            objectClass: top
--            objectClass: organizationalUnit
-+          dn: ou=posix,${dbSuffix}
-+          objectClass: top
-+          objectClass: organizationalUnit
- 
--            dn: ou=accounts,ou=posix,${dbSuffix}
--            objectClass: top
--            objectClass: organizationalUnit
-+          dn: ou=accounts,ou=posix,${dbSuffix}
-+          objectClass: top
-+          objectClass: organizationalUnit
- 
--            dn: uid=${testUser},ou=accounts,ou=posix,${dbSuffix}
--            objectClass: person
--            objectClass: posixAccount
--            userPassword: ${testPassword}
--            homeDirectory: /home/${testUser}
--            uidNumber: 1234
--            gidNumber: 1234
--            cn: ""
--            sn: ""
--          '';
--        };
-+          dn: uid=${testUser},ou=accounts,ou=posix,${dbSuffix}
-+          objectClass: person
-+          objectClass: posixAccount
-+          userPassword: ${testPassword}
-+          homeDirectory: /home/${testUser}
-+          uidNumber: 1234
-+          gidNumber: 1234
-+          cn: ""
-+          sn: ""
-+        '';
-       };
-+    };
- 
--      services.sssd = {
--        enable = true;
--        # just for testing purposes, don't put this into the Nix store in production!
--        environmentFile = "${pkgs.writeText "ldap-root" "LDAP_BIND_PW=${ldapRootPassword}"}";
--        config = ''
--          [sssd]
--          config_file_version = 2
--          services = nss, pam, sudo
--          domains = ${dbDomain}
-+    services.sssd = {
-+      enable = true;
-+      # just for testing purposes, don't put this into the Nix store in production!
-+      environmentFile = "${pkgs.writeText "ldap-root" "LDAP_BIND_PW=${ldapRootPassword}"}";
-+      config = ''
-+        [sssd]
-+        config_file_version = 2
-+        services = nss, pam, sudo
-+        domains = ${dbDomain}
- 
--          [domain/${dbDomain}]
--          auth_provider = ldap
--          id_provider = ldap
--          ldap_uri = ldaps://127.0.0.1:636
--          ldap_tls_reqcert = allow
--          ldap_tls_cacert = /etc/cert.pem
--          ldap_search_base = ${dbSuffix}
--          ldap_default_bind_dn = cn=${ldapRootUser},${dbSuffix}
--          ldap_default_authtok_type = password
--          ldap_default_authtok = $LDAP_BIND_PW
--        '';
--      };
-+        [domain/${dbDomain}]
-+        auth_provider = ldap
-+        id_provider = ldap
-+        ldap_uri = ldaps://127.0.0.1:636
-+        ldap_tls_reqcert = allow
-+        ldap_tls_cacert = /etc/cert.pem
-+        ldap_search_base = ${dbSuffix}
-+        ldap_default_bind_dn = cn=${ldapRootUser},${dbSuffix}
-+        ldap_default_authtok_type = password
-+        ldap_default_authtok = $LDAP_BIND_PW
-+      '';
-     };
-+  };
- 
--    testScript = ''
--      machine.start()
--      machine.wait_for_unit("openldap.service")
--      machine.wait_for_unit("sssd.service")
--      result = machine.execute("getent passwd ${testUser}")
--      if result[0] == 0:
--        assert "${testUser}" in result[1]
--      else:
--        machine.wait_for_console_text("Backend is online")
--        machine.succeed("getent passwd ${testUser}")
-+  testScript = ''
-+    machine.start()
-+    machine.wait_for_unit("openldap.service")
-+    machine.wait_for_unit("sssd.service")
-+    result = machine.execute("getent passwd ${testUser}")
-+    if result[0] == 0:
-+      assert "${testUser}" in result[1]
-+    else:
-+      machine.wait_for_console_text("Backend is online")
-+      machine.succeed("getent passwd ${testUser}")
- 
--      with subtest("Log in as ${testUser}"):
--          machine.wait_until_tty_matches("1", "login: ")
--          machine.send_chars("${testUser}\n")
--          machine.wait_until_tty_matches("1", "login: ${testUser}")
--          machine.wait_until_succeeds("pgrep login")
--          machine.wait_until_tty_matches("1", "Password: ")
--          machine.send_chars("${testPassword}\n")
--          machine.wait_until_succeeds("pgrep -u ${testUser} bash")
--          machine.send_chars("touch done\n")
--          machine.wait_for_file("/home/${testUser}/done")
-+    with subtest("Log in as ${testUser}"):
-+        machine.wait_until_tty_matches("1", "login: ")
-+        machine.send_chars("${testUser}\n")
-+        machine.wait_until_tty_matches("1", "login: ${testUser}")
-+        machine.wait_until_succeeds("pgrep login")
-+        machine.wait_until_tty_matches("1", "Password: ")
-+        machine.send_chars("${testPassword}\n")
-+        machine.wait_until_succeeds("pgrep -u ${testUser} bash")
-+        machine.send_chars("touch done\n")
-+        machine.wait_for_file("/home/${testUser}/done")
- 
--      with subtest("Change ${testUser}'s password"):
--          machine.send_chars("passwd\n")
--          machine.wait_until_tty_matches("1", "Current Password: ")
--          machine.send_chars("${testPassword}\n")
--          machine.wait_until_tty_matches("1", "New Password: ")
--          machine.send_chars("${testNewPassword}\n")
--          machine.wait_until_tty_matches("1", "Reenter new Password: ")
--          machine.send_chars("${testNewPassword}\n")
--          machine.wait_until_tty_matches("1", "passwd: password updated successfully")
--          machine.send_chars("exit\n")
-+    with subtest("Change ${testUser}'s password"):
-+        machine.send_chars("passwd\n")
-+        machine.wait_until_tty_matches("1", "Current Password: ")
-+        machine.send_chars("${testPassword}\n")
-+        machine.wait_until_tty_matches("1", "New Password: ")
-+        machine.send_chars("${testNewPassword}\n")
-+        machine.wait_until_tty_matches("1", "Reenter new Password: ")
-+        machine.send_chars("${testNewPassword}\n")
-+        machine.wait_until_tty_matches("1", "passwd: password updated successfully")
-+        machine.send_chars("exit\n")
- 
--      with subtest("Log in as ${testUser} with new password"):
--          machine.wait_until_tty_matches("1", "login: ")
--          machine.send_chars("${testUser}\n")
--          machine.wait_until_tty_matches("1", "login: ${testUser}")
--          machine.wait_until_succeeds("pgrep login")
--          machine.wait_until_tty_matches("1", "Password: ")
--          machine.send_chars("${testNewPassword}\n")
--          machine.wait_until_succeeds("pgrep -u ${testUser} bash")
--          machine.send_chars("touch done2\n")
--          machine.wait_for_file("/home/${testUser}/done2")
--    '';
--  })
-+    with subtest("Log in as ${testUser} with new password"):
-+        machine.wait_until_tty_matches("1", "login: ")
-+        machine.send_chars("${testUser}\n")
-+        machine.wait_until_tty_matches("1", "login: ${testUser}")
-+        machine.wait_until_succeeds("pgrep login")
-+        machine.wait_until_tty_matches("1", "Password: ")
-+        machine.send_chars("${testNewPassword}\n")
-+        machine.wait_until_succeeds("pgrep -u ${testUser} bash")
-+        machine.send_chars("touch done2\n")
-+        machine.wait_for_file("/home/${testUser}/done2")
-+  '';
-+})
+   meta = with lib; {
+     description = "librdkafka - Apache Kafka C/C++ client library";
+-    homepage = "https://github.com/edenhill/librdkafka";
++    homepage = "https://github.com/confluentinc/librdkafka";
+     license = licenses.bsd2;
+     platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ commandodev ];
