@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.webdav4: disable failing tests
-Date: Tue, 09 May 2023 06:58:18 +0000
-Message-ID: <230819.c1539569104@nixpkgs.nixlore.dev>
-In-Reply-To: <230819@nixpkgs.nixlore.dev>
-References: <230819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_deriving_qcheck: init at 0.20
+Date: Tue, 09 May 2023 06:59:32 +0000
+Message-ID: <230691.merged.1683615572@nixpkgs.nixlore.dev>
+In-Reply-To: <230691@nixpkgs.nixlore.dev>
+References: <230691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230819#issuecomment-1539569104
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230691
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.webdav4
-- python310Packages.webdav4.dist
-- python311Packages.webdav4
-- python311Packages.webdav4.dist
+Merged into master as 849e9aa221faf64a5a60c346b36c2a3bb7dc1608.
