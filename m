@@ -1,15 +1,28 @@
-From: "daemonspudguy" <daemonspudguy@users.noreply.github.com>
+From: "HLudmann" <HLudmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord 0.0.26 -> 0.0.27
-Date: Tue, 09 May 2023 19:42:26 +0000
-Message-ID: <230924.c1540793198@nixpkgs.nixlore.dev>
-In-Reply-To: <230924@nixpkgs.nixlore.dev>
-References: <230924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] netdata: backport security patches contained in 1.37.0
+Date: Tue, 09 May 2023 19:43:16 +0000
+Message-ID: <230758.rc1189061881@nixpkgs.nixlore.dev>
+In-Reply-To: <230758.rc1189029692@nixpkgs.nixlore.dev>
+References: <230758@nixpkgs.nixlore.dev> <230758.rc1189029692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230924#issuecomment-1540793198
-X-GitHub-Login: daemonspudguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230758#discussion_r1189061881
+X-GitHub-Login: HLudmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Again, I wouldn't have made this PR if I didn't have Discord stop working.
+> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+> @@ -59,6 +60,20 @@ in stdenv.mkDerivation rec {
+> [...]
+> +      name = "fix-stream-authentication";
+> +      url = "https://github.com/netdata/netdata/commit/811028aea2f146cc0ac2bc403f7d692add400d63.patch";
+> +      hash = "sha256-Evp5EXcBrdqNwigofequALxOvmUr62hCC5YtXcvBhao=";
+> +    })
+> +
+> +    (fetchpatch {
+> +      # Fix alarm notification commands: https://github.com/netdata/netdata/pull/14064
+> +      name = "fix-alarm-notification-commands";
+
+Found something for this one, what do you think? 
+> Fixing injection vulnerability
