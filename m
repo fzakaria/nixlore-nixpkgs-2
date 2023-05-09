@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] connman: fix build, add patch for CVE-2023-28488
-Date: Tue, 09 May 2023 16:36:42 +0000
-Message-ID: <230399.merged.1683650202@nixpkgs.nixlore.dev>
-In-Reply-To: <230399@nixpkgs.nixlore.dev>
-References: <230399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.yfinance: 0.2.16 -> 0.2.19b1
+Date: Tue, 09 May 2023 16:41:23 +0000
+Message-ID: <230198.merged.1683650483@nixpkgs.nixlore.dev>
+In-Reply-To: <230198@nixpkgs.nixlore.dev>
+References: <230198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230399
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230198
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 536fbf5e8221d01c9170e88ef7596bd05753274b.
+Merged into master as 1e237b7c3c0d544a0b1efacf22849a0ff261f7a6.
