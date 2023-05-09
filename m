@@ -1,38 +1,40 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "Aaron Bieber" <aaron@bolddaemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obsidian: 1.2.7 -> 1.2.8
-Date: Tue, 09 May 2023 17:19:47 +0000
-Message-ID: <230910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obsidian: 1.2.7 -> 1.2.8
+Date: Tue, 09 May 2023 17:19:48 +0000
+Message-ID: <230910.patch.bde42f7980cf@nixpkgs.nixlore.dev>
+In-Reply-To: <230910@nixpkgs.nixlore.dev>
+References: <230910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230910/commits/bde42f7980cfdcbc1ab77cc2f93e04d868fcd7d4
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230910
-base-commit: 8f6cd53206e2d4cc783a7df6f72d311ffc544c8f
+ pkgs/applications/misc/obsidian/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+index 3c75c73226e5..a9914e4e28b9 100644
+--- a/pkgs/applications/misc/obsidian/default.nix
++++ b/pkgs/applications/misc/obsidian/default.nix
+@@ -12,7 +12,7 @@
+ let
+   inherit (stdenv.hostPlatform) system;
+   pname = "obsidian";
+-  version = "1.2.7";
++  version = "1.2.8";
+   appname = "Obsidian";
+   meta = with lib; {
+     description = "A powerful knowledge base that works on top of a local folder of plain text Markdown files";
+@@ -25,7 +25,7 @@ let
+   filename = if stdenv.isDarwin then "Obsidian-${version}-universal.dmg" else "obsidian-${version}.tar.gz";
+   src = fetchurl {
+     url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/${filename}";
+-    sha256 = if stdenv.isDarwin then "sha256-E+1B+KgdvOuDyJP4W5tnkDe8sC4NdplRqY24Yu/DlEA=" else "sha256-TDgi0jwNRL0zXJSIBap0Q8WX29ab2HhY0ylb/sxgapE=";
++    sha256 = if stdenv.isDarwin then "sha256-c01Oc20henVRTNFAuiRH5xkxFH8k0Cfd4Z+0t8iUPEg=" else "sha256-KG73QaDY5njFzGhjWtjFNucZRcLtRGTrIPgG0sdonQw=";
+   };
+ 
+   icon = fetchurl {
