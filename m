@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnatcoll-core: fix build on x86_64-darwin
-Date: Tue, 09 May 2023 09:26:17 +0000
-Message-ID: <230710.r1418244536@nixpkgs.nixlore.dev>
-In-Reply-To: <230710@nixpkgs.nixlore.dev>
-References: <230710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabridge: 5.0.4 -> 5.0.5
+Date: Tue, 09 May 2023 09:26:45 +0000
+Message-ID: <230796.c1539772782@nixpkgs.nixlore.dev>
+In-Reply-To: <230796@nixpkgs.nixlore.dev>
+References: <230796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230710#pullrequestreview-1418244536
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230796#issuecomment-1539772782
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd be great to have time as a maintainer to review stuff before it is merged by others, especially self-merged!
+@ofborg build yabridgectl yabridgectl.passthru.tests
