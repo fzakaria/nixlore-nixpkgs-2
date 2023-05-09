@@ -1,27 +1,30 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "permahorse" <permahorse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.4.0_=E2=86=92_4.5.0?=
-Date: Tue, 09 May 2023 06:59:11 +0000
-Message-ID: <225735.rc1188215455@nixpkgs.nixlore.dev>
-In-Reply-To: <225735.rc1187837801@nixpkgs.nixlore.dev>
-References: <225735@nixpkgs.nixlore.dev> <225735.rc1187837801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildFHSEnv: use bubblewrap by default
+Date: Tue, 09 May 2023 08:39:30 +0000
+Message-ID: <225748.c1539695699@nixpkgs.nixlore.dev>
+In-Reply-To: <225748@nixpkgs.nixlore.dev>
+References: <225748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225735#discussion_r1188215455
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225748#issuecomment-1539695699
+X-GitHub-Login: permahorse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
-> @@ -22,19 +20,32 @@ ocamlPackages.buildDunePackage {
-> [...]
-> +    sha256 = "sha256-LrDP3IX+UARUN98O8yP7lbyWGg2JT7+MtJumW00IiYw=";
->    };
->  
->    buildInputs = with ocamlPackages; [
->      base64
-> -    camomile
-> +    camlp-streams
-> +    (import ./camomile-2_0_0.nix { inherit lib ocamlPackages fetchFromGitHub; })
+> I successfully tested basic execution of all affected apps except for:
+> 
+>     * arduino-core
+> 
+>     * conda
+> 
+>     * dropbox
+> 
+>     * houdini
+> 
+>     * vmware-workstation
+> 
+> 
+> Which I could not get to run with or without chrootenv.
 
-good call
+while updating houdini package - tested and can confirm that houdini package **does not work** with new buildFHSEnv, but does work with buildFHSEnvChroot. reason is unclear for now
