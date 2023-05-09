@@ -1,17 +1,15 @@
-From: "Joshua-Mastachi" <Joshua-Mastachi@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lilypond build may need FONTCONFIG configuration
-Date: Mon, 08 May 2023 23:50:27 +0000
-Message-ID: <209525.c1539201082@nixpkgs.nixlore.dev>
-In-Reply-To: <209525@nixpkgs.nixlore.dev>
-References: <209525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: optimize exitHook
+Date: Tue, 09 May 2023 06:16:12 +0000
+Message-ID: <209506.c1539490738@nixpkgs.nixlore.dev>
+In-Reply-To: <209506@nixpkgs.nixlore.dev>
+References: <209506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209525#issuecomment-1539201082
-X-GitHub-Login: Joshua-Mastachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209506#issuecomment-1539490738
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried installing them with both `nix-env` and home-manager (`home.nix`)
-I started reading about Nix about yesterday, so there's a possibility I'm doing something wrong.
-But it's weird that all 4 installs give `Fontconfig` errors
+It is possible to include this PR in the 23.05 release?
