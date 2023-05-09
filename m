@@ -1,19 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atuin: 14.0.0 -> 14.0.1
-Date: Tue, 09 May 2023 10:28:30 +0000
-Message-ID: <226495.c1539897181@nixpkgs.nixlore.dev>
-In-Reply-To: <226495@nixpkgs.nixlore.dev>
-References: <226495@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Arianna
+Date: Tue, 09 May 2023 15:51:07 +0000
+Message-ID: <226403.c1540444482@nixpkgs.nixlore.dev>
+In-Reply-To: <226403@nixpkgs.nixlore.dev>
+References: <226403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226495#issuecomment-1539897181
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226403#issuecomment-1540444482
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226495` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- atuin
+Thanks!
