@@ -1,15 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: Move dynamic libraries for grammar parsers into lib/
-Date: Tue, 09 May 2023 18:39:37 +0000
-Message-ID: <230547.closed.1683657577@nixpkgs.nixlore.dev>
-In-Reply-To: <230547@nixpkgs.nixlore.dev>
-References: <230547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update starsector to 0.96a-RC7
+Date: Tue, 09 May 2023 18:47:29 +0000
+Message-ID: <230374.r1419266967@nixpkgs.nixlore.dev>
+In-Reply-To: <230374@nixpkgs.nixlore.dev>
+References: <230374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230547
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230374#pullrequestreview-1419266967
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Please rebase and split the commit into two commits **in this PR**, thanks.
