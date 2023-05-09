@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.libhwy: fix build
-Date: Tue, 09 May 2023 08:00:47 +0000
-Message-ID: <230761.c1539640994@nixpkgs.nixlore.dev>
-In-Reply-To: <230761@nixpkgs.nixlore.dev>
-References: <230761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix some JUCE packages on Darwin
+Date: Tue, 09 May 2023 08:00:49 +0000
+Message-ID: <230730.r1418094929@nixpkgs.nixlore.dev>
+In-Reply-To: <230730@nixpkgs.nixlore.dev>
+References: <230730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230761#issuecomment-1539640994
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230730#pullrequestreview-1418094929
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been getting a lot of grief from the new libhwy too.  If you pass it an `-mtune=` flag on `aarch64` you get failed inlining errors.
+Approved.
+
+I don't have any darwin to test, but there is little risk to break anything with a simple additional dependency. Good for me.
+
+Reviewed-by: tobiasBora <tobiasBora@users.noreply.github.com>
