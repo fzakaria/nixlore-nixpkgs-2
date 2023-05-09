@@ -1,55 +1,42 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rustPlatform.rust: deprecate
-Date: Tue, 09 May 2023 20:34:55 +0000
-Message-ID: <230951.patch.d0f8e51ed5fb@nixpkgs.nixlore.dev>
-In-Reply-To: <230951@nixpkgs.nixlore.dev>
-References: <230951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sphinxcontrib-spelling: is pyproject
+Date: Tue, 09 May 2023 20:35:18 +0000
+Message-ID: <230952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230951/commits/d0f8e51ed5fba2fa956c9187584edb2d93f30c88
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230952
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is almost never correct to use these attributes, because they don't
-work correctly with splicing.  Compare:
+###### Description of changes
 
-	% nix repl -f . --argstr crossSystem aarch64-linux
-	Welcome to Nix 2.10.3. Type :? for help.
+See https://github.com/sphinx-contrib/spelling/commit/b8d3295c204da7a641efaaf831c09afc0319de55
 
-	Loading installable ''...
-	Added 18988 variables.
-	nix-repl> callPackage ({ stdenv, rustc }: (stdenv.mkDerivation { name = ""; nativeBuildInputs = [ rustc ]; }).nativeBuildInputs) {}
-	«derivation /nix/store/bjrkg8kcq3hvg5kb03ivb856zy91qpbk-aarch64-unknown-linux-gnu-rustc-1.69.0.drv» ]
+ZHF: #230712
 
-	nix-repl> callPackage ({ stdenv, rustPlatform }: (stdenv.mkDerivation { name = ""; nativeBuildInputs = [ rustPlatform.rust.rustc ]; }).nativeBuildInputs) {}
-	«derivation /nix/store/ra5r07j52y7akclr827r3dzxzvqnvfbl-rustc-1.69.0.drv» ]
+###### Things done
 
-I'm not sure this is fixable.  I don't think it's worth keeping them
-around considering we have top level attributes.  It makes overriding
-slightly more annoying, but only slightly.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/rust/make-rust-platform.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/rust/make-rust-platform.nix b/pkgs/development/compilers/rust/make-rust-platform.nix
-index d4f3e4b08fbf..e22cb6d594af 100644
---- a/pkgs/development/compilers/rust/make-rust-platform.nix
-+++ b/pkgs/development/compilers/rust/make-rust-platform.nix
-@@ -1,4 +1,4 @@
--{ buildPackages, callPackage, cargo-auditable, stdenv, runCommand }@prev:
-+{ lib, buildPackages, callPackage, cargo-auditable, stdenv, runCommand }@prev:
- 
- { rustc
- , cargo
-@@ -9,7 +9,8 @@
- 
- rec {
-   rust = {
--    inherit rustc cargo;
-+    rustc = lib.warn "rustPlatform.rust.rustc is deprecated. Use rustc instead." rustc;
-+    cargo = lib.warn "rustPlatform.rust.cargo is deprecated. Use cargo instead." cargo;
-   };
- 
-   fetchCargoTarball = buildPackages.callPackage ../../../build-support/rust/fetch-cargo-tarball {
+GitHub: https://github.com/NixOS/nixpkgs/pull/230952
+base-commit: 47d50c95869c035ee6535f4b9069d12cdfc1a2d7
