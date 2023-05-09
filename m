@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tylerjl" <tylerjl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python310Packages.fsspec: 2022.10.0 -> 2023.1.0, python310Packages.gcsfs: 2022.10.0 -> 2023.1.0
-Date: Tue, 02 May 2023 22:10:15 +0000
-Message-ID: <221132.merged.1683065415@nixpkgs.nixlore.dev>
-In-Reply-To: <221132@nixpkgs.nixlore.dev>
-References: <221132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentelemetry-collector: add NixOS module
+Date: Tue, 09 May 2023 17:36:58 +0000
+Message-ID: <221169.c1540592174@nixpkgs.nixlore.dev>
+In-Reply-To: <221169@nixpkgs.nixlore.dev>
+References: <221169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221132
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221169#issuecomment-1540592174
+X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3981939491e8899d682144bf6019ef0507e1657.
+Thank you for preparing this module @bouk - I took the liberty of writing a nixosTest for this in my fork, I branched off your branch [here](https://github.com/bouk/nixpkgs/compare/bouk/mainpr...tylerjl:otel-nixos-test?expand=1) to add the test. If you'd like to just merge/cherry pick into your branch to update this PR, I think that'll adequately cover the module :+1:
