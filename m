@@ -1,31 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.jaxlib: mark as broken on darwin
-Date: Tue, 09 May 2023 05:41:41 +0000
-Message-ID: <230814.patch.866b031bb7d2@nixpkgs.nixlore.dev>
-In-Reply-To: <230814@nixpkgs.nixlore.dev>
-References: <230814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtconnectivity: fix build on darwin
+Date: Tue, 09 May 2023 05:42:41 +0000
+Message-ID: <230749.merged.1683610961@nixpkgs.nixlore.dev>
+In-Reply-To: <230749@nixpkgs.nixlore.dev>
+References: <230749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230814/commits/866b031bb7d241bd17fff5a27a45b6a9272b11ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230749
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jaxlib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-index cc4a7fe8b16f..1e8a81799ae7 100644
---- a/pkgs/development/python-modules/jaxlib/default.nix
-+++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -63,7 +63,7 @@ let
-     # aarch64-darwin is broken because of https://github.com/bazelbuild/rules_cc/pull/136
-     # however even with that fix applied, it doesn't work for everyone:
-     # https://github.com/NixOS/nixpkgs/pull/184395#issuecomment-1207287129
--    broken = stdenv.isAarch64;
-+    broken = stdenv.isAarch64 || stdenv.isDarwin;
-   };
- 
-   cudatoolkit_joined = symlinkJoin {
+Merged into master as 2c72c3e448d02aeeee51342ddbe5450ef414bb38.
