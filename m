@@ -1,12 +1,12 @@
 From: "veselyn" <veselyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] vimPlugins.close-buffers-vim: init at 2020-09-23
-Date: Tue, 09 May 2023 17:49:28 +0000
-Message-ID: <230917.patch.298682d809d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] vimPlugins.dash-vim: init at 2017-09-12
+Date: Tue, 09 May 2023 17:49:29 +0000
+Message-ID: <230917.patch.66f463aa8e89@nixpkgs.nixlore.dev>
 In-Reply-To: <230917@nixpkgs.nixlore.dev>
 References: <230917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230917/commits/298682d809d7b53e78133bfa467274dbaeda8987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230917/commits/66f463aa8e895ec862c1e132e9a234dcd5723f41
 X-GitHub-Login: veselyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,14 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 1583fc557200..0c775369d144 100644
+index 0c775369d144..f9e6493baca9 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -109,6 +109,7 @@ https://github.com/p00f/clangd_extensions.nvim/,HEAD,
- https://github.com/rhysd/clever-f.vim/,,
- https://github.com/bbchung/clighter8/,,
- https://github.com/ekickx/clipboard-image.nvim/,,
-+https://github.com/asheq/close-buffers.vim/,HEAD,
- https://github.com/winston0410/cmd-parser.nvim/,,
- https://github.com/hrsh7th/cmp-buffer/,,
- https://github.com/hrsh7th/cmp-calc/,,
+@@ -202,6 +202,7 @@ https://github.com/FelikZ/ctrlp-py-matcher/,,
+ https://github.com/amiorin/ctrlp-z/,,
+ https://github.com/ctrlpvim/ctrlp.vim/,,
+ https://github.com/dart-lang/dart-vim-plugin/,,
++https://github.com/rizzatti/dash.vim/,HEAD,
+ https://github.com/glepnir/dashboard-nvim/,,
+ https://github.com/kristijanhusak/defx-git/,,
+ https://github.com/kristijanhusak/defx-icons/,,
