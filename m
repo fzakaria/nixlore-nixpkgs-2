@@ -1,25 +1,15 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: fix 6.4-rc1 build
-Date: Tue, 09 May 2023 11:22:43 +0000
-Message-ID: <230744.rc1188513336@nixpkgs.nixlore.dev>
-In-Reply-To: <230744.rc1187854927@nixpkgs.nixlore.dev>
-References: <230744@nixpkgs.nixlore.dev> <230744.rc1187854927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.headscale: fix after breaking change
+Date: Tue, 09 May 2023 11:24:10 +0000
+Message-ID: <230771.r1418471609@nixpkgs.nixlore.dev>
+In-Reply-To: <230771@nixpkgs.nixlore.dev>
+References: <230771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230744#discussion_r1188513336
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230771#pullrequestreview-1418471609
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -314,8 +314,8 @@ let
->        DRM_AMD_DC_DCN2_0 = whenBetween "5.3" "5.6" yes;
->        DRM_AMD_DC_DCN2_1 = whenBetween "5.4" "5.6" yes;
->        DRM_AMD_DC_DCN3_0 = whenBetween "5.9" "5.11" yes;
-> -      DRM_AMD_DC_DCN = whenAtLeast "5.11" yes;
-> -      DRM_AMD_DC_HDCP = whenAtLeast "5.5" yes;
-> +      DRM_AMD_DC_DCN = whenBetween "5.11" "6.3" yes;
-> +      DRM_AMD_DC_HDCP = whenBetween "5.11" "6.3" yes;
-
-corrected
+@ofborg test headscale
