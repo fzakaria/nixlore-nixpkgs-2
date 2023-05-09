@@ -1,50 +1,42 @@
-From: "aither64" <aither64@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Strong-only hashes in libxcrypt collide with default in shadow
-Date: Tue, 09 May 2023 14:29:16 +0000
-Message-ID: <230880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rocfft: split kernel compilation into separate derivations
+Date: Tue, 09 May 2023 14:31:31 +0000
+Message-ID: <230881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230880
-X-GitHub-Login: aither64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230881
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-PR #220557 disabled weaker hashes in libxcrypt, but the default hash in shadow, when
-`ENCRYPT_METHOD` is not set in `/etc/login.defs`, is `DES`, see https://github.com/shadow-maint/shadow/blob/0bce9c9808e6932b63a50caf537eaa528d7ed73c/libmisc/salt.c#L368
+###### Description of changes
 
-So by default `chpasswd` is now not working:
-```console
-[root@nixos:~]# chpasswd
-Unable to generate a salt from setting "...................................................................................................", check your settings in ENCRYPT_METHOD and the corresponding configuration for your selected hash method.
-```
-It can be worked around by specifying the crypt method as an argument, e.g. `chpasswd -c YESCRYPT` works fine.
+I managed to find a way to get around the [output limit exceeded error](https://hydra.nixos.org/build/219107158) on hydra! - by building kernel device libs in separate derivations for each GPU target.
 
-`gpasswd` is affected as well. `passwd` works, because there the hashing is done by PAM.
+(I verified this compiling for one GPU target, but just waiting on a `nixpkgs-review` run to verify the complete build)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run `chpasswd` on unstable without any arguments. `gpasswd some-group` will fail after password prompt.
+ ###### Things done
 
-### Expected behavior
-`chpasswd` and `gpasswd` to work by default.
-
-### Notify maintainers
-
-@mweinelt
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.179, NixOS, 23.05 (Stoat), 23.05pre481752.897876e4c48`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos-23.05pre481752.897876e4c48"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230880
+GitHub: https://github.com/NixOS/nixpkgs/pull/230881
+base-commit: 99d37f54f002290eb32c5a06451d05572af8ee45
