@@ -1,39 +1,40 @@
-From: "s1341" <github@shmarya.net>
+From: "misumisumi" <misumisumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak.scim-keycloak-user-storage-api: unstable-20230103 -> unstable-20230412
-Date: Tue, 09 May 2023 14:52:12 +0000
-Message-ID: <230887.patch.dcef9bacb34b@nixpkgs.nixlore.dev>
-In-Reply-To: <230887@nixpkgs.nixlore.dev>
-References: <230887@nixpkgs.nixlore.dev>
+Subject: Re: singularity cannot use nvidia gpu.
+Date: Tue, 09 May 2023 14:53:41 +0000
+Message-ID: <230851.c1540293165@nixpkgs.nixlore.dev>
+In-Reply-To: <230851@nixpkgs.nixlore.dev>
+References: <230851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230887/commits/dcef9bacb34b75ce7c295cb0ed7cd70eb39d0437
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230851#issuecomment-1540293165
+X-GitHub-Login: misumisumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../keycloak/scim-keycloak-user-storage-spi/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for the reply.
+I followed your advice and tried the override and was able to use the GPU.
+Here is the code
+This is simply adding a process to append the nvidia-docker path to the singularity.conf
+```nix
+  nixpkgs.overlays = [
+    (final: prev: {
+      _singularity = prev.singularity.overrideAttrs (old: rec {
+        postFixup =
+          old.postFixup
+          + ''
+            ${prev.lib.optionalString true ''
+              substituteInPlace "$out/etc/singularity/singularity.conf" \
+                --replace "# nvidia-container-cli path =" "nvidia-container-cli path = ${prev.nvidia-docker}/bin/nvidia-container-cli"
+            ''}
+          '';
+      });
+      singularity = config.programs.singularity.packageOverriden;
+    })
+  ];
+  programs.singularity.enable = true;
+  programs.singularity.package = pkgs._singularity;
+```
 
-diff --git a/pkgs/servers/keycloak/scim-keycloak-user-storage-spi/default.nix b/pkgs/servers/keycloak/scim-keycloak-user-storage-spi/default.nix
-index 0e32c29054c9..8f0ecd740488 100644
---- a/pkgs/servers/keycloak/scim-keycloak-user-storage-spi/default.nix
-+++ b/pkgs/servers/keycloak/scim-keycloak-user-storage-spi/default.nix
-@@ -7,13 +7,13 @@
- 
- javaPackages.mavenfod rec {
-   pname = "scim-keycloak-user-storage-spi";
--  version = "unstable-2023-01-03";
-+  version = "unstable-2023-04-12";
- 
-   src = fetchFromGitHub {
-     owner = "justin-stephenson";
-     repo = "scim-keycloak-user-storage-spi";
--    rev = "1be97049edf096ca0d9a78d988623d5d3f310fb1";
--    hash = "sha256-aGHInyy+VgyfjrXeZ6T6jfI00xaCwrRTehnew+mWYnQ=";
-+    rev = "e2a78d9dddbb21a42a9aaeb5c72b5ed1ef76d2a0";
-+    hash = "sha256-xFEXMZw575hONMG9ZNQ+5xKEVeKvGyzurqbAW48Mrg8=";
-   };
- 
-   mvnHash = "sha256-CK42d+Ta1/XNQWCLaje6sI+C90YvzUcteuasVkUPfCk=";
+I mentioned earlier that when conf was entered in `/usr/local/etc/singularity`, it was not reflected, and the same is true for '/etc/singularity'.
+I referred to [this docs](https://docs.sylabs.io/guides/latest/admin-guide/configfiles.html).
