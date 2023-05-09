@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] k3d: rename kube3d to k3d
-Date: Tue, 09 May 2023 15:43:51 +0000
-Message-ID: <172340.c1540433000@nixpkgs.nixlore.dev>
+Date: Tue, 09 May 2023 16:02:25 +0000
+Message-ID: <172340.r1418982772@nixpkgs.nixlore.dev>
 In-Reply-To: <172340@nixpkgs.nixlore.dev>
 References: <172340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172340#issuecomment-1540433000
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172340#pullrequestreview-1418982772
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2188
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
