@@ -1,138 +1,78 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv/darwin: set NIX_COREFOUNDATION_RPATH via hook
-Date: Tue, 09 May 2023 13:28:15 +0000
-Message-ID: <230870.patch.1875df23a43d@nixpkgs.nixlore.dev>
-In-Reply-To: <230870@nixpkgs.nixlore.dev>
-References: <230870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixosTests.gitea,nixosTests.forgejo,nixosTests.wiki-js: fix test on `i686-linux`
+Date: Tue, 09 May 2023 13:28:41 +0000
+Message-ID: <230871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230870/commits/1875df23a43d80ec4ef72141f2748f767d0013d7
-X-GitHub-Login: eliasnaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230871
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will unset the variable in the cross stdenv where CF is taken out
-of extraBuildInputs. This is useful for cross compilation to linux
-where setting RPATH on glibc will break it in runtime.
+###### Description of changes
 
-The hook needs to be turned off during the bootstrapping to prevent
-unwanted references between the stages.
+Fail pattern:
+1. Unsuspecting `qemu-kvm` notice:
+```
+server # qemu-kvm: at most 2047 MB RAM can be simulated
+```
+2. Hard fail
+```
+Traceback (most recent call last):
+  File "/nix/store/xyn5cv0cdsya888ip6bhjma20z10zr9n-nixos-test-driver-1.1/bin/.nixos-test-driver-wrapped", line 9, in <module>
+    sys.exit(main())
+  File "/nix/store/xyn5cv0cdsya888ip6bhjma20z10zr9n-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/__init__.py", line 112, in main
+    driver.run_tests()
+  File "/nix/store/xyn5cv0cdsya888ip6bhjma20z10zr9n-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/driver.py", line 147, in run_tests
+    self.test_script()
+  File "/nix/store/xyn5cv0cdsya888ip6bhjma20z10zr9n-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/driver.py", line 143, in test_script
+    exec(self.tests, symbols, None)
+  File "<string>", line 2, in <module>
+  File "/nix/store/xyn5cv0cdsya888ip6bhjma20z10zr9n-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/machine.py", line 452, in wait_for_unit
+    retry(check_active, timeout)
+  File "/nix/store/xyn5cv0cdsya888ip6bhjma20z10zr9n-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/machine.py", line 126, in retry
+    if fn(False):
+  File "/nix/store/xyn5cv0cdsya888ip6bhjma20z10zr9n-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/machine.py", line 432, in check_active
+    info = self.get_unit_info(unit, user)
+  File "/nix/store/xyn5cv0cdsya888ip6bhjma20z10zr9n-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/machine.py", line 455, in get_unit_info
+    status, lines = self.systemctl(f'--no-pager show "{unit}"', user)
+  File "/nix/store/xyn5cv0cdsya888ip6bhjma20z10zr9n-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/machine.py", line 484, in systemctl
+    return self.execute(f"systemctl {q}")
+  File "/nix/store/xyn5cv0cdsya888ip6bhjma20z10zr9n-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/machine.py", line 532, in execute
+    self.shell.send(out_command.encode())
+```
+(Took me a while to consider those lines are related)
+
+See
+https://hydra.nixos.org/build/218857277
+https://hydra.nixos.org/build/218857285
+https://hydra.nixos.org/build/218857515/
+
+#230712
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] i686-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../swift-corelibs/corefoundation-setup-hook.sh   |  8 ++++++++
- .../darwin/swift-corelibs/corefoundation.nix      |  9 ++++++---
- pkgs/stdenv/darwin/default.nix                    | 15 ++++++++-------
- 3 files changed, 22 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/os-specific/darwin/swift-corelibs/corefoundation-setup-hook.sh
-
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/corefoundation-setup-hook.sh b/pkgs/os-specific/darwin/swift-corelibs/corefoundation-setup-hook.sh
-new file mode 100644
-index 000000000000..6eba947c0169
---- /dev/null
-+++ b/pkgs/os-specific/darwin/swift-corelibs/corefoundation-setup-hook.sh
-@@ -0,0 +1,8 @@
-+useCoreFoundationFramework () {
-+  # Avoid overriding value set by the impure CF
-+  if [ -z "${NIX_COREFOUNDATION_RPATH+x}" ]; then
-+    export NIX_COREFOUNDATION_RPATH=@out@/Library/Frameworks
-+  fi
-+}
-+
-+addEnvHooks "$hostOffset" useCoreFoundationFramework
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-index 7c48d695e11d..eae617b447bf 100644
---- a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-+++ b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv, fetchFromGitHub, fetchurl, ninja, python3, curl, libxml2, objc4, ICU }:
-+{ lib, stdenv, fetchFromGitHub, fetchurl, ninja, python3, curl, libxml2, objc4, ICU
-+, withRpathHook ? true }:
- 
- let
-   # 10.12 adds a new sysdir.h that our version of CF in the main derivation depends on, but
-@@ -10,7 +11,7 @@ let
-   };
- in
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation ({
-   pname = "swift-corefoundation";
-   version = "unstable-2018-09-14";
- 
-@@ -104,4 +105,6 @@ stdenv.mkDerivation {
-       ln -s Versions/Current/$i $base/$i
-     done
-   '';
--}
-+} // lib.optionalAttrs withRpathHook {
-+  setupHook = ./corefoundation-setup-hook.sh;
-+})
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index ffe99da86922..c236310cfabe 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -54,6 +54,7 @@ let
-     "/usr/lib/system/libunc.dylib" # This dependency is "hidden", so our scanning code doesn't pick it up
-   ];
- 
-+  withoutRpathHook = drv: if useAppleSDKLibs then drv else drv.override { withRpathHook = false; };
- in
- rec {
-   commonPreHook = ''
-@@ -461,7 +462,8 @@ rec {
-         darwin = super.darwin.overrideScope (_: _: {
-           inherit (darwin)
-             binutils dyld Libsystem xnu configd ICU libdispatch libclosure
--            launchd CF objc4 darwin-stubs sigtool postLinkSignHook signingUtils;
-+            launchd objc4 darwin-stubs sigtool postLinkSignHook signingUtils;
-+          CF = withoutRpathHook darwin.CF;
-         });
-       };
-     in
-@@ -471,7 +473,7 @@ rec {
-       '';
- 
-       extraNativeBuildInputs = [ pkgs.xz ];
--      extraBuildInputs = [ pkgs.darwin.CF ];
-+      extraBuildInputs = [ (withoutRpathHook pkgs.darwin.CF) ];
-       libcxx = pkgs."${finalLlvmPackages}".libcxx;
- 
-       allowedRequisites =
-@@ -541,7 +543,7 @@ rec {
-       # and instead goes by $PATH, which happens to contain bootstrapTools. So it goes and
-       # patches our shebangs back to point at bootstrapTools. This makes sure bash comes first.
-       extraNativeBuildInputs = with pkgs; [ xz ];
--      extraBuildInputs = [ pkgs.darwin.CF pkgs.bash ];
-+      extraBuildInputs = [ (withoutRpathHook pkgs.darwin.CF) pkgs.bash ];
-       libcxx = pkgs."${finalLlvmPackages}".libcxx;
- 
-       extraPreHook = ''
-@@ -617,17 +619,17 @@ rec {
- 
-           # See useAppleSDKLibs in darwin-packages.nix
-           CF = if useAppleSDKLibs then super.darwin.CF else
--          superDarwin.CF.override {
-+          withoutRpathHook (superDarwin.CF.override {
-             inherit libxml2;
-             python3 = prevStage.python3;
--          };
-+          });
-         });
-       };
-     in
-     with prevStage; stageFun 4 prevStage {
-       shell = "${pkgs.bash}/bin/bash";
-       extraNativeBuildInputs = with pkgs; [ xz ];
--      extraBuildInputs = [ pkgs.darwin.CF pkgs.bash ];
-+      extraBuildInputs = [ (withoutRpathHook pkgs.darwin.CF) pkgs.bash ];
-       libcxx = pkgs."${finalLlvmPackages}".libcxx;
- 
-       extraPreHook = ''
-@@ -681,7 +683,6 @@ rec {
-       targetPlatform = localSystem;
- 
-       preHook = commonPreHook + ''
--        export NIX_COREFOUNDATION_RPATH=${pkgs.darwin.CF}/Library/Frameworks
-         export PATH_LOCALE=${pkgs.darwin.locale}/share/locale
-       '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/230871
+base-commit: d7bbeedaac9f07965cb47d0e5ec3301fd2a91aaa
