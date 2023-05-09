@@ -1,40 +1,64 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-bundle-licenses: init at 1.2.1
-Date: Tue, 09 May 2023 19:29:46 +0000
-Message-ID: <230937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-bundle-licenses: init at 1.2.1
+Date: Tue, 09 May 2023 19:29:47 +0000
+Message-ID: <230937.patch.d8cfae18c8b2@nixpkgs.nixlore.dev>
+In-Reply-To: <230937@nixpkgs.nixlore.dev>
+References: <230937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230937/commits/d8cfae18c8b24d89e81bf109c68c23333147531a
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/sstadick/cargo-bundle-licenses
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/230937
-base-commit: 7cc0865a543f4cd1473085002dc717618f8a9b96
+ .../rust/cargo-bundle-licenses/default.nix    | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/cargo-bundle-licenses/default.nix
+
+diff --git a/pkgs/development/tools/rust/cargo-bundle-licenses/default.nix b/pkgs/development/tools/rust/cargo-bundle-licenses/default.nix
+new file mode 100644
+index 000000000000..df8ff3c0e2c3
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-bundle-licenses/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-bundle-licenses";
++  version = "1.2.1";
++
++  src = fetchFromGitHub {
++    owner = "sstadick";
++    repo = "cargo-bundle-licenses";
++    rev = "v${version}";
++    hash = "sha256-tjxdZ28frY/GRFvhg28DkVajqFC+02962Sgai8NhxK0=";
++  };
++
++  cargoHash = "sha256-uVLoRLGnTe/8ipehGbc5mfWuMsFt3KP9KatXEJFUUEI=";
++
++  meta = with lib; {
++    description = "Generate a THIRDPARTY file with all licenses in a cargo project";
++    homepage = "https://github.com/sstadick/cargo-bundle-licenses";
++    changelog = "https://github.com/sstadick/cargo-bundle-licenses/blob/${src.rev}/CHANGELOG.md";
++    license = with licenses; [ mit asl20 ];
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 714635a1da6e..7bc738ea08e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16222,6 +16222,7 @@ with pkgs;
+   cargo-bloat = callPackage ../development/tools/rust/cargo-bloat { };
+   cargo-bolero = callPackage ../development/tools/rust/cargo-bolero { };
+   cargo-bundle = callPackage ../development/tools/rust/cargo-bundle { };
++  cargo-bundle-licenses = callPackage ../development/tools/rust/cargo-bundle-licenses { };
+   cargo-cache = callPackage ../development/tools/rust/cargo-cache {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
