@@ -1,33 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 6.16.0 -> 6.17.0
-Date: Tue, 09 May 2023 19:19:11 +0000
-Message-ID: <230935.patch.6435835056cc@nixpkgs.nixlore.dev>
-In-Reply-To: <230935@nixpkgs.nixlore.dev>
-References: <230935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gowitness: 2.4.2 -> 2.5.0
+Date: Tue, 09 May 2023 19:19:27 +0000
+Message-ID: <230837.merged.1683659967@nixpkgs.nixlore.dev>
+In-Reply-To: <230837@nixpkgs.nixlore.dev>
+References: <230837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230935/commits/6435835056cce6cb16f76d280b99b6b9509c8453
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230837
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 8d2a74f641cc..fa78893008be 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -1,8 +1,8 @@
- { callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
-   signal-desktop = {
-     dir = "Signal";
--    version = "6.16.0";
--    hash = "sha256-q7z7TS16RORPbEMJBEmF3m2q4IdD3dM1xqv1DfgM9Zs=";
-+    version = "6.17.0";
-+    hash = "sha256-CSyFkO06yeExZAQBKQNGIwc3KEFcpibm5UM3ij2k+G8=";
-   };
-   signal-desktop-beta = {
-     dir = "Signal Beta";
+Merged into master as 86bafe1e7f6203f9fbfdf4386237d5355a1364cb.
