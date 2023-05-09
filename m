@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyswitchbee: 1.7.26 -> 1.8.0
-Date: Tue, 09 May 2023 09:08:47 +0000
-Message-ID: <230815.merged.1683623327@nixpkgs.nixlore.dev>
-In-Reply-To: <230815@nixpkgs.nixlore.dev>
-References: <230815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.test-sandbox-compose: fix typo
+Date: Tue, 09 May 2023 09:10:36 +0000
+Message-ID: <230726.c1539749517@nixpkgs.nixlore.dev>
+In-Reply-To: <230726@nixpkgs.nixlore.dev>
+References: <230726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230815
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230726#issuecomment-1539749517
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8ce641a97c8a2235d6174f030b28185ba95d2e0.
+> will all be reverted
+
+Done in 79cb171fd5fa5e23975f39ba1830334d5380c9d0.
