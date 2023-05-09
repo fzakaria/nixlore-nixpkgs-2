@@ -1,20 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copier: fix build on darwin
-Date: Tue, 09 May 2023 20:33:18 +0000
-Message-ID: <230855.c1540853164@nixpkgs.nixlore.dev>
-In-Reply-To: <230855@nixpkgs.nixlore.dev>
-References: <230855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: default createLocally to false
+Date: Tue, 09 May 2023 20:33:36 +0000
+Message-ID: <230888.rc1189105326@nixpkgs.nixlore.dev>
+In-Reply-To: <230888.rc1189017297@nixpkgs.nixlore.dev>
+References: <230888@nixpkgs.nixlore.dev> <230888.rc1189017297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230855#issuecomment-1540853164
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230888#discussion_r1189105326
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230855` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -741,9 +741,8 @@ in {
+>      { assertions = [
+>        { assertion = cfg.database.createLocally -> cfg.config.dbpassFile == null;
+>          message = ''
+> -          Using `services.nextcloud.database.createLocally` (that now defaults
+> -          to true) with database password authentication is no longer
+> -          supported.
+> +          Using `services.nextcloud.database.createLocally` with database
+> +          password authentication is no longer supported.
 
-  2 packages built:
-
-- copier
-- copier.dist
+Nvm, my bad!
