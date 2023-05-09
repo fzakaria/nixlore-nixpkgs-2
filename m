@@ -1,19 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtklock: 2.0.1 -> 2.1.0
-Date: Tue, 09 May 2023 19:23:08 +0000
-Message-ID: <230672.r1419317808@nixpkgs.nixlore.dev>
-In-Reply-To: <230672@nixpkgs.nixlore.dev>
-References: <230672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pict-rs: 0.3.0-alpha.37 -> 0.3.3
+Date: Tue, 09 May 2023 19:24:54 +0000
+Message-ID: <230778.merged.1683660294@nixpkgs.nixlore.dev>
+In-Reply-To: <230778@nixpkgs.nixlore.dev>
+References: <230778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230672#pullrequestreview-1419317808
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230778
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-There were minor changes in the `Makefile`, but they don't seem too interesting.
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Merged into master as cb2941db79fd0a7f0b97fb831164361efe752b86.
