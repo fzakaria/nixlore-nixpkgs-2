@@ -1,62 +1,24 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkNugetSource: remove mono from build closure
-Date: Tue, 09 May 2023 21:22:27 +0000
-Message-ID: <229851.c1540910052@nixpkgs.nixlore.dev>
-In-Reply-To: <229851@nixpkgs.nixlore.dev>
-References: <229851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] chia: 1.7.0 -> 1.8.1
+Date: Tue, 09 May 2023 21:28:23 +0000
+Message-ID: <229854.rc1189151397@nixpkgs.nixlore.dev>
+In-Reply-To: <229854.rc1189059795@nixpkgs.nixlore.dev>
+References: <229854@nixpkgs.nixlore.dev> <229854.rc1189059795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229851#issuecomment-1540910052
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229854#discussion_r1189151397
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
+> @@ -34,7 +34,9 @@ let chia = python3Packages.buildPythonApplication rec {
+>      aiofiles
+>      aiohttp
+>      aiosqlite
+> +    anyio
+>      bitstring
+> +    boto3
 
-  1 package blacklisted:
-
-- tests.writers
-
-  2 packages failed to build:
-
-- jackett
-- msbuild
-
-  31 packages built:
-
-- ArchiSteamFarm
-- BeatSaberModManager
-- alttpr-opentracker
-- audiobookshelf
-- boogie (dotnetPackages.Boogie)
-- btcpayserver
-- btcpayserver-altcoins
-- denaro
-- depotdownloader
-- discordchatexporter-cli
-- eventstore
-- formula
-- galaxy-buds-client
-- github-runner
-- inklecate
-- jellyfin
-- marksman
-- nbxplorer
-- netcoredbg
-- omnisharp-roslyn
-- opentabletdriver
-- osu-lazer
-- pinta
-- ps3-disc-dumper
-- roslyn
-- ryujinx
-- scarab
-- space-station-14-launcher
-- tone
-- wasabibackend
-- xivlauncher
-
----
-
-The build failures on master seem to have been resolved, jackett and msbuild failures still seem unrelated
+Good question, it appears like AWS can be used [inside Chia DataLayer,](https://github.com/Chia-Network/chia-blockchain/blob/b90d91d46b2029eea4b672b77ab7e9c413d8062d/chia/data_layer/s3_plugin_service.py) which is a method where you store the root of a Merkle tree on-chain for integrity and share the data through more traditional means.
