@@ -1,16 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nixos/kexec-boot: various improvements
-Date: Mon, 08 May 2023 06:11:27 +0000
-Message-ID: <203415.c1537808443@nixpkgs.nixlore.dev>
-In-Reply-To: <203415@nixpkgs.nixlore.dev>
-References: <203415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boinc: Make xss optional
+Date: Tue, 09 May 2023 16:59:05 +0000
+Message-ID: <203272.c1540539483@nixpkgs.nixlore.dev>
+In-Reply-To: <203272@nixpkgs.nixlore.dev>
+References: <203272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203415#issuecomment-1537808443
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203272#issuecomment-1540539483
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the near future we are considering switching to nix-dabei btw: https://github.com/dep-sys/nix-dabei
-Which than gives us even smaller images. We also recently massively reduce the image size from 800 MB to 326 MB.
+(sorry for forgetting about this for a while)
+
+> I wonder if we should create a new package like boinc-no-idle-detection and then make that the default for the NixOS module.
+
+Yeah, possibly. Do you want me to try to put that together as part of this PR, or can we go ahead with this one as-is? (I was trying to get away with a small PR because it saves me having to form a more detailed understanding of the broader nixpkgs infra, especially the tests :) )
