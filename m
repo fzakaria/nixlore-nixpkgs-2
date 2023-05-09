@@ -1,17 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcledit: init at 0.2.7
-Date: Tue, 09 May 2023 19:14:05 +0000
-Message-ID: <230902.r1419305890@nixpkgs.nixlore.dev>
-In-Reply-To: <230902@nixpkgs.nixlore.dev>
-References: <230902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] health: init at 0.94.0
+Date: Tue, 09 May 2023 19:15:02 +0000
+Message-ID: <230896.rc1189036295@nixpkgs.nixlore.dev>
+In-Reply-To: <230896.rc1189025438@nixpkgs.nixlore.dev>
+References: <230896@nixpkgs.nixlore.dev> <230896.rc1189025438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230902#pullrequestreview-1419305890
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230896#discussion_r1189036295
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/health/default.nix b/pkgs/applications/misc/health/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    patches = [ ./update_gtk4_cargo_deps.patch ];
+> +    name = "${pname}-${version}";
+> +    hash = "sha256-j0I0vKoGaf2pce2C/xkz+nJYCfLvHB5F6Q9XpJtABMI=";
+> +  };
+> +
+> +  patches = [
+> +    ./max_size_tightending_thresh.patch
+> +    ./password_entry_max_value.patch
 
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Or just fetchpatch from AUR...
