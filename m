@@ -1,68 +1,29 @@
-From: "figsoda" <figsoda@pm.me>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-dist: 0.0.6 -> 0.0.7
-Date: Tue, 09 May 2023 17:00:01 +0000
-Message-ID: <230909.patch.fd7b832320d5@nixpkgs.nixlore.dev>
-In-Reply-To: <230909@nixpkgs.nixlore.dev>
-References: <230909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.prisma: 4.13.0 -> 4.14.0
+Date: Tue, 09 May 2023 17:05:45 +0000
+Message-ID: <230907.c1540550579@nixpkgs.nixlore.dev>
+In-Reply-To: <230907@nixpkgs.nixlore.dev>
+References: <230907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230909/commits/fd7b832320d5daa6d0d6c6b3329ecb32a6223303
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230907#issuecomment-1540550579
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/axodotdev/cargo-dist/compare/v0.0.6...v0.0.7
+Build fails with
 
-Changelog: https://github.com/axodotdev/cargo-dist/blob/v0.0.7/CHANGELOG.md
----
- pkgs/development/tools/rust/cargo-dist/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-dist/default.nix b/pkgs/development/tools/rust/cargo-dist/default.nix
-index 362907a4941c..50e9f240ba1d 100644
---- a/pkgs/development/tools/rust/cargo-dist/default.nix
-+++ b/pkgs/development/tools/rust/cargo-dist/default.nix
-@@ -3,22 +3,24 @@
- , fetchFromGitHub
- , pkg-config
- , bzip2
-+, xz
-+, zstd
- , stdenv
- , rustup
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-dist";
--  version = "0.0.6";
-+  version = "0.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "axodotdev";
-     repo = "cargo-dist";
-     rev = "v${version}";
--    hash = "sha256-fpOBSMVBkuFJcog5g5qFO/0GI78GkkwWQC7zocrVJ2w=";
-+    hash = "sha256-uXC+iaOcEIyGMVNtAduhT68GuE29aL/3S6uEMllAWNA=";
-   };
- 
--  cargoHash = "sha256-BqbF21OotztNZsol6wlTDzfz0ViybPF5KK/v+F9N5Us=";
-+  cargoHash = "sha256-/TLi+ESOZhJ4Xg3hdUEWhM0K4asI9+L1M1+hWuDOj9Q=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -26,8 +28,14 @@ rustPlatform.buildRustPackage rec {
- 
-   buildInputs = [
-     bzip2
-+    xz
-+    zstd
-   ];
- 
-+  env = {
-+    ZSTD_SYS_USE_PKG_CONFIG = true;
-+  };
-+
-   nativeCheckInputs = lib.optionals stdenv.isDarwin [
-     rustup
-   ];
+```
+$ nix-build -A prisma-engines
+these 2 derivations will be built:
+  /nix/store/bgwr6zg25zkw07snv6y7kcqz2h62y6hq-cargo-vendor-dir.drv
+  /nix/store/61ll5l2rmfdza4y3j8lkv7j57qp56zr0-prisma-engines-4.14.0.drv
+building '/nix/store/bgwr6zg25zkw07snv6y7kcqz2h62y6hq-cargo-vendor-dir.drv'...
+ln: failed to create symbolic link '/nix/store/znx0290kmg426yh2dds0nb3x7c092caq-cargo-vendor-dir/tokio-postgres-0.7.7/hn1bacbpgc4a7sk5jcb46aaifa76f335-tokio-postgres-0.7.7': Permission denied
+error: builder for '/nix/store/bgwr6zg25zkw07snv6y7kcqz2h62y6hq-cargo-vendor-dir.drv' failed with exit code 1;
+       last 1 log lines:
+       > ln: failed to create symbolic link '/nix/store/znx0290kmg426yh2dds0nb3x7c092caq-cargo-vendor-dir/tokio-postgres-0.7.7/hn1bacbpgc4a7sk5jcb46aaifa76f335-tokio-postgres-0.7.7': Permission denied
+       For full logs, run 'nix log /nix/store/bgwr6zg25zkw07snv6y7kcqz2h62y6hq-cargo-vendor-dir.drv'.
+error: 1 dependencies of derivation '/nix/store/61ll5l2rmfdza4y3j8lkv7j57qp56zr0-prisma-engines-4.14.0.drv' failed to build
+```
