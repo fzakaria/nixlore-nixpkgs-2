@@ -1,13 +1,13 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fermyon-spin: init at 1.2.1
-Date: Tue, 09 May 2023 16:18:28 +0000
-Message-ID: <230900.rc1188843818@nixpkgs.nixlore.dev>
-In-Reply-To: <230900@nixpkgs.nixlore.dev>
-References: <230900@nixpkgs.nixlore.dev>
+Date: Tue, 09 May 2023 16:21:06 +0000
+Message-ID: <230900.rc1188846929@nixpkgs.nixlore.dev>
+In-Reply-To: <230900.rc1188843818@nixpkgs.nixlore.dev>
+References: <230900@nixpkgs.nixlore.dev> <230900.rc1188843818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230900#discussion_r1188843818
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230900#discussion_r1188846929
+X-GitHub-Login: MGlolenstine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation rec {
 
-Since https://github.com/fermyon/spin/commit/445906dde996e3d6e91439d80a22645b78c51c20 we should be able to build from source in nix rather than relying on binary releases - IIRC I had a WIP branch somewhere but hadn't quite figured out how to make vergen happy
+I also had a source version initially, but there's an issue with the duplicated `git` dependencies within the `Cargo.lock`.
+It cannot build it, as those are specified as keys inside of a set.
