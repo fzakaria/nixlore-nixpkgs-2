@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.bpycv: refactor + passthru.tests
-Date: Tue, 09 May 2023 21:23:51 +0000
-Message-ID: <230961.patch.cab24d5f290d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ciscoPacketTracer8: 8.2.0 -> 8.2.1, refactor
+Date: Tue, 09 May 2023 21:23:52 +0000
+Message-ID: <230961.patch.f09d5fd0550f@nixpkgs.nixlore.dev>
 In-Reply-To: <230961@nixpkgs.nixlore.dev>
 References: <230961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230961/commits/cab24d5f290d7a977786c04698c9a42dda930dc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230961/commits/f09d5fd0550ff325c2af0021149370197611dab2
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,128 +14,208 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../python-modules/bpycv/bpycv-test.py        | 12 ++--
- .../python-modules/bpycv/default.nix          | 60 +++++++++++--------
- 2 files changed, 43 insertions(+), 29 deletions(-)
+ .../networking/cisco-packet-tracer/8.nix      | 164 +++++++++---------
+ 1 file changed, 78 insertions(+), 86 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bpycv/bpycv-test.py b/pkgs/development/python-modules/bpycv/bpycv-test.py
-index 94e1bb122c77..1bf2b9f5a8d3 100644
---- a/pkgs/development/python-modules/bpycv/bpycv-test.py
-+++ b/pkgs/development/python-modules/bpycv/bpycv-test.py
-@@ -5,8 +5,11 @@ import bpycv
- import os
- import glob
- import random
-+from pathlib import Path
- 
- example_data_dir = os.environ['BPY_EXAMPLE_DATA']
-+out_dir = Path(os.environ['out'])
-+out_dir.mkdir(parents=True, exist_ok=True)
- 
- models = sorted(glob.glob(os.path.join(example_data_dir, "model", "*", "*.obj")))
- cat_id_to_model_path = dict(enumerate(sorted(models), 1))
-@@ -19,6 +22,7 @@ bpy.context.scene.render.engine = "CYCLES"
- bpy.context.scene.cycles.samples = 32
- bpy.context.scene.render.resolution_y = 1024
- bpy.context.scene.render.resolution_x = 1024
-+bpy.context.view_layer.cycles.denoising_store_passes = False
- 
- # A transparency stage for holding rigid body
- stage = bpycv.add_stage(transparency=True)
-@@ -69,8 +73,8 @@ for i in range(20):
- # render image, instance annoatation and depth in one line code
- result = bpycv.render_data()
- 
--dataset_dir = "./dataset"
--result.save(dataset_dir=dataset_dir, fname="0", save_blend=True)
--print(f'Save to "{dataset_dir}"')
--print(f'Open "{dataset_dir}/vis/" to see visualize result.')
-+
-+result.save(dataset_dir=str(out_dir.resolve()), fname="0", save_blend=True)
-+print(f'Save to "{out_dir}"')
-+print(f'Open "{out_dir}/vis/" to see visualize result.')
- 
-diff --git a/pkgs/development/python-modules/bpycv/default.nix b/pkgs/development/python-modules/bpycv/default.nix
-index 03aef9fd6dfe..09c3b4f8283d 100644
---- a/pkgs/development/python-modules/bpycv/default.nix
-+++ b/pkgs/development/python-modules/bpycv/default.nix
-@@ -1,16 +1,21 @@
--{ lib
-+{ stdenv
-+, lib
-+, beautifulsoup4
-+, blender
-+, blender-with-packages
-+, boxx
-+, bpycv
- , buildPythonPackage
--, fetchPypi
- , fetchFromGitHub
-+, fetchPypi
- , fetchurl
--, writeText
--, blender
- , minexr
--, beautifulsoup4
--, zcs
--, requests
- , opencv3
--, boxx
-+, python3Packages
-+, requests
-+, runCommand
-+, writeText
-+, zcs
+diff --git a/pkgs/applications/networking/cisco-packet-tracer/8.nix b/pkgs/applications/networking/cisco-packet-tracer/8.nix
+index 207e563667e1..8fc12782f133 100644
+--- a/pkgs/applications/networking/cisco-packet-tracer/8.nix
++++ b/pkgs/applications/networking/cisco-packet-tracer/8.nix
+@@ -1,8 +1,9 @@
+-{ stdenv
++{ stdenvNoCC
+ , lib
+ , alsa-lib
+ , autoPatchelfHook
+ , buildFHSEnv
++, ciscoPacketTracer8
+ , copyDesktopItems
+ , dbus
+ , dpkg
+@@ -21,106 +22,96 @@
+ , makeWrapper
+ , nspr
+ , nss
++, qt5
+ , requireFile
+ , xorg
  }:
  
- buildPythonPackage rec {
-@@ -37,27 +42,32 @@ buildPythonPackage rec {
+ let
+-  version = "8.2.0";
+-
+-  ptFiles = stdenv.mkDerivation {
+-    name = "PacketTracer8Drv";
+-    inherit version;
+-
+-    dontUnpack = true;
+-    src = requireFile {
+-      name = "CiscoPacketTracer_${builtins.replaceStrings ["."] [""] version}_Ubuntu_64bit.deb";
+-      sha256 = "1b19885d59f6130ee55414fb02e211a1773460689db38bfd1ac7f0d45117ed16";
+-      url = "https://www.netacad.com";
+-    };
+-
+-    nativeBuildInputs = [
+-      alsa-lib
+-      autoPatchelfHook
+-      dbus
+-      dpkg
+-      expat
+-      fontconfig
+-      glib
+-      libdrm
+-      libglvnd
+-      libpulseaudio
+-      libudev0-shim
+-      libxkbcommon
+-      libxml2
+-      libxslt
+-      makeWrapper
+-      nspr
+-      nss
+-    ] ++ (with xorg; [
+-      libICE
+-      libSM
+-      libX11
+-      libxcb
+-      libXcomposite
+-      libXcursor
+-      libXdamage
+-      libXext
+-      libXfixes
+-      libXi
+-      libXrandr
+-      libXrender
+-      libXScrnSaver
+-      libXtst
+-      xcbutilimage
+-      xcbutilkeysyms
+-      xcbutilrenderutil
+-      xcbutilwm
+-    ]);
+-
+-    installPhase = ''
+-      dpkg-deb -x $src $out
+-      chmod 755 "$out"
+-      makeWrapper "$out/opt/pt/bin/PacketTracer" "$out/bin/packettracer" \
+-        --prefix LD_LIBRARY_PATH : "$out/opt/pt/bin"
+-
+-      # Keep source archive cached, to avoid re-downloading
+-      ln -s $src $out/usr/share/
+-    '';
++  hashes = {
++    "8.2.0" = "1b19885d59f6130ee55414fb02e211a1773460689db38bfd1ac7f0d45117ed16";
++    "8.2.1" = "1fh79r4fnh9gjxjh39gcp4j7npgs5hh3qhrhx74x8x546an3i0s2";
+   };
++in
+ 
+-  desktopItem = makeDesktopItem {
+-    name = "cisco-pt8.desktop";
+-    desktopName = "Cisco Packet Tracer 8";
+-    icon = "${ptFiles}/opt/pt/art/app.png";
+-    exec = "packettracer8 %f";
+-    mimeTypes = [ "application/x-pkt" "application/x-pka" "application/x-pkz" ];
+-  };
++stdenvNoCC.mkDerivation rec {
++  pname = "ciscoPacketTracer8";
+ 
+-  fhs = buildFHSEnv {
+-    name = "packettracer8";
+-    runScript = "${ptFiles}/bin/packettracer";
+-    targetPkgs = pkgs: [ libudev0-shim ];
++  version = "8.2.1";
++
++  dontUnpack = true;
+ 
+-    extraInstallCommands = ''
+-      mkdir -p "$out/share/applications"
+-      cp "${desktopItem}"/share/applications/* "$out/share/applications/"
+-    '';
++  src = requireFile {
++    name = "CiscoPacketTracer_${builtins.replaceStrings ["."] [""] version}_Ubuntu_64bit.deb";
++    sha256 = hashes.${version};
++    url = "https://www.netacad.com";
+   };
+-in
+-stdenv.mkDerivation {
+-  pname = "ciscoPacketTracer8";
+-  inherit version;
+ 
+-  dontUnpack = true;
++  nativeBuildInputs = [
++    autoPatchelfHook
++    copyDesktopItems
++    dpkg
++    makeWrapper
++    qt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    alsa-lib
++    dbus
++    expat
++    fontconfig
++    glib
++    qt5.qtbase
++    qt5.qtmultimedia
++    qt5.qtnetworkauth
++    qt5.qtscript
++    qt5.qtspeech
++    qt5.qtwebengine
++    qt5.qtwebsockets
++  ];
+ 
+   installPhase = ''
+-    mkdir $out
+-    ${lndir}/bin/lndir -silent ${fhs} $out
++    runHook preInstall
++
++    dpkg-deb -x $src $out
++    chmod 755 "$out"
++    makeWrapper "$out/opt/pt/bin/PacketTracer" "$out/bin/packettracer8" \
++      "''${qtWrapperArgs[@]}" \
++      --prefix LD_LIBRARY_PATH : "$out/opt/pt/bin"
++
++    install -D $out/opt/pt/art/app.png $out/share/icons/hicolor/128x128/apps/ciscoPacketTracer8.png
++
++    rm $out/opt/pt/bin/libQt5* -f
++
++    # Keep source archive cached, to avoid re-downloading
++    ln -s $src $out/usr/share/
++
++    runHook postInstall
    '';
  
-   # pythonImportsCheck = [ "bpycv" ]; # this import depends on bpy that is only available inside blender
--  nativeCheckInputs = [ blender ];
--  checkPhase = let
--    bpycv_example_data = fetchFromGitHub {
--      owner = "DIYer22";
--      repo = "bpycv_example_data";
--      hash = "sha256-dGb6KvbXTGTu5f4AqhA+i4AwTqBoR5SdXk0vsMEcD3Q=";
--      rev = "6ce0e65c107d572011394da16ffdf851e988dbb4";
--    };
--  in ''
--    TEMPDIR=$(mktemp -d)
--    pushd $TEMPDIR
--      cp -r ${bpycv_example_data} example_data
--      chmod +w -R example_data
--      BPY_EXAMPLE_DATA=${bpycv_example_data} blender -b -P ${./bpycv-test.py}
--    popd
--  '';
-+  doCheck = false;
+-  desktopItems = [ desktopItem ];
+-  nativeBuildInputs = [ copyDesktopItems ];
++  desktopItems = [
++    (makeDesktopItem {
++      name = "cisco-pt8.desktop";
++      desktopName = "Cisco Packet Tracer 8";
++      icon = "ciscoPacketTracer8";
++      exec = "packettracer8 %f";
++      mimeTypes = [ "application/x-pkt" "application/x-pka" "application/x-pkz" ];
++    })
++  ];
 +
-+  passthru.tests = {
-+    render = runCommand "bpycv-render-test" {
-+      BPY_EXAMPLE_DATA = fetchFromGitHub {
-+        owner = "DIYer22";
-+        repo = "bpycv_example_data";
-+        hash = "sha256-dGb6KvbXTGTu5f4AqhA+i4AwTqBoR5SdXk0vsMEcD3Q=";
-+        rev = "6ce0e65c107d572011394da16ffdf851e988dbb4";
++  dontWrapQtApps = true;
++
++  passthru = {
++    withVersion = version: ciscoPacketTracer8.overrideAttrs (old: {
++      inherit version;
++      src = requireFile {
++        name = "CiscoPacketTracer_${builtins.replaceStrings ["."] [""] version}_Ubuntu_64bit.deb";
++        sha256 = hashes.${version};
++        url = "https://www.netacad.com";
 +      };
-+      nativeBuildInputs = [
-+        ((blender-with-packages.override {inherit blender python3Packages;}) {
-+          packages = [ bpycv ];
-+        })
-+      ];
-+    } ''
-+      blender-wrapped -b -P ${./bpycv-test.py}
-+    '';
++    });
++    inherit hashes;
 +  };
  
    meta = with lib; {
-     description = "Computer vision utils for Blender";
-     homepage = "https://github.com/DIYer22/bpycv";
-     license = licenses.mit;
--    maintainers = with maintainers; [ lucasew ];
-+    maintainers = [ maintainers.lucasew ];
-+    broken = stdenv.isAarch64;
-+    inherit (blender.meta) platforms;
+     description = "Network simulation tool from Cisco";
+@@ -131,3 +122,4 @@ stdenv.mkDerivation {
+     platforms = [ "x86_64-linux" ];
    };
  }
++
