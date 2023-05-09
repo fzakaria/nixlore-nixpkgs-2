@@ -1,44 +1,23 @@
-From: "IndeedNotJames" <git@indeednotjames.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.wiki-js: fix test on `i686-linux`
-Date: Tue, 09 May 2023 13:28:43 +0000
-Message-ID: <230871.patch.260ddac14644@nixpkgs.nixlore.dev>
-In-Reply-To: <230871@nixpkgs.nixlore.dev>
-References: <230871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: Make ruleset.conf be rulesetFile to fix preCheckRuleset
+Date: Tue, 09 May 2023 13:31:01 +0000
+Message-ID: <230745.rc1188604811@nixpkgs.nixlore.dev>
+In-Reply-To: <230745.rc1188099788@nixpkgs.nixlore.dev>
+References: <230745@nixpkgs.nixlore.dev> <230745.rc1188099788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230871/commits/260ddac1464432abac6f6784d299012d6f9c046b
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230745#discussion_r1188604811
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fail pattern:
-1. Unsuspecting `qemu-kvm` notice:
-```
-server # qemu-kvm: at most 2047 MB RAM can be simulated
-```
+> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+> @@ -142,7 +142,7 @@ in
+>              '' else cfg.ruleset}
+>            '';
+>            checkPhase = lib.optionalString cfg.checkRuleset ''
+> -            cp $out ruleset.conf
+> +            cp ${cfg.rulesetFile or "$out"} ruleset.conf
 
-2. Hard fail
-```
-    self.shell.send(out_command.encode())
-BrokenPipeError: [Errno 32] Broken pipe
-```
-
-(Took me a while to consider those lines are related)
----
- nixos/tests/wiki-js.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/tests/wiki-js.nix b/nixos/tests/wiki-js.nix
-index c3541be5d8b5..fd054a9c5909 100644
---- a/nixos/tests/wiki-js.nix
-+++ b/nixos/tests/wiki-js.nix
-@@ -5,7 +5,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
-   };
- 
-   nodes.machine = { pkgs, ... }: {
--    virtualisation.memorySize = 2048;
-+    virtualisation.memorySize = 2047;
-     services.wiki-js = {
-       enable = true;
-       settings.db.host = "/run/postgresql";
+~~Indeed yes it’s a `path` so is always copied to the store.~~ I’m running with this patch right now with `rulesetFile` to fix some `skuid` check failures in the sandbox.
