@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyswitchbee: 1.7.26 -> 1.8.0
-Date: Tue, 09 May 2023 05:47:54 +0000
-Message-ID: <230815.patch.a84c197bda11@nixpkgs.nixlore.dev>
-In-Reply-To: <230815@nixpkgs.nixlore.dev>
-References: <230815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ticker: 4.5.6 -> 4.5.10
+Date: Tue, 09 May 2023 05:54:27 +0000
+Message-ID: <230807.r1417920372@nixpkgs.nixlore.dev>
+In-Reply-To: <230807@nixpkgs.nixlore.dev>
+References: <230807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230815/commits/a84c197bda11f477eba5ad81125b0fb8fec8b40e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230807#pullrequestreview-1417920372
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyswitchbee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyswitchbee/default.nix b/pkgs/development/python-modules/pyswitchbee/default.nix
-index fb2a12992f77..9fb94a5a0597 100644
---- a/pkgs/development/python-modules/pyswitchbee/default.nix
-+++ b/pkgs/development/python-modules/pyswitchbee/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyswitchbee";
--  version = "1.7.26";
-+  version = "1.8.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "jafar-atili";
-     repo = "pySwitchbee";
-     rev = "refs/tags/${version}";
--    hash = "sha256-g8g0QSih2AM/xPHdjuYGj6eB+kKqldjNHZ2Co60mUnk=";
-+    hash = "sha256-bMxWrapFX689yvC6+9NUunEtTe79+QNauFa1ZjG9ON4=";
-   };
- 
-   nativeBuildInputs = [
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
