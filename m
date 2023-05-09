@@ -1,32 +1,23 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xivauncher
-Date: Tue, 09 May 2023 18:59:41 +0000
-Message-ID: <229476.c1540732934@nixpkgs.nixlore.dev>
-In-Reply-To: <229476@nixpkgs.nixlore.dev>
-References: <229476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond: adjust fontconfig on macOS
+Date: Tue, 09 May 2023 20:26:23 +0000
+Message-ID: <229456.rc1189099093@nixpkgs.nixlore.dev>
+In-Reply-To: <229456.rc1186428425@nixpkgs.nixlore.dev>
+References: <229456@nixpkgs.nixlore.dev> <229456.rc1186428425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229476#issuecomment-1540732934
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229456#discussion_r1189099093
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that commit ([7e6631f782a16dcf528679478a9a6a8f71215d6f](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h=linux-6.1.y&id=7e6631f782a16dcf528679478a9a6a8f71215d6f)) reverts cleanly on 6.3.0 and appears to make xivlauncher build, using something like:
+> diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
+> @@ -62,4 +63,8 @@ stdenv.mkDerivation rec {
+>      maintainers = with maintainers; [ marcweber yurrriq ];
+>      platforms = platforms.all;
+>    };
+> +
+> +  FONTCONFIG_FILE = lib.optional stdenv.isDarwin (makeFontsConf {
 
-```nix
-{
-  boot.kernelPatches = [
-    {
-      name = "mmap-regression.patch";
-      patch = pkgs.fetchpatch {
-        url = "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/patch/?id=7e6631f782a16dcf528679478a9a6a8f71215d6f";
-        sha256 = "sha256-pwtXBd5D8DnHiw64fwamVB06TD0PDnCi+3NH4dgk0N0=";
-        revert = true;
-      };
-    }
-  ];
-}
-```
-
-I don't know whether doing so has bad side-effects, though.
+I can't seem to find any reference to that, but I'm known to miss the obvious sometimes. Could you share a link?
