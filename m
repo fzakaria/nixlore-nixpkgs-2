@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inlyne: 0.2.1 -> 0.3.1
-Date: Tue, 09 May 2023 19:40:17 +0000
-Message-ID: <230685.c1540790821@nixpkgs.nixlore.dev>
-In-Reply-To: <230685@nixpkgs.nixlore.dev>
-References: <230685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord 0.0.26 -> 0.0.27
+Date: Tue, 09 May 2023 19:40:23 +0000
+Message-ID: <230924.c1540790936@nixpkgs.nixlore.dev>
+In-Reply-To: <230924@nixpkgs.nixlore.dev>
+References: <230924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230685#issuecomment-1540790821
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230924#issuecomment-1540790936
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230685` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> And discord is one of those programs that is 100% non-functional without updates. That's why I made this PR.
 
-  1 package built:
-
-- inlyne
+Nixpkgs ships with a script that should work around that though: https://github.com/NixOS/nixpkgs/blob/11a10a9c49cecb543a9dfe57f2dd2c9b75d93ad6/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
