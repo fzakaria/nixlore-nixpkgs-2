@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `weechat-otr` fails on nixpkgs-unstable (Python 3.10)
-Date: Tue, 09 May 2023 18:21:36 +0000
-Message-ID: <229690.c1540661828@nixpkgs.nixlore.dev>
-In-Reply-To: <229690@nixpkgs.nixlore.dev>
-References: <229690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp-sdl: 1.14.4 -> 1.15.2
+Date: Tue, 09 May 2023 18:53:29 +0000
+Message-ID: <230031.c1540722954@nixpkgs.nixlore.dev>
+In-Reply-To: <230031@nixpkgs.nixlore.dev>
+References: <230031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229690#issuecomment-1540661828
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230031#issuecomment-1540722954
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't this syntax only valid in python2?
-```
->>> 1111111l
-  File "<stdin>", line 1
-    1111111l
-          ^
-SyntaxError: invalid decimal literal
->>> 1111111L
-  File "<stdin>", line 1
-    1111111L
-          ^
-SyntaxError: invalid decimal literal
->>> 1111111
-1111111
-```
+#229776 should be closed.
