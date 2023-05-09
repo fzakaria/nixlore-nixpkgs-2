@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lizelive" <lizelive@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.yfinance: 0.2.16 -> 0.2.19b1
-Date: Tue, 09 May 2023 16:41:23 +0000
-Message-ID: <230198.merged.1683650483@nixpkgs.nixlore.dev>
-In-Reply-To: <230198@nixpkgs.nixlore.dev>
-References: <230198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update starsector to 0.96a-RC7
+Date: Tue, 09 May 2023 17:41:05 +0000
+Message-ID: <230374.c1540598344@nixpkgs.nixlore.dev>
+In-Reply-To: <230374@nixpkgs.nixlore.dev>
+References: <230374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230198
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230374#issuecomment-1540598344
+X-GitHub-Login: lizelive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e237b7c3c0d544a0b1efacf22849a0ff261f7a6.
+> fyi a hotfix [RC8](https://fractalsoftworks.com/2023/05/05/starsector-0-96a-release/) has been released
+
+cool ill make another pr. please approve #230913 per @wegank request
