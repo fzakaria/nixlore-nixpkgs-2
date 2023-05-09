@@ -1,46 +1,46 @@
-From: "THERAAB" <THERAAB@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mangohud no longer appears when loading games
-Date: Tue, 09 May 2023 23:56:14 +0000
-Message-ID: <230978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sqlalchemy-jsonfield: 1.0.1.post0 -> 1.0.1.post0+2023-04-24
+Date: Tue, 09 May 2023 23:58:33 +0000
+Message-ID: <230979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230978
-X-GitHub-Login: THERAAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230979
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Bump to unreleased version to support SQLAlchemy 2 and unbreak the build.
 
-Mangohud no longer appears on gnome/wayland when opening a game.
+###### Description of changes
 
-   "rev": "d6b863fd9b7bb962e6f9fdf292419a775e772891", (works)
-   "rev": "1a411f23ba299db155a5b45d5e145b85a7aafc42", (doesn't)
+https://github.com/penguinolog/sqlalchemy_jsonfield/compare/1.0.1.post0..a1efda9755055c1d382257fb4ef78006b713d07e
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Launch a game on gnome/wayland
-2. Mangohud doesn't appear even when enabled (worked in previous revision of nixpkgs above)
-3. ...
+CC @ivan-tkatchev, sorry for the previous ping but what do you think about this?
 
-### Expected behavior
-Mangohud shows system stats
+ZHF: https://github.com/NixOS/nixpkgs/issues/230712
 
-### Notify maintainers
-@kira-bruneau  @r-ryantm 
+###### Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-➜ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.1, NixOS, 23.05 (Stoat), 23.05.20230506.897876e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/store/zjpd6dn9kza8zl3l17cwgyifsxbvi3nb-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/230978
+GitHub: https://github.com/NixOS/nixpkgs/pull/230979
+base-commit: af7e39841a8e12b75d427cb496e413f8152023ce
