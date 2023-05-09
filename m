@@ -1,15 +1,19 @@
-From: "developer-guy" <developer-guy@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apko: 0.4.0 -> 0.8.0
-Date: Tue, 09 May 2023 18:05:14 +0000
-Message-ID: <228007.c1540631310@nixpkgs.nixlore.dev>
-In-Reply-To: <228007@nixpkgs.nixlore.dev>
-References: <228007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
+Date: Tue, 09 May 2023 19:12:31 +0000
+Message-ID: <227914.rc1189034159@nixpkgs.nixlore.dev>
+In-Reply-To: <227914.rc1185784618@nixpkgs.nixlore.dev>
+References: <227914@nixpkgs.nixlore.dev> <227914.rc1185784618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228007#issuecomment-1540631310
-X-GitHub-Login: developer-guy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1189034159
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you please review it again @bobby285271? ☝️
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+> @@ -0,0 +1,24 @@
+> +{ lib
+
+My guess is the hand-coded ELFs might be linux specific. We can move things around later.
