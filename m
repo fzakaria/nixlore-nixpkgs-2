@@ -1,12 +1,12 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] houdini: 18.5.596 -> 19.5.569
-Date: Tue, 09 May 2023 13:50:55 +0000
-Message-ID: <230832.rc1188634672@nixpkgs.nixlore.dev>
+Date: Tue, 09 May 2023 13:51:37 +0000
+Message-ID: <230832.rc1188635642@nixpkgs.nixlore.dev>
 In-Reply-To: <230832.patch.af171a550170@nixpkgs.nixlore.dev>
 References: <230832@nixpkgs.nixlore.dev> <230832.patch.af171a550170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230832#discussion_r1188634672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230832#discussion_r1188635642
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,11 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/misc/houdini/default.nix b/pkgs/applications/misc/houdini/default.nix
 > @@ -1,22 +1,45 @@
-> -{ lib, stdenv, writeScript, callPackage, buildFHSEnv, unwrapped ? callPackage ./runtime.nix {} }:
-> -
-> -buildFHSEnv rec {
-> +{ lib, stdenv, writeScript, callPackage, buildFHSEnvChroot, bubblewrap, unwrapped ? callPackage ./runtime.nix {} }:
-> +let
-> +  make_empty_ocl_in_etc = stdenv.mkDerivation{  # a cheat to have OpenCL/vendors dir to bind at runtime
+> [...]
+> +    libICE libSM libXmu libXi libXt libXext libX11 libXrender libXcursor libXfixes
+>      libXrender libXcomposite libXdamage libXtst libxcb libXScrnSaver
+> -  ]);
+> +    libXrandr
+> +    libxcb xcbutil xcbutilimage xcbutilrenderutil xcbutilcursor xcbutilkeysyms xcbutilwm
+> +  ]) ++ [
+> +    make_empty_ocl_in_etc
+> +  ];
 
-`pkgs.runCommand`
+These are becoming unwieldy, perhaps now would be a good time to split this across multiple lines.
