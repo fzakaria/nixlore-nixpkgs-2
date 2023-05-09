@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alarm-clock-applet: init at 0.4.1
-Date: Tue, 09 May 2023 20:42:02 +0000
-Message-ID: <230929.c1540863522@nixpkgs.nixlore.dev>
-In-Reply-To: <230929@nixpkgs.nixlore.dev>
-References: <230929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_*, except testing, 4.14: apply patch for CVE-2023-32233
+Date: Tue, 09 May 2023 20:42:53 +0000
+Message-ID: <230947.c1540864471@nixpkgs.nixlore.dev>
+In-Reply-To: <230947@nixpkgs.nixlore.dev>
+References: <230947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230929#issuecomment-1540863522
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230947#issuecomment-1540864471
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This line should be dropped:
-
-https://github.com/NixOS/nixpkgs/blob/c70f9cd1b2ff1d5da905ce76bf5a2032b5969dae/pkgs/top-level/aliases.nix#L69
+@ofborg build linux_4_14 linux_4_19 linux_5_4 linux_5_10 linux_5_15 linux_6_1 linux_6_2 linux_6_3
