@@ -1,23 +1,15 @@
-From: "ryansch" <ryansch@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] getoptions: Don't require busybox on macOS
-Date: Tue, 09 May 2023 20:04:17 +0000
-Message-ID: <230869.rc1189080032@nixpkgs.nixlore.dev>
-In-Reply-To: <230869.rc1188942229@nixpkgs.nixlore.dev>
-References: <230869@nixpkgs.nixlore.dev> <230869.rc1188942229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: 2023-04-28T18-11-17Z -> 2023-05-04T21-44-30Z
+Date: Tue, 09 May 2023 20:09:34 +0000
+Message-ID: <230803.merged.1683662974@nixpkgs.nixlore.dev>
+In-Reply-To: <230803@nixpkgs.nixlore.dev>
+References: <230803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230869#discussion_r1189080032
-X-GitHub-Login: ryansch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230803
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/getoptions/default.nix b/pkgs/tools/misc/getoptions/default.nix
-> @@ -15,13 +15,16 @@ stdenvNoCC.mkDerivation rec {
->  
->    doCheck = true;
->  
-> -  nativeCheckInputs = [ shellcheck shellspec busybox-sandbox-shell ksh mksh yash zsh ];
-> +  nativeCheckInputs = [ shellcheck shellspec ksh mksh yash zsh ]
-
-Good catch!
+Merged into master as c66d3f2affb01fd3390766089cfc63146d9a0998.
