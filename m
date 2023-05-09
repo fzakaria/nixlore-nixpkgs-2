@@ -1,15 +1,17 @@
-From: "daemonspudguy" <daemonspudguy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord 0.0.26 -> 0.0.27
-Date: Tue, 09 May 2023 19:41:42 +0000
-Message-ID: <230924.c1540792376@nixpkgs.nixlore.dev>
-In-Reply-To: <230924@nixpkgs.nixlore.dev>
-References: <230924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inlyne: 0.2.1 -> 0.3.1
+Date: Tue, 09 May 2023 19:42:05 +0000
+Message-ID: <230685.r1419347878@nixpkgs.nixlore.dev>
+In-Reply-To: <230685@nixpkgs.nixlore.dev>
+References: <230685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230924#issuecomment-1540792376
-X-GitHub-Login: daemonspudguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230685#pullrequestreview-1419347878
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And it didn't work. I had to add the master branch to my flake to get Discord to work again.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
