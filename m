@@ -1,31 +1,26 @@
-From: "Alexey Orlenko" <alex@aqrln.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodePackages.prisma: 4.13.0 -> 4.14.0
-Date: Tue, 09 May 2023 16:55:09 +0000
-Message-ID: <230907.patch.dd07a5f02aa7@nixpkgs.nixlore.dev>
-In-Reply-To: <230907@nixpkgs.nixlore.dev>
-References: <230907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiolimiter: 1.0.0 -> 1.1.0
+Date: Tue, 09 May 2023 16:56:39 +0000
+Message-ID: <230906.c1540535772@nixpkgs.nixlore.dev>
+In-Reply-To: <230906@nixpkgs.nixlore.dev>
+References: <230906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230907/commits/dd07a5f02aa70b5f75926172847d2b5e56be7930
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230906#issuecomment-1540535772
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 230906` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
-index 3a7f33569deb..039273ce77a2 100644
---- a/pkgs/development/node-packages/overrides.nix
-+++ b/pkgs/development/node-packages/overrides.nix
-@@ -403,7 +403,7 @@ final: prev: {
- 
-     src = fetchurl {
-       url = "https://registry.npmjs.org/prisma/-/prisma-${version}.tgz";
--      hash = "sha512-L9mqjnSmvWIRCYJ9mQkwCtj4+JDYYTdhoyo8hlsHNDXaZLh/b4hR0IoKIBbTKxZuyHQzLopb/+0Rvb69uGV7uA==";
-+      hash = "sha512-+5dMl1uxMQb4RepndY6AwR9xi1cDcaGFICu+ws6/Nmgt93mFPNj8tYxSfTdmfg+rkNrUId9rk/Ac2vTgLe/oXA==";
-     };
-     postInstall = with pkgs; ''
-       wrapProgram "$out/bin/prisma" \
+  8 packages built:
+
+- python310Packages.aiolimiter
+- python310Packages.aiolimiter.dist
+- python310Packages.python-telegram-bot
+- python310Packages.python-telegram-bot.dist
+- python311Packages.aiolimiter
+- python311Packages.aiolimiter.dist
+- python311Packages.python-telegram-bot
+- python311Packages.python-telegram-bot.dist
