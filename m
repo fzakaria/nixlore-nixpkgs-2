@@ -1,27 +1,41 @@
-From: "Intuinewin" <Intuinewin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tfupdate: init at 0.6.7
-Date: Tue, 09 May 2023 15:32:34 +0000
-Message-ID: <230852.rc1188787720@nixpkgs.nixlore.dev>
-In-Reply-To: <230852.rc1188757190@nixpkgs.nixlore.dev>
-References: <230852@nixpkgs.nixlore.dev> <230852.rc1188757190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onioncircuits: 0.5 -> 0.7
+Date: Tue, 09 May 2023 15:32:37 +0000
+Message-ID: <230885.rc1188787787@nixpkgs.nixlore.dev>
+In-Reply-To: <230885.patch.bac1ad867fb8@nixpkgs.nixlore.dev>
+References: <230885@nixpkgs.nixlore.dev> <230885.patch.bac1ad867fb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230852#discussion_r1188787720
-X-GitHub-Login: Intuinewin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230885#discussion_r1188787787
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tfupdate/default.nix b/pkgs/applications/networking/cluster/tfupdate/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/tools/security/onioncircuits/default.nix b/pkgs/tools/security/onioncircuits/default.nix
+> @@ -1,31 +1,54 @@
 > [...]
-> +
-> +  # Tests start http servers which need to bind to local addresses:
-> +  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  meta = with lib; {
-> +    description = "Update version constraints in your Terraform configurations";
-> +    homepage = "https://github.com/minamijoyo/tfupdate";
+> +  format = "other";
+>  
+> -  postFixup = ''
+> -    wrapProgram "$out/bin/onioncircuits" \
+> -      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
+> -      --prefix XDG_DATA_DIRS : "$out/share:${gnome.adwaita-icon-theme}/share"
+> +  nativeBuildInputs = [ wrapGAppsHook intltool gobject-introspection ];
+> +  propagatedBuildInputs = with python3.pkgs; [ stem distutils_extra pygobject3 ];
 
-Applied
+```suggestion
+  nativeBuildInputs = [
+    wrapGAppsHook
+    intltool
+    gobject-introspection
+  ];
+
+  propagatedBuildInputs = with python3.pkgs; [
+    stem
+    distutils_extra
+    pygobject3
+  ];
+```
+
+Increases readability, maybe we can also sort those lists.
