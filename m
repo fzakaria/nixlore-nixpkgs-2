@@ -1,45 +1,30 @@
-From: "Romeo Disca" <romeo.disca@gmail.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] insync-v3: 3.3.5.40925 -> 3.8.5.50499
-Date: Tue, 09 May 2023 19:06:58 +0000
-Message-ID: <230932.patch.fd62f6ac9bf9@nixpkgs.nixlore.dev>
-In-Reply-To: <230932@nixpkgs.nixlore.dev>
-References: <230932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] netdata: backport security patches contained in 1.37.0
+Date: Tue, 09 May 2023 19:07:44 +0000
+Message-ID: <230758.rc1189029457@nixpkgs.nixlore.dev>
+In-Reply-To: <230758.patch.fc54fec5fbd3@nixpkgs.nixlore.dev>
+References: <230758@nixpkgs.nixlore.dev> <230758.patch.fc54fec5fbd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230932/commits/fd62f6ac9bf9294e8f5aa5cddf0891de3cdc61d7
-X-GitHub-Login: thinkrapido
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230758#discussion_r1189029457
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/insync/v3.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+> @@ -59,6 +60,20 @@ in stdenv.mkDerivation rec {
+>      # Avoid build-only inputs in closure leaked by configure command:
+>      #   https://github.com/NixOS/nixpkgs/issues/175693#issuecomment-1143344162
+>      ./skip-CONFIGURE_COMMAND.patch
+> +
+> +    (fetchpatch {
+> +      # Fix stream authentication: https://github.com/netdata/netdata/pull/14063
+> +      name = "fix-stream-authentication";
 
-diff --git a/pkgs/applications/networking/insync/v3.nix b/pkgs/applications/networking/insync/v3.nix
-index 933d2288069a..b121b1c1ec5e 100644
---- a/pkgs/applications/networking/insync/v3.nix
-+++ b/pkgs/applications/networking/insync/v3.nix
-@@ -20,11 +20,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "insync";
--  version = "3.3.5.40925";
-+  version = "3.8.5.50499";
- 
-   src = fetchurl {
--    url = "http://s.insynchq.com/builds/${pname}_${version}-focal_amd64.deb";
--    sha256 = "sha256-lYlG/8d7teX98F5eDxm4EdBfFs7Sz3Td4kKLC6KZqnQ=";
-+    url = "https://cdn.insynchq.com/builds/linux/${pname}_${version}-focal_amd64.deb";
-+    hash = "sha256-CtDwU0Cey12kDjEX+Y9x7pfKNARfKDopWsDVRaA1Zts=";
-   };
- 
-   postPatch = ''
-@@ -78,7 +78,5 @@ stdenv.mkDerivation rec {
- 
-      There is a 15-day free trial, and it is a paid application after that.
-     '';
--    # download URL removed
--    broken = true;
-   };
- }
+Having `.patch` in the name was right. I don't like having the redundant title there, maybe you can think of something better to go beside the link that isn't just the title?
+
+```suggestion
+      # https://github.com/netdata/netdata/pull/14063
+      name = "fix-stream-authentication.patch";
+```
