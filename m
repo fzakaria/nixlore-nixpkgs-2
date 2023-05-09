@@ -1,69 +1,87 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bitwarden: make applying patches easier
-Date: Tue, 09 May 2023 23:23:16 +0000
-Message-ID: <230971.patch.baecc1d30098@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] bitwarden: update to use Node 18
+Date: Tue, 09 May 2023 23:23:17 +0000
+Message-ID: <230971.patch.b38795a22e10@nixpkgs.nixlore.dev>
 In-Reply-To: <230971@nixpkgs.nixlore.dev>
 References: <230971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230971/commits/baecc1d300981a61242e656118cee33ca141fe24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230971/commits/b38795a22e1028127a9e2f2be1c8d9b11d31bd26
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since `sourceRoot` occurs before patching, simply setting `patches` in
-the native drv to the same as the npm drv doesn’t work, as paths outside
-the `sourceRoot` referenced in the patches don’t exist and cause
-applying them to fail. Instead, use `applyPatches` to make `src` have
-the patches already applied before `sourceRoot` comes into play. It
-would be possible to not use `sourceRoot` and just `cd`, but then the
-`Cargo.lock` location needs to be manually specified and it just becomes
-more mess than it’s worth. `applyPatches` seems the cleanest way to
-achieve this.
+- Backport patch from Bitwarden master to achieve this as they have done
+  (unreleased) upgrade 16→18, and have several other changes along with
+  it. We want this now because Node 16 is being marked insecure soon for
+  NixOS 23.05; see https://github.com/NixOS/nixpkgs/pull/229910.
+- These changes should be in the next release in a few weeks
+- `npm bin` no longer exists, use `npm exec` instead
 ---
- pkgs/tools/security/bitwarden/default.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ pkgs/tools/security/bitwarden/default.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index 95351c1b0e13..f3a98cc6d55f 100644
+index f3a98cc6d55f..2785a4d928a5 100644
 --- a/pkgs/tools/security/bitwarden/default.nix
 +++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, applyPatches
- , buildNpmPackage
+@@ -4,6 +4,7 @@
  , dbus
  , electron
-@@ -25,21 +26,23 @@ let
-   buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_16; };
+ , fetchFromGitHub
++, fetchpatch
+ , glib
+ , gnome
+ , gtk3
+@@ -12,7 +13,7 @@
+ , makeDesktopItem
+ , makeWrapper
+ , moreutils
+-, nodejs_16
++, nodejs_18
+ , pkg-config
+ , python3
+ , rustPlatform
+@@ -23,7 +24,7 @@ let
+   description = "A secure and free password manager for all of your devices";
+   icon = "bitwarden";
+ 
+-  buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_16; };
++  buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_18; };
  
    version = "2023.4.0";
--  src = fetchFromGitHub {
--    owner = "bitwarden";
--    repo = "clients";
--    rev = "desktop-v${version}";
--    sha256 = "sha256-TTKDl6Py3k+fAy/kcyiMbAAKQdhVnZTyRXV8D/VpKBE=";
-+  src = applyPatches {
-+    src = fetchFromGitHub {
-+      owner = "bitwarden";
-+      repo = "clients";
-+      rev = "desktop-v${version}";
-+      sha256 = "sha256-TTKDl6Py3k+fAy/kcyiMbAAKQdhVnZTyRXV8D/VpKBE=";
-+    };
-+
-+    patches = [ ];
+   src = applyPatches {
+@@ -34,7 +35,13 @@ let
+       sha256 = "sha256-TTKDl6Py3k+fAy/kcyiMbAAKQdhVnZTyRXV8D/VpKBE=";
+     };
+ 
+-    patches = [ ];
++    patches = [
++      # Bump electron to 24 and node to 18
++      (fetchpatch {
++        url = "https://github.com/bitwarden/clients/pull/5205.patch";
++        hash = "sha256-sKSrh8RHXtxGczyZScjTeiGZgTZCQ7f45ULj/j9cp6M=";
++      })
++    ];
    };
  
    desktop-native = rustPlatform.buildRustPackage {
-     pname = "bitwarden-desktop-native";
-     inherit src version;
--    sourceRoot = "source/apps/desktop/desktop_native";
-+    sourceRoot = "source-patched/apps/desktop/desktop_native";
-     cargoSha256 = "sha256-VW9DmSh9jvqFCZjH1SAYkydSGjXSVEbv4CmtoJBiw5Y=";
+@@ -94,7 +101,7 @@ buildNpmPackage' {
+   npmBuildFlags = [
+     "--workspace apps/desktop"
+   ];
+-  npmDepsHash = "sha256-Y7yGM1poNMALipa0mr/iiTLP1zk3K1BqVBdopy6f6fE=";
++  npmDepsHash = "sha256-UXDn09qyM8GwfUiWLDhhyrGFZeKtTRmQArstw+tm5iE=";
  
--    patchFlags = [ "-p4" ];
--
-     nativeBuildInputs = [
-       pkg-config
-       wrapGAppsHook
+   ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
+@@ -114,7 +121,7 @@ buildNpmPackage' {
+   postBuild = ''
+     pushd apps/desktop
+ 
+-    "$(npm bin)"/electron-builder \
++    npm exec electron-builder -- \
+       --dir \
+       -c.electronDist=${electron}/lib/electron \
+       -c.electronVersion=${electron.version}
