@@ -1,17 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildDotnetModule` with `ReadyToRun` restricts the derivation to a single platform
-Date: Tue, 09 May 2023 10:11:02 +0000
-Message-ID: <230848.c1539853924@nixpkgs.nixlore.dev>
-In-Reply-To: <230848@nixpkgs.nixlore.dev>
-References: <230848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.11] firefox-unwrapped: 112.0.2 -> 113.0; firefox-esr-102-unwrapped: 102.10.0esr -> 102.11.0esr
+Date: Tue, 09 May 2023 10:11:35 +0000
+Message-ID: <230784.merged.1683627095@nixpkgs.nixlore.dev>
+In-Reply-To: <230784@nixpkgs.nixlore.dev>
+References: <230784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230848#issuecomment-1539853924
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230784
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also ran into problems related to Ready2Run, however for me they were related to binaries embedded in nuggets that could run in nix (related: https://github.com/NixOS/nixpkgs/issues/181373)
-
-Can you elaborate on the problem with crossgen2 packages coexisting? It should not be a problem for multiple crossgen nuggets to be available, dotnet should choose the correct one automatically during build. All crossgen packages should also be included in the generated deps, since dotnet restore is run for every runtime specified during fetch-deps execution
+Merged into release-22.11 as a08e061a4ee8329747d54ddf1566d34c55c895eb.
