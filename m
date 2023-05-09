@@ -1,17 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvr: mark as broken on Darwin
-Date: Tue, 09 May 2023 19:02:35 +0000
-Message-ID: <230903.c1540737309@nixpkgs.nixlore.dev>
-In-Reply-To: <230903@nixpkgs.nixlore.dev>
-References: <230903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] health: init at 0.94.0
+Date: Tue, 09 May 2023 19:03:26 +0000
+Message-ID: <230896.rc1189025438@nixpkgs.nixlore.dev>
+In-Reply-To: <230896.patch.dd21449c73c2@nixpkgs.nixlore.dev>
+References: <230896@nixpkgs.nixlore.dev> <230896.patch.dd21449c73c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230903#issuecomment-1540737309
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230896#discussion_r1189025438
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have an idea about this error. Maybe we should just mark the package as broken on darwin?
+> diff --git a/pkgs/applications/misc/health/default.nix b/pkgs/applications/misc/health/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    patches = [ ./update_gtk4_cargo_deps.patch ];
+> +    name = "${pname}-${version}";
+> +    hash = "sha256-j0I0vKoGaf2pce2C/xkz+nJYCfLvHB5F6Q9XpJtABMI=";
+> +  };
+> +
+> +  patches = [
+> +    ./max_size_tightending_thresh.patch
+> +    ./password_entry_max_value.patch
 
-Upstream (used to?) support Darwin though :thinking:
+Are these patches upstreamable?
