@@ -1,31 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-risczero: init at 0.14.0
-Date: Tue, 09 May 2023 21:48:00 +0000
-Message-ID: <230482.rc1189164317@nixpkgs.nixlore.dev>
-In-Reply-To: <230482.patch.35aded3ced0e@nixpkgs.nixlore.dev>
-References: <230482@nixpkgs.nixlore.dev> <230482.patch.35aded3ced0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: build node dependencies with nodejs_18
+Date: Tue, 09 May 2023 21:53:22 +0000
+Message-ID: <230188.rc1189167721@nixpkgs.nixlore.dev>
+In-Reply-To: <230188@nixpkgs.nixlore.dev>
+References: <230188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230482#discussion_r1189164317
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230188#discussion_r1189167721
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-risczero/default.nix b/pkgs/development/tools/rust/cargo-risczero/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
+> @@ -1,12 +1,16 @@
 > [...]
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [
-> +    openssl
-> +  ];
+>    nodeDependencies = (import ./node-composition.nix {
+>      inherit pkgs nodejs;
+>      inherit (stdenv.hostPlatform) system;
+> -  }).nodeDependencies;
+> +  }).nodeDependencies.override {
+> +    nativeBuildInputs = [ pkg-config ];
+> +    buildInputs = [ pixman cairo pango ];
+> +  };
 
-```suggestion
-  ] ++ lib.optionals stdenv.isDarwin [
-    darwin.apple_sdk.frameworks.Security
-  ];
-```
+Just curious, why were these necessary? It seems to be building without these inputs already on `nodejs_18`, unless I'm misunderstanding
+
+This looks merge-ready to me otherwise though. I was just wondering about that first
