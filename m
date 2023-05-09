@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.qca-qt5: 2.3.5 -> 2.3.6
-Date: Tue, 09 May 2023 13:00:19 +0000
-Message-ID: <230866.patch.8c160c810dfa@nixpkgs.nixlore.dev>
-In-Reply-To: <230866@nixpkgs.nixlore.dev>
-References: <230866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf4: enable fortran and netcdf support
+Date: Tue, 09 May 2023 13:01:36 +0000
+Message-ID: <230845.r1418557821@nixpkgs.nixlore.dev>
+In-Reply-To: <230845@nixpkgs.nixlore.dev>
+References: <230845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230866/commits/8c160c810dfa67c9a2337af164cf8c64ed20d43c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230845#pullrequestreview-1418557821
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qca-qt5/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/qca-qt5/default.nix b/pkgs/development/libraries/qca-qt5/default.nix
-index 67d916dd14ee..336a9e63ca63 100644
---- a/pkgs/development/libraries/qca-qt5/default.nix
-+++ b/pkgs/development/libraries/qca-qt5/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qca-qt5";
--  version = "2.3.5";
-+  version = "2.3.6";
- 
-   src = fetchurl {
-     url = "http://download.kde.org/stable/qca/${version}/qca-${version}.tar.xz";
--    sha256 = "sha256-kffZFqs2kr9ZkfClU7+BUxYb/doUvQBdSAorTjhDYug=";
-+    sha256 = "sha256-7lnVMdS4L7FoX02NdMLKoHd/UBgA90JuqjchCaQwUkk=";
-   };
- 
-   buildInputs = [ openssl qtbase ];
+Changes requested.
