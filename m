@@ -1,40 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.weasyprint: 58.0 -> 58.1
-Date: Tue, 09 May 2023 07:30:17 +0000
-Message-ID: <230825.patch.698c087c46d2@nixpkgs.nixlore.dev>
-In-Reply-To: <230825@nixpkgs.nixlore.dev>
-References: <230825@nixpkgs.nixlore.dev>
+Subject: Re: Cross compilation of gfortran failed for riscv64
+Date: Tue, 09 May 2023 07:36:38 +0000
+Message-ID: <230626.c1539611500@nixpkgs.nixlore.dev>
+In-Reply-To: <230626@nixpkgs.nixlore.dev>
+References: <230626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230825/commits/698c087c46d2be2592a9fc85379360701ac9fee6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230626#issuecomment-1539611500
+X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weasyprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-index a6f3c6844546..22c87ac209fb 100644
---- a/pkgs/development/python-modules/weasyprint/default.nix
-+++ b/pkgs/development/python-modules/weasyprint/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "weasyprint";
--  version = "58.0";
-+  version = "58.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "weasyprint";
--    hash = "sha256-cPSCytjlPCw+rpz4avQS65NAWxash4G1GeozJtR1vW8=";
-+    hash = "sha256-YXMAnjE75lgH/vv3ioBRzrepN3bv2n67uIwT9XaXlPM=";
-   };
- 
-   patches = [
+[log.txt](https://github.com/NixOS/nixpkgs/files/11428532/log.txt)
+Attach is the full log.
