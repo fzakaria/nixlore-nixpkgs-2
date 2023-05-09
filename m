@@ -1,19 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update starsector to 0.96a-RC7
-Date: Tue, 09 May 2023 18:32:13 +0000
-Message-ID: <230374.r1419244331@nixpkgs.nixlore.dev>
-In-Reply-To: <230374@nixpkgs.nixlore.dev>
-References: <230374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam: fix missing gsettings-schemas dependency
+Date: Tue, 09 May 2023 18:35:52 +0000
+Message-ID: <230375.merged.1683657352@nixpkgs.nixlore.dev>
+In-Reply-To: <230375@nixpkgs.nixlore.dev>
+References: <230375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230374#pullrequestreview-1419244331
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230375
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-builds and runs. thanks!
-
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+Merged into master as f589521841a406a1c2d5b9b0f88d677e73f5ab7a.
