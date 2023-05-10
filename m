@@ -1,27 +1,15 @@
-From: "avanderbergh" <avanderbergh@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Font request: Shantell Sans
-Date: Wed, 10 May 2023 10:56:07 +0000
-Message-ID: <231054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oui: init at 0.1.8
+Date: Wed, 10 May 2023 10:58:50 +0000
+Message-ID: <231046.merged.1683716330@nixpkgs.nixlore.dev>
+In-Reply-To: <231046@nixpkgs.nixlore.dev>
+References: <231046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231054
-X-GitHub-Login: avanderbergh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231046
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Shantell Sans Font**
-
-Shantell Sans, from [Shantell Martin](https://shantellmartin.art/), is a marker-style font built for creative expression, typographic play, and animation.
-
-![preview](https://raw.githubusercontent.com/arrowtype/shantell-sans/main/specimens/shantell_sans-hero_16x9.png)
-
-**Metadata**
-
-* homepage URL: https://shantellsans.com/
-* source URL: https://github.com/arrowtype/shantell-sans
-* license: ofl
-* platforms: all
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/231054
+Merged into master as 7611d852ac85016a83288ffe4e696f04cf6a0bf3.
