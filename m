@@ -1,37 +1,29 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfy-sh: build node dependencies with nodejs_18
-Date: Wed, 10 May 2023 10:21:14 +0000
-Message-ID: <230188.rc1189696830@nixpkgs.nixlore.dev>
-In-Reply-To: <230188.rc1189167721@nixpkgs.nixlore.dev>
-References: <230188@nixpkgs.nixlore.dev> <230188.rc1189167721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WIP: python3Packages.scipy: allow overriding BLAS
+Date: Wed, 10 May 2023 10:21:49 +0000
+Message-ID: <230131.rc1189697443@nixpkgs.nixlore.dev>
+In-Reply-To: <230131.rc1186352582@nixpkgs.nixlore.dev>
+References: <230131@nixpkgs.nixlore.dev> <230131.rc1186352582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230188#discussion_r1189696830
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230131#discussion_r1189697443
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
-> @@ -1,12 +1,16 @@
+> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+> @@ -67,6 +95,15 @@ buildPythonPackage rec {
 > [...]
->    nodeDependencies = (import ./node-composition.nix {
->      inherit pkgs nodejs;
->      inherit (stdenv.hostPlatform) system;
-> -  }).nodeDependencies;
-> +  }).nodeDependencies.override {
-> +    nativeBuildInputs = [ pkg-config ];
-> +    buildInputs = [ pixman cairo pango ];
-> +  };
+> +  dontUsePipBuild = true;
+> +  pypaBuildFlags = [
+> +    # Skip sdist
+> +    "--wheel"
+> +
+> +    "-Csetup-args=-Dblas=cblas"
+> +    "-Csetup-args=-Dlapack=lapacke"
+> +  ];
 
-What platform are you on? It's already building with 18 on master. This PR just changes the node2nix generation stuff to use the nodejs_18 logic I thought 🤔
+Yes, I think this is the right approach.
 
-```
-$ nix why-depends --derivation nixpkgs#{ntfy-sh,nodejs_18}
-/nix/store/pj05xx902ag6ld4ranlnjpnjrdmqjvfi-ntfy-sh-2.4.0.drv
-└───/nix/store/rrwxdvnp8pjzg9nr55n39db3a1m7yski-nodejs-18.16.0.drv
-$ nix why-depends --derivation nixpkgs#{ntfy-sh,nodejs_16}
-'flake:nixpkgs#ntfy-sh' does not depend on 'flake:nixpkgs#nodejs_16'
-$ nix why-depends --derivation nixpkgs#{ntfy-sh,nodejs_14}
-'flake:nixpkgs#ntfy-sh' does not depend on 'flake:nixpkgs#nodejs_14'
-```
+Note we'd want this also in the future when we would replace `pip` with `build`.
