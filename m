@@ -1,26 +1,42 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: use a unique tmpdir for VDE sockets
-Date: Wed, 10 May 2023 08:41:54 +0000
-Message-ID: <231032.rc1189557100@nixpkgs.nixlore.dev>
-In-Reply-To: <231032.rc1189543655@nixpkgs.nixlore.dev>
-References: <231032@nixpkgs.nixlore.dev> <231032.rc1189543655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osmscout-server: 2.2.2 -> 3.0.0
+Date: Wed, 10 May 2023 08:42:21 +0000
+Message-ID: <231034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231032#discussion_r1189557100
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231034
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test_driver/vlan.py b/nixos/lib/test-driver/test_driver/vlan.py
-> @@ -24,7 +26,10 @@ def __repr__(self) -> str:
->  
->      def __init__(self, nr: int, tmp_dir: Path):
->          self.nr = nr
-> -        self.socket_dir = tmp_dir / f"vde{self.nr}.ctl"
-> +        self.socket_tmp = tempfile.TemporaryDirectory(
-> +            prefix=f"vde{self.nr}.ctl", dir=tmp_dir
-> +        )
-> +        self.socket_dir = Path(self.socket_tmp.name)
+###### Description of changes
 
-Agreed. Question: do you care about the logic currently implemented by get_tmp_dir in driver.py? tempfile.gettempdir returning something that doesn't exist seems like a condition that most software wouldn't try to support and fix, and it would simplify things a lot if I could just rip that whole function off and replace with tempfile.TemporaryDirectory :)
+Package update. Would like to get this into 23.05, as the dataset format has changed, so older versions aren't able to download maps.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+ZHF: #230712
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231034
+base-commit: 43f884e98466c69a8c1423b6ad16c24423d970b6
