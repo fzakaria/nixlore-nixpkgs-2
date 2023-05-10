@@ -1,19 +1,17 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ldc: 1.30.0 -> 1.31.0, bump bootstrap ldc to 1.30.0, bump LLVM to 14
-Date: Wed, 10 May 2023 11:18:15 +0000
-Message-ID: <218905.r1420399179@nixpkgs.nixlore.dev>
+Date: Wed, 10 May 2023 11:22:11 +0000
+Message-ID: <218905.c1541998148@nixpkgs.nixlore.dev>
 In-Reply-To: <218905@nixpkgs.nixlore.dev>
 References: <218905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218905#pullrequestreview-1420399179
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218905#issuecomment-1541998148
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Successfully used the `ldc2` compiler from this PR to compile a large software program :+1:
-
-Reviewed-by: beardhatcode <beardhatcode@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/934
