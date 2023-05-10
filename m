@@ -1,21 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.asyncsleepiq: 1.3.4 -> 1.3.5
-Date: Wed, 10 May 2023 09:44:40 +0000
-Message-ID: <231041.c1541811625@nixpkgs.nixlore.dev>
-In-Reply-To: <231041@nixpkgs.nixlore.dev>
-References: <231041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf4: enable fortran and netcdf support
+Date: Wed, 10 May 2023 09:47:05 +0000
+Message-ID: <230845.rc1189654645@nixpkgs.nixlore.dev>
+In-Reply-To: <230845.rc1188575593@nixpkgs.nixlore.dev>
+References: <230845@nixpkgs.nixlore.dev> <230845.rc1188575593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231041#issuecomment-1541811625
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230845#discussion_r1189654645
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
+> @@ -12,6 +12,8 @@
+>  , szip
+>  , javaSupport ? false
+>  , jdk
+> +, fortranSupport ? false
 
-  3 packages built:
-
-- home-assistant-component-tests.sleepiq
-- python310Packages.asyncsleepiq
-- python311Packages.asyncsleepiq
+OK, defaults to false again. I am surprised how fragile this all is ^^
