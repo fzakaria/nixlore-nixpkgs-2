@@ -1,16 +1,15 @@
-From: "Zylanx" <Zylanx@users.noreply.github.com>
+From: "takov751" <takov751@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Conan 2.0 (`nixos-unstable`)
-Date: Wed, 10 May 2023 14:37:35 +0000
-Message-ID: <228361.c1542320664@nixpkgs.nixlore.dev>
-In-Reply-To: <228361@nixpkgs.nixlore.dev>
-References: <228361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio-plugins.waveform: init at 1.6.1
+Date: Wed, 10 May 2023 15:17:37 +0000
+Message-ID: <228442.closed.1683731857@nixpkgs.nixlore.dev>
+In-Reply-To: <228442@nixpkgs.nixlore.dev>
+References: <228442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228361#issuecomment-1542320664
-X-GitHub-Login: Zylanx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228442
+X-GitHub-Login: takov751
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to work just adding commands_v2/list_test.py to the disabledTestPaths.
-@fabaff since you made the change, would you happen to have any insight about it?
+Closed without merging.
