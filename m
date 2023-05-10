@@ -1,40 +1,49 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libclc: 15.0.7 -> 16.0.3; fix cross
-Date: Wed, 10 May 2023 16:22:03 +0000
-Message-ID: <231107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libclc: 15.0.7 -> 16.0.3
+Date: Wed, 10 May 2023 16:22:04 +0000
+Message-ID: <231107.patch.62b5a834d54f@nixpkgs.nixlore.dev>
+In-Reply-To: <231107@nixpkgs.nixlore.dev>
+References: <231107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231107/commits/62b5a834d54f98e87d0fa8a69a76cc8fa15bff5a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I've tested that this builds, and that mesa builds, but I don't know how to actually test the functionality here, so I'd really appreciate if somebody could help me with that.  (For me this is just part of a project to get mesa to cross compile to x86_64-linux.)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231107
-base-commit: f26901228918ebd04b39175a03dec020e0c91fed
+ pkgs/development/libraries/libclc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libclc/default.nix b/pkgs/development/libraries/libclc/default.nix
+index 647079ae2fb4..7f1580bd1074 100644
+--- a/pkgs/development/libraries/libclc/default.nix
++++ b/pkgs/development/libraries/libclc/default.nix
+@@ -7,22 +7,22 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "libclc";
+-  version = "15.0.7";
++  version = "16.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "llvm";
+     repo = "llvm-project";
+     rev = "llvmorg-${version}";
+-    sha256 = "sha256-wjuZQyXQ/jsmvy6y1aksCcEDXGBjuhpgngF3XQJ/T4s=";
++    hash = "sha256-paWwnoU3XMqreRgh9JbT1tDMTwq/ZL0ss3SJTteEGL0=";
+   };
+   sourceRoot = "source/libclc";
+ 
+   # cmake expects all required binaries to be in the same place, so it will not be able to find clang without the patch
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+-      --replace 'find_program( LLVM_CLANG clang PATHS ''${LLVM_BINDIR} NO_DEFAULT_PATH )' \
++      --replace 'find_program( LLVM_CLANG clang PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
+                 'find_program( LLVM_CLANG clang PATHS "${clang-unwrapped}/bin" NO_DEFAULT_PATH )' \
+-      --replace 'find_program( LLVM_SPIRV llvm-spirv PATHS ''${LLVM_BINDIR} NO_DEFAULT_PATH )' \
++      --replace 'find_program( LLVM_SPIRV llvm-spirv PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
+                 'find_program( LLVM_SPIRV llvm-spirv PATHS "${spirv-llvm-translator}/bin" NO_DEFAULT_PATH )'
+   '';
+ 
