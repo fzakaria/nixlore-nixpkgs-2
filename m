@@ -1,48 +1,75 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] secretive: init at 2.3.0
-Date: Wed, 10 May 2023 07:43:17 +0000
-Message-ID: <231030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] testers.testDarwinCodesign: init
+Date: Wed, 10 May 2023 07:43:18 +0000
+Message-ID: <231030.patch.c6d5690c0268@nixpkgs.nixlore.dev>
+In-Reply-To: <231030@nixpkgs.nixlore.dev>
+References: <231030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231030/commits/c6d5690c0268889761b48eccd0afce94c90ef641
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Secretive](https://github.com/maxgoedjen/secretive) is a macOS app that stores SSH keys in the Secure Enclave. This is a repack of the upstream binaries (more below).
-
-## `testers.testDarwinCodesign`
-
-We already have several macOS binary packages (`utm`, `swiftbar`, `rectangle`, etc.) because building them from source can be complex. This isn't ideal, but we can take advantage of it and verify that we are shipping untampered copies from their developers.
-
-For Secretive, this is actually critical for its functionality since Keychain Items can only be accessed by apps from the same Team that created them[^1]. Furthermore, we cannot sign it ourselves as adhoc-signed apps do not have the `com.apple.application-identifier` entitlement and thus cannot use the Secure Enclave. Here we use the newly-added `testDarwinCodesign` tester to verify that the app is correctly signed with the expected Team ID.
-
-[^1]: By default, only the app itself is allowed, but Keychain Access Groups and App Groups can be used to [share access among apps](https://developer.apple.com/documentation/security/keychain_services/keychain_items/sharing_access_to_keychain_items_among_a_collection_of_apps) from the same Team.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231030
-base-commit: 011e1aa38339a24e4ecbd80411f72c0254dce7ec
+ pkgs/build-support/testers/default.nix        |  2 +
+ .../testers/testDarwinCodesign/tester.nix     | 38 +++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/build-support/testers/testDarwinCodesign/tester.nix
+
+diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+index 542133dd959a..799791eed9f0 100644
+--- a/pkgs/build-support/testers/default.nix
++++ b/pkgs/build-support/testers/default.nix
+@@ -124,4 +124,6 @@
+   hasPkgConfigModule = callPackage ./hasPkgConfigModule/tester.nix { };
+ 
+   testMetaPkgConfig = callPackage ./testMetaPkgConfig/tester.nix { };
++
++  testDarwinCodesign = callPackage ./testDarwinCodesign/tester.nix { };
+ }
+diff --git a/pkgs/build-support/testers/testDarwinCodesign/tester.nix b/pkgs/build-support/testers/testDarwinCodesign/tester.nix
+new file mode 100644
+index 000000000000..8d1bacb2cf2f
+--- /dev/null
++++ b/pkgs/build-support/testers/testDarwinCodesign/tester.nix
+@@ -0,0 +1,38 @@
++{ lib, runCommand }:
++
++# Reference: https://eclecticlight.co/2022/09/17/how-to-check-an-apps-signature
++
++{ package
++, path
++
++# Whether to require the app to be notarized
++, requireNotarization ? false
++
++# The Team ID to expect
++, teamId ? null
++}:
++
++runCommand "${package.name}-test-codesign" {
++  # Unfortunately, we do depend on the system codesign and spctl
++  __noChroot = true;
++
++  meta.platforms = lib.platforms.darwin;
++} (''
++  mkdir -p $out
++  path="${package}/${path}"
++
++  echo "checking that $path is signed..."
++  /usr/bin/codesign -dvvv --requirements - $path 2>&1 | tee $out/codesign.out
++  echo
++'' + lib.optionalString requireNotarization ''
++  echo "checking that $path is notarized..."
++  /usr/sbin/spctl -a -vv $path 2>&1 | tee $out/spctl.out
++  echo
++'' + lib.optionalString (teamId != null) ''
++  echo "checking that $path is signed with the correct Team ID..."
++  teamId=$(grep -E '^TeamIdentifier=' $out/codesign.out | cut -d'=' -f2)
++  if [[ "$teamId" != "${teamId}" ]]; then
++    echo "ERROR: expected ${teamId}, got $teamId"
++    exit 1
++  fi
++'')
