@@ -1,42 +1,34 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lxc-container: ensure /sbin/init is updated on nixos-rebuild boot
-Date: Wed, 10 May 2023 15:26:13 +0000
-Message-ID: <231097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lxc-container: ensure /sbin/init is updated on nixos-rebuild boot
+Date: Wed, 10 May 2023 15:26:14 +0000
+Message-ID: <231097.patch.dd2c3b131096@nixpkgs.nixlore.dev>
+In-Reply-To: <231097@nixpkgs.nixlore.dev>
+References: <231097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231097/commits/dd2c3b1310963d5c2c2fbfa1677d4d213bb6ce1a
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`nixos-rebuild boot` doesn't work for `lxc` containers running NixOS
-
-resolves #228764
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231097
-base-commit: f4aa6afa5f934ece2d1eb3157e392d056be01617
+ nixos/modules/virtualisation/lxc-container.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/lxc-container.nix b/nixos/modules/virtualisation/lxc-container.nix
+index 96b749102241..55b285b69147 100644
+--- a/nixos/modules/virtualisation/lxc-container.nix
++++ b/nixos/modules/virtualisation/lxc-container.nix
+@@ -161,6 +161,11 @@ in
+       extraCommands = "mkdir -p proc sys dev";
+     };
+ 
++    system.build.installBootLoader = pkgs.writeScript "install-lxd-sbin-init.sh" ''
++      #!${pkgs.runtimeShell}
++      ln -fs "$1/init" /sbin/init
++    '';
++
+     # Add the overrides from lxd distrobuilder
+     # https://github.com/lxc/distrobuilder/blob/05978d0d5a72718154f1525c7d043e090ba7c3e0/distrobuilder/main.go#L630
+     systemd.packages = [
