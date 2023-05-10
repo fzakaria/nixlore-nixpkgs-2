@@ -1,37 +1,34 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] mariadb_106: 10.6.12 -> 10.6.13
-Date: Wed, 10 May 2023 16:31:31 +0000
-Message-ID: <231109.patch.d1568afd6815@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] mariadb_108: 10.8.7 -> 10.8.8
+Date: Wed, 10 May 2023 16:31:32 +0000
+Message-ID: <231109.patch.9701c77b7573@nixpkgs.nixlore.dev>
 In-Reply-To: <231109@nixpkgs.nixlore.dev>
 References: <231109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231109/commits/d1568afd68157443763ad5c284a1896025a31237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231109/commits/9701c77b757385a9175563cecc02ac881d64e8ec
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mariadb.com/kb/en/mariadb-10-6-13-release-notes/
-(cherry picked from commit b4213da2cf78691d3b5a9a49f43fd6b0a885d7ce)
+https://mariadb.com/kb/en/mariadb-10-8-8-release-notes/
 ---
- pkgs/servers/sql/mariadb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/sql/mariadb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 1e33a276c750..5b97645937a1 100644
+index 5b97645937a1..26eaadbaee98 100644
 --- a/pkgs/servers/sql/mariadb/default.nix
 +++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -254,9 +254,9 @@ in
-       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
+@@ -262,8 +262,8 @@ in
      };
-     mariadb_106 = self.callPackage generic {
--      # Supported until 2026-07
--      version = "10.6.12";
--      hash = "sha256-PtLrdCnC+uVCPKVcZhdC0QfjUkbxqwwQcJbwxLg5Rjo=";
-+      # Supported until 2026-07-06
-+      version = "10.6.13";
-+      hash = "sha256-8IXzec9Z7S02VkT8XNhVj4gqiG7JZAcNZaKFMN27dbo=";
+     mariadb_108 = self.callPackage generic {
+       # Supported until 2023-05. TODO: remove ahead of 23.05 branchoff
+-      version = "10.8.7";
+-      hash = "sha256-A6uqsKMvNTjqZZFbrUBBWf2mHEJE9HZJpC6xdUIGuAI=";
++      version = "10.8.8";
++      hash = "sha256-jeGhUYQpdqSS1jMbVD0O2HJZ/ru8A7nrzgfIDXVNY2E=";
        inherit (self.darwin) cctools;
        inherit (self.darwin.apple_sdk.frameworks) CoreServices;
      };
