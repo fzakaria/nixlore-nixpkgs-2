@@ -1,19 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia: 1.8.5 -> 1.9.0
-Date: Wed, 10 May 2023 06:07:27 +0000
-Message-ID: <230966.r1419838220@nixpkgs.nixlore.dev>
-In-Reply-To: <230966@nixpkgs.nixlore.dev>
-References: <230966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alarm-clock-applet: init at 0.4.1
+Date: Wed, 10 May 2023 06:07:42 +0000
+Message-ID: <230929.merged.1683698862@nixpkgs.nixlore.dev>
+In-Reply-To: <230929@nixpkgs.nixlore.dev>
+References: <230929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230966#pullrequestreview-1419838220
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230929
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM, and julia 1.9 is indeed the new stable release.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 250a59faefad81d77a8c0019c24f33b9cab8539e.
