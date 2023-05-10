@@ -1,15 +1,23 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nerdfonts: fontconfig has some fonts registered for which the font files don't exist
-Date: Wed, 10 May 2023 10:16:38 +0000
-Message-ID: <230895.c1541870847@nixpkgs.nixlore.dev>
-In-Reply-To: <230895@nixpkgs.nixlore.dev>
-References: <230895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] adbfs-rootless: 2016-10-02 -> unstable-2023-03-21
+Date: Wed, 10 May 2023 10:20:02 +0000
+Message-ID: <231040.c1541877092@nixpkgs.nixlore.dev>
+In-Reply-To: <231040@nixpkgs.nixlore.dev>
+References: <231040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230895#issuecomment-1541870847
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231040#issuecomment-1541877092
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not certain that `fc-cache -f` solves the problem. When I ran it, some codepoints rendered using a font different than I had expected.
+There seems to be something like
+
+```
+  adbfs-rootless = callPackage ../development/mobile/adbfs-rootless {
+    adb = androidenv.androidPkgs_9_0.platform-tools;
+  };
+```
+
+in `pkgs/top-level/all-packages.nix`, I guess that override should be removed / updated as well?
