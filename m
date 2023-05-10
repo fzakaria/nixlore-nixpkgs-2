@@ -1,36 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] libcap: 2.67 -> 2.68
-Date: Wed, 10 May 2023 07:13:35 +0000
-Message-ID: <231026.patch.293b0f4b1c8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] harfbuzz: 7.1.0 -> 7.2.0
+Date: Wed, 10 May 2023 07:13:36 +0000
+Message-ID: <231026.patch.626819899dd0@nixpkgs.nixlore.dev>
 In-Reply-To: <231026@nixpkgs.nixlore.dev>
 References: <231026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/293b0f4b1c8efb99f49fe26ae6af4f75bb81b8fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/626819899dd035b9c5b43d1208a2735765112253
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/harfbuzz/harfbuzz/releases/tag/7.2.0
 ---
- pkgs/os-specific/linux/libcap/default.nix | 4 ++--
+ pkgs/development/libraries/harfbuzz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libcap/default.nix b/pkgs/os-specific/linux/libcap/default.nix
-index fcd42e3279a0..553331ab5993 100644
---- a/pkgs/os-specific/linux/libcap/default.nix
-+++ b/pkgs/os-specific/linux/libcap/default.nix
-@@ -7,11 +7,11 @@ assert usePam -> pam != null;
+diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+index 32d8ae0bafeb..c8902cc5224f 100644
+--- a/pkgs/development/libraries/harfbuzz/default.nix
++++ b/pkgs/development/libraries/harfbuzz/default.nix
+@@ -34,11 +34,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "libcap";
--  version = "2.67";
-+  version = "2.68";
+   pname = "harfbuzz${lib.optionalString withIcu "-icu"}";
+-  version = "7.1.0";
++  version = "7.2.0";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/libs/security/linux-privs/libcap2/${pname}-${version}.tar.xz";
--    sha256 = "sha256-zpsi/cJxvrba51Q9pfdM8ky4LmhIz9CIpaBp3sXqUZg=";
-+    sha256 = "sha256-kL47bUG+X4GuSwPsdgErDSfIKSk2hPbAW2XV+cznJLI=";
+     url = "https://github.com/harfbuzz/harfbuzz/releases/download/${version}/harfbuzz-${version}.tar.xz";
+-    hash = "sha256-8TWmHNRkye1ryYI3ZMGI8nbDhQqNyQRijeKoeWa3B3s=";
++    hash = "sha256-/FVgyAfq4O/V+VtapMZYAMeo7tZkIAimsefj//94c8w=";
    };
  
-   outputs = [ "out" "dev" "lib" "man" "doc" ]
+   postPatch = ''
