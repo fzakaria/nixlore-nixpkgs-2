@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lightly-boehs: init at 0.4.1
-Date: Wed, 10 May 2023 16:19:23 +0000
-Message-ID: <230512.c1542484614@nixpkgs.nixlore.dev>
-In-Reply-To: <230512@nixpkgs.nixlore.dev>
-References: <230512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-risczero: init at 0.14.0
+Date: Wed, 10 May 2023 17:10:49 +0000
+Message-ID: <230482.rc1190194489@nixpkgs.nixlore.dev>
+In-Reply-To: <230482.rc1189164317@nixpkgs.nixlore.dev>
+References: <230482@nixpkgs.nixlore.dev> <230482.rc1189164317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230512#issuecomment-1542484614
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230482#discussion_r1190194489
+X-GitHub-Login: cameronfyfe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately there's one thing missing. The changes to the maintainers list need to be in a separate commit with the title `maintainers: add hikari`. After that its good to go :) Thank you!
+> diff --git a/pkgs/development/tools/rust/cargo-risczero/default.nix b/pkgs/development/tools/rust/cargo-risczero/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = [
+> +    openssl
+> +  ];
+
+Added this and `darwin` to the package inputs, builds and seems to work on mac x86 now.
