@@ -1,17 +1,15 @@
-From: "Minion3665" <Minion3665@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prismlauncher: add unwrapped packages
-Date: Tue, 09 May 2023 21:45:15 +0000
-Message-ID: <229918.r1419499118@nixpkgs.nixlore.dev>
-In-Reply-To: <229918@nixpkgs.nixlore.dev>
-References: <229918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.75.0 -> 0.76.1
+Date: Wed, 10 May 2023 01:32:48 +0000
+Message-ID: <229768.c1541156717@nixpkgs.nixlore.dev>
+In-Reply-To: <229768@nixpkgs.nixlore.dev>
+References: <229768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229918#pullrequestreview-1419499118
-X-GitHub-Login: Minion3665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229768#issuecomment-1541156717
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Minion3665 <Minion3665@users.noreply.github.com>
+This broke `aarch64-darwin`: https://github.com/NixOS/nixpkgs/runs/13221510088
