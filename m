@@ -1,27 +1,29 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onioncircuits: 0.5 -> 0.7
-Date: Wed, 10 May 2023 06:00:30 +0000
-Message-ID: <230885.rc1189393372@nixpkgs.nixlore.dev>
-In-Reply-To: <230885.rc1188788321@nixpkgs.nixlore.dev>
-References: <230885@nixpkgs.nixlore.dev> <230885.rc1188788321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] health: init at 0.94.0
+Date: Wed, 10 May 2023 06:03:07 +0000
+Message-ID: <230896.rc1189395002@nixpkgs.nixlore.dev>
+In-Reply-To: <230896.rc1189389940@nixpkgs.nixlore.dev>
+References: <230896@nixpkgs.nixlore.dev> <230896.rc1189389940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230885#discussion_r1189393372
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230896#discussion_r1189395002
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/onioncircuits/default.nix b/pkgs/tools/security/onioncircuits/default.nix
-> @@ -1,31 +1,54 @@
+> diff --git a/pkgs/applications/misc/health/default.nix b/pkgs/applications/misc/health/default.nix
+> @@ -0,0 +1,75 @@
 > [...]
->      rev = version;
->      sha256 = "13mqif9b9iajpkrl9ijspdnvy82kxhprxd5mw3njk68rcn4z2pcm";
->    };
->  
-> -  nativeBuildInputs = [ intltool ];
-> -  buildInputs = [ gtk3 gobject-introspection ];
-> -  propagatedBuildInputs =  with python3.pkgs; [ stem distutils_extra pygobject3 ];
-> +  format = "other";
+> +    blueprint-compiler
+> +  ];
+> +
+> +  buildInputs = [
+> +    libadwaita
+> +    libsecret
+> +    tracker
+> +  ];
 
-It's a legacy distutils build, but it uses a source layout that setuptools is unhappy with, which is the current source of trouble with the build. Overriding the phases lets us use distutils directly (until Python drops it in 3.12).
+https://github.com/NixOS/nixpkgs/assets/9713184/35552a4c-f169-4998-b308-6d3840d33267
+
+~Still building on `x86_64-darwin`~ Works.
