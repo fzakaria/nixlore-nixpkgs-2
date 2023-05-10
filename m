@@ -1,23 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sonos-websocket: 0.1.0 -> 0.1.1
-Date: Wed, 10 May 2023 07:12:42 +0000
-Message-ID: <231009.c1541470362@nixpkgs.nixlore.dev>
-In-Reply-To: <231009@nixpkgs.nixlore.dev>
-References: <231009@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2023-05-10
+Date: Wed, 10 May 2023 07:13:31 +0000
+Message-ID: <231026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231009#issuecomment-1541470362
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231009` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+According to [23.05 schedule](https://github.com/NixOS/nixpkgs/issues/223562), breaking changes aren't allowed anymore (except desktop environments).
 
-  5 packages built:
+##### Helpful links
 
-- home-assistant-component-tests.sonos
-- python310Packages.sonos-websocket
-- python310Packages.sonos-websocket.dist
-- python311Packages.sonos-websocket
-- python311Packages.sonos-websocket.dist
+- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/229429
+- - - 
+##### Mass breakages
+(will be edited based on progress)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231026
+base-commit: b4286ceedd42e457222047c3fbb18ff23707d23b
