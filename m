@@ -1,13 +1,13 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yuzu: update, switch to qt6, clean up, etc
-Date: Wed, 10 May 2023 09:12:33 +0000
-Message-ID: <228872.rc1189598729@nixpkgs.nixlore.dev>
-In-Reply-To: <228872.patch.f08af5a3d41e@nixpkgs.nixlore.dev>
-References: <228872@nixpkgs.nixlore.dev> <228872.patch.f08af5a3d41e@nixpkgs.nixlore.dev>
+Date: Wed, 10 May 2023 09:13:32 +0000
+Message-ID: <228872.rc1189600900@nixpkgs.nixlore.dev>
+In-Reply-To: <228872.rc1189598729@nixpkgs.nixlore.dev>
+References: <228872@nixpkgs.nixlore.dev> <228872.rc1189598729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228872#discussion_r1189598729
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228872#discussion_r1189600900
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # use system libraries
 > +    "-DYUZU_USE_EXTERNAL_SDL2=OFF"
 
-Shouldn't this be ON if we want to use the system libraries?
-
-EDIT: no. Apparently `USE_EXTERNAL_SDL2` makes it compile its own SDL2 rather than using precompiled SDL2 binaries :upside_down_face:
+No. "External" here means "from the `external` directory in the repo". I don't know why.
