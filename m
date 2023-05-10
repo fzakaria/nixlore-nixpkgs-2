@@ -1,13 +1,13 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ntfy-sh: build node dependencies with nodejs_18
-Date: Wed, 10 May 2023 10:36:39 +0000
-Message-ID: <230188.rc1189713304@nixpkgs.nixlore.dev>
+Date: Wed, 10 May 2023 10:38:28 +0000
+Message-ID: <230188.rc1189715043@nixpkgs.nixlore.dev>
 In-Reply-To: <230188.rc1189167721@nixpkgs.nixlore.dev>
 References: <230188@nixpkgs.nixlore.dev> <230188.rc1189167721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230188#discussion_r1189713304
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230188#discussion_r1189715043
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    buildInputs = [ pixman cairo pango ];
 > +  };
 
-Huh, that's weird... I see those same results (on `x86_64-linux` nixos-unstable) from `nix why-depends`. Still, simply changing the node2nix stuff to `nodejs_18` results in build errors that can only be fixed by including the changes in `default.nix`. Perhaps because it's a sub-derivation (`node-dependencies-ntfy`) that gets built? But that also depends on `nodejs_18` in the end... I have no clue... :(
+Tbh I'm happy to merge as-is if it fixes it for you. It was just weird, because I did remove those lines from this branch to be sure it still built fine, and it did (in fact it actually just substituted from the cache since without those lines this is a zero-rebuild PR)
