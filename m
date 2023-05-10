@@ -1,15 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 113.0.5672.63 -> 113.0.5672.92
-Date: Wed, 10 May 2023 21:26:09 +0000
-Message-ID: <230948.merged.1683753969@nixpkgs.nixlore.dev>
-In-Reply-To: <230948@nixpkgs.nixlore.dev>
-References: <230948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.11] libssh: 0.10.0 -> 0.10.5
+Date: Wed, 10 May 2023 21:41:28 +0000
+Message-ID: <231037.r1421413514@nixpkgs.nixlore.dev>
+In-Reply-To: <231037@nixpkgs.nixlore.dev>
+References: <231037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230948
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231037#pullrequestreview-1421413514
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c211eb0642a15967ca3261a492fce80221880e3.
+Approved.
+
+Built `passthru.tests` on macos 10.15 & nixos x86_64, along with `pkgsStatic`, `pkgsMusl` & `pkgsCross.aarch64-multiplatform` variants.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
