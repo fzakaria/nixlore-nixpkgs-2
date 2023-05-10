@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.{shiboken,pyside}6: init at 6.5.0
-Date: Wed, 10 May 2023 09:31:52 +0000
-Message-ID: <230986.rc1189629838@nixpkgs.nixlore.dev>
-In-Reply-To: <230986.patch.32d6e945275e@nixpkgs.nixlore.dev>
-References: <230986@nixpkgs.nixlore.dev> <230986.patch.32d6e945275e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-psn-gui: fix build, cleanup
+Date: Wed, 10 May 2023 09:33:26 +0000
+Message-ID: <230854.r1420202393@nixpkgs.nixlore.dev>
+In-Reply-To: <230854@nixpkgs.nixlore.dev>
+References: <230854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230986#discussion_r1189629838
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230854#pullrequestreview-1420202393
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyside6/default.nix b/pkgs/development/python-modules/pyside6/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    ninja
-> +  ];
-> +
-> +  buildInputs = [
-> +    python
+Approved.
 
-Should `python` be in `nativeBuildInputs` instead?
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
