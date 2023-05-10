@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] libjpeg: 2.1.4 -> 2.1.5.1
-Date: Wed, 10 May 2023 07:13:52 +0000
-Message-ID: <231026.patch.02dfea94468f@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] llvmPackages_git.llvm: backport patch for musl 1.2.4
+Date: Wed, 10 May 2023 07:13:53 +0000
+Message-ID: <231026.patch.83d1459330ec@nixpkgs.nixlore.dev>
 In-Reply-To: <231026@nixpkgs.nixlore.dev>
 References: <231026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/02dfea94468f8b795b0e1347745c1d06b48a4a88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/83d1459330ec3da2111a512074895435e0f7390a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libjpeg-turbo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/llvm/git/llvm/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/libjpeg-turbo/default.nix b/pkgs/development/libraries/libjpeg-turbo/default.nix
-index ab08435721fd..b6902050b5d5 100644
---- a/pkgs/development/libraries/libjpeg-turbo/default.nix
-+++ b/pkgs/development/libraries/libjpeg-turbo/default.nix
-@@ -31,13 +31,13 @@ assert !(enableJpeg7 && enableJpeg8);  # pick only one or none, not both
- stdenv.mkDerivation rec {
+diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
+index ae8e1385bd8f..634cd7829533 100644
+--- a/pkgs/development/compilers/llvm/git/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/git/llvm/default.nix
+@@ -134,6 +134,13 @@ in stdenv.mkDerivation (rec {
+     # It's not clear to me why this isn't an issue for LLVM developers running
+     # on macOS (nothing about this _seems_ nix specific)..
+     ./lit-shell-script-runner-set-dyld-library-path.patch
++
++    # Fix musl build.
++    (fetchpatch {
++      url = "https://github.com/llvm/llvm-project/commit/5cd554303ead0f8891eee3cd6d25cb07f5a7bf67.patch";
++      relative = "llvm";
++      hash = "sha256-XPbvNJ45SzjMGlNUgt/IgEvM2dHQpDOe6woUJY+nUYA=";
++    })
+   ] ++ lib.optionals enablePolly [
+     ./gnu-install-dirs-polly.patch
  
-   pname = "libjpeg-turbo";
--  version = "2.1.4";
-+  version = "2.1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "libjpeg-turbo";
-     repo = "libjpeg-turbo";
-     rev = version;
--    sha256 = "sha256-1NRoVIL3zXX1D6iOf2FCrwBEcDW7TYFbdIbCTjY1m8Q=";
-+    sha256 = "sha256-96SBBZp+/4WkXLvHKSPItNi5WuzdVccI/ZcbJOFjYYk=";
-   };
- 
-   # This is needed by freeimage
