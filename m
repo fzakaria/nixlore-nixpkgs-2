@@ -1,17 +1,15 @@
-From: "mayjs" <mayjs@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] joplin-desktop: 2.10.4 -> 2.10.18
-Date: Wed, 10 May 2023 19:51:11 +0000
-Message-ID: <223134.c1542722121@nixpkgs.nixlore.dev>
+Date: Wed, 10 May 2023 20:07:06 +0000
+Message-ID: <223134.merged.1683749226@nixpkgs.nixlore.dev>
 In-Reply-To: <223134@nixpkgs.nixlore.dev>
 References: <223134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223134#issuecomment-1542722121
-X-GitHub-Login: mayjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223134
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey @mayjs, apparently I missed your ping. Can you update to 2.10.17?
-
-Sure, I updated to the most recent version again (2.10.18). Thanks for taking a look at this!
+Merged into master as 3c4a0ecdb0a61436b2b2bba2c52bf6bb3cea3786.
