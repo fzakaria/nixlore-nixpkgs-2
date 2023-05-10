@@ -1,17 +1,17 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compilation of gfortran failed for riscv64
-Date: Wed, 10 May 2023 03:36:17 +0000
-Message-ID: <230626.c1541300672@nixpkgs.nixlore.dev>
-In-Reply-To: <230626@nixpkgs.nixlore.dev>
-References: <230626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: disable auditing if it's broken
+Date: Wed, 10 May 2023 03:38:04 +0000
+Message-ID: <230956.r1419732035@nixpkgs.nixlore.dev>
+In-Reply-To: <230956@nixpkgs.nixlore.dev>
+References: <230956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230626#issuecomment-1541300672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230956#pullrequestreview-1419732035
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, it would be nice to have `/build/build/riscv64-unknown-linux-gnu/libgfortran/config.log`.
+Approved.
 
-One of these days I am going to submit a PR that modifies `setup.sh` to cat `config.log` into the build stderr on failed builds...
+Reviewed-by: ghost <ghost@users.noreply.github.com>
