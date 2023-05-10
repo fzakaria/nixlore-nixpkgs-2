@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pwndbg: 2022.12.19 -> 2023.07.17
-Date: Wed, 10 May 2023 13:59:40 +0000
-Message-ID: <222046.rc1189957392@nixpkgs.nixlore.dev>
+Date: Wed, 10 May 2023 14:15:54 +0000
+Message-ID: <222046.rc1189980697@nixpkgs.nixlore.dev>
 In-Reply-To: <222046.rc1189955712@nixpkgs.nixlore.dev>
 References: <222046@nixpkgs.nixlore.dev> <222046.rc1189955712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222046#discussion_r1189957392
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222046#discussion_r1189980697
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        --prefix PATH : ${binPath} \
 > +      --set LC_CTYPE "C.UTF-8" \
 
-Mhm. I don't thing we have C.utf-8 on macOS actually.
+Hmm, yes, on macos we need recompile gdb with custom charset.. :(
