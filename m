@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ivan-tkatchev" <ivan-tkatchev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tessen: 2.2.0 -> 2.2.1
-Date: Wed, 10 May 2023 04:40:47 +0000
-Message-ID: <230998.patch.041e0686e96f@nixpkgs.nixlore.dev>
-In-Reply-To: <230998@nixpkgs.nixlore.dev>
-References: <230998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-jsonfield: 1.0.1.post0 -> 1.0.1.post0+2023-04-24
+Date: Wed, 10 May 2023 04:48:18 +0000
+Message-ID: <230979.r1419774340@nixpkgs.nixlore.dev>
+In-Reply-To: <230979@nixpkgs.nixlore.dev>
+References: <230979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230998/commits/041e0686e96fc691662f4cf0a9a2b3f64335e37f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230979#pullrequestreview-1419774340
+X-GitHub-Login: ivan-tkatchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/tessen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/tessen/default.nix b/pkgs/tools/security/tessen/default.nix
-index 97a35414a22b..1113134a1451 100644
---- a/pkgs/tools/security/tessen/default.nix
-+++ b/pkgs/tools/security/tessen/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "tessen";
--  version = "2.2.0";
-+  version = "2.2.1";
- 
-   src = fetchFromSourcehut {
-     owner = "~ayushnix";
-     repo  = pname;
-     rev = "v${version}";
--    sha256  = "sha256-7hiH1il9vFkrld5wFU+jT7IuudKwigO7ggFuwVbkvYw=";
-+    sha256  = "sha256-8hhYOd5h55kl7ChqdyRzsaxzWLpX41aqG8LfznmbFWw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles scdoc ];
+Seems ok.
+
+Reviewed-by: ivan-tkatchev <ivan-tkatchev@users.noreply.github.com>
