@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] k3d: rename kube3d to k3d
-Date: Tue, 09 May 2023 21:07:06 +0000
-Message-ID: <172340.rc1189132659@nixpkgs.nixlore.dev>
-In-Reply-To: <172340.patch.c69ca316dccb@nixpkgs.nixlore.dev>
-References: <172340@nixpkgs.nixlore.dev> <172340.patch.c69ca316dccb@nixpkgs.nixlore.dev>
+Date: Wed, 10 May 2023 11:46:09 +0000
+Message-ID: <172340.rc1189786666@nixpkgs.nixlore.dev>
+In-Reply-To: <172340.rc1189132659@nixpkgs.nixlore.dev>
+References: <172340@nixpkgs.nixlore.dev> <172340.rc1189132659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172340#discussion_r1189132659
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172340#discussion_r1189786666
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,7 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +  # k3d was a 3d editing software k-3d - "k3d has been removed because it was broken and has seen no release since 2016" Added 2022-01-04
 > +  # now kube3d/k3d will take it's place
 
-This comment wouldn't have been necessary.
-
-```suggestion
-```
+It's just a bit of extra context because it's taking over an old alias
+We can remove the comment when the alias is removed :shrug:
