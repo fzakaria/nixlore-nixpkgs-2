@@ -1,35 +1,15 @@
-From: "Travis A. Everett" <travis.a.everett@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] doxygen: add output for examples
-Date: Wed, 10 May 2023 07:14:37 +0000
-Message-ID: <231026.patch.e5c113e3e790@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] Merge pull request #229893 from mweinelt/django-3.2.19
+Date: Wed, 10 May 2023 07:14:38 +0000
+Message-ID: <231026.patch.182b2186b91e@nixpkgs.nixlore.dev>
 In-Reply-To: <231026@nixpkgs.nixlore.dev>
 References: <231026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/e5c113e3e79047f1f60a551cbf28c2ca85853a05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/182b2186b91e479e9c543f2b34cc8068f2af8f2a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/documentation/doxygen/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
-index 2790c3341754..29f4fcfd4ae8 100644
---- a/pkgs/development/tools/documentation/doxygen/default.nix
-+++ b/pkgs/development/tools/documentation/doxygen/default.nix
-@@ -41,6 +41,12 @@ stdenv.mkDerivation rec {
-   env.NIX_CFLAGS_COMPILE =
-     lib.optionalString stdenv.isDarwin "-mmacosx-version-min=10.9";
- 
-+  # put examples in an output so people/tools can test against them
-+  outputs = [ "out" "examples" ];
-+  postInstall = ''
-+    cp -r ../examples $examples
-+  '';
-+
-   meta = {
-     license = lib.licenses.gpl2Plus;
-     homepage = "https://www.doxygen.nl/";
+[nixlore: commit 182b2186b91e479e9c543f2b34cc8068f2af8f2a is a merge and has no patch of its own.]
