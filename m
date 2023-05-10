@@ -1,29 +1,29 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] llvm_15: backport patch for musl 1.2.4
-Date: Wed, 10 May 2023 07:13:54 +0000
-Message-ID: <231026.patch.776ba7a41013@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] llvm_14: backport patch for musl 1.2.4
+Date: Wed, 10 May 2023 07:13:55 +0000
+Message-ID: <231026.patch.7a9443a4fefe@nixpkgs.nixlore.dev>
 In-Reply-To: <231026@nixpkgs.nixlore.dev>
 References: <231026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/776ba7a41013ff4c6de306d1f63815bf15e5f5ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/7a9443a4fefe5118e4d45b70cdaab4edd2cd11b1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/15/llvm/default.nix | 7 +++++++
+ pkgs/development/compilers/llvm/14/llvm/default.nix | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/15/llvm/default.nix b/pkgs/development/compilers/llvm/15/llvm/default.nix
-index de98c4361531..7742fc0a186c 100644
---- a/pkgs/development/compilers/llvm/15/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/15/llvm/default.nix
-@@ -142,6 +142,13 @@ in stdenv.mkDerivation (rec {
-     # It's not clear to me why this isn't an issue for LLVM developers running
-     # on macOS (nothing about this _seems_ nix specific)..
-     ./lit-shell-script-runner-set-dyld-library-path.patch
+diff --git a/pkgs/development/compilers/llvm/14/llvm/default.nix b/pkgs/development/compilers/llvm/14/llvm/default.nix
+index e4c004d24ac3..06b549983527 100644
+--- a/pkgs/development/compilers/llvm/14/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/14/llvm/default.nix
+@@ -87,6 +87,13 @@ in stdenv.mkDerivation (rec {
+ 
+   patches = [
+     ./gnu-install-dirs.patch
 +
 +    # Fix musl build.
 +    (fetchpatch {
@@ -31,6 +31,6 @@ index de98c4361531..7742fc0a186c 100644
 +      relative = "llvm";
 +      hash = "sha256-XPbvNJ45SzjMGlNUgt/IgEvM2dHQpDOe6woUJY+nUYA=";
 +    })
-   ] ++ lib.optionals enablePolly [
-     ./gnu-install-dirs-polly.patch
+   ] ++ lib.optional enablePolly ./gnu-install-dirs-polly.patch;
  
+   postPatch = optionalString stdenv.isDarwin ''
