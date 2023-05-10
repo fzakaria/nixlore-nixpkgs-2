@@ -1,13 +1,13 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3.pkgs.{shiboken,pyside}6: init at 6.5.0
-Date: Wed, 10 May 2023 11:38:41 +0000
-Message-ID: <230986.rc1189779108@nixpkgs.nixlore.dev>
+Date: Wed, 10 May 2023 11:44:22 +0000
+Message-ID: <230986.rc1189784577@nixpkgs.nixlore.dev>
 In-Reply-To: <230986.rc1189764817@nixpkgs.nixlore.dev>
 References: <230986@nixpkgs.nixlore.dev> <230986.rc1189764817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230986#discussion_r1189779108
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230986#discussion_r1189784577
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    cd sources/${pname}
 
-Just tested it, won't work because inside the archive there's a subdirectory called `pyside-setup-everywhere-src-6.5`
+So `sourceRoot = "pyside-setup-everywhere-src-${lib.versions.majorMinor version}/sources/${pname}";` should work.
