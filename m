@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gexiv2:_0.14.0_=E2=86=92_0.14.1?=
-Date: Wed, 10 May 2023 03:53:35 +0000
-Message-ID: <230503.merged.1683690815@nixpkgs.nixlore.dev>
-In-Reply-To: <230503@nixpkgs.nixlore.dev>
-References: <230503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: build node dependencies with nodejs_18
+Date: Wed, 10 May 2023 04:59:43 +0000
+Message-ID: <230188.rc1189360285@nixpkgs.nixlore.dev>
+In-Reply-To: <230188.rc1189167721@nixpkgs.nixlore.dev>
+References: <230188@nixpkgs.nixlore.dev> <230188.rc1189167721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230503
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230188#discussion_r1189360285
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7caa1b575c10a47ce979ca672aeea59ed21f97e8.
+> diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
+> @@ -1,12 +1,16 @@
+> [...]
+>    nodeDependencies = (import ./node-composition.nix {
+>      inherit pkgs nodejs;
+>      inherit (stdenv.hostPlatform) system;
+> -  }).nodeDependencies;
+> +  }).nodeDependencies.override {
+> +    nativeBuildInputs = [ pkg-config ];
+> +    buildInputs = [ pixman cairo pango ];
+> +  };
+
+Actually it doesn't build without. With `nodejs_14` it built just fine, but with 16 and 18 this was necessary. If you can get it to build without this, that would obviously be better!
