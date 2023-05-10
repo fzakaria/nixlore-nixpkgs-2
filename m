@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firmware-manager: remove unused arguments
-Date: Wed, 10 May 2023 06:05:42 +0000
-Message-ID: <230972.merged.1683698742@nixpkgs.nixlore.dev>
-In-Reply-To: <230972@nixpkgs.nixlore.dev>
-References: <230972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocfft: split kernel compilation into separate derivations
+Date: Wed, 10 May 2023 06:07:27 +0000
+Message-ID: <230881.rc1189397718@nixpkgs.nixlore.dev>
+In-Reply-To: <230881.patch.9dc0b2f3b5fe@nixpkgs.nixlore.dev>
+References: <230881@nixpkgs.nixlore.dev> <230881.patch.9dc0b2f3b5fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230972
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230881#discussion_r1189397718
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6a9169ae340f310043b9f6adf16ed35efb2246d.
+> diff --git a/pkgs/development/libraries/rocfft/default.nix b/pkgs/development/libraries/rocfft/default.nix
+> @@ -16,138 +16,40 @@
+>  , fftwFloat
+>  , buildTests ? false
+>  , buildBenchmarks ? false
+> +, gpuTargets ? [
+
+I suggest using hip.gpuTargets and adding the xnacks.
