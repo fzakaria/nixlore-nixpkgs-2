@@ -1,44 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sqlalchemy: 2.0.9 -> 2.0.13
-Date: Wed, 10 May 2023 22:50:14 +0000
-Message-ID: <231181.patch.dda789409e32@nixpkgs.nixlore.dev>
-In-Reply-To: <231181@nixpkgs.nixlore.dev>
-References: <231181@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_megacmd:_1.6.1_=E2=86=92_1.6.3?=
+Date: Wed, 10 May 2023 22:50:25 +0000
+Message-ID: <231182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231181/commits/dda789409e32aa58c43b737b7299f4c309b43ca9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231182
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_10
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_11
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_12
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_13
----
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 691b67df1696..a8bd111f26df 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -41,7 +41,7 @@
- 
- buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "2.0.9";
-+  version = "2.0.13";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-     owner = "sqlalchemy";
-     repo = "sqlalchemy";
-     rev = "refs/tags/rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-0WlRZ7Kv6owtZB+PDFKk+8dxEL4p3QQrRPq8eQd2PqM=";
-+    hash = "sha256-tKxzKv0Ng0saybeFJNleCN5D8gOFw4z9m858OeddJH0=";
-   };
- 
-   nativeBuildInputs =[
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231182
+base-commit: 6034ebb9ff1c4694fc8ac31ddef76e3590d08241
