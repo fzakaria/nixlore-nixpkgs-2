@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "levigross" <levigross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-cryptography: include missing source files
-Date: Wed, 10 May 2023 13:11:57 +0000
-Message-ID: <229505.merged.1683724317@nixpkgs.nixlore.dev>
-In-Reply-To: <229505@nixpkgs.nixlore.dev>
-References: <229505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] remmina: Use the system's cert store
+Date: Wed, 10 May 2023 13:16:49 +0000
+Message-ID: <229485.rc1189897356@nixpkgs.nixlore.dev>
+In-Reply-To: <229485.rc1186907313@nixpkgs.nixlore.dev>
+References: <229485@nixpkgs.nixlore.dev> <229485.rc1186907313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229505
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229485#discussion_r1189897356
+X-GitHub-Login: levigross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51b8753ce840b6b8497d857f853666933d22afca.
+> diff --git a/pkgs/applications/networking/remote/remmina/default.nix b/pkgs/applications/networking/remote/remmina/default.nix
+> @@ -56,6 +56,7 @@ stdenv.mkDerivation rec {
+>  
+>    preFixup = ''
+>      gappsWrapperArgs+=(
+> +      --set SSL_CERT_DIR "/etc/ssl/certs/"
+
+Sorry I don't understand the question.
