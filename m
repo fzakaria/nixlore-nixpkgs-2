@@ -1,39 +1,139 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] gnupg: fix tests
-Date: Wed, 10 May 2023 16:28:27 +0000
-Message-ID: <231108.patch.ffb5d3d10595@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/gnupg: add systemd configuration
+Date: Wed, 10 May 2023 16:28:28 +0000
+Message-ID: <231108.patch.960a5142aa81@nixpkgs.nixlore.dev>
 In-Reply-To: <231108@nixpkgs.nixlore.dev>
 References: <231108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231108/commits/ffb5d3d10595919aa447ee46eb768ef46dfc0058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231108/commits/960a5142aa812a2df307a6fab65b25ad698e13b5
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gnupg/24.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+This depended on the systemd user configuration provided upstream in
+doc/examples.  However, this was all removed in:
 
-diff --git a/pkgs/tools/security/gnupg/24.nix b/pkgs/tools/security/gnupg/24.nix
-index 691c7c5a720c..9955d8bddbdd 100644
---- a/pkgs/tools/security/gnupg/24.nix
-+++ b/pkgs/tools/security/gnupg/24.nix
-@@ -6,6 +6,7 @@
- , withPcsc ? !enableMinimal, pcsclite
- , guiSupport ? stdenv.isDarwin, pinentry
- , withTpm2Tss ? !stdenv.isDarwin && !enableMinimal, tpm2-tss
-+, nixosTests
- }:
+https://github.com/gpg/gnupg/commit/eae28f1bd4a5632e8f8e85b7248d1c4d4a10a5ed
+---
+ nixos/modules/programs/gnupg.nix | 81 ++++++++++++++++++++++++++++++--
+ 1 file changed, 76 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
+index cb8d0ecff4cb..0ca159bdad0c 100644
+--- a/nixos/modules/programs/gnupg.nix
++++ b/nixos/modules/programs/gnupg.nix
+@@ -95,36 +95,107 @@ in
+   config = mkIf cfg.agent.enable {
+     # This overrides the systemd user unit shipped with the gnupg package
+     systemd.user.services.gpg-agent = mkIf (cfg.agent.pinentryFlavor != null) {
+-      serviceConfig.ExecStart = [ "" ''
+-        ${cfg.package}/bin/gpg-agent --supervised \
+-          --pinentry-program ${pkgs.pinentry.${cfg.agent.pinentryFlavor}}/bin/pinentry
+-      '' ];
++      unitConfig = {
++        Description = "GnuPG cryptographic agent and passphrase cache";
++        Documentation = "man:gpg-agent(1)";
++        Requires = [ "gpg-agent.socket" ];
++      };
++      serviceConfig = {
++        ExecStart = ''
++          ${cfg.package}/bin/gpg-agent --supervised \
++            --pinentry-program ${pkgs.pinentry.${cfg.agent.pinentryFlavor}}/bin/pinentry
++        '';
++        ExecReload = "${cfg.package}/bin/gpgconf --reload gpg-agent";
++      };
+     };
  
- assert guiSupport -> enableMinimal == false;
-@@ -85,7 +86,7 @@ stdenv.mkDerivation rec {
+     systemd.user.sockets.gpg-agent = {
++      unitConfig = {
++        Description = "GnuPG cryptographic agent and passphrase cache";
++        Documentation = "man:gpg-agent(1)";
++      };
++      socketConfig = {
++        ListenStream = "%t/gnupg/S.gpg-agent";
++        FileDescriptorName = "std";
++        SocketMode = "0600";
++        DirectoryMode = "0700";
++      };
+       wantedBy = [ "sockets.target" ];
+     };
  
-   enableParallelBuilding = true;
+     systemd.user.sockets.gpg-agent-ssh = mkIf cfg.agent.enableSSHSupport {
++      unitConfig = {
++        Description = "GnuPG cryptographic agent (ssh-agent emulation)";
++        Documentation = "man:gpg-agent(1) man:ssh-add(1) man:ssh-agent(1) man:ssh(1)";
++      };
++      socketConfig = {
++        ListenStream = "%t/gnupg/S.gpg-agent.ssh";
++        FileDescriptorName = "ssh";
++        Service = "gpg-agent.service";
++        SocketMode = "0600";
++        DirectoryMode = "0700";
++      };
+       wantedBy = [ "sockets.target" ];
+     };
  
--  passthru.tests.connman = lib.nixosTests.gnupg;
-+  passthru.tests.connman = nixosTests.gnupg;
+     systemd.user.sockets.gpg-agent-extra = mkIf cfg.agent.enableExtraSocket {
++      unitConfig = {
++        Description = "GnuPG cryptographic agent and passphrase cache (restricted)";
++        Documentation = "man:gpg-agent(1)";
++      };
++      socketConfig = {
++        ListenStream = "%t/gnupg/S.gpg-agent.extra";
++        FileDescriptorName = "extra";
++        Service = "gpg-agent.service";
++        SocketMode = "0600";
++        DirectoryMode = "0700";
++      };
+       wantedBy = [ "sockets.target" ];
+     };
  
-   meta = with lib; {
-     homepage = "https://gnupg.org";
+     systemd.user.sockets.gpg-agent-browser = mkIf cfg.agent.enableBrowserSocket {
++      unitConfig = {
++        Description = "GnuPG cryptographic agent and passphrase cache (access for web browsers)";
++        Documentation = "man:gpg-agent(1)";
++      };
++      socketConfig = {
++        ListenStream = "%t/gnupg/S.gpg-agent.browser";
++        FileDescriptorName = "browser";
++        Service = "gpg-agent.service";
++        SocketMode = "0600";
++        DirectoryMode = "0700";
++      };
+       wantedBy = [ "sockets.target" ];
+     };
+ 
++    systemd.user.services.dirmngr = mkIf cfg.dirmngr.enable {
++      unitConfig = {
++        Description = "GnuPG network certificate management daemon";
++        Documentation = "man:dirmngr(8)";
++        Requires = "dirmngr.socket";
++      };
++      serviceConfig = {
++        ExecStart = "${cfg.package}/bin/dirmngr --supervised";
++        ExecReload = "${cfg.package}/bin/gpgconf --reload dirmngr";
++      };
++    };
++
+     systemd.user.sockets.dirmngr = mkIf cfg.dirmngr.enable {
++      unitConfig = {
++        Description = "GnuPG network certificate management daemon";
++        Documentation = "man:dirmngr(8)";
++      };
++      socketConfig = {
++        ListenStream = "%t/gnupg/S.dirmngr";
++        SocketMode = "0600";
++        DirectoryMode = "0700";
++      };
+       wantedBy = [ "sockets.target" ];
+     };
+ 
+     services.dbus.packages = mkIf (cfg.agent.pinentryFlavor == "gnome3") [ pkgs.gcr ];
+ 
+     environment.systemPackages = with pkgs; [ cfg.package ];
+-    systemd.packages = [ cfg.package ];
+ 
+     environment.interactiveShellInit = ''
+       # Bind gpg-agent to this TTY if gpg commands are used.
