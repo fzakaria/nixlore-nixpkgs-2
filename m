@@ -1,15 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dvc-data: 0.47.2 -> 0.48.1
-Date: Wed, 10 May 2023 12:27:13 +0000
-Message-ID: <231036.merged.1683721633@nixpkgs.nixlore.dev>
-In-Reply-To: <231036@nixpkgs.nixlore.dev>
-References: <231036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bitwarden: 2023.3.2 -> 2023.4.0; backport update to build against Node 18
+Date: Wed, 10 May 2023 12:27:59 +0000
+Message-ID: <230971.rc1189835896@nixpkgs.nixlore.dev>
+In-Reply-To: <230971.patch.7e50f350d309@nixpkgs.nixlore.dev>
+References: <230971@nixpkgs.nixlore.dev> <230971.patch.7e50f350d309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231036
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230971#discussion_r1189835896
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da7eb33c2e6af3c19f44a7daa5eefc548f07318b.
+> diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
+> @@ -22,23 +23,32 @@ let
+> [...]
+>      repo = "clients";
+>      rev = "desktop-v${version}";
+> -    sha256 = "sha256-KQDM7XDUA+yRv8y1K//rMCs4J36df42RVsiAXazJeYQ=";
+> +    sha256 = "sha256-TTKDl6Py3k+fAy/kcyiMbAAKQdhVnZTyRXV8D/VpKBE=";
+>    };
+>  
+> +  patches = [
+> +    (fetchurl {
+
+```suggestion
+    (fetchpatch {
+```
+and please update the patch
