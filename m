@@ -1,15 +1,18 @@
-From: "SharkLava" <SharkLava@users.noreply.github.com>
+From: "Joshua-Mastachi" <Joshua-Mastachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Mirdorph
-Date: Wed, 10 May 2023 03:56:04 +0000
-Message-ID: <209342.c1541317574@nixpkgs.nixlore.dev>
-In-Reply-To: <209342@nixpkgs.nixlore.dev>
-References: <209342@nixpkgs.nixlore.dev>
+Subject: Re: Lilypond build may need FONTCONFIG configuration
+Date: Wed, 10 May 2023 05:00:25 +0000
+Message-ID: <209525.c1541354521@nixpkgs.nixlore.dev>
+In-Reply-To: <209525@nixpkgs.nixlore.dev>
+References: <209525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209342#issuecomment-1541317574
-X-GitHub-Login: SharkLava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209525#issuecomment-1541354521
+X-GitHub-Login: Joshua-Mastachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oooh ill look into them, thanks!
+> Make sure you're pointing to a recent enough nixpkgs commit from the master branch, such as [a237301]
+
+Can you tell me how to do that?
+I'm not that used to Nix yet and I need this to work
