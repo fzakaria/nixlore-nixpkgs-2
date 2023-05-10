@@ -1,44 +1,74 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "Jack Leightcap" <jack@leightcap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.find-libpython: init at 0.3.0
-Date: Wed, 10 May 2023 23:01:09 +0000
-Message-ID: <231183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.find-libpython: init at 0.3.0
+Date: Wed, 10 May 2023 23:01:10 +0000
+Message-ID: <231183.patch.4549cf6b2fb4@nixpkgs.nixlore.dev>
+In-Reply-To: <231183@nixpkgs.nixlore.dev>
+References: <231183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231183/commits/4549cf6b2fb41f21ec42f4070edb3ba266b28806
 X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-> Finds the libpython associated with the current Python environment, wherever it may be hiding.
-
 https://github.com/ktbarrett/find_libpython
 
-Packaged to un-break the cocotb package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Jack Leightcap <jack@leightcap.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231183
-base-commit: 6948ef4deff7a72ebe5242244bd3730e8542b925
+ .../python-modules/find-libpython/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/find-libpython/default.nix
+
+diff --git a/pkgs/development/python-modules/find-libpython/default.nix b/pkgs/development/python-modules/find-libpython/default.nix
+new file mode 100644
+index 000000000000..21ce69e071d7
+--- /dev/null
++++ b/pkgs/development/python-modules/find-libpython/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "find-libpython";
++  version = "0.3.0";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "find_libpython";
++    sha256 = "sha256-bn/l2a9/rW3AZstVFaDpyQpx8f6yuy+OTNu0+DJ26eU=";
++  };
++
++  disabled = pythonOlder "3.7";
++
++  pythonImportsCheck = [ "find_libpython" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = with lib; {
++    description = "Finds the libpython associated with your environment, wherever it may be hiding";
++    changelog = "https://github.com/ktbarrett/find_libpython/releases/tag/${version}";
++    homepage = "https://github.com/ktbarrett/find_libpython";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jleightcap ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 26b7aee601cb..a2eec717c74d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3513,6 +3513,8 @@ self: super: with self; {
+ 
+   findimports = callPackage ../development/python-modules/findimports { };
+ 
++  find-libpython = callPackage ../development/python-modules/find-libpython { };
++
+   findpython = callPackage ../development/python-modules/findpython { };
+ 
+   fingerprints = callPackage ../development/python-modules/fingerprints { };
