@@ -1,33 +1,27 @@
-From: "aleksana" <me@aleksana.moe>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] adbfs-rootless: remove unused adb alias
-Date: Wed, 10 May 2023 09:30:50 +0000
-Message-ID: <231040.patch.ce10c265e5ca@nixpkgs.nixlore.dev>
-In-Reply-To: <231040@nixpkgs.nixlore.dev>
-References: <231040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.{shiboken,pyside}6: init at 6.5.0
+Date: Wed, 10 May 2023 09:31:52 +0000
+Message-ID: <230986.rc1189629838@nixpkgs.nixlore.dev>
+In-Reply-To: <230986.patch.32d6e945275e@nixpkgs.nixlore.dev>
+References: <230986@nixpkgs.nixlore.dev> <230986.patch.32d6e945275e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231040/commits/ce10c265e5ca31edcf6b570099e317325572e2e9
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230986#discussion_r1189629838
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyside6/default.nix b/pkgs/development/python-modules/pyside6/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    ninja
+> +  ];
+> +
+> +  buildInputs = [
+> +    python
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 013f7bda2c86..b4f797f2f76e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3650,9 +3650,7 @@ with pkgs;
- 
-   abootimg = callPackage ../development/mobile/abootimg { };
- 
--  adbfs-rootless = callPackage ../development/mobile/adbfs-rootless {
--    adb = androidenv.androidPkgs_9_0.platform-tools;
--  };
-+  adbfs-rootless = callPackage ../development/mobile/adbfs-rootless { };
- 
-   adb-sync = callPackage ../development/mobile/adb-sync {
-     inherit (androidenv.androidPkgs_9_0) platform-tools;
+Should `python` be in `nativeBuildInputs` instead?
