@@ -1,20 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.langchain: 0.0.158 -> 0.0.163
-Date: Wed, 10 May 2023 14:45:05 +0000
-Message-ID: <230436.c1542333311@nixpkgs.nixlore.dev>
-In-Reply-To: <230436@nixpkgs.nixlore.dev>
-References: <230436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/harmonia: init service
+Date: Wed, 10 May 2023 14:55:06 +0000
+Message-ID: <230550.merged.1683730506@nixpkgs.nixlore.dev>
+In-Reply-To: <230550@nixpkgs.nixlore.dev>
+References: <230550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230436#issuecomment-1542333311
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230550
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230436` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.langchain
-- python310Packages.langchain.dist
+Merged into master as 84b4373d8c9a47db5e50ec5f41483e4a6699f94a.
