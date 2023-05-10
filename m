@@ -1,42 +1,96 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.django-bootstrap4: init at 3.0.1
-Date: Wed, 10 May 2023 17:00:58 +0000
-Message-ID: <231115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.django-bootstrap4: init at 3.0.1
+Date: Wed, 10 May 2023 17:00:59 +0000
+Message-ID: <231115.patch.fa814e86a3db@nixpkgs.nixlore.dev>
+In-Reply-To: <231115@nixpkgs.nixlore.dev>
+References: <231115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231115/commits/fa814e86a3db82ef392b1a5a5eb9597632d75420
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/zostera/django-bootstrap4
-
-Tests require django with gdal.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231115
-base-commit: b25597c89cf28093af8880faf11d0871d0c3cb13
+ .../django-bootstrap4/default.nix             | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-bootstrap4/default.nix
+
+diff --git a/pkgs/development/python-modules/django-bootstrap4/default.nix b/pkgs/development/python-modules/django-bootstrap4/default.nix
+new file mode 100644
+index 000000000000..2e9530266d17
+--- /dev/null
++++ b/pkgs/development/python-modules/django-bootstrap4/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++# build-system
++, setuptools
++
++# dependencies
++, beautifulsoup4
++
++# tests
++, django
++, python
++}:
++
++buildPythonPackage rec {
++  pname = "django-bootstrap4";
++  version = "3.0.1";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "zostera";
++    repo = "django-bootstrap4";
++    rev = "v${version}";
++    hash = "sha256-5t6b/1921AMDqoYg7XC2peGxOBFE8XlvgGjHnTlQa4c=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    beautifulsoup4
++  ];
++
++  pythonImportsCheck = [
++    "bootstrap4"
++  ];
++
++  nativeCheckInputs = [
++    (django.override { withGdal = true; })
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    ${python.interpreter} manage.py test -v1 --noinput
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    description = "Bootstrap 4 integration with Django";
++    homepage = "https://github.com/zostera/django-bootstrap4";
++    changelog = "https://github.com/zostera/django-bootstrap4/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 566be5f269c5..e0ee0eca7fe4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2602,6 +2602,8 @@ self: super: with self; {
+ 
+   django-bootstrap3 = callPackage ../development/python-modules/django-bootstrap3 { };
+ 
++  django-bootstrap4 = callPackage ../development/python-modules/django-bootstrap4 { };
++
+   django-cache-url = callPackage ../development/python-modules/django-cache-url { };
+ 
+   django-cacheops = callPackage ../development/python-modules/django-cacheops { };
