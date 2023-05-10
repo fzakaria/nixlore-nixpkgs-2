@@ -1,78 +1,38 @@
-From: "dklementowski" <dklementowski@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NetworkManager + fortisslvpn can no longer connect after update
-Date: Wed, 10 May 2023 09:17:40 +0000
-Message-ID: <231038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nimPackages.vmath: fix build on darwin
+Date: Wed, 10 May 2023 09:22:14 +0000
+Message-ID: <231039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231038
-X-GitHub-Login: dklementowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231039
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After recent updates (I'm not sure which component is here to blame exactly, NM, pppd or the plugin) it can no longer connect to VPN. I can still connect fine when going back to generation made few days ago. I'll reboot to older generation to get versions of those components and post that in comments later.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1.Create Forti SSL VPN connection in NetworkManager
-2. Try to connect
+###### Things done
 
-### Expected behavior
-Established connection
-
-### Screenshots
-N/A
-
-### Additional context
-Output from `journalctl -b -u NetworkManager`
-```
-maj 10 11:03:47 BigPC NetworkManager[3895]: INFO:   Connected to gateway.
-maj 10 11:03:47 BigPC NetworkManager[3895]: INFO:   Authenticated.
-maj 10 11:03:47 BigPC NetworkManager[3895]: INFO:   Remote gateway has allocated a VPN.
-maj 10 11:03:47 BigPC pppd[3896]: Plugin /nix/store/brlk8rk7wj8h7jyaxkf1zx8nklx161by-NetworkManager-fortisslvpn-gnome-1.4.0/lib/pppd/2.5.0/nm-fortisslvpn-pppd-plugin.so loaded.
-maj 10 11:03:47 BigPC NetworkManager[3896]: Plugin /nix/store/brlk8rk7wj8h7jyaxkf1zx8nklx161by-NetworkManager-fortisslvpn-gnome-1.4.0/lib/pppd/2.5.0/nm-fortisslvpn-pppd-plugin.so loaded.
-maj 10 11:03:47 BigPC pppd[3896]: pppd 2.5.0 started by root, uid 0
-maj 10 11:03:47 BigPC pppd[3896]: Using interface ppp0
-maj 10 11:03:47 BigPC NetworkManager[3896]: Using interface ppp0
-maj 10 11:03:47 BigPC NetworkManager[3896]: Connect: ppp0 <--> /dev/pts/0
-maj 10 11:03:47 BigPC pppd[3896]: Connect: ppp0 <--> /dev/pts/0
-maj 10 11:03:47 BigPC NetworkManager[3896]: {/tmp/.CJZA41} {/tmp}
-maj 10 11:03:47 BigPC NetworkManager[3896]: {/tmp/.CJZA41} {.CJZA41}
-maj 10 11:03:47 BigPC NetworkManager[3895]: INFO:   Got addresses: [OBFUSCATED]
-maj 10 11:03:47 BigPC NetworkManager[3895]: INFO:   Negotiation complete.
-maj 10 11:03:49 BigPC NetworkManager[3895]: INFO:   Negotiation complete.
-maj 10 11:03:49 BigPC NetworkManager[3896]: Peer refused to agree to his IP address
-maj 10 11:03:49 BigPC NetworkManager[3896]: Connect time 0.1 minutes.
-maj 10 11:03:49 BigPC NetworkManager[3896]: Sent 1101 bytes, received 1081 bytes.
-maj 10 11:03:49 BigPC pppd[3896]: Peer refused to agree to his IP address
-maj 10 11:03:49 BigPC pppd[3896]: Connect time 0.1 minutes.
-maj 10 11:03:49 BigPC pppd[3896]: Sent 1101 bytes, received 1081 bytes.
-maj 10 11:04:47 BigPC NetworkManager[3895]: ERROR:  Timed out waiting for the ppp interface to be UP.
-maj 10 11:04:47 BigPC NetworkManager[3895]: INFO:   Cancelling threads...
-maj 10 11:04:47 BigPC NetworkManager[3895]: INFO:   Cleanup, joining threads...
-maj 10 11:04:47 BigPC pppd[3896]: Hangup (SIGHUP)
-maj 10 11:04:47 BigPC NetworkManager[3896]: Hangup (SIGHUP)
-maj 10 11:04:47 BigPC NetworkManager[3896]: Modem hangup
-maj 10 11:04:47 BigPC pppd[3896]: Modem hangup
-maj 10 11:04:47 BigPC NetworkManager[3896]: Connection terminated.
-```
-### Notify maintainers
-@jtojnar @vcunat @maxeaubrey
-
-### Metadata
-```console
--> % nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.27, NixOS, 23.05 (Stoat), 23.05.20230509.9524f57`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos"`
- - channels(dominik): `""`
- - channels(dkl): `"nixpkgs"`
- - nixpkgs: `/home/dkl/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/231038
+GitHub: https://github.com/NixOS/nixpkgs/pull/231039
+base-commit: 0a61fd3de2deb50b57ad7b3cc739e22f3140337a
