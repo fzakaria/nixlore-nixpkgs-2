@@ -1,27 +1,27 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minimal-bootstrap.gnumake: init at 4.4.1
-Date: Wed, 10 May 2023 12:54:54 +0000
-Message-ID: <231019.rc1189869123@nixpkgs.nixlore.dev>
-In-Reply-To: <231019.rc1189849006@nixpkgs.nixlore.dev>
-References: <231019@nixpkgs.nixlore.dev> <231019.rc1189849006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.{shiboken,pyside}6: init at 6.5.0
+Date: Wed, 10 May 2023 12:55:26 +0000
+Message-ID: <230986.rc1189869773@nixpkgs.nixlore.dev>
+In-Reply-To: <230986.rc1189798688@nixpkgs.nixlore.dev>
+References: <230986@nixpkgs.nixlore.dev> <230986.rc1189798688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231019#discussion_r1189869123
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230986#discussion_r1189869773
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-> @@ -10,15 +10,21 @@ lib.makeScope
+> diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
+> @@ -0,0 +1,75 @@
 > [...]
+> +    # see similar issue: 202262
+> +    # libxcrypt is required for crypt.h for building older python modules
+> +    libxcrypt
+> +  ]);
 > +
-> +    ln-boot = callPackage ./ln-boot { };
->  
->      mes = callPackage ./mes { };
->      mes-libc = callPackage ./mes/libc.nix { };
->  
-> -    ln-boot = callPackage ./ln-boot { };
-> +    inherit (callPackage ./stage0-posix { }) kaem m2libc mescc-tools mescc-tools-extra;
+> +  meta = with lib; {
+> +    description = "Generator for the pyside6 Qt bindings";
+> +    license = with licenses; [ gpl2 lgpl21 ];
 
-the lines were just shuffled around, the diff seems to have come out odd tho :/
+Updated :+1:
