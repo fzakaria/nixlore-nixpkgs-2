@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minimal-bootstrap.gnumake: init at 4.4.1
-Date: Wed, 10 May 2023 12:41:16 +0000
-Message-ID: <231019.rc1189852243@nixpkgs.nixlore.dev>
-In-Reply-To: <231019.patch.575171d619d0@nixpkgs.nixlore.dev>
-References: <231019@nixpkgs.nixlore.dev> <231019.patch.575171d619d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.simpful: 2.10.0 -> 2.11.0
+Date: Wed, 10 May 2023 12:42:58 +0000
+Message-ID: <231010.c1542145135@nixpkgs.nixlore.dev>
+In-Reply-To: <231010@nixpkgs.nixlore.dev>
+References: <231010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231019#discussion_r1189852243
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231010#issuecomment-1542145135
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +  alias CC="tcc ${lib.concatStringsSep " " CFLAGS}"
-> +  ${lib.concatMapStringsSep "\n" (f: "CC -c ${f}") sources}
-> +
-> +  # Link
-> +  CC -static -o patch ${lib.concatStringsSep " " objects}
-> +
-> +  # Check
-> +  ./patch --version
+Result of `nixpkgs-review pr 231010` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This looks fishy for cross friendliness
+  12 packages built:
+
+- python310Packages.fuzzytm
+- python310Packages.fuzzytm.dist
+- python310Packages.pyfume
+- python310Packages.pyfume.dist
+- python310Packages.simpful
+- python310Packages.simpful.dist
+- python311Packages.fuzzytm
+- python311Packages.fuzzytm.dist
+- python311Packages.pyfume
+- python311Packages.pyfume.dist
+- python311Packages.simpful
+- python311Packages.simpful.dist
