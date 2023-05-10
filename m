@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copy-tarballs.pl: fix DEBUG mode
-Date: Tue, 09 May 2023 15:17:30 +0000
-Message-ID: <224690.merged.1683645450@nixpkgs.nixlore.dev>
-In-Reply-To: <224690@nixpkgs.nixlore.dev>
-References: <224690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] cudaPackages: bump default cudaPackages_11_7 -> cudaPackages_11_8
+Date: Wed, 10 May 2023 02:41:22 +0000
+Message-ID: <224927.c1541215435@nixpkgs.nixlore.dev>
+In-Reply-To: <224927@nixpkgs.nixlore.dev>
+References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224690
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927#issuecomment-1541215435
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33afedd1082b799d647abf6a79856b863787e7ca.
+What else needs cleanup?
