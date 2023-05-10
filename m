@@ -1,40 +1,37 @@
-From: "Marigold-infrabot" <Marigold-infrabot@users.noreply.github.com>
+From: "Laurent CaniBot" <laurent@marigold.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ligo: 0.64.2 -> 0.65.0
-Date: Wed, 10 May 2023 18:34:49 +0000
-Message-ID: <231142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ligo: 0.64.2 -> 0.65.0
+Date: Wed, 10 May 2023 18:34:50 +0000
+Message-ID: <231142.patch.7c73194b9af8@nixpkgs.nixlore.dev>
+In-Reply-To: <231142@nixpkgs.nixlore.dev>
+References: <231142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231142/commits/7c73194b9af85a7e06895c8e74fabf673e390ae3
 X-GitHub-Login: Marigold-infrabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes 
-
-Update ligo version to latest one 
-
-###### Things done 
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231142
-base-commit: 3cb5bc287d4b270c97797f38d3bd2d8aa229eac1
+ pkgs/development/compilers/ligo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
+index 1ebcbe786850..0cbf32073970 100644
+--- a/pkgs/development/compilers/ligo/default.nix
++++ b/pkgs/development/compilers/ligo/default.nix
+@@ -15,12 +15,12 @@
+ 
+ ocamlPackages.buildDunePackage rec {
+   pname = "ligo";
+-  version = "0.64.2";
++  version = "0.65.0";
+   src = fetchFromGitLab {
+     owner = "ligolang";
+     repo = "ligo";
+     rev = version;
+-    sha256 = "sha256-/XUJFDH1pv65VeZt57P+AiCegTwCn7OWdaa0D8sw7CI=";
++    sha256 = "sha256-vBvgagXK9lOXRI+iBwkPKmUvncZjrqHpKI3UAqOzHvc=";
+     fetchSubmodules = true;
+   };
+ 
