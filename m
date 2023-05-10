@@ -1,62 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python311Packages.textual: 0.15.1 -> 0.23.0
-Date: Wed, 10 May 2023 07:14:17 +0000
-Message-ID: <231026.patch.1df91a6cbaea@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python310Packages.pyasn1-modules: 0.2.8 -> 0.3.0
+Date: Wed, 10 May 2023 07:14:18 +0000
+Message-ID: <231026.patch.59e3c779d3e3@nixpkgs.nixlore.dev>
 In-Reply-To: <231026@nixpkgs.nixlore.dev>
 References: <231026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/1df91a6cbaea034b1020e42b85a90b8b369d47fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/59e3c779d3e37760d7b48ea77790a3ad828351d4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Textualize/textual/compare/refs/tags/v0.15.1...v0.23.0
+Diff: pyasn1/pyasn1-modules@refs/tags/v0.2.8...v0.3.0
 
-Changelog: https://github.com/Textualize/textual/releases/tag/v0.23.0
+Changelog: https://github.com/pyasn1/pyasn1-modules/releases/tag/v0.3.0
 ---
- pkgs/development/python-modules/textual/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ .../python-modules/pyasn1-modules/default.nix | 36 +++++++++++--------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index 3465fdc974fe..5e7237ce919d 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/pyasn1-modules/default.nix b/pkgs/development/python-modules/pyasn1-modules/default.nix
+index de87a9b5eeff..7a0735269897 100644
+--- a/pkgs/development/python-modules/pyasn1-modules/default.nix
++++ b/pkgs/development/python-modules/pyasn1-modules/default.nix
+@@ -1,35 +1,41 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , pyasn1
+-, pytest
++, pytestCheckHook
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
-   pname = "textual";
--  version = "0.15.1";
-+  version = "0.23.0";
-   format = "pyproject";
+   pname = "pyasn1-modules";
+-  version = "0.2.8";
++  version = "0.3.0";
  
-   disabled = pythonOlder "3.7";
-@@ -31,18 +31,13 @@ buildPythonPackage rec {
-     owner = "Textualize";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-UT+ApD/TTb5cxIdgK+n3B2J3z/nEwVXtuyPHpGCv6Tg=";
-+    hash = "sha256-XgJ43yyiwzSH22NzidJ7z+Qh6+pOuAdfL7ZxabJkd3U=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "905f84c712230b2c592c19470d3ca8d552de726050d1d1716282a1f6146be65e";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "pyasn1";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-AAS1VuppCIxgswpLSHFAc6q9cyJBLpdDuU9D1KU13vg=";
    };
  
-   nativeBuildInputs = [
-     poetry-core
+-  propagatedBuildInputs = [ pyasn1 ];
++  propagatedBuildInputs = [
++    pyasn1
++  ];
+ 
+   nativeCheckInputs = [
+-    pytest
++    pytestCheckHook
    ];
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace 'importlib-metadata = "^4.11.3"' 'importlib-metadata = "*"'
+-  # running tests through setup.py fails only for python2 for some reason:
+-  # AttributeError: 'module' object has no attribute 'suitetests'
+-  checkPhase = ''
+-    py.test
 -  '';
--
-   propagatedBuildInputs = [
-     rich
-     markdown-it-py
-@@ -77,6 +72,7 @@ buildPythonPackage rec {
++  pythonImportsCheck = [
++    "pyasn1_modules"
++  ];
+ 
    meta = with lib; {
-     description = "TUI framework for Python inspired by modern web development";
-     homepage = "https://github.com/Textualize/textual";
-+    changelog = "https://github.com/Textualize/textual/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ joelkoen ];
+     description = "A collection of ASN.1-based protocols modules";
+-    homepage = "https://pypi.python.org/pypi/pyasn1-modules";
++    homepage = "https://github.com/pyasn1/pyasn1-modules";
++    changelog = "https://github.com/pyasn1/pyasn1-modules/releases/tag/v${version}";
+     license = licenses.bsd3;
+-    platforms = platforms.unix;  # same as pyasn1
++    maintainers = with maintainers; [ ];
    };
+ }
