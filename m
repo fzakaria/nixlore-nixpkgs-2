@@ -1,33 +1,40 @@
-From: "Sam Wight" <me@samw.dev>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crystal_1_8: 1.8.1 -> 1.8.2
-Date: Wed, 10 May 2023 15:54:26 +0000
-Message-ID: <231101.patch.dd3651b95bf2@nixpkgs.nixlore.dev>
-In-Reply-To: <231101@nixpkgs.nixlore.dev>
-References: <231101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ethercalc: upgrade from nodejs_14 to nodejs_20
+Date: Wed, 10 May 2023 16:01:06 +0000
+Message-ID: <231102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231101/commits/dd3651b95bf26cc6aba7f9a7ba7d6e2e64015d81
-X-GitHub-Login: samwightt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231102
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/crystal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index f418d7a7af93..52d1f30009a6 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -274,8 +274,8 @@ rec {
-   };
- 
-   crystal_1_8 = generic {
--    version = "1.8.1";
--    sha256 = "sha256-t+1vM1m62UftCvfa90Dg6nqt6Zseh/GP/Gc1VfOa4+c=";
-+    version = "1.8.2";
-+    sha256 = "sha256-YAORdipzpC9CrFgZUFlFfjzlJQ6ZeA2ekVu8IfPOxR8=";
-     binary = binaryCrystal_1_2;
-   };
- 
+Contributes to https://github.com/NixOS/nixpkgs/pull/229910, as nodejs_14 is EOL.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231102
+base-commit: f4aa6afa5f934ece2d1eb3157e392d056be01617
