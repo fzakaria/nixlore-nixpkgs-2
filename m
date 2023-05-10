@@ -1,31 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmake: 20230126 -> 20230414
-Date: Wed, 10 May 2023 07:20:51 +0000
-Message-ID: <231027.c1541481331@nixpkgs.nixlore.dev>
-In-Reply-To: <231027@nixpkgs.nixlore.dev>
-References: <231027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xml-tooling-c: fix build on darwin
+Date: Wed, 10 May 2023 07:23:17 +0000
+Message-ID: <230908.merged.1683703397@nixpkgs.nixlore.dev>
+In-Reply-To: <230908@nixpkgs.nixlore.dev>
+References: <230908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231027#issuecomment-1541481331
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230908
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages failed to build:
-
-- kgt
-- kgt.bin
-- kgt.doc
-- libfsm
-- libfsm.dev
-- libfsm.lib
-
-  4 packages built:
-
-- bmake
-- bozohttpd
-- bozohttpd-minimal
-- hikari
+Merged into master as f9f99324a75cc21ced6bd811b79c5add8c077485.
