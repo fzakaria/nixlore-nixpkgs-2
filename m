@@ -1,25 +1,21 @@
-From: "skaphi" <skaphi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: PartKeepr
-Date: Wed, 10 May 2023 07:03:12 +0000
-Message-ID: <231025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.samsungtvws: 2.5.0 -> 2.6.0
+Date: Wed, 10 May 2023 07:05:05 +0000
+Message-ID: <230984.c1541460260@nixpkgs.nixlore.dev>
+In-Reply-To: <230984@nixpkgs.nixlore.dev>
+References: <230984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231025
-X-GitHub-Login: skaphi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230984#issuecomment-1541460260
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 230984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Open Source Inventory Management. Useful for keeping track of electrical components at a maker space.
+  3 packages built:
 
-**Metadata**
-
-* homepage URL: https://partkeepr.org/
-* source URL: https://github.com/partkeepr/PartKeepr
-* license: gpl3
-* platforms: unix, linux,
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/231025
+- home-assistant-component-tests.samsungtv
+- python310Packages.samsungtvws
+- python311Packages.samsungtvws
