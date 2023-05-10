@@ -1,17 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "avanderbergh" <avanderbergh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf4: enable fortran and netcdf support
-Date: Wed, 10 May 2023 10:53:52 +0000
-Message-ID: <230845.r1420360426@nixpkgs.nixlore.dev>
-In-Reply-To: <230845@nixpkgs.nixlore.dev>
-References: <230845@nixpkgs.nixlore.dev>
+Subject: Font request: Shantell Sans
+Date: Wed, 10 May 2023 10:56:07 +0000
+Message-ID: <231054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230845#pullrequestreview-1420360426
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231054
+X-GitHub-Login: avanderbergh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Shantell Sans Font**
 
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+Shantell Sans, from [Shantell Martin](https://shantellmartin.art/), is a marker-style font built for creative expression, typographic play, and animation.
+
+![preview](https://raw.githubusercontent.com/arrowtype/shantell-sans/main/specimens/shantell_sans-hero_16x9.png)
+
+**Metadata**
+
+* homepage URL: https://shantellsans.com/
+* source URL: https://github.com/arrowtype/shantell-sans
+* license: ofl
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/231054
