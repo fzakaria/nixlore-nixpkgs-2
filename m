@@ -1,19 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnote: init at v44.0
-Date: Wed, 10 May 2023 05:29:09 +0000
-Message-ID: <230423.r1419803372@nixpkgs.nixlore.dev>
-In-Reply-To: <230423@nixpkgs.nixlore.dev>
-References: <230423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WIP: python3Packages.scipy: allow overriding BLAS
+Date: Wed, 10 May 2023 07:47:15 +0000
+Message-ID: <230131.rc1189490346@nixpkgs.nixlore.dev>
+In-Reply-To: <230131.rc1186352582@nixpkgs.nixlore.dev>
+References: <230131@nixpkgs.nixlore.dev> <230131.rc1186352582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230423#pullrequestreview-1419803372
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230131#discussion_r1189490346
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+> @@ -67,6 +95,15 @@ buildPythonPackage rec {
+> [...]
+> +  dontUsePipBuild = true;
+> +  pypaBuildFlags = [
+> +    # Skip sdist
+> +    "--wheel"
+> +
+> +    "-Csetup-args=-Dblas=cblas"
+> +    "-Csetup-args=-Dlapack=lapacke"
+> +  ];
 
-Works for me
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+This rebuild is already very large and needs to go through staging.
