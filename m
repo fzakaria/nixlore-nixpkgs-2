@@ -1,44 +1,38 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ligo: Remove broken changelog generation
-Date: Wed, 10 May 2023 18:34:52 +0000
-Message-ID: <231142.patch.0369045c2af1@nixpkgs.nixlore.dev>
-In-Reply-To: <231142@nixpkgs.nixlore.dev>
-References: <231142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docs: typo in cuda docs, forgot a colon (:)
+Date: Wed, 10 May 2023 18:36:15 +0000
+Message-ID: <231143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231142/commits/0369045c2af13722a128a4234a50dd1d6264039c
-X-GitHub-Login: Marigold-infrabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231143
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ligo/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
-index b72fcf393ec0..82b64f1dbc25 100644
---- a/pkgs/development/compilers/ligo/default.nix
-+++ b/pkgs/development/compilers/ligo/default.nix
-@@ -44,7 +44,6 @@ ocamlPackages.buildDunePackage rec {
- 
-   # The build picks this up for ligo --version
-   LIGO_VERSION = version;
--  CHANGELOG_PATH = "./changelog.txt";
- 
-   # This is a hack to work around the hack used in the dune files
-   OPAM_SWITCH_PREFIX = "${tezos-rust-libs}";
-@@ -133,13 +132,6 @@ ocamlPackages.buildDunePackage rec {
-     darwin.apple_sdk.frameworks.Security
-   ];
- 
--  preBuild = ''
--    # The scripts use `nix-shell` in the shebang which seems to fail
--    sed -i -e '1,5d' ./scripts/changelog-generation.sh
--    sed -i -e '1,5d' ./scripts/changelog-json.sh
--    ./scripts/changelog-generation.sh
--  '';
--
-   nativeCheckInputs = [
-     cacert
-     ocamlPackages.ca-certs
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231143
+base-commit: af743dc9e16124a03ec01d91dc10af8d56d398ef
