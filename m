@@ -1,27 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bitwarden: 2023.3.2 -> 2023.4.0; backport update to build against Node 18
-Date: Wed, 10 May 2023 14:24:13 +0000
-Message-ID: <230971.rc1189992131@nixpkgs.nixlore.dev>
-In-Reply-To: <230971.rc1189836746@nixpkgs.nixlore.dev>
-References: <230971@nixpkgs.nixlore.dev> <230971.rc1189836746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.TextWrapI18N: don't use glibc on darwin
+Date: Wed, 10 May 2023 14:24:16 +0000
+Message-ID: <230846.merged.1683728656@nixpkgs.nixlore.dev>
+In-Reply-To: <230846@nixpkgs.nixlore.dev>
+References: <230846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230971#discussion_r1189992131
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230846
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-> @@ -102,6 +112,15 @@ buildNpmPackage' {
-> [...]
-> 
-> +  postPatch = ''
-> +    expectedElectronVersionMajor=$(jq --raw-output '.devDependencies.electron' < package.json | grep -E --only-matching '^[0-9]+')
-> +    if [[ $expectedElectronVersionMajor != ${lib.escapeShellArg (lib.versions.major electron.version)} ]]; then
-> +      echo 'ERROR: electron version mismatch'
-> +      exit 1
-> +    fi
-> +    unset expectedElectronVersionMajor
-
-Personally not a fan of the very-long-line, but :8ball: ; amended in.
+Merged into master as a1386a8f2d3b8fbff53fe4c252ddf09223e0aa10.
