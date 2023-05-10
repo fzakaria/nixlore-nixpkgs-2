@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] secretive: init at 2.3.0
-Date: Wed, 10 May 2023 09:59:02 +0000
-Message-ID: <231030.rc1189668978@nixpkgs.nixlore.dev>
-In-Reply-To: <231030.patch.c223224566e2@nixpkgs.nixlore.dev>
-References: <231030@nixpkgs.nixlore.dev> <231030.patch.c223224566e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] adbfs-rootless: 2016-10-02 -> unstable-2023-03-21
+Date: Wed, 10 May 2023 10:04:53 +0000
+Message-ID: <231040.rc1189675989@nixpkgs.nixlore.dev>
+In-Reply-To: <231040.rc1189661217@nixpkgs.nixlore.dev>
+References: <231040@nixpkgs.nixlore.dev> <231040.rc1189661217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231030#discussion_r1189668978
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231040#discussion_r1189675989
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/secretive/default.nix b/pkgs/os-specific/darwin/secretive/default.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/development/mobile/adbfs-rootless/default.nix b/pkgs/development/mobile/adbfs-rootless/default.nix
+> @@ -1,31 +1,30 @@
 > [...]
-> +    makeWrapper $out/Applications/Secretive.app/Contents/MacOS/Secretive $out/bin/Secretive
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru = {
-> +    tests.codesign = testers.testDarwinCodesign {
-> +      package = secretive;
+> +, stdenv
+> +, fetchFromGitHub
+> +, pkg-config
+> +, fuse
+> +, android-tools
+> +}:
+>  
+>  stdenv.mkDerivation rec {
 
-not sure if this should use finalAttrs instead
+But there's still this
+```
+inherit (src.meta) homepage;
+```
