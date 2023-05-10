@@ -1,17 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/gnupg: add systemd configuration
-Date: Wed, 10 May 2023 16:29:39 +0000
-Message-ID: <231108.c1542496980@nixpkgs.nixlore.dev>
-In-Reply-To: <231108@nixpkgs.nixlore.dev>
-References: <231108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lxc-container: ensure /sbin/init is updated on nixos-rebuild boot
+Date: Wed, 10 May 2023 16:30:53 +0000
+Message-ID: <231097.rc1190154348@nixpkgs.nixlore.dev>
+In-Reply-To: <231097.rc1190083826@nixpkgs.nixlore.dev>
+References: <231097@nixpkgs.nixlore.dev> <231097.rc1190083826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231108#issuecomment-1542496980
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231097#discussion_r1190154348
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The use of systemd is deprecated because of additional complexity and the race between systemd based autolaunching and the explicit gnupg based and lockfile protected autolaunching.
+> diff --git a/nixos/modules/virtualisation/lxc-container.nix b/nixos/modules/virtualisation/lxc-container.nix
+> @@ -161,6 +161,11 @@ in
+>        extraCommands = "mkdir -p proc sys dev";
+>      };
+>  
+> +    system.build.installBootLoader = pkgs.writeScript "install-lxd-sbin-init.sh" ''
+> +      #!${pkgs.runtimeShell}
+> +      ln -fs "$1/init" /sbin/init
 
-I'm not sure this is something we should be worried about, but without this change gpg-agent doesn't start under systemd, and doesn't have pinentry set.
+The fresh image case should be handled by https://github.com/NixOS/nixpkgs/blob/9846599a67e75adf907389a487b111cdd6a5436d/nixos/modules/virtualisation/lxc-container.nix#L150
