@@ -1,23 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/harmonia: adjust module and test to upstream, harmonia: 0.6.3 -> 0.6.4
-Date: Wed, 10 May 2023 19:24:11 +0000
-Message-ID: <231113.rc1190312112@nixpkgs.nixlore.dev>
-In-Reply-To: <231113.rc1190311598@nixpkgs.nixlore.dev>
-References: <231113@nixpkgs.nixlore.dev> <231113.rc1190311598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.distutils_extra: 2.47 -> 2.50
+Date: Wed, 10 May 2023 19:26:32 +0000
+Message-ID: <231131.c1542694529@nixpkgs.nixlore.dev>
+In-Reply-To: <231131@nixpkgs.nixlore.dev>
+References: <231131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231113#discussion_r1190312112
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231131#issuecomment-1542694529
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/harmonia.nix b/nixos/modules/services/networking/harmonia.nix
-> @@ -74,8 +72,6 @@ in
->          ProtectProc = "invisible";
->          RestrictNamespaces = true;
->          SystemCallArchitectures = "native";
-> -
-> -        PrivateNetwork = false;
+Result of `nixpkgs-review pr 231131` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Everything else looks alright.
+  20 packages built:
+
+- bookletimposer
+- kazam
+- mate.mate-tweak
+- mpdevil
+- onboard
+- onioncircuits
+- pantheon.elementary-greeter
+- pantheon.elementary-session-settings
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- pdfarranger
+- python310Packages.distutils_extra
+- python311Packages.distutils_extra
+- soundconverter
+- ulauncher
+- variety
+- xfce.catfish
