@@ -1,24 +1,24 @@
-From: "zefrof" <zefrof@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: libcamera-apps
-Date: Wed, 10 May 2023 19:02:40 +0000
-Message-ID: <231147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.findpython: 0.2.4 -> 0.2.5
+Date: Wed, 10 May 2023 19:03:03 +0000
+Message-ID: <231056.c1542666423@nixpkgs.nixlore.dev>
+In-Reply-To: <231056@nixpkgs.nixlore.dev>
+References: <231056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231147
-X-GitHub-Login: zefrof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231056#issuecomment-1542666423
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 231056` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-These are some command line utilities for interacting with libcamera. Typically on a raspberry pi.
+  6 packages built:
 
-**Metadata**
-
-* source URL: https://github.com/raspberrypi/libcamera-apps
-* license: BSD-2-Clause license 
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/231147
+- pdm
+- pdm.dist
+- python310Packages.findpython
+- python310Packages.findpython.dist
+- python311Packages.findpython
+- python311Packages.findpython.dist
