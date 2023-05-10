@@ -1,42 +1,35 @@
-From: "tomaskala" <tomaskala@users.noreply.github.com>
+From: "Tomas Kala" <tomas.kala@blindspot.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aws-secretsmanager-caching: init at 1.1.1.5
-Date: Wed, 10 May 2023 12:44:09 +0000
-Message-ID: <231068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add tomaskala
+Date: Wed, 10 May 2023 12:44:10 +0000
+Message-ID: <231068.patch.403c30813f24@nixpkgs.nixlore.dev>
+In-Reply-To: <231068@nixpkgs.nixlore.dev>
+References: <231068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231068/commits/403c30813f249a54a5013562e6e923349a7fc3db
 X-GitHub-Login: tomaskala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The AWS Secrets Manager Python caching client enables in-process caching of secrets for Python applications.
-
-I disabled running integration tests, since they require networking. This reduces the test suite size from 39 integration and unit tests to 33 unit tests.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231068
-base-commit: 4159685adfca8a710cf7826a314cc564ccd327b9
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c666365beca0..287e1418b336 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15901,6 +15901,12 @@
+     githubId = 8577941;
+     name = "Kevin Rauscher";
+   };
++  tomaskala = {
++    email = "public+nixpkgs@tomaskala.com";
++    github = "tomaskala";
++    githubId = 7727887;
++    name = "Tomas Kala";
++  };
+   tomberek = {
+     email = "tomberek@gmail.com";
+     matrix = "@tomberek:matrix.org";
