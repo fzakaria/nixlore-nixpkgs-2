@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Christian Bourjau" <christian.bourjau@quantco.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] opencl-headers: 2023.02.06 -> 2023.04.17
-Date: Wed, 10 May 2023 07:13:33 +0000
-Message-ID: <231026.patch.040f19b5cd7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] gtest: 1.12.1 -> 1.13.0
+Date: Wed, 10 May 2023 07:13:34 +0000
+Message-ID: <231026.patch.2bb0f80dad46@nixpkgs.nixlore.dev>
 In-Reply-To: <231026@nixpkgs.nixlore.dev>
 References: <231026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/040f19b5cd7c5e45f481a6ca2af09d4346028723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/2bb0f80dad467d0b2460c26a5b812506034a954e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/libraries/opencl-headers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gtest/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/opencl-headers/default.nix b/pkgs/development/libraries/opencl-headers/default.nix
-index 6bb2b4c235ac..ca5e24e85570 100644
---- a/pkgs/development/libraries/opencl-headers/default.nix
-+++ b/pkgs/development/libraries/opencl-headers/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/libraries/gtest/default.nix b/pkgs/development/libraries/gtest/default.nix
+index 80013e3613d0..4bdf8fcf06e4 100644
+--- a/pkgs/development/libraries/gtest/default.nix
++++ b/pkgs/development/libraries/gtest/default.nix
+@@ -8,15 +8,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "opencl-headers";
--  version = "2023.02.06";
-+  version = "2023.04.17";
+   pname = "gtest";
+-  version = "1.12.1";
++  version = "1.13.0";
+ 
+   outputs = [ "out" "dev" ];
  
    src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenCL-Headers";
-     rev = "v${version}";
--    sha256 = "sha256-BJDaDokyHgmyl+bGqCwG1J7iOvu0E3P3iYZ1/krot8s=";
-+    sha256 = "sha256-FK6pbIqNVVW9p6ozUVzuRxfxvibCA4cNFfhT22WjSzE=";
+     owner = "google";
+     repo = "googletest";
+-    rev = "release-${version}";
+-    hash = "sha256-W+OxRTVtemt2esw4P7IyGWXOonUN5ZuscjvzqkYvZbM=";
++    rev = "v${version}";
++    hash = "sha256-LVLEn+e7c8013pwiLzJiiIObyrlbBHYaioO/SWbItPQ=";
    };
  
-   installPhase = ''
+   patches = [
