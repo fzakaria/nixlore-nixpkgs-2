@@ -1,36 +1,40 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] mariadb_1011: 10.11.2 -> 10.11.3
-Date: Wed, 10 May 2023 16:19:35 +0000
-Message-ID: <231105.patch.d46e3b6a84a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixosTests.mysql-replication: fix deprecation warning
+Date: Wed, 10 May 2023 16:19:36 +0000
+Message-ID: <231105.patch.81244087ab9e@nixpkgs.nixlore.dev>
 In-Reply-To: <231105@nixpkgs.nixlore.dev>
 References: <231105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231105/commits/d46e3b6a84a5d6c0ed73c715a0cf97672aea5cb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231105/commits/81244087ab9e8fb996e1b4599d1a64598e5624e3
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mariadb.com/kb/en/mariadb-10-11-3-release-notes/
 ---
- pkgs/servers/sql/mariadb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/mysql/mysql-replication.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 6020684ab97b..163b2672eaa1 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -270,9 +270,9 @@ in
-       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
-     };
-     mariadb_1011 = self.callPackage generic {
--      # Supported until 2028-02-16
--      version = "10.11.2";
--      hash = "sha256-HIne4MrtD2i8Kh0gPrmKEjFQ5qF59u4PH8C6Pwjccdw=";
-+      # Supported until 2028-02-16. TODO: make this the default, at some point
-+      version = "10.11.3";
-+      hash = "sha256-sGWw8ypun9R55Wb9ZnFFA3mIbY3aLZp++TCvHlwmwMc=";
-       inherit (self.darwin) cctools;
-       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
-     };
+diff --git a/nixos/tests/mysql/mysql-replication.nix b/nixos/tests/mysql/mysql-replication.nix
+index f6014019bd53..8f1695eb97e2 100644
+--- a/nixos/tests/mysql/mysql-replication.nix
++++ b/nixos/tests/mysql/mysql-replication.nix
+@@ -42,7 +42,7 @@ let
+           enable = true;
+           replication.role = "slave";
+           replication.serverId = 2;
+-          replication.masterHost = nodes.primary.config.networking.hostName;
++          replication.masterHost = nodes.primary.networking.hostName;
+           replication.masterUser = replicateUser;
+           replication.masterPassword = replicatePassword;
+         };
+@@ -54,7 +54,7 @@ let
+           enable = true;
+           replication.role = "slave";
+           replication.serverId = 3;
+-          replication.masterHost = nodes.primary.config.networking.hostName;
++          replication.masterHost = nodes.primary.networking.hostName;
+           replication.masterUser = replicateUser;
+           replication.masterPassword = replicatePassword;
+         };
