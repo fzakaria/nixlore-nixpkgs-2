@@ -1,27 +1,75 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiofile: remove -lgcc on i686-linux
-Date: Wed, 10 May 2023 19:42:40 +0000
-Message-ID: <230859.c1542711639@nixpkgs.nixlore.dev>
-In-Reply-To: <230859@nixpkgs.nixlore.dev>
-References: <230859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minimal-bootstrap.gnumake: init at 4.4.1
+Date: Wed, 10 May 2023 20:00:22 +0000
+Message-ID: <231019.rc1190341510@nixpkgs.nixlore.dev>
+In-Reply-To: <231019.rc1189851431@nixpkgs.nixlore.dev>
+References: <231019@nixpkgs.nixlore.dev> <231019.rc1189851431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230859#issuecomment-1542711639
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231019#discussion_r1190341510
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-2 packages marked as broken and skipped:
-davinci-resolve itch
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  SRCS = lib.splitString " " (
+> +    "addext.c argmatch.c backupfile.c "
+> +    + "basename.c dirname.c "
+> +    + "getopt.c getopt1.c inp.c "
+> +    + "maketime.c partime.c "
+> +    + "patch.c pch.c "
+> +    + "quote.c quotearg.c quotesys.c "
+> +    + "util.c version.c xmalloc.c");
 
-1 package blacklisted:
-appimage-run-tests
+```diff
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/default.nix
+index 7bb02febc43d..2cfa47f729ed 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/default.nix
+@@ -107,12 +107,36 @@ let
+   ];
 
-5 packages failed to build:
-javacard-devkit pureref radicle-upstream vessel xivlauncher
-
-112 packages built:
-altair anki-bin anytype appimage-run betterdiscord-installer bootstrap-studio bottles buttercup-desktop caprine-bin cider cozy-drive crypto-org-wallet devdocs-desktop electron-mail electronplayer exactaudiocopy firefly-desktop fluent-reader framesh fspy golden-cheetah-bin grapejuice grapejuice.dist heroic irccloud jetbrains-toolbox keet kodiPackages.steam-launcher lbry ldtk ledger-live-desktop lens localsend losslesscut-bin lunar-client lunatask lutris lutris-free mathpix-snipping-tool mendeley minigalaxy minigalaxy.dist mobilecoin-wallet molotov motrix mumble_overlay museeks neo4j-desktop notion-app-enhanced nuclear openlens openloco osu-lazer-bin p3x-onenote passky-desktop pipelight playonlinux protontricks protontricks.dist protonup-qt q4wine rambox raven-reader remnote saleae-logic-2 session-desktop sonixd ssb-patchwork standardnotes steam steam-rom-manager steam-run steam-small steam-tui steamcmd timeular trezor-suite uhk-agent uhk-udev-rules unigine-sanctuary unigine-tropics via vial vkd3d vkd3d-proton winbox wine wine-staging wine-wayland winePackages.base winePackages.staging winePackages.unstable winePackages.unstableFull winePackages.wayland wineWowPackages.base wineWowPackages.full wineWowPackages.staging wineWowPackages.stagingFull wineWowPackages.unstable wineWowPackages.unstableFull wineWowPackages.wayland wineWowPackages.waylandFull wineasio wootility yabridge yabridgectl youtube-music ytmdesktop zecwallet-lite zsnes zsnes2 zulip
+   # Maintenance note: list of source files derived from Basic.mk
+-  make_SOURCES = lib.splitString " " (
+-    "src/ar.c src/arscan.c src/commands.c src/default.c src/dir.c src/expand.c "
+-    + "src/file.c src/function.c src/getopt.c src/getopt1.c src/guile.c src/hash.c "
+-    + "src/implicit.c src/job.c src/load.c src/loadapi.c src/main.c src/misc.c "
+-    + "src/output.c src/read.c src/remake.c src/rule.c src/shuffle.c src/signame.c "
+-    + "src/strcache.c src/variable.c src/version.c src/vpath.c");
++  make_SOURCES = map (f: "src/" + f) [
++    "ar.c"
++    "arscan.c"
++    "commands.c"
++    "default.c"
++    "dir.c"
++    "expand.c"
++    "file.c"
++    "function.c"
++    "getopt.c"
++    "getopt1.c"
++    "guile.c"
++    "hash.c"
++    "implicit.c"
++    "job.c"
++    "load.c"
++    "loadapi.c"
++    "main.c"
++    "misc.c"
++    "output.c"
++    "read.c"
++    "remake.c"
++    "rule.c"
++    "shuffle.c"
++    "signame.c"
++    "strcache.c"
++    "variable.c"
++    "version.c"
++    "vpath.c"
++  ];
+   glob_SOURCES = [ "lib/fnmatch.c" "lib/glob.c" ];
+   remote_SOURCES = [ "src/remote-stub.c" ];
+   sources = make_SOURCES ++ glob_SOURCES ++ remote_SOURCES ++ [
 ```
