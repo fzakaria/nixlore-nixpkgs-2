@@ -1,42 +1,38 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "Tom Hall" <tahall256@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osmscout-server: 2.2.2 -> 3.0.0
-Date: Wed, 10 May 2023 08:42:21 +0000
-Message-ID: <231034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osmscout-server: 2.2.2 -> 3.0.0
+Date: Wed, 10 May 2023 08:42:22 +0000
+Message-ID: <231034.patch.2f52d09a70f1@nixpkgs.nixlore.dev>
+In-Reply-To: <231034@nixpkgs.nixlore.dev>
+References: <231034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231034/commits/2f52d09a70f1a3e10fff0088549dfb0bf3b56a58
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Package update. Would like to get this into 23.05, as the dataset format has changed, so older versions aren't able to download maps.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-ZHF: #230712
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231034
-base-commit: 43f884e98466c69a8c1423b6ad16c24423d970b6
+ pkgs/applications/misc/osmscout-server/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/osmscout-server/default.nix b/pkgs/applications/misc/osmscout-server/default.nix
+index c463ade39862..6b7c5ac2c833 100644
+--- a/pkgs/applications/misc/osmscout-server/default.nix
++++ b/pkgs/applications/misc/osmscout-server/default.nix
+@@ -14,13 +14,13 @@ let
+ in
+ mkDerivation rec {
+   pname = "osmscout-server";
+-  version = "2.2.2";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rinigus";
+     repo = "osmscout-server";
+     rev = version;
+-    sha256 = "sha256-ngB3c6rUQ/+AeaJHKAFRl9lCkUobLWSnsn030brB+Bw=";
++    hash = "sha256-jcg/0SKeLviEC+vszh5DployKDAI7N+a8lzvImzFTvY=";
+     fetchSubmodules = true;
+   };
+ 
