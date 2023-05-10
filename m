@@ -1,25 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.py-sr25519-bindings: 0.2.0 -> unstable-2023-03-15
-Date: Wed, 10 May 2023 18:07:18 +0000
-Message-ID: <231103.rc1190246290@nixpkgs.nixlore.dev>
-In-Reply-To: <231103.patch.000000012c7b@nixpkgs.nixlore.dev>
-References: <231103@nixpkgs.nixlore.dev> <231103.patch.000000012c7b@nixpkgs.nixlore.dev>
+Subject: Package request: nccm
+Date: Wed, 10 May 2023 18:13:07 +0000
+Message-ID: <231126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231103#discussion_r1190246290
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231126
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-sr25519-bindings/default.nix b/pkgs/development/python-modules/py-sr25519-bindings/default.nix
-> @@ -11,26 +11,24 @@
->  
->  buildPythonPackage rec {
->    pname = "py-sr25519-bindings";
-> -  version = "0.2.0";
-> +  version = "2023-03-15-unstable";
+**Project description**
 
-```suggestion
-  version = "unstable-2023-03-15";
-```
+Simple yet powerful ncurses ssh connection manager
+
+**Metadata**
+
+* homepage URL:
+* source URL: https://github.com/flyingrhinonz/nccm
+* license: gpl3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/231126
