@@ -1,21 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] espanso: 0.7.3 -> 2.1.8
-Date: Wed, 10 May 2023 20:26:29 +0000
-Message-ID: <231062.c1542766728@nixpkgs.nixlore.dev>
-In-Reply-To: <231062@nixpkgs.nixlore.dev>
-References: <231062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20230508-1 -> 20230510
+Date: Wed, 10 May 2023 20:29:01 +0000
+Message-ID: <231155.c1542769334@nixpkgs.nixlore.dev>
+In-Reply-To: <231155@nixpkgs.nixlore.dev>
+References: <231155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231062#issuecomment-1542766728
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231155#issuecomment-1542769334
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/v77jfpr4nvrh8ldp8llsvmimdbh7scn0-py-sr25519-bindings-unstable-2023-03-15-vendor.tar.gz.drv':
-         specified: sha256-MwJr6D1akKc+ImCTn4fj8fRuL+PdCmv39usMmcEvPa0=
-            got:    sha256-7fDlEYWOiRVpG3q0n3ZSS1dfNCOh0/4pX/PbcDBvoMI=
-```
+Result of `nixpkgs-review pr 231155` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-(damnit too many tabs)
+  1 package built:
+
+- signalbackup-tools
