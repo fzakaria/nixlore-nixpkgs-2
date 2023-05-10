@@ -1,23 +1,21 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.76.1 -> 0.77.0
-Date: Wed, 10 May 2023 08:34:34 +0000
-Message-ID: <230836.c1541579890@nixpkgs.nixlore.dev>
-In-Reply-To: <230836@nixpkgs.nixlore.dev>
-References: <230836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: use a unique tmpdir for VDE sockets
+Date: Wed, 10 May 2023 08:36:05 +0000
+Message-ID: <231032.c1541581942@nixpkgs.nixlore.dev>
+In-Reply-To: <231032@nixpkgs.nixlore.dev>
+References: <231032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230836#issuecomment-1541579890
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231032#issuecomment-1541581942
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK I did some digging into the dependency that throws the issue:
+> This should not happen at all in the nix sandbox, you're right.
+> 
+> Plz help me understand your usecase... are you building the driver of multiple tests and execute them in parallel outside the sandbox, by running the built driver script in your local terminal?
 
-https://github.com/shoenig/go-m1cpu/
-It requires CGO which we have on by default so no issue there
+Originally I found this issue when trying to debug some test flakiness on Hydra (for example: [vsftpd](https://hydra.nixos.org/log/9ap6bbxfzd6c8358v9wnrvyzzd35shc8-vm-test-run-vsftpd.drv)) -- as mentioned, I don't understand why it happens there just yet, but the symptoms are similar. I'm fairly convinced that this is not a broken test script but a driver/qemu/vde issue at this point.
 
-And I found this:
-https://github.com/shoenig/go-m1cpu/pull/8
-
-I'll quickly try make an update patch
+While trying to repro locally I ended up encountering this issue. Running the test driver outside of the sandbox should be something that just works out of the box imo, I do it fairly often and it's supposed to be a [supported use case for development](https://nix.dev/tutorials/integration-testing-using-virtual-machines#developing-and-debugging-tests) (via the interactive runner target).
