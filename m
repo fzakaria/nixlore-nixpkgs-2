@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia-bin: 1.8.5 -> 1.9.0
-Date: Wed, 10 May 2023 14:44:48 +0000
-Message-ID: <230965.c1542332817@nixpkgs.nixlore.dev>
-In-Reply-To: <230965@nixpkgs.nixlore.dev>
-References: <230965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tldr: 1.5.0 -> 1.6.0; update homepage link; add @kbdharun to maintainers
+Date: Wed, 10 May 2023 14:46:38 +0000
+Message-ID: <230914.merged.1683729998@nixpkgs.nixlore.dev>
+In-Reply-To: <230914@nixpkgs.nixlore.dev>
+References: <230914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230965#issuecomment-1542332817
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230914
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/JuliaLang/julia/blob/v1.9.0/NEWS.md#external-dependencies
-
-@wegank, seems like we would have to link `libstdc++` ourselves, right ?
+Merged into master as af863b8edcf2991c3831768f0b8bac6e8bf0355b.
