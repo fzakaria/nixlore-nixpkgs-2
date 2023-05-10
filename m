@@ -1,21 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] houdini: 18.5.596 -> 19.5.569
-Date: Wed, 10 May 2023 10:12:20 +0000
-Message-ID: <230832.r1420283979@nixpkgs.nixlore.dev>
-In-Reply-To: <230832@nixpkgs.nixlore.dev>
-References: <230832@nixpkgs.nixlore.dev>
+Subject: Re: nerdfonts: fontconfig has some fonts registered for which the font files don't exist
+Date: Wed, 10 May 2023 10:16:38 +0000
+Message-ID: <230895.c1541870847@nixpkgs.nixlore.dev>
+In-Reply-To: <230895@nixpkgs.nixlore.dev>
+References: <230895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230832#pullrequestreview-1420283979
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230895#issuecomment-1541870847
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM now.
-
-I can't test that this works but I assume it was broken and I trust you tested it, so I'll merge in a few days if nobody objects.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+I'm not certain that `fc-cache -f` solves the problem. When I ran it, some codepoints rendered using a font different than I had expected.
