@@ -1,30 +1,25 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "PuercoPop" <PuercoPop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] espanso: 0.7.3 -> 2.1.8
-Date: Wed, 10 May 2023 13:46:30 +0000
-Message-ID: <231062.c1542247325@nixpkgs.nixlore.dev>
-In-Reply-To: <231062@nixpkgs.nixlore.dev>
-References: <231062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustfmt: fix on darwin
+Date: Wed, 10 May 2023 13:49:04 +0000
+Message-ID: <231078.c1542251767@nixpkgs.nixlore.dev>
+In-Reply-To: <231078@nixpkgs.nixlore.dev>
+References: <231078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231062#issuecomment-1542247325
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231078#issuecomment-1542251767
+X-GitHub-Login: PuercoPop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added a version test to check whether the executable at least works.
-
-To test its functionality I did the following:
+The editorconfig check is failing, I can't find the error message in the web UI. I tried reproducing the failure locally but it doesn't seem to complain:
 
 ```
-$ cat ~/.config/espanso/default.yml
-matches:
-  - trigger: ":espanso"
-    replace: "Hi there!"
-$ espanso service start --unmanaged
-$ espanso cmd search
-# A search window shows up with `Hi there!`
-# Hitting enter will type `Hi there!` in the active window.
-```
+cd ~/src/nixpkgs
+$ nix-shell -p editorconfig-checker
 
-After that typing `:espanso` in my browser will replace the text with `Hi there!`.
+[nix-shell:~/src/nixpkgs]$ editorconfig-checker -disable-indent-size pkgs/development/compilers/rust/rustfmt.nix 
+
+[nix-shell:~/src/nixpkgs]$ echo $?
+0
+```
