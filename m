@@ -1,17 +1,21 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yate: updated meta.homepage
-Date: Wed, 10 May 2023 23:29:35 +0000
-Message-ID: <231186.r1421489453@nixpkgs.nixlore.dev>
-In-Reply-To: <231186@nixpkgs.nixlore.dev>
-References: <231186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] vimPlugins: add wiki.nvim, wiki-ft.nvim, etc.
+Date: Wed, 10 May 2023 23:33:05 +0000
+Message-ID: <231180.c1542933706@nixpkgs.nixlore.dev>
+In-Reply-To: <231180@nixpkgs.nixlore.dev>
+References: <231180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231186#pullrequestreview-1421489453
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231180#issuecomment-1542933706
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+please use the update script to add these plugins
 
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+```bash
+pkgs/applications/editors/vim/plugins/update.py add lervag/wiki-ft.vim lervag/wiki.vim ...
+```
+
+also a few of the plugins you tried to add are already packaged
