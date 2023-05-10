@@ -1,15 +1,30 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/nginx: fix etag test flakiness
-Date: Wed, 10 May 2023 03:05:32 +0000
-Message-ID: <230988.c1541262458@nixpkgs.nixlore.dev>
-In-Reply-To: <230988@nixpkgs.nixlore.dev>
-References: <230988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] terraform-providers: update 2023-05-10
+Date: Wed, 10 May 2023 03:10:08 +0000
+Message-ID: <230989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230988#issuecomment-1541262458
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230989
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nginx
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+
+https://github.com/NixOS/nixpkgs/actions/runs/4932687802
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/230989
+base-commit: 5b8d1d61e97e64e5fd7cfc8fbbebd52a4a966e4e
