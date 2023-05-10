@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pontos: 23.5.0 -> 23.5.1
-Date: Wed, 10 May 2023 08:52:50 +0000
-Message-ID: <231013.merged.1683708770@nixpkgs.nixlore.dev>
-In-Reply-To: <231013@nixpkgs.nixlore.dev>
-References: <231013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpx: 1.3.0 -> 1.3.1
+Date: Wed, 10 May 2023 08:53:03 +0000
+Message-ID: <231011.merged.1683708783@nixpkgs.nixlore.dev>
+In-Reply-To: <231011@nixpkgs.nixlore.dev>
+References: <231011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231011
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75f7770718dde952690ba2d1d05987f11e1313c1.
+Merged into master as bd32dc883c7137e2936dc63047ad2f34cdf74c9b.
