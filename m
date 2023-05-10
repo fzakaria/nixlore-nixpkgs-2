@@ -1,44 +1,81 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pdb2pqr: init at 3.6.1
-Date: Wed, 10 May 2023 15:06:00 +0000
-Message-ID: <231095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.mmcif-pdbx: init at 2.0.1
+Date: Wed, 10 May 2023 15:06:01 +0000
+Message-ID: <231095.patch.afdcccd135ed@nixpkgs.nixlore.dev>
+In-Reply-To: <231095@nixpkgs.nixlore.dev>
+References: <231095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231095/commits/afdcccd135ed693cd053484db87f8bb1ed3f554e
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-PDB2PQR - determining titration states, adding missing atoms, and assigning charges/radii to biomolecules.
-
-homepage: https://www.poissonboltzmann.org/
-source: https://github.com/Electrostatics/pdb2pqr
-
-and add some python-module dependencies. ([mmcif-pdbx](https://github.com/Electrostatics/mmcif_pdbx), [propka](https://github.com/jensengroup/propka))
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231095
-base-commit: 5715d6b452b97d12c6f9077321d202a0cb50b8fc
+ .../python-modules/mmcif-pdbx/default.nix     | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mmcif-pdbx/default.nix
+
+diff --git a/pkgs/development/python-modules/mmcif-pdbx/default.nix b/pkgs/development/python-modules/mmcif-pdbx/default.nix
+new file mode 100644
+index 000000000000..05d43d54f25d
+--- /dev/null
++++ b/pkgs/development/python-modules/mmcif-pdbx/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, setuptools
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "mmcif-pdbx";
++  version = "2.0.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.5";
++
++  src = fetchFromGitHub {
++    owner = "Electrostatics";
++    repo = "mmcif_pdbx";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-ymMQ/q4IMoq+B8RvIdL0aqolKxyE/4rnVfd4bUV5OUY=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "pdbx"
++  ];
++
++  meta = with lib; {
++    description = "Yet another version of PDBx/mmCIF Python implementation";
++    homepage = "https://github.com/Electrostatics/mmcif_pdbx";
++    changelog = "https://github.com/Electrostatics/mmcif_pdbx/releases/tag/v${version}";
++    license = licenses.cc0;
++    maintainers = with maintainers; [ natsukium ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 06e00fe5b650..f76266323a5f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6215,6 +6215,8 @@ self: super: with self; {
+     enablePython = true;
+   });
+ 
++  mmcif-pdbx = callPackage ../development/python-modules/mmcif-pdbx { };
++
+   mmcv = callPackage ../development/python-modules/mmcv { };
+ 
+   mmh3 = callPackage ../development/python-modules/mmh3 { };
