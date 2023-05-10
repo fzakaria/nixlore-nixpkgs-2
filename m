@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.33.0 -> 3.34.0
-Date: Wed, 10 May 2023 12:50:18 +0000
-Message-ID: <231007.merged.1683723018@nixpkgs.nixlore.dev>
-In-Reply-To: <231007@nixpkgs.nixlore.dev>
-References: <231007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnstwist: 20230413 -> 20230509
+Date: Wed, 10 May 2023 12:50:37 +0000
+Message-ID: <231004.merged.1683723037@nixpkgs.nixlore.dev>
+In-Reply-To: <231004@nixpkgs.nixlore.dev>
+References: <231004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231004
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 404e6bd82ac7f36faf808b2799edfc673a83aea0.
+Merged into master as f219df95eaf1215df3aa0e92cac74a80df0ee680.
