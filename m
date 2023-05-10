@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gprbuild: fix rpath only when targeting darwin
-Date: Wed, 10 May 2023 13:36:38 +0000
-Message-ID: <230847.c1542226429@nixpkgs.nixlore.dev>
-In-Reply-To: <230847@nixpkgs.nixlore.dev>
-References: <230847@nixpkgs.nixlore.dev>
+Subject: Re: nerdfonts: fontconfig has some fonts registered for which the font files don't exist
+Date: Wed, 10 May 2023 13:36:48 +0000
+Message-ID: <230895.c1542226644@nixpkgs.nixlore.dev>
+In-Reply-To: <230895@nixpkgs.nixlore.dev>
+References: <230895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230847#issuecomment-1542226429
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230895#issuecomment-1542226644
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gnatcoll-core
+@doronbehar In my case, I did not use `nix profile` at all - I rebuilt the system from a flake.
