@@ -1,23 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] adbfs-rootless: 2016-10-02 -> unstable-2023-03-21
-Date: Wed, 10 May 2023 10:20:02 +0000
-Message-ID: <231040.c1541877092@nixpkgs.nixlore.dev>
-In-Reply-To: <231040@nixpkgs.nixlore.dev>
-References: <231040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] houdini: 18.5.596 -> 19.5.569
+Date: Wed, 10 May 2023 10:20:18 +0000
+Message-ID: <230832.rc1189695759@nixpkgs.nixlore.dev>
+In-Reply-To: <230832.rc1189681984@nixpkgs.nixlore.dev>
+References: <230832@nixpkgs.nixlore.dev> <230832.rc1189681984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231040#issuecomment-1541877092
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230832#discussion_r1189695759
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to be something like
+> diff --git a/pkgs/applications/misc/houdini/default.nix b/pkgs/applications/misc/houdini/default.nix
+> @@ -1,22 +1,36 @@
+> -{ lib, stdenv, writeScript, callPackage, buildFHSEnv, unwrapped ? callPackage ./runtime.nix {} }:
+> -
+> +{ lib, stdenv, runCommand, writeScript, callPackage, buildFHSEnv, bubblewrap, unwrapped ? callPackage ./runtime.nix {} }:
 
-```
-  adbfs-rootless = callPackage ../development/mobile/adbfs-rootless {
-    adb = androidenv.androidPkgs_9_0.platform-tools;
-  };
-```
-
-in `pkgs/top-level/all-packages.nix`, I guess that override should be removed / updated as well?
+`bubblewrap` is also unused.
