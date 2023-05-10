@@ -1,25 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia-bin: 1.8.5 -> 1.9.0
-Date: Wed, 10 May 2023 08:34:08 +0000
-Message-ID: <230965.c1541579346@nixpkgs.nixlore.dev>
-In-Reply-To: <230965@nixpkgs.nixlore.dev>
-References: <230965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.netutils: disable failing tests
+Date: Wed, 10 May 2023 08:34:11 +0000
+Message-ID: <231033.c1541579405@nixpkgs.nixlore.dev>
+In-Reply-To: <231033@nixpkgs.nixlore.dev>
+References: <231033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230965#issuecomment-1541579346
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231033#issuecomment-1541579405
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230965` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 231033` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  2 packages built:
 
-- julia-bin
-
-  1 package built:
-
-- julia_18-bin
-
-Build log: https://gist.github.com/GaetanLepage/bdeb8792cbdb10660e408d943689813a
+- python310Packages.netutils
+- python311Packages.netutils
