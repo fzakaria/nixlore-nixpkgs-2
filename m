@@ -1,39 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.upb-lib: 0.5.3 -> 0.5.4
-Date: Wed, 10 May 2023 09:38:09 +0000
-Message-ID: <231043.patch.db420951839e@nixpkgs.nixlore.dev>
-In-Reply-To: <231043@nixpkgs.nixlore.dev>
-References: <231043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia-bin: 1.8.5 -> 1.9.0
+Date: Wed, 10 May 2023 09:40:04 +0000
+Message-ID: <230965.rc1189643852@nixpkgs.nixlore.dev>
+In-Reply-To: <230965.patch.242173b0f2e7@nixpkgs.nixlore.dev>
+References: <230965@nixpkgs.nixlore.dev> <230965.patch.242173b0f2e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231043/commits/db420951839e37e397cfcaadcddbd7dd1e9ba47d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230965#discussion_r1189643852
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/upb-lib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/julia/patches/1.9-bin/0001-allow-skipping-internet-required-tests.patch b/pkgs/development/compilers/julia/patches/1.9-bin/0001-allow-skipping-internet-required-tests.patch
+> @@ -0,0 +1,42 @@
+> [...]
+> ++    "Pkg",
+> ++    "download",
+> ++    "TOML",
+> ++]
+> ++
+> ++const NETWORK_REQUIRED_LIST = vcat(INTERNET_REQUIRED_LIST, ["Sockets"])
+> ++
+> + """
 
-diff --git a/pkgs/development/python-modules/upb-lib/default.nix b/pkgs/development/python-modules/upb-lib/default.nix
-index 50b4d7a4d0a5..092cb5ed50b1 100644
---- a/pkgs/development/python-modules/upb-lib/default.nix
-+++ b/pkgs/development/python-modules/upb-lib/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "upb-lib";
--  version = "0.5.3";
-+  version = "0.5.4";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "upb_lib";
-     inherit version;
--    hash = "sha256-I1lnIr8ptDCyK8r0bvFWFPUGRwoMsQcNnSCSwzdt1Bc=";
-+    hash = "sha256-KEnSADj+sQtz37Xbi6fXoe2TN+F5Z9SYnlvCgXtxVnk=";
-   };
- 
-   propagatedBuildInputs = [
+Looks like `filtertests!(tests, "internet_required", INTERNET_REQUIRED_LIST)` has been dropped from the patch? Probably the rebasing went wrong.
