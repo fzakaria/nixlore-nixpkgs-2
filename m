@@ -1,21 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] houdini: 18.5.596 -> 19.5.569
-Date: Wed, 10 May 2023 10:20:18 +0000
-Message-ID: <230832.rc1189695759@nixpkgs.nixlore.dev>
-In-Reply-To: <230832.rc1189681984@nixpkgs.nixlore.dev>
-References: <230832@nixpkgs.nixlore.dev> <230832.rc1189681984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] adbfs-rootless: 2016-10-02 -> unstable-2023-03-21
+Date: Wed, 10 May 2023 10:21:15 +0000
+Message-ID: <231040.c1541878656@nixpkgs.nixlore.dev>
+In-Reply-To: <231040@nixpkgs.nixlore.dev>
+References: <231040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230832#discussion_r1189695759
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231040#issuecomment-1541878656
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/houdini/default.nix b/pkgs/applications/misc/houdini/default.nix
-> @@ -1,22 +1,36 @@
-> -{ lib, stdenv, writeScript, callPackage, buildFHSEnv, unwrapped ? callPackage ./runtime.nix {} }:
-> -
-> +{ lib, stdenv, runCommand, writeScript, callPackage, buildFHSEnv, bubblewrap, unwrapped ? callPackage ./runtime.nix {} }:
-
-`bubblewrap` is also unused.
+You are right, I forgot to check that
