@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/lxc-container: ensure /sbin/init is updated on nixos-rebuild boot
-Date: Wed, 10 May 2023 15:30:06 +0000
-Message-ID: <231097.rc1190083826@nixpkgs.nixlore.dev>
-In-Reply-To: <231097.patch.dd2c3b131096@nixpkgs.nixlore.dev>
-References: <231097@nixpkgs.nixlore.dev> <231097.patch.dd2c3b131096@nixpkgs.nixlore.dev>
+Date: Wed, 10 May 2023 15:34:38 +0000
+Message-ID: <231097.rc1190089406@nixpkgs.nixlore.dev>
+In-Reply-To: <231097.rc1190083826@nixpkgs.nixlore.dev>
+References: <231097@nixpkgs.nixlore.dev> <231097.rc1190083826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231097#discussion_r1190083826
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231097#discussion_r1190089406
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      #!${pkgs.runtimeShell}
 > +      ln -fs "$1/init" /sbin/init
 
-Could this be a symlink to `/run/current-system/sw/bin/init`?
+as /run/current-system might not be populated correctly in a fresh image or when switching via "boot" this will not work
