@@ -1,34 +1,42 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "tomaskala" <tomaskala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-cola: only use qt5.qtwayland in Linux
-Date: Wed, 10 May 2023 12:38:55 +0000
-Message-ID: <231067.patch.813852469d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <231067@nixpkgs.nixlore.dev>
-References: <231067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aws-secretsmanager-caching: init at 1.1.1.5
+Date: Wed, 10 May 2023 12:44:09 +0000
+Message-ID: <231068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231067/commits/813852469d0d0fc4af93c3d60e86e2b57286936f
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231068
+X-GitHub-Login: tomaskala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix compilation on Darwin.
+###### Description of changes
 
-ZHF: #230712
+The AWS Secrets Manager Python caching client enables in-process caching of secrets for Python applications.
+
+I disabled running integration tests, since they require networking. This reduces the test suite size from 39 integration and unit tests to 33 unit tests.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/version-management/git-cola/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/version-management/git-cola/default.nix b/pkgs/applications/version-management/git-cola/default.nix
-index d84e61735811..3985c1925718 100644
---- a/pkgs/applications/version-management/git-cola/default.nix
-+++ b/pkgs/applications/version-management/git-cola/default.nix
-@@ -11,7 +11,7 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-VAn4zXypOugPIVyXQ/8Yt0rCDM7hVdIY+jpmoTHqssU=";
-   };
- 
--  buildInputs = [ qt5.qtwayland ];
-+  buildInputs = lib.optionals stdenv.isLinux [ qt5.qtwayland ];
-   propagatedBuildInputs = with python3Packages; [ git pyqt5 qtpy send2trash ];
-   nativeBuildInputs = [ gettext qt5.wrapQtAppsHook ];
-   nativeCheckInputs = with python3Packages; [ git pytestCheckHook ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/231068
+base-commit: 4159685adfca8a710cf7826a314cc564ccd327b9
