@@ -1,44 +1,118 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.11] linux_*, except testing, 4.14: apply patch for CVE-2023-32233
-Date: Wed, 10 May 2023 11:23:46 +0000
-Message-ID: <231057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_*, except testing, 4.14: apply patch for CVE-2023-32233
+Date: Wed, 10 May 2023 11:23:47 +0000
+Message-ID: <231057.patch.b906ecb955f8@nixpkgs.nixlore.dev>
+In-Reply-To: <231057@nixpkgs.nixlore.dev>
+References: <231057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231057/commits/b906ecb955f873a5465332b2c07879855b204468
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This applies the patch for CVE-2023-32233 from kernel 4.19 until 6.3, testing (6.4-rc1 at the moment) is excluded because it already have the fix and 4.14 doesn't have this fix queued for the next stable kernel.
+This applies the patch for CVE-2023-32233 from kernel 4.19 until 6.3,
+testing (6.4-rc1 at the moment) is excluded because it already have the
+fix and 4.14 doesn't have this fix queued for the next stable kernel.
 
 (cherry picked from commit 99e65bb00d18003476148d8c153e2b8721b8c335)
-
-Only reason there was a conflict was that stable doesn't have linux_rt_6_1.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231057
-base-commit: a08e061a4ee8329747d54ddf1566d34c55c895eb
+ pkgs/os-specific/linux/kernel/patches.nix | 9 +++++++++
+ pkgs/top-level/linux-kernels.nix          | 9 +++++++++
+ 2 files changed, 18 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index 5912abf4181d..f2225096dd5c 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -62,4 +62,13 @@
+     name = "fix-em-ice-bonding";
+     patch = ./fix-em-ice-bonding.patch;
+   };
++
++  CVE-2023-32233 = rec {
++    name = "CVE-2023-32233";
++    patch = fetchpatch {
++      name = name + ".patch";
++      url = "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/patch/?id=c1592a89942e9678f7d9c8030efa777c0d57edab";
++      hash = "sha256-DYPWgraXPNeFkjtuDYkFXHnCJ4yDewrukM2CCAqC2BE=";
++    };
++  };
+ }
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 918a26c1c0b6..dacbbd44208d 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -111,6 +111,7 @@ in {
+         [ kernelPatches.bridge_stp_helper
+           kernelPatches.request_key_helper
+           kernelPatches.modinst_arg_list_too_long
++          kernelPatches.CVE-2023-32233
+         ];
+     };
+ 
+@@ -119,6 +120,7 @@ in {
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+         kernelPatches.rtl8761b_support
++        kernelPatches.CVE-2023-32233
+       ];
+     };
+ 
+@@ -126,6 +128,7 @@ in {
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
++        kernelPatches.CVE-2023-32233
+       ];
+     };
+ 
+@@ -133,6 +136,7 @@ in {
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
++        kernelPatches.CVE-2023-32233
+       ];
+     };
+ 
+@@ -141,6 +145,7 @@ in {
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+         kernelPatches.export-rt-sched-migrate
++        kernelPatches.CVE-2023-32233
+       ];
+     };
+ 
+@@ -149,6 +154,7 @@ in {
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+         kernelPatches.fix-em-ice-bonding
++        kernelPatches.CVE-2023-32233
+       ];
+     };
+ 
+@@ -163,6 +169,7 @@ in {
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+         kernelPatches.fix-em-ice-bonding
++        kernelPatches.CVE-2023-32233
+       ];
+     };
+ 
+@@ -171,6 +178,7 @@ in {
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+         kernelPatches.fix-em-ice-bonding
++        kernelPatches.CVE-2023-32233
+       ];
+     };
+ 
+@@ -179,6 +187,7 @@ in {
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+         kernelPatches.fix-em-ice-bonding
++        kernelPatches.CVE-2023-32233
+       ];
+     };
+ 
