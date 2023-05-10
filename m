@@ -1,15 +1,23 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: fix 6.4-rc1 build
-Date: Wed, 10 May 2023 11:07:10 +0000
-Message-ID: <230744.merged.1683716830@nixpkgs.nixlore.dev>
-In-Reply-To: <230744@nixpkgs.nixlore.dev>
-References: <230744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.upb-lib: 0.5.3 -> 0.5.4
+Date: Wed, 10 May 2023 11:09:06 +0000
+Message-ID: <231043.c1541966241@nixpkgs.nixlore.dev>
+In-Reply-To: <231043@nixpkgs.nixlore.dev>
+References: <231043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230744
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231043#issuecomment-1541966241
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3de39a39fb7fe2116953b5185a181dcc570ade5.
+Result of `nixpkgs-review pr 231043` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.upb
+- python310Packages.upb-lib
+- python310Packages.upb-lib.dist
+- python311Packages.upb-lib
+- python311Packages.upb-lib.dist
