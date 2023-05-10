@@ -1,15 +1,15 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openocd: use packaged libjaylink and jimtcl instead of bundled copies
-Date: Wed, 10 May 2023 08:00:49 +0000
-Message-ID: <230806.c1541530901@nixpkgs.nixlore.dev>
-In-Reply-To: <230806@nixpkgs.nixlore.dev>
-References: <230806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] benthos: 4.14.0 -> 4.15.0
+Date: Wed, 10 May 2023 08:01:05 +0000
+Message-ID: <230798.merged.1683705665@nixpkgs.nixlore.dev>
+In-Reply-To: <230798@nixpkgs.nixlore.dev>
+References: <230798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230806#issuecomment-1541530901
-X-GitHub-Login: danc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230798
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I've added a commit to change `platforms` for libjaylink as you suggested. I don't have any way of testing on darwin but I guess ofborg can do that for us.
+Merged into master as 43f884e98466c69a8c1423b6ad16c24423d970b6.
