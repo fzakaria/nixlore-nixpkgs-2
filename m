@@ -1,31 +1,30 @@
-From: "Kai Norman Clasen" <k.clasen@protonmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.vector: fix race condition
-Date: Wed, 10 May 2023 15:10:44 +0000
-Message-ID: <231096.patch.3142dd9827a5@nixpkgs.nixlore.dev>
-In-Reply-To: <231096@nixpkgs.nixlore.dev>
-References: <231096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pdb2pqr: init at 3.6.1
+Date: Wed, 10 May 2023 15:16:52 +0000
+Message-ID: <231095.c1542393816@nixpkgs.nixlore.dev>
+In-Reply-To: <231095@nixpkgs.nixlore.dev>
+References: <231095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231096/commits/3142dd9827a58824fcf1b76a0caa11efc6e7b2fb
-X-GitHub-Login: kai-tub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231095#issuecomment-1542393816
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/vector.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 231095` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/tests/vector.nix b/nixos/tests/vector.nix
-index 9309f6a14dd7..a55eb4e012c5 100644
---- a/nixos/tests/vector.nix
-+++ b/nixos/tests/vector.nix
-@@ -31,7 +31,7 @@ with pkgs.lib;
-     # ensure vector is forwarding the messages appropriately
-     testScript = ''
-       machine.wait_for_unit("vector.service")
--      machine.succeed("test -f /var/lib/vector/logs.log")
-+      machine.wait_for_file("/var/lib/vector/logs.log")
-     '';
-   };
- }
+  12 packages built:
+
+- pdb2pqr (python310Packages.pdb2pqr)
+- pdb2pqr.dist (python310Packages.pdb2pqr.dist)
+- python310Packages.mmcif-pdbx
+- python310Packages.mmcif-pdbx.dist
+- python310Packages.propka
+- python310Packages.propka.dist
+- python311Packages.mmcif-pdbx
+- python311Packages.mmcif-pdbx.dist
+- python311Packages.pdb2pqr
+- python311Packages.pdb2pqr.dist
+- python311Packages.propka
+- python311Packages.propka.dist
