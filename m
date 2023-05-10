@@ -1,27 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyCA: 2.1 -> 4.5
-Date: Wed, 10 May 2023 06:28:11 +0000
-Message-ID: <230821.rc1189412921@nixpkgs.nixlore.dev>
-In-Reply-To: <230821.rc1189412077@nixpkgs.nixlore.dev>
-References: <230821@nixpkgs.nixlore.dev> <230821.rc1189412077@nixpkgs.nixlore.dev>
+Subject: Re: Cross compilation of gfortran failed for riscv64
+Date: Wed, 10 May 2023 06:30:21 +0000
+Message-ID: <230626.c1541425728@nixpkgs.nixlore.dev>
+In-Reply-To: <230626@nixpkgs.nixlore.dev>
+References: <230626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230821#discussion_r1189412921
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230626#issuecomment-1541425728
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/pyca/default.nix b/pkgs/applications/video/pyca/default.nix
-> @@ -1,25 +1,70 @@
-> [...]
-> +      sha256 = "sha256-cTkWkOmgxJZlddqaSYKva2wih4Mvsdrd7LD4NggxKQk=";
-> +    };
-> +
-> +    npmDepsHash = "sha256-0U+semrNWTkNu3uQQkiJKZT1hB0/IfkL84G7/oP8XYY=";
-> +
-> +    nativeBuildInputs = [ python ];
-> +
-> +    patches = [ ./add-package-json-version.patch ];
+> Many packages like python39Packages.scikit-learn depends on gfortran. So I can not use these on riscv64
 
-It's also possible to use `jq` and it's setpath function
+Ah, `scikit-learn` is not only built with `gfortran`, but expects to be able to invoke `gfortran` at runtime.  So it depends on a *cross-built native compiler*, something that doesn't get used much in nixpkgs.
+
+I found ~at least part of the problem, see upcoming PR.  I don't know if it fixes the whole problem or not.~ the fix.
