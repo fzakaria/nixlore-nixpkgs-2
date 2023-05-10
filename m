@@ -1,27 +1,21 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/harmonia: init service
-Date: Wed, 10 May 2023 12:29:08 +0000
-Message-ID: <230550.rc1189837357@nixpkgs.nixlore.dev>
-In-Reply-To: <230550.rc1189598723@nixpkgs.nixlore.dev>
-References: <230550@nixpkgs.nixlore.dev> <230550.rc1189598723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winbox: 3.37 -> 3.38
+Date: Wed, 10 May 2023 12:43:33 +0000
+Message-ID: <230490.r1420558118@nixpkgs.nixlore.dev>
+In-Reply-To: <230490@nixpkgs.nixlore.dev>
+References: <230490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230550#discussion_r1189837357
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230490#pullrequestreview-1420558118
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/harmonia.nix b/nixos/modules/services/networking/harmonia.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      environment = {
-> +        NIX_REMOTE = "daemon";
-> +        LIBEV_FLAGS = "4"; # go ahead and mandate epoll(2)
-> +        CONFIG_FILE = lib.mkIf (configFile != null) configFile;
-> +        SIGN_KEY_PATH = lib.mkIf (cfg.signKeyPath != null) "%d/sign-key";
-> +        RUST_LOG = "info";
+Approved.
 
-Alright maybe set it as a mkDefault so people don't need to mkForce
+> using the `Neighbors > Refresh` feature of Winbox is broken
+
+Thanks for the hint. Is that critical for you? Otherwise I'd be inclined to just leave it as-is…
+
+Reviewed-by: yrd <yrd@users.noreply.github.com>
