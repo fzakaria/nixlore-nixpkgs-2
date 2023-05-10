@@ -1,17 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compilation of gfortran failed for riscv64
-Date: Wed, 10 May 2023 12:37:54 +0000
-Message-ID: <230626.c1542137934@nixpkgs.nixlore.dev>
-In-Reply-To: <230626@nixpkgs.nixlore.dev>
-References: <230626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minimal-bootstrap.gnumake: init at 4.4.1
+Date: Wed, 10 May 2023 12:38:57 +0000
+Message-ID: <231019.rc1189849006@nixpkgs.nixlore.dev>
+In-Reply-To: <231019.patch.000a6a670f0b@nixpkgs.nixlore.dev>
+References: <231019@nixpkgs.nixlore.dev> <231019.patch.000a6a670f0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230626#issuecomment-1542137934
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231019#discussion_r1189849006
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I don't think this ever worked, but it does now (after #231020).
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+> @@ -10,15 +10,21 @@ lib.makeScope
+> [...]
+> +
+> +    ln-boot = callPackage ./ln-boot { };
+>  
+>      mes = callPackage ./mes { };
+>      mes-libc = callPackage ./mes/libc.nix { };
+>  
+> -    ln-boot = callPackage ./ln-boot { };
+> +    inherit (callPackage ./stage0-posix { }) kaem m2libc mescc-tools mescc-tools-extra;
 
-Also we probably have similar problems with cross-built native compilers for all other languages except C/C++ (because stdenv sets flags for those) if their standard library is bundled with gcc.
+```suggestion
+    inherit (callPackages ./stage0-posix { }) kaem m2libc mescc-tools mescc-tools-extra;
+```
+I am not sure what the difference is here but that is what I would have expected
