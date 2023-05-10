@@ -1,25 +1,27 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] darwin.stdenv: Update to LLVM 15 and clang to 15.0.7
-Date: Wed, 10 May 2023 20:08:43 +0000
-Message-ID: <229786.rc1190348254@nixpkgs.nixlore.dev>
-In-Reply-To: <229786.rc1190151577@nixpkgs.nixlore.dev>
-References: <229786@nixpkgs.nixlore.dev> <229786.rc1190151577@nixpkgs.nixlore.dev>
+Date: Wed, 10 May 2023 20:11:37 +0000
+Message-ID: <229786.rc1190350519@nixpkgs.nixlore.dev>
+In-Reply-To: <229786.rc1190202249@nixpkgs.nixlore.dev>
+References: <229786@nixpkgs.nixlore.dev> <229786.rc1190202249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229786#discussion_r1190348254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229786#discussion_r1190350519
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-> @@ -385,8 +385,8 @@ rec {
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -314,403 +308,604 @@ rec {
+> [...]
+> -      __stdenvImpureHostDeps = commonImpureHostDeps;
+> -      __extraImpureHostDeps = commonImpureHostDeps;
+> +      inherit config;
 >  
->    apple-m1 = {
->      gcc = {
-> -      arch = "armv8.3-a+crypto+sha2+aes+crc+fp16+lse+simd+ras+rdm+rcpc";
-> -      cpu = "apple-a13";
-> +      arch = "armv8.5a+crc+crypto+dotprod+fp16fml+ras+lse+rdm+rcpc+sm4+sha3+sha2+aes";
-> +      cpu = "apple-m1";
+> -      initialPath = import ../generic/common-path.nix { inherit pkgs; };
+> -      shell = "${pkgs.bash}/bin/bash";
+> +      preHook = commonPreHook + ''
+> +          export PATH_LOCALE=${prevStage.darwin.locale}/share/locale
 
-Not as far as I can tell. There’s an open issue at iains/gcc-darwin-arm64#86 for support.
+It didn’t occur to me at the time, but I’ve fixed it in my local branch. I’ll be pushing an update to move `PATH_LOCALE` under the `targetPlatform` check and removing the comment later today (hopefully after I resolve the issue with an infinite recursion building xnu on x86_64-darwin).
