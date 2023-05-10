@@ -1,28 +1,28 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.mmcif-pdbx: init at 2.0.1
-Date: Wed, 10 May 2023 15:06:01 +0000
-Message-ID: <231095.patch.afdcccd135ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.propka: init at 3.5.0
+Date: Wed, 10 May 2023 15:06:02 +0000
+Message-ID: <231095.patch.f9741e3dcb44@nixpkgs.nixlore.dev>
 In-Reply-To: <231095@nixpkgs.nixlore.dev>
 References: <231095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231095/commits/afdcccd135ed693cd053484db87f8bb1ed3f554e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231095/commits/f9741e3dcb443f4111c5b3fb35366da8bf6347a5
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mmcif-pdbx/default.nix     | 42 +++++++++++++++++++
+ .../python-modules/propka/default.nix         | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/mmcif-pdbx/default.nix
+ create mode 100644 pkgs/development/python-modules/propka/default.nix
 
-diff --git a/pkgs/development/python-modules/mmcif-pdbx/default.nix b/pkgs/development/python-modules/mmcif-pdbx/default.nix
+diff --git a/pkgs/development/python-modules/propka/default.nix b/pkgs/development/python-modules/propka/default.nix
 new file mode 100644
-index 000000000000..05d43d54f25d
+index 000000000000..0894e05a9886
 --- /dev/null
-+++ b/pkgs/development/python-modules/mmcif-pdbx/default.nix
++++ b/pkgs/development/python-modules/propka/default.nix
 @@ -0,0 +1,42 @@
 +{ lib
 +, buildPythonPackage
@@ -33,20 +33,20 @@ index 000000000000..05d43d54f25d
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mmcif-pdbx";
-+  version = "2.0.1";
-+  format = "pyproject";
++  pname = "propka";
++  version = "3.5.0";
++  format = "setuptools";
 +
-+  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "Electrostatics";
-+    repo = "mmcif_pdbx";
++    owner = "jensengroup";
++    repo = "propka";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-ymMQ/q4IMoq+B8RvIdL0aqolKxyE/4rnVfd4bUV5OUY=";
++    hash = "sha256-NbvrlapBALGbUyBqdqDcDG/igDf/xqxC35DzVUrbHlo=";
 +  };
 +
-+  nativeBuildInputs = [
++  propagatedBuildInputs = [
 +    setuptools
 +  ];
 +
@@ -55,27 +55,27 @@ index 000000000000..05d43d54f25d
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pdbx"
++    "propka"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Yet another version of PDBx/mmCIF Python implementation";
-+    homepage = "https://github.com/Electrostatics/mmcif_pdbx";
-+    changelog = "https://github.com/Electrostatics/mmcif_pdbx/releases/tag/v${version}";
-+    license = licenses.cc0;
++    description = "A predictor of the pKa values of ionizable groups in proteins and protein-ligand complexes based in the 3D structure";
++    homepage = "https://github.com/jensengroup/propka";
++    changelog = "https://github.com/jensengroup/propka/releases/tag/v${version}";
++    license = licenses.lgpl21Only;
 +    maintainers = with maintainers; [ natsukium ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 06e00fe5b650..f76266323a5f 100644
+index f76266323a5f..1daf4c35ec0b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6215,6 +6215,8 @@ self: super: with self; {
-     enablePython = true;
-   });
+@@ -7497,6 +7497,8 @@ self: super: with self; {
  
-+  mmcif-pdbx = callPackage ../development/python-modules/mmcif-pdbx { };
+   prodict = callPackage ../development/python-modules/prodict { };
+ 
++  propka = callPackage ../development/python-modules/propka { };
 +
-   mmcv = callPackage ../development/python-modules/mmcv { };
+   proxy_tools = callPackage ../development/python-modules/proxy_tools { };
  
-   mmh3 = callPackage ../development/python-modules/mmh3 { };
+   py-nextbusnext = callPackage ../development/python-modules/py-nextbusnext { };
