@@ -1,13 +1,13 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/harmonia: init service
-Date: Wed, 10 May 2023 08:16:34 +0000
-Message-ID: <230550.rc1189524850@nixpkgs.nixlore.dev>
-In-Reply-To: <230550.patch.76ffeaf06cf5@nixpkgs.nixlore.dev>
-References: <230550@nixpkgs.nixlore.dev> <230550.patch.76ffeaf06cf5@nixpkgs.nixlore.dev>
+Date: Wed, 10 May 2023 08:55:40 +0000
+Message-ID: <230550.rc1189575801@nixpkgs.nixlore.dev>
+In-Reply-To: <230550.rc1189524850@nixpkgs.nixlore.dev>
+References: <230550@nixpkgs.nixlore.dev> <230550.rc1189524850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230550#discussion_r1189524850
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230550#discussion_r1189575801
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    services.harmonia.settings = builtins.mapAttrs (_: v: lib.mkDefault v) {
 > +      bind = "[::]:5000";
 
-Do you need to specify the default explicitly? Will they not be used without setting s config file?
+Done.
