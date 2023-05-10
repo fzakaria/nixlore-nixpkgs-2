@@ -1,42 +1,36 @@
-From: "Christian Bourjau" <christian.bourjau@quantco.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] gtest: 1.12.1 -> 1.13.0
-Date: Wed, 10 May 2023 07:13:34 +0000
-Message-ID: <231026.patch.2bb0f80dad46@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] libcap: 2.67 -> 2.68
+Date: Wed, 10 May 2023 07:13:35 +0000
+Message-ID: <231026.patch.293b0f4b1c8e@nixpkgs.nixlore.dev>
 In-Reply-To: <231026@nixpkgs.nixlore.dev>
 References: <231026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/2bb0f80dad467d0b2460c26a5b812506034a954e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/293b0f4b1c8efb99f49fe26ae6af4f75bb81b8fc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/libraries/gtest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/libcap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtest/default.nix b/pkgs/development/libraries/gtest/default.nix
-index 80013e3613d0..4bdf8fcf06e4 100644
---- a/pkgs/development/libraries/gtest/default.nix
-+++ b/pkgs/development/libraries/gtest/default.nix
-@@ -8,15 +8,15 @@
+diff --git a/pkgs/os-specific/linux/libcap/default.nix b/pkgs/os-specific/linux/libcap/default.nix
+index fcd42e3279a0..553331ab5993 100644
+--- a/pkgs/os-specific/linux/libcap/default.nix
++++ b/pkgs/os-specific/linux/libcap/default.nix
+@@ -7,11 +7,11 @@ assert usePam -> pam != null;
  
  stdenv.mkDerivation rec {
-   pname = "gtest";
--  version = "1.12.1";
-+  version = "1.13.0";
+   pname = "libcap";
+-  version = "2.67";
++  version = "2.68";
  
-   outputs = [ "out" "dev" ];
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "googletest";
--    rev = "release-${version}";
--    hash = "sha256-W+OxRTVtemt2esw4P7IyGWXOonUN5ZuscjvzqkYvZbM=";
-+    rev = "v${version}";
-+    hash = "sha256-LVLEn+e7c8013pwiLzJiiIObyrlbBHYaioO/SWbItPQ=";
+   src = fetchurl {
+     url = "mirror://kernel/linux/libs/security/linux-privs/libcap2/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-zpsi/cJxvrba51Q9pfdM8ky4LmhIz9CIpaBp3sXqUZg=";
++    sha256 = "sha256-kL47bUG+X4GuSwPsdgErDSfIKSk2hPbAW2XV+cznJLI=";
    };
  
-   patches = [
+   outputs = [ "out" "dev" "lib" "man" "doc" ]
