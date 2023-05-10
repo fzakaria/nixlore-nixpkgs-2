@@ -1,39 +1,87 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.django-libsass: init at 0.9
-Date: Wed, 10 May 2023 21:25:57 +0000
-Message-ID: <231169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.django-libsass: init at 0.9
+Date: Wed, 10 May 2023 21:25:58 +0000
+Message-ID: <231169.patch.e1947d1cc2bf@nixpkgs.nixlore.dev>
+In-Reply-To: <231169@nixpkgs.nixlore.dev>
+References: <231169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231169/commits/e1947d1cc2bfd55e941ac56f3447e7a4cd934a69
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/torchbox/django-libsass
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231169
-base-commit: 9eff400dd91c695fc53c32581252afdd605a0f51
+ .../python-modules/django-libsass/default.nix | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-libsass/default.nix
+
+diff --git a/pkgs/development/python-modules/django-libsass/default.nix b/pkgs/development/python-modules/django-libsass/default.nix
+new file mode 100644
+index 000000000000..181abfafd148
+--- /dev/null
++++ b/pkgs/development/python-modules/django-libsass/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++# dependencies
++, django-compressor
++, libsass
++
++# tests
++, django
++, python
++}:
++
++buildPythonPackage rec {
++  pname = "django-libsass";
++  version = "0.9";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "torchbox";
++    repo = "django-libsass";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-54AlRVmit0rtG1jx7O+XyA1vXLHCfoNPjHkHCQaaybA=";
++  };
++
++  propagatedBuildInputs = [
++    django-compressor
++    libsass
++  ];
++
++  nativeCheckInputs = [
++    django
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    ${python.interpreter} ./runtests.py
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    description = "A django-compressor filter to compile SASS files using libsass";
++    homepage = "https://github.com/torchbox/django-libsass";
++    changelog = "https://github.com/torchbox/django-libsass/blob/${src.rev}/CHANGELOG.txt";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index df6240d9eec3..bc5537343022 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2693,6 +2693,8 @@ self: super: with self; {
+ 
+   django-js-reverse = callPackage ../development/python-modules/django-js-reverse { };
+ 
++  django-libsass = callPackage ../development/python-modules/django-libsass { };
++
+   django-logentry-admin = callPackage ../development/python-modules/django-logentry-admin { };
+ 
+   django-login-required-middleware = callPackage ../development/python-modules/django-login-required-middleware { };
