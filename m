@@ -1,39 +1,37 @@
-From: "tanneberger" <tanneberger@users.noreply.github.com>
+From: "revol-xut" <revol-xut@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lingua-franca: 0.3.0 -> 0.4.0
-Date: Wed, 10 May 2023 13:02:26 +0000
-Message-ID: <231070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lingua-franca: 0.3.0 -> 0.4.0
+Date: Wed, 10 May 2023 13:02:27 +0000
+Message-ID: <231070.patch.c1ee77dc1ecf@nixpkgs.nixlore.dev>
+In-Reply-To: <231070@nixpkgs.nixlore.dev>
+References: <231070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231070/commits/c1ee77dc1ecf310e8ece040c4be9cfdf0e78c162
 X-GitHub-Login: tanneberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Updated version from of lingua-franca compiler from v0.3.0 to v0.4.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231070
-base-commit: d3b43b9e9f687d65a24d959b9617e9e09353b7aa
+ pkgs/development/compilers/lingua-franca/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/lingua-franca/default.nix b/pkgs/development/compilers/lingua-franca/default.nix
+index 5f5de16b44b8..4e2c6e32b554 100644
+--- a/pkgs/development/compilers/lingua-franca/default.nix
++++ b/pkgs/development/compilers/lingua-franca/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lfc";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchzip {
+-    url = "https://github.com/lf-lang/lingua-franca/releases/download/v${version}/lfc_${version}.zip";
+-    sha256 = "sha256-jSINlwHfSOPbti3LJTXpSk6lcUtwKfz7CMLtq2OuNns=";
++    url = "https://github.com/lf-lang/lingua-franca/releases/download/v${version}/lf-cli-${version}.zip";
++    sha256 = "sha256-LrAm77iPUlqVfRdYy2bZ4mim7DHIr5JxPdbrgxokGvc=";
+   };
+ 
+   buildInputs = [ jdk17_headless ];
