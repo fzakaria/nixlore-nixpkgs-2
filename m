@@ -1,88 +1,81 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python310Packages.beautifulsoup4: 4.11.2 -> 4.12.2
-Date: Wed, 10 May 2023 07:13:38 +0000
-Message-ID: <231026.patch.de9cb16e7774@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python310Packages.responses: 0.22.0 -> 0.23.1
+Date: Wed, 10 May 2023 07:13:39 +0000
+Message-ID: <231026.patch.d0f13efc0615@nixpkgs.nixlore.dev>
 In-Reply-To: <231026@nixpkgs.nixlore.dev>
 References: <231026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/de9cb16e77745c80cb05e8a816e0fef92109f8b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026/commits/d0f13efc061536af2ea1bf95c369d825def789ec
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.launchpad.net/beautifulsoup/tree/CHANGELOG?h=4.12.2
+Changelog: https://github.com/getsentry/responses/blob/0.23.1/CHANGES
 ---
- .../python-modules/beautifulsoup4/default.nix | 23 +++++++++++++------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+ .../python-modules/responses/default.nix       | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/beautifulsoup4/default.nix b/pkgs/development/python-modules/beautifulsoup4/default.nix
-index 09d2e90e16e0..4a9063365d68 100644
---- a/pkgs/development/python-modules/beautifulsoup4/default.nix
-+++ b/pkgs/development/python-modules/beautifulsoup4/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , chardet
-+, hatchling
- , html5lib
- , lxml
+diff --git a/pkgs/development/python-modules/responses/default.nix b/pkgs/development/python-modules/responses/default.nix
+index c549b86bbf16..a1e21b8fbcdc 100644
+--- a/pkgs/development/python-modules/responses/default.nix
++++ b/pkgs/development/python-modules/responses/default.nix
+@@ -5,8 +5,11 @@
+ , pytest-httpserver
  , pytestCheckHook
-@@ -12,8 +13,8 @@
+ , pythonOlder
++, pyyaml
+ , requests
+-, toml
++, tomli
++, tomli-w
++, types-pyyaml
+ , types-toml
+ , typing-extensions
+ , urllib3
+@@ -14,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "beautifulsoup4";
--  version = "4.11.2";
--  format = "setuptools";
-+  version = "4.12.2";
-+  format = "pyproject";
+   pname = "responses";
+-  version = "0.22.0";
++  version = "0.23.1";
+   format = "setuptools";
  
-   outputs = ["out" "doc"];
- 
-@@ -21,23 +22,31 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vEvdpnF95aKYdDb7jXL0XckN2Fa9/VEqExTOkDSaAQY=";
-+    hash = "sha256-SSu8adyjXRLarHHE2xv/8Mh2wA70ov+sziJtRjjrcto=";
+   disabled = pythonOlder "3.7";
+@@ -24,13 +27,14 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "getsentry";
+     repo = pname;
+-    rev = version;
+-    hash = "sha256-VOIpowxPvYmufnj9MM/vMtZQDIOxorAhMCNK0fX/j1U=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-BU90nUZVqowFMn78KfbBEf59X7Q/1itvkGFdOzy4D2c=";
    };
  
-   nativeBuildInputs = [
-+    hatchling
-     sphinxHook
-   ];
- 
    propagatedBuildInputs = [
-     chardet
--    html5lib
--    lxml
-     soupsieve
-   ];
- 
-+  passthru.optional-dependencies = {
-+    html5lib = [
-+      html5lib
-+    ];
-+    lxml = [
-+      lxml
-+    ];
-+  };
-+
-   nativeCheckInputs = [
++    pyyaml
+     requests
+-    toml
++    types-pyyaml
+     types-toml
+     urllib3
+   ]  ++ lib.optionals (pythonOlder "3.8") [
+@@ -42,6 +46,9 @@ buildPythonPackage rec {
+     pytest-asyncio
+     pytest-httpserver
      pytestCheckHook
--  ];
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++    tomli-w
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    tomli
+   ];
  
    pythonImportsCheck = [
-     "bs4"
-@@ -45,8 +54,8 @@ buildPythonPackage rec {
- 
+@@ -51,6 +58,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     changelog = "https://git.launchpad.net/beautifulsoup/tree/CHANGELOG?h=${version}";
--    homepage = "http://crummy.com/software/BeautifulSoup/bs4/";
-     description = "HTML and XML parser";
-+    homepage = "http://crummy.com/software/BeautifulSoup/bs4/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ domenkozar ];
+     description = "Python module for mocking out the requests Python library";
+     homepage = "https://github.com/getsentry/responses";
++    changelog = "https://github.com/getsentry/responses/blob/${version}/CHANGES";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
    };
