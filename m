@@ -1,18 +1,25 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] espanso: 0.7.3 -> 2.1.8
-Date: Wed, 10 May 2023 14:57:55 +0000
-Message-ID: <231062.c1542358531@nixpkgs.nixlore.dev>
-In-Reply-To: <231062@nixpkgs.nixlore.dev>
-References: <231062@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.aiohttp:_remove_pytest-xdist_?= =?utf-8?q?again_and_add_a_commen=E2=80=A6?=
+Date: Wed, 10 May 2023 15:00:36 +0000
+Message-ID: <231076.rc1190043074@nixpkgs.nixlore.dev>
+In-Reply-To: <231076.patch.0f8d279ceb0d@nixpkgs.nixlore.dev>
+References: <231076@nixpkgs.nixlore.dev> <231076.patch.0f8d279ceb0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231062#issuecomment-1542358531
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231076#discussion_r1190043074
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying this on X11, maybe it isn't working yet on wayland?
+> diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+> @@ -124,7 +123,7 @@ buildPythonPackage rec {
+>    '' + lib.optionalString stdenv.isDarwin ''
+>      # Work around "OSError: AF_UNIX path too long"
+>      export TMPDIR="/tmp"
+> -  '';
+> +   '';
 
-You can check the logs using `espanso log`.
-Also, just found that `pkill espanso; rm -rf ~/.config/espanso; espanso service start --unmanaged` will recreate the configuration that already includes `:espanso` and `Hi there!`.
+```suggestion
+  '';
+```
