@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitscheme: use texinfo6
-Date: Wed, 10 May 2023 06:21:17 +0000
-Message-ID: <230642.merged.1683699677@nixpkgs.nixlore.dev>
-In-Reply-To: <230642@nixpkgs.nixlore.dev>
-References: <230642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/geth: fix failing test
+Date: Wed, 10 May 2023 06:23:24 +0000
+Message-ID: <230926.merged.1683699804@nixpkgs.nixlore.dev>
+In-Reply-To: <230926@nixpkgs.nixlore.dev>
+References: <230926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230926
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33e31386a9d6988e7d5aaa7ec4778cebc7602bf6.
+Merged into master as e7583779845e9439438294ffefdfcf019eefbb55.
