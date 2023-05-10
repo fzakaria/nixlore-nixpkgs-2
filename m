@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csound: fix cross with gettext hack
-Date: Tue, 09 May 2023 18:05:01 +0000
-Message-ID: <227135.r1419191762@nixpkgs.nixlore.dev>
-In-Reply-To: <227135@nixpkgs.nixlore.dev>
-References: <227135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doxygen: enable sqlite3 output
+Date: Wed, 10 May 2023 06:39:20 +0000
+Message-ID: <227485.merged.1683700760@nixpkgs.nixlore.dev>
+In-Reply-To: <227485@nixpkgs.nixlore.dev>
+References: <227485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227135#pullrequestreview-1419191762
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227485
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Merged into staging as ae8dfea880cb6b4e1f1b9649aeefa6f9b1e67b1f.
