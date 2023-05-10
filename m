@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rdc: 5.4.2 -> 5.5.1
-Date: Wed, 10 May 2023 05:08:02 +0000
-Message-ID: <231000.patch.8cd98fa356cc@nixpkgs.nixlore.dev>
-In-Reply-To: <231000@nixpkgs.nixlore.dev>
-References: <231000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: add small blurb for first time contributors
+Date: Wed, 10 May 2023 05:09:32 +0000
+Message-ID: <230994.rc1189365055@nixpkgs.nixlore.dev>
+In-Reply-To: <230994.patch.cf7fda4c5967@nixpkgs.nixlore.dev>
+References: <230994@nixpkgs.nixlore.dev> <230994.patch.cf7fda4c5967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231000/commits/8cd98fa356cc1e1b2080a4d7c038cad5796ec8a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230994#discussion_r1189365055
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/rdc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -51,6 +51,14 @@ Below is a short excerpt of some points in there:
+> [...]
+>  
+> +## First Time contributors
+> +
+> +You will need to add yourself to [maintainers](https://nixos.org/manual/nixpkgs/unstable/#var-meta-maintainers)
+> +
+> +Your pr should have two commits:
+> +- `maintainers: add lizelive`
+> +- `starsector: 0.95.1a-RC6 -> 0.96a-RC7`
 
-diff --git a/pkgs/development/tools/misc/rdc/default.nix b/pkgs/development/tools/misc/rdc/default.nix
-index 110b38de75f8..090739b065e4 100644
---- a/pkgs/development/tools/misc/rdc/default.nix
-+++ b/pkgs/development/tools/misc/rdc/default.nix
-@@ -41,7 +41,7 @@ let
-   };
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "rdc";
--  version = "5.4.2";
-+  version = "5.5.1";
- 
-   outputs = [
-     "out"
-@@ -55,7 +55,7 @@ in stdenv.mkDerivation (finalAttrs: {
-     owner = "RadeonOpenCompute";
-     repo = "rdc";
-     rev = "rocm-${finalAttrs.version}";
--    hash = "sha256-dYacqkRp+zVejo/4dME1K6EN8t/1EBtIynEQ+AQ4JZo=";
-+    hash = "sha256-XLWELSZs3NK0b7nkVdEqaJ4tZ0vc8FVDmMHnxo62dQI=";
-   };
- 
-   nativeBuildInputs = [
+Please make it explicit that this are examples or do template style wording.
