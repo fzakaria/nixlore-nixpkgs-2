@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: 0.8.0 -> 0.9.0
+Subject: Re: [PATCH 0/1] python3Packages.django-celery-beat: 2.4.0 -> 2.5.0
 Date: Wed, 10 May 2023 17:09:39 +0000
-Message-ID: <231081.c1542542981@nixpkgs.nixlore.dev>
-In-Reply-To: <231081@nixpkgs.nixlore.dev>
-References: <231081@nixpkgs.nixlore.dev>
+Message-ID: <231104.merged.1683738579@nixpkgs.nixlore.dev>
+In-Reply-To: <231104@nixpkgs.nixlore.dev>
+References: <231104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231081#issuecomment-1542542981
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231104
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-force pushed to fix build on x86_64-darwin
+Merged into master as b3b68bd0d025b8fb50bdbbbecbed9e751269b4ab.
