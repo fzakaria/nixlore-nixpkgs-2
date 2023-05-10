@@ -1,8 +1,8 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] espanso: 0.7.3 -> 2.1.8
-Date: Wed, 10 May 2023 19:18:03 +0000
-Message-ID: <231062.closed.1683746283@nixpkgs.nixlore.dev>
+Date: Wed, 10 May 2023 19:18:08 +0000
+Message-ID: <231062.reopened.1683746288@nixpkgs.nixlore.dev>
 In-Reply-To: <231062@nixpkgs.nixlore.dev>
 References: <231062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
