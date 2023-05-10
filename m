@@ -1,15 +1,15 @@
-From: "pinn3" <pinn3@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: doomrunner
-Date: Wed, 10 May 2023 18:27:07 +0000
-Message-ID: <231123.c1542628773@nixpkgs.nixlore.dev>
-In-Reply-To: <231123@nixpkgs.nixlore.dev>
-References: <231123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libclc: 15.0.7 -> 16.0.3; fix cross
+Date: Wed, 10 May 2023 18:27:36 +0000
+Message-ID: <231107.c1542629299@nixpkgs.nixlore.dev>
+In-Reply-To: <231107@nixpkgs.nixlore.dev>
+References: <231107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231123#issuecomment-1542628773
-X-GitHub-Login: pinn3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231107#issuecomment-1542629299
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/210339
+Looks like they still do :(
