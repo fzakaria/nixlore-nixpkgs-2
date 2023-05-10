@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf4: enable fortran and netcdf support
-Date: Wed, 10 May 2023 11:44:29 +0000
-Message-ID: <230845.merged.1683719069@nixpkgs.nixlore.dev>
-In-Reply-To: <230845@nixpkgs.nixlore.dev>
-References: <230845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] npmHooks.npmConfigHook: add npmRoot option
+Date: Wed, 10 May 2023 11:46:50 +0000
+Message-ID: <230991.c1542061114@nixpkgs.nixlore.dev>
+In-Reply-To: <230991@nixpkgs.nixlore.dev>
+References: <230991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230845
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230991#issuecomment-1542061114
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e0b0fa49f0efc0d110d62ea87c2d170392cd3c7.
+> @ajs124 Can I just add a commit that implements #230092 in this PR so we can test the implementation here?
+
+sure, feel free
