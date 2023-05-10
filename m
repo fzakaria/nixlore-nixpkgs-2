@@ -1,17 +1,17 @@
-From: "lizelive" <lizelive@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add lizelive
-Date: Wed, 10 May 2023 03:34:07 +0000
-Message-ID: <230954.c1541299518@nixpkgs.nixlore.dev>
-In-Reply-To: <230954@nixpkgs.nixlore.dev>
-References: <230954@nixpkgs.nixlore.dev>
+Subject: Re: Cross compilation of gfortran failed for riscv64
+Date: Wed, 10 May 2023 03:36:17 +0000
+Message-ID: <230626.c1541300672@nixpkgs.nixlore.dev>
+In-Reply-To: <230626@nixpkgs.nixlore.dev>
+References: <230626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230954#issuecomment-1541299518
-X-GitHub-Login: lizelive
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230626#issuecomment-1541300672
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> _Mental note: add a note to "very new contributors" to the contributing guide_
+> Also, it would be nice to have `/build/build/riscv64-unknown-linux-gnu/libgfortran/config.log`.
 
-I would love to see that!
+One of these days I am going to submit a PR that modifies `setup.sh` to cat `config.log` into the build stderr on failed builds...
