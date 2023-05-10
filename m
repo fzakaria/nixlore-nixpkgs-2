@@ -1,25 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lizelive" <lizelive@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmd: build using gcc11Stdenv
-Date: Wed, 10 May 2023 03:31:26 +0000
-Message-ID: <230827.rc1189323661@nixpkgs.nixlore.dev>
-In-Reply-To: <230827.rc1188302385@nixpkgs.nixlore.dev>
-References: <230827@nixpkgs.nixlore.dev> <230827.rc1188302385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add lizelive
+Date: Wed, 10 May 2023 03:33:21 +0000
+Message-ID: <230954.c1541299167@nixpkgs.nixlore.dev>
+In-Reply-To: <230954@nixpkgs.nixlore.dev>
+References: <230954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230827#discussion_r1189323661
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230954#issuecomment-1541299167
+X-GitHub-Login: lizelive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6836,6 +6836,8 @@ with pkgs;
->  
->    dmd = callPackage ../development/compilers/dmd {
->      inherit (darwin.apple_sdk.frameworks) Foundation;
-> +    # https://github.com/NixOS/nixpkgs/pull/206907#issuecomment-1527034123
-> +    stdenv = gcc11Stdenv;
+@necauqua thank you for being nice and explaining
 
-For some reason github is not letting me apply your suggestion ("This diff has recently been updated.  Refresh and try again" -- but I refresh and still get the error).
+> If the terms like "soft-reset" or "force-push" meant nothing to you - well, learn git, then come back, there's nothing wrong with that shrug
 
-I will apply your suggestion manually.
+they do. i messed up rebase then assumed that the notify everyone was a github issue because I don't work in large repo on github. use azure devop.
+
+I always just think it's rude to close someone's pr.
