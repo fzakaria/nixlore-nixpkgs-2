@@ -1,79 +1,137 @@
 From: "Nathan Viets" <nathan.g.viets@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] added shiny for python
-Date: Wed, 10 May 2023 02:34:57 +0000
-Message-ID: <230987.patch.49728e60cc86@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] added rsconnect-python and rsconnect-jupyter
+Date: Wed, 10 May 2023 02:34:58 +0000
+Message-ID: <230987.patch.f9fdac09b061@nixpkgs.nixlore.dev>
 In-Reply-To: <230987@nixpkgs.nixlore.dev>
 References: <230987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230987/commits/49728e60cc864be47778d2f5a03236c04907556d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230987/commits/f9fdac09b061e4b70dff1b60aa1884e7148c4f86
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/shiny/default.nix          | 106 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 108 insertions(+)
- create mode 100644 pkgs/development/python-modules/shiny/default.nix
+ .../libraries/rsconnect-python/default.nix    | 66 ++++++++++++++++
+ .../rsconnect-jupyter/default.nix             | 76 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 144 insertions(+)
+ create mode 100644 pkgs/development/libraries/rsconnect-python/default.nix
+ create mode 100644 pkgs/development/python-modules/rsconnect-jupyter/default.nix
 
-diff --git a/pkgs/development/python-modules/shiny/default.nix b/pkgs/development/python-modules/shiny/default.nix
+diff --git a/pkgs/development/libraries/rsconnect-python/default.nix b/pkgs/development/libraries/rsconnect-python/default.nix
 new file mode 100644
-index 000000000000..57e83e2131f3
+index 000000000000..956327f82609
 --- /dev/null
-+++ b/pkgs/development/python-modules/shiny/default.nix
-@@ -0,0 +1,106 @@
++++ b/pkgs/development/libraries/rsconnect-python/default.nix
+@@ -0,0 +1,66 @@
 +{ lib
 +, stdenv
-+, buildPythonPackage
++, python3Packages
 +, fetchFromGitHub
 +, python
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "rsconnect-python";
++  version = "1.16.0";
++  format = "pyproject";
++  disabled = python3Packages.pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "rstudio";
++    repo = "rsconnect-python";
++    rev = "${version}";
++    hash = "sha256-DWfr2baGfAp6CdDS/cCinG12XBGoViwEFkxW8zPT86Q=";
++  };
++
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  postPatch = ''
++    substituteInPlace setup.py --replace 'semver>=2.0.0,<3.0.0' 'semver>=2.0.0'
++  '';
++
++  nativeBuildInputs = with python3Packages; [
++    setuptools
++    setuptools_scm
++    toml
++    wheel
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    six
++    click
++    pip
++    semver
++    pyjwt
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    pytest
++    httpretty
++    nbconvert
++    ipykernel
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    # Needed to avoid /homeless-shelter error
++    export HOME=$(mktemp -d)
++    pytest tests/
++    runHook postCheck
++  '';
++
++  doCheck = true;
++
++  meta = with lib; {
++    homepage = "https://docs.posit.co/rsconnect-python";
++    description = "The rsconnect-python CLI";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ nviets ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/development/python-modules/rsconnect-jupyter/default.nix b/pkgs/development/python-modules/rsconnect-jupyter/default.nix
+new file mode 100644
+index 000000000000..9a9a56756e5c
+--- /dev/null
++++ b/pkgs/development/python-modules/rsconnect-jupyter/default.nix
+@@ -0,0 +1,76 @@
++{ lib
++, stdenv
++, rsconnect-python
 +, pythonOlder
++, buildPythonPackage
++, fetchFromGitHub
++# setup requires
 +, setuptools
-+# Install requires
-+, typing-extensions
-+, uvicorn
-+, starlette
-+, contextvars # weird backport?
-+, websockets
-+, python-multipart
-+, htmltools
-+, click
-+, markdown-it-py
-+, mdit-py-plugins
-+, linkify-it-py
-+, appdirs
-+, asgiref
-+, importlib-metadata
-+# Test inputs
++# install requires
++#, rsconnect-python
++, notebook
++, nbformat
++, nbconvert
++, six
++, ipython
++
++# checks require
 +, pytest
-+, pytest-asyncio
-+, pytest-playwright
-+, pytest-xdist
-+, pytest-timeout
-+, psutil
-+, astropy
-+#, suntime # old package
-+, timezonefinder
-+#, ipyleaflet # can add this
-+#, shinywidgets # can add this
-+, seaborn
-+, plotnine
-+, plotly
++, black
++, mock
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "shiny";
-+  version = "0.3.3";
++  pname = "rsconnect-jupyter";
++  version = "1.8.0";
 +  format = "setuptools";
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "rstudio";
-+    repo = "py-shiny";
-+    rev = "v${version}";
-+    hash = "sha256-xaLVaiVKzCTGzTdRDRCkmCr+ZebYl4OdRihsTh+cd88=";
++    repo = "rsconnect-jupyter";
++    rev = "${version}";
++    hash = "sha256-3x4j9Ud6H0eNgc9bhwbQyBRZgCBb7Fgm0lpJUc1EUSE=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -81,65 +139,51 @@ index 000000000000..57e83e2131f3
 +  ];
 +
 +  propagatedBuildInputs = [
-+    typing-extensions
-+    uvicorn
-+    starlette
-+    contextvars
-+    websockets
-+    python-multipart
-+    htmltools
-+    click
-+    markdown-it-py
-+    mdit-py-plugins
-+    linkify-it-py
-+    appdirs
-+    asgiref
-+    importlib-metadata
++    rsconnect-python
++    notebook
++    nbformat
++    nbconvert
++    six
++    ipython
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytest
-+    pytest-asyncio
-+    pytest-playwright
-+    pytest-xdist
-+    pytest-timeout
-+    psutil
-+    astropy
-+    timezonefinder
-+    seaborn
-+    plotnine
-+    plotly
++    black
++    mock
 +  ];
 +
-+  # skip test that has issue with contextvars
++  # Disable test_managers which import asyncmock, now defunct
++  # can reenable once upstream updates
 +  checkPhase = ''
 +    runHook preCheck
-+    pytest tests/ -k "not test_coro_hybrid_context"
++    pytest tests/ --ignore=tests/test_managers.py
 +    runHook postCheck
 +  '';
 +
 +  doCheck = true;
 +
-+  pythonImportsCheck = [ "shiny" ];
++  pythonImportsCheck = [ "rsconnect_jupyter" ];
 +
 +  meta = with lib; {
-+    homepage = "https://shiny.rstudio.com/py/";
-+    description = "Shiny for Python";
++    homepage = "https://github.com/rstudio/py-htmltools";
++    changelog = "https://github.com/rstudio/py-htmltools/blob/main/CHANGELOG.md";
++    description = "Tools for creating, manipulating, and writing HTML from Python.";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ nviets ];
 +    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7b3b2bca633c..224a1506d2df 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2049,6 +2049,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce676ce4849a..09d14ba573ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18955,6 +18955,8 @@ with pkgs;
  
-   contexttimer = callPackage ../development/python-modules/contexttimer { };
+   rsass = callPackage ../development/tools/misc/rsass { };
  
-+  contextvars = callPackage ../development/python-modules/contextvars { };
++  rsconnect-python = callPackage ../development/libraries/rsconnect-python { };
 +
-   contourpy = callPackage ../development/python-modules/contourpy { };
+   rsonpath = callPackage ../development/tools/misc/rsonpath { };
  
-   convertdate = callPackage ../development/python-modules/convertdate { };
+   rufo = callPackage ../development/tools/rufo { };
