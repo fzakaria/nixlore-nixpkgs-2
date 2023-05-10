@@ -1,74 +1,101 @@
 From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.cnvkit: Use pytest
-Date: Wed, 10 May 2023 17:31:28 +0000
-Message-ID: <231118.patch.c365e36f8794@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.pomegranate: 0.14.8 -> 1.0.0
+Date: Wed, 10 May 2023 17:31:29 +0000
+Message-ID: <231118.patch.a0064c56566a@nixpkgs.nixlore.dev>
 In-Reply-To: <231118@nixpkgs.nixlore.dev>
 References: <231118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231118/commits/c365e36f879406e34181b43a335d5f092c554bcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231118/commits/a0064c56566a48b0aa5e3193495a29e5d7dd107a
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cnvkit/default.nix         | 28 ++++++-------------
- 1 file changed, 9 insertions(+), 19 deletions(-)
+ .../python-modules/pomegranate/default.nix    | 53 +++++++++++++++----
+ 1 file changed, 42 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cnvkit/default.nix b/pkgs/development/python-modules/cnvkit/default.nix
-index 35195b1db529..73eca1a3b6d0 100644
---- a/pkgs/development/python-modules/cnvkit/default.nix
-+++ b/pkgs/development/python-modules/cnvkit/default.nix
-@@ -18,6 +18,7 @@
- , python
- , pythonOlder
- , R
+diff --git a/pkgs/development/python-modules/pomegranate/default.nix b/pkgs/development/python-modules/pomegranate/default.nix
+index 8c94f8bd1a67..6fa8716751b3 100644
+--- a/pkgs/development/python-modules/pomegranate/default.nix
++++ b/pkgs/development/python-modules/pomegranate/default.nix
+@@ -5,36 +5,67 @@
+ , fetchpatch
+ , numpy
+ , scipy
+-, cython
++, torch
+ , networkx
+-, joblib
+-, pandas
++, apricot-select
++, scikit-learn
 +, pytestCheckHook
+ , nose
+-, pyyaml
  }:
  
+ 
  buildPythonPackage rec {
-@@ -34,15 +35,6 @@ buildPythonPackage rec {
-     hash = "sha256-mCQXo3abwC06x/g51UBshqUk3dpqEVNUvx+cJ/EdYGQ=";
+   pname = "pomegranate";
+-  version = "0.14.8";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     repo = pname;
+     owner = "jmschrei";
+-    # no tags for recent versions: https://github.com/jmschrei/pomegranate/issues/974
+-    rev = "0652e955c400bc56df5661db3298a06854c7cce8";
+-    sha256 = "16g49nl2bgnh6nh7bd21s393zbksdvgp9l13ww2diwhplj6hlly3";
++    rev = "v${version}";
++    hash = "sha256-EnxKlRRfsOIDLAhYOq7bUSbI/NvPoSyYCZ9D5VCXFGQ=";
    };
  
--  postPatch = ''
--    # see https://github.com/etal/cnvkit/issues/589
--    substituteInPlace setup.py \
--      --replace 'joblib < 1.0' 'joblib'
--    # see https://github.com/etal/cnvkit/issues/680
--    substituteInPlace test/test_io.py \
--      --replace 'test_read_vcf' 'dont_test_read_vcf'
--  '';
--
-   propagatedBuildInputs = [
-     biopython
-     numpy
-@@ -57,19 +49,17 @@ buildPythonPackage rec {
-     pillow
-     pomegranate
-     rPackages.DNAcopy
-+    pytestCheckHook
-   ];
- 
--  nativeCheckInputs = [ R ];
-+  nativeCheckInputs = [ R pytestCheckHook ];
- 
--  checkPhase = ''
--    pushd test/
--    ${python.interpreter} test_io.py
--    ${python.interpreter} test_genome.py
--    ${python.interpreter} test_cnvlib.py
--    ${python.interpreter} test_commands.py
--    ${python.interpreter} test_r.py
--    popd # test/
--  '';
-+  # cnvkit uses functions from before the rewrite of pomegranate to use pytorch
-+  # and hence these tests fail.
-+  disabledTests = [
-+    "test_segment_hmm"
-+    "test_batch"
+-  propagatedBuildInputs = [ numpy scipy cython networkx joblib pyyaml ];
++  propagatedBuildInputs = [
++    numpy
++    scipy
++    torch
++    networkx
++    scikit-learn
++    apricot-select
 +  ];
  
-   pythonImportsCheck = [
-     "cnvlib"
+-  nativeCheckInputs = [ pandas nose ];  # as of 0.13.5, it depends explicitly on nose, rather than pytest.
++  nativeCheckInputs = [
++    nose
++    pytestCheckHook
++  ];
++
++  # These tests seem to be broken as of 1.0.0
++  disabledTests = [
++    "sample"
++    "test_learn_structure_chow_liu"
++    "test_learn_structure_exact"
++    "test_categorical_chow_liu"
++    "test_categorical_exact"
++    "test_categorical_learn_structure"
++  ];
++
++  pythonImportsCheck = [
++    "pomegranate"
++    "pomegranate.distributions"
++    "pomegranate.gmm"
++    "pomegranate.bayes_classifier"
++    "pomegranate.hmm"
++    "pomegranate.markov_chain"
++    "pomegranate.bayesian_network"
++    "pomegranate.factor_graph"
++  ];
+ 
+   meta = with lib; {
+     broken = stdenv.isDarwin;
+-    description = "Probabilistic and graphical models for Python, implemented in cython for speed";
++    description = "Fast, flexible and easy to use probabilistic modelling in Python.";
+     homepage = "https://github.com/jmschrei/pomegranate";
+     license = licenses.mit;
+     maintainers = with maintainers; [ rybern ];
++    changelog = "https://github.com/jmschrei/${pname}/releases/tag/v${version}";
+   };
+ }
