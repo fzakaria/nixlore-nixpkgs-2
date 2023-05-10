@@ -1,16 +1,15 @@
-From: "takov751" <takov751@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.waveform: init at 1.7.0
-Date: Wed, 10 May 2023 15:18:54 +0000
-Message-ID: <230461.c1542396411@nixpkgs.nixlore.dev>
-In-Reply-To: <230461@nixpkgs.nixlore.dev>
-References: <230461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightly-boehs: init at 0.4.1
+Date: Wed, 10 May 2023 16:19:23 +0000
+Message-ID: <230512.c1542484614@nixpkgs.nixlore.dev>
+In-Reply-To: <230512@nixpkgs.nixlore.dev>
+References: <230512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230461#issuecomment-1542396411
-X-GitHub-Login: takov751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230512#issuecomment-1542484614
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed PR #228442
-Reason duplication
+Unfortunately there's one thing missing. The changes to the maintainers list need to be in a separate commit with the title `maintainers: add hikari`. After that its good to go :) Thank you!
