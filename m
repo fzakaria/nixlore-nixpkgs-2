@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python310Packages.angr: 9.2.49 -> 9.2.50
-Date: Wed, 10 May 2023 06:39:18 +0000
-Message-ID: <231021.patch.bc75ed903e5f@nixpkgs.nixlore.dev>
-In-Reply-To: <231021@nixpkgs.nixlore.dev>
-References: <231021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minimal-bootstrap.gnumake: init at 4.4.1
+Date: Wed, 10 May 2023 06:39:34 +0000
+Message-ID: <231019.rc1189421892@nixpkgs.nixlore.dev>
+In-Reply-To: <231019.patch.459643f5d231@nixpkgs.nixlore.dev>
+References: <231019@nixpkgs.nixlore.dev> <231019.patch.459643f5d231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231021/commits/bc75ed903e5fefc09d1a58fac7b7b442c9c807f3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231019#discussion_r1189421892
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/angr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/default.nix
+> @@ -0,0 +1,167 @@
+> [...]
+> +    "-DSCCS_GET=\\\"get\\\""
+> +    "-DSTDC_HEADERS"
+> +    "-Dsig_atomic_t=int"
+> +    "-Dvfork=fork"
+> +  ];
+> +
+> +  # Maintenance note: list of source files derived from Basic.mk
+> +  make_SOURCES = lib.splitString " " (
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index 9bd3781f8a77..0669407729bf 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -32,7 +32,7 @@
- 
- buildPythonPackage rec {
-   pname = "angr";
--  version = "9.2.49";
-+  version = "9.2.50";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-6SHg1topRXQlZ2kDCcOyPbNpGl7Na9vcOgOthQ44tCs=";
-+    hash = "sha256-lsQ0pMabd1nC9ysR38u2rlGOGY+onk3qV1V68AZBQy4=";
-   };
- 
-   propagatedBuildInputs = [
+This hopefully should be the last package (alongside `gnupatch` and `mes`) that will require manually maintaining source file lists in nix! From here on we can use Makefiles to make build scripts cleaner and easier to sync with version updates!
