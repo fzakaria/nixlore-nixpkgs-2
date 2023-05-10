@@ -1,29 +1,17 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shantell-sans: init at 1.008
-Date: Wed, 10 May 2023 17:03:48 +0000
-Message-ID: <231059.rc1190187586@nixpkgs.nixlore.dev>
-In-Reply-To: <231059.patch.de7a50fb865e@nixpkgs.nixlore.dev>
-References: <231059@nixpkgs.nixlore.dev> <231059.patch.de7a50fb865e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.8.0 -> 0.9.0
+Date: Wed, 10 May 2023 17:08:03 +0000
+Message-ID: <231081.r1421072051@nixpkgs.nixlore.dev>
+In-Reply-To: <231081@nixpkgs.nixlore.dev>
+References: <231081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231059#discussion_r1190187586
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231081#pullrequestreview-1421072051
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/shantell-sans/default.nix b/pkgs/data/fonts/shantell-sans/default.nix
-> @@ -0,0 +1,35 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchzip,
-> +}:
+Approved.
 
-```suggestion
-{ lib
-, stdenvNoCC
-, fetchzip
-,
- }:
-```
+Reviewed-by: berbiche <berbiche@users.noreply.github.com>
