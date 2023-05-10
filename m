@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayosd: init at unstable-2023-05-09
-Date: Wed, 10 May 2023 06:16:44 +0000
-Message-ID: <230872.rc1189404331@nixpkgs.nixlore.dev>
-In-Reply-To: <230872.rc1189398695@nixpkgs.nixlore.dev>
-References: <230872@nixpkgs.nixlore.dev> <230872.rc1189398695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisp-modules.log4cl fix build on sbcl
+Date: Wed, 10 May 2023 06:18:33 +0000
+Message-ID: <230912.c1541415538@nixpkgs.nixlore.dev>
+In-Reply-To: <230912@nixpkgs.nixlore.dev>
+References: <230912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230872#discussion_r1189404331
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230912#issuecomment-1541415538
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/osd.nix b/pkgs/applications/window-managers/sway/osd.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ErikReider";
-> +    repo = "SwayOSD";
-> +    rev = "5c2176ae6a01a18fdc2b0f5d5f593737b5765914";
-> +    hash = "sha256-rh42J6LWgNPOWYLaIwocU1JtQnA5P1jocN3ywVOfYoc=";
-> +  };
-> +
-> +  cargoHash = "sha256-/va3ES6HqFLh3+YFjyj8/x65wvkW0cU9v3fl6pEQ084=";
-
-You are right, I got the same hash this time. No idea what happened but I'll edit it for now.
+The true current upstream is a different one, sharplispers have picked up the library, and indeed they have a very similar fix committed.
