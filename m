@@ -1,61 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] m17n_lib: 1.8.0 -> 1.8.2
-Date: Wed, 10 May 2023 21:16:35 +0000
-Message-ID: <231167.patch.05c60fe999c5@nixpkgs.nixlore.dev>
-In-Reply-To: <231167@nixpkgs.nixlore.dev>
-References: <231167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hexyl: 0.12.0 -> 0.13.0
+Date: Wed, 10 May 2023 21:23:47 +0000
+Message-ID: <231168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231167/commits/05c60fe999c518912b1cd4d635ec3a14a4194ce8
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231168
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main change is drop of the upstream patch that fixes parallel build
-failures.
+Diff: https://github.com/sharkdp/hexyl/compare/v0.12.0...v0.13.0
 
-Changes: https://lists.nongnu.org/archive/html/m17n-list/2023-05/msg00002.html
+Changelog: https://github.com/sharkdp/hexyl/blob/v0.13.0/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/inputmethods/m17n-lib/default.nix | 24 ++++++++------------
- 1 file changed, 10 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/tools/inputmethods/m17n-lib/default.nix b/pkgs/tools/inputmethods/m17n-lib/default.nix
-index ff3b0afad25d..73d7353894fe 100644
---- a/pkgs/tools/inputmethods/m17n-lib/default.nix
-+++ b/pkgs/tools/inputmethods/m17n-lib/default.nix
-@@ -1,24 +1,20 @@
--{ lib, stdenv, fetchurl, fetchpatch, m17n_db, autoreconfHook, pkg-config }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, m17n_db
-+, autoreconfHook
-+, pkg-config
-+}:
- stdenv.mkDerivation rec {
-   pname = "m17n-lib";
--  version = "1.8.0";
-+  version = "1.8.2";
- 
-   src = fetchurl {
-     url = "https://download.savannah.gnu.org/releases/m17n/m17n-lib-${version}.tar.gz";
--    sha256 = "0jp61y09xqj10mclpip48qlfhniw8gwy8b28cbzxy8hq8pkwmfkq";
-+    hash = "sha256-5bA0SvnxFdlJV6P5ud68T45nG2n4wf1eC2iKeU16J/I=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # Patch pending upstream inclusion:
--      #   https://savannah.nongnu.org/bugs/index.php?61377
--      name = "parallel-build.patch";
--      url = "https://savannah.nongnu.org/bugs/download.php?file_id=53704";
--      hash = "sha256-1smKSIFVRJZSwCv0NiUsnndxKcPnJ/wqzH8+ka6nfNM=";
--      excludes = [ "src/ChangeLog" ];
--    })
--  ];
--
-   strictDeps = true;
- 
-   # reconf needed to sucesfully cross-compile
+GitHub: https://github.com/NixOS/nixpkgs/pull/231168
+base-commit: 80e3487ed40c1e976f2484cb06bb8cce41ef9da2
