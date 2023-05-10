@@ -1,27 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.{shiboken,pyside}6: init at 6.5.0
-Date: Wed, 10 May 2023 11:57:06 +0000
-Message-ID: <230986.rc1189798688@nixpkgs.nixlore.dev>
-In-Reply-To: <230986.patch.5ba0f1ea90b0@nixpkgs.nixlore.dev>
-References: <230986@nixpkgs.nixlore.dev> <230986.patch.5ba0f1ea90b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia-bin: 1.8.5 -> 1.9.0
+Date: Wed, 10 May 2023 12:00:31 +0000
+Message-ID: <230965.rc1189802827@nixpkgs.nixlore.dev>
+In-Reply-To: <230965.rc1189643852@nixpkgs.nixlore.dev>
+References: <230965@nixpkgs.nixlore.dev> <230965.rc1189643852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230986#discussion_r1189798688
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230965#discussion_r1189802827
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
-> @@ -0,0 +1,75 @@
+> diff --git a/pkgs/development/compilers/julia/patches/1.9-bin/0001-allow-skipping-internet-required-tests.patch b/pkgs/development/compilers/julia/patches/1.9-bin/0001-allow-skipping-internet-required-tests.patch
+> @@ -0,0 +1,42 @@
 > [...]
-> +    # see similar issue: 202262
-> +    # libxcrypt is required for crypt.h for building older python modules
-> +    libxcrypt
-> +  ]);
-> +
-> +  meta = with lib; {
-> +    description = "Generator for the pyside6 Qt bindings";
-> +    license = with licenses; [ gpl2 lgpl21 ];
+> ++    "Pkg",
+> ++    "download",
+> ++    "TOML",
+> ++]
+> ++
+> ++const NETWORK_REQUIRED_LIST = vcat(INTERNET_REQUIRED_LIST, ["Sockets"])
+> ++
+> + """
 
-`gpl2` and `lgpl21` are legacy aliases. The default substitute for `gpl2` is `gpl2Plus`, unless the project specifies `gpl2Only`.
+Indeed, nice catch. I just added it back.
