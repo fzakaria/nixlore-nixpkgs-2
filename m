@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libfsm: 0.1pre2442 -> 0.1pre2987
-Date: Wed, 10 May 2023 07:31:34 +0000
-Message-ID: <231029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libfsm: 0.1pre2442 -> 0.1pre2987
+Date: Wed, 10 May 2023 07:31:35 +0000
+Message-ID: <231029.patch.98fc22f4f0d5@nixpkgs.nixlore.dev>
+In-Reply-To: <231029@nixpkgs.nixlore.dev>
+References: <231029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231029/commits/98fc22f4f0d581c9a28bde267a596c50bcc0fb5e
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +16,47 @@ Update to fix compatibility with modern `bmake`.
 While at it disabled parallel building to workaround install failures.
 
 ZHF: #230712
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231029
-base-commit: f9f99324a75cc21ced6bd811b79c5add8c077485
+ pkgs/development/libraries/libfsm/default.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libfsm/default.nix b/pkgs/development/libraries/libfsm/default.nix
+index f1e704448de8..9840b875f331 100644
+--- a/pkgs/development/libraries/libfsm/default.nix
++++ b/pkgs/development/libraries/libfsm/default.nix
+@@ -1,21 +1,30 @@
+-{ lib, stdenv, fetchFromGitHub
++{ lib
++, stdenv
++, fetchFromGitHub
+ , bmake
++, docbook_xsl
++, libxslt
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libfsm";
+-  version = "0.1pre2442_${builtins.substring 0 8 src.rev}";
++  version = "0.1pre2987_${builtins.substring 0 8 src.rev}";
+ 
+   src = fetchFromGitHub {
+     owner  = "katef";
+     repo   = pname;
+-    rev    = "9c5095f7364fa464efff6c81fad9b60b19dfcc99";
+-    sha256 = "1bs51agvrrwqid0slq2svj2yj7kkjdsnv3xsrk8zmf1jbgza6jrm";
++    rev    = "087e3389ad2cd5e5c40caeb40387e632567d7258";
++    hash   = "sha256-XWrZxnRbMB609l+sYFf8VsXy3NxqBsBPUrHgKLIyu/I=";
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ bmake ];
++  nativeBuildInputs = [
++    bmake
++    docbook_xsl
++    libxslt # xsltproc
++  ];
+   enableParallelBuilding = true;
++  enableParallelInstalling = false;
+ 
+   # note: build checks value of '$CC' to add some extra cflags, but we don't
+   # necessarily know which 'stdenv' someone chose, so we leave it alone (e.g.
