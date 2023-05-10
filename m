@@ -1,22 +1,17 @@
-From: "levigross" <levigross@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] remmina: Use the system's cert store
-Date: Wed, 10 May 2023 14:10:05 +0000
-Message-ID: <229485.rc1189972501@nixpkgs.nixlore.dev>
-In-Reply-To: <229485.rc1186907313@nixpkgs.nixlore.dev>
-References: <229485@nixpkgs.nixlore.dev> <229485.rc1186907313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pylyzer: init at 0.0.26
+Date: Wed, 10 May 2023 14:51:22 +0000
+Message-ID: <229114.c1542345433@nixpkgs.nixlore.dev>
+In-Reply-To: <229114@nixpkgs.nixlore.dev>
+References: <229114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229485#discussion_r1189972501
-X-GitHub-Login: levigross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229114#issuecomment-1542345433
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/remmina/default.nix b/pkgs/applications/networking/remote/remmina/default.nix
-> @@ -56,6 +56,7 @@ stdenv.mkDerivation rec {
->  
->    preFixup = ''
->      gappsWrapperArgs+=(
-> +      --set SSL_CERT_DIR "/etc/ssl/certs/"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thank you for the clear and patient explanation. I agree and I changed it to `--set-default`
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2190
