@@ -1,33 +1,35 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] haskellPackages.hedgehog-extras: allow building against aeson 2.0.*
-Date: Wed, 10 May 2023 20:47:42 +0000
-Message-ID: <231162.patch.6d84a7071d24@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] haskell.packages.ghc945.ghc-lib{,-parser}: use 9.4.5 versions
+Date: Wed, 10 May 2023 20:47:43 +0000
+Message-ID: <231162.patch.259d93b07faf@nixpkgs.nixlore.dev>
 In-Reply-To: <231162@nixpkgs.nixlore.dev>
 References: <231162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231162/commits/6d84a7071d24eacc8ce7144f491f76b8ed0c8ae7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231162/commits/259d93b07faf7d33a96725bca0766d7c68fea1dd
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Additionally, we fix an apparent mistake causing ghc-lib-parser to be
+used as the ghc-lib attribute.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 3a30602cf776..591d1192bd00 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -733,6 +733,10 @@ self: super: {
-   # https://github.com/qfpl/tasty-hedgehog/issues/70
-   tasty-sugar = doJailbreak super.tasty-sugar;
- 
-+  # Too strict lower bound on aeson
-+  # https://github.com/input-output-hk/hedgehog-extras/issues/39
-+  hedgehog-extras = doJailbreak super.hedgehog-extras;
-+
-   # Known issue with nondeterministic test suite failure
-   # https://github.com/nomeata/tasty-expected-failure/issues/21
-   tasty-expected-failure = dontCheck super.tasty-expected-failure;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+index 98a64926c030..52b15fbf4f3a 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+@@ -81,8 +81,8 @@ in {
+   dec = doJailbreak super.dec;
+   ed25519 = doJailbreak super.ed25519;
+   ghc-byteorder = doJailbreak super.ghc-byteorder;
+-  ghc-lib = doDistribute self.ghc-lib-parser_9_4_4_20221225;
+-  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_4_4_20221225;
++  ghc-lib = doDistribute self.ghc-lib_9_4_5_20230430;
++  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_4_5_20230430;
+   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_4_0_0;
+   hackage-security = doJailbreak super.hackage-security;
+   hashable-time = doJailbreak super.hashable-time;
