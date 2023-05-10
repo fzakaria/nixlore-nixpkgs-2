@@ -1,29 +1,17 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "rrix" <rrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] darwin.stdenv: Update to LLVM 15 and clang to 15.0.7
-Date: Wed, 10 May 2023 16:28:24 +0000
-Message-ID: <229786.rc1190151577@nixpkgs.nixlore.dev>
-In-Reply-To: <229786@nixpkgs.nixlore.dev>
-References: <229786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koreader: 2022.08 -> 2023.04
+Date: Wed, 10 May 2023 17:07:18 +0000
+Message-ID: <229766.c1542540251@nixpkgs.nixlore.dev>
+In-Reply-To: <229766@nixpkgs.nixlore.dev>
+References: <229766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229786#discussion_r1190151577
-X-GitHub-Login: eliasnaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229766#issuecomment-1542540251
+X-GitHub-Login: rrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-> @@ -385,8 +385,8 @@ rec {
->  
->    apple-m1 = {
->      gcc = {
-> -      arch = "armv8.3-a+crypto+sha2+aes+crc+fp16+lse+simd+ras+rdm+rcpc";
-> -      cpu = "apple-a13";
-> +      arch = "armv8.5a+crc+crypto+dotprod+fp16fml+ras+lse+rdm+rcpc+sm4+sha3+sha2+aes";
-> +      cpu = "apple-m1";
+> @rrix I build it on my machine. It works. Thank you for your work. I also tried #230938 , which copies fonts from upstream repo. I think that method is better, although it may create redundant data.
 
-Just curious: does this change by any chance affect the hack I recently had to add:
-
-https://github.com/NixOS/nixpkgs/blob/9846599a67e75adf907389a487b111cdd6a5436d/pkgs/development/compilers/gcc/common/platform-flags.nix#L11-L12
-
-Probably not, but one can hope.
+Yeah, i can see that being maybe better though; im not sure upstream intends to enable full lua 5.2 compat as in that PR though, why wouldnt they ship their vendored luajit like that rather than ship this one-off table.pack patch? ultimately if it works i dont really care which direction we go though, i just wanna read my books on the go ;)
