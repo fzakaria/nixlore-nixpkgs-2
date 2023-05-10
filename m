@@ -1,40 +1,40 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] VSCode GraphQL extension updates
-Date: Wed, 10 May 2023 07:44:57 +0000
-Message-ID: <231031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vsce/graphql.vscode-graphql: 0.8.6 -> 0.8.7
+Date: Wed, 10 May 2023 07:44:58 +0000
+Message-ID: <231031.patch.64616b7dd378@nixpkgs.nixlore.dev>
+In-Reply-To: <231031@nixpkgs.nixlore.dev>
+References: <231031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231031/commits/64616b7dd378915620ace725550d098a76e3d152
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add `graphql.vscode-graphql-syntax` which is a hard dependency of `graphql.vscode-graphql` as of `0.7.0`
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231031
-base-commit: 011e1aa38339a24e4ecbd80411f72c0254dce7ec
+ pkgs/applications/editors/vscode/extensions/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 43b400b9ebbe..39090d882cb8 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1403,11 +1403,15 @@ let
+         mktplcRef = {
+           name = "vscode-graphql";
+           publisher = "GraphQL";
+-          version = "0.8.6";
+-          sha256 = "sha256-iQWDYdz/TG8pxPEq9RirNtY4kwhpK+gO0It6OTdrM+0=";
++          version = "0.8.7";
++          sha256 = "sha256-u3VcpgLKiEeUr1I6w71wleKyaO6v0gmHiw5Ama6fv88=";
+         };
+         meta = {
++          description = "GraphQL extension for VSCode built with the aim to tightly integrate the GraphQL Ecosystem with VSCode for an awesome developer experience.";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=GraphQL.vscode-graphql";
++          homepage = "https://github.com/graphql/graphiql/tree/main/packages/vscode-graphql";
+           license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.Enzime ];
+         };
+       };
+ 
