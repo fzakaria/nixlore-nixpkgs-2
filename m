@@ -1,15 +1,15 @@
-From: "witchof0x20" <witchof0x20@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xivauncher
-Date: Wed, 10 May 2023 18:04:31 +0000
-Message-ID: <229476.c1542605191@nixpkgs.nixlore.dev>
-In-Reply-To: <229476@nixpkgs.nixlore.dev>
-References: <229476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mpd2: 3.0.5 -> 3.1.0
+Date: Wed, 10 May 2023 18:58:12 +0000
+Message-ID: <229171.merged.1683745092@nixpkgs.nixlore.dev>
+In-Reply-To: <229171@nixpkgs.nixlore.dev>
+References: <229171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229476#issuecomment-1542605191
-X-GitHub-Login: witchof0x20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229171
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is such a nice example of what NixOS can do.... That said, given that I'm not sure about removing this patch either (ostensibly it fixed another regression), personally I plan on waiting for upstream to fix it. In the meantime, we have plenty of ad-hoc mitigations, and #229851 looks promising as well.
+Merged into master as 718be93244b589671d9d826370e85abbc28b20e7.
