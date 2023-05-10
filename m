@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmd: build using gcc11Stdenv
-Date: Wed, 10 May 2023 05:21:03 +0000
-Message-ID: <230827.merged.1683696063@nixpkgs.nixlore.dev>
-In-Reply-To: <230827@nixpkgs.nixlore.dev>
-References: <230827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireless-regdb: 2023.02.13 -> 2023.05.03
+Date: Wed, 10 May 2023 05:22:39 +0000
+Message-ID: <230592.r1419798292@nixpkgs.nixlore.dev>
+In-Reply-To: <230592@nixpkgs.nixlore.dev>
+References: <230592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230827
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230592#pullrequestreview-1419798292
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b53b2f237edde49be652a183318bc5024822e653.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
