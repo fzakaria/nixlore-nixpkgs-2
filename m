@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libclc: 15.0.7 -> 16.0.3; fix cross
-Date: Wed, 10 May 2023 18:02:04 +0000
-Message-ID: <231107.c1542602154@nixpkgs.nixlore.dev>
-In-Reply-To: <231107@nixpkgs.nixlore.dev>
-References: <231107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/fastnetmon-advanced: init
+Date: Wed, 10 May 2023 18:04:28 +0000
+Message-ID: <231065.rc1190243918@nixpkgs.nixlore.dev>
+In-Reply-To: <231065.patch.bf5f01ee527f@nixpkgs.nixlore.dev>
+References: <231065@nixpkgs.nixlore.dev> <231065.patch.bf5f01ee527f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231107#issuecomment-1542602154
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231065#discussion_r1190243918
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR rebuilds a lot of packages which means we must target staging. Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) to not potentially ping a lot of people.
+> diff --git a/nixos/modules/services/networking/fastnetmon-advanced.nix b/nixos/modules/services/networking/fastnetmon-advanced.nix
+> @@ -0,0 +1,248 @@
+> [...]
+> +        DyanmicUser = true;
+> +      };
+> +      environment = {
+> +        FERRETDB_POSTGRESQL_URL = "postgresql://localhost:5432";
+> +        FERRETDB_LOG_LEVEL = "debug";
+> +        FERRETDB_TELEMETRY = "disable";
+> +      };
+> +    };
+
+This should probably go in another module
