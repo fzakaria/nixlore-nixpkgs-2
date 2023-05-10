@@ -1,38 +1,45 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.coder.coder-remote: init at 0.1.18
-Date: Wed, 10 May 2023 20:35:00 +0000
-Message-ID: <231159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.coder.coder-remote: init at 0.1.18
+Date: Wed, 10 May 2023 20:35:01 +0000
+Message-ID: <231159.patch.3c9353407306@nixpkgs.nixlore.dev>
+In-Reply-To: <231159@nixpkgs.nixlore.dev>
+References: <231159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231159/commits/3c9353407306151f57f4581943a9b061989edc52
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231159
-base-commit: e7d6e5b740a9b284429044b274216d31191417af
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 394c89c83191..207a5ce66fd1 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -645,6 +645,22 @@ let
+         };
+       };
+ 
++      coder.coder-remote = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "coder-remote";
++          publisher = "coder";
++          version = "0.1.18";
++          sha256 = "soNGZuyvG5+haWRcwYmYB+0OcyDAm4UQ419UnEd8waA=";
++        };
++        meta = {
++          description = "An extension for Visual Studio Code to open any Coder workspace in VS Code with a single click.";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=coder.coder-remote";
++          homepage = "https://github.com/coder/vscode-coder";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.drupol ];
++        };
++      };
++
+       codezombiech.gitignore = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "gitignore";
