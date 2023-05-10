@@ -1,15 +1,29 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-continuum: broken with SQLAlchemy 2
-Date: Wed, 10 May 2023 06:10:54 +0000
-Message-ID: <230976.merged.1683699054@nixpkgs.nixlore.dev>
-In-Reply-To: <230976@nixpkgs.nixlore.dev>
-References: <230976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-jsonfield: 1.0.1.post0 -> 1.0.1.post0+2023-04-24
+Date: Wed, 10 May 2023 06:11:41 +0000
+Message-ID: <230979.c1541408766@nixpkgs.nixlore.dev>
+In-Reply-To: <230979@nixpkgs.nixlore.dev>
+References: <230979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230979#issuecomment-1541408766
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 005fb870147c7902fbaaa02c230a3c49a147629b.
+Result of `nixpkgs-review pr 230979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- apache-airflow (python310Packages.apache-airflow)
+- apache-airflow.dist (python310Packages.apache-airflow.dist)
+- python311Packages.apache-airflow
+- python311Packages.apache-airflow.dist
+
+  4 packages built:
+
+- python310Packages.sqlalchemy-jsonfield
+- python310Packages.sqlalchemy-jsonfield.dist
+- python311Packages.sqlalchemy-jsonfield
+- python311Packages.sqlalchemy-jsonfield.dist
