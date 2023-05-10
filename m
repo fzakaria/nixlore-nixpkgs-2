@@ -1,19 +1,17 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cola: only use qt5.qtwayland in Linux
-Date: Wed, 10 May 2023 13:30:18 +0000
-Message-ID: <231067.r1420653780@nixpkgs.nixlore.dev>
-In-Reply-To: <231067@nixpkgs.nixlore.dev>
-References: <231067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] espanso: 0.7.3 -> 2.1.8
+Date: Wed, 10 May 2023 13:30:32 +0000
+Message-ID: <231062.c1542218106@nixpkgs.nixlore.dev>
+In-Reply-To: <231062@nixpkgs.nixlore.dev>
+References: <231062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231067#pullrequestreview-1420653780
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231062#issuecomment-1542218106
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+RE: you requesting a review from someone,
 
-That makes sense :+1: Thanks!
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+I'll try to review it in the next few days if I have some time.
