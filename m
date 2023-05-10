@@ -1,27 +1,19 @@
 From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] espanso: 0.7.3 -> 2.1.8
-Date: Wed, 10 May 2023 13:25:04 +0000
-Message-ID: <231062.rc1189908320@nixpkgs.nixlore.dev>
-In-Reply-To: <231062.patch.f28bc28062c8@nixpkgs.nixlore.dev>
-References: <231062@nixpkgs.nixlore.dev> <231062.patch.f28bc28062c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cola: only use qt5.qtwayland in Linux
+Date: Wed, 10 May 2023 13:30:18 +0000
+Message-ID: <231067.r1420653780@nixpkgs.nixlore.dev>
+In-Reply-To: <231067@nixpkgs.nixlore.dev>
+References: <231067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231062#discussion_r1189908320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231067#pullrequestreview-1420653780
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
-> @@ -1,69 +1,100 @@
-> [...]
->    '';
->  
->    meta = with lib; {
->      description = "Cross-platform Text Expander written in Rust";
->      homepage = "https://espanso.org";
->      license = licenses.gpl3Plus;
-> -    maintainers = with maintainers; [ kimat ];
-> +    maintainers = with maintainers; [ kimat thehedgeh0g ];
+Approved.
 
-[As requested](https://github.com/NixOS/nixpkgs/pull/208949#issuecomment-1540896086), adding @theHedgehog0.
+That makes sense :+1: Thanks!
+
+Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
