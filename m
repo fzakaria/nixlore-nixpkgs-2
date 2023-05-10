@@ -1,40 +1,51 @@
-From: "centromere" <centromere@users.noreply.github.com>
+From: "Alex Wied" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-celery-beat: 2.4.0 -> 2.5.0
-Date: Wed, 10 May 2023 16:16:54 +0000
-Message-ID: <231104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-celery-beat: 2.4.0 -> 2.5.0
+Date: Wed, 10 May 2023 16:16:55 +0000
+Message-ID: <231104.patch.60defa85ccf4@nixpkgs.nixlore.dev>
+In-Reply-To: <231104@nixpkgs.nixlore.dev>
+References: <231104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231104/commits/60defa85ccf46d9d22917bf003106e7e331c5b69
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Change log](https://github.com/celery/django-celery-beat/releases/tag/v2.5.0).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231104
-base-commit: 9846599a67e75adf907389a487b111cdd6a5436d
+ .../python-modules/django-celery-beat/default.nix           | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-celery-beat/default.nix b/pkgs/development/python-modules/django-celery-beat/default.nix
+index 53a3ca85da49..f8126f7ed3ad 100644
+--- a/pkgs/development/python-modules/django-celery-beat/default.nix
++++ b/pkgs/development/python-modules/django-celery-beat/default.nix
+@@ -3,6 +3,7 @@
+ , buildPythonPackage
+ , python-crontab
+ , celery
++, cron-descriptor
+ , django-timezone-field
+ , tzdata
+ , ephem
+@@ -15,17 +16,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-celery-beat";
+-  version = "2.4.0";
++  version = "2.5.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-WO/pRg5Dc6JBwrPYOVGPKaKK4ZvICo26INogTH6lBhM=";
++    hash = "sha256-zQpH9ZWEAvUawMcVvJQq4z17ULTkjLqRvD8nEr5QXfE=";
+   };
+ 
+   propagatedBuildInputs = [
++    cron-descriptor
+     python-crontab
+     celery
+     django-timezone-field
