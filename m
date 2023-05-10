@@ -1,42 +1,71 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_grilo:_0.3.15_=E2=86=92_0.3.16?=
-Date: Wed, 10 May 2023 09:41:23 +0000
-Message-ID: <231044@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_grilo:_0.3.15_=E2=86=92_0.3.16?=
+Date: Wed, 10 May 2023 09:41:24 +0000
+Message-ID: <231044.patch.27b99618cae6@nixpkgs.nixlore.dev>
+In-Reply-To: <231044@nixpkgs.nixlore.dev>
+References: <231044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231044/commits/27b99618cae6e93ecacbf4fe2a7526c50c406fa1
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.gnome.org/GNOME/grilo/-/compare/grilo-0.3.15...grilo-0.3.16
-
-###### Description of changes
-
-This release is made due to [grilo#151](https://gitlab.gnome.org/GNOME/grilo/-/issues/151), looking at [the MR](https://gitlab.gnome.org/GNOME/grilo/-/merge_requests/95) it should only affects using this as subproject :man_shrugging:
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231044
-base-commit: 9cc20733c063fec11d44e5a43402816248fb61fb
+ pkgs/development/libraries/grilo/default.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/grilo/default.nix b/pkgs/development/libraries/grilo/default.nix
+index a878f5910e01..49c957cec5dc 100644
+--- a/pkgs/development/libraries/grilo/default.nix
++++ b/pkgs/development/libraries/grilo/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , meson
+ , mesonEmulatorHook
+ , ninja
+ , pkg-config
++, python3
+ , gettext
+ , vala
+ , glib
+@@ -23,7 +23,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "grilo";
+-  version = "0.3.15"; # if you change minor, also change ./setup-hook.sh
++  version = "0.3.16"; # if you change minor, also change ./setup-hook.sh
+ 
+   outputs = [ "out" "dev" "man" "devdoc" ];
+   outputBin = "dev";
+@@ -32,16 +32,9 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "81Ks9zZlZpk0JwY2/t5mtS2mgB/iD2OMQEirJnhXey0=";
++    sha256 = "iEWA6MXs4oDfI6pj/1I0t9SJiKQE331r/M0ed7RzvZY=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/grilo/-/commit/b0d75be00b06cb0163dabbedecf9122a55273349.patch";
+-      sha256 = "sha256-Hwnc3TLN6n3w/MAFcprHv7nbTcwRfI0cmfDriNLnAvQ=";
+-    })
+-  ];
+-
+   mesonFlags = [
+     "-Denable-gtk-doc=true"
+   ];
+@@ -50,6 +43,7 @@ stdenv.mkDerivation rec {
+     meson
+     ninja
+     pkg-config
++    python3
+     gettext
+     gobject-introspection
+     vala
