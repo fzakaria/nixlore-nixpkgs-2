@@ -1,44 +1,42 @@
-From: "Arian van Putten" <arian@mercury.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modules/rosetta: configure nix build sandbox to use rosetta
-Date: Wed, 10 May 2023 18:29:41 +0000
-Message-ID: <231140.patch.a33d03293934@nixpkgs.nixlore.dev>
-In-Reply-To: <231140@nixpkgs.nixlore.dev>
-References: <231140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes-helm: 3.11.3 -> 3.12.0
+Date: Wed, 10 May 2023 18:29:45 +0000
+Message-ID: <231141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231140/commits/a33d0329393471ab9ca79cae700cb9f5b750de76
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231141
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this we can do x86_64 builds on aarch64
----
- nixos/modules/virtualisation/rosetta.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Diff: https://github.com/helm/helm/compare/v3.11.3...v3.12.0
 
-diff --git a/nixos/modules/virtualisation/rosetta.nix b/nixos/modules/virtualisation/rosetta.nix
-index 109b114d649c..ee811b571b8f 100644
---- a/nixos/modules/virtualisation/rosetta.nix
-+++ b/nixos/modules/virtualisation/rosetta.nix
-@@ -50,11 +50,19 @@ in
-       }
-     ];
- 
--    fileSystems."${cfg.mountPoint}" =  {
-+    fileSystems."${cfg.mountPoint}" = {
-       device = cfg.mountTag;
-       fsType = "virtiofs";
-     };
- 
-+
-+    nix.settings = {
-+      extra-platforms = [ "x86_64-linux" ];
-+      extra-sandbox-paths =  [
-+        "/run/binfmt"
-+        cfg.mountPoint
-+      ];
-+    };
-     boot.binfmt.registrations.rosetta = {
-       interpreter = "${cfg.mountPoint}/rosetta";
- 
+###### Description of changes
+
+https://github.com/helm/helm/releases/tag/v3.12.0
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231141
+base-commit: f431ee4a85cb985075b4ed27596913e8087f4264
