@@ -1,15 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klassy: init at 4.3.breeze5.27.5
-Date: Wed, 10 May 2023 22:03:03 +0000
-Message-ID: <230625.r1421432076@nixpkgs.nixlore.dev>
-In-Reply-To: <230625@nixpkgs.nixlore.dev>
-References: <230625@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: onagre
+Date: Wed, 10 May 2023 22:19:55 +0000
+Message-ID: <230604.c1542883909@nixpkgs.nixlore.dev>
+In-Reply-To: <230604@nixpkgs.nixlore.dev>
+References: <230604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230625#pullrequestreview-1421432076
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230604#issuecomment-1542883909
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`added myself as a maintainer` should be made a standalone commit so you have two commits afterwards.
+How were you able to get that? How can i delete the database? I'm not familiar with the code. Can I ask for some pointers on how you inferred the point of failure so I can investigate accordingly? Thank you
