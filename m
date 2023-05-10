@@ -1,18 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia-bin: 1.8.5 -> 1.9.0
-Date: Wed, 10 May 2023 08:30:49 +0000
-Message-ID: <230965.c1541574379@nixpkgs.nixlore.dev>
-In-Reply-To: <230965@nixpkgs.nixlore.dev>
-References: <230965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: use a unique tmpdir for VDE sockets
+Date: Wed, 10 May 2023 08:31:25 +0000
+Message-ID: <231032.rc1189543655@nixpkgs.nixlore.dev>
+In-Reply-To: <231032.patch.f3a45c611da5@nixpkgs.nixlore.dev>
+References: <231032@nixpkgs.nixlore.dev> <231032.patch.f3a45c611da5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230965#issuecomment-1541574379
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231032#discussion_r1189543655
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Then the patch has to be kept so that the `internet_required` meta-flag exists...
+> diff --git a/nixos/lib/test-driver/test_driver/vlan.py b/nixos/lib/test-driver/test_driver/vlan.py
+> @@ -24,7 +26,10 @@ def __repr__(self) -> str:
+>  
+>      def __init__(self, nr: int, tmp_dir: Path):
+>          self.nr = nr
+> -        self.socket_dir = tmp_dir / f"vde{self.nr}.ctl"
+> +        self.socket_tmp = tempfile.TemporaryDirectory(
+> +            prefix=f"vde{self.nr}.ctl", dir=tmp_dir
+> +        )
+> +        self.socket_dir = Path(self.socket_tmp.name)
 
-You are right. I was thinking that as the PR has been merged, the patch wasn't necessary anymore.
-Turns out the 1.9.0 release has not received the change, so we need to keep our patch.
+I would argue that teh variable `tmp_dir` should be globally set to distinct paths for multiple tests that are executed in parallel outside the sandbox.
+
+This way we would still have all the temp files together per test, which is changed by this patch.
