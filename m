@@ -1,16 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yosys: 0.28 -> 0.29
-Date: Wed, 10 May 2023 17:46:51 +0000
-Message-ID: <226492.c1542584502@nixpkgs.nixlore.dev>
+Date: Wed, 10 May 2023 18:01:29 +0000
+Message-ID: <226492.merged.1683741689@nixpkgs.nixlore.dev>
 In-Reply-To: <226492@nixpkgs.nixlore.dev>
 References: <226492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226492#issuecomment-1542584502
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226492
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this PR doesn't introduce any new brokenness, I'd say we shouldn't block this PR because of that.
-Thanks for spending some time investigating.
+Merged into master as f431ee4a85cb985075b4ed27596913e8087f4264.
