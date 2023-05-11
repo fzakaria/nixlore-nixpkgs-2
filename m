@@ -1,15 +1,18 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "storvik" <storvik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 15.3, 14.8, 13.11, 12.15 and 11.20
-Date: Thu, 11 May 2023 21:14:19 +0000
-Message-ID: <231306.c1544690016@nixpkgs.nixlore.dev>
-In-Reply-To: <231306@nixpkgs.nixlore.dev>
-References: <231306@nixpkgs.nixlore.dev>
+Subject: Re: `flutter build apk` fails
+Date: Thu, 11 May 2023 21:19:52 +0000
+Message-ID: <231247.c1544696023@nixpkgs.nixlore.dev>
+In-Reply-To: <231247@nixpkgs.nixlore.dev>
+References: <231247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231306#issuecomment-1544690016
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231247#issuecomment-1544696023
+X-GitHub-Login: storvik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Think this will have to be retargeted at staging
+Hmm, have tried to run `flutter clean`, and deleted `~/.gradle` and `~/.cache/flutter`, but the result is still the same. Have failed to incorporate android-nixpkgs into the flutter-nix-hello-world project too. 
+
+However rolling back nixpkgs to the previous flutter version lets me build apk again:
+`  inputs.nixpkgs.url = "github:NixOS/nixpkgs?rev=a518c77148585023ff56022f09c4b2c418a51ef5";`
