@@ -1,17 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] espanso: 0.7.3 -> 2.1.8
-Date: Thu, 11 May 2023 07:46:44 +0000
-Message-ID: <231062.c1543500372@nixpkgs.nixlore.dev>
-In-Reply-To: <231062@nixpkgs.nixlore.dev>
-References: <231062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.beartype: 0.13.1 -> 0.14.0
+Date: Thu, 11 May 2023 07:47:21 +0000
+Message-ID: <231201.merged.1683791241@nixpkgs.nixlore.dev>
+In-Reply-To: <231201@nixpkgs.nixlore.dev>
+References: <231201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231062#issuecomment-1543500372
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231201
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Going with `espanso-wayland` offering the override would follow an existing trend - whether or not it is convention: https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=-wayland This list used to also include `firefox-wayland` for example.
-
-Sounds good. I added `espanso-wayland` :+1:
+Merged into master as 8d4cd76e41df99def2b4b6073d1868e33311b9fc.
