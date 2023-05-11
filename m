@@ -1,37 +1,40 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glasgow: update, fix failing build
-Date: Thu, 11 May 2023 20:53:57 +0000
-Message-ID: <231177.rc1191679716@nixpkgs.nixlore.dev>
-In-Reply-To: <231177.patch.8788d838f1f8@nixpkgs.nixlore.dev>
-References: <231177@nixpkgs.nixlore.dev> <231177.patch.8788d838f1f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.51.110 -> 1.51.114
+Date: Thu, 11 May 2023 20:54:38 +0000
+Message-ID: <231354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231177#discussion_r1191679716
-X-GitHub-Login: jleightcap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231354
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/glasgow/default.nix b/pkgs/tools/misc/glasgow/default.nix
-> @@ -9,28 +9,36 @@
-> [...]
-> -  nativeBuildInputs = [ python3.pkgs.setuptools-scm sdcc ];
-> +  nativeBuildInputs = [
-> +    python3.pkgs.setuptools-scm
-> +    sdcc
-> +  ];
-> +
-> +  pythonRelaxDeps = [
-> +    "amaranth"
+https://community.brave.com/t/release-channel-1-51-114/486313/1
 
-I'm currently unsure how to deal with the `@ git` dependency in glasgow's `pyproject.toml`. Previously I used a patch, but `pythonRelaxDeps` seems more correct. However it fails at
+###### Description of changes
 
-```
-Processing ./glasgow-0.1.dev1679+g406e06f-py3-none-any.whl
-Collecting amaranth@ git+https://github.com/amaranth-lang/amaranth.git
-  Cloning https://github.com/amaranth-lang/amaranth.git to /build/pip-install-28piocyy/amaranth_71904239a7994c978a4d3e532b8fb114
-  ERROR: Error [Errno 2] No such file or directory: 'git' while executing command git version
-ERROR: Cannot find command 'git' - do you have 'git' installed and in your PATH?
-```
+###### Things done
 
-Rather than actually relaxing the dependency to the amaranth python3 package included as a nativeBuildInput.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231354
+base-commit: 8391403bf2cb6c930125643e92abe50c9c008044
