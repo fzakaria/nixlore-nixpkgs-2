@@ -1,34 +1,22 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.flake8-future-import: add missing runHook
-Date: Thu, 11 May 2023 03:49:56 +0000
-Message-ID: <231214.patch.076d8bdd0684@nixpkgs.nixlore.dev>
-In-Reply-To: <231214@nixpkgs.nixlore.dev>
-References: <231214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.uptime-kuma-api: 0.10.0 -> 0.13.0
+Date: Thu, 11 May 2023 03:50:24 +0000
+Message-ID: <231145.c1543292308@nixpkgs.nixlore.dev>
+In-Reply-To: <231145@nixpkgs.nixlore.dev>
+References: <231145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231214/commits/076d8bdd06845554e271d58f21a0a69349eb34bd
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231145#issuecomment-1543292308
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flake8-future-import/default.nix           | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 231145` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/flake8-future-import/default.nix b/pkgs/development/python-modules/flake8-future-import/default.nix
-index e4549470d953..017dd74fcede 100644
---- a/pkgs/development/python-modules/flake8-future-import/default.nix
-+++ b/pkgs/development/python-modules/flake8-future-import/default.nix
-@@ -43,7 +43,11 @@ buildPythonPackage rec {
-   nativeCheckInputs = [ six ];
- 
-   checkPhase = ''
-+    runHook preCheck
-+
-     ${python.interpreter} -m test_flake8_future_import
-+
-+    runHook postCheck
-   '';
- 
-   meta = with lib; {
+  4 packages built:
+
+- python310Packages.uptime-kuma-api
+- python310Packages.uptime-kuma-api.dist
+- python311Packages.uptime-kuma-api
+- python311Packages.uptime-kuma-api.dist
