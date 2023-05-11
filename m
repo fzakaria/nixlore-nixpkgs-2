@@ -1,31 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dav1d: split headers to "dev" output
-Date: Thu, 11 May 2023 21:53:04 +0000
-Message-ID: <231364.patch.7280d52cdd59@nixpkgs.nixlore.dev>
-In-Reply-To: <231364@nixpkgs.nixlore.dev>
-References: <231364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: Install Android variant artifacts in platform subdirectories
+Date: Thu, 11 May 2023 21:55:11 +0000
+Message-ID: <231296.merged.1683842111@nixpkgs.nixlore.dev>
+In-Reply-To: <231296@nixpkgs.nixlore.dev>
+References: <231296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231364/commits/7280d52cdd592261c6d34b28ab67bed46aa4fc8d
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231296
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/dav1d/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/dav1d/default.nix b/pkgs/development/libraries/dav1d/default.nix
-index 54bd9a1095be..13b18d0e859d 100644
---- a/pkgs/development/libraries/dav1d/default.nix
-+++ b/pkgs/development/libraries/dav1d/default.nix
-@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
-     hash = "sha256-1k6TsaXI9nwrBXTj3hncblkQuN/bvDudWDCsx4E4iwY=";
-   };
- 
-+  outputs = [ "out" "dev" ];
-+
-   nativeBuildInputs = [ meson ninja nasm pkg-config ];
-   # TODO: doxygen (currently only HTML and not build by default).
-   buildInputs = [ xxHash ]
+Merged into master as 6b30711c43f4c5059cc0b5be76922f717e3b1da0.
