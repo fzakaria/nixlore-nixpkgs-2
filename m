@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.azure-mgmt-datafactory: 3.0.0 -> 3.1.0
-Date: Thu, 11 May 2023 11:48:56 +0000
-Message-ID: <231273.patch.ac2036789957@nixpkgs.nixlore.dev>
-In-Reply-To: <231273@nixpkgs.nixlore.dev>
-References: <231273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wapp: init at 1.0
+Date: Thu, 11 May 2023 11:50:53 +0000
+Message-ID: <231178.rc1191051531@nixpkgs.nixlore.dev>
+In-Reply-To: <231178.patch.2df23a6b37c9@nixpkgs.nixlore.dev>
+References: <231178@nixpkgs.nixlore.dev> <231178.patch.2df23a6b37c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231273/commits/ac203678995755284471f98ce5e884f44e7429d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231178#discussion_r1191051531
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-datafactory/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/wapp/default.nix b/pkgs/development/libraries/wapp/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +tcl.mkTclDerivation {
+> +  pname = "wapp";
+> +  version = "1.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://wapp.tcl-lang.org/home/raw/72d0d081e3e6a4aea91ddf429a85cbdf40f9a32d46cccfe81bb75ee50e6cf9cf?at=wapp.tcldir?ci=9d3368116c59ef16";
+> +    sha256 = "sha256-poG7dvaiOXMi4oWMQ5t3v7SYEqZLUY/TsWXrTL62xd0=";
+> +  };
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix b/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-index 8104cfd34029..735bcba46c37 100644
---- a/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-datafactory";
--  version = "3.0.0";
-+  version = "3.1.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    hash = "sha256-aVfH65fJnsTSr0MR0Fr5yamxIOv2+aST953uCr7QXOk=";
-+    hash = "sha256-lsOUxDoXocf1fUIcY4q74/vd86LO7yumJg7rJ6i3zcg=";
-   };
- 
-   propagatedBuildInputs = [
+`fetchFossil` is appropriate here.
