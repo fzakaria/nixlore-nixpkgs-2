@@ -1,28 +1,28 @@
 From: "Jakub Skokan" <jakub.skokan@havefun.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.xstatic-font-awesome: init at 6.2.1.1
-Date: Thu, 11 May 2023 15:21:53 +0000
-Message-ID: <231311.patch.79eab03a25b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.xstatic-asciinema-player: init at 2.6.1.1
+Date: Thu, 11 May 2023 15:21:54 +0000
+Message-ID: <231311.patch.13d5bbfd03eb@nixpkgs.nixlore.dev>
 In-Reply-To: <231311@nixpkgs.nixlore.dev>
 References: <231311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231311/commits/79eab03a25b022c0a2c5c0a79577a248831e8dd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231311/commits/13d5bbfd03eb67fa0176d9a17e118d44d07472dc
 X-GitHub-Login: aither64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xstatic-font-awesome/default.nix          | 24 +++++++++++++++++++
+ .../xstatic-asciinema-player/default.nix      | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/xstatic-font-awesome/default.nix
+ create mode 100644 pkgs/development/python-modules/xstatic-asciinema-player/default.nix
 
-diff --git a/pkgs/development/python-modules/xstatic-font-awesome/default.nix b/pkgs/development/python-modules/xstatic-font-awesome/default.nix
+diff --git a/pkgs/development/python-modules/xstatic-asciinema-player/default.nix b/pkgs/development/python-modules/xstatic-asciinema-player/default.nix
 new file mode 100644
-index 000000000000..71028393dc8c
+index 000000000000..d970f0888aa8
 --- /dev/null
-+++ b/pkgs/development/python-modules/xstatic-font-awesome/default.nix
++++ b/pkgs/development/python-modules/xstatic-asciinema-player/default.nix
 @@ -0,0 +1,24 @@
 +{ buildPythonPackage
 +, lib
@@ -30,34 +30,34 @@ index 000000000000..71028393dc8c
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "XStatic-Font-Awesome";
-+  version = "6.2.1.1";
++  pname = "XStatic-asciinema-player";
++  version = "2.6.1.1";
 +
 +  src = fetchPypi {
 +    inherit version pname;
-+    sha256 = "sha256-8HWHEJYShjjy4VOQINgid1TD2IXdaOfubemgEjUHaCg=";
++    sha256 = "sha256-yA6WC067St82Dm6StaCKdWrRBhmNemswetIO8iodfcw=";
 +  };
 +
 +  # no tests implemented
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/python-xstatic/font-awesome";
-+    description = "Font Awesome packaged for python";
-+    license = licenses.ofl;
++    homepage = "https://github.com/python-xstatic/asciinema-player";
++    description = "Asciinema-player packaged for python";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ aither64 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a5466c5504ee..a7c3e1e4b166 100644
+index a7c3e1e4b166..9c8712462747 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13046,6 +13046,8 @@ self: super: with self; {
+@@ -13040,6 +13040,8 @@ self: super: with self; {
  
-   xstatic = callPackage ../development/python-modules/xstatic { };
+   xsdata = callPackage ../development/python-modules/xsdata { };
  
-+  xstatic-font-awesome = callPackage ../development/python-modules/xstatic-font-awesome { };
++  xstatic-asciinema-player = callPackage ../development/python-modules/xstatic-asciinema-player { };
 +
-   xstatic-jquery = callPackage ../development/python-modules/xstatic-jquery { };
+   xstatic-bootbox = callPackage ../development/python-modules/xstatic-bootbox { };
  
-   xstatic-jquery-file-upload = callPackage ../development/python-modules/xstatic-jquery-file-upload { };
+   xstatic-bootstrap = callPackage ../development/python-modules/xstatic-bootstrap { };
