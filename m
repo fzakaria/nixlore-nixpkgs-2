@@ -1,43 +1,210 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ciscoPacketTracer8: 8.2.0 -> 8.2.1, refactor
-Date: Thu, 11 May 2023 00:45:57 +0000
-Message-ID: <231195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ciscoPacketTracer8: 8.2.0 -> 8.2.1, refactor
+Date: Thu, 11 May 2023 00:45:58 +0000
+Message-ID: <231195.patch.575d8becd428@nixpkgs.nixlore.dev>
+In-Reply-To: <231195@nixpkgs.nixlore.dev>
+References: <231195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231195/commits/575d8becd42888b7a90dd20546e1179dedc1f79d
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Maintenance and refactoring for ciscoPacketTracer8
-
-Context:  #230961
-Closes: #224367
-Might solve: #190314
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231195
-base-commit: b52f6ac65d27e21516e78bd87b41ea1c81eef8b6
+ .../networking/cisco-packet-tracer/8.nix      | 157 ++++++++----------
+ 1 file changed, 71 insertions(+), 86 deletions(-)
+
+diff --git a/pkgs/applications/networking/cisco-packet-tracer/8.nix b/pkgs/applications/networking/cisco-packet-tracer/8.nix
+index 207e563667e1..5784c156e956 100644
+--- a/pkgs/applications/networking/cisco-packet-tracer/8.nix
++++ b/pkgs/applications/networking/cisco-packet-tracer/8.nix
+@@ -1,8 +1,9 @@
+-{ stdenv
++{ stdenvNoCC
+ , lib
+ , alsa-lib
+ , autoPatchelfHook
+ , buildFHSEnv
++, ciscoPacketTracer8
+ , copyDesktopItems
+ , dbus
+ , dpkg
+@@ -21,106 +22,90 @@
+ , makeWrapper
+ , nspr
+ , nss
++, qt5
+ , requireFile
+ , xorg
+ }:
+ 
+ let
+-  version = "8.2.0";
+-
+-  ptFiles = stdenv.mkDerivation {
+-    name = "PacketTracer8Drv";
+-    inherit version;
+-
+-    dontUnpack = true;
+-    src = requireFile {
+-      name = "CiscoPacketTracer_${builtins.replaceStrings ["."] [""] version}_Ubuntu_64bit.deb";
+-      sha256 = "1b19885d59f6130ee55414fb02e211a1773460689db38bfd1ac7f0d45117ed16";
+-      url = "https://www.netacad.com";
+-    };
+-
+-    nativeBuildInputs = [
+-      alsa-lib
+-      autoPatchelfHook
+-      dbus
+-      dpkg
+-      expat
+-      fontconfig
+-      glib
+-      libdrm
+-      libglvnd
+-      libpulseaudio
+-      libudev0-shim
+-      libxkbcommon
+-      libxml2
+-      libxslt
+-      makeWrapper
+-      nspr
+-      nss
+-    ] ++ (with xorg; [
+-      libICE
+-      libSM
+-      libX11
+-      libxcb
+-      libXcomposite
+-      libXcursor
+-      libXdamage
+-      libXext
+-      libXfixes
+-      libXi
+-      libXrandr
+-      libXrender
+-      libXScrnSaver
+-      libXtst
+-      xcbutilimage
+-      xcbutilkeysyms
+-      xcbutilrenderutil
+-      xcbutilwm
+-    ]);
+-
+-    installPhase = ''
+-      dpkg-deb -x $src $out
+-      chmod 755 "$out"
+-      makeWrapper "$out/opt/pt/bin/PacketTracer" "$out/bin/packettracer" \
+-        --prefix LD_LIBRARY_PATH : "$out/opt/pt/bin"
+-
+-      # Keep source archive cached, to avoid re-downloading
+-      ln -s $src $out/usr/share/
+-    '';
++  hashes = {
++    "8.2.0" = "1b19885d59f6130ee55414fb02e211a1773460689db38bfd1ac7f0d45117ed16";
++    "8.2.1" = "1fh79r4fnh9gjxjh39gcp4j7npgs5hh3qhrhx74x8x546an3i0s2";
+   };
++in
+ 
+-  desktopItem = makeDesktopItem {
+-    name = "cisco-pt8.desktop";
+-    desktopName = "Cisco Packet Tracer 8";
+-    icon = "${ptFiles}/opt/pt/art/app.png";
+-    exec = "packettracer8 %f";
+-    mimeTypes = [ "application/x-pkt" "application/x-pka" "application/x-pkz" ];
+-  };
++stdenvNoCC.mkDerivation rec {
++  pname = "ciscoPacketTracer8";
+ 
+-  fhs = buildFHSEnv {
+-    name = "packettracer8";
+-    runScript = "${ptFiles}/bin/packettracer";
+-    targetPkgs = pkgs: [ libudev0-shim ];
++  version = "8.2.1";
+ 
+-    extraInstallCommands = ''
+-      mkdir -p "$out/share/applications"
+-      cp "${desktopItem}"/share/applications/* "$out/share/applications/"
+-    '';
++  src = requireFile {
++    name = "CiscoPacketTracer_${builtins.replaceStrings ["."] [""] version}_Ubuntu_64bit.deb";
++    sha256 = hashes.${version};
++    url = "https://www.netacad.com";
+   };
+-in
+-stdenv.mkDerivation {
+-  pname = "ciscoPacketTracer8";
+-  inherit version;
+ 
+-  dontUnpack = true;
++  unpackPhase = ''
++    runHook preUnpack
++
++    dpkg-deb -x $src $out
++    chmod 755 "$out"
++
++    runHook postUnpack
++  '';
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    copyDesktopItems
++    dpkg
++    makeWrapper
++    qt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    alsa-lib
++    dbus
++    expat
++    fontconfig
++    glib
++    qt5.qtbase
++    qt5.qtmultimedia
++    qt5.qtnetworkauth
++    qt5.qtscript
++    qt5.qtspeech
++    qt5.qtwebengine
++    qt5.qtwebsockets
++  ];
+ 
+   installPhase = ''
+-    mkdir $out
+-    ${lndir}/bin/lndir -silent ${fhs} $out
++    runHook preInstall
++
++    makeWrapper "$out/opt/pt/bin/PacketTracer" "$out/bin/packettracer8" \
++      "''${qtWrapperArgs[@]}" \
++      --prefix LD_LIBRARY_PATH : "$out/opt/pt/bin"
++
++    install -D $out/opt/pt/art/app.png $out/share/icons/hicolor/128x128/apps/ciscoPacketTracer8.png
++
++    rm $out/opt/pt/bin/libQt5* -f
++
++    runHook postInstall
+   '';
+ 
+-  desktopItems = [ desktopItem ];
+-  nativeBuildInputs = [ copyDesktopItems ];
++  desktopItems = [
++    (makeDesktopItem {
++      name = "cisco-pt8.desktop";
++      desktopName = "Cisco Packet Tracer 8";
++      icon = "ciscoPacketTracer8";
++      exec = "packettracer8 %f";
++      mimeTypes = [ "application/x-pkt" "application/x-pka" "application/x-pkz" ];
++    })
++  ];
++
++  dontWrapQtApps = true;
++
++  passthru = {
++    inherit hashes;
++  };
+ 
+   meta = with lib; {
+     description = "Network simulation tool from Cisco";
