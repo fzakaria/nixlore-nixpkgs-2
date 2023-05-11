@@ -1,47 +1,46 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "QJoly" <github@thoughtless.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubeshark: 40.1 -> 40.2
-Date: Thu, 11 May 2023 14:06:33 +0000
-Message-ID: <231300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubeshark: 40.1 -> 40.2
+Date: Thu, 11 May 2023 14:06:34 +0000
+Message-ID: <231300.patch.dd13cb89dd5b@nixpkgs.nixlore.dev>
+In-Reply-To: <231300@nixpkgs.nixlore.dev>
+References: <231300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231300/commits/dd13cb89dd5b8ba7638e8c4b20123e7fa17bfed1
 X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-kubeshark: 40.1 -> 40.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-```
-$ nix build --extra-experimental-features nix-command no-url-literals --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed -f /home/kiko/.cache/nixpkgs-review/rev-dd13cb89dd5b8ba7638e8c4b20123e7fa17bfed1/build.nix
-1 package built:
-kubeshark
-
-$ /nix/store/hbr5j4sd0rrdlh9hybzsiglvnf2j80la-nix-2.13.3/bin/nix-shell /home/kiko/.cache/nixpkgs-review/rev-dd13cb89dd5b8ba7638e8c4b20123e7fa17bfed1/shell.nix
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231300
-base-commit: 4579dfb9ce0d3134554a8e8212183bfa3f23093c
+ pkgs/applications/networking/cluster/kubeshark/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kubeshark/default.nix b/pkgs/applications/networking/cluster/kubeshark/default.nix
+index f3d3a9fdd1ee..7643748f158b 100644
+--- a/pkgs/applications/networking/cluster/kubeshark/default.nix
++++ b/pkgs/applications/networking/cluster/kubeshark/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "kubeshark";
+-  version = "40.1";
++  version = "40.2";
+ 
+   src = fetchFromGitHub {
+     owner = "kubeshark";
+     repo = "kubeshark";
+     rev = version;
+-    sha256 = "sha256-hRAV8Nnph52Q7fdvW68Ma4DUM0lQdL6e0v1reR/G9Fs=";
++    sha256 = "sha256-E39Hr39fPiRKElploh2EEE35x0vnyAf2eWHr8Ifx0l0=";
+   };
+ 
+   vendorHash = "sha256-ckIjmrXkn1AVBQRwM6+wdRwwYHytxKm3rKEe+csORdU=";
+@@ -55,6 +55,6 @@ buildGoModule rec {
+       Think TCPDump and Wireshark re-invented for Kubernetes
+       capturing, dissecting and monitoring all traffic and payloads going in, out and across containers, pods, nodes and clusters.
+     '';
+-    maintainers = with maintainers; [ bryanasdev000 ];
++    maintainers = with maintainers; [ bryanasdev000 qjoly ];
+   };
+ }
