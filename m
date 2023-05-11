@@ -1,45 +1,37 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "jleightcap" <jleightcap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: use passAsFile to avoid "Argument list too long" error
-Date: Thu, 11 May 2023 20:52:37 +0000
-Message-ID: <231353.patch.f598062153ee@nixpkgs.nixlore.dev>
-In-Reply-To: <231353@nixpkgs.nixlore.dev>
-References: <231353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glasgow: update, fix failing build
+Date: Thu, 11 May 2023 20:53:57 +0000
+Message-ID: <231177.rc1191679716@nixpkgs.nixlore.dev>
+In-Reply-To: <231177.patch.8788d838f1f8@nixpkgs.nixlore.dev>
+References: <231177@nixpkgs.nixlore.dev> <231177.patch.8788d838f1f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231353/commits/f598062153ee4ee25267cd4541204eb4fe3d79bb
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231177#discussion_r1191679716
+X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch fixes "Argument list too long" build failure when passing a
-list of store paths to system.extraDependencies that exceeds Linux'
-MAX_ARG_STRLEN limit of 128 KiB. With the shortest possible derivation
-names (one byte), the 128 KiB limit is equivalent to about 2850
-derivations. With longer derivations names, the limit is hit earlier.
-Fix this restriction.
----
- nixos/modules/system/activation/top-level.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/glasgow/default.nix b/pkgs/tools/misc/glasgow/default.nix
+> @@ -9,28 +9,36 @@
+> [...]
+> -  nativeBuildInputs = [ python3.pkgs.setuptools-scm sdcc ];
+> +  nativeBuildInputs = [
+> +    python3.pkgs.setuptools-scm
+> +    sdcc
+> +  ];
+> +
+> +  pythonRelaxDeps = [
+> +    "amaranth"
 
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index f2e741354782..f0237244b7ea 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -78,7 +78,7 @@ let
- 
-       ${config.system.systemBuilderCommands}
- 
--      echo -n "$extraDependencies" > $out/extra-dependencies
-+      cp "$extraDependenciesPath" "$out/extra-dependencies"
- 
-       ${optionalString (!config.boot.isContainer && config.boot.bootspec.enable) ''
-         ${config.boot.bootspec.writer}
-@@ -98,6 +98,7 @@ let
-     name = "nixos-system-${config.system.name}-${config.system.nixos.label}";
-     preferLocalBuild = true;
-     allowSubstitutes = false;
-+    passAsFile = [ "extraDependencies" ];
-     buildCommand = systemBuilder;
- 
-     inherit (pkgs) coreutils;
+I'm currently unsure how to deal with the `@ git` dependency in glasgow's `pyproject.toml`. Previously I used a patch, but `pythonRelaxDeps` seems more correct. However it fails at
+
+```
+Processing ./glasgow-0.1.dev1679+g406e06f-py3-none-any.whl
+Collecting amaranth@ git+https://github.com/amaranth-lang/amaranth.git
+  Cloning https://github.com/amaranth-lang/amaranth.git to /build/pip-install-28piocyy/amaranth_71904239a7994c978a4d3e532b8fb114
+  ERROR: Error [Errno 2] No such file or directory: 'git' while executing command git version
+ERROR: Cannot find command 'git' - do you have 'git' installed and in your PATH?
+```
+
+Rather than actually relaxing the dependency to the amaranth python3 package included as a nativeBuildInput.
