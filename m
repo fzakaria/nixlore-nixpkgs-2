@@ -1,38 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.twisted: remove half broken pyasn1 integration
-Date: Thu, 11 May 2023 09:07:36 +0000
-Message-ID: <231253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.twisted: remove half broken pyasn1 integration
+Date: Thu, 11 May 2023 09:07:37 +0000
+Message-ID: <231253.patch.5338975e0d35@nixpkgs.nixlore.dev>
+In-Reply-To: <231253@nixpkgs.nixlore.dev>
+References: <231253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231253/commits/5338975e0d35560c811981fd41a0d34dd1897f17
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231253
-base-commit: d16e82bf21f0ea027d05252c97bb84716f4c638a
+ pkgs/development/python-modules/twisted/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+index bcd2f6d5e06b..f45acbe87a4e 100644
+--- a/pkgs/development/python-modules/twisted/default.nix
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -69,6 +69,13 @@ buildPythonPackage rec {
+       url = "https://github.com/mweinelt/twisted/commit/e69e652de671aac0abf5c7e6c662fc5172758c5a.patch";
+       hash = "sha256-LmvKUTViZoY/TPBmSlx4S9FbJNZfB5cxzn/YcciDmoI=";
+     })
++    # remove half broken pyasn1 integration that blow up with pyasn 0.5.0
++    # https://github.com/twisted/twisted/pull/11843
++    (fetchpatch {
++      url = "https://github.com/twisted/twisted/commit/bdee0eb835a76b2982beaf10c85269ff25ea09fa.patch";
++      excludes = [ "pyproject.toml" "tox.ini" ];
++      hash = "sha256-oGAHmZMpMWfK+2zEDjHD115sW7exCYqfORVOLw+Wa6M=";
++    })
+   ] ++ lib.optionals (pythonAtLeast "3.11") [
+     (fetchpatch {
+       url = "https://github.com/twisted/twisted/pull/11734.diff";
+@@ -95,6 +102,9 @@ buildPythonPackage rec {
+   ];
+ 
+   postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace '"pyasn1 >= 0.4",' ""
++
+     echo 'ListingTests.test_localeIndependent.skip = "Timezone issue"'>> src/twisted/conch/test/test_cftp.py
+     echo 'ListingTests.test_newFile.skip = "Timezone issue"'>> src/twisted/conch/test/test_cftp.py
+     echo 'ListingTests.test_newSingleDigitDayOfMonth.skip = "Timezone issue"'>> src/twisted/conch/test/test_cftp.py
