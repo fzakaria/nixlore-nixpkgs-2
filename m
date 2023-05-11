@@ -1,55 +1,64 @@
 From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] jellyfin-web: 10.8.8 -> 10.8.9
-Date: Thu, 11 May 2023 13:20:27 +0000
-Message-ID: <231290.patch.68fde784d1c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] jellyfin: 10.8.8 -> 10.8.9
+Date: Thu, 11 May 2023 13:20:28 +0000
+Message-ID: <231290.patch.2cec7ca83cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <231290@nixpkgs.nixlore.dev>
 References: <231290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231290/commits/68fde784d1c6c2035c5d292a48add46841178f1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231290/commits/2cec7ca83cb230c0b2e5db76ef0e729d2eb8d0f7
 X-GitHub-Login: m9tdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 151b86ad6ab7e2161b2da2c599441ac3024422a3)
+(cherry picked from commit 575f56d82cdb3773b72a5f8e09ad8472cf4a3ddc)
 ---
- pkgs/servers/jellyfin/node-deps.nix | 4 ++--
- pkgs/servers/jellyfin/web.nix       | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/jellyfin/default.nix            | 4 ++--
+ pkgs/servers/jellyfin/disable-warnings.patch | 6 ++++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/jellyfin/node-deps.nix b/pkgs/servers/jellyfin/node-deps.nix
-index 73c65f0037ae..ceb53197182e 100644
---- a/pkgs/servers/jellyfin/node-deps.nix
-+++ b/pkgs/servers/jellyfin/node-deps.nix
-@@ -11817,8 +11817,8 @@ let
-   args = {
-     name = "jellyfin-web";
-     packageName = "jellyfin-web";
--    version = "10.8.8";
--    src = ../../../../../../../nix/store/bbsfbkaiq91gnf5ffcyh4gl8r9mqlyc4-source;
-+    version = "10.8.9";
-+    src = ../../../../../../../nix/store/yvn7h8hrydjxiw23fhqj5ya6yilj0d57-source;
-     dependencies = [
-       sources."@ampproject/remapping-2.1.2"
-       (sources."@apideck/better-ajv-errors-0.3.3" // {
-diff --git a/pkgs/servers/jellyfin/web.nix b/pkgs/servers/jellyfin/web.nix
-index bf7c4d25d236..7dbab6683f3e 100644
---- a/pkgs/servers/jellyfin/web.nix
-+++ b/pkgs/servers/jellyfin/web.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jellyfin-web";
--  version = "10.8.8";
-+  version = "10.8.9";
+diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+index 4848dcba9f06..cb43f0aa1c04 100644
+--- a/pkgs/servers/jellyfin/default.nix
++++ b/pkgs/servers/jellyfin/default.nix
+@@ -29,13 +29,13 @@ let
+ in
+ buildDotnetModule rec {
+   pname = "jellyfin";
+-  version = "10.8.8"; # ensure that jellyfin-web has matching version
++  version = "10.8.9"; # ensure that jellyfin-web has matching version
  
    src = fetchFromGitHub {
      owner = "jellyfin";
-     repo = "jellyfin-web";
+     repo = "jellyfin";
      rev = "v${version}";
--    sha256 = "pIoMpNxRtIvs6bhFEoSlFU8aHZ2CBbHnZaA/FVAkGOI=";
-+    sha256 = "hHZ8HVf8fidd5VPs06kB3/BHBHFxoV3fVObBesqfRJo=";
+-    sha256 = "3+JwcHZGENX9PgHdtRmzffi6p2p68Ngs3WOiEwAY8zU=";
++    sha256 = "kvtC9qtVuewR9W6sq963/tNgZbWSpygpBqcXnHuvX0Q=";
    };
  
-   nativeBuildInputs = [
+   patches = [
+diff --git a/pkgs/servers/jellyfin/disable-warnings.patch b/pkgs/servers/jellyfin/disable-warnings.patch
+index 0127513b5ea7..1e13f77d0f1a 100644
+--- a/pkgs/servers/jellyfin/disable-warnings.patch
++++ b/pkgs/servers/jellyfin/disable-warnings.patch
+@@ -1,8 +1,8 @@
+ diff --git a/jellyfin.ruleset b/jellyfin.ruleset
+-index 5ac5f4923..88621857b 100644
++index 1c834de82..bf70fef1e 100644
+ --- a/jellyfin.ruleset
+ +++ b/jellyfin.ruleset
+-@@ -54,6 +54,31 @@
++@@ -54,6 +54,33 @@
+      <Rule Id="SA1602" Action="None" />
+      <!-- disable warning SA1633: The file header is missing or not located at the top of the file -->
+      <Rule Id="SA1633" Action="None" />
+@@ -31,6 +31,8 @@ index 5ac5f4923..88621857b 100644
+ +    <Rule Id="SA1208" Action="None" />
+ +    <!-- disable warning SA1208: The property's documentation summary text should begin with: 'Gets a value indicating whether' -->
+ +    <Rule Id="SA1623" Action="None" />
+++    <!-- disable warning SA1625: Element documentation should not be copied and pasted -->
+++    <Rule Id="SA1625" Action="None" />
+    </Rules>
+  
+    <Rules AnalyzerId="Microsoft.CodeAnalysis.NetAnalyzers" RuleNamespace="Microsoft.Design">
