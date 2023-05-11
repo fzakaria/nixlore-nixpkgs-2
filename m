@@ -1,47 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.eternalegypt: add changelog to meta
-Date: Thu, 11 May 2023 03:12:42 +0000
-Message-ID: <231208.patch.30efbd7fda07@nixpkgs.nixlore.dev>
-In-Reply-To: <231208@nixpkgs.nixlore.dev>
-References: <231208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.python-otbr-api: 1.0.9 -> 1.1.0
+Date: Thu, 11 May 2023 03:12:49 +0000
+Message-ID: <231209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231208/commits/30efbd7fda0796a321d8e202f0f8feb6c5faf1f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231209
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/eternalegypt/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Changelog: https://github.com/home-assistant-libs/python-otbr-api/releases/tag/1.1.0
 
-diff --git a/pkgs/development/python-modules/eternalegypt/default.nix b/pkgs/development/python-modules/eternalegypt/default.nix
-index 829cfd04d9c9..2065d603fae1 100644
---- a/pkgs/development/python-modules/eternalegypt/default.nix
-+++ b/pkgs/development/python-modules/eternalegypt/default.nix
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "amelchio";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-ubKepd3yBaoYrIUe5WCt1zd4CjvU7SeftOR+2cBaEf0=";
-+    hash = "sha256-ubKepd3yBaoYrIUe5WCt1zd4CjvU7SeftOR+2cBaEf0=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -28,11 +28,14 @@ buildPythonPackage rec {
-   # Project has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [ "eternalegypt" ];
-+  pythonImportsCheck = [
-+    "eternalegypt"
-+  ];
- 
-   meta = with lib; {
-     description = "Python API for Netgear LTE modems";
-     homepage = "https://github.com/amelchio/eternalegypt";
-+    changelog = "https://github.com/amelchio/eternalegypt/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231209
+base-commit: d72d80e998055a1deb7701bc891443ff2cf746ba
