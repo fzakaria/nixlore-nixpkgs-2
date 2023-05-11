@@ -1,44 +1,40 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.cnvkit: Change to use pytest and build on current master
-Date: Thu, 11 May 2023 01:40:13 +0000
-Message-ID: <231118.rc1190553526@nixpkgs.nixlore.dev>
-In-Reply-To: <231118.rc1190260620@nixpkgs.nixlore.dev>
-References: <231118@nixpkgs.nixlore.dev> <231118.rc1190260620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gittyup: 1.2.2 -> 1.3.0
+Date: Thu, 11 May 2023 01:52:41 +0000
+Message-ID: <231197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231118#discussion_r1190553526
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231197
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pomegranate/default.nix b/pkgs/development/python-modules/pomegranate/default.nix
-> @@ -5,34 +5,54 @@
-> [...]
->  
-> -  propagatedBuildInputs = [ numpy scipy cython networkx joblib pyyaml ];
-> +  propagatedBuildInputs = [ numpy scipy torch networkx scikit-learn apricot-select ];
->  
-> -  nativeCheckInputs = [ pandas nose ];  # as of 0.13.5, it depends explicitly on nose, rather than pytest.
-> +  nativeCheckInputs = [ nose pytestCheckHook ];
-> +
-> +  # These tests seem to be broken as of 1.0.0
+###### Description of changes
 
-Upstream disables `sample` in their own workflows, the other tests should be reported upstream, imo. These are the errors I get:
+https://github.com/Murmele/Gittyup/compare/gittyup_v1.2.2...gittyup_v1.3.0
 
-Summary of errors
-```sh
-FAILED tests/test_bayesian_network.py::test_learn_structure_chow_liu - ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape...
-FAILED tests/test_bayesian_network.py::test_learn_structure_exact - ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape...
-FAILED tests/test_bayesian_network_structure_learning.py::test_categorical_chow_liu - ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape...
-FAILED tests/test_bayesian_network_structure_learning.py::test_categorical_chow_liu_weighted - ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape...
-FAILED tests/test_bayesian_network_structure_learning.py::test_categorical_chow_liu_large - ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape...
-FAILED tests/test_bayesian_network_structure_learning.py::test_categorical_chow_liu_large_pseudocount - ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape...
-FAILED tests/test_bayesian_network_structure_learning.py::test_categorical_exact - ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape...
-FAILED tests/test_bayesian_network_structure_learning.py::test_categorical_exact_weighted - ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape...
-FAILED tests/test_bayesian_network_structure_learning.py::test_categorical_exact_exclude_parents - ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape...
-FAILED tests/test_bayesian_network_structure_learning.py::test_categorical_exact_large - ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape...
-FAILED tests/test_bayesian_network_structure_learning.py::test_categorical_exact_large_pseudocount - ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape...
-FAILED tests/test_bayesian_network_structure_learning.py::test_categorical_learn_structure_chow_liu - ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape...
-FAILED tests/test_bayesian_network_structure_learning.py::test_categorical_learn_structure_exact - ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape...
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231197
+base-commit: 1780cbef7286c4b62f2a0c8bf63373381fa9b31a
