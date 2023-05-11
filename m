@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.globus-sdk: 3.16.0 -> 3.19.0
-Date: Thu, 11 May 2023 06:57:25 +0000
-Message-ID: <231236.patch.4671162a42c6@nixpkgs.nixlore.dev>
-In-Reply-To: <231236@nixpkgs.nixlore.dev>
-References: <231236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pysensibo: 1.0.25 -> 1.0.28
+Date: Thu, 11 May 2023 06:58:50 +0000
+Message-ID: <231230.r1421878628@nixpkgs.nixlore.dev>
+In-Reply-To: <231230@nixpkgs.nixlore.dev>
+References: <231230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231236/commits/4671162a42c6338962be2006e4206dbe2f6fa061
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231230#pullrequestreview-1421878628
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/globus-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/globus-sdk/default.nix b/pkgs/development/python-modules/globus-sdk/default.nix
-index c04bb6e7f873..7480bd51eaf5 100644
---- a/pkgs/development/python-modules/globus-sdk/default.nix
-+++ b/pkgs/development/python-modules/globus-sdk/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "globus-sdk";
--  version = "3.16.0";
-+  version = "3.19.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "globus";
-     repo = "globus-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-zl5+22r0KMqdBKIlBe+8xxgh6h9am34USc1dLy+VGyY=";
-+    hash = "sha256-xdzDKzlqQRBrKT/j6PWSgDu33XlVHKsHfv5AgrT6SB8=";
-   };
- 
-   propagatedBuildInputs = [
+Duplicate of #230352
