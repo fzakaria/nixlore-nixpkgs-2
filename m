@@ -1,57 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.ansible-compat: add changelog to meta
-Date: Thu, 11 May 2023 19:42:58 +0000
-Message-ID: <231338.patch.aacb05b3e761@nixpkgs.nixlore.dev>
-In-Reply-To: <231338@nixpkgs.nixlore.dev>
-References: <231338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sea-orm-cli: init at 0.11.3
+Date: Thu, 11 May 2023 19:45:47 +0000
+Message-ID: <231339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231338/commits/aacb05b3e761ee40340796bacc23c1434b912458
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231339
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
----
- .../python-modules/ansible-compat/default.nix          | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
-index f3202cd626f6..60e74383de74 100644
---- a/pkgs/development/python-modules/ansible-compat/default.nix
-+++ b/pkgs/development/python-modules/ansible-compat/default.nix
-@@ -8,6 +8,7 @@
- , pyyaml
- , setuptools-scm
- , subprocess-tee
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-@@ -15,6 +16,8 @@ buildPythonPackage rec {
-   version = "4.0.2";
-   format = "pyproject";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-JbDcWro8Q+DP3JFATlcErphX5mTCEPf4SlVm4A111/M=";
-@@ -55,11 +58,14 @@ buildPythonPackage rec {
-     "test_runtime"
-   ];
- 
--  pythonImportsCheck = [ "ansible_compat" ];
-+  pythonImportsCheck = [
-+    "ansible_compat"
-+  ];
- 
-   meta = with lib; {
--    description = "A python package containing functions that help interacting with various versions of Ansible";
-+    description = "Function collection that help interacting with various versions of Ansible";
-     homepage = "https://github.com/ansible/ansible-compat";
-+    changelog = "https://github.com/ansible/ansible-compat/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
-   };
+Sea-orm-cli is a tool to help write [SeaORM](https://www.sea-ql.org/SeaORM/) applications.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231339
+base-commit: 0a737c52e6be6d59cdf8701946d2a5cbd1da0f07
