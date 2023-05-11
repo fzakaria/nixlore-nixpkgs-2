@@ -1,48 +1,45 @@
-From: "Eric Bailey" <eric@ericb.me>
+From: "milogert" <milogert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] helmfile-wrapped: init
-Date: Thu, 11 May 2023 16:05:28 +0000
-Message-ID: <231312.patch.9a93bd165e5a@nixpkgs.nixlore.dev>
-In-Reply-To: <231312@nixpkgs.nixlore.dev>
-References: <231312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] beekeeper-studio: 3.6.2 -> 3.9.9, ultimate edition, linux-aarch64 platform
+Date: Thu, 11 May 2023 16:09:27 +0000
+Message-ID: <231313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231312/commits/9a93bd165e5a132315d660231a77c3f3ced88095
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231313
+X-GitHub-Login: milogert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos/doc/manual: add release notes for helmfile-wrapped
----
- nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
- pkgs/top-level/all-packages.nix                   | 4 ++++
- 2 files changed, 6 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index add72886e186..750ee6d157b3 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -142,6 +142,8 @@ The module update takes care of the new config syntax and the data itself (user
- 
- - `programs.gnupg.agent.pinentryFlavor` is now set in `/etc/gnupg/gpg-agent.conf`, and will no longer take precedence over a `pinentry-program` set in `~/.gnupg/gpg-agent.conf`.
- 
-+- `wrapHelm` now exposes `passthru.pluginsDir` which can be passed to `helmfile`. For convenience, a top-level package `helmfile-wrapped` has been added, which inherits `passthru.pluginsDir` from `kubernetes-helm-wrapped`. See [#217768](https://github.com/NixOS/nixpkgs/issues/217768) for details.
-+
- ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
- 
- - The `qemu-vm.nix` module by default now identifies block devices via
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 406e76d15aa3..7b95d1dd96bb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39935,6 +39935,10 @@ with pkgs;
- 
-   helmfile = callPackage ../applications/networking/cluster/helmfile { };
- 
-+  helmfile-wrapped = callPackage ../applications/networking/cluster/helmfile {
-+    inherit (kubernetes-helm-wrapped.passthru) pluginsDir;
-+  };
-+
-   helm-dashboard = callPackage ../applications/networking/cluster/helm-dashboard { };
- 
-   helmsman = callPackage ../applications/networking/cluster/helmsman { };
+~~WIP: installing both community and ultimate at the same time should be allowed.~~
+
+- Updates to latest official release.
+- Adds installing the ultimate edition.
+- Adds linux aarch64 as a platform.
+- Adds the ability to install both community and ultimate edition side-by-side.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231313
+base-commit: 97bd658852ce0efbdc4d9ca84ad466a4cbfb1cf4
