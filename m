@@ -1,15 +1,15 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnote: init at v44.0
-Date: Thu, 11 May 2023 02:05:02 +0000
-Message-ID: <230423.c1543203186@nixpkgs.nixlore.dev>
-In-Reply-To: <230423@nixpkgs.nixlore.dev>
-References: <230423@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Chapel
+Date: Thu, 11 May 2023 04:53:39 +0000
+Message-ID: <230415.c1543329888@nixpkgs.nixlore.dev>
+In-Reply-To: <230415@nixpkgs.nixlore.dev>
+References: <230415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230423#issuecomment-1543203186
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230415#issuecomment-1543329888
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for clarifying 😅
+Relevant issue - https://github.com/chapel-lang/chapel/issues/21849.
