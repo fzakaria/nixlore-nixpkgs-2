@@ -1,27 +1,17 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.cnvkit: Change to use pytest and build on current master
-Date: Thu, 11 May 2023 01:30:15 +0000
-Message-ID: <231118.rc1190544347@nixpkgs.nixlore.dev>
-In-Reply-To: <231118.rc1190261728@nixpkgs.nixlore.dev>
-References: <231118@nixpkgs.nixlore.dev> <231118.rc1190261728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dart: 2.19.6 -> 3.0.0
+Date: Thu, 11 May 2023 01:32:41 +0000
+Message-ID: <231083.c1543047292@nixpkgs.nixlore.dev>
+In-Reply-To: <231083@nixpkgs.nixlore.dev>
+References: <231083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231118#discussion_r1190544347
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231083#issuecomment-1543047292
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apricot-select/default.nix b/pkgs/development/python-modules/apricot-select/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "apricot-select";
-> +  version = "0.6.1";
-> +
-> +  src = fetchFromGitHub {
-> +    repo = "apricot";
-> +    owner = "jmschrei";
-> +    # no tags for recent versions: https://github.com/jmschrei/pomegranate/issues/974
+Ahh. Looks like `fetch-dart-deps` is going to need some changes.
 
-Changed to fetch from pypi instead.
+https://github.com/dart-lang/pub/pull/3791/files#diff-1639c4669c428c26e68cfebd5039a33f87ba568795f2c058c303ca8528f62b77
