@@ -1,22 +1,24 @@
-From: "tomaskala" <tomaskala@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-secretsmanager-caching: init at 1.1.1.5
-Date: Thu, 11 May 2023 15:31:56 +0000
-Message-ID: <231068.c1544207272@nixpkgs.nixlore.dev>
-In-Reply-To: <231068@nixpkgs.nixlore.dev>
-References: <231068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: init erofs
+Date: Thu, 11 May 2023 15:33:04 +0000
+Message-ID: <231283.rc1191360877@nixpkgs.nixlore.dev>
+In-Reply-To: <231283.rc1191233930@nixpkgs.nixlore.dev>
+References: <231283@nixpkgs.nixlore.dev> <231283.rc1191233930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231068#issuecomment-1544207272
-X-GitHub-Login: tomaskala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231283#discussion_r1191360877
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for the fast fix :) Have you checked it builds properly? I get following error with nixpkgs-review:
-> 
-> ```
-> ERROR: Could not find a version that satisfies the requirement setuptools-scm (from versions: none)
-> ERROR: No matching distribution found for setuptools-scm
-> ```
+> diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
+> @@ -319,7 +319,12 @@ checkFS() {
+>  
+>      echo "checking $device..."
+>  
+> -    fsck -V -a "$device"
+> +    if [ "$fsType" = erofs ]; then
+> +        # fsck.erofs does not support the same arguments as the "generic" fsck
 
-Whoops! Sorry about that, I was only building with `nix-build` and forgot I had `sandbox = false` in my Nix config. I was missing `setuptools-scm` in `nativeBuildInputs` and also had to remove `pytest-runner` from `setup.py`.
+can we use it as a unprivileged user?
