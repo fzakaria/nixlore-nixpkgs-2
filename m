@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jleightcap" <jleightcap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init backgroundremover at 0.2.1
-Date: Thu, 11 May 2023 16:35:58 +0000
-Message-ID: <231295.c1544316093@nixpkgs.nixlore.dev>
-In-Reply-To: <231295@nixpkgs.nixlore.dev>
-References: <231295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.crc: init at 4.2.0
+Date: Thu, 11 May 2023 16:39:31 +0000
+Message-ID: <231156.rc1191442682@nixpkgs.nixlore.dev>
+In-Reply-To: <231156.rc1190649227@nixpkgs.nixlore.dev>
+References: <231156@nixpkgs.nixlore.dev> <231156.rc1190649227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231295#issuecomment-1544316093
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231156#discussion_r1191442682
+X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How dare you tell your contribution follows CONTRIBUTING guide?
+> diff --git a/pkgs/development/python-modules/crc/default.nix b/pkgs/development/python-modules/crc/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  pname = "crc";
+> +  version = "4.2.0";
+> +  format = "setuptools";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-W1ElEk1127TSXsEHvaU/32zapdY8dH82CWdBNY9r2j4=";
+> +  };
 
-Have you ever read any code from this repo?
+The tests aren't included in the PyPI tarball, so I've instead fetched from GitHub (which uses pyproject/poetry format). Let me know if that makes sense.
