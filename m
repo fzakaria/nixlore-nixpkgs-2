@@ -1,27 +1,25 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.{shiboken,pyside}6: init at 6.5.0
-Date: Thu, 11 May 2023 02:34:32 +0000
-Message-ID: <230986.rc1190576858@nixpkgs.nixlore.dev>
-In-Reply-To: <230986.rc1189874702@nixpkgs.nixlore.dev>
-References: <230986@nixpkgs.nixlore.dev> <230986.rc1189874702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: Make ruleset.conf be rulesetFile to fix preCheckRuleset
+Date: Thu, 11 May 2023 02:34:49 +0000
+Message-ID: <230745.rc1190576974@nixpkgs.nixlore.dev>
+In-Reply-To: <230745.rc1188099788@nixpkgs.nixlore.dev>
+References: <230745@nixpkgs.nixlore.dev> <230745.rc1188099788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230986#discussion_r1190576858
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230745#discussion_r1190576974
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    url = "https://download.qt.io/official_releases/QtForPython/shiboken6/PySide6-${version}-src/pyside-setup-everywhere-src-${version}.tar.xz";
-> +    sha256 = "sha256-bvU7KRJyZ+OBkX5vk5nOdg7cBkTNWDGYix3nLJ1YOrQ=";
-> +  };
-> +
-> +  sourceRoot = "pyside-setup-everywhere-src-${lib.versions.majorMinor version}/sources/${pname}";
-> +
-> +  patches = [
-> +    ./fix-include-qt-headers.patch
+> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+> @@ -142,7 +142,7 @@ in
+>              '' else cfg.ruleset}
+>            '';
+>            checkPhase = lib.optionalString cfg.checkRuleset ''
+> -            cp $out ruleset.conf
+> +            cp ${cfg.rulesetFile or "$out"} ruleset.conf
 
-Just had a look into this, I don't think it's upstreamable because the logic involves matching paths against the Nix store. We're already using a similar patch for `shiboken2` already.
+Two problems of the current implementation:
+1. `checkPhase` will fail when `cfg.rulesetFile` is not in the nix store and we can not use `cfg.preCheckRuleset` to workaround that.
+2. The value of `${cfg.rulesetFile or "$out"}` is always `cfg.rulesetFile`.
