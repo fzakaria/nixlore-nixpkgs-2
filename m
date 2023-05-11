@@ -1,53 +1,114 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] dart: 2.19.6 -> 3.0.0
-Date: Thu, 11 May 2023 17:08:50 +0000
-Message-ID: <231319.patch.4f4359d6caa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] dart: Spoof Git dependency version checks
+Date: Thu, 11 May 2023 17:08:51 +0000
+Message-ID: <231319.patch.49ce83d5b4d3@nixpkgs.nixlore.dev>
 In-Reply-To: <231319@nixpkgs.nixlore.dev>
 References: <231319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231319/commits/4f4359d6caa2df9df9ff283efb92e35a694eb029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231319/commits/49ce83d5b4d31c6dbd8d48f0a6c872b95f2f2774
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dart/sources.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../hooks/dart-config-hook.sh                   |  2 +-
+ .../dart/fetch-dart-deps/default.nix            | 17 ++++++++++++++++-
+ .../dart/fetch-dart-deps/setup-hook.sh          |  5 +++++
+ pkgs/build-support/flutter/default.nix          |  2 +-
+ pkgs/misc/dart-sass-embedded/default.nix        |  2 +-
+ 5 files changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/dart/sources.nix b/pkgs/development/compilers/dart/sources.nix
-index bc931e65f4da..2230284e7627 100644
---- a/pkgs/development/compilers/dart/sources.nix
-+++ b/pkgs/development/compilers/dart/sources.nix
-@@ -1,24 +1,24 @@
--let version = "2.19.6"; in
-+let version = "3.0.0"; in
- { fetchurl }: {
-   versionUsed = version;
-   "${version}-x86_64-darwin" = fetchurl {
-     url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${version}/sdk/dartsdk-macos-x64-release.zip";
--    sha256 = "1nlmzappjk1f85iajlvqkvkqfd8ka7svsmglbh57ivvssvb6d6lr";
-+    sha256 = "0aav696x5p6zq6vfmv7zpy9v701dpbk0xwkyv2c2qdmrbb8wljb0";
-   };
-   "${version}-aarch64-darwin" = fetchurl {
-     url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${version}/sdk/dartsdk-macos-arm64-release.zip";
--    sha256 = "1dpd8czllsxqly7hrcazp8g9b5zj6ibs93l5qyykijjbyjv58srw";
-+    sha256 = "1l06qk4w03qrrmnflb7a9jcm8ssx0p7b95jkhyvdg878d79zrpb7";
-   };
-   "${version}-aarch64-linux" = fetchurl {
-     url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${version}/sdk/dartsdk-linux-arm64-release.zip";
--    sha256 = "170bzz4505fffz4lbaxif9ryaw8pl8ylgkbjsd0w32xpng0bf4v9";
-+    sha256 = "0p15njnry0kp9878lmg86p01bbvin8xm6131r8barzclcj5v3msd";
-   };
-   "${version}-x86_64-linux" = fetchurl {
-     url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${version}/sdk/dartsdk-linux-x64-release.zip";
--    sha256 = "0kvhvwd2q8s7mnjgvhl6gr3y73agcd0y79sm844xd8ybd9gg5pqg";
-+    sha256 = "0r96frjcqinhyzq809hv9yggm09clyc712ln3caqxfybcr552mm2";
-   };
-   "${version}-i686-linux" = fetchurl {
-     url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${version}/sdk/dartsdk-linux-ia32-release.zip";
--    sha256 = "02iyzdz9grm3rc2dg7l1clww6n5n4kncv0gg6mlkgvmhk4hn9w1r";
-+    sha256 = "16qdcc6ssgh3158fpqld6sai3lxvyimvasjmgqrhfh7h8p0inzfw";
-   };
+diff --git a/pkgs/build-support/dart/build-dart-application/hooks/dart-config-hook.sh b/pkgs/build-support/dart/build-dart-application/hooks/dart-config-hook.sh
+index ee610f673d2b..3e901995237d 100644
+--- a/pkgs/build-support/dart/build-dart-application/hooks/dart-config-hook.sh
++++ b/pkgs/build-support/dart/build-dart-application/hooks/dart-config-hook.sh
+@@ -4,7 +4,7 @@ dartConfigHook() {
+     echo "Executing dartConfigHook"
+ 
+     echo "Installing dependencies"
+-    eval "$pubGetScript" --offline
++    eval doPubGet "$pubGetScript" --offline
+ 
+     echo "Finished dartConfigHook"
  }
+diff --git a/pkgs/build-support/dart/fetch-dart-deps/default.nix b/pkgs/build-support/dart/fetch-dart-deps/default.nix
+index 9deb99648c08..8c45722109bb 100644
+--- a/pkgs/build-support/dart/fetch-dart-deps/default.nix
++++ b/pkgs/build-support/dart/fetch-dart-deps/default.nix
+@@ -1,6 +1,7 @@
+ { stdenvNoCC
+ , lib
+ , makeSetupHook
++, writeShellScriptBin
+ , dart
+ , git
+ , cacert
+@@ -170,12 +171,26 @@ let
+     '';
+   } // buildDrvInheritArgs);
+ 
++  # As of Dart 3.0.0, Pub checks the revision of cached Git-sourced packages.
++  # Git must be wrapped to return a positive result, as the real .git directory is wiped
++  # to produce a deteministic dependency derivation output.
++  # https://github.com/dart-lang/pub/pull/3791/files#diff-1639c4669c428c26e68cfebd5039a33f87ba568795f2c058c303ca8528f62b77R631
++  gitSourceWrapper = writeShellScriptBin "git" ''
++    args=("$@")
++    if [[ "''${args[0]}" == "rev-list" && "''${args[1]}" == "--max-count=1" ]]; then
++      revision="''${args[''${#args[@]}-1]}"
++      echo "$revision"
++    else
++      ${git}/bin/git "''${args[@]}"
++    fi
++  '';
++
+   hook = (makeSetupHook {
+     # The setup hook should not be part of the fixed-output derivation.
+     # Updates to the hook script should not change vendor hashes, and it won't
+     # work at all anyway due to https://github.com/NixOS/nix/issues/6660.
+     name = "${name}-dart-deps-setup-hook";
+-    substitutions = { inherit deps; };
++    substitutions = { inherit gitSourceWrapper deps; };
+     propagatedBuildInputs = [ dart git ];
+     passthru = {
+       files = deps.outPath;
+diff --git a/pkgs/build-support/dart/fetch-dart-deps/setup-hook.sh b/pkgs/build-support/dart/fetch-dart-deps/setup-hook.sh
+index 37ef74aa62dd..689e0e8c5b5f 100644
+--- a/pkgs/build-support/dart/fetch-dart-deps/setup-hook.sh
++++ b/pkgs/build-support/dart/fetch-dart-deps/setup-hook.sh
+@@ -39,3 +39,8 @@ _setupPubCache() {
+         exit 1
+     fi
+ }
++
++# Performs the given pub get command with an appropriate environment.
++doPubGet() {
++    PATH="@gitSourceWrapper@/bin:$PATH" "$@"
++}
+diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
+index 04f9fe4f404c..ecca6b081f25 100644
+--- a/pkgs/build-support/flutter/default.nix
++++ b/pkgs/build-support/flutter/default.nix
+@@ -76,7 +76,7 @@ let
+ 
+       mkdir -p build/flutter_assets/fonts
+ 
+-      flutter packages get --offline -v
++      doPubGet flutter pub get --offline -v
+       flutter build linux -v --release --split-debug-info="$debug" ${builtins.concatStringsSep " " (map (flag: "\"${flag}\"") finalAttrs.flutterBuildFlags)}
+ 
+       runHook postBuild
+diff --git a/pkgs/misc/dart-sass-embedded/default.nix b/pkgs/misc/dart-sass-embedded/default.nix
+index c190dfaa5079..30ea1395dad3 100644
+--- a/pkgs/misc/dart-sass-embedded/default.nix
++++ b/pkgs/misc/dart-sass-embedded/default.nix
+@@ -41,7 +41,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   configurePhase = ''
+     runHook preConfigure
+-    dart pub get --offline
++    doPubGet dart pub get --offline
+     mkdir build
+     ln -s ${embedded-protocol} build/embedded-protocol
+     runHook postConfigure
