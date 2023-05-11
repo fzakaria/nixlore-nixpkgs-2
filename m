@@ -1,34 +1,27 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby_3_0: pin to openssl_1_1
-Date: Thu, 11 May 2023 12:41:37 +0000
-Message-ID: <231284.patch.065a145ab5d4@nixpkgs.nixlore.dev>
-In-Reply-To: <231284@nixpkgs.nixlore.dev>
-References: <231284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciscoPacketTracer8: 8.2.0 -> 8.2.1, refactor
+Date: Thu, 11 May 2023 12:41:50 +0000
+Message-ID: <231195.rc1191122364@nixpkgs.nixlore.dev>
+In-Reply-To: <231195.rc1190579035@nixpkgs.nixlore.dev>
+References: <231195@nixpkgs.nixlore.dev> <231195.rc1190579035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231284/commits/065a145ab5d4f0c2a7fd663acf134b4007f279bb
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231195#discussion_r1191122364
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixup https://github.com/NixOS/nixpkgs/pull/229890
----
- pkgs/development/interpreters/ruby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cisco-packet-tracer/8.nix b/pkgs/applications/networking/cisco-packet-tracer/8.nix
+> @@ -21,106 +22,96 @@
+> [...]
+> -        --prefix LD_LIBRARY_PATH : "$out/opt/pt/bin"
+> -
+> -      # Keep source archive cached, to avoid re-downloading
+> -      ln -s $src $out/usr/share/
+> -    '';
+> +  hashes = {
+> +    "8.2.0" = "1b19885d59f6130ee55414fb02e211a1773460689db38bfd1ac7f0d45117ed16";
+> +    "8.2.1" = "1fh79r4fnh9gjxjh39gcp4j7npgs5hh3qhrhx74x8x546an3i0s2";
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index daa512500a41..f390e67182a3 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -84,8 +84,8 @@ let
-           ++ (op fiddleSupport libffi)
-           ++ (ops cursesSupport [ ncurses readline ])
-           ++ (op zlibSupport zlib)
--          ++ (op (!atLeast30 && opensslSupport) openssl_1_1)
--          ++ (op (atLeast30 && opensslSupport) openssl)
-+          ++ (op (!atLeast31 && opensslSupport) openssl_1_1)
-+          ++ (op (atLeast31 && opensslSupport) openssl)
-           ++ (op gdbmSupport gdbm)
-           ++ (op yamlSupport libyaml)
-           # Looks like ruby fails to build on darwin without readline even if curses
+Hmmmm I see! That makes sense, thanks for clarifying
