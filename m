@@ -1,51 +1,48 @@
 From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] helmfile: set HELM_PLUGINS if pluginsDir is given
-Date: Thu, 11 May 2023 16:05:27 +0000
-Message-ID: <231312.patch.ec669e654776@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] helmfile-wrapped: init
+Date: Thu, 11 May 2023 16:05:28 +0000
+Message-ID: <231312.patch.9a93bd165e5a@nixpkgs.nixlore.dev>
 In-Reply-To: <231312@nixpkgs.nixlore.dev>
 References: <231312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231312/commits/ec669e65477687a5490f450ba6d418506464284b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231312/commits/9a93bd165e5a132315d660231a77c3f3ced88095
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+nixos/doc/manual: add release notes for helmfile-wrapped
 ---
- .../networking/cluster/helmfile/default.nix     | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
+ pkgs/top-level/all-packages.nix                   | 4 ++++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/networking/cluster/helmfile/default.nix b/pkgs/applications/networking/cluster/helmfile/default.nix
-index 38bb84d77620..ad50617e9e65 100644
---- a/pkgs/applications/networking/cluster/helmfile/default.nix
-+++ b/pkgs/applications/networking/cluster/helmfile/default.nix
-@@ -1,4 +1,10 @@
--{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+, makeWrapper
-+, pluginsDir ? null
-+}:
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index add72886e186..750ee6d157b3 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -142,6 +142,8 @@ The module update takes care of the new config syntax and the data itself (user
  
- buildGoModule rec {
-   pname = "helmfile";
-@@ -19,9 +25,14 @@ buildGoModule rec {
+ - `programs.gnupg.agent.pinentryFlavor` is now set in `/etc/gnupg/gpg-agent.conf`, and will no longer take precedence over a `pinentry-program` set in `~/.gnupg/gpg-agent.conf`.
  
-   ldflags = [ "-s" "-w" "-X go.szostok.io/version.version=v${version}" ];
++- `wrapHelm` now exposes `passthru.pluginsDir` which can be passed to `helmfile`. For convenience, a top-level package `helmfile-wrapped` has been added, which inherits `passthru.pluginsDir` from `kubernetes-helm-wrapped`. See [#217768](https://github.com/NixOS/nixpkgs/issues/217768) for details.
++
+ ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
  
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs =
-+    [ installShellFiles ] ++
-+    lib.optional (pluginsDir != null) makeWrapper;
+ - The `qemu-vm.nix` module by default now identifies block devices via
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 406e76d15aa3..7b95d1dd96bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39935,6 +39935,10 @@ with pkgs;
  
--  postInstall = ''
-+  postInstall = lib.optionalString (pluginsDir != null) ''
-+    wrapProgram $out/bin/helmfile \
-+      --set HELM_PLUGINS "${pluginsDir}"
-+  '' + ''
-     installShellCompletion --cmd helmfile \
-       --bash <($out/bin/helmfile completion bash) \
-       --fish <($out/bin/helmfile completion fish) \
+   helmfile = callPackage ../applications/networking/cluster/helmfile { };
+ 
++  helmfile-wrapped = callPackage ../applications/networking/cluster/helmfile {
++    inherit (kubernetes-helm-wrapped.passthru) pluginsDir;
++  };
++
+   helm-dashboard = callPackage ../applications/networking/cluster/helm-dashboard { };
+ 
+   helmsman = callPackage ../applications/networking/cluster/helmsman { };
