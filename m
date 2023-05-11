@@ -1,32 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kai-tub" <kai-tub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.crc: init at 4.2.0
-Date: Thu, 11 May 2023 17:51:58 +0000
-Message-ID: <231156.rc1191514334@nixpkgs.nixlore.dev>
-In-Reply-To: <231156.rc1191446959@nixpkgs.nixlore.dev>
-References: <231156@nixpkgs.nixlore.dev> <231156.rc1191446959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vector: add `package` Option
+Date: Thu, 11 May 2023 17:52:04 +0000
+Message-ID: <231096.c1544436980@nixpkgs.nixlore.dev>
+In-Reply-To: <231096@nixpkgs.nixlore.dev>
+References: <231096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231156#discussion_r1191514334
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231096#issuecomment-1544436980
+X-GitHub-Login: kai-tub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crc/default.nix b/pkgs/development/python-modules/crc/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ poetry-core ];
-> +
-> +  pythonImportsCheck = [ "crc" ];
-> +
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +
-> +  pytestFlagsArray = [ "test/" "--ignore=test/bench" ];
+> But there are some community projects, like https://noogle.dev/ and https://teu5us.github.io/nix-lib.html#lib.meta.getexe, that parse those comments for the time being :)
+Probably won't change any time soon.
 
-I would expect that directories work with `disabledTestPaths` as well.
+:exploding_head: Ok, this is pretty helpful. Thanks!
 
-`disabledTests` maps to `-k`
-`disabledTestPaths` maps to `--ignore`
+> Nixpkgs ofborg/hydra CI or your own?
 
-It's preferred to use these over cobbling the command line together manually.
+hydra CI and my own test once before committing the first time, as I got confused about why my change would break the package and then took a look at: https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.vector.test1.x86_64-linux which showed me that it had issues on master. But it seems to be the one you just "fixed" :) 
+
+> You can also trigger ofborg yourself.
+
+Ok, let's see:
+
+@ofborg test vector
+
+
+Thanks for all the help!
