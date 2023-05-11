@@ -1,44 +1,88 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itd: 1.0.0 -> 1.1.0
-Date: Thu, 11 May 2023 13:52:27 +0000
-Message-ID: <231294.patch.5a077cf4ed3d@nixpkgs.nixlore.dev>
-In-Reply-To: <231294@nixpkgs.nixlore.dev>
-References: <231294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] init backgroundremover at 0.2.1
+Date: Thu, 11 May 2023 13:52:43 +0000
+Message-ID: <231295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231294/commits/5a077cf4ed3d1a24755bdb442718b22876c0a34a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231295
+X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/itd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/itd/default.nix b/pkgs/applications/misc/itd/default.nix
-index 6e6f32ad3204..945e8978d82a 100644
---- a/pkgs/applications/misc/itd/default.nix
-+++ b/pkgs/applications/misc/itd/default.nix
-@@ -6,7 +6,7 @@
- 
- buildGoModule rec {
-   pname = "itd";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   # https://gitea.arsenm.dev/Arsen6331/itd/tags
-   src = fetchFromGitea {
-@@ -14,10 +14,10 @@ buildGoModule rec {
-     owner = "Arsen6331";
-     repo = "itd";
-     rev = "v${version}";
--    hash = "sha256-von/gvKnm69r/Z3Znm9IW97LfRq4v1cpv5z05h0ahek=";
-+    hash = "sha256-95/9Qy0HhrX+ORuv6g1T4/Eq1hf539lYG5fTkLeY6B0=";
-   };
- 
--  vendorHash = "sha256-Sj1ASrb80AgZDfIwmSspArRXSaxP8FlXYi9xyWfCYWk=";
-+  vendorHash = "sha256-ZkAxNs4yDUFBhhmIRtzxQlEQtsa/BTuHy0g3taFcrMM=";
- 
-   preBuild = ''
-     echo r${version} > version.txt
+This change set implements the backgroundremover python package and requisite dependencies that do not currently exist within nixpkgs.
+Backgroundremover is a package to remove backgrounds from images and video and the homepage can be found [here](https://github.com/nadermx/backgroundremover)
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` run on x86-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+6 packages added:
+
+- python3.10-backgroundremover
+- python3.10-commandlines
+- python3.10-hsh
+- python3.10-PyMatting
+- python3.11-commandlines
+- python3.11-hsh
+
+12 packages built:
+
+- python310Packages.backgroundremover
+- python310Packages.backgroundremover.dist
+- python310Packages.commandlines
+- python310Packages.commandlines.dist
+- python310Packages.hsh
+- python310Packages.hsh.dist
+- python310Packages.pymatting
+- python310Packages.pymatting.dist
+- python311Packages.commandlines
+- python311Packages.commandlines.dist
+- python311Packages.hsh
+- python311Packages.hsh.dist
+
+Result of `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review) - note this is under remote builders
+
+6 packages added:
+
+- python3.10-backgroundremover
+- python3.10-commandlines
+- python3.10-hsh
+- python3.10-PyMatting
+- python3.11-commandlines
+- python3.11-hsh
+
+12 packages built:
+
+- python310Packages.backgroundremover
+- python310Packages.backgroundremover.dist
+- python310Packages.commandlines
+- python310Packages.commandlines.dist
+- python310Packages.hsh
+- python310Packages.hsh.dist
+- python310Packages.pymatting
+- python310Packages.pymatting.dist
+- python311Packages.commandlines
+- python311Packages.commandlines.dist
+- python311Packages.hsh
+- python311Packages.hsh.dist
+
+Will add nixpkgs-review outputs from aarch64 and x86_64 darwin as soon as I can
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231295
+base-commit: f212785e1edeecaa6892dfeadd2493a9c9a3f17b
