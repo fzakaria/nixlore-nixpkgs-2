@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] make-squashfs,make-iso9660-image: use `__structuredAttrs`
-Date: Thu, 11 May 2023 09:55:43 +0000
-Message-ID: <214373.rc1190929769@nixpkgs.nixlore.dev>
-In-Reply-To: <214373.patch.ea81a2465eee@nixpkgs.nixlore.dev>
-References: <214373@nixpkgs.nixlore.dev> <214373.patch.ea81a2465eee@nixpkgs.nixlore.dev>
+Date: Thu, 11 May 2023 10:00:44 +0000
+Message-ID: <214373.rc1190935547@nixpkgs.nixlore.dev>
+In-Reply-To: <214373.rc1190929769@nixpkgs.nixlore.dev>
+References: <214373@nixpkgs.nixlore.dev> <214373.rc1190929769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214373#discussion_r1190929769
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214373#discussion_r1190935547
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildCommand = builtins.readFile ./make-iso9660-image.sh;
 
-Can we use `buildCommandPath`?
+We can
