@@ -1,27 +1,22 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldap: frontend: replace vendor download with wasm build from source
-Date: Thu, 11 May 2023 15:45:57 +0000
-Message-ID: <231272.rc1191379055@nixpkgs.nixlore.dev>
-In-Reply-To: <231272.rc1191334521@nixpkgs.nixlore.dev>
-References: <231272@nixpkgs.nixlore.dev> <231272.rc1191334521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-secretsmanager-caching: init at 1.1.1.5
+Date: Thu, 11 May 2023 15:48:41 +0000
+Message-ID: <231068.c1544239768@nixpkgs.nixlore.dev>
+In-Reply-To: <231068@nixpkgs.nixlore.dev>
+References: <231068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231272#discussion_r1191379055
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231068#issuecomment-1544239768
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
-> @@ -1,68 +1,115 @@
-> [...]
-> -    url = "https://github.com/lldap/lldap/releases/download/v${lldap.version}/amd64-lldap.tar.gz";
-> -    hash = "sha256-/Ml4L5Gxpnmt1pLSiLNuxtzQYjTCatsVe/hE+Btl8BI=";
-> -    name = "lldap-frontend-${lldap.version}";
-> -    postFetch = ''
-> -      mv $out $TMPDIR/extracted
-> -      mv $TMPDIR/extracted/app $out
-> +
-> +  ## version of wasm-opt, with https://github.com/rustwasm/wasm-pack/pull/1257 backported
+Result of `nixpkgs-review pr 231068` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-the more you know ...
+  4 packages built:
+
+- python310Packages.aws-secretsmanager-caching
+- python310Packages.aws-secretsmanager-caching.dist
+- python311Packages.aws-secretsmanager-caching
+- python311Packages.aws-secretsmanager-caching.dist
