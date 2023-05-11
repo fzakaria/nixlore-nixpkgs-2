@@ -1,53 +1,122 @@
-From: "KenMacD" <KenMacD@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rootless podman/slirp4netns sandbox blocks dns
-Date: Thu, 11 May 2023 00:15:00 +0000
-Message-ID: <231191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mariadb: 10.4.29, 10.5.20, 10.6.13, 10.10.4, 10.11.3
+Date: Thu, 11 May 2023 00:24:47 +0000
+Message-ID: <231105.c1542966876@nixpkgs.nixlore.dev>
+In-Reply-To: <231105@nixpkgs.nixlore.dev>
+References: <231105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231191
-X-GitHub-Login: KenMacD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231105#issuecomment-1542966876
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 231105` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Slirp4netns does not resolve hostnames because the chain of `/etc/resolv.conf` passes through `/nix/store`.
+  2 packages marked as broken and skipped:
 
-On my NixOS system my `/etc/resolv.con` is a symlink to `/etc/static/resolv.conf`. The path to `/etc/static` is in the Nix store though, `/nix/store/...-etc/etc`.
+- calligra
+- trojita
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install the `podman` package
-2. As non-root run a container and do a query, for example: `podman run --rm -it busybox busybox nslookup nixos.org 10.0.2.3`
-3. See `no servers could be reached`
-4. Link `/etc/resolv.conf` directly: `sudo ln -rsf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf`
-5. Run container again, and see that query works.
+  2 packages failed to build:
 
-### Additional context
+- lua54Packages.luadbi-mysql
+- unixODBCDrivers.mysql
 
-In the process list it can be seen that podman started `slirp4netns` with the argument `--enable-sandbox`. The docs and sandbox code make it clear DNS will not work if `/etc/resolv.conf` is outside of `/etc` and `/run`. There's even a warning message that should tell you about it. The warning doesn't work in this case because it uses `realpath()` which skips over the intermediate links.
+  94 packages built:
 
-### Notify maintainers
-
-@adisbladis
-@saschagrunert
-@vdemeester
-@zowoq
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.1, NixOS, 23.05 (Stoat), 23.05.19700101.dirty`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `""`
- - channels(kenny): `""`
- - nixpkgs: `/nix/store/zjpd6dn9kza8zl3l17cwgyifsxbvi3nb-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/231191
+- amarok (amarok-kf5)
+- amarok.doc (amarok-kf5.doc)
+- automysqlbackup
+- cqrlog
+- diesel-cli
+- digikam
+- kmymoney
+- libsForQt5.akonadi (plasma5Packages.akonadi)
+- libsForQt5.akonadi-calendar (plasma5Packages.akonadi-calendar)
+- libsForQt5.akonadi-calendar-tools (plasma5Packages.akonadi-calendar-tools)
+- libsForQt5.akonadi-calendar-tools.dev (plasma5Packages.akonadi-calendar-tools.dev)
+- libsForQt5.akonadi-calendar.dev (plasma5Packages.akonadi-calendar.dev)
+- libsForQt5.akonadi-contacts (plasma5Packages.akonadi-contacts)
+- libsForQt5.akonadi-contacts.dev (plasma5Packages.akonadi-contacts.dev)
+- libsForQt5.akonadi-import-wizard (plasma5Packages.akonadi-import-wizard)
+- libsForQt5.akonadi-import-wizard.dev (plasma5Packages.akonadi-import-wizard.dev)
+- libsForQt5.akonadi-mime (plasma5Packages.akonadi-mime)
+- libsForQt5.akonadi-mime.dev (plasma5Packages.akonadi-mime.dev)
+- libsForQt5.akonadi-notes (plasma5Packages.akonadi-notes)
+- libsForQt5.akonadi-notes.dev (plasma5Packages.akonadi-notes.dev)
+- libsForQt5.akonadi-search (plasma5Packages.akonadi-search)
+- libsForQt5.akonadi-search.dev (plasma5Packages.akonadi-search.dev)
+- libsForQt5.akonadi.dev (plasma5Packages.akonadi.dev)
+- libsForQt5.akonadiconsole (plasma5Packages.akonadiconsole)
+- libsForQt5.akregator (plasma5Packages.akregator)
+- libsForQt5.akregator.dev (plasma5Packages.akregator.dev)
+- libsForQt5.calendarsupport (plasma5Packages.calendarsupport)
+- libsForQt5.calendarsupport.dev (plasma5Packages.calendarsupport.dev)
+- libsForQt5.eventviews (plasma5Packages.eventviews)
+- libsForQt5.eventviews.dev (plasma5Packages.eventviews.dev)
+- libsForQt5.incidenceeditor (plasma5Packages.incidenceeditor)
+- libsForQt5.incidenceeditor.dev (plasma5Packages.incidenceeditor.dev)
+- libsForQt5.kaddressbook (plasma5Packages.kaddressbook)
+- libsForQt5.kalarm (plasma5Packages.kalarm)
+- libsForQt5.kalendar (plasma5Packages.kalendar)
+- libsForQt5.kdepim-addons (plasma5Packages.kdepim-addons)
+- libsForQt5.kdepim-runtime (plasma5Packages.kdepim-runtime)
+- libsForQt5.kgpg (plasma5Packages.kgpg)
+- libsForQt5.kmail (plasma5Packages.kmail)
+- libsForQt5.kmail-account-wizard (plasma5Packages.kmail-account-wizard)
+- libsForQt5.kmail.doc (plasma5Packages.kmail.doc)
+- libsForQt5.kmailtransport (plasma5Packages.kmailtransport)
+- libsForQt5.kmailtransport.dev (plasma5Packages.kmailtransport.dev)
+- libsForQt5.knotes (plasma5Packages.knotes)
+- libsForQt5.kontact (plasma5Packages.kontact)
+- libsForQt5.korganizer (plasma5Packages.korganizer)
+- libsForQt5.libgravatar (plasma5Packages.libgravatar)
+- libsForQt5.libgravatar.dev (plasma5Packages.libgravatar.dev)
+- libsForQt5.libkdepim (plasma5Packages.libkdepim)
+- libsForQt5.libksieve (plasma5Packages.libksieve)
+- libsForQt5.libksieve.dev (plasma5Packages.libksieve.dev)
+- libsForQt5.mailcommon (plasma5Packages.mailcommon)
+- libsForQt5.mailcommon.dev (plasma5Packages.mailcommon.dev)
+- libsForQt5.mailimporter (plasma5Packages.mailimporter)
+- libsForQt5.mauikit-calendar (plasma5Packages.mauikit-calendar)
+- libsForQt5.mbox-importer (plasma5Packages.mbox-importer)
+- libsForQt5.messagelib (plasma5Packages.messagelib)
+- libsForQt5.messagelib.dev (plasma5Packages.messagelib.dev)
+- libsForQt5.pim-data-exporter (plasma5Packages.pim-data-exporter)
+- libsForQt5.pim-sieve-editor (plasma5Packages.pim-sieve-editor)
+- libsForQt5.pimcommon (plasma5Packages.pimcommon)
+- libsForQt5.pimcommon.dev (plasma5Packages.pimcommon.dev)
+- libsForQt5.tokodon (plasma5Packages.tokodon)
+- libsForQt5.zanshin (plasma5Packages.zanshin)
+- lua51Packages.luadbi-mysql
+- luaPackages.luadbi-mysql (lua52Packages.luadbi-mysql)
+- lua53Packages.luadbi-mysql
+- luajitPackages.luadbi-mysql
+- mariadb (mariadb_106)
+- mariadb-embedded
+- mariadb-embedded.man
+- mariadb.man (mariadb_106.man)
+- mariadb_1010
+- mariadb_1010.man
+- mariadb_1011
+- mariadb_1011.man
+- mariadb_104
+- mariadb_104.man
+- mariadb_105
+- mariadb_105.man
+- maui-shell
+- nanomq
+- pam_mysql
+- perl534Packages.MySQLDiff
+- perl534Packages.MySQLDiff.devdoc
+- perl536Packages.MySQLDiff
+- perl536Packages.MySQLDiff.devdoc
+- sbclPackages.cl-mysql
+- sbclPackages.dbd-mysql
+- shmig
+- snipe-it
+- sogo
+- sope
+- zoneminder
