@@ -1,17 +1,27 @@
-From: "tomaskala" <tomaskala@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-secretsmanager-caching: init at 1.1.1.5
-Date: Thu, 11 May 2023 15:51:16 +0000
-Message-ID: <231068.c1544244795@nixpkgs.nixlore.dev>
-In-Reply-To: <231068@nixpkgs.nixlore.dev>
-References: <231068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldap: frontend: replace vendor download with wasm build from source
+Date: Thu, 11 May 2023 15:54:57 +0000
+Message-ID: <231272.rc1191391032@nixpkgs.nixlore.dev>
+In-Reply-To: <231272.rc1191336236@nixpkgs.nixlore.dev>
+References: <231272@nixpkgs.nixlore.dev> <231272.rc1191336236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231068#issuecomment-1544244795
-X-GitHub-Login: tomaskala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231272#discussion_r1191391032
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for your contribution :)
+> diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
+> @@ -1,68 +1,115 @@
+> [...]
+>  , lldap
+>  , nixosTests
+>  , rustPlatform
+> +, wasm-pack
+> +, wasm-bindgen-cli
+> +, binaryen
+> +, which
+>  }:
 
-Thank you for your review :)
+not a fan, but at least it's an objective rule, so ... yeah
