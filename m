@@ -1,12 +1,12 @@
 From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeshark: 40.1 -> 40.2
-Date: Thu, 11 May 2023 20:43:05 +0000
-Message-ID: <231300.r1423406816@nixpkgs.nixlore.dev>
-In-Reply-To: <231300@nixpkgs.nixlore.dev>
-References: <231300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jira-cli-go: 1.3.0 -> 1.4.0
+Date: Thu, 11 May 2023 20:44:02 +0000
+Message-ID: <231326.r1423408207@nixpkgs.nixlore.dev>
+In-Reply-To: <231326@nixpkgs.nixlore.dev>
+References: <231326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231300#pullrequestreview-1423406816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231326#pullrequestreview-1423408207
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,6 +16,6 @@ Approved.
 
 Did not tested but diff, changelog and Ofborg LGTM.
 
-Welcome aboard!
+Thanks bot!
 
 Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
