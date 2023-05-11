@@ -1,44 +1,139 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webtorrent_desktop: build from source and use packaged electron
-Date: Thu, 11 May 2023 12:11:39 +0000
-Message-ID: <231278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webtorrent_desktop: build from source and use packaged electron
+Date: Thu, 11 May 2023 12:11:40 +0000
+Message-ID: <231278.patch.df1ff1b25376@nixpkgs.nixlore.dev>
+In-Reply-To: <231278@nixpkgs.nixlore.dev>
+References: <231278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231278/commits/df1ff1b25376a7e1745c8e7337063288ffbbe089
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Finally, a webtorrent_desktop build, fully from source, using an electron we already have in nixpkgs.
-
-<electron-at-home.gif>
-
-ARM64 build seems to basically work, but have some stability problems.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+new source version 0.21.0 -> 0.24.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231278
-base-commit: d3b43b9e9f687d65a24d959b9617e9e09353b7aa
+ .../video/webtorrent_desktop/default.nix      | 104 +++++++-----------
+ 1 file changed, 39 insertions(+), 65 deletions(-)
+
+diff --git a/pkgs/applications/video/webtorrent_desktop/default.nix b/pkgs/applications/video/webtorrent_desktop/default.nix
+index 47d22267c6de..f5b90bb2c884 100644
+--- a/pkgs/applications/video/webtorrent_desktop/default.nix
++++ b/pkgs/applications/video/webtorrent_desktop/default.nix
+@@ -1,76 +1,50 @@
+-## FIXME: see ../../../servers/code-server/ for a proper yarn packaging
+-##  - export ELECTRON_SKIP_BINARY_DOWNLOAD=1
+-##  - jq "del(.scripts.preinstall)" node_modules/shellcheck/package.json | sponge node_modules/shellcheck/package.json
+-{
+-  lib, stdenv, buildFHSEnv, runCommand, writeScript, fetchurl, fetchzip
+-}:
+-let
+-  pname = "webtorrent-desktop";
+-  version = "0.21.0";
+-in
+-runCommand "${pname}-${version}" rec {
+-  inherit (stdenv) shell;
+-  inherit pname version;
+-  src =
+-    if stdenv.hostPlatform.system == "x86_64-linux" then
+-      fetchzip {
+-        url = "https://github.com/webtorrent/webtorrent-desktop/releases/download/v${version}/WebTorrent-v${version}-linux.zip";
+-        sha256 = "13gd8isq2l10kibsc1bsc15dbgpnwa7nw4cwcamycgx6pfz9a852";
+-      }
+-    else
+-      throw "Webtorrent is not currently supported on ${stdenv.hostPlatform.system}";
++{ lib, stdenv, electron_22, buildNpmPackage, fetchFromGitHub }:
+ 
+-  fhs = buildFHSEnv rec {
+-    name = "fhsEnterWebTorrent";
+-    runScript = "${src}/WebTorrent";
+-    ## use the trampoline, if you need to shell into the fhsenv
+-    # runScript = writeScript "trampoline" ''
+-    #   #!/bin/sh
+-    #   exec "$@"
+-    # '';
+-    targetPkgs = pkgs: with pkgs; with xorg; [
+-      alsa-lib atk at-spi2-core at-spi2-atk cairo cups dbus expat
+-      fontconfig freetype gdk-pixbuf glib gtk3 pango libuuid libX11
+-      libXScrnSaver libXcomposite libXcursor libXdamage libXext
+-      libXfixes libXi libXrandr libXrender libXtst libxcb nspr nss
+-      stdenv.cc.cc udev
+-    ];
+-    # extraBwrapArgs = [
+-    #   "--ro-bind /run/user/$(id -u)/pulse /run/user/$(id -u)/pulse"
+-    # ];
++buildNpmPackage {
++  pname = "webtorrent-desktop";
++  version = "0.25-pre";
++  src = fetchFromGitHub {
++    owner = "webtorrent";
++    repo = "webtorrent-desktop";
++    rev = "fce078defefd575cb35a5c79d3d9f96affc8a08f";
++    sha256 = "sha256-gXFiG36qqR0QHTqhaxgQKDO0UCHkJLnVwUTQB/Nct/c=";
+   };
++  npmDepsHash = "sha256-pEuvstrZ9oMdJ/iU6XwEQ1BYOyQp/ce6sYBTrMCjGMc=";
++  makeCacheWritable = true;
++  npmRebuildFlags = [ "--ignore-scripts" ];
++  installPhase = ''
++    ## Rebuild node_modules for production
++    ## after babel compile has finished
++    rm -r node_modules
++    export NODE_ENV=production
++    npm ci --ignore-scripts
+ 
+-  desktopFile = fetchurl {
+-    url = "https://raw.githubusercontent.com/webtorrent/webtorrent-desktop/v${version}/static/linux/share/applications/webtorrent-desktop.desktop";
+-    sha256 = "1v16dqbxqds3cqg3xkzxsa5fyd8ssddvjhy9g3i3lz90n47916ca";
+-  };
+-  icon256File = fetchurl {
+-    url = "https://raw.githubusercontent.com/webtorrent/webtorrent-desktop/v${version}/static/linux/share/icons/hicolor/256x256/apps/webtorrent-desktop.png";
+-    sha256 = "1dapxvvp7cx52zhyaby4bxm4rll9xc7x3wk8k0il4g3mc7zzn3yk";
+-  };
+-  icon48File = fetchurl {
+-    url = "https://raw.githubusercontent.com/webtorrent/webtorrent-desktop/v${version}/static/linux/share/icons/hicolor/48x48/apps/webtorrent-desktop.png";
+-    sha256 = "00y96w9shbbrdbf6xcjlahqd08154kkrxmqraik7qshiwcqpw7p4";
+-  };
++    ## delete unused files
++    rm -r test
++
++    ## delete config for build time cache
++    npm config delete cache
++
++    ## add script wrapper and desktop files; icons
++    mkdir -p $out/lib $out/bin $out/share/applications
++    cp -r . $out/lib/webtorrent-desktop
++    cat > $out/bin/WebTorrent <<EOF
++    #! ${stdenv.shell}
++    set -eu
++    exec ${electron_22}/bin/electron --no-sandbox $out/lib/webtorrent-desktop "\$@"
++    EOF
++    chmod +x $out/bin/WebTorrent
++    cp -r static/linux/share/icons $out/share/
++    sed "s#/opt/webtorrent-desktop#$out/bin#" \
++      < static/linux/share/applications/webtorrent-desktop.desktop \
++      > $out/share/applications/webtorrent-desktop.desktop
++  '';
+ 
+   meta = with lib; {
+     description = "Streaming torrent app for Mac, Windows, and Linux";
+     homepage = "https://webtorrent.io/desktop";
+     license = licenses.mit;
+     maintainers = [ maintainers.flokli maintainers.bendlas ];
+-    platforms = [
+-      "x86_64-linux"
+-    ];
+   };
+ 
+-} ''
+-  mkdir -p $out/{bin,share/{applications,icons/hicolor/{48x48,256x256}/apps}}
+-
+-  cp $fhs/bin/fhsEnterWebTorrent $out/bin/WebTorrent
+-
+-  cp $icon48File $out/share/icons/hicolor/48x48/apps/webtorrent-desktop.png
+-  cp $icon256File $out/share/icons/hicolor/256x256/apps/webtorrent-desktop.png
+-  ## Fix the desktop link
+-  substitute $desktopFile $out/share/applications/webtorrent-desktop.desktop \
+-    --replace /opt/webtorrent-desktop $out/libexec
+-''
++}
