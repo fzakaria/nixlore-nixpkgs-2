@@ -1,17 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `flutter build apk` fails
-Date: Thu, 11 May 2023 18:36:32 +0000
-Message-ID: <231247.c1544497122@nixpkgs.nixlore.dev>
-In-Reply-To: <231247@nixpkgs.nixlore.dev>
-References: <231247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 15.11.2 -> 15.11.3
+Date: Thu, 11 May 2023 18:37:17 +0000
+Message-ID: <231234.merged.1683830237@nixpkgs.nixlore.dev>
+In-Reply-To: <231234@nixpkgs.nixlore.dev>
+References: <231234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231247#issuecomment-1544497122
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231234
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `flutter clean` doesn't work, Gradle might be trying to use its own build of AAPT2 with FHS dependencies.
-
-I recommend using [android-nixpkgs](https://github.com/tadfisher/android-nixpkgs) and `export GRADLE_OPTS="-Dorg.gradle.project.android.aapt2FromMavenOverride=/path/to/aapt2"`.
+Merged into master as 8317bbe57a2b785b04aabb7ea8c520a8e8cdadd8.
