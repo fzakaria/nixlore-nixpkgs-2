@@ -1,22 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wezterm
-Date: Thu, 11 May 2023 22:15:03 +0000
-Message-ID: <231291.c1544762246@nixpkgs.nixlore.dev>
-In-Reply-To: <231291@nixpkgs.nixlore.dev>
-References: <231291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pysimplegui: mark broken on darwin
+Date: Thu, 11 May 2023 22:17:35 +0000
+Message-ID: <231194.rc1191742826@nixpkgs.nixlore.dev>
+In-Reply-To: <231194.rc1190856584@nixpkgs.nixlore.dev>
+References: <231194@nixpkgs.nixlore.dev> <231194.rc1190856584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231291#issuecomment-1544762246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231194#discussion_r1191742826
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea and I am not really motivated to dig into why this is broken myself. If someone figures it out, please fill a PR and I'll take a look at it.
-```
-  = note: Undefined symbols for architecture x86_64:
-            "___darwin_check_fd_set_overflow", referenced from:
-                _ssh_poll in liblibssh_rs_sys-fa10a07daad3af81.rlib(poll.o)
-          ld: symbol(s) not found for architecture x86_64
-          clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-```
+> diff --git a/pkgs/development/python-modules/pysimplegui/default.nix b/pkgs/development/python-modules/pysimplegui/default.nix
+> @@ -30,6 +31,7 @@ buildPythonPackage rec {
+>      description = "Python GUIs for Humans";
+>      homepage = "https://github.com/PySimpleGUI/PySimpleGUI";
+>      license = licenses.lgpl3Plus;
+> +    broken = stdenv.isDarwin;
+
+The comment you added does not really explain why. I just took a quick look at hydra where the package builds https://hydra.nixos.org/job/nixpkgs/trunk/python310Packages.pysimplegui.x86_64-darwin
