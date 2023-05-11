@@ -1,16 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: use passAsFile to avoid "Argument list too long" error
-Date: Thu, 11 May 2023 20:52:36 +0000
-Message-ID: <231353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: use passAsFile to avoid "Argument list too long" error
+Date: Thu, 11 May 2023 20:52:37 +0000
+Message-ID: <231353.patch.f598062153ee@nixpkgs.nixlore.dev>
+In-Reply-To: <231353@nixpkgs.nixlore.dev>
+References: <231353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231353/commits/f598062153ee4ee25267cd4541204eb4fe3d79bb
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 This patch fixes "Argument list too long" build failure when passing a
 list of store paths to system.extraDependencies that exceeds Linux'
@@ -18,28 +18,28 @@ MAX_ARG_STRLEN limit of 128 KiB. With the shortest possible derivation
 names (one byte), the 128 KiB limit is equivalent to about 2850
 derivations. With longer derivations names, the limit is hit earlier.
 Fix this restriction.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231353
-base-commit: 8391403bf2cb6c930125643e92abe50c9c008044
+ nixos/modules/system/activation/top-level.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index f2e741354782..f0237244b7ea 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -78,7 +78,7 @@ let
+ 
+       ${config.system.systemBuilderCommands}
+ 
+-      echo -n "$extraDependencies" > $out/extra-dependencies
++      cp "$extraDependenciesPath" "$out/extra-dependencies"
+ 
+       ${optionalString (!config.boot.isContainer && config.boot.bootspec.enable) ''
+         ${config.boot.bootspec.writer}
+@@ -98,6 +98,7 @@ let
+     name = "nixos-system-${config.system.name}-${config.system.nixos.label}";
+     preferLocalBuild = true;
+     allowSubstitutes = false;
++    passAsFile = [ "extraDependencies" ];
+     buildCommand = systemBuilder;
+ 
+     inherit (pkgs) coreutils;
