@@ -1,38 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: use passAsFile to avoid "Argument list too long" error
-Date: Thu, 11 May 2023 20:56:28 +0000
-Message-ID: <231353.c1544667472@nixpkgs.nixlore.dev>
-In-Reply-To: <231353@nixpkgs.nixlore.dev>
-References: <231353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix/update python3Packages.skyfield/assay
+Date: Thu, 11 May 2023 20:57:12 +0000
+Message-ID: <231267.r1423426457@nixpkgs.nixlore.dev>
+In-Reply-To: <231267@nixpkgs.nixlore.dev>
+References: <231267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231353#issuecomment-1544667472
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231267#pullrequestreview-1423426457
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test:
+Approved.
 
-```nix
-let
-  pkgs = import ./. {};
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
 
-  mkDrv = x:
-    builtins.derivation {
-      name = "a";
-      builder = "/bin/sh";
-      system = "x86_64-linux";
-      args = ["-c" "echo ${builtins.toString x} >$out"];
-    };
-
-  os = pkgs.nixos ({ lib, pkgs, config, ... }: {
-    fileSystems."/" = {
-      device = "/dev/sda";
-    };
-    boot.loader.grub.devices = [ "/dev/sda" ];
-    system.extraDependencies = lib.genList mkDrv 2800;  # good 2800, fails 2900 (~128 KiB)
-  });
-in
-  os.toplevel
-```
+Reviewed-by: risicle <risicle@users.noreply.github.com>
