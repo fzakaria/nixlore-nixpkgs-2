@@ -1,31 +1,19 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.charInfo_width: use Dune 3
-Date: Thu, 11 May 2023 09:13:35 +0000
-Message-ID: <231256.patch.ff82756d5368@nixpkgs.nixlore.dev>
-In-Reply-To: <231256@nixpkgs.nixlore.dev>
-References: <231256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtile: move to python-modules
+Date: Thu, 11 May 2023 09:13:41 +0000
+Message-ID: <231252.c1543633764@nixpkgs.nixlore.dev>
+In-Reply-To: <231252@nixpkgs.nixlore.dev>
+References: <231252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231256/commits/ff82756d5368f84a90d6045a35ac31431745219c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231252#issuecomment-1543633764
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/charInfo_width/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> > Since `qtile` is really a Python application, it belongs in `python-modules`.
+> 
+> that is not quite true, only python library belong into pythonPackages because we loose freedom to overwrite dependencies however we like.
 
-diff --git a/pkgs/development/ocaml-modules/charInfo_width/default.nix b/pkgs/development/ocaml-modules/charInfo_width/default.nix
-index 5b9814cea69a..aaf181104548 100644
---- a/pkgs/development/ocaml-modules/charInfo_width/default.nix
-+++ b/pkgs/development/ocaml-modules/charInfo_width/default.nix
-@@ -3,7 +3,7 @@
- buildDunePackage rec {
-   pname = "charInfo_width";
-   version = "1.1.0";
--  useDune2 = true;
-+  duneVersion = "3";
-   src = fetchzip {
-     url = "https://bitbucket.org/zandoye/charinfo_width/get/${version}.tar.bz2";
-     sha256 = "19mnq9a1yr16srqs8n6hddahr4f9d2gbpmld62pvlw1ps7nfrp9w";
+My bad. Actually `qtile` is both a library and an application. Case in point: `qtile-extras` imports `libqtile`.
