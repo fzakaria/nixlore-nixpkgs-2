@@ -1,40 +1,70 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "traxys" <quentin+dev@familleboyer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sea-orm-cli: init at 0.11.3
-Date: Thu, 11 May 2023 19:45:47 +0000
-Message-ID: <231339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sea-orm-cli: init at 0.11.3
+Date: Thu, 11 May 2023 19:45:48 +0000
+Message-ID: <231339.patch.75087d518adb@nixpkgs.nixlore.dev>
+In-Reply-To: <231339@nixpkgs.nixlore.dev>
+References: <231339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231339/commits/75087d518adbceef58bcd999a59017a6b60dd4d4
 X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Sea-orm-cli is a tool to help write [SeaORM](https://www.sea-ql.org/SeaORM/) applications.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231339
-base-commit: 0a737c52e6be6d59cdf8701946d2a5cbd1da0f07
+ .../development/tools/sea-orm-cli/default.nix | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/tools/sea-orm-cli/default.nix
+
+diff --git a/pkgs/development/tools/sea-orm-cli/default.nix b/pkgs/development/tools/sea-orm-cli/default.nix
+new file mode 100644
+index 000000000000..d31d08e111a3
+--- /dev/null
++++ b/pkgs/development/tools/sea-orm-cli/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchCrate
++, pkg-config
++, openssl
++, darwin
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "sea-orm-cli";
++  version = "0.11.3";
++
++  src = fetchCrate {
++    inherit pname version;
++    hash = "sha256-VRSdPsjRubJOsjdAxdnFCM9VmAVwGkXDvpXT4GF2jxY=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ]
++    ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.SystemConfiguration ];
++
++  cargoHash = "sha256-4lPtj11Gc+0r2WQT8gx8eX+YK5L+HnUBR0w6pm3VlRQ=";
++
++  meta = with lib; {
++    homepage = "https://sea-ql.org/SeaORM";
++    description = " Command line utility for SeaORM";
++    license = with licenses; [ mit /* or */ asl20 ];
++    maintainers = with maintainers; [ traxys ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3d8e55e71fa5..89c56e82b054 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -643,6 +643,8 @@ with pkgs;
+ 
+   riot-redis = callPackage ../development/tools/riot-redis { };
+ 
++  sea-orm-cli = callPackage ../development/tools/sea-orm-cli { };
++
+   r3ctl = qt5.callPackage ../tools/misc/r3ctl { };
+ 
+   ptouch-print = callPackage ../misc/ptouch-print { };
