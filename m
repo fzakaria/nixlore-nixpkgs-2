@@ -1,20 +1,22 @@
-From: "lostnet" <lostnet@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] couchdb3: 3.3.1 -> 3.3.2
-Date: Thu, 11 May 2023 12:25:58 +0000
-Message-ID: <231193.r1422493814@nixpkgs.nixlore.dev>
-In-Reply-To: <231193@nixpkgs.nixlore.dev>
-References: <231193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mathcomp-infotheo: init at 0.5.1
+Date: Thu, 11 May 2023 12:28:05 +0000
+Message-ID: <231077.rc1191101454@nixpkgs.nixlore.dev>
+In-Reply-To: <231077.patch.8a6c351d3c4c@nixpkgs.nixlore.dev>
+References: <231077@nixpkgs.nixlore.dev> <231077.patch.8a6c351d3c4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231193#pullrequestreview-1422493814
-X-GitHub-Login: lostnet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231077#discussion_r1191101454
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+> @@ -86,6 +86,7 @@ let
+>        mathcomp-tarjan = callPackage ../development/coq-modules/mathcomp-tarjan {};
+>        mathcomp-word = callPackage ../development/coq-modules/mathcomp-word {};
+>        mathcomp-zify = callPackage ../development/coq-modules/mathcomp-zify {};
+> +      mathcomp-infotheo = callPackage ../development/coq-modules/mathcomp-infotheo {};
 
-Looks good, regarding 102 I think there's just a draft so far:
-[PR Draft SM102](https://github.com/apache/couchdb/pull/4305)
-
-Reviewed-by: lostnet <lostnet@users.noreply.github.com>
+Please try to keep this list (locally) sorted.
