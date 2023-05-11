@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] couchdb3: 3.3.1 -> 3.3.2
-Date: Thu, 11 May 2023 00:34:44 +0000
-Message-ID: <231193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] couchdb3: 3.3.1 -> 3.3.2
+Date: Thu, 11 May 2023 00:34:45 +0000
+Message-ID: <231193.patch.34ba6c7e16b5@nixpkgs.nixlore.dev>
+In-Reply-To: <231193@nixpkgs.nixlore.dev>
+References: <231193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231193/commits/34ba6c7e16b565d0189c571f1a7f6fbae96f6cef
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,33 +15,78 @@ Content-Transfer-Encoding: 8bit
 https://docs.couchdb.org/en/latest/whatsnew/3.3.html#version-3-3-2
 https://docs.couchdb.org/en/latest/cve/2023-26268.html
 
-Everywhere I go, CVEs await. Support for Spidermonkey 102 when?
-
 Fixes: CVE-2023-26268
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231193
-base-commit: aaa8dfb38ce07acfa3353ee59969be21b5379089
+ pkgs/servers/http/couchdb/3.nix | 44 +++++++++++++++++++++++++--------
+ 1 file changed, 34 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/servers/http/couchdb/3.nix b/pkgs/servers/http/couchdb/3.nix
+index 17130c422bb9..3ce5272c1d93 100644
+--- a/pkgs/servers/http/couchdb/3.nix
++++ b/pkgs/servers/http/couchdb/3.nix
+@@ -1,31 +1,55 @@
+-{ lib, stdenv, fetchurl, erlang, icu, openssl, spidermonkey_91
+-, coreutils, bash, python3, nixosTests }:
++{ lib
++, stdenv
++, fetchurl
++, erlang
++, icu
++, openssl
++, spidermonkey_91
++, python3
++, nixosTests
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "couchdb";
+-  version = "3.3.1";
++  version = "3.3.2";
+ 
+   src = fetchurl {
+     url = "mirror://apache/couchdb/source/${version}/apache-${pname}-${version}.tar.gz";
+-    sha256 = "sha256-m4nXtU9+9StCvVGmoKLTsbBszjld8smdjx9H+TVeK+4=";
++    hash = "sha256-PWgj1C0Qzw1PhsnE/lnJkyyJ1oV4/LbEtCeNx2kwjao=";
+   };
+ 
+-  nativeBuildInputs = [
+-    erlang
+-  ];
+-  buildInputs = [ icu openssl spidermonkey_91 (python3.withPackages(ps: with ps; [ requests ]))];
+   postPatch = ''
+     substituteInPlace src/couch/rebar.config.script --replace '/usr/include/mozjs-91' "${spidermonkey_91.dev}/include/mozjs-91"
++    substituteInPlace configure --replace '/usr/include/''${SM_HEADERS}' "${spidermonkey_91.dev}/include/mozjs-91"
+     patchShebangs bin/rebar
+   '';
+ 
++  nativeBuildInputs = [
++    erlang
++  ];
++
++  buildInputs = [
++    icu
++    openssl
++    spidermonkey_91
++    (python3.withPackages(ps: with ps; [ requests ]))
++  ];
++
+   dontAddPrefix= "True";
+-  configureFlags = ["--spidermonkey-version=91"];
+-  buildFlags = ["release"];
++
++  configureFlags = [
++    "--spidermonkey-version=91"
++  ];
++
++  buildFlags = [
++    "release"
++  ];
+ 
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out
+     cp -r rel/couchdb/* $out
++    runHook postInstall
+   '';
+ 
+   passthru.tests = {
