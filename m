@@ -1,19 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k6: 0.44.0 -> 0.44.1
-Date: Thu, 11 May 2023 09:17:45 +0000
-Message-ID: <231241.r1422140786@nixpkgs.nixlore.dev>
-In-Reply-To: <231241@nixpkgs.nixlore.dev>
-References: <231241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerc: 0.14.0 -> 0.15.1
+Date: Thu, 11 May 2023 09:20:21 +0000
+Message-ID: <231094.c1543643227@nixpkgs.nixlore.dev>
+In-Reply-To: <231094@nixpkgs.nixlore.dev>
+References: <231094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231241#pullrequestreview-1422140786
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231094#issuecomment-1543643227
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks bot!
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+0.15.2 is just out BTW.
