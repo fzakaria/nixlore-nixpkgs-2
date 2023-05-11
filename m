@@ -1,13 +1,13 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.opam-publish: init at 2.2.0
-Date: Thu, 11 May 2023 14:42:06 +0000
-Message-ID: <229665.rc1191284755@nixpkgs.nixlore.dev>
+Date: Thu, 11 May 2023 14:47:53 +0000
+Message-ID: <229665.rc1191295736@nixpkgs.nixlore.dev>
 In-Reply-To: <229665.rc1190342689@nixpkgs.nixlore.dev>
 References: <229665@nixpkgs.nixlore.dev> <229665.rc1190342689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229665#discussion_r1191284755
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229665#discussion_r1191295736
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,12 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    opam-publish = callPackage ../development/ocaml-modules/opam-publish { };
 
-> Then please move this out of `ocamlPackages`.
+As a reference this is how I did it for `ligo`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/ligo/default.nix
 
-Happily. How does that work with the arguments of the package? Do I just take `ocamlPackages` as argument instead of the individual packages?
-
-> What do you call “duplicating the OCaml toolchain”? `opam-publish` does not use OCaml.
-
-In order to build the derivation, one would need to get the default OCaml toolchain as well as a bunch of packages from this toolchain. If the user in question is also using an alternative toolchain from `ocaml-ng.ocamlPackages_*`, then they are duplicating all of this work. (Of course, if things are in cache it makes very little difference.)
-
-At runtime, I suppose `opam-publish` must need the OCaml runtime and some shared libraries, and all of that could be duplicated too, but that is probably not very big.
+In practice `opam-publish` should be in the nix cache (built by hydra) so duplication shouldn't be much of a problem.
