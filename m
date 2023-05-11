@@ -1,76 +1,42 @@
-From: "storvik" <storvik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `flutter build apk` fails
-Date: Thu, 11 May 2023 08:07:05 +0000
-Message-ID: <231247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.hiredis: 2.2.2 -> 2.3.0
+Date: Thu, 11 May 2023 08:09:23 +0000
+Message-ID: <231248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231247
-X-GitHub-Login: storvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231248
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Tried to update flutter to latest version and cannot seem to build apk. Looks quite similar to #95071, but flutter run does not work either. 
+Diff: https://github.com/redis/hiredis-py/compare/refs/tags/v2.2.2...v2.3.0
 
-```
+Changelog: https://github.com/redis/hiredis-py/blob/v2.3.0/CHANGELOG.md
 
-💪 Building with sound null safety 💪
+###### Description of changes
 
-Running Gradle task 'assembleRelease'...
-Target android_aot_release_android-arm failed: ProcessException: Failed to find "/nix/store/d8bw0xsa3jja3z0hzbl8im78rl2x23z5-flutter-3.7.12-unwrapped/bin/cache/artifacts/engine/android-arm-release/linux-x64/gen_snapshot" in the search path.
-  Command: /nix/store/d8bw0xsa3jja3z0hzbl8im78rl2x23z5-flutter-3.7.12-unwrapped/bin/cache/artifacts/engine/android-arm-release/linux-x64/gen_snapshot
-Target android_aot_release_android-arm64 failed: ProcessException: Failed to find "/nix/store/d8bw0xsa3jja3z0hzbl8im78rl2x23z5-flutter-3.7.12-unwrapped/bin/cache/artifacts/engine/android-arm64-release/linux-x64/gen_snapshot" in the search path.
-  Command: /nix/store/d8bw0xsa3jja3z0hzbl8im78rl2x23z5-flutter-3.7.12-unwrapped/bin/cache/artifacts/engine/android-arm64-release/linux-x64/gen_snapshot
-Target android_aot_release_android-x64 failed: ProcessException: Failed to find "/nix/store/d8bw0xsa3jja3z0hzbl8im78rl2x23z5-flutter-3.7.12-unwrapped/bin/cache/artifacts/engine/android-x64-release/linux-x64/gen_snapshot" in the search path.
-  Command: /nix/store/d8bw0xsa3jja3z0hzbl8im78rl2x23z5-flutter-3.7.12-unwrapped/bin/cache/artifacts/engine/android-x64-release/linux-x64/gen_snapshot
+###### Things done
 
-
-FAILURE: Build failed with an exception.
-
-* Where:
-Script '/nix/store/d8bw0xsa3jja3z0hzbl8im78rl2x23z5-flutter-3.7.12-unwrapped/packages/flutter_tools/gradle/flutter.gradle' line: 1157
-
-* What went wrong:
-Execution failed for task ':app:compileFlutterBuildRelease'.
-> Process 'command '/nix/store/d8bw0xsa3jja3z0hzbl8im78rl2x23z5-flutter-3.7.12-unwrapped/bin/flutter'' finished with non-zero exit value 1
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-
-* Get more help at https://help.gradle.org
-
-BUILD FAILED in 2s
-Running Gradle task 'assembleRelease'...                            3.1s
-Gradle task assembleRelease failed with exit code 1
-```
-
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Clone: https://github.com/babariviere/flutter-nix-hello-world
-2. `nix develop` and `flutter build apk`. Everything builds
-3. Exit shell and `nix flake update` 
-4. Comment out `emulatorVersion` and add "33" to `platformVersion` in `./nix/android.nix`. 
-5. `nix develop` and `flutter clean && flutter build apk`. Error returned. 
-
-### Additional context
-Error says that it's looking for `/nix/store/d8bw0xsa3jja3z0hzbl8im78rl2x23z5-flutter-3.7.12-unwrapped/bin/cache/artifacts/engine/android-arm-release/linux-x64/gen_snapshot`, this does not seem to exist. However `gen_snapshot` seems to be placed one dir up: `/nix/store/d8bw0xsa3jja3z0hzbl8im78rl2x23z5-flutter-3.7.12-unwrapped/bin/cache/artifacts/engine/android-arm-release/gen_snapshot`.
-
-### Notify maintainers
-@babariviere @hacker1024 @gilice @ericdallo 
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.26, NixOS, 23.05 (Stoat), 23.05.20230430.da45bf6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.0`
- - nixpkgs: `/nix/store/3rfn91lqch3wchpgqamxl8sazbpnxbm9-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/231247
+GitHub: https://github.com/NixOS/nixpkgs/pull/231248
+base-commit: 08fcb0cb1cb9a7db8fd494e6222ed3ded82e1dfb
