@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k6: 0.44.0 -> 0.44.1
-Date: Thu, 11 May 2023 07:16:20 +0000
-Message-ID: <231241.patch.86794465b97a@nixpkgs.nixlore.dev>
-In-Reply-To: <231241@nixpkgs.nixlore.dev>
-References: <231241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.mauikit-imagetools: fix build
+Date: Thu, 11 May 2023 07:17:51 +0000
+Message-ID: <231231.c1543463145@nixpkgs.nixlore.dev>
+In-Reply-To: <231231@nixpkgs.nixlore.dev>
+References: <231231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231241/commits/86794465b97af67399f672f7e26aeb43adffb74e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231231#issuecomment-1543463145
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/k6/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 231231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/k6/default.nix b/pkgs/development/tools/k6/default.nix
-index bfa42df8ab7a..37d00c721b9b 100644
---- a/pkgs/development/tools/k6/default.nix
-+++ b/pkgs/development/tools/k6/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "k6";
--  version = "0.44.0";
-+  version = "0.44.1";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-U7/PJzjIKIKKC3Ao7HtiSDaRK1L7ZGUz/KP2SIoZXfo=";
-+    sha256 = "sha256-BfzB6Qt0Hg9ryU4zeTi40jByOgqr9mveq5ZGkO8bA9U=";
-   };
- 
-   subPackages = [ "./" ];
+  2 packages built:
+
+- libsForQt5.mauikit-imagetools (plasma5Packages.mauikit-imagetools)
+- libsForQt5.pix (plasma5Packages.pix)
