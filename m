@@ -1,15 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add jleightcap.
-Date: Thu, 11 May 2023 00:36:33 +0000
-Message-ID: <231192.merged.1683765393@nixpkgs.nixlore.dev>
-In-Reply-To: <231192@nixpkgs.nixlore.dev>
-References: <231192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.crc: init at 4.2.0
+Date: Thu, 11 May 2023 00:38:10 +0000
+Message-ID: <231156.rc1190504282@nixpkgs.nixlore.dev>
+In-Reply-To: <231156.rc1190487264@nixpkgs.nixlore.dev>
+References: <231156@nixpkgs.nixlore.dev> <231156.rc1190487264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231156#discussion_r1190504282
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaa8dfb38ce07acfa3353ee59969be21b5379089.
+> diff --git a/pkgs/development/python-modules/crc/default.nix b/pkgs/development/python-modules/crc/default.nix
+> @@ -0,0 +1,17 @@
+> [...]
+> +    inherit pname version;
+> +    hash = "sha256-W1ElEk1127TSXsEHvaU/32zapdY8dH82CWdBNY9r2j4=";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Python module for calculating and verifying predefined & custom CRC's";
+> +    homepage = "https://nicoretti.github.io/crc/";
+> +    license = licenses.bsd2;
+
+Merged.
