@@ -1,43 +1,60 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {python3Packages.bpycv,blender-with-packages}: refactoring
-Date: Thu, 11 May 2023 00:51:23 +0000
-Message-ID: <231196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] blender-with-packages: refactor
+Date: Thu, 11 May 2023 00:51:24 +0000
+Message-ID: <231196.patch.fd34bc39e49d@nixpkgs.nixlore.dev>
+In-Reply-To: <231196@nixpkgs.nixlore.dev>
+References: <231196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231196/commits/fd34bc39e49ddf896163914a844a4964517bdaab
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Refactoring of bpycv and blender-with-packages
-
-Context: https://github.com/NixOS/nixpkgs/pull/230961
-
-#230712
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231196
-base-commit: aaa8dfb38ce07acfa3353ee59969be21b5379089
+ pkgs/applications/misc/blender/wrapper.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/misc/blender/wrapper.nix b/pkgs/applications/misc/blender/wrapper.nix
+index 24ff72e14f6c..3828d61a8645 100644
+--- a/pkgs/applications/misc/blender/wrapper.nix
++++ b/pkgs/applications/misc/blender/wrapper.nix
+@@ -2,7 +2,7 @@
+ , lib
+ , blender
+ , makeWrapper
+-, python39Packages
++, python3Packages
+ }:
+ { name ? "wrapped"
+ , packages ? []
+@@ -12,7 +12,7 @@ stdenv.mkDerivation {
+   inherit (blender) version;
+   src = blender;
+ 
+-  nativeBuildInputs = [ python39Packages.wrapPython makeWrapper ];
++  nativeBuildInputs = [ python3Packages.wrapPython makeWrapper ];
+   installPhase = ''
+     mkdir $out/{share/applications,bin} -p
+     sed 's/Exec=blender/Exec=blender-${name}/g' $src/share/applications/blender.desktop > $out/share/applications/blender-${name}.desktop
+@@ -22,15 +22,9 @@ stdenv.mkDerivation {
+ 
+     buildPythonPath "$pythonPath"
+ 
+-    echo '#!/usr/bin/env bash ' >> $out/bin/blender-${name}
+-    for p in $program_PATH; do
+-      echo "export PATH=\$PATH:$p " >> $out/bin/blender-${name}
+-    done
+-    for p in $program_PYTHONPATH; do
+-      echo "export PYTHONPATH=\$PYTHONPATH:$p " >> $out/bin/blender-${name}
+-    done
+-    echo 'exec ${blender}/bin/blender "$@"' >> $out/bin/blender-${name}
+-    chmod +x $out/bin/blender-${name}
++    makeWrapper ${blender}/bin/blender $out/bin/blender-${name} \
++      --prefix PATH : $program_PATH \
++      --prefix PYTHONPATH : $program_PYTHONPATH
+   '';
+ 
+   pythonPath = packages;
