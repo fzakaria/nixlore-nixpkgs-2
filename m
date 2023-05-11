@@ -1,27 +1,45 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.crc: init at 4.2.0
-Date: Thu, 11 May 2023 00:29:58 +0000
-Message-ID: <231156.rc1190498274@nixpkgs.nixlore.dev>
-In-Reply-To: <231156.rc1190487264@nixpkgs.nixlore.dev>
-References: <231156@nixpkgs.nixlore.dev> <231156.rc1190487264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] couchdb3: 3.3.1 -> 3.3.2
+Date: Thu, 11 May 2023 00:34:44 +0000
+Message-ID: <231193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231156#discussion_r1190498274
-X-GitHub-Login: jleightcap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231193
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crc/default.nix b/pkgs/development/python-modules/crc/default.nix
-> @@ -0,0 +1,17 @@
-> [...]
-> +    inherit pname version;
-> +    hash = "sha256-W1ElEk1127TSXsEHvaU/32zapdY8dH82CWdBNY9r2j4=";
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "Python module for calculating and verifying predefined & custom CRC's";
-> +    homepage = "https://nicoretti.github.io/crc/";
-> +    license = licenses.bsd2;
+https://docs.couchdb.org/en/latest/whatsnew/3.3.html#version-3-3-2
+https://docs.couchdb.org/en/latest/cve/2023-26268.html
 
-Thanks, I should have double checked `CONTRIBUTING.md` (oops). This is my first package addition to nixpkgs so I can't immediately volunteer myself here -- I've opened a draft PR to add myself as a maintainer: https://github.com/NixOS/nixpkgs/pull/231192. Let me know if that works, and thanks for the review :slightly_smiling_face:
+Everywhere I go, CVEs await. Support for Spidermonkey 102 when?
+
+Fixes: CVE-2023-26268
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231193
+base-commit: aaa8dfb38ce07acfa3353ee59969be21b5379089
