@@ -1,30 +1,33 @@
 From: "Tomas Drtina" <tdrtina-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] libreoffice: unpin abseil-cpp
-Date: Thu, 11 May 2023 12:59:34 +0000
-Message-ID: <231286.patch.d89bf5297657@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] tensorflow-lite: unpin abseil-cpp
+Date: Thu, 11 May 2023 12:59:35 +0000
+Message-ID: <231286.patch.4042a3b2478c@nixpkgs.nixlore.dev>
 In-Reply-To: <231286@nixpkgs.nixlore.dev>
 References: <231286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231286/commits/d89bf529765712cd582cdc90deb0868926b05d93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231286/commits/4042a3b2478c6a89f7566c4d9915e9e020b28102
 X-GitHub-Login: tm-drtina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 061667b6fc45..383853213da8 100644
+index 383853213da8..60c9e3986560 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32400,7 +32400,6 @@ with pkgs;
-     harfbuzz = harfbuzz.override {
-       withIcu = true; withGraphite2 = true;
-     };
--    abseil-cpp = abseil-cpp_202103;
+@@ -4040,9 +4040,7 @@ with pkgs;
+     cudaSupport = config.cudaSupport or false;
    };
  
-   libreoffice-qt = lowPrio (callPackage ../applications/office/libreoffice/wrapper.nix {
+-  tensorflow-lite = callPackage ../development/libraries/science/math/tensorflow-lite {
+-    abseil-cpp = abseil-cpp_202103;
+-  };
++  tensorflow-lite = callPackage ../development/libraries/science/math/tensorflow-lite { };
+ 
+   tiny-cuda-nn = callPackage ../development/libraries/science/math/tiny-cuda-nn { };
+ 
