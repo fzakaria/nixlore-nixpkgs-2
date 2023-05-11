@@ -1,41 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.python-otbr-api: 1.0.9 -> 1.1.0
-Date: Thu, 11 May 2023 03:12:50 +0000
-Message-ID: <231209.patch.1045220007a1@nixpkgs.nixlore.dev>
-In-Reply-To: <231209@nixpkgs.nixlore.dev>
-References: <231209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] terraform-providers: update 2023-05-11
+Date: Thu, 11 May 2023 03:16:36 +0000
+Message-ID: <231210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231209/commits/1045220007a18f6848a9055c1931cd4453215ece
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231210
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/home-assistant-libs/python-otbr-api/releases/tag/1.1.0
----
- pkgs/development/python-modules/python-otbr-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/development/python-modules/python-otbr-api/default.nix b/pkgs/development/python-modules/python-otbr-api/default.nix
-index 9bc33c575572..f4840bba20d2 100644
---- a/pkgs/development/python-modules/python-otbr-api/default.nix
-+++ b/pkgs/development/python-modules/python-otbr-api/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-otbr-api";
--  version = "1.0.9";
-+  version = "1.1.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-Rg5+EOsxRse618WvP4+9ybiu0mJpizrzCmeIbRnFgaA=";
-+    hash = "sha256-0JPniehl4cnoTWgqmq1fMZwU8FFl2Zx4CF81az6iaxQ=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/NixOS/nixpkgs/actions/runs/4943510107
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231210
+base-commit: d72d80e998055a1deb7701bc891443ff2cf746ba
