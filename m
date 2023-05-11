@@ -1,19 +1,17 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] flutter: 3.7.12 -> 3.10.0
-Date: Thu, 11 May 2023 18:26:56 +0000
-Message-ID: <231319.rc1191546927@nixpkgs.nixlore.dev>
-In-Reply-To: <231319.patch.6af167f231e0@nixpkgs.nixlore.dev>
-References: <231319@nixpkgs.nixlore.dev> <231319.patch.6af167f231e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getoptions: fix build
+Date: Thu, 11 May 2023 18:27:34 +0000
+Message-ID: <231318.c1544484514@nixpkgs.nixlore.dev>
+In-Reply-To: <231318@nixpkgs.nixlore.dev>
+References: <231318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231319#discussion_r1191546927
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231318#issuecomment-1544484514
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
+> Thanks, good to know where this was coming from. That said, this is also addressed in #230869 by disabling the check step alltogether (and also fixing builds for macOS). Honestly, I am not sure if shellcheck really should be ran in our test phase at all. Afterall, it's static analysis, not really functional testing of the derivation. I favor disabling it and only using upstreams testall make target. What do you think?
 
-We can remove flutter2 since https://github.com/NixOS/nixpkgs/pull/229163 has been merged.
-
-Of course it is fine to do in another pr, but if you have time, would be good not to forget.
+Well. Ignoring this specific warning solved the problem so I kinda have the inertia to keep it as is. BTW it's cool to have some extra checking.
