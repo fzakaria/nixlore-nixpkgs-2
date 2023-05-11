@@ -1,39 +1,98 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdkmanager: init at 0.6.5
-Date: Thu, 11 May 2023 18:07:39 +0000
-Message-ID: <231324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdkmanager: init at 0.6.5
+Date: Thu, 11 May 2023 18:07:40 +0000
+Message-ID: <231324.patch.998f085ff972@nixpkgs.nixlore.dev>
+In-Reply-To: <231324@nixpkgs.nixlore.dev>
+References: <231324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231324/commits/998f085ff972a256919cc4d6977f66493ac46b5b
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-A python package for android sdk.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231324
-base-commit: ddb3455e152edb633e171d51a5c1f12ae8d22641
+ .../python-modules/sdkmanager/default.nix     | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sdkmanager/default.nix
+
+diff --git a/pkgs/development/python-modules/sdkmanager/default.nix b/pkgs/development/python-modules/sdkmanager/default.nix
+new file mode 100644
+index 000000000000..0a2092c3d24c
+--- /dev/null
++++ b/pkgs/development/python-modules/sdkmanager/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitLab
++, pythonOlder
++, argcomplete
++, requests
++, gnupg
++}:
++
++buildPythonPackage rec {
++  pname = "sdkmanager";
++  version = "0.6.5";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.5";
++
++  src = fetchFromGitLab {
++    owner = "fdroid";
++    repo = pname;
++    rev = version;
++    hash = "sha256-EQ24OjQZr42C1PFtIXr4yFzYb/M4Tatqu8Zo+9dgtEE=";
++  };
++
++  propagatedBuildInputs = [
++    argcomplete
++    requests
++  ];
++
++  postInstall = ''
++    wrapProgram $out/bin/sdkmanager \
++      --suffix PATH : ${lib.makeBinPath [ gnupg ]}
++  '';
++
++  # has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "sdkmanager" ];
++
++  meta = with lib; {
++    homepage = "https://gitlab.com/fdroid/sdkmanager";
++    description = "A drop-in replacement for sdkmanager from the Android SDK written in Python";
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ linsui ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aae1202e1a66..1855e0fdab5b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1699,6 +1699,8 @@ with pkgs;
+ 
+   sdlookup = callPackage ../tools/security/sdlookup { };
+ 
++  sdkmanager = with python3Packages; toPythonApplication sdkmanager;
++
+   sgrep = callPackage ../tools/text/sgrep { };
+ 
+   shell-genie = callPackage  ../applications/misc/shell-genie { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a6e00e1f3f4d..62e4e4fd3041 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10900,6 +10900,8 @@ self: super: with self; {
+ 
+   sdds = callPackage ../development/python-modules/sdds { };
+ 
++  sdkmanager = callPackage ../development/python-modules/sdkmanager { };
++
+   sdnotify = callPackage ../development/python-modules/sdnotify { };
+ 
+   seaborn = callPackage ../development/python-modules/seaborn { };
