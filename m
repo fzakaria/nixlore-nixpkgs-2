@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysensibo: 1.0.25 -> 1.0.28
-Date: Thu, 11 May 2023 07:49:38 +0000
-Message-ID: <231230.closed.1683791378@nixpkgs.nixlore.dev>
-In-Reply-To: <231230@nixpkgs.nixlore.dev>
-References: <231230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.globus-sdk: 3.16.0 -> 3.19.0
+Date: Thu, 11 May 2023 07:55:42 +0000
+Message-ID: <231236.r1421967701@nixpkgs.nixlore.dev>
+In-Reply-To: <231236@nixpkgs.nixlore.dev>
+References: <231236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231230
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231236#pullrequestreview-1421967701
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
