@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.18.12 -> 9.18.14
-Date: Thu, 11 May 2023 20:14:02 +0000
-Message-ID: <231333.merged.1683836042@nixpkgs.nixlore.dev>
-In-Reply-To: <231333@nixpkgs.nixlore.dev>
-References: <231333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] librewolf: 112.0.1-2 -> 113.0-1
+Date: Thu, 11 May 2023 20:14:09 +0000
+Message-ID: <231345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231333
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231345
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a05bed379935ad7e50b338edd09f7f13c996c6a.
+Bot-based backport to `release-22.11`, triggered by a label in #231336.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231345
+base-commit: 649e2b3fc88fa0f24856b22df9955e0a93193f5d
