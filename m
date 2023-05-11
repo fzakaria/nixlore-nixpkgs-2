@@ -1,23 +1,21 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Fast nixos test eval
-Date: Thu, 11 May 2023 17:00:51 +0000
-Message-ID: <230523.c1544355885@nixpkgs.nixlore.dev>
+Date: Thu, 11 May 2023 17:54:09 +0000
+Message-ID: <230523.c1544439391@nixpkgs.nixlore.dev>
 In-Reply-To: <230523@nixpkgs.nixlore.dev>
 References: <230523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523#issuecomment-1544355885
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230523#issuecomment-1544439391
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth I think this is a breaking change technically. While I am fine with it, I feel like it should have some:
+Individual test are not worth reporting on, but we could announce that this is happening.
 
-> You may experience that some tests cannot be run anymore with nix-build $test.nix, please use the qualified path in nixosTests, look into all-tests.nix to find it if necessary, some examples includes gitlab, etc.
+> warning / deprecation notice
 
-message in the release notes for 23.05 if that's okay with you :).
+They're not really a public interface, in the sense that nixpkgs is a library of packages and modules and whatnot, but it is a frequently used user interface nonetheless.
 
-(not this PR per se, but the PRs transforming the tests to use this)
-
-Also, I know that manual mention it's not recommended to do this anymore, but we didn't really any warning / deprecation notice, so I think it is helpful to have extra redundancy on that.
+Speaking of policy, this should probably be a formal community decision before we migrate other people's tests. Do you think it should be an RFC?
