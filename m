@@ -1,38 +1,15 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "m9tdev" <m9tdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] linux/hardened/patches/6.1: 6.1.24-hardened1 -> 6.1.24-hardened2
-Date: Thu, 11 May 2023 13:19:42 +0000
-Message-ID: <231290.patch.e1bed09b6e93@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] Merge pull request #227394 from NixOS/backport-227243-to-release-22.11
+Date: Thu, 11 May 2023 13:19:43 +0000
+Message-ID: <231290.patch.ea2742eb36a2@nixpkgs.nixlore.dev>
 In-Reply-To: <231290@nixpkgs.nixlore.dev>
 References: <231290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231290/commits/e1bed09b6e93dcc8e85a7b2043cc323f3fe87033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231290/commits/ea2742eb36a2b36d2502319348be767df5d35a24
 X-GitHub-Login: m9tdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c717b15f18f3a2f6dd28aa0304c6746de3920817)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index dc2cc0b5cbf7..d821d72dae00 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -51,10 +51,10 @@
-     },
-     "6.1": {
-         "patch": {
--            "extra": "-hardened1",
--            "name": "linux-hardened-6.1.24-hardened1.patch",
--            "sha256": "1fzgf50qj2i12v3wm0zg5bx2kpd5zsvk3zwfnzzm0mg9cap5mpla",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.24-hardened1/linux-hardened-6.1.24-hardened1.patch"
-+            "extra": "-hardened2",
-+            "name": "linux-hardened-6.1.24-hardened2.patch",
-+            "sha256": "1bjcjq0gqvhknryq97qj1a6q3fi71pql23knvs0c42k4vknfih9q",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.24-hardened2/linux-hardened-6.1.24-hardened2.patch"
-         },
-         "sha256": "0135aj8asplpxqr48hwdmwynx8n8hzhdgh55yl8r0n1kivisgrma",
-         "version": "6.1.24"
+[nixlore: commit ea2742eb36a2b36d2502319348be767df5d35a24 is a merge and has no patch of its own.]
