@@ -1,15 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.eio:_init_at_0.10;_mtime:_1.4.0_?= =?utf-8?q?=E2=86=92_2.0.0;_iomux_init_at_0.3;_domain-local-await:_init_at?= =?utf-8?q?_0.2.0?=
-Date: Thu, 11 May 2023 11:32:40 +0000
-Message-ID: <230270.c1543830864@nixpkgs.nixlore.dev>
-In-Reply-To: <230270@nixpkgs.nixlore.dev>
-References: <230270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotool: init at 1.3
+Date: Thu, 11 May 2023 12:43:04 +0000
+Message-ID: <230342.c1543929858@nixpkgs.nixlore.dev>
+In-Reply-To: <230342@nixpkgs.nixlore.dev>
+References: <230342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230270#issuecomment-1543830864
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230342#issuecomment-1543929858
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it better to override `mtime_1` in the `top-level` file, or in the individual derivations? I see I did it one way but @ulrikstrid another way.
+I had this packaged in my nur-repository as well https://github.com/nagy/nur-packages/blob/master/pkgs/dotool.nix .
+
+Things you can take from there also would be the description and the changelog url.
