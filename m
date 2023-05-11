@@ -1,41 +1,85 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] age-plugin-ledger: init at 0.1.2
-Date: Thu, 11 May 2023 11:58:30 +0000
-Message-ID: <231275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] age-plugin-ledger: init at 0.1.2
+Date: Thu, 11 May 2023 11:58:31 +0000
+Message-ID: <231275.patch.326932c8e14e@nixpkgs.nixlore.dev>
+In-Reply-To: <231275@nixpkgs.nixlore.dev>
+References: <231275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231275/commits/326932c8e14ed67e33ed94b0fb3f4b3b42296545
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a plugin for `age` and `rage` to use a Ledger Nano as a hardware security enclave.
-It is highly similar to `age-plugin-yubikey` which is already present in Nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231275
-base-commit: 9699a81f6bd1174bbcc36a69df6a3a5bb8445dca
+ .../security/age-plugin-ledger/default.nix    | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/tools/security/age-plugin-ledger/default.nix
+
+diff --git a/pkgs/tools/security/age-plugin-ledger/default.nix b/pkgs/tools/security/age-plugin-ledger/default.nix
+new file mode 100644
+index 000000000000..6ed6b526b65d
+--- /dev/null
++++ b/pkgs/tools/security/age-plugin-ledger/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, libusb1
++, openssl
++, rage
++, AppKit
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "age-plugin-ledger";
++  version = "0.1.2";
++
++  src = fetchFromGitHub {
++    owner = "Ledger-Donjon";
++    repo = "age-plugin-ledger";
++    rev = "v${version}";
++    hash = "sha256-g5GbWXhaGEafiM3qkGlRXHcOzPZl2pbDWEBPg4gQWcg=";
++  };
++
++  cargoHash = "sha256-SbgH67XuxBa7WFirSdOIUxfJGlIYezISCEA3LJGN3ys=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    libusb1
++    openssl
++  ] ++ lib.optional stdenv.isDarwin AppKit;
++
++  nativeCheckInputs = [
++    rage
++  ];
++
++  meta = with lib; {
++    description = "A Ledger Nano plugin for age";
++    homepage = "https://github.com/Ledger-Donjon/age-plugin-ledger";
++    license = with licenses; [ mit asl20 ];
++    maintainers = with maintainers; [ erdnaxe ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 52f0e843a448..aa585a850d60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6784,6 +6784,10 @@ with pkgs;
+ 
+   agebox = callPackage ../tools/security/agebox { };
+ 
++  age-plugin-ledger = callPackage ../tools/security/age-plugin-ledger {
++    inherit (darwin.apple_sdk.frameworks) AppKit;
++  };
++
+   age-plugin-tpm = callPackage ../tools/security/age-plugin-tpm { };
+ 
+   age-plugin-yubikey = darwin.apple_sdk_11_0.callPackage ../tools/security/age-plugin-yubikey {
