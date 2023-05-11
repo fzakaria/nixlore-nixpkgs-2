@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabridge: 5.0.4 -> 5.0.5
-Date: Thu, 11 May 2023 07:50:43 +0000
-Message-ID: <230796.merged.1683791443@nixpkgs.nixlore.dev>
-In-Reply-To: <230796@nixpkgs.nixlore.dev>
-References: <230796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: generate mu4e-autoloads.el
+Date: Thu, 11 May 2023 08:18:42 +0000
+Message-ID: <230997.r1422009197@nixpkgs.nixlore.dev>
+In-Reply-To: <230997@nixpkgs.nixlore.dev>
+References: <230997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230796
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230997#pullrequestreview-1422009197
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4428a205a58b67176c92bcb37fca9c02d5f5245.
+Approved.
+
+The ofborg error seems unrelated?
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
