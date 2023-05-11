@@ -1,48 +1,31 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.zed: use Dune 3
-Date: Thu, 11 May 2023 09:13:34 +0000
-Message-ID: <231256.patch.c9afbdece3af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.charInfo_width: use Dune 3
+Date: Thu, 11 May 2023 09:13:35 +0000
+Message-ID: <231256.patch.ff82756d5368@nixpkgs.nixlore.dev>
 In-Reply-To: <231256@nixpkgs.nixlore.dev>
 References: <231256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231256/commits/c9afbdece3afd29b311a6efde45ed7fe23f7bc72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231256/commits/ff82756d5368f84a90d6045a35ac31431745219c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/zed/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/charInfo_width/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/zed/default.nix b/pkgs/development/ocaml-modules/zed/default.nix
-index db9efd22749f..2922a57244b9 100644
---- a/pkgs/development/ocaml-modules/zed/default.nix
-+++ b/pkgs/development/ocaml-modules/zed/default.nix
-@@ -7,14 +7,12 @@ let
-       {
-         version = "3.2.0";
-         sha256 = "sha256-6yKHE30nVFXo8hGdCx+GO4VYYGbi802aMdN2XuYMJ7w=";
--        duneVersion = "3";
-         propagatedBuildInputs = [ react result uchar uutf uucp uuseg ];
-       }
-     else
-       {
-         version = "3.1.0";
-         sha256 = "04vr1a94imsghm98iigc35rhifsz0rh3qz2qm0wam2wvp6vmrx0p";
--        duneVersion = "2";
-         propagatedBuildInputs = [ charInfo_width react ];
-       };
- in
-@@ -22,7 +20,9 @@ in
+diff --git a/pkgs/development/ocaml-modules/charInfo_width/default.nix b/pkgs/development/ocaml-modules/charInfo_width/default.nix
+index 5b9814cea69a..aaf181104548 100644
+--- a/pkgs/development/ocaml-modules/charInfo_width/default.nix
++++ b/pkgs/development/ocaml-modules/charInfo_width/default.nix
+@@ -3,7 +3,7 @@
  buildDunePackage rec {
-   pname = "zed";
- 
--  inherit (switch) version duneVersion propagatedBuildInputs;
-+  inherit (switch) version propagatedBuildInputs;
-+
+   pname = "charInfo_width";
+   version = "1.1.0";
+-  useDune2 = true;
 +  duneVersion = "3";
- 
-   src = fetchFromGitHub {
-     owner = "ocaml-community";
+   src = fetchzip {
+     url = "https://bitbucket.org/zandoye/charinfo_width/get/${version}.tar.bz2";
+     sha256 = "19mnq9a1yr16srqs8n6hddahr4f9d2gbpmld62pvlw1ps7nfrp9w";
