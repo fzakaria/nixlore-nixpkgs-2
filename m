@@ -1,42 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.xhtml2pdf: add changelog to meta
-Date: Thu, 11 May 2023 06:39:41 +0000
-Message-ID: <231233.patch.dfa2d97218c0@nixpkgs.nixlore.dev>
-In-Reply-To: <231233@nixpkgs.nixlore.dev>
-References: <231233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 15.11.2 -> 15.11.3
+Date: Thu, 11 May 2023 06:42:32 +0000
+Message-ID: <231234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231233/commits/dfa2d97218c02e4f0a256b732441535bf2f46d5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231234
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xhtml2pdf/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Description of changes
+https://about.gitlab.com/releases/2023/05/10/security-release-gitlab-15-11-3-released/
 
-diff --git a/pkgs/development/python-modules/xhtml2pdf/default.nix b/pkgs/development/python-modules/xhtml2pdf/default.nix
-index 5e1661cd989e..931d08e12c1c 100644
---- a/pkgs/development/python-modules/xhtml2pdf/default.nix
-+++ b/pkgs/development/python-modules/xhtml2pdf/default.nix
-@@ -20,11 +20,9 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.7";
- 
--  # Tests are only available on GitHub
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    # Currently it is not possible to fetch from version as there is a branch with the same name
-     rev = "refs/tags/v${version}";
-     hash = "sha256-L/HCw+O8bidtE5nDdO+cLS54m64dlJL+9Gjcye5gM+w=";
-   };
-@@ -51,6 +49,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A PDF generator using HTML and CSS";
-     homepage = "https://github.com/xhtml2pdf/xhtml2pdf";
-+    changelog = "https://github.com/xhtml2pdf/xhtml2pdf/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ];
-   };
+Fixes [CVE-2023-2181](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-2181)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231234
+base-commit: 881e2332847bbf304ce897cea6c2743d3804f1cf
