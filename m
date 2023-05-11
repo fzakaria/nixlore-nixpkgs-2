@@ -1,21 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] mosquitto: 2.0.14 -> 2.0.15
-Date: Thu, 11 May 2023 07:07:41 +0000
-Message-ID: <231061.c1543450298@nixpkgs.nixlore.dev>
-In-Reply-To: <231061@nixpkgs.nixlore.dev>
-References: <231061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] terraform-providers: update 2023-05-11
+Date: Thu, 11 May 2023 07:09:53 +0000
+Message-ID: <231210.merged.1683788993@nixpkgs.nixlore.dev>
+In-Reply-To: <231210@nixpkgs.nixlore.dev>
+References: <231210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231061#issuecomment-1543450298
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231210
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231061` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- collectd
-- domoticz
-- mosquitto
+Merged into master as 4bee5f920e610bdfc3251f8bc22241824239f3d1.
