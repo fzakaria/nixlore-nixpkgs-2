@@ -1,38 +1,17 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] organicmaps: 2023.04.02-7 -> 2023.05.08-7
-Date: Thu, 11 May 2023 09:28:52 +0000
-Message-ID: <231259.patch.f9c2637ca54d@nixpkgs.nixlore.dev>
-In-Reply-To: <231259@nixpkgs.nixlore.dev>
-References: <231259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.invocations: 3.0.2 -> 3.1.0
+Date: Thu, 11 May 2023 09:36:16 +0000
+Message-ID: <231249.r1422174249@nixpkgs.nixlore.dev>
+In-Reply-To: <231249@nixpkgs.nixlore.dev>
+References: <231249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231259/commits/f9c2637ca54d4c8c3911fdb01010dc6705662cb3
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231249#pullrequestreview-1422174249
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/organicmaps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
-index 294d77404a3f..4395cf7721de 100644
---- a/pkgs/applications/misc/organicmaps/default.nix
-+++ b/pkgs/applications/misc/organicmaps/default.nix
-@@ -21,13 +21,13 @@
- 
- mkDerivation rec {
-   pname = "organicmaps";
--  version = "2023.04.02-7";
-+  version = "2023.05.08-7";
- 
-   src = fetchFromGitHub {
-     owner = "organicmaps";
-     repo = "organicmaps";
-     rev = "${version}-android";
--    sha256 = "sha256-xXBzHo7IOo2f1raGnpFcsvs++crHMI5SACIc345cX7g=";
-+    sha256 = "sha256-V7qTi5NiZf+1voZSHfuAyfMeTeiYfs/CoOQ2zweKmaU=";
-     fetchSubmodules = true;
-   };
- 
+Reviewed-by: samuela <samuela@users.noreply.github.com>
