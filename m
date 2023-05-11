@@ -1,26 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "MichaelPachec0" <MichaelPachec0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pipInstallHook: avoid producing wrong direct_url.json file
-Date: Thu, 11 May 2023 17:33:35 +0000
-Message-ID: <229472.c1544410416@nixpkgs.nixlore.dev>
-In-Reply-To: <229472@nixpkgs.nixlore.dev>
-References: <229472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shikane: init at 0.2.0
+Date: Thu, 11 May 2023 22:06:59 +0000
+Message-ID: <229224.r1423512557@nixpkgs.nixlore.dev>
+In-Reply-To: <229224@nixpkgs.nixlore.dev>
+References: <229224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229472#issuecomment-1544410416
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229224#pullrequestreview-1423512557
+X-GitHub-Login: MichaelPachec0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect claims that bff6c67911ed74cf560bd2b00fb1da32bd2fed63 `python.pipInstallHook: avoid producing wrong direct_url.json file` broke `python310Packages.lz4` in `staging` as:
+Approved.
 
-```
-$ nix build --no-link -f. -L python310Packages.lz4
-...
-python3.10-python-lz4> installing
-python3.10-python-lz4> Executing pipInstallPhase
-python3.10-python-lz4> Looking in links: dist
-python3.10-python-lz4> ERROR: Could not find a version that satisfies the requirement python-lz4 (from versions: none)
-python3.10-python-lz4> ERROR: No matching distribution found for python-lz4
-python3.10-python-lz4>
-```
+Tested, and works perfectly.
+
+Reviewed-by: MichaelPachec0 <MichaelPachec0@users.noreply.github.com>
