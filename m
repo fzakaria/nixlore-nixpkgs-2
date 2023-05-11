@@ -1,37 +1,38 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.51.110 -> 1.51.114
-Date: Thu, 11 May 2023 20:54:39 +0000
-Message-ID: <231354.patch.980df39f015f@nixpkgs.nixlore.dev>
-In-Reply-To: <231354@nixpkgs.nixlore.dev>
-References: <231354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: use passAsFile to avoid "Argument list too long" error
+Date: Thu, 11 May 2023 20:56:28 +0000
+Message-ID: <231353.c1544667472@nixpkgs.nixlore.dev>
+In-Reply-To: <231353@nixpkgs.nixlore.dev>
+References: <231353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231354/commits/980df39f015fef6923ab6a8a1ec8d19471144689
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231353#issuecomment-1544667472
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-51-114/486313/1
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The test:
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index d9999de2ad11..3fc8d0eba422 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -90,11 +90,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.51.110";
-+  version = "1.51.114";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-O0nzJvnZU1xIzEtGdp/syQJqS4xMTrWBcNj01dLKc0U=";
-+    sha256 = "sha256-lykwmfGqH5VuWazEQuvTpD4ett4m+LCFmmxzjkULfmk=";
-   };
- 
-   dontConfigure = true;
+```nix
+let
+  pkgs = import ./. {};
+
+  mkDrv = x:
+    builtins.derivation {
+      name = "a";
+      builder = "/bin/sh";
+      system = "x86_64-linux";
+      args = ["-c" "echo ${builtins.toString x} >$out"];
+    };
+
+  os = pkgs.nixos ({ lib, pkgs, config, ... }: {
+    fileSystems."/" = {
+      device = "/dev/sda";
+    };
+    boot.loader.grub.devices = [ "/dev/sda" ];
+    system.extraDependencies = lib.genList mkDrv 2800;  # good 2800, fails 2900 (~128 KiB)
+  });
+in
+  os.toplevel
+```
