@@ -1,37 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pygmars: fix version specifier
-Date: Thu, 11 May 2023 14:57:34 +0000
-Message-ID: <231308.patch.1053c1e03363@nixpkgs.nixlore.dev>
-In-Reply-To: <231308@nixpkgs.nixlore.dev>
-References: <231308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dart: 2.19.6 -> 3.0.0
+Date: Thu, 11 May 2023 15:02:54 +0000
+Message-ID: <231083.c1544157133@nixpkgs.nixlore.dev>
+In-Reply-To: <231083@nixpkgs.nixlore.dev>
+References: <231083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231308/commits/1053c1e03363ba6b741e535f0b8abe8cce5709ed
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231083#issuecomment-1544157133
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygmars/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pygmars/default.nix b/pkgs/development/python-modules/pygmars/default.nix
-index 63b4eadd51c8..e186cd99d98d 100644
---- a/pkgs/development/python-modules/pygmars/default.nix
-+++ b/pkgs/development/python-modules/pygmars/default.nix
-@@ -20,6 +20,14 @@ buildPythonPackage rec {
-     hash = "sha256-PiH1lV1Vt9VTSOB+jep8FHIdk8qnauxj4nP3CIi/m7o=";
-   };
- 
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  postPatch = ''
-+    # https://github.com/nexB/pygmars/pull/9
-+    substituteInPlace setup.cfg \
-+      --replace ">=3.6.*" ">=3.6"
-+  '';
-+
-   dontConfigure = true;
- 
-   nativeBuildInputs = [
+Note: All rebuilds now succeed other than `yubioath-flutter`, which has been broken since https://github.com/NixOS/nixpkgs/commit/293ca686108c85dc0b2e78f661e32593db595088. (https://github.com/NixOS/nixpkgs/pull/230674)
