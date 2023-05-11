@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] JXplorer: init at 3.3.1.2
-Date: Thu, 11 May 2023 19:41:11 +0000
-Message-ID: <210461.c1544575596@nixpkgs.nixlore.dev>
-In-Reply-To: <210461@nixpkgs.nixlore.dev>
-References: <210461@nixpkgs.nixlore.dev>
+Date: Thu, 11 May 2023 21:56:15 +0000
+Message-ID: <210461.rc1191727812@nixpkgs.nixlore.dev>
+In-Reply-To: <210461.patch.20060ea76978@nixpkgs.nixlore.dev>
+References: <210461@nixpkgs.nixlore.dev> <210461.patch.20060ea76978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210461#issuecomment-1544575596
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210461#discussion_r1191727812
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/jxplorer/default.nix b/pkgs/applications/networking/jxplorer/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    cp -r "${jxplorerItem}/." "$out"
+> +    install -Dm644 images/JX128.png "$out/share/pixmaps/${pname}.png"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A Java Ldap Browser";
+> +    homepage    = "https://sourceforge.net/projects/jxplorer/";
+> +    license     = "CA Open Source Licence Version 1.0";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2200
+Should we add this to lib.licenses?
