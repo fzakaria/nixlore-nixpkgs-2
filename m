@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-mitm: move to top level
-Date: Thu, 11 May 2023 06:42:08 +0000
-Message-ID: <230834.rc1190702569@nixpkgs.nixlore.dev>
-In-Reply-To: <230834@nixpkgs.nixlore.dev>
-References: <230834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireworld: init at unstable-2023-05-09
+Date: Thu, 11 May 2023 07:19:11 +0000
+Message-ID: <230963.c1543464808@nixpkgs.nixlore.dev>
+In-Reply-To: <230963@nixpkgs.nixlore.dev>
+References: <230963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230834#discussion_r1190702569
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230963#issuecomment-1543464808
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ssh-audit/default.nix b/pkgs/tools/security/ssh-audit/default.nix
-> @@ -1,23 +1,53 @@
-> [...]
-> +          inherit version;
-> +          hash = "02kbzd6sjfkqan3miwj1wqyddfxc2b6hi7p5s4dvqjb3gif2bdfj";
-> +        };
-> +      });
-> +    };
-> +  };
-> +in
-> +with py.pkgs;
+Result of `nixpkgs-review pr 230963` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not a fan of bringing the whole package set into the scope for the whole derivation.
+  1 package built:
+
+- wireworld
