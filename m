@@ -1,42 +1,80 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Yaya" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.gitlab: Use module system based runner
-Date: Thu, 11 May 2023 07:47:31 +0000
-Message-ID: <231246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.gitlab: Use module system based runner
+Date: Thu, 11 May 2023 07:47:32 +0000
+Message-ID: <231246.patch.439625d5d543@nixpkgs.nixlore.dev>
+In-Reply-To: <231246@nixpkgs.nixlore.dev>
+References: <231246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231246/commits/439625d5d543e085619f5b24d9da16f6737ebcfc
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Updates the gitlab test to use the module system based runner and eliminates the
-> Module argument `nodes.gitlab.config` is deprecated. Use `nodes.gitlab` instead.
-
-warning.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231246
-base-commit: 8d4cd76e41df99def2b4b6073d1868e33311b9fc
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/gitlab.nix    | 14 +++++++-------
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5459dd161b81..95f8fd1c4e04 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -267,7 +267,7 @@ in {
+   gitdaemon = handleTest ./gitdaemon.nix {};
+   gitea = handleTest ./gitea.nix { giteaPackage = pkgs.gitea; };
+   github-runner = handleTest ./github-runner.nix {};
+-  gitlab = handleTest ./gitlab.nix {};
++  gitlab = runTest ./gitlab.nix;
+   gitolite = handleTest ./gitolite.nix {};
+   gitolite-fcgiwrap = handleTest ./gitolite-fcgiwrap.nix {};
+   glusterfs = handleTest ./glusterfs.nix {};
+diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
+index c2a11bada0a3..ff10d3de812a 100644
+--- a/nixos/tests/gitlab.nix
++++ b/nixos/tests/gitlab.nix
+@@ -6,7 +6,7 @@
+ # - Creating Merge Requests and merging them
+ # - Opening and closing issues.
+ # - Downloading repository archives as tar.gz and tar.bz2
+-import ./make-test-python.nix ({ pkgs, lib, ... }:
++{ pkgs, lib, ... }:
+ 
+ with lib;
+ 
+@@ -174,7 +174,7 @@ in {
+         gitlab.wait_for_unit("gitlab.service")
+         gitlab.wait_for_unit("gitlab-pages.service")
+         gitlab.wait_for_unit("gitlab-sidekiq.service")
+-        gitlab.wait_for_file("${nodes.gitlab.config.services.gitlab.statePath}/tmp/sockets/gitlab.socket")
++        gitlab.wait_for_file("${nodes.gitlab.services.gitlab.statePath}/tmp/sockets/gitlab.socket")
+         gitlab.wait_until_succeeds("curl -sSf http://gitlab/users/sign_in")
+       '';
+ 
+@@ -419,15 +419,15 @@ in {
+     + ''
+       gitlab.systemctl("start gitlab-backup.service")
+       gitlab.wait_for_unit("gitlab-backup.service")
+-      gitlab.wait_for_file("${nodes.gitlab.config.services.gitlab.statePath}/backup/dump_gitlab_backup.tar")
++      gitlab.wait_for_file("${nodes.gitlab.services.gitlab.statePath}/backup/dump_gitlab_backup.tar")
+       gitlab.systemctl("stop postgresql.service gitlab.target")
+       gitlab.succeed(
+-          "find ${nodes.gitlab.config.services.gitlab.statePath} -mindepth 1 -maxdepth 1 -not -name backup -execdir rm -r {} +"
++          "find ${nodes.gitlab.services.gitlab.statePath} -mindepth 1 -maxdepth 1 -not -name backup -execdir rm -r {} +"
+       )
+       gitlab.succeed("systemd-tmpfiles --create")
+-      gitlab.succeed("rm -rf ${nodes.gitlab.config.services.postgresql.dataDir}")
++      gitlab.succeed("rm -rf ${nodes.gitlab.services.postgresql.dataDir}")
+       gitlab.systemctl("start gitlab-config.service gitaly.service gitlab-postgresql.service")
+-      gitlab.wait_for_file("${nodes.gitlab.config.services.gitlab.statePath}/tmp/sockets/gitaly.socket")
++      gitlab.wait_for_file("${nodes.gitlab.services.gitlab.statePath}/tmp/sockets/gitaly.socket")
+       gitlab.succeed(
+           "sudo -u gitlab -H gitlab-rake gitlab:backup:restore RAILS_ENV=production BACKUP=dump force=yes"
+       )
+@@ -435,4 +435,4 @@ in {
+     ''
+     + waitForServices
+     + test false;
+-})
++}
