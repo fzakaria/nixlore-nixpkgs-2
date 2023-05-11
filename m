@@ -1,40 +1,32 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "Gabriel Fontes" <hi@m7.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/headscale: update test
-Date: Thu, 11 May 2023 22:32:30 +0000
-Message-ID: <231371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/headscale: update test
+Date: Thu, 11 May 2023 22:32:31 +0000
+Message-ID: <231371.patch.e74d936730fe@nixpkgs.nixlore.dev>
+In-Reply-To: <231371@nixpkgs.nixlore.dev>
+References: <231371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231371/commits/e74d936730fe6b037219976dd81923cd0760f68a
 X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Version 0.19.0](https://github.com/juanfont/headscale/blob/main/CHANGELOG.md#0190-2023-01-29) renamed 'namespace' to 'user'.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Version 0.19.0 renamed 'namespace' to 'user'
+https://github.com/juanfont/headscale/blob/main/CHANGELOG.md#0190-2023-01-29
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231371
-base-commit: 9b877f245d19e5bc8c380c91b20f9e2978c74d4a
+ nixos/tests/headscale.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/headscale.nix b/nixos/tests/headscale.nix
+index 48658b5dade4..d3e861c73008 100644
+--- a/nixos/tests/headscale.nix
++++ b/nixos/tests/headscale.nix
+@@ -12,6 +12,6 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+     machine.wait_for_open_port(8080)
+     # Test basic funcionality
+     machine.succeed("headscale namespaces create test")
+-    machine.succeed("headscale preauthkeys -n test create")
++    machine.succeed("headscale preauthkeys -u test create")
+   '';
+ })
