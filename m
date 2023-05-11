@@ -1,49 +1,112 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] privacyidea: fix build
-Date: Thu, 11 May 2023 07:14:03 +0000
-Message-ID: <231239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] privacyidea: fix build
+Date: Thu, 11 May 2023 07:14:04 +0000
+Message-ID: <231239.patch.5ba394a5f0e9@nixpkgs.nixlore.dev>
+In-Reply-To: <231239@nixpkgs.nixlore.dev>
+References: <231239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231239/commits/5ba394a5f0e9291765732c66dce6b5234f5ca429
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 For this round of ZHF: #230712
 Failing Hydra build: https://hydra.nixos.org/build/218871719
 
 The following things needed to change:
 
-* Drop `doc` stuff from `pyopenssl` to avoid transitive errors related to sphinx (and the dependency hackery in here).
-* Disable a bunch of flask-babel tests failing because of `\u202f` vs space.
-* Fix tests by using hashes supported by `libxcrypt` for tests using the passwd resolver[1].
+* Drop `doc` stuff from `pyopenssl` to avoid transitive errors related
+  to sphinx (and the dependency hackery in here).
+* Disable a bunch of flask-babel tests failing because of `\u202f` vs
+  space.
+* Fix tests by using hashes supported by `libxcrypt` for tests using the
+  passwd resolver[1].
 
 [1] https://github.com/privacyidea/privacyidea/pull/3611
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231239
-base-commit: e92e5835ca3016a1fc9a8e571d4e01d3e514acbf
+ .../applications/misc/privacyidea/default.nix | 30 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/privacyidea/default.nix b/pkgs/applications/misc/privacyidea/default.nix
+index f5e13987aff4..858eb6d2c21e 100644
+--- a/pkgs/applications/misc/privacyidea/default.nix
++++ b/pkgs/applications/misc/privacyidea/default.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ let
+-  dropDevOutput = { outputs, ... }: {
++  dropDocOutput = { outputs, ... }: {
+     outputs = lib.filter (x: x != "doc") outputs;
+   };
+ 
+@@ -119,7 +119,7 @@ let
+       flask-babel = (super.flask-babel.override {
+         sphinxHook = null;
+         furo = null;
+-      }).overridePythonAttrs (old: (dropDevOutput old) // rec {
++      }).overridePythonAttrs (old: (dropDocOutput old) // rec {
+         pname = "Flask-Babel";
+         version = "2.0.0";
+         format = "setuptools";
+@@ -128,21 +128,29 @@ let
+           inherit version;
+           hash = "sha256:f9faf45cdb2e1a32ea2ec14403587d4295108f35017a7821a2b1acb8cfd9257d";
+         };
++        disabledTests = [
++          # AssertionError: assert 'Apr 12, 2010...46:00\u202fPM' == 'Apr 12, 2010, 1:46:00 PM'
++          # Note the `\u202f` (narrow, no-break space) vs space.
++          "test_basics"
++          "test_init_app"
++          "test_custom_locale_selector"
++          "test_refreshing"
++        ];
+       });
+       psycopg2 = (super.psycopg2.override {
+         sphinxHook = null;
+         sphinx-better-theme = null;
+-      }).overridePythonAttrs dropDevOutput;
++      }).overridePythonAttrs dropDocOutput;
+       hypothesis = super.hypothesis.override {
+         enableDocumentation = false;
+       };
+       pyjwt = (super.pyjwt.override {
+         sphinxHook = null;
+         sphinx-rtd-theme = null;
+-      }).overridePythonAttrs (old: (dropDevOutput old) // { format = "setuptools"; });
++      }).overridePythonAttrs (old: (dropDocOutput old) // { format = "setuptools"; });
+       beautifulsoup4 = (super.beautifulsoup4.override {
+         sphinxHook = null;
+-      }).overridePythonAttrs dropDevOutput;
++      }).overridePythonAttrs dropDocOutput;
+       pydash = (super.pydash.override {
+         sphinx-rtd-theme = null;
+       }).overridePythonAttrs (old: rec {
+@@ -155,6 +163,10 @@ let
+         format = "setuptools";
+         doCheck = false;
+       });
++      pyopenssl = (super.pyopenssl.override {
++        sphinxHook = null;
++        sphinx-rtd-theme = null;
++      }).overridePythonAttrs dropDocOutput;
+     };
+   };
+ in
+@@ -170,6 +182,14 @@ python3'.pkgs.buildPythonPackage rec {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    # https://github.com/privacyidea/privacyidea/pull/3611
++    (fetchpatch {
++      url = "https://github.com/privacyidea/privacyidea/commit/7db6509721726a34e8528437ddbd4210019b11ef.patch";
++      sha256 = "sha256-ZvtauCs1vWyxzGbA0B2+gG8q5JyUO8DF8nm/3/vcYmE=";
++    })
++  ];
++
+   propagatedBuildInputs = with python3'.pkgs; [
+     cryptography pyrad pymysql python-dateutil flask-versioned flask_script
+     defusedxml croniter flask_migrate pyjwt configobj sqlsoup pillow
