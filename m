@@ -1,34 +1,51 @@
 From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kubernetes-helm-wrapped: expose passthru.pluginsDir
-Date: Thu, 11 May 2023 16:05:26 +0000
-Message-ID: <231312.patch.6259acd20aea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] helmfile: set HELM_PLUGINS if pluginsDir is given
+Date: Thu, 11 May 2023 16:05:27 +0000
+Message-ID: <231312.patch.ec669e654776@nixpkgs.nixlore.dev>
 In-Reply-To: <231312@nixpkgs.nixlore.dev>
 References: <231312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231312/commits/6259acd20aea184fd5dc63091bb81af8a51c0a1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231312/commits/ec669e65477687a5490f450ba6d418506464284b
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/helm/wrapper.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../networking/cluster/helmfile/default.nix     | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/helm/wrapper.nix b/pkgs/applications/networking/cluster/helm/wrapper.nix
-index b9322290920e..3b13668abf68 100644
---- a/pkgs/applications/networking/cluster/helm/wrapper.nix
-+++ b/pkgs/applications/networking/cluster/helm/wrapper.nix
-@@ -31,7 +31,10 @@ in
-     preferLocalBuild = true;
+diff --git a/pkgs/applications/networking/cluster/helmfile/default.nix b/pkgs/applications/networking/cluster/helmfile/default.nix
+index 38bb84d77620..ad50617e9e65 100644
+--- a/pkgs/applications/networking/cluster/helmfile/default.nix
++++ b/pkgs/applications/networking/cluster/helmfile/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++, makeWrapper
++, pluginsDir ? null
++}:
  
-     nativeBuildInputs = [ makeWrapper ];
--    passthru = { unwrapped = helm; };
-+    passthru = {
-+      inherit pluginsDir;
-+      unwrapped = helm;
-+    };
+ buildGoModule rec {
+   pname = "helmfile";
+@@ -19,9 +25,14 @@ buildGoModule rec {
  
-     meta = helm.meta // {
-       # To prevent builds on hydra
+   ldflags = [ "-s" "-w" "-X go.szostok.io/version.version=v${version}" ];
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs =
++    [ installShellFiles ] ++
++    lib.optional (pluginsDir != null) makeWrapper;
+ 
+-  postInstall = ''
++  postInstall = lib.optionalString (pluginsDir != null) ''
++    wrapProgram $out/bin/helmfile \
++      --set HELM_PLUGINS "${pluginsDir}"
++  '' + ''
+     installShellCompletion --cmd helmfile \
+       --bash <($out/bin/helmfile completion bash) \
+       --fish <($out/bin/helmfile completion fish) \
