@@ -1,37 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.azure-mgmt-containerinstance: 10.0.0 -> 10.1.0
-Date: Thu, 11 May 2023 04:21:03 +0000
-Message-ID: <231219.patch.ddd7bd7efbde@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.azure-mgmt-containerinstance: disable on unsupported Python releases
+Date: Thu, 11 May 2023 04:21:04 +0000
+Message-ID: <231219.patch.a8e340b21c2a@nixpkgs.nixlore.dev>
 In-Reply-To: <231219@nixpkgs.nixlore.dev>
 References: <231219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231219/commits/ddd7bd7efbdec3ec8a9dbdd063b10164775ea393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231219/commits/a8e340b21c2ac43ac4b07e9b1f31ec93c30f5b41
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-containerinstance/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../azure-mgmt-containerinstance/default.nix          | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-containerinstance/default.nix b/pkgs/development/python-modules/azure-mgmt-containerinstance/default.nix
-index 13834d56d040..0d476e1b3dca 100644
+index 0d476e1b3dca..06a9c072f279 100644
 --- a/pkgs/development/python-modules/azure-mgmt-containerinstance/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-containerinstance/default.nix
-@@ -11,12 +11,12 @@
+@@ -6,12 +6,15 @@
+ , azure-common
+ , azure-mgmt-core
+ , azure-mgmt-nspkg
+-, isPy3k
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "azure-mgmt-containerinstance";
--  version = "10.0.0";
-+  version = "10.1.0";
+   version = "10.1.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
-     extension = "zip";
--    hash = "sha256-TDGrC7YO05Ywa8uEINqqw4Wxag65aklIUwS+2aVMHwA=";
-+    hash = "sha256-eNQ3rbKFdPRIyDjtXwH5ztN4GWCYBh3rWdn3AxcEwX4=";
-   };
+@@ -24,14 +27,14 @@ buildPythonPackage rec {
+     msrestazure
+     azure-common
+     azure-mgmt-core
+-  ] ++ lib.optionals (!isPy3k) [
+-    azure-mgmt-nspkg
+   ];
  
-   propagatedBuildInputs = [
+   # has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "azure.mgmt.containerinstance" ];
++  pythonImportsCheck = [
++    "azure.mgmt.containerinstance"
++  ];
+ 
+   meta = with lib; {
+     description = "This is the Microsoft Azure Container Instance Client Library";
