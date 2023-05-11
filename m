@@ -1,43 +1,45 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cbqn: updates and a bugfix
-Date: Thu, 11 May 2023 16:23:57 +0000
-Message-ID: <231146.rc1191426145@nixpkgs.nixlore.dev>
-In-Reply-To: <231146.rc1190384823@nixpkgs.nixlore.dev>
-References: <231146@nixpkgs.nixlore.dev> <231146.rc1190384823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netassert: 2.0.1 -> 2.0.2
+Date: Thu, 11 May 2023 16:24:00 +0000
+Message-ID: <231314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231146#discussion_r1191426145
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231314
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
-> @@ -50,8 +50,8 @@ stdenv.mkDerivation rec {
->  
->    makeFlags = [
->      "CC=${stdenv.cc.targetPrefix}cc"
-> -  ]
-> -  ++ lib.optional enableReplxx "REPLXX=1";
-> +    "REPLXX=${if enableReplxx then "1" else "0"}"
 
-> What effect does adding `env.` prefix do?
->
+###### Description of changes
 
-It aggregates in  (Python-esque) dictionary called `env` all the "environment variables" used by the expression.
+Version bump
 
-It is a bit mysterious because Nix will expose all those vars to the phases even without explicit `env.` prefixing.
+Diff: https://github.com/controlplaneio/netassert/compare/v2.0.1...v2.0.2
 
-However, it is helpful to delineate this boundary between Nix language and the inferior (bourne-like?) shell.
+Changelog: https://github.com/controlplaneio/netassert/blob/v2.0.2/CHANGELOG.md
 
-E.g. some variables like `dontConfigure` are related to Nixpkgs only, whereas others like `env.NIX_CFLAGS_COMPILE` are read by the C compiler wrapper.
+###### Things done
 
-> Now that you pointed it out, I noted the makefile also allows this as a makefile variable. 
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This was the idea all along. I didn't understand why you tried to decouple it from the build phase in the inferior Bash level and exposed it to Nix level.
-
-However, given that you said it helped fix a bug, I took it as granted.
-
-> I think it would be more clean to have it in `buildFlags` without the `env.` prefix, do you agree?
-
-Yes!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231314
+base-commit: e4298360d4b798c4415b9ec051e91dbfb46cd7ba
