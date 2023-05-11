@@ -1,63 +1,81 @@
 From: "Jakub Skokan" <jakub.skokan@havefun.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.xstatic-asciinema-player: init at 2.6.1.1
-Date: Thu, 11 May 2023 15:21:54 +0000
-Message-ID: <231311.patch.13d5bbfd03eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] bepasty: 0.5.0 -> 1.1.0
+Date: Thu, 11 May 2023 15:21:55 +0000
+Message-ID: <231311.patch.becd4e0f3b42@nixpkgs.nixlore.dev>
 In-Reply-To: <231311@nixpkgs.nixlore.dev>
 References: <231311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231311/commits/13d5bbfd03eb67fa0176d9a17e118d44d07472dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231311/commits/becd4e0f3b4258b60593f6a6c2d72e8ba1887c19
 X-GitHub-Login: aither64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Closes #116326
+Closes #116429
 ---
- .../xstatic-asciinema-player/default.nix      | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/xstatic-asciinema-player/default.nix
+ pkgs/tools/misc/bepasty/default.nix | 25 ++++++-------------------
+ 1 file changed, 6 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xstatic-asciinema-player/default.nix b/pkgs/development/python-modules/xstatic-asciinema-player/default.nix
-new file mode 100644
-index 000000000000..d970f0888aa8
---- /dev/null
-+++ b/pkgs/development/python-modules/xstatic-asciinema-player/default.nix
-@@ -0,0 +1,24 @@
-+{ buildPythonPackage
-+, lib
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "XStatic-asciinema-player";
-+  version = "2.6.1.1";
-+
-+  src = fetchPypi {
-+    inherit version pname;
-+    sha256 = "sha256-yA6WC067St82Dm6StaCKdWrRBhmNemswetIO8iodfcw=";
-+  };
-+
-+  # no tests implemented
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/python-xstatic/asciinema-player";
-+    description = "Asciinema-player packaged for python";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ aither64 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a7c3e1e4b166..9c8712462747 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13040,6 +13040,8 @@ self: super: with self; {
+diff --git a/pkgs/tools/misc/bepasty/default.nix b/pkgs/tools/misc/bepasty/default.nix
+index cd2cac7684e8..ce080c155290 100644
+--- a/pkgs/tools/misc/bepasty/default.nix
++++ b/pkgs/tools/misc/bepasty/default.nix
+@@ -1,35 +1,22 @@
+ { python3
+ , lib
+ }:
+-
+-let
+-  python = python3.override {
+-    self = python;
+-    packageOverrides = self: super : {
+-      xstatic-bootstrap = super.xstatic-bootstrap.overridePythonAttrs(oldAttrs: rec {
+-        version = "3.3.7.1";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "0cgihyjb9rg6r2ddpzbjm31y0901vyc8m9h3v0zrhxydx1w9x50c";
+-        };
+-      });
+-    };
+-  };
+-
+ #We need to use buildPythonPackage here to get the PYTHONPATH build correctly.
+ #This is needed for services.bepasty
+ #https://github.com/NixOS/nixpkgs/pull/38300
+-in with python.pkgs; buildPythonPackage rec {
++with python3.pkgs; buildPythonPackage rec {
+   pname = "bepasty";
+-  version = "0.5.0";
++  version = "1.1.0";
  
-   xsdata = callPackage ../development/python-modules/xsdata { };
+   propagatedBuildInputs = [
+     flask
+     pygments
+     setuptools
+     xstatic
++    xstatic-asciinema-player
+     xstatic-bootbox
+     xstatic-bootstrap
++    xstatic-font-awesome
+     xstatic-jquery
+     xstatic-jquery-file-upload
+     xstatic-jquery-ui
+@@ -40,7 +27,7 @@ in with python.pkgs; buildPythonPackage rec {
  
-+  xstatic-asciinema-player = callPackage ../development/python-modules/xstatic-asciinema-player { };
-+
-   xstatic-bootbox = callPackage ../development/python-modules/xstatic-bootbox { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1y3smw9620w2ia4zfsl2svb9j7mkfgc8z1bzjffyk1w5vryhwikh";
++    sha256 = "sha256-f5tRq48tCqjzOGq7Z2T2U1zwQN121N9ap+xPxHWZyvU=";
+   };
  
-   xstatic-bootstrap = callPackage ../development/python-modules/xstatic-bootstrap { };
+   nativeCheckInputs = [
+@@ -55,6 +42,6 @@ in with python.pkgs; buildPythonPackage rec {
+     homepage = "https://github.com/bepasty/bepasty-server";
+     description = "Binary pastebin server";
+     license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.makefu ];
++    maintainers = with lib.maintainers; [ aither64 makefu ];
+   };
+ }
