@@ -1,15 +1,17 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/pam: Allow password changing via sssd
-Date: Thu, 11 May 2023 03:23:38 +0000
-Message-ID: <230857.c1543275709@nixpkgs.nixlore.dev>
-In-Reply-To: <230857@nixpkgs.nixlore.dev>
-References: <230857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sourmash: init at 4.8.3
+Date: Thu, 11 May 2023 03:50:01 +0000
+Message-ID: <230596.c1543291747@nixpkgs.nixlore.dev>
+In-Reply-To: <230596@nixpkgs.nixlore.dev>
+References: <230596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230857#issuecomment-1543275709
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230596#issuecomment-1543291747
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2192
