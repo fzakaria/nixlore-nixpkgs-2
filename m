@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ignite: 0.4.11 -> 0.4.12
-Date: Thu, 11 May 2023 11:43:52 +0000
-Message-ID: <231271.patch.ce61ac4ae425@nixpkgs.nixlore.dev>
-In-Reply-To: <231271@nixpkgs.nixlore.dev>
-References: <231271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lldap: frontend: replace vendor download with wasm build from source
+Date: Thu, 11 May 2023 11:48:45 +0000
+Message-ID: <231272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231271/commits/ce61ac4ae42549cf031f104d1e9c7725e9b12b18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231272
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ignite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/ignite/default.nix b/pkgs/development/python-modules/ignite/default.nix
-index a47a97de6a20..054309a5258f 100644
---- a/pkgs/development/python-modules/ignite/default.nix
-+++ b/pkgs/development/python-modules/ignite/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "ignite";
--  version = "0.4.11";
-+  version = "0.4.12";
- 
-   src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-iuaBuKoKlt7F7Z7fbVOZAUAoFnU3AOxYC/ANgqoQksU=";
-+    hash = "sha256-cLlPUPzYyOpqk4qHsn22s3Xr/VkGjnHL4JVw2qy2iTc=";
-   };
- 
-   nativeCheckInputs = [ pytestCheckHook matplotlib mock pytest-xdist torchvision ];
+Use a custom wasm rustc toolchain, in order to build the frontend, even before https://github.com/NixOS/nixpkgs/issues/89426 is resolved.
+
+~WIP for testing and~ one potential issue with fonts:
+
+Binary vendor package has
+```
+    ├── fonts
+    │   ├── bootstrap-icons.woff2
+    │   ├── fonts.txt
+    │   ├── JTUSjIg69CK48gW7PXoo9Wdhyzbi.woff2
+    │   └── JTUSjIg69CK48gW7PXoo9Wlhyw.woff2
+
+```
+
+where as this build has
+```
+    ├── fonts
+    │   └── fonts.txt
+```
+
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231272
+base-commit: e7f5045b216b0ab505c71ce2fa2099b40ae0efea
