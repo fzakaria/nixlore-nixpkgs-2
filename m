@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.xhtml2pdf: 0.2.9 -> 0.2.11
-Date: Thu, 11 May 2023 06:39:40 +0000
-Message-ID: <231233.patch.9c05958d2c9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.xhtml2pdf: add changelog to meta
+Date: Thu, 11 May 2023 06:39:41 +0000
+Message-ID: <231233.patch.dfa2d97218c0@nixpkgs.nixlore.dev>
 In-Reply-To: <231233@nixpkgs.nixlore.dev>
 References: <231233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231233/commits/9c05958d2c9a50fca34d15b56c9a87122919e777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231233/commits/dfa2d97218c02e4f0a256b732441535bf2f46d5b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xhtml2pdf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/xhtml2pdf/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/xhtml2pdf/default.nix b/pkgs/development/python-modules/xhtml2pdf/default.nix
-index c7f768ab2a8a..5e1661cd989e 100644
+index 5e1661cd989e..931d08e12c1c 100644
 --- a/pkgs/development/python-modules/xhtml2pdf/default.nix
 +++ b/pkgs/development/python-modules/xhtml2pdf/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "xhtml2pdf";
--  version = "0.2.9";
-+  version = "0.2.11";
-   format = "setuptools";
+@@ -20,11 +20,9 @@ buildPythonPackage rec {
  
    disabled = pythonOlder "3.7";
-@@ -25,8 +25,8 @@ buildPythonPackage rec {
+ 
+-  # Tests are only available on GitHub
+   src = fetchFromGitHub {
      owner = pname;
      repo = pname;
-     # Currently it is not possible to fetch from version as there is a branch with the same name
--    rev = "refs/tags/${version}";
--    hash = "sha256-MrzAsa0AZX3+0LN/Can3QBoPBRxb0a/F2jLBd8rD5H4=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-L/HCw+O8bidtE5nDdO+cLS54m64dlJL+9Gjcye5gM+w=";
+-    # Currently it is not possible to fetch from version as there is a branch with the same name
+     rev = "refs/tags/v${version}";
+     hash = "sha256-L/HCw+O8bidtE5nDdO+cLS54m64dlJL+9Gjcye5gM+w=";
    };
- 
-   propagatedBuildInputs = [
+@@ -51,6 +49,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "A PDF generator using HTML and CSS";
+     homepage = "https://github.com/xhtml2pdf/xhtml2pdf";
++    changelog = "https://github.com/xhtml2pdf/xhtml2pdf/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ ];
+   };
