@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] terraform-providers: update 2023-05-11
-Date: Thu, 11 May 2023 07:09:53 +0000
-Message-ID: <231210.merged.1683788993@nixpkgs.nixlore.dev>
-In-Reply-To: <231210@nixpkgs.nixlore.dev>
-References: <231210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.azure-mgmt-containerinstance: 10.0.0 -> 10.1.0
+Date: Thu, 11 May 2023 07:12:17 +0000
+Message-ID: <231219.merged.1683789137@nixpkgs.nixlore.dev>
+In-Reply-To: <231219@nixpkgs.nixlore.dev>
+References: <231219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231210
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231219
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bee5f920e610bdfc3251f8bc22241824239f3d1.
+Merged into master as c631a0b508ba84fd81040bf09bc70cea1b0f1b8a.
