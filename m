@@ -1,22 +1,27 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvino: fix build on aarch64-linux
-Date: Thu, 11 May 2023 08:22:57 +0000
-Message-ID: <231243.c1543556319@nixpkgs.nixlore.dev>
-In-Reply-To: <231243@nixpkgs.nixlore.dev>
-References: <231243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciscoPacketTracer8: 8.2.0 -> 8.2.1, refactor
+Date: Thu, 11 May 2023 08:26:45 +0000
+Message-ID: <231195.rc1190812774@nixpkgs.nixlore.dev>
+In-Reply-To: <231195.rc1190579035@nixpkgs.nixlore.dev>
+References: <231195@nixpkgs.nixlore.dev> <231195.rc1190579035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231243#issuecomment-1543556319
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231195#discussion_r1190812774
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231243` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/cisco-packet-tracer/8.nix b/pkgs/applications/networking/cisco-packet-tracer/8.nix
+> @@ -21,106 +22,96 @@
+> [...]
+> -        --prefix LD_LIBRARY_PATH : "$out/opt/pt/bin"
+> -
+> -      # Keep source archive cached, to avoid re-downloading
+> -      ln -s $src $out/usr/share/
+> -    '';
+> +  hashes = {
+> +    "8.2.0" = "1b19885d59f6130ee55414fb02e211a1773460689db38bfd1ac7f0d45117ed16";
+> +    "8.2.1" = "1fh79r4fnh9gjxjh39gcp4j7npgs5hh3qhrhx74x8x546an3i0s2";
 
-  4 packages built:
-
-- openvino
-- openvino.python
-- python310Packages.openvino
-- python311Packages.openvino
+It is preferable to do an `overrideAttrs` on src and version if someone really wants the old ones.
