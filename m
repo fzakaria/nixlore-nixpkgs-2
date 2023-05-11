@@ -1,19 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lib: hash triggers after converting them to string in systemd-lib
-Date: Thu, 11 May 2023 10:19:38 +0000
-Message-ID: <230316.r1422256004@nixpkgs.nixlore.dev>
-In-Reply-To: <230316@nixpkgs.nixlore.dev>
-References: <230316@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.eio:_init_at_0.10;_mtime:_1.4.0_?= =?utf-8?q?=E2=86=92_2.0.0;_iomux_init_at_0.3;_domain-local-await:_init_at?= =?utf-8?q?_0.2.0?=
+Date: Thu, 11 May 2023 11:32:40 +0000
+Message-ID: <230270.c1543830864@nixpkgs.nixlore.dev>
+In-Reply-To: <230270@nixpkgs.nixlore.dev>
+References: <230270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230316#pullrequestreview-1422256004
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230270#issuecomment-1543830864
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Is it better to override `mtime_1` in the `top-level` file, or in the individual derivations? I see I did it one way but @ulrikstrid another way.
