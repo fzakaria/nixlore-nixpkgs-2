@@ -1,19 +1,23 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.azure-mgmt-security: 3.0.0 -> 5.0.0
-Date: Thu, 11 May 2023 03:28:11 +0000
-Message-ID: <231200.r1421696569@nixpkgs.nixlore.dev>
-In-Reply-To: <231200@nixpkgs.nixlore.dev>
-References: <231200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.volvooncall: 0.10.2 -> 0.10.3
+Date: Thu, 11 May 2023 03:34:20 +0000
+Message-ID: <231204.c1543281653@nixpkgs.nixlore.dev>
+In-Reply-To: <231204@nixpkgs.nixlore.dev>
+References: <231204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231200#pullrequestreview-1421696569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231204#issuecomment-1543281653
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 231204` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  5 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- home-assistant-component-tests.volvooncall
+- python310Packages.volvooncall
+- python310Packages.volvooncall.dist
+- python311Packages.volvooncall
+- python311Packages.volvooncall.dist
