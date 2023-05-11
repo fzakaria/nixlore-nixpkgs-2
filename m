@@ -1,15 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencl-headers: 2023.02.06 -> 2023.04.17
-Date: Thu, 11 May 2023 15:23:11 +0000
-Message-ID: <227168.c1544193081@nixpkgs.nixlore.dev>
-In-Reply-To: <227168@nixpkgs.nixlore.dev>
-References: <227168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slskd: init at 0.17.5
+Date: Thu, 11 May 2023 21:57:40 +0000
+Message-ID: <227059.rc1191729216@nixpkgs.nixlore.dev>
+In-Reply-To: <227059.patch.018192cda203@nixpkgs.nixlore.dev>
+References: <227059@nixpkgs.nixlore.dev> <227059.patch.018192cda203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227168#issuecomment-1544193081
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227059#discussion_r1191729216
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted for now.  We're in "no breaking changes" period.
+> diff --git a/pkgs/servers/web-apps/slskd/default.nix b/pkgs/servers/web-apps/slskd/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +, buildNpmPackage
+> +, fetchFromGitHub
+> +, fetchurl
+> +, unzip
+> +, dotnetCorePackages
+> +, buildDotnetModule
+> +, mono
+> +, nodejs-18
+
+```suggestion
+, nodejs_18
+```
