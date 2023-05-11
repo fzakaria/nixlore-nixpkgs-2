@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mkellyxp" <mkellyxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldap: frontend: replace vendor download with wasm build from source
-Date: Thu, 11 May 2023 16:12:59 +0000
-Message-ID: <231272.c1544282464@nixpkgs.nixlore.dev>
-In-Reply-To: <231272@nixpkgs.nixlore.dev>
-References: <231272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beekeeper-studio: 3.6.2 -> 3.9.9, ultimate edition, linux-aarch64 platform
+Date: Thu, 11 May 2023 16:18:32 +0000
+Message-ID: <231313.c1544290667@nixpkgs.nixlore.dev>
+In-Reply-To: <231313@nixpkgs.nixlore.dev>
+References: <231313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231272#issuecomment-1544282464
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231313#issuecomment-1544290667
+X-GitHub-Login: mkellyxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2198
+This is awesome!  Thank you
