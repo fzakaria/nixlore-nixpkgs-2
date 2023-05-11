@@ -1,15 +1,34 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] tailscale: 1.40.0 -> 1.40.1
-Date: Thu, 11 May 2023 15:23:11 +0000
-Message-ID: <231281.merged.1683818591@nixpkgs.nixlore.dev>
-In-Reply-To: <231281@nixpkgs.nixlore.dev>
-References: <231281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldap: frontend: replace vendor download with wasm build from source
+Date: Thu, 11 May 2023 15:24:42 +0000
+Message-ID: <231272.r1422849588@nixpkgs.nixlore.dev>
+In-Reply-To: <231272@nixpkgs.nixlore.dev>
+References: <231272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231281
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231272#pullrequestreview-1422849588
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 1fcd9c151996320c7247b62750f361e9eafb06ca.
+Changes requested.
+
+Awesome :)
+
+Just a few nits.
+
+Oh and regarding
+> one potential issue with fonts:
+
+The frontend fetches those assets from different CDNs anyway[^1].
+Not sure why there are in the release output ¯\\\_(ツ)_/¯
+
+Comes from here:
+https://github.com/lldap/lldap/blob/ab2da7b975f48f07782a5c2109183a7f84c0d6e1/Dockerfile#L86-L87
+
+But from what I can tell, there isn't any code that actually serves them.
+
+Could change in the future, I suppose we just keep an eye on that :)
+
+[^1]: https://github.com/lldap/lldap/blob/ab2da7b975f48f07782a5c2109183a7f84c0d6e1/app/index.html#L8-L36
