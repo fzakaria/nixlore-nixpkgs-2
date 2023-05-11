@@ -1,31 +1,28 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares-nixos-extensions: 0.3.11 -> 0.3.12
-Date: Thu, 11 May 2023 04:43:50 +0000
-Message-ID: <230694.r1421745770@nixpkgs.nixlore.dev>
-In-Reply-To: <230694@nixpkgs.nixlore.dev>
-References: <230694@nixpkgs.nixlore.dev>
+Subject: Re: singularity cannot use nvidia gpu.
+Date: Thu, 11 May 2023 05:14:17 +0000
+Message-ID: <230851.c1543348930@nixpkgs.nixlore.dev>
+In-Reply-To: <230851@nixpkgs.nixlore.dev>
+References: <230851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230694#pullrequestreview-1421745770
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230851#issuecomment-1543348930
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The statement in the SingularityCE Admin Guide turns out to be wrong / irrelevant.
 
-Okay I did an trivial installation and it sounds nice (well I believe this is tested by multiple users already :see_no_evil:)
+The source code clearly states that nvidia-container-cli will only be read from the configuration.
 
-https://github.com/NixOS/nixpkgs/assets/20080233/9d9fde40-a009-4b69-b7f6-ab82578774de
+```go
+	// cryptsetup & nvidia-container-cli paths must be explicitly specified
+	// They are called as root from the RPC server in a setuid install, so this
+	// limits to sysadmin controlled paths.
+	// ldconfig is invoked by nvidia-container-cli, so must be trusted also.
+	case "cryptsetup", "ldconfig", "nvidia-container-cli":
+		return findFromConfigOnly(name)
+```
 
-Confirmed Budgie can be installed and the installed Budgie starts
-
-https://github.com/NixOS/nixpkgs/assets/20080233/11bf8e45-fa84-4ac3-8755-cde4fb6dca9c
-
-Confirmed /boot is required as esp when doing manual partitioning
-
-https://github.com/NixOS/nixpkgs/assets/20080233/ec38e54c-ed28-406f-b7dc-587cbfaf76c6
-
-We really want to have budgie and deepin (well ideally we can have https://github.com/NixOS/calamares-nixos-extensions/pull/20 as well) added as installation option in 23.05. I am not 100% sure if changing default esp can be ~~accpected~~ accepted during [freeze](https://github.com/NixOS/nixpkgs/issues/223562), I do think just for fresh installations this should be fine :thinking: (If RMs don't respond I guess I will do the merge soon™)
-
-Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
+https://github.com/sylabs/singularity/blob/adb9010010594d0c8c3a380d65920f90c667309b/internal/pkg/util/bin/bin.go#L47
