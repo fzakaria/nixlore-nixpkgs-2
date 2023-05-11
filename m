@@ -1,40 +1,68 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "QJoly" <github@thoughtless.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubefirst: init at 2.0.8
-Date: Thu, 11 May 2023 06:10:02 +0000
-Message-ID: <231228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubefirst: init at 2.0.8
+Date: Thu, 11 May 2023 06:10:03 +0000
+Message-ID: <231228.patch.f7e248bb6a3c@nixpkgs.nixlore.dev>
+In-Reply-To: <231228@nixpkgs.nixlore.dev>
+References: <231228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231228/commits/f7e248bb6a3ce52fbaa848e62da709e0111a4f38
 X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+doCheck under ldflags
 
-kubefirst: init at 2.0.8
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fix lint
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231228
-base-commit: f212785e1edeecaa6892dfeadd2493a9c9a3f17b
+ .../networking/cluster/kubefirst/default.nix  | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/kubefirst/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/kubefirst/default.nix b/pkgs/applications/networking/cluster/kubefirst/default.nix
+new file mode 100644
+index 000000000000..c90460d1692b
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/kubefirst/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "kubefirst";
++  version = "2.0.8";
++
++  src = fetchFromGitHub {
++    owner = "kubefirst";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-JGseXRUehRuH1kuTfmkAJcfRN3vM0zN7K8pnOfJ0LAs=";
++  };
++
++  vendorHash = "sha256-Sc6HXJXkZ9vW6sxEKCTo6LDHeOGLTz0oN9JH11iUA/k=";
++
++  ldflags = [ "-s" "-w" "-X github.com/kubefirst/runtime/configs.K1Version=v${version}"];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "The Kubefirst CLI creates instant GitOps platforms that integrate some of the best tools in cloud native from scratch.";
++    homepage = "https://github.com/kubefirst/kubefirst/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ qjoly ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f8b6ffab9979..451510d3f496 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31653,6 +31653,8 @@ with pkgs;
+ 
+   kubecfg = callPackage ../applications/networking/cluster/kubecfg { };
+ 
++  kubefirst = callPackage ../applications/networking/cluster/kubefirst { };
++
+   kube-score = callPackage ../applications/networking/cluster/kube-score { };
+ 
+   kubectl-evict-pod = callPackage ../applications/networking/cluster/kubectl-evict-pod {
