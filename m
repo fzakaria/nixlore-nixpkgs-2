@@ -1,45 +1,45 @@
-From: "cumber" <cumber@users.noreply.github.com>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documentation: should nix.settings.trusted-users warn about root-equivalency?
-Date: Fri, 12 May 2023 04:35:17 +0000
-Message-ID: <231408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vagrant: disable version check
+Date: Fri, 12 May 2023 04:37:23 +0000
+Message-ID: <231409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231408
-X-GitHub-Login: cumber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231409
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+###### Description of changes
 
-The Nix manual, when [discussing the `trusted-users` setting](https://nixos.org/manual/nix/stable/command-ref/conf-file.html#conf-trusted-users), has a big warning:
+By default, Vagrant polls for upstream software updates:
+```console
+$ rm ~/.vagrant.d/data/checkpoint_cache && vagrant status
+==> vagrant: A new version of Vagrant is available: 2.3.4 (installed version: 2.2.19)!
+==> vagrant: To upgrade visit: https://www.vagrantup.com/downloads.html
+```
+Since this notice isn’t appropriate when Vagrant is managed by Nixpkgs, I suggest setting [`VAGRANT_CHECKPOINT_DISABLE`](https://developer.hashicorp.com/vagrant/docs/v2.2.19/other/environmental-variables#vagrant_checkpoint_disable) to disable the version check.
 
-> **Warning**
->
-> Adding a user to `trusted-users` is essentially equivalent to giving that user root access to the system. For example, the user can set `sandbox-paths` and thereby obtain read access to directories that are otherwise inacessible to them.
+###### Things done
 
-Nothing about root-equivalency is mentioned in the documentation for the [corresponding NixOS option](https://search.nixos.org/options?channel=unstable&show=nix.settings.trusted-users).
-
-Is this because the way things work on NixOS being a trusted-user is **not** root-equivalent? Or does it provide the same level of access (this was my impression)?
-
-Either way, I feel like this should be called out explicitly. I see suggestions to make yourself a trusted-user fairly regularly (including automated suggestions from tools, e.g. Cachix does this).
-
-## Proposal
-
-The documentation for `nix.settings.trusted.users` should either have the same warning, or a note that the vulnerability that would apply to user-installed Nix doesn't apply on NixOS.
-
-## Checklist
-
-- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [x] checked [open documentation issues] for possible duplicates
-- [x] checked [open documentation pull requests] for possible solutions
-
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`?
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`.
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/231408
+GitHub: https://github.com/NixOS/nixpkgs/pull/231409
+base-commit: 790a208ab942ea6ae537b5d008c800d352af22c5
