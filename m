@@ -1,15 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyside6: cleanup, fix build on darwin
-Date: Fri, 12 May 2023 06:06:34 +0000
-Message-ID: <231325.c1545220047@nixpkgs.nixlore.dev>
-In-Reply-To: <231325@nixpkgs.nixlore.dev>
-References: <231325@nixpkgs.nixlore.dev>
+Subject: Re: Thunderbird crashes on startup if hardware acceleration is enabled
+Date: Fri, 12 May 2023 06:09:11 +0000
+Message-ID: <231347.c1545222276@nixpkgs.nixlore.dev>
+In-Reply-To: <231347@nixpkgs.nixlore.dev>
+References: <231347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231325#issuecomment-1545220047
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231347#issuecomment-1545222276
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3.pkgs.shiboken6 python3.pkgs.pyside6
+Logs at least?  (say, run it from console and paste the output)  I can run thunderbird from 897876e without issues (but I didn't `nixos-rebuild switch` to that commit).
