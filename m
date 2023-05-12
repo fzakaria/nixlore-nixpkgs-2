@@ -1,16 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "xfnw" <xfnw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 15.3, 14.8, 13.11, 12.15 and 11.20
-Date: Fri, 12 May 2023 13:31:14 +0000
-Message-ID: <231306.c1545753192@nixpkgs.nixlore.dev>
-In-Reply-To: <231306@nixpkgs.nixlore.dev>
-References: <231306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bepasty: 0.5.0 -> 1.1.0
+Date: Fri, 12 May 2023 13:31:53 +0000
+Message-ID: <231311.rc1192384426@nixpkgs.nixlore.dev>
+In-Reply-To: <231311.patch.13d5bbfd03eb@nixpkgs.nixlore.dev>
+References: <231311@nixpkgs.nixlore.dev> <231311.patch.13d5bbfd03eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231306#issuecomment-1545753192
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231311#discussion_r1192384426
+X-GitHub-Login: xfnw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport in https://github.com/NixOS/nixpkgs/pull/231475
-still running tests, will mark as ready once done
+> diff --git a/pkgs/development/python-modules/xstatic-asciinema-player/default.nix b/pkgs/development/python-modules/xstatic-asciinema-player/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +
+> +  # no tests implemented
+> +  doCheck = false;
+> +
+> +  meta = with lib;{
+> +    homepage = "https://github.com/asciinema/asciinema-player";
+> +    description = "asciinema-player packaged for python";
+
+please capitalize meta.description
