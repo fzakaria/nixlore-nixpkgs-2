@@ -1,139 +1,271 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] xscreensaver: 6.04 -> 6.06
-Date: Fri, 12 May 2023 10:29:38 +0000
-Message-ID: <231444.patch.ae7a2c89af58@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] mullvad-browser: init at 12.0.4
+Date: Fri, 12 May 2023 10:29:39 +0000
+Message-ID: <231444.patch.788a27085689@nixpkgs.nixlore.dev>
 In-Reply-To: <231444@nixpkgs.nixlore.dev>
 References: <231444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231444/commits/ae7a2c89af581bc9f04402fe09efe3ca67ac5f4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231444/commits/788a2708568974102fc05ab02473dbd35379eb62
 X-GitHub-Login: Chickensoupwithrice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cb1814a681ec7c6199d379e8da3908dd5dc27968)
+(cherry picked from commit b44a299381f3ce9faeb9f6cc41cda454d02335ed)
 ---
- .../screensavers/xscreensaver/default.nix     | 84 ++++++++++++++-----
- 1 file changed, 62 insertions(+), 22 deletions(-)
+ .../browsers/mullvad-browser/default.nix      | 231 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 233 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/mullvad-browser/default.nix
 
-diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
-index 72e283eaf11c..699741992525 100644
---- a/pkgs/misc/screensavers/xscreensaver/default.nix
-+++ b/pkgs/misc/screensavers/xscreensaver/default.nix
-@@ -1,32 +1,71 @@
--{ lib, stdenv, fetchurl, makeWrapper
--, pkg-config, intltool
--, perl, perlPackages, gettext, libX11, libXext, libXi, libXt
--, libXft, libXinerama, libXrandr, libXxf86vm, libGL, libGLU, gle
--, gtk2, gdk-pixbuf, gdk-pixbuf-xlib, libxml2, pam
--, systemd, coreutils
+diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+new file mode 100644
+index 000000000000..98b9b08af6bf
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+@@ -0,0 +1,231 @@
 +{ lib
 +, stdenv
 +, fetchurl
-+, coreutils
++, makeDesktopItem
++, copyDesktopItems
++, makeWrapper
++, writeText
++
++# Common run-time dependencies
++, zlib
++
++# libxul run-time dependencies
++, atk
++, cairo
++, dbus
++, dbus-glib
++, fontconfig
++, freetype
 +, gdk-pixbuf
-+, gdk-pixbuf-xlib
-+, gettext
-+, gle
++, glib
 +, gtk3
-+, intltool
-+, libGL
-+, libGLU
++, libxcb
 +, libX11
 +, libXext
-+, libXft
-+, libXi
-+, libXinerama
-+, libXrandr
++, libXrender
 +, libXt
-+, libXxf86vm
-+, libxml2
-+, makeWrapper
-+, pam
-+, perlPackages
-+, pkg-config
-+, systemd
- , forceInstallAllHacks ? false
- , withSystemd ? stdenv.isLinux
- }:
++, libXtst
++, mesa
++, pango
++, pciutils
++
++, libnotifySupport ? stdenv.isLinux
++, libnotify
++
++, audioSupport ? mediaSupport
++, pulseaudioSupport ? mediaSupport
++, libpulseaudio
++, apulse
++, alsa-lib
++
++# Media support (implies audio support)
++, mediaSupport ? true
++, ffmpeg
++
++# Extra preferences
++, extraPrefs ? ""
++}:
++
++let
++  libPath = lib.makeLibraryPath (
++    [
++      alsa-lib
++      atk
++      cairo
++      dbus
++      dbus-glib
++      fontconfig
++      freetype
++      gdk-pixbuf
++      glib
++      gtk3
++      libxcb
++      libX11
++      libXext
++      libXrender
++      libXt
++      libXtst
++      mesa # for libgbm
++      pango
++      pciutils
++      stdenv.cc.cc
++      stdenv.cc.libc
++      zlib
++    ] ++ lib.optionals libnotifySupport [ libnotify ]
++      ++ lib.optionals pulseaudioSupport [ libpulseaudio ]
++      ++ lib.optionals mediaSupport [ ffmpeg ]
++  );
++
++  tag = "mullvad-browser-102.9.0esr-12.0-2-build1";
++  version = "12.0.4";
++  lang = "ALL";
++
++  srcs = {
++    x86_64-linux = fetchurl {
++      url = "https://github.com/mullvad/mullvad-browser/releases/download/${tag}/mullvad-browser-linux64-${version}_${lang}.tar.xz";
++      hash = "sha256-q4dTKNQkcqaRwiF25iVOQSvwVLA3tJRlQ4DzC3tuG5A=";
++    };
++  };
++
++  distributionIni = writeText "distribution.ini" (lib.generators.toINI {} {
++    # Some light branding indicating this build uses our distro preferences
++    Global = {
++      id = "nixos";
++      version = "1.0";
++      about = "Mullvad Browser for NixOS";
++    };
++  });
++
++  policiesJson = writeText "policies.json" (builtins.toJSON {
++    policies.DisableAppUpdate = true;
++  });
++in
++stdenv.mkDerivation rec {
++  pname = "mullvad-browser";
++  inherit version;
++
++  src = srcs.${stdenv.hostPlatform.system} or (throw "unsupported system: ${stdenv.hostPlatform.system}");
++
++  nativeBuildInputs = [ copyDesktopItems makeWrapper ];
++
++  preferLocalBuild = true;
++  allowSubstitutes = false;
++
++  desktopItems = [(makeDesktopItem {
++    name = "mullvadbrowser";
++    exec = "mullvad-browser %U";
++    icon = "mullvad-browser";
++    desktopName = "Mullvad Browser";
++    genericName = "Web Browser";
++    comment = meta.description;
++    categories = [ "Network" "WebBrowser" "Security" ];
++  })];
++
++  buildPhase = ''
++    runHook preBuild
++
++    # For convenience ...
++    MB_IN_STORE=$out/share/mullvad-browser
++
++    # Unpack & enter
++    mkdir -p "$MB_IN_STORE"
++    tar xf "$src" -C "$MB_IN_STORE" --strip-components=2
++    pushd "$MB_IN_STORE"
++
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "mullvadbrowser.real"
++
++    # mullvadbrowser is a wrapper that checks for a more recent libstdc++ & appends it to the ld path
++    mv mullvadbrowser.real mullvadbrowser
++
++    # store state at `~/.mullvad` instead of relative to executable
++    touch "$MB_IN_STORE/system-install"
++
++    # Add bundled libraries to libPath.
++    libPath=${libPath}:$MB_IN_STORE
++
++    # apulse uses a non-standard library path.  For now special-case it.
++    ${lib.optionalString (audioSupport && !pulseaudioSupport) ''
++      libPath=${apulse}/lib/apulse:$libPath
++    ''}
++
++    # Prepare for autoconfig.
++    #
++    # See https://developer.mozilla.org/en-US/Firefox/Enterprise_deployment
++    cat >defaults/pref/autoconfig.js <<EOF
++    //
++    pref("general.config.filename", "mozilla.cfg");
++    pref("general.config.obscure_value", 0);
++    EOF
++
++    # Hard-coded Firefox preferences.
++    cat >mozilla.cfg <<EOF
++    // First line must be a comment
++
++    // Reset pref that captures store paths.
++    clearPref("extensions.xpiState");
++
++    // Stop obnoxious first-run redirection.
++    lockPref("noscript.firstRunRedirection", false);
++
++    // Allow sandbox access to sound devices if using ALSA directly
++    ${if (audioSupport && !pulseaudioSupport) then ''
++      pref("security.sandbox.content.write_path_whitelist", "/dev/snd/");
++    '' else ''
++      clearPref("security.sandbox.content.write_path_whitelist");
++    ''}
++
++    ${lib.optionalString (extraPrefs != "") ''
++      ${extraPrefs}
++    ''}
++    EOF
++
++    # FONTCONFIG_FILE is required to make fontconfig read the MB
++    # fonts.conf; upstream uses FONTCONFIG_PATH, but FC_DEBUG=1024
++    # indicates the system fonts.conf being used instead.
++    FONTCONFIG_FILE=$MB_IN_STORE/fontconfig/fonts.conf
++    sed -i "$FONTCONFIG_FILE" \
++      -e "s,<dir>fonts</dir>,<dir>$MB_IN_STORE/fonts</dir>,"
++
++    mkdir -p $out/bin
++
++    makeWrapper "$MB_IN_STORE/mullvadbrowser" "$out/bin/mullvad-browser" \
++      --prefix LD_LIBRARY_PATH : "$libPath" \
++      --set FONTCONFIG_FILE "$FONTCONFIG_FILE" \
++      --set-default MOZ_ENABLE_WAYLAND 1
++
++    # Easier access to docs
++    mkdir -p $out/share/doc
++    ln -s $MB_IN_STORE/Data/Docs $out/share/doc/mullvad-browser
++
++    # Install icons
++    for i in 16 32 48 64 128; do
++      mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps/
++      ln -s $out/share/mullvad-browser/browser/chrome/icons/default/default$i.png $out/share/icons/hicolor/''${i}x''${i}/apps/mullvad-browser.png
++    done
++
++    # Check installed apps
++    echo "Checking mullvad-browser wrapper ..."
++    $out/bin/mullvad-browser --version >/dev/null
++
++    runHook postBuild
++  '';
++
++  postInstall = ''
++    # Install distribution customizations
++    install -Dvm644 ${distributionIni} $out/share/mullvad-browser/distribution/distribution.ini
++    install -Dvm644 ${policiesJson} $out/share/mullvad-browser/distribution/policies.json
++  '';
++
++  meta = with lib; {
++    description = "Privacy-focused browser made in a collaboration between The Tor Project and Mullvad";
++    homepage = "https://www.mullvad.net/en/browser";
++    changelog = "https://github.com/mullvad/mullvad-browser/releases/tag/${tag}";
++    platforms = attrNames srcs;
++    maintainers = with maintainers; [ felschr ];
++    # MPL2.0+, GPL+, &c.  While it's not entirely clear whether
++    # the compound is "libre" in a strict sense (some components place certain
++    # restrictions on redistribution), it's free enough for our purposes.
++    license = with licenses; [ mpl20 lgpl21Plus lgpl3Plus free ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 925e4930c0ca..bbb030c0948b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23960,6 +23960,8 @@ with pkgs;
  
--stdenv.mkDerivation rec {
--  version = "6.04";
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "xscreensaver";
-+  version = "6.06";
+   mullvad-vpn = callPackage ../applications/networking/mullvad-vpn { };
  
-   src = fetchurl {
--    url = "https://www.jwz.org/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-eHAUsp8MV5Pswtk+EQmgSf9IqwwpuFHas09oPO72sVI=";
-+    url = "https://www.jwz.org/xscreensaver/xscreensaver-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-9TT6uFqDbeW4vo6R/CG4DKfWpO2ThuviB9S+ek50mac=";
-   };
++  mullvad-browser = callPackage ../applications/networking/browsers/mullvad-browser { };
++
+   mycorrhiza = callPackage ../servers/mycorrhiza { };
  
-   nativeBuildInputs = [
--    pkg-config intltool makeWrapper
-+    intltool
-+    makeWrapper
-+    pkg-config
-   ];
- 
-   buildInputs = [
--    perl gettext libX11 libXext libXi libXt
--    libXft libXinerama libXrandr libXxf86vm libGL libGLU gle
--    gtk2 gdk-pixbuf gdk-pixbuf-xlib libxml2 pam
--    perlPackages.LWPProtocolHttps perlPackages.MozillaCA
--  ] ++ lib.optional withSystemd systemd;
-+    gdk-pixbuf
-+    gdk-pixbuf-xlib
-+    gettext
-+    gle
-+    gtk3
-+    libGL
-+    libGLU
-+    libX11
-+    libXext
-+    libXft
-+    libXi
-+    libXinerama
-+    libXrandr
-+    libXt
-+    libXxf86vm
-+    libxml2
-+    pam
-+    perlPackages.LWPProtocolHttps
-+    perlPackages.MozillaCA
-+    perlPackages.perl
-+  ]
-+  ++ lib.optional withSystemd systemd;
- 
-   preConfigure = ''
-     # Fix installation paths for GTK resources.
-@@ -45,10 +84,11 @@ stdenv.mkDerivation rec {
-     for bin in $out/bin/*; do
-       wrapProgram "$bin" \
-         --prefix PATH : "$out/libexec/xscreensaver" \
--        --prefix PATH : "${lib.makeBinPath [ coreutils perl ]}" \
-+        --prefix PATH : "${lib.makeBinPath [ coreutils perlPackages.perl ]}" \
-         --prefix PERL5LIB ':' $PERL5LIB
-     done
--  '' + lib.optionalString forceInstallAllHacks ''
-+  ''
-+  + lib.optionalString forceInstallAllHacks ''
-     make -j$NIX_BUILD_CORES -C hacks/glx dnalogo
-     cat hacks/Makefile.in \
-       | grep -E '([a-z0-9]+):[[:space:]]*\1[.]o' | cut -d : -f 1 | xargs make -j$NIX_BUILD_CORES -C hacks
-@@ -60,9 +100,9 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = "https://www.jwz.org/xscreensaver/";
-     description = "A set of screensavers";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ raskin ];
--    platforms = lib.platforms.unix; # Once had cygwin problems
-     downloadPage = "https://www.jwz.org/xscreensaver/download.html";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ raskin AndersonTorres ];
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
+   napalm = with python3Packages; toPythonApplication (
