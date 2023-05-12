@@ -1,15 +1,24 @@
-From: "alienman5k" <alienman5k@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wezterm
-Date: Fri, 12 May 2023 16:02:48 +0000
-Message-ID: <231291.c1545966467@nixpkgs.nixlore.dev>
-In-Reply-To: <231291@nixpkgs.nixlore.dev>
-References: <231291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: init erofs
+Date: Fri, 12 May 2023 16:43:34 +0000
+Message-ID: <231283.rc1192595781@nixpkgs.nixlore.dev>
+In-Reply-To: <231283.rc1191233930@nixpkgs.nixlore.dev>
+References: <231283@nixpkgs.nixlore.dev> <231283.rc1191233930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231291#issuecomment-1545966467
-X-GitHub-Login: alienman5k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231283#discussion_r1192595781
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way to choose the binary package instead of building from source?
+> diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
+> @@ -319,7 +319,12 @@ checkFS() {
+>  
+>      echo "checking $device..."
+>  
+> -    fsck -V -a "$device"
+> +    if [ "$fsType" = erofs ]; then
+> +        # fsck.erofs does not support the same arguments as the "generic" fsck
+
+I just removed it with a comment that fsck.erofs is experimental.
