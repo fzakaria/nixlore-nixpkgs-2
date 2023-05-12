@@ -1,27 +1,25 @@
 From: "kidanger" <kidanger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vpv: init at 0.8.1
-Date: Fri, 12 May 2023 17:34:44 +0000
-Message-ID: <229180.rc1192638432@nixpkgs.nixlore.dev>
-In-Reply-To: <229180.rc1192624488@nixpkgs.nixlore.dev>
-References: <229180@nixpkgs.nixlore.dev> <229180.rc1192624488@nixpkgs.nixlore.dev>
+Date: Fri, 12 May 2023 17:34:46 +0000
+Message-ID: <229180.rc1192638481@nixpkgs.nixlore.dev>
+In-Reply-To: <229180.rc1192624093@nixpkgs.nixlore.dev>
+References: <229180@nixpkgs.nixlore.dev> <229180.rc1192624093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229180#discussion_r1192638432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229180#discussion_r1192638481
 X-GitHub-Login: kidanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/vpv/default.nix b/pkgs/applications/graphics/vpv/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    libpng
-> +    libtiff
-> +    libjpeg
-> +    SDL2
-> +    gdal
-> +    octave
-> +    rustPlatform.cargoSetupHook
-> +    cargo
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8161,6 +8161,11 @@
+>      githubId = 16481032;
+>      name = "Kiba Fox";
+>    };
+> +  kidanger = {
+> +    github = "kidanger";
+> +    githubId = 297479;
+> +    name = "Jérémy Anger";
 
-Fixed, thanks.
+I've added the email information.
