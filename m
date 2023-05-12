@@ -1,41 +1,34 @@
-From: "figsoda" <figsoda@pm.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytfzf: switch to ueberzugpp
-Date: Fri, 12 May 2023 13:42:34 +0000
-Message-ID: <231477.patch.34bdfed57870@nixpkgs.nixlore.dev>
-In-Reply-To: <231477@nixpkgs.nixlore.dev>
-References: <231477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtile: move to python-modules
+Date: Fri, 12 May 2023 13:56:46 +0000
+Message-ID: <231252.rc1192414824@nixpkgs.nixlore.dev>
+In-Reply-To: <231252.rc1190872841@nixpkgs.nixlore.dev>
+References: <231252@nixpkgs.nixlore.dev> <231252.rc1190872841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231477/commits/34bdfed57870ab548a4e745b82570e5cbe83908d
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231252#discussion_r1192414824
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream now recommends ueberzugpp since v2.6.0
----
- pkgs/tools/misc/ytfzf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -10158,6 +10158,7 @@ self: super: with self; {
+>  
+>    qtconsole = callPackage ../development/python-modules/qtconsole { };
+>  
+> +  qtile-unwrapped = callPackage ../development/python-modules/qtile { };
 
-diff --git a/pkgs/tools/misc/ytfzf/default.nix b/pkgs/tools/misc/ytfzf/default.nix
-index aa354c08c1e6..af0c01cd318a 100644
---- a/pkgs/tools/misc/ytfzf/default.nix
-+++ b/pkgs/tools/misc/ytfzf/default.nix
-@@ -9,7 +9,7 @@
- , gnused
- , jq
- , mpv
--, ueberzug
-+, ueberzugpp
- , yt-dlp
- }:
- 
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     wrapProgram "$out/bin/ytfzf" \
-       --prefix PATH : ${lib.makeBinPath [
--        coreutils curl dmenu fzf gnused jq mpv ueberzug yt-dlp
-+        coreutils curl dmenu fzf gnused jq mpv ueberzugpp yt-dlp
-       ]} \
-       --set YTFZF_SYSTEM_ADDON_DIR "$out/share/ytfzf/addons"
-   '';
+> Hmm, am I right in thinking that this change would require other changes too?
+
+Yes but those are required anyway to make this change clean.
+
+
+
+> If I change those to use `qtile` instead, will they use the top-level `qtile` or python-module `qtile`?
+
+toplevel because the other is python3Packages.qtile or python3.pkgs.qtile.
+
+> Or can they remain unchanged due to the alias `qtile-unwrapped = python3.pkgs.qtile;`?
+
+aliases in aliases.nix are forbidden inisde of nixpkgs.
