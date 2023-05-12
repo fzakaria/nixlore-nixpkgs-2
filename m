@@ -1,39 +1,29 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ardour: 7.3 -> 7.4
-Date: Fri, 12 May 2023 12:55:03 +0000
-Message-ID: <231470.patch.6ef393f0bc63@nixpkgs.nixlore.dev>
-In-Reply-To: <231470@nixpkgs.nixlore.dev>
-References: <231470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciscoPacketTracer8: 8.2.0 -> 8.2.1, refactor
+Date: Fri, 12 May 2023 12:56:28 +0000
+Message-ID: <231195.rc1192334247@nixpkgs.nixlore.dev>
+In-Reply-To: <231195.rc1190579035@nixpkgs.nixlore.dev>
+References: <231195@nixpkgs.nixlore.dev> <231195.rc1190579035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231470/commits/6ef393f0bc632e6ae954ebd7124c93073430ebad
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231195#discussion_r1192334247
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ardour/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cisco-packet-tracer/8.nix b/pkgs/applications/networking/cisco-packet-tracer/8.nix
+> @@ -21,106 +22,96 @@
+> [...]
+> -        --prefix LD_LIBRARY_PATH : "$out/opt/pt/bin"
+> -
+> -      # Keep source archive cached, to avoid re-downloading
+> -      ln -s $src $out/usr/share/
+> -    '';
+> +  hashes = {
+> +    "8.2.0" = "1b19885d59f6130ee55414fb02e211a1773460689db38bfd1ac7f0d45117ed16";
+> +    "8.2.1" = "1fh79r4fnh9gjxjh39gcp4j7npgs5hh3qhrhx74x8x546an3i0s2";
 
-diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
-index 376e8e418cce..b5aa21a5bbec 100644
---- a/pkgs/applications/audio/ardour/default.nix
-+++ b/pkgs/applications/audio/ardour/default.nix
-@@ -58,14 +58,14 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "ardour";
--  version = "7.3";
-+  version = "7.4";
- 
-   # We can't use `fetchFromGitea` here, as attempting to fetch release archives from git.ardour.org
-   # result in an empty archive. See https://tracker.ardour.org/view.php?id=7328 for more info.
-   src = fetchgit {
-     url = "git://git.ardour.org/ardour/ardour.git";
-     rev = version;
--    hash = "sha256-fDZGmKQ6qgENkq8NY/J67Jym+IXoOYs8DT4xyPXLcC4=";
-+    hash = "sha256-CUGhJi3ji0F6v41Y08sQvo7oKITOJ96ojdJL+FyCxmw=";
-   };
- 
-   bundledContent = fetchzip {
+> Yes, but this way is simpler to use a older version
+
+That is not the goal of nixpkgs. This hash is unused and dead code which is to be removed.
