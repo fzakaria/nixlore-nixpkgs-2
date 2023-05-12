@@ -1,23 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocfft: split kernel compilation into separate derivations
-Date: Fri, 12 May 2023 09:37:57 +0000
-Message-ID: <230881.rc1192147493@nixpkgs.nixlore.dev>
-In-Reply-To: <230881.rc1189397718@nixpkgs.nixlore.dev>
-References: <230881@nixpkgs.nixlore.dev> <230881.rc1189397718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] MATE updates 2023-05-10
+Date: Fri, 12 May 2023 09:40:46 +0000
+Message-ID: <230843.merged.1683884446@nixpkgs.nixlore.dev>
+In-Reply-To: <230843@nixpkgs.nixlore.dev>
+References: <230843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230881#discussion_r1192147493
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230843
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rocfft/default.nix b/pkgs/development/libraries/rocfft/default.nix
-> @@ -16,138 +16,40 @@
->  , fftwFloat
->  , buildTests ? false
->  , buildBenchmarks ? false
-> +, gpuTargets ? [
-
-Actually you're right, and it makes sense to use them custom this time.
-Normally you don't have to specify them manually since the default is to build all, but since we're doing other stuff anyway this is fine.
+Merged into master as 750ebe74b7eb0b31500ee55a5f8abde80d1aeabe.
