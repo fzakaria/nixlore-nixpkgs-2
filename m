@@ -1,30 +1,27 @@
-From: "Lin Jian" <me@linj.tech>
+From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs.pkgs.trivialBuild: generate autoload file
-Date: Fri, 12 May 2023 05:12:23 +0000
-Message-ID: <231411.patch.34c0542686e5@nixpkgs.nixlore.dev>
-In-Reply-To: <231411@nixpkgs.nixlore.dev>
-References: <231411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] present-cli: init at 0.2.2
+Date: Fri, 12 May 2023 05:35:27 +0000
+Message-ID: <231398.rc1191924321@nixpkgs.nixlore.dev>
+In-Reply-To: <231398.rc1191875877@nixpkgs.nixlore.dev>
+References: <231398@nixpkgs.nixlore.dev> <231398.rc1191875877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231411/commits/34c0542686e5b2aa8493d4ca508d3758df942343
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231398#discussion_r1191924321
+X-GitHub-Login: cameronfyfe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/emacs/trivial.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/tools/misc/present-cli/default.nix b/pkgs/tools/misc/present-cli/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "+kCHe84ikdCLd7j5YwP2j3xz+XTzzo/kLy+b9YUFDnI=";
+> +  };
+> +
+> +  cargoSha256 = "VKY/FQUrFWtLxKoK6LP6qPMqNN4absZvnAbH9mha1fI=";
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/build-support/emacs/trivial.nix b/pkgs/build-support/emacs/trivial.nix
-index f1aa078df272..abe4d761c6b5 100644
---- a/pkgs/build-support/emacs/trivial.nix
-+++ b/pkgs/build-support/emacs/trivial.nix
-@@ -21,6 +21,7 @@ callPackage ./generic.nix envargs ({
-     LISPDIR=$out/share/emacs/site-lisp
-     install -d $LISPDIR
-     install *.el *.elc $LISPDIR
-+    emacs --batch -l package --eval "(package-generate-autoloads \"${args.pname}\" \"$LISPDIR\")"
- 
-     runHook postInstall
-   '';
+When I looked into why tests were failing I realized it was just an unpatched shebang so fixed that and enabled tests.
