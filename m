@@ -1,22 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mgba: add `wrapGAppsHook`
-Date: Fri, 12 May 2023 22:04:03 +0000
-Message-ID: <231527.rc1192826635@nixpkgs.nixlore.dev>
-In-Reply-To: <231527.patch.04f966cc4d7f@nixpkgs.nixlore.dev>
-References: <231527@nixpkgs.nixlore.dev> <231527.patch.04f966cc4d7f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infamousPlugins: fix build on glibc-2.36
+Date: Fri, 12 May 2023 22:06:09 +0000
+Message-ID: <231540.c1546360597@nixpkgs.nixlore.dev>
+In-Reply-To: <231540@nixpkgs.nixlore.dev>
+References: <231540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231527#discussion_r1192826635
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231540#issuecomment-1546360597
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/mgba/default.nix b/pkgs/applications/emulators/mgba/default.nix
-> @@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
->    nativeBuildInputs = [
->      cmake
->      pkg-config
-> +    wrapGAppsHook
+Result of `nixpkgs-review pr 231540` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Double wrapping too dangerous.
+  1 package built:
+
+- infamousPlugins
