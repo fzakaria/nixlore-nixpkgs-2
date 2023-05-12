@@ -1,16 +1,22 @@
-From: "vamega" <vamega@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtx: init at 1.30.5
-Date: Thu, 11 May 2023 19:59:01 +0000
-Message-ID: <218450.r1423334491@nixpkgs.nixlore.dev>
-In-Reply-To: <218450@nixpkgs.nixlore.dev>
-References: <218450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testkube: init at 1.10.40
+Date: Fri, 12 May 2023 11:25:04 +0000
+Message-ID: <218462.rc1192244589@nixpkgs.nixlore.dev>
+In-Reply-To: <218462.patch.d6deaa9202b4@nixpkgs.nixlore.dev>
+References: <218462@nixpkgs.nixlore.dev> <218462.patch.d6deaa9202b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218450#pullrequestreview-1423334491
-X-GitHub-Login: vamega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218462#discussion_r1192244589
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running this (with the newer 1.29.7 version) on a mac without any issues.
- @konradmalik are you still planning on working to get this merged?
+> diff --git a/pkgs/development/tools/testkube/default.nix b/pkgs/development/tools/testkube/default.nix
+> @@ -0,0 +1,31 @@
+> +{ buildGoModule, fetchFromGitHub, lib, stdenv }:
+
+```suggestion
+{ buildGoModule, fetchFromGitHub, lib, stdenv, installShellFiles }:
+```
+`installShellFiles` for autocompletion
