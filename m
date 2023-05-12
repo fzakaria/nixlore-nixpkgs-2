@@ -1,22 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] koreader: 2022.08 -> 2023.04
-Date: Fri, 12 May 2023 10:01:52 +0000
-Message-ID: <230938.rc1192171568@nixpkgs.nixlore.dev>
-In-Reply-To: <230938.rc1189068184@nixpkgs.nixlore.dev>
-References: <230938@nixpkgs.nixlore.dev> <230938.rc1189068184@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Zero_Hydra_Failures?=
+Date: Fri, 12 May 2023 10:26:59 +0000
+Message-ID: <230712.c1545526775@nixpkgs.nixlore.dev>
+In-Reply-To: <230712@nixpkgs.nixlore.dev>
+References: <230712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230938#discussion_r1192171568
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230712#issuecomment-1545526775
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/koreader/default.nix b/pkgs/applications/misc/koreader/default.nix
-> @@ -37,16 +46,19 @@ in stdenv.mkDerivation rec {
->    dontBuild = true;
->  
->    installPhase = ''
-> +    # like ln -s but checks that the pointee exists
+> Hi, I don't think everyone has enough permissions to add `0.kind: ZHF Fixes` label, so `ZHF: #230712` is probably the only available way to mark pull-requests?
 
-After the update mkLink is used on three static files. Either they exist or they don't. I don't think we need a wrapper for this.
+You need to be part of the Nixpkgs Maintainers org team to add labels to (your) PRs.
+This isn't specific to the `0.kind: ZHF Fixes` label.
+
+See https://nixos.org/manual/nixpkgs/unstable/#var-meta-maintainers
+
+Add yourself to https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix and wait for the PR to be merged. You should then get an automatic team invite -- accept that :)
