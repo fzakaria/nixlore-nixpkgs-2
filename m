@@ -1,17 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wezterm
-Date: Fri, 12 May 2023 03:54:43 +0000
-Message-ID: <231291.c1545069785@nixpkgs.nixlore.dev>
-In-Reply-To: <231291@nixpkgs.nixlore.dev>
-References: <231291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zeromq: add openpgm support
+Date: Fri, 12 May 2023 03:55:16 +0000
+Message-ID: <231403.rc1191880401@nixpkgs.nixlore.dev>
+In-Reply-To: <231403.patch.4401bffe2d4f@nixpkgs.nixlore.dev>
+References: <231403@nixpkgs.nixlore.dev> <231403.patch.4401bffe2d4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231291#issuecomment-1545069785
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231403#discussion_r1191880401
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, the sdk versions may be bad.
-https://github.com/NixOS/nixpkgs/pull/195606#issuecomment-1386145750
-https://github.com/curl/curl/issues/5210
+> diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
+> @@ -12,12 +13,39 @@ stdenv.mkDerivation rec {
+> [...]
+> +    #
+> +    # This patch will likely need to be removed next time the zeromq version
+> +    # is bumped.
+> +    lib.optional enableOpenPGM
+> +      (fetchpatch {
+> +        url = "https://github.com/zeromq/libzmq/commit/5381be6c71f2a34fea40a29c12e3f6f8dcf3bad2.patch";
+> +        hash = "sha256-Wnmu0tlV3nWsnYWuXn6RtzVLNeHHTutnlPKGmZqV+oc=";
+> +      });
+
+Linking to this through github for posterity: https://github.com/zeromq/libzmq/pull/4546
