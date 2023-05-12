@@ -1,105 +1,74 @@
 From: "Ilya Elenskiy" <elenskiy.ilya@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.qcodes: init at 0.38.1
-Date: Fri, 12 May 2023 22:49:57 +0000
-Message-ID: <231548.patch.6c5049e54ae5@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python3Packages.qcodes-contrib-drivers: init at 0.18.0
+Date: Fri, 12 May 2023 22:49:58 +0000
+Message-ID: <231548.patch.5941d9841805@nixpkgs.nixlore.dev>
 In-Reply-To: <231548@nixpkgs.nixlore.dev>
 References: <231548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231548/commits/6c5049e54ae5e7b19d43dc259c418d675c0f7638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231548/commits/5941d98418056ee01ca1f3bbaedcf12f366d8aec
 X-GitHub-Login: evilmav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qcodes-loop/default.nix    |  87 ++++++++++++
- .../python-modules/qcodes/default.nix         | 133 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   4 +
- 3 files changed, 224 insertions(+)
- create mode 100644 pkgs/development/python-modules/qcodes-loop/default.nix
- create mode 100644 pkgs/development/python-modules/qcodes/default.nix
+ .../qcodes-contrib-drivers/default.nix        | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
 
-diff --git a/pkgs/development/python-modules/qcodes-loop/default.nix b/pkgs/development/python-modules/qcodes-loop/default.nix
+diff --git a/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix b/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
 new file mode 100644
-index 000000000000..ef65af007d90
+index 000000000000..e26745e77566
 --- /dev/null
-+++ b/pkgs/development/python-modules/qcodes-loop/default.nix
-@@ -0,0 +1,87 @@
++++ b/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
-+, fetchPypi
++, fetchFromGitHub
 +, pythonOlder
 +, buildPythonPackage
-+, qcodes
-+, h5py
-+, lazy-loader
-+, matplotlib
-+, numpy
-+, pandas
++, setuptools
 +, versioningit
-+, xarray
-+, hickle
-+, ipython
-+, slack-sdk
-+, hypothesis
-+, pytest-xdist
-+, pytest-mock
-+, pyqtgraph
-+, pyqt5
++, qcodes
++, packaging
 +, pytestCheckHook
++, pytest-mock
++, pyvisa-sim
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "qcodes-loop";
-+  version = "0.1.1";
++  pname = "qcodes-contrib-drivers";
++  version = "0.18.0";
 +
 +  disabled = pythonOlder "3.8";
 +  format = "pyproject";
 +
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "qcodes_loop";
-+    sha256 = "sha256-pDR0Ws8cYQifftdE9dKcSzMxmouFo4tJmQvNanm6zyM=";
++  src = fetchFromGitHub {
++    owner = "QCoDeS";
++    repo = "Qcodes_contrib_drivers";
++    rev = "v${version}";
++    sha256 = "sha256-hg3jSiuOkiuOInnUzzlKtBeoP5zkCDBQ3xP6KCwq+lU=";
 +  };
 +
-+  nativeBuildInputs = [
-+    versioningit
-+  ];
++  nativeBuildInputs = [ setuptools versioningit ];
 +
 +  propagatedBuildInputs = [
 +    qcodes
-+    h5py
-+    lazy-loader
-+    matplotlib
-+    numpy
-+    pandas
-+    xarray
-+    hickle
-+    ipython
++    packaging
 +  ];
-+
-+  passthru.optional-dependencies = {
-+    qtplot = [
-+      pyqtgraph
-+    ];
-+    slack = [
-+      slack-sdk
-+    ];
-+  };
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    hypothesis
-+    pytest-xdist
 +    pytest-mock
-+    pyqt5
++    pyvisa-sim
 +  ];
 +
-+  pythonImportsCheck = [ "qcodes_loop" ];
++  pythonImportsCheck = [ "qcodes_contrib_drivers" ];
 +
++  # should be fixed starting with 0.19.0, remove at next release
 +  disabledTestPaths = [
-+    # test broken in 0.1.1, see https://github.com/QCoDeS/Qcodes_loop/pull/25
-+    "src/qcodes_loop/tests/test_hdf5formatter.py"
++    "qcodes_contrib_drivers/tests/test_Keysight_M3201A.py"
 +  ];
 +
 +  postInstall = ''
@@ -107,163 +76,22 @@ index 000000000000..ef65af007d90
 +  '';
 +
 +  meta = with lib; {
-+    description = "Features previously in QCoDeS";
-+    homepage = "https://github.com/QCoDeS/Qcodes_loop";
++    description = "User contributed drivers for QCoDeS";
++    homepage = "https://github.com/QCoDeS/Qcodes_contrib_drivers";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ evilmav ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/qcodes/default.nix b/pkgs/development/python-modules/qcodes/default.nix
-new file mode 100644
-index 000000000000..46e39fc4fcf8
---- /dev/null
-+++ b/pkgs/development/python-modules/qcodes/default.nix
-@@ -0,0 +1,133 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, setuptools
-+, versioningit
-+
-+  # mandatory
-+, broadbean
-+, h5netcdf
-+, h5py
-+, importlib-metadata
-+, importlib-resources
-+, ipywidgets
-+, ipykernel
-+, jsonschema
-+, matplotlib
-+, numpy
-+, opencensus
-+, opencensus-ext-azure
-+, packaging
-+, pandas
-+, pyvisa
-+, ruamel-yaml
-+, tabulate
-+, typing-extensions
-+, tqdm
-+, uncertainties
-+, websockets
-+, wrapt
-+, xarray
-+, ipython
-+, pillow
-+, rsa
-+
-+  # optional
-+, qcodes-loop
-+
-+  # test
-+, pytestCheckHook
-+, deepdiff
-+, hypothesis
-+, lxml
-+, pytest-asyncio
-+, pytest-mock
-+, pytest-rerunfailures
-+, pytest-xdist
-+, pyvisa-sim
-+, sphinx
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "qcodes";
-+  version = "0.38.1";
-+
-+  disabled = pythonOlder "3.8";
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-whUGkRvYQOdYxWoj7qhv2kiiyTwq3ZLLipI424PBzFg=";
-+  };
-+
-+  nativeBuildInputs = [ setuptools versioningit ];
-+
-+  propagatedBuildInputs = [
-+    broadbean
-+    h5netcdf
-+    h5py
-+    ipywidgets
-+    ipykernel
-+    jsonschema
-+    matplotlib
-+    numpy
-+    opencensus
-+    opencensus-ext-azure
-+    packaging
-+    pandas
-+    pyvisa
-+    ruamel-yaml
-+    tabulate
-+    typing-extensions
-+    tqdm
-+    uncertainties
-+    websockets
-+    wrapt
-+    xarray
-+    ipython
-+    pillow
-+    rsa
-+  ] ++ lib.optionals (pythonOlder "3.10") [
-+    importlib-metadata
-+  ] ++ lib.optionals (pythonOlder "3.9") [
-+    importlib-resources
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    loop = [
-+      qcodes-loop
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    deepdiff
-+    hypothesis
-+    lxml
-+    pytest-asyncio
-+    pytest-mock
-+    pytest-rerunfailures
-+    pytest-xdist
-+    pyvisa-sim
-+    sphinx
-+  ];
-+
-+  disabledTestPaths = [
-+    # depends on qcodes-loop, causing a cyclic dependency
-+    "qcodes/tests/dataset/measurement/test_load_legacy_data.py"
-+  ];
-+
-+  pythonImportsCheck = [ "qcodes" ];
-+
-+  postInstall = ''
-+    export HOME="$TMPDIR"
-+  '';
-+
-+  meta = {
-+    homepage = "https://qcodes.github.io/Qcodes/";
-+    description = "Python-based data acquisition framework";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ evilmav ];
-+  };
-+}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d07608c8338e..b2d64320c4ac 100644
+index b2d64320c4ac..4d4159ebaa10 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10204,6 +10204,10 @@ self: super: with self; {
+@@ -10206,6 +10206,8 @@ self: super: with self; {
  
-   qcengine = callPackage ../development/python-modules/qcengine { };
+   qcodes = callPackage ../development/python-modules/qcodes { };
  
-+  qcodes = callPackage ../development/python-modules/qcodes { };
++  qcodes-contrib-drivers = callPackage ../development/python-modules/qcodes-contrib-drivers { };
 +
-+  qcodes-loop = callPackage ../development/python-modules/qcodes-loop { };
-+
+   qcodes-loop = callPackage ../development/python-modules/qcodes-loop { };
+ 
    qcs-api-client = callPackage ../development/python-modules/qcs-api-client { };
- 
-   qdarkstyle = callPackage ../development/python-modules/qdarkstyle { };
