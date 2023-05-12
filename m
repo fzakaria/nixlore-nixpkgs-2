@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: grub.efiInstallAsRemovable invert default
-Date: Wed, 10 May 2023 22:56:38 +0000
-Message-ID: <178611.c1542909378@nixpkgs.nixlore.dev>
-In-Reply-To: <178611@nixpkgs.nixlore.dev>
-References: <178611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: Avoid absolute path to fix autostart
+Date: Fri, 12 May 2023 08:13:39 +0000
+Message-ID: <178880.c1545356785@nixpkgs.nixlore.dev>
+In-Reply-To: <178880@nixpkgs.nixlore.dev>
+References: <178880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178611#issuecomment-1542909378
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178880#issuecomment-1545356785
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing as dead.
+> I think this can be closed with https://github.com/NixOS/nixpkgs/pull/197411 as the referenced PR is accepted by upstream.
+
+Closing.
