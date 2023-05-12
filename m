@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.ounit2: disable for OCaml < 4.08
-Date: Fri, 12 May 2023 21:36:12 +0000
-Message-ID: <231536.c1546331494@nixpkgs.nixlore.dev>
-In-Reply-To: <231536@nixpkgs.nixlore.dev>
-References: <231536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: Remove Flutter 2
+Date: Fri, 12 May 2023 21:38:35 +0000
+Message-ID: <231484.r1425184590@nixpkgs.nixlore.dev>
+In-Reply-To: <231484@nixpkgs.nixlore.dev>
+References: <231484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231536#issuecomment-1546331494
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231484#pullrequestreview-1425184590
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked as draft: waiting for #231529.
+Approved.
+
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>
