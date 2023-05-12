@@ -1,16 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket,racket-minimal: 8.8 -> 8.9
-Date: Fri, 12 May 2023 12:57:11 +0000
-Message-ID: <231457.c1545704107@nixpkgs.nixlore.dev>
-In-Reply-To: <231457@nixpkgs.nixlore.dev>
-References: <231457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciscoPacketTracer8: 8.2.0 -> 8.2.1, refactor
+Date: Fri, 12 May 2023 12:57:16 +0000
+Message-ID: <231195.rc1192335470@nixpkgs.nixlore.dev>
+In-Reply-To: <231195.patch.575d8becd428@nixpkgs.nixlore.dev>
+References: <231195@nixpkgs.nixlore.dev> <231195.patch.575d8becd428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231457#issuecomment-1545704107
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231195#discussion_r1192335470
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build racket
-@GrahamcOfBorg build racket-minimal
+> diff --git a/pkgs/applications/networking/cisco-packet-tracer/8.nix b/pkgs/applications/networking/cisco-packet-tracer/8.nix
+> @@ -21,106 +22,96 @@
+> [...]
+> +  ];
+>  
+>    installPhase = ''
+> -    mkdir $out
+> -    ${lndir}/bin/lndir -silent ${fhs} $out
+> +    runHook preInstall
+> +
+> +    dpkg-deb -x $src $out
+
+Isn't this unpackaging? That is to be done in unpackPhase
