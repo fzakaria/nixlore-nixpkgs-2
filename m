@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minizinc: 2.7.3 -> 2.7.4
-Date: Fri, 12 May 2023 11:55:01 +0000
-Message-ID: <231461.patch.022973cdf1d0@nixpkgs.nixlore.dev>
-In-Reply-To: <231461@nixpkgs.nixlore.dev>
-References: <231461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ferretdb: init
+Date: Fri, 12 May 2023 11:55:17 +0000
+Message-ID: <231138.rc1192269759@nixpkgs.nixlore.dev>
+In-Reply-To: <231138.patch.f6ba822952b8@nixpkgs.nixlore.dev>
+References: <231138@nixpkgs.nixlore.dev> <231138.patch.f6ba822952b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231461/commits/022973cdf1d04f96c8bb4c36c7d541f126100796
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231138#discussion_r1192269759
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/minizinc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/databases/ferretdb.nix b/nixos/modules/services/databases/ferretdb.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +        description = lib.mdDoc "Group under which FerretDB runs.";
+> +      };
+> +
+> +      settings = lib.mkOption {
+> +        type =
+> +          lib.types.submodule { freeformType = with lib.types; attrsOf str; };
+> +        default = {
+> +          FERRETDB_POSTGRESQL_URL = "postgres://localhost/ferretdb?host=/run/postgresql";
 
-diff --git a/pkgs/development/tools/minizinc/default.nix b/pkgs/development/tools/minizinc/default.nix
-index 5fbe37174b3c..a0fb56738507 100644
---- a/pkgs/development/tools/minizinc/default.nix
-+++ b/pkgs/development/tools/minizinc/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, cmake, flex, bison }:
- stdenv.mkDerivation rec {
-   pname = "minizinc";
--  version = "2.7.3";
-+  version = "2.7.4";
- 
-   nativeBuildInputs = [ cmake flex bison ];
- 
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     owner = "MiniZinc";
-     repo = "libminizinc";
-     rev = version;
--    sha256 = "sha256-qDAFXyWEwdei1jBHb5ONgivlp2ftMNfBbq8a/Ibh2BM=";
-+    sha256 = "sha256-Zq5gAwe9IQmknSDilFyHhSk5ZCQ8EfBOiM6Oef2WxYg=";
-   };
- 
-   meta = with lib; {
+This being set inside the option default means it will be overridden (instead of merged) once any other settings are defined with normal priority:
+
+I suggest setting `services.ferretdb.settings.FERRETDB_POSTGRESQL_URL = lib.mkDefault ...;` inside the config block
