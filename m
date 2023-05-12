@@ -1,38 +1,78 @@
-From: "benwbooth" <benwbooth@users.noreply.github.com>
+From: "Ben Booth" <benwbooth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jbrowse: init at 2.5.0
-Date: Fri, 12 May 2023 18:37:55 +0000
-Message-ID: <231516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jbrowse: init at 2.5.0
+Date: Fri, 12 May 2023 18:37:56 +0000
+Message-ID: <231516.patch.fed8eeba5c93@nixpkgs.nixlore.dev>
+In-Reply-To: <231516@nixpkgs.nixlore.dev>
+References: <231516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231516/commits/fed8eeba5c93dbbb71948d73d41e21735d24e0af
 X-GitHub-Login: benwbooth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231516
-base-commit: 4c11be3b1a5e010bb633a45ef69d396b95451638
+ .../science/biology/jbrowse/default.nix       | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/jbrowse/default.nix
+
+diff --git a/pkgs/applications/science/biology/jbrowse/default.nix b/pkgs/applications/science/biology/jbrowse/default.nix
+new file mode 100644
+index 000000000000..3ed6a885aa75
+--- /dev/null
++++ b/pkgs/applications/science/biology/jbrowse/default.nix
+@@ -0,0 +1,39 @@
++{ lib, fetchurl, appimageTools, wrapGAppsHook }:
++
++let
++  pname = "jbrowse";
++  version = "2.5.0";
++
++  src = fetchurl {
++    url = "https://github.com/GMOD/jbrowse-components/releases/download/v${version}/jbrowse-desktop-v${version}-linux.AppImage";
++    sha256 = "sha256-YLsyA+RVoFvjE4MfAtglJYdUgic487SxwdUhvolzBPc=";
++  };
++
++  appimageContents = appimageTools.extractType2 {
++    inherit pname version src;
++  };
++
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++  unshareIpc = false;
++
++  extraInstallCommands = ''
++    mkdir -p $out/bin
++    mv $out/bin/jbrowse-${version} $out/bin/jbrowse-desktop
++
++    install -m 444 -D ${appimageContents}/jbrowse-desktop.desktop $out/share/applications/jbrowse-desktop.desktop
++    install -m 444 -D ${appimageContents}/jbrowse-desktop.png \
++       $out/share/icons/hicolor/512x512/apps/jbrowse-desktop.png
++    substituteInPlace $out/share/applications/jbrowse-desktop.desktop \
++      --replace 'Exec=AppRun --no-sandbox' 'Exec=jbrowse-desktop'
++  '';
++
++  meta = with lib; {
++    description = "The next-generation genome browser";
++    homepage = "https://jbrowse.org/jb2/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ benwbooth ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e91d5c80b64c..f475eed7ffe7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9513,6 +9513,8 @@ with pkgs;
+ 
+   jbofihe = callPackage ../tools/text/jbofihe { };
+ 
++  jbrowse = callPackage ../applications/science/biology/jbrowse { };
++
+   jumanpp = callPackage ../tools/text/jumanpp { };
+ 
+   jump = callPackage ../tools/system/jump { };
