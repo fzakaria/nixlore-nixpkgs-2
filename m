@@ -1,46 +1,47 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tilix: fix build issue with ldc 1.31+
-Date: Fri, 12 May 2023 02:18:36 +0000
-Message-ID: <231392.patch.8be79ddf0a7e@nixpkgs.nixlore.dev>
-In-Reply-To: <231392@nixpkgs.nixlore.dev>
-References: <231392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: patch to fix MAP_32BIT crashes, e.g. Haskell
+Date: Fri, 12 May 2023 02:21:29 +0000
+Message-ID: <231393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231392/commits/8be79ddf0a7e2675690e5389e1eeb1a4f86179a7
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231393
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/tilix/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/terminal-emulators/tilix/default.nix b/pkgs/applications/terminal-emulators/tilix/default.nix
-index 736b0e36d956..fb8d1b56d086 100644
---- a/pkgs/applications/terminal-emulators/tilix/default.nix
-+++ b/pkgs/applications/terminal-emulators/tilix/default.nix
-@@ -16,6 +16,7 @@
- , libunwind
- , appstream
- , nixosTests
-+, fetchpatch
- }:
- 
- stdenv.mkDerivation rec {
-@@ -55,6 +56,15 @@ stdenv.mkDerivation rec {
-     libunwind
-   ];
- 
-+  patches = [
-+    # https://github.com/gnunn1/tilix/issues/2151
-+    (fetchpatch {
-+      name = "tilix-replace-std-xml-with-gmarkup.patch";
-+      url = "https://github.com/gnunn1/tilix/commit/b02779737997a02b98b690e6f8478d28d5e931a5.patch";
-+      hash = "sha256-6p+DomJEZ/hCW8RTjttKsTDsgHZ6eFKj/71TU5O/Ysg=";
-+    })
-+  ];
-+
-   postPatch = ''
-     chmod +x meson_post_install.py
-     patchShebangs meson_post_install.py
+Revert a supposed fix the causes a second regression of memory allocation in
+the "32 bit" zone.
+Such allocations are performed by the GHC RTS linker and some other software.
+This regression has particularly affected hercules-ci-agent and nix-serve-ng.
+See https://github.com/hercules-ci/hercules-ci-agent/issues/514
+
+I've asked the mailing list whether this is reasonably safe to revert, but the test results speak for themselves as far as the mentioned problem goes.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (though rebuilding due to superficial change)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - This regression does not have a suitable test and I consider this kind of problem infeasible to test for, or too high cost to benefit. I have tested the patch using the hercules-ci-agent flake's `checks.x86_64-linux.agent-functional-test` attribute after extending it to include the patch; see https://github.com/hercules-ci/hercules-ci-agent/issues/514
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231393
+base-commit: 0cb867999eec4085e1c9ca61c09b72261fa63bb4
