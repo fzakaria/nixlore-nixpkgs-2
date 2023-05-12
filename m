@@ -1,19 +1,17 @@
-From: "MichaelPachec0" <MichaelPachec0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shikane: init at 0.2.0
-Date: Thu, 11 May 2023 22:06:59 +0000
-Message-ID: <229224.r1423512557@nixpkgs.nixlore.dev>
+Date: Fri, 12 May 2023 01:12:11 +0000
+Message-ID: <229224.c1544964116@nixpkgs.nixlore.dev>
 In-Reply-To: <229224@nixpkgs.nixlore.dev>
 References: <229224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229224#pullrequestreview-1423512557
-X-GitHub-Login: MichaelPachec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229224#issuecomment-1544964116
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Tested, and works perfectly.
-
-Reviewed-by: MichaelPachec0 <MichaelPachec0@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2201
