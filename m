@@ -1,19 +1,27 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: 113.0-1 -> 113.0-3
-Date: Fri, 12 May 2023 21:41:45 +0000
-Message-ID: <231528.r1425186612@nixpkgs.nixlore.dev>
-In-Reply-To: <231528@nixpkgs.nixlore.dev>
-References: <231528@nixpkgs.nixlore.dev>
+Subject: native riscv64-linux: error: cannot bootstrap GHC on this platform ('riscv64-linux' with libc 'defaultLibc')
+Date: Fri, 12 May 2023 21:42:58 +0000
+Message-ID: <231537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231528#pullrequestreview-1425186612
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231537
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
 
-LGTM! Approving this PR from within Librewolf 113.0-3 :) All things seem to be working as expected so far.
+I am trying to ramp back up on riscv64-linux stuff. I have a minimal builder config that cross-compiles. I'm trying to get the "full" interactive config ready to natively build, but it doesn't even evaluate.
 
-Reviewed-by: jchv <jchv@users.noreply.github.com>
+It blows up on GHC. If I were guessing, it seems like some versions of GHC are pulled as binary releases, probably to bootstrap a GHC-from-source build.
+
+However, it seems that GHC does not publish binary releases of GHC.
+
+I'm not in the Haskell scene, so I don't know how to proceed:
+
+1. Ask GHC to publish riscv64 releases? Not sure if they're ready yet, etc
+2. Use an unsupported binary release from ... someone else? Maybe this couldn't/shouldn't be merged, but could live in one of the various riscv64 branches that various folks maintain.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/231537
