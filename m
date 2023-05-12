@@ -1,27 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "xfnw" <xfnw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libclc: 15.0.7 -> 16.0.3; fix cross
-Date: Fri, 12 May 2023 14:11:27 +0000
-Message-ID: <231107.rc1192432397@nixpkgs.nixlore.dev>
-In-Reply-To: <231107.rc1192421643@nixpkgs.nixlore.dev>
-References: <231107@nixpkgs.nixlore.dev> <231107.rc1192421643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bepasty: 0.5.0 -> 1.1.0
+Date: Fri, 12 May 2023 14:14:24 +0000
+Message-ID: <231311.rc1192435784@nixpkgs.nixlore.dev>
+In-Reply-To: <231311.patch.13d5bbfd03eb@nixpkgs.nixlore.dev>
+References: <231311@nixpkgs.nixlore.dev> <231311.patch.13d5bbfd03eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231107#discussion_r1192432397
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231311#discussion_r1192435784
+X-GitHub-Login: xfnw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libclc/default.nix b/pkgs/development/libraries/libclc/default.nix
-> @@ -1,38 +1,48 @@
+> diff --git a/pkgs/development/python-modules/xstatic-asciinema-player/default.nix b/pkgs/development/python-modules/xstatic-asciinema-player/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +                'find_program( LLVM_AS llvm-as PATHS "${buildPackages.llvm_14}/bin" NO_DEFAULT_PATH )' \
-> +      --replace 'find_program( LLVM_LINK llvm-link PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
-> +                'find_program( LLVM_LINK llvm-link PATHS "${buildPackages.llvm_14}/bin" NO_DEFAULT_PATH )' \
-> +      --replace 'find_program( LLVM_OPT opt PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
-> +                'find_program( LLVM_OPT opt PATHS "${buildPackages.llvm_14}/bin" NO_DEFAULT_PATH )' \
-> +      --replace 'find_program( LLVM_SPIRV llvm-spirv PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
-> +                'find_program( LLVM_SPIRV llvm-spirv PATHS "${buildPackages.spirv-llvm-translator}/bin" NO_DEFAULT_PATH )'
-> +  '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+> +    sha256 = "sha256-yA6WC067St82Dm6StaCKdWrRBhmNemswetIO8iodfcw=";
+> +  };
+> +
+> +  # no tests implemented
+> +  doCheck = false;
+> +
+> +  meta = with lib;{
+> +    homepage = "https://github.com/asciinema/asciinema-player";
 
-You're correct, thanks!
+the meta.homepage for this and xstatic-font-awesome, despite being the same as the ones listed at pypi, seem to point to the wrong place? those pages neither mention XStatic nor python
+
+https://github.com/python-xstatic/asciinema-player and https://github.com/python-xstatic/font-awesome look to be closer from some googling
