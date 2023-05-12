@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hvm: 1.0.0 -> 1.0.8
-Date: Fri, 12 May 2023 20:02:50 +0000
-Message-ID: <231490.merged.1683921770@nixpkgs.nixlore.dev>
-In-Reply-To: <231490@nixpkgs.nixlore.dev>
-References: <231490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synapse-bt: 1.0 -> unstable-2023-02-16, build with openssl 3.0
+Date: Fri, 12 May 2023 20:03:55 +0000
+Message-ID: <231517.rc1192753319@nixpkgs.nixlore.dev>
+In-Reply-To: <231517.rc1192727539@nixpkgs.nixlore.dev>
+References: <231517@nixpkgs.nixlore.dev> <231517.rc1192727539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231490
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231517#discussion_r1192753319
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ee9aa3a8c9767e5f77cd6ba0e0211cb120e0791.
+> diff --git a/pkgs/applications/networking/p2p/synapse-bt/default.nix b/pkgs/applications/networking/p2p/synapse-bt/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+> -    rev = version;
+> -    sha256 = "01npv3zwia5d534zdwisd9xfng507adv4qkljf8z0zm0khqqn71a";
+> +    rev = "2165fe22589d7255e497d196c1d42b4c2ace1408";
+> +    hash = "sha256-2irXNgEK9BjRuNu3DUMElmf2vIpGzwoFneAEe97GRh4=";
+>    };
+>  
+> -  cargoSha256 = "0sy0vlpkj967g9lyyh7ska8cpw5xh0g04kj071a32idrqc3dcjb1";
+> +  cargoHash = "sha256-/s99NrQiVhmqGj5+A8VuifJV7bsR0t6gDls41gUaQdc=";
+
+Me too. Weird.
