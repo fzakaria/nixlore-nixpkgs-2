@@ -1,65 +1,31 @@
 From: "Ember Keske" <git@n0emis.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] zammad: link test in passthru.tests
-Date: Fri, 12 May 2023 17:57:46 +0000
-Message-ID: <231512.patch.8c5087c1f669@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zammad: allow on aarch64-linux
+Date: Fri, 12 May 2023 17:57:47 +0000
+Message-ID: <231512.patch.06c774fb8e6d@nixpkgs.nixlore.dev>
 In-Reply-To: <231512@nixpkgs.nixlore.dev>
 References: <231512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231512/commits/8c5087c1f669fea2943259f11867a761c441e2d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231512/commits/06c774fb8e6dc1e9a867df811c93a3a37dc82706
 X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/development/zammad.nix        | 2 +-
- nixos/tests/zammad.nix                               | 2 +-
- pkgs/applications/networking/misc/zammad/default.nix | 2 ++
- 3 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/misc/zammad/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
-index 0faeb4c0e9fa..7dd143eebf12 100644
---- a/nixos/modules/services/development/zammad.nix
-+++ b/nixos/modules/services/development/zammad.nix
-@@ -254,7 +254,7 @@ in
-       preStart = ''
-         # Blindly copy the whole project here.
-         chmod -R +w .
--        rm -rf ./public/assets/*
-+        rm -rf ./public/assets/
-         rm -rf ./tmp/*
-         rm -rf ./log/*
-         cp -r --no-preserve=owner ${cfg.package}/* .
-diff --git a/nixos/tests/zammad.nix b/nixos/tests/zammad.nix
-index 4e466f6e3b9b..7a2d40e82b3e 100644
---- a/nixos/tests/zammad.nix
-+++ b/nixos/tests/zammad.nix
-@@ -4,7 +4,7 @@ import ./make-test-python.nix (
-   {
-     name = "zammad";
- 
--    meta.maintainers = with lib.maintainers; [ garbas taeer ];
-+    meta.maintainers = with lib.maintainers; [ garbas taeer n0emis ];
- 
-     nodes.machine = { config, ... }: {
-       services.zammad.enable = true;
 diff --git a/pkgs/applications/networking/misc/zammad/default.nix b/pkgs/applications/networking/misc/zammad/default.nix
-index d57d3e7c2386..9e6a42462c48 100644
+index 9e6a42462c48..cec2d92df2b3 100644
 --- a/pkgs/applications/networking/misc/zammad/default.nix
 +++ b/pkgs/applications/networking/misc/zammad/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , lib
-+, nixosTests
- , fetchFromGitHub
- , applyPatches
- , bundlerEnv
-@@ -135,6 +136,7 @@ stdenv.mkDerivation {
-   passthru = {
-     inherit rubyEnv yarnEnv;
-     updateScript = [ "${callPackage ./update.nix {}}/bin/update.sh" pname (toString ./.) ];
-+    tests = { inherit (nixosTests) zammad; };
+@@ -143,7 +143,7 @@ stdenv.mkDerivation {
+     description = "Zammad, a web-based, open source user support/ticketing solution.";
+     homepage = "https://zammad.org";
+     license = licenses.agpl3Plus;
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
+     maintainers = with maintainers; [ n0emis garbas taeer ];
    };
- 
-   meta = with lib; {
+ }
