@@ -1,21 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs manual packages miss autoload.
-Date: Fri, 12 May 2023 04:07:36 +0000
-Message-ID: <229386.c1545077682@nixpkgs.nixlore.dev>
-In-Reply-To: <229386@nixpkgs.nixlore.dev>
-References: <229386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vpv: init at 0.8.1
+Date: Fri, 12 May 2023 08:05:08 +0000
+Message-ID: <229180.c1545345465@nixpkgs.nixlore.dev>
+In-Reply-To: <229180@nixpkgs.nixlore.dev>
+References: <229180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229386#issuecomment-1545077682
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229180#issuecomment-1545345465
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, there is another question whether manual packages in nixpkgs should generate the autoloaded file by default or not?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Not generating a `name-autoloads.el` file is a bug to me.
-
-> It is not a big deal to me to modify locally.
-
-It would be good if you make a PR.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/936
