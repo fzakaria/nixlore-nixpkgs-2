@@ -1,40 +1,71 @@
-From: "fee1-dead" <fee1-dead@users.noreply.github.com>
+From: "Deadbeef" <ent3rm4n@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] huggle: 3.4.10 -> 3.4.12
-Date: Fri, 12 May 2023 11:48:41 +0000
-Message-ID: <231460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] huggle: 3.4.10 -> 3.4.12
+Date: Fri, 12 May 2023 11:48:42 +0000
+Message-ID: <231460.patch.ee29d7be2a6b@nixpkgs.nixlore.dev>
+In-Reply-To: <231460@nixpkgs.nixlore.dev>
+References: <231460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231460/commits/ee29d7be2a6b7f268fdec30cd610ccc55ca3b59c
 X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-changes: https://meta.wikimedia.org/wiki/Huggle/Changes and https://github.com/huggle/huggle3-qt-lx/compare/3.1.10...3.1.12
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231460
-base-commit: 9c2e30bd1eb4b0caeb91f3a0ac94d6702aa2656c
+ .../misc/huggle/00-remove-third-party.patch     | 17 +++--------------
+ pkgs/applications/misc/huggle/default.nix       |  4 ++--
+ 2 files changed, 5 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/misc/huggle/00-remove-third-party.patch b/pkgs/applications/misc/huggle/00-remove-third-party.patch
+index e1295e5f54fa..9d7b80063af8 100644
+--- a/pkgs/applications/misc/huggle/00-remove-third-party.patch
++++ b/pkgs/applications/misc/huggle/00-remove-third-party.patch
+@@ -1,8 +1,8 @@
+ diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+-index a37976e..5669366 100644
++index b7530e8f..af94a62d 100644
+ --- a/src/CMakeLists.txt
+ +++ b/src/CMakeLists.txt
+-@@ -59,16 +59,12 @@ if(NOT MINGW AND WIN32)
++@@ -59,8 +59,7 @@ if(NOT MINGW AND WIN32)
+      set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_DEBUG ${CMAKE_CURRENT_BINARY_DIR}/Debug)
+  endif()
+  
+@@ -11,15 +11,4 @@ index a37976e..5669366 100644
+ +include_directories(@libirc_includes@)
+  
+  # YAML
+--option(YAML_CPP_BUILD_TOOLS "Disable tests" OFF)
+--option(YAML_CPP_BUILD_TESTS "Enable testing" OFF)
+--option(YAML_CPP_BUILD_TOOLS "Enable parse tools" OFF)
+--option(BUILD_SHARED_LIBS "Build as shared" ON)
+--include_directories("3rd/yaml-cpp/include/")
+--add_subdirectory(3rd/yaml-cpp)
+-+find_package(YAML-CPP 0.6.3 QUIET)
+-+include_directories(YAML_CPP_INCLUDE_DIR)
+-+
+- if (HUGGLE_EXT)
+-     if(NOT MINGW AND WIN32)
+-         set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE ${CMAKE_CURRENT_BINARY_DIR}/Release/extensions)
++ find_package(YAML-CPP 0.6.3 QUIET)
+diff --git a/pkgs/applications/misc/huggle/default.nix b/pkgs/applications/misc/huggle/default.nix
+index 327457a017b3..a136f1f678ae 100644
+--- a/pkgs/applications/misc/huggle/default.nix
++++ b/pkgs/applications/misc/huggle/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "huggle";
+-  version = "3.4.10";
++  version = "3.4.12";
+ 
+   src = fetchFromGitHub {
+     owner = "huggle";
+     repo = "huggle3-qt-lx";
+     rev = version;
+-    sha256 = "UzoX4kdzYU50W0MUhfpo0HaSfvG3eINNC8u5t/gKuqI=";
++    sha256 = "scNGmMVZ6z9FTQuZCdwRYk0WP5qKfdb/M9Co8TbiMDE=";
+     fetchSubmodules = true;
+   };
+ 
