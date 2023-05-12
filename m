@@ -1,15 +1,23 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimeo: 2022.7 -> 2023
-Date: Fri, 12 May 2023 16:47:50 +0000
-Message-ID: <231497.c1546019536@nixpkgs.nixlore.dev>
-In-Reply-To: <231497@nixpkgs.nixlore.dev>
-References: <231497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea-actions-runner: 0.1.2 -> 0.1.8
+Date: Fri, 12 May 2023 16:49:10 +0000
+Message-ID: <231498.r1424854449@nixpkgs.nixlore.dev>
+In-Reply-To: <231498@nixpkgs.nixlore.dev>
+References: <231498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231497#issuecomment-1546019536
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231498#pullrequestreview-1424854449
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mimeo
+Approved.
+
+Re-used my _nixos-shell_ from #228422.
+I successfully tested the following things :)
+- Runner registration
+- Basic workflow `runs-on:` some `:host` label I registered beforehand
+- Basic workflow `runs-on:` some `:docker://` labels I registered beforehand
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
