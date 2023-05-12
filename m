@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dagger: 0.5.1 -> 0.5.2
-Date: Fri, 12 May 2023 08:46:30 +0000
-Message-ID: <231433.patch.a1ee5591ce09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dagger: fix version test
+Date: Fri, 12 May 2023 08:46:31 +0000
+Message-ID: <231433.patch.fbd72efa2ff6@nixpkgs.nixlore.dev>
 In-Reply-To: <231433@nixpkgs.nixlore.dev>
 References: <231433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231433/commits/a1ee5591ce090e8c6418d0859582b0c71a0cc01a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231433/commits/fbd72efa2ff6b8fc13b3aa825482b092d2981879
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/dagger/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/continuous-integration/dagger/default.nix            | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/continuous-integration/dagger/default.nix b/pkgs/development/tools/continuous-integration/dagger/default.nix
-index 04ec923368d3..11117b3394d2 100644
+index 11117b3394d2..8c2795950507 100644
 --- a/pkgs/development/tools/continuous-integration/dagger/default.nix
 +++ b/pkgs/development/tools/continuous-integration/dagger/default.nix
-@@ -2,16 +2,16 @@
+@@ -18,11 +18,12 @@ buildGoModule rec {
+     "cmd/dagger"
+   ];
  
- buildGoModule rec {
-   pname = "dagger";
--  version = "0.5.1";
-+  version = "0.5.2";
+-  ldflags = [ "-s" "-w" "-X github.com/dagger/dagger/internal/engine.Version=${version}" ];
++  ldflags = [ "-s" "-w" "-X=github.com/dagger/dagger/internal/engine.Version=${version}" ];
  
-   src = fetchFromGitHub {
-     owner = "dagger";
-     repo = "dagger";
-     rev = "v${version}";
--    hash = "sha256-8RYfLuIFF/J7BSan+C135ntg1/CYuvUhcueKiccMPIo=";
-+    hash = "sha256-vFKq7sa41KSfV4+vgsZLEfiF2iwd4O6BwXkVXQPJ7n0=";
+   passthru.tests.version = testers.testVersion {
+     package = dagger;
+     command = "dagger version";
++    version = "v${version}";
    };
  
--  vendorHash = "sha256-w8eWWyKEedEopQyliKKDNOn00KDlcrZHXK/8LMFvx7o=";
-+  vendorHash = "sha256-/S72x0KqEKIRiRP66InZcQaTvRY1kQRTvs+Ceo0bMCA=";
-   proxyVendor = true;
- 
-   subPackages = [
+   meta = with lib; {
