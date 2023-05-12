@@ -1,41 +1,37 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tremor-rs: fix build, unpin openssl
-Date: Fri, 12 May 2023 22:26:11 +0000
-Message-ID: <231545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tremor-rs: fix build
+Date: Fri, 12 May 2023 22:26:12 +0000
+Message-ID: <231545.patch.a0e5ea99ea57@nixpkgs.nixlore.dev>
+In-Reply-To: <231545@nixpkgs.nixlore.dev>
+References: <231545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231545/commits/a0e5ea99ea5726b85fbe29c6dea82e359af85903
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF #230712
-unpin openssl #210452
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231545
-base-commit: d6259e6e5daf6ca16083bf7366f93d48f4746931
+ pkgs/tools/misc/tremor-rs/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
+index eadaae84eb60..91944817f3d8 100644
+--- a/pkgs/tools/misc/tremor-rs/default.nix
++++ b/pkgs/tools/misc/tremor-rs/default.nix
+@@ -38,6 +38,14 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [ openssl ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security libiconv ];
+ 
++  # relax lints to fix an error caused by invalid macro_export
++  # error: `log_error` isn't a valid `#[macro_export]` argument
++  # note: `#[deny(invalid_macro_export_arguments)]` implied by `#[deny(warnings)]`
++  postPatch = ''
++    substituteInPlace src/lib.rs \
++      --replace '#![deny(' '#![warn('
++  '';
++
+   # TODO export TREMOR_PATH($out/lib) variable
+   postInstall = ''
+     # Copy the standard library to $out/lib
