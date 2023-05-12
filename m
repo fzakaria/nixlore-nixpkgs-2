@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wch-isp: init at 0.2.4
-Date: Thu, 11 May 2023 21:36:44 +0000
-Message-ID: <226248.merged.1683841004@nixpkgs.nixlore.dev>
-In-Reply-To: <226248@nixpkgs.nixlore.dev>
-References: <226248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nitter: update module options
+Date: Fri, 12 May 2023 07:00:43 +0000
+Message-ID: <226116.c1545270381@nixpkgs.nixlore.dev>
+In-Reply-To: <226116@nixpkgs.nixlore.dev>
+References: <226116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226248
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226116#issuecomment-1545270381
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1b7a763552e4b5ddffc7d67992147d4ab875ea0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/935
