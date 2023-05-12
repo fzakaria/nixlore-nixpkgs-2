@@ -1,22 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/x11/hardware/libinput: enable by default
-Date: Fri, 12 May 2023 14:09:56 +0000
-Message-ID: <231293.rc1192430669@nixpkgs.nixlore.dev>
-In-Reply-To: <231293.patch.9fec1a09bd30@nixpkgs.nixlore.dev>
-References: <231293@nixpkgs.nixlore.dev> <231293.patch.9fec1a09bd30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libclc: 15.0.7 -> 16.0.3; fix cross
+Date: Fri, 12 May 2023 14:11:27 +0000
+Message-ID: <231107.rc1192432397@nixpkgs.nixlore.dev>
+In-Reply-To: <231107.rc1192421643@nixpkgs.nixlore.dev>
+References: <231107@nixpkgs.nixlore.dev> <231107.rc1192421643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231293#discussion_r1192430669
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231107#discussion_r1192432397
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -265,6 +265,8 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - [services.xserver.videoDrivers](options.html#opt-services.xserver.videoDrivers) now defaults to the `modesetting` driver over device-specific ones. The `radeon`, `amdgpu` and `nouveau` drivers are still available, but effectively unmaintained and not recommended for use.
->  
-> +- [services.xserver.libinput.enable](options.html#opt-services.xserver.libinput.enable) is now set by default, enabling the more actively maintained and consistently behaved input device driver.
+> diff --git a/pkgs/development/libraries/libclc/default.nix b/pkgs/development/libraries/libclc/default.nix
+> @@ -1,38 +1,48 @@
+> [...]
+> +                'find_program( LLVM_AS llvm-as PATHS "${buildPackages.llvm_14}/bin" NO_DEFAULT_PATH )' \
+> +      --replace 'find_program( LLVM_LINK llvm-link PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
+> +                'find_program( LLVM_LINK llvm-link PATHS "${buildPackages.llvm_14}/bin" NO_DEFAULT_PATH )' \
+> +      --replace 'find_program( LLVM_OPT opt PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
+> +                'find_program( LLVM_OPT opt PATHS "${buildPackages.llvm_14}/bin" NO_DEFAULT_PATH )' \
+> +      --replace 'find_program( LLVM_SPIRV llvm-spirv PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
+> +                'find_program( LLVM_SPIRV llvm-spirv PATHS "${buildPackages.spirv-llvm-translator}/bin" NO_DEFAULT_PATH )'
+> +  '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
 
-Cross-references should only use `#anchor` as link target. Otherwise it will be considered a regular URL and not checked.
+You're correct, thanks!
