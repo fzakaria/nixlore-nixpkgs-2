@@ -1,24 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rshim for Nvidia BlueField
-Date: Fri, 12 May 2023 17:02:28 +0000
-Message-ID: <231481.rc1192611458@nixpkgs.nixlore.dev>
-In-Reply-To: <231481.patch.5435eaaa4d34@nixpkgs.nixlore.dev>
-References: <231481@nixpkgs.nixlore.dev> <231481.patch.5435eaaa4d34@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimeo: 2022.7 -> 2023
+Date: Fri, 12 May 2023 17:03:21 +0000
+Message-ID: <231497.merged.1683911001@nixpkgs.nixlore.dev>
+In-Reply-To: <231497@nixpkgs.nixlore.dev>
+References: <231497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231481#discussion_r1192611458
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231497
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/rshim.nix b/nixos/modules/services/misc/rshim.nix
-> @@ -0,0 +1,97 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +let
-> +  cfg = config.services.rshim;
-> +
-> +  rshimCommand = [ "${cfg.package}/bin/rshim" ]
-
-you should use `escapeShellArguments`
+Merged into master as 0e2b377970a98e357dade09af4c4844f2fe7c195.
