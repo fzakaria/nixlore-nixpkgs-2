@@ -1,40 +1,51 @@
-From: "Chickensoupwithrice" <Chickensoupwithrice@users.noreply.github.com>
+From: "Anish Lakhwara" <anish+github@lakhwara.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/freshrss: Wait after network and database
-Date: Fri, 12 May 2023 10:45:52 +0000
-Message-ID: <231447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/freshrss: Wait after network and database
+Date: Fri, 12 May 2023 10:45:53 +0000
+Message-ID: <231447.patch.a7f8bef9720c@nixpkgs.nixlore.dev>
+In-Reply-To: <231447@nixpkgs.nixlore.dev>
+References: <231447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231447/commits/a7f8bef9720c1b4464dd07641b0fa69f828ffe42
 X-GitHub-Login: Chickensoupwithrice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add `after` to `freshrss-config` to wait for network and database start up before executing the script to ensure doesn't fail on database upgrades.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231447
-base-commit: 95be94370d09f97f6af6a1df1eb9649b5260724e
+ nixos/modules/services/web-apps/freshrss.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
+index 89e29f7ccb51..cde46633312b 100644
+--- a/nixos/modules/services/web-apps/freshrss.nix
++++ b/nixos/modules/services/web-apps/freshrss.nix
+@@ -3,7 +3,8 @@
+ with lib;
+ let
+   cfg = config.services.freshrss;
+-
++  usePostgresql = cfg.database.type == "pgsql";
++  useMysql = cfg.database.type == "mysql";
+   poolName = "freshrss";
+ in
+ {
+@@ -243,6 +244,9 @@ in
+         in
+         {
+           description = "Set up the state directory for FreshRSS before use";
++          wants = [ "network-online.target" ];
++          after = [ "network-online.target" ];
++          bindsTo = [ ] ++ optional usePostgresql "postgresql.service" ++ optional useMysql "mysql.service";
+           wantedBy = [ "multi-user.target" ];
+           serviceConfig = defaultServiceConfig //{
+             Type = "oneshot";
+@@ -273,6 +277,8 @@ in
+ 
+       systemd.services.freshrss-updater = {
+         description = "FreshRSS feed updater";
++        wants = [ "network-online.target" ];
++        bindsTo = [ ] ++ optional usePostgresql "postgresql.service" ++ optional useMysql "mysql.service";
+         after = [ "freshrss-config.service" ];
+         wantedBy = [ "multi-user.target" ];
+         startAt = "*:0/5";
