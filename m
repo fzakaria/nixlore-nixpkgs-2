@@ -1,29 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/doas: add options for sudo shim
-Date: Fri, 12 May 2023 13:40:50 +0000
-Message-ID: <228387.rc1192394795@nixpkgs.nixlore.dev>
-In-Reply-To: <228387.patch.eb2b42aea55f@nixpkgs.nixlore.dev>
-References: <228387@nixpkgs.nixlore.dev> <228387.patch.eb2b42aea55f@nixpkgs.nixlore.dev>
+Date: Fri, 12 May 2023 13:41:44 +0000
+Message-ID: <228387.c1545771184@nixpkgs.nixlore.dev>
+In-Reply-To: <228387@nixpkgs.nixlore.dev>
+References: <228387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228387#discussion_r1192394795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228387#issuecomment-1545771184
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/doas.nix b/nixos/modules/security/doas.nix
-> @@ -43,34 +41,45 @@ let
-> [...]
-> -        Whether to enable the {command}`doas` command, which allows
-> -        non-root users to execute commands as root.
-> -      '';
-> -    };
-> +    enable = mkEnableOption (mdDoc ''
-> +      {command}`doas` command, which allows
-> +      non-root users to execute commands as root
-> +      '');
+> Also I removed `lib.` due to global `with lib;`. I did it for the sake of consistency, since most of the functions weren't using `lib.` anyway. I now noticed that global `with lib;` is considered an antipattern, however I don't think there are consensus on this topic, or I didn't find it. So I can either keep it the way it is, revert it to an inconsistent state, or remove global `with lib;` in a separate commit. Not sure which one is better due to lack of consensus.
 
-```suggestion
-    enable = mkEnableOption (mdDoc "{command}`doas` command, which allows non-root users to excute commands as root");
-```
+I would just leave it as is, as it does not really matter. Using with over the entire file is an anti pattern but for modules widely accepted.
