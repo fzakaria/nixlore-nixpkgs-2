@@ -1,39 +1,42 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unityhub: update dependency openssl_1_1 -> openssl_3
-Date: Fri, 12 May 2023 22:41:04 +0000
-Message-ID: <231547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unityhub: update FHS dep openssl_1_1 -> openssl_3
+Date: Fri, 12 May 2023 22:41:05 +0000
+Message-ID: <231547.patch.578b1cd844e3@nixpkgs.nixlore.dev>
+In-Reply-To: <231547@nixpkgs.nixlore.dev>
+References: <231547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231547/commits/578b1cd844e30d257af47162df000662e717e7ab
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Updates OpenSSL dependency to OpenSSL 3 as per #210452. Seems to work without requiring any package updates, perhaps was enabled by a previous update.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231547
-base-commit: d6259e6e5daf6ca16083bf7366f93d48f4746931
+ pkgs/development/tools/unityhub/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/unityhub/default.nix b/pkgs/development/tools/unityhub/default.nix
+index 113af6161d89..6341c229999a 100644
+--- a/pkgs/development/tools/unityhub/default.nix
++++ b/pkgs/development/tools/unityhub/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, stdenv, fetchurl, dpkg, makeWrapper, buildFHSEnv
++{ lib
++, stdenv
++, fetchurl
++, dpkg
++, makeWrapper
++, buildFHSEnv
+ , extraPkgs ? pkgs: [ ]
+ , extraLibs ? pkgs: [ ]
+ }:
+@@ -62,7 +67,7 @@ stdenv.mkDerivation rec {
+ 
+       # Unity Hub additional dependencies
+       libva
+-      openssl_1_1
++      openssl
+       cairo
+       xdg-utils
+       libnotify
