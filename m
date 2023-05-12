@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hugegraph: init at 1.0.0
-Date: Fri, 12 May 2023 09:55:12 +0000
-Message-ID: <200756.rc1192164782@nixpkgs.nixlore.dev>
-In-Reply-To: <200756.patch.ae274736203e@nixpkgs.nixlore.dev>
-References: <200756@nixpkgs.nixlore.dev> <200756.patch.ae274736203e@nixpkgs.nixlore.dev>
+Date: Fri, 12 May 2023 10:08:32 +0000
+Message-ID: <200756.c1545505408@nixpkgs.nixlore.dev>
+In-Reply-To: <200756@nixpkgs.nixlore.dev>
+References: <200756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200756#discussion_r1192164782
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200756#issuecomment-1545505408
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/janusgraph/unwrapped.nix b/pkgs/servers/nosql/janusgraph/unwrapped.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +        -name _remote.repositories \
-> +        -delete
-> +      runHook postInstall
-> +    '';
-> +
-> +    dontFixup = true;
-> +    dontConfigure = true;
-> +    outputHashAlgo = "sha256";
-
-```suggestion
-```
+@SuperSandro2000 all conversations resolved, I also rebased against current master.
