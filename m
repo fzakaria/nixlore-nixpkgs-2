@@ -1,19 +1,23 @@
-From: "bmillwood" <bmillwood@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc: Make xss optional
-Date: Tue, 09 May 2023 16:59:05 +0000
-Message-ID: <203272.c1540539483@nixpkgs.nixlore.dev>
-In-Reply-To: <203272@nixpkgs.nixlore.dev>
-References: <203272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stm32cubemx: add working desktop file
+Date: Fri, 12 May 2023 09:23:27 +0000
+Message-ID: <203422.rc1192131524@nixpkgs.nixlore.dev>
+In-Reply-To: <203422.patch.b8b52d7668fb@nixpkgs.nixlore.dev>
+References: <203422@nixpkgs.nixlore.dev> <203422.patch.b8b52d7668fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203272#issuecomment-1540539483
-X-GitHub-Login: bmillwood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203422#discussion_r1192131524
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(sorry for forgetting about this for a while)
+> diff --git a/pkgs/development/embedded/stm32/stm32cubemx/default.nix b/pkgs/development/embedded/stm32/stm32cubemx/default.nix
+> @@ -52,6 +54,19 @@ stdenv.mkDerivation rec {
+>            $out/share/icons/hicolor/"$size"x"$size"/apps/${pname}.png
+>        fi
+>      done;
+> +
+> +    cat << EOF > $out/share/applications/stm32cubemx.desktop
 
-> I wonder if we should create a new package like boinc-no-idle-detection and then make that the default for the NixOS module.
-
-Yeah, possibly. Do you want me to try to put that together as part of this PR, or can we go ahead with this one as-is? (I was trying to get away with a small PR because it saves me having to form a more detailed understanding of the broader nixpkgs infra, especially the tests :) )
+I would rather see these contents live in a separate `stm32cubemx.desktop` file, which you can then link via string interpolation.
