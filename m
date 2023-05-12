@@ -1,23 +1,45 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyside6: cleanup, fix build on darwin
-Date: Fri, 12 May 2023 00:45:09 +0000
-Message-ID: <231325.rc1191804475@nixpkgs.nixlore.dev>
-In-Reply-To: <231325.patch.54d9d20dc9fa@nixpkgs.nixlore.dev>
-References: <231325@nixpkgs.nixlore.dev> <231325.patch.54d9d20dc9fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.langchain: 0.0.163 -> 0.0.166
+Date: Fri, 12 May 2023 00:46:02 +0000
+Message-ID: <231383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231325#discussion_r1191804475
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231383
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyside6/default.nix b/pkgs/development/python-modules/pyside6/default.nix
-> @@ -15,7 +16,7 @@ stdenv.mkDerivation rec {
->  
->    sourceRoot = "pyside-setup-everywhere-src-${lib.versions.majorMinor version}/sources/${pname}";
->  
-> -  postPatch = ''
-> +  postPatch = lib.optionalString stdenv.isLinux ''
+diff:
+  https://github.com/hwchase17/langchain/compare/v0.0.163...v0.0.166
+changelogs:
+  https://github.com/hwchase17/langchain/releases/tag/v0.0.164
+  https://github.com/hwchase17/langchain/releases/tag/v0.0.165
+  https://github.com/hwchase17/langchain/releases/tag/v0.0.166
 
-Might be worth adding a comment that currently the optional modules are broken on macOS
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231383
+base-commit: d514ad5180d03b507e7004001a20fc7fb377a2d7
