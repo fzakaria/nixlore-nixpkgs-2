@@ -1,50 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python310Packages.icnsutil: add pythonImportsCheck
-Date: Fri, 12 May 2023 06:14:53 +0000
-Message-ID: <231417.patch.8340587cfd70@nixpkgs.nixlore.dev>
-In-Reply-To: <231417@nixpkgs.nixlore.dev>
-References: <231417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flyctl: update 0.1.0 -> 0.1.2.
+Date: Fri, 12 May 2023 06:24:21 +0000
+Message-ID: <231418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231417/commits/8340587cfd7069eb78ed05629634f8a7dea5cbc3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231418
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/icnsutil/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/icnsutil/default.nix b/pkgs/development/python-modules/icnsutil/default.nix
-index cb5aa5c0e363..46c1fcae3fac 100644
---- a/pkgs/development/python-modules/icnsutil/default.nix
-+++ b/pkgs/development/python-modules/icnsutil/default.nix
-@@ -1,7 +1,7 @@
- { lib
--, python
--, fetchFromGitHub
- , buildPythonPackage
-+, fetchFromGitHub
-+, python
- , pythonOlder
- }:
- 
-@@ -19,13 +19,15 @@ buildPythonPackage rec {
-     hash = "sha256-tiq8h6s2noWLBIOIWcj8jfSqJFN01ee2uoHN4aFwn7s=";
-   };
- 
--  doCheck = true;
--
-   checkPhase = ''
-     ${python.interpreter} tests/test_icnsutil.py
-     ${python.interpreter} tests/test_cli.py
-   '';
- 
-+  pythonImportsCheck = [
-+    "icnsutil"
-+  ];
-+
-   meta = with lib; {
-     description = "Create and extract .icns files";
-     homepage = "https://github.com/relikd/icnsutil";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231418
+base-commit: 790a208ab942ea6ae537b5d008c800d352af22c5
