@@ -1,31 +1,29 @@
-From: "Ember Keske" <git@n0emis.eu>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zammad: allow on aarch64-linux
-Date: Fri, 12 May 2023 17:57:47 +0000
-Message-ID: <231512.patch.06c774fb8e6d@nixpkgs.nixlore.dev>
-In-Reply-To: <231512@nixpkgs.nixlore.dev>
-References: <231512@nixpkgs.nixlore.dev>
+Subject: Add nixpkgs tooling for `pnpm-lock.yaml`
+Date: Fri, 12 May 2023 17:58:06 +0000
+Message-ID: <231513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231512/commits/06c774fb8e6dc1e9a867df811c93a3a37dc82706
-X-GitHub-Login: n0emis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231513
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/misc/zammad/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+# Issue description
 
-diff --git a/pkgs/applications/networking/misc/zammad/default.nix b/pkgs/applications/networking/misc/zammad/default.nix
-index 9e6a42462c48..cec2d92df2b3 100644
---- a/pkgs/applications/networking/misc/zammad/default.nix
-+++ b/pkgs/applications/networking/misc/zammad/default.nix
-@@ -143,7 +143,7 @@ stdenv.mkDerivation {
-     description = "Zammad, a web-based, open source user support/ticketing solution.";
-     homepage = "https://zammad.org";
-     license = licenses.agpl3Plus;
--    platforms = [ "x86_64-linux" ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-     maintainers = with maintainers; [ n0emis garbas taeer ];
-   };
- }
+We have [`buildNpmPackage`](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/javascript.section.md#buildnpmpackage-javascript-buildnpmpackage) for `package-lock.json`, and [`mkYarnPackage`](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/javascript.section.md#mkyarnpackage-javascript-yarn2nix-mkyarnpackage) for `yarn.lock`.
+
+However we currently have no tooling available in nixpkgs to build JS packages that make use of `pnpm-lock.yaml`.
+
+# Proposed solution
+
+Add support to `pnpm-lock.yaml` through e.g: `mkPnpmPackage`.
+
+# Alternatives
+
+I [have packaged](#224216) [`pnpm-lock-export`](https://github.com/cvent/pnpm-lock-export) for use in packaging the next version of Woodpecker's front-end in my personal configuration with the available tooling. 
+Unfortunately that tools [does not support the latest version of the lock file](https://github.com/cvent/pnpm-lock-export/blob/8107d6e249525ad74bd1ce59ae3dfa5b48e17197/src/pnpm/index.ts#LL7C7-L7C47), so it was quickly made useless for my usage once upstream updated their repo...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/231513
