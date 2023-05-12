@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add OpenPrinting Printer Applications and support libraries (for PPD-less CUPS)
-Date: Sun, 07 May 2023 20:39:16 +0000
-Message-ID: <211615.r1415947317@nixpkgs.nixlore.dev>
-In-Reply-To: <211615@nixpkgs.nixlore.dev>
-References: <211615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14}: Disable tests on RISC-V
+Date: Fri, 12 May 2023 07:02:46 +0000
+Message-ID: <211728.c1545272892@nixpkgs.nixlore.dev>
+In-Reply-To: <211728@nixpkgs.nixlore.dev>
+References: <211728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615#pullrequestreview-1415947317
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211728#issuecomment-1545272892
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice. Hopefully this will be also useful for packaging cpdb as described in [OpenPrinting LAS presentation](https://www.youtube.com/watch?v=3-_aUNZMvko&t=23760s).
-
-Just a few minor suggestions.
+Which board was LLVM15 tested on? I tried to build LLVM on my visionfive2, and there is still one test failing (I don’t have a full build log at hand right now, but I’m pretty sure that was `PerfEventTest`). So maybe disable tests for LLVM15 too?
