@@ -1,24 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/filesystems: init erofs
-Date: Fri, 12 May 2023 16:43:34 +0000
-Message-ID: <231283.rc1192595781@nixpkgs.nixlore.dev>
-In-Reply-To: <231283.rc1191233930@nixpkgs.nixlore.dev>
-References: <231283@nixpkgs.nixlore.dev> <231283.rc1191233930@nixpkgs.nixlore.dev>
+Date: Fri, 12 May 2023 16:50:24 +0000
+Message-ID: <231283.rc1192601434@nixpkgs.nixlore.dev>
+In-Reply-To: <231283.patch.fa09e0a3c7cc@nixpkgs.nixlore.dev>
+References: <231283@nixpkgs.nixlore.dev> <231283.patch.fa09e0a3c7cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231283#discussion_r1192595781
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231283#discussion_r1192601434
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-> @@ -319,7 +319,12 @@ checkFS() {
->  
->      echo "checking $device..."
->  
-> -    fsck -V -a "$device"
-> +    if [ "$fsType" = erofs ]; then
-> +        # fsck.erofs does not support the same arguments as the "generic" fsck
+> diff --git a/nixos/modules/tasks/filesystems/erofs.nix b/nixos/modules/tasks/filesystems/erofs.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +in
+> +
+> +{
+> +  config = lib.mkIf (inInitrd || inSystem) {
+> +
+> +    system.fsPackages = [ pkgs.erofs-utils ];
+> +
+> +    boot.initrd.kernelModules = lib.mkIf inInitrd [ "erofs" ];
 
-I just removed it with a comment that fsck.erofs is experimental.
+Is `availableKernelModules` not enough here?
