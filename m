@@ -1,49 +1,76 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.thumbfast: init at unstable-2023-05-12
-Date: Fri, 12 May 2023 13:30:12 +0000
-Message-ID: <231474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.thumbfast: init at unstable-2023-05-12
+Date: Fri, 12 May 2023 13:30:13 +0000
+Message-ID: <231474.patch.a16f66e40758@nixpkgs.nixlore.dev>
+In-Reply-To: <231474@nixpkgs.nixlore.dev>
+References: <231474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231474/commits/a16f66e4075861aaae2b53eb1741b0a3e363d64e
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#231469
-
-Can be run with
-```
-NIXPKGS_ALLOW_UNFREE=1 nix build -I nixpkgs=flake:github:apfelkuchen6/nixpkgs/mpv-thumbfast --impure \
-    --expr 'with import <nixpkgs> {};
-    pkgs.wrapMpv pkgs.mpv-unwrapped {
-      scripts = [ pkgs.mpvScripts.uosc pkgs.mpvScripts.thumbfast ];
-    }'
-./result/bin/mpv /path/to/test/file.mkv
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231474
-base-commit: fe2c56972e8c50c635c09ccf6fa825c79d8dfb86
+ .../video/mpv/scripts/thumbfast.nix           | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/video/mpv/scripts/thumbfast.nix
+
+diff --git a/pkgs/applications/video/mpv/scripts/thumbfast.nix b/pkgs/applications/video/mpv/scripts/thumbfast.nix
+new file mode 100644
+index 000000000000..7614cc171e8c
+--- /dev/null
++++ b/pkgs/applications/video/mpv/scripts/thumbfast.nix
+@@ -0,0 +1,38 @@
++{ lib, stdenvNoCC, fetchFromGitHub, mpv-unwrapped }:
++
++stdenvNoCC.mkDerivation {
++  name = "mpv-thumbfast";
++  version = "unstable-2023-05-12";
++
++  src = fetchFromGitHub {
++    owner = "po5";
++    repo = "thumbfast";
++    rev = "10e9f6133d4ea88e3e5d154969abfaee17173570";
++    hash = "sha256-3fzkAR/itgheXQHTr30XPQR3NpYpIVeZfkcBxEoAnGg=";
++  };
++
++  postPatch = ''
++    substituteInPlace thumbfast.lua \
++      --replace 'mpv_path = "mpv"' 'mpv_path = "${lib.getBin mpv-unwrapped}/bin/mpv"'
++  '';
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/mpv/scripts
++    cp -r thumbfast.lua $out/share/mpv/scripts/thumbfast.lua
++
++    runHook postInstall
++  '';
++
++  passthru.scriptName = "thumbfast.lua";
++
++  meta = {
++    description = "High-performance on-the-fly thumbnailer for mpv";
++    homepage = "https://github.com/po5/thumbfast";
++    license = lib.licenses.unfree; # no explicit licensing information available at this time
++    maintainers = with lib.maintainers; [ apfelkuchen6 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 195ab5e9155a..ebbb7a2883f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32489,6 +32489,7 @@ with pkgs;
+     mpvacious = callPackage ../applications/video/mpv/scripts/mpvacious.nix { };
+     simple-mpv-webui = callPackage ../applications/video/mpv/scripts/simple-mpv-webui.nix { };
+     sponsorblock = callPackage ../applications/video/mpv/scripts/sponsorblock.nix { };
++    thumbfast = callPackage ../applications/video/mpv/scripts/thumbfast.nix { };
+     thumbnail = callPackage ../applications/video/mpv/scripts/thumbnail.nix { };
+     uosc = callPackage ../applications/video/mpv/scripts/uosc.nix { };
+     vr-reversal = callPackage ../applications/video/mpv/scripts/vr-reversal.nix { };
