@@ -1,39 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.icnsutil: disable on unsupported Python releases
-Date: Fri, 12 May 2023 06:14:52 +0000
-Message-ID: <231417.patch.09a892f832d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.icnsutil: add pythonImportsCheck
+Date: Fri, 12 May 2023 06:14:53 +0000
+Message-ID: <231417.patch.8340587cfd70@nixpkgs.nixlore.dev>
 In-Reply-To: <231417@nixpkgs.nixlore.dev>
 References: <231417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231417/commits/09a892f832d081c39b30f3a8da4e496f4906bd97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231417/commits/8340587cfd7069eb78ed05629634f8a7dea5cbc3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add format
 ---
- pkgs/development/python-modules/icnsutil/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/icnsutil/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/icnsutil/default.nix b/pkgs/development/python-modules/icnsutil/default.nix
-index 2365bab42e65..cb5aa5c0e363 100644
+index cb5aa5c0e363..46c1fcae3fac 100644
 --- a/pkgs/development/python-modules/icnsutil/default.nix
 +++ b/pkgs/development/python-modules/icnsutil/default.nix
-@@ -2,11 +2,15 @@
- , python
- , fetchFromGitHub
+@@ -1,7 +1,7 @@
+ { lib
+-, python
+-, fetchFromGitHub
  , buildPythonPackage
-+, pythonOlder
++, fetchFromGitHub
++, python
+ , pythonOlder
  }:
  
- buildPythonPackage rec {
-   pname = "icnsutil";
-   version = "1.1.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+@@ -19,13 +19,15 @@ buildPythonPackage rec {
+     hash = "sha256-tiq8h6s2noWLBIOIWcj8jfSqJFN01ee2uoHN4aFwn7s=";
+   };
  
-   src = fetchFromGitHub {
-     owner = "relikd";
+-  doCheck = true;
+-
+   checkPhase = ''
+     ${python.interpreter} tests/test_icnsutil.py
+     ${python.interpreter} tests/test_cli.py
+   '';
+ 
++  pythonImportsCheck = [
++    "icnsutil"
++  ];
++
+   meta = with lib; {
+     description = "Create and extract .icns files";
+     homepage = "https://github.com/relikd/icnsutil";
