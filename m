@@ -1,12 +1,12 @@
 From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] budgiePlugins.budgie-user-indicator-redux: init at 1.0.1
-Date: Fri, 12 May 2023 00:18:57 +0000
-Message-ID: <231378.patch.813b23d9f155@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/budgie: Update description for sessionPath, add example for extraPlugins
+Date: Fri, 12 May 2023 00:18:58 +0000
+Message-ID: <231378.patch.8e01b9d98ce1@nixpkgs.nixlore.dev>
 In-Reply-To: <231378@nixpkgs.nixlore.dev>
 References: <231378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231378/commits/813b23d9f155a11f37edf006b741b0e837f156c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231378/commits/8e01b9d98ce1113b53127db93601334aa0967add
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,76 +14,54 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
 ---
- .../budgie-user-indicator-redux/default.nix   | 53 +++++++++++++++++++
- pkgs/desktops/budgie/plugins/default.nix      |  1 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/desktops/budgie/plugins/budgie-user-indicator-redux/default.nix
+ .../services/x11/desktop-managers/budgie.nix   | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/budgie/plugins/budgie-user-indicator-redux/default.nix b/pkgs/desktops/budgie/plugins/budgie-user-indicator-redux/default.nix
-new file mode 100644
-index 000000000000..0d031dbaeb5a
---- /dev/null
-+++ b/pkgs/desktops/budgie/plugins/budgie-user-indicator-redux/default.nix
-@@ -0,0 +1,53 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, accountsservice
-+, budgie
-+, gtk3
-+, intltool
-+, libgee
-+, libpeas
-+, meson
-+, ninja
-+, pkg-config
-+, sassc
-+, vala
-+}:
+diff --git a/nixos/modules/services/x11/desktop-managers/budgie.nix b/nixos/modules/services/x11/desktop-managers/budgie.nix
+index 2eff81750d9e..b7341d4d8b49 100644
+--- a/nixos/modules/services/x11/desktop-managers/budgie.nix
++++ b/nixos/modules/services/x11/desktop-managers/budgie.nix
+@@ -45,10 +45,15 @@ in {
+       enable = mkEnableOption (mdDoc "the Budgie desktop");
+ 
+       sessionPath = mkOption {
+-        description = mdDoc "Additional list of packages to be added to the session search path. Useful for GSettings-conditional autostart.";
+-        type = with types; listOf package;
+-        example = literalExpression "[ pkgs.budgie.budgie-desktop-view ]";
++        description = lib.mdDoc ''
++          Additional list of packages to be added to the session search path.
++          Useful for GSettings-conditional autostart.
 +
-+stdenv.mkDerivation rec {
-+  pname = "budgie-user-indicator-redux";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "EbonJaeger";
-+    repo = "budgie-user-indicator-redux";
-+    rev = "v${version}";
-+    hash = "sha256-HGfcNlkIQD9nNzHm97LpNz3smYwDhxu4EArPo6msahI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    intltool
-+    meson
-+    ninja
-+    pkg-config
-+    vala
-+  ];
-+
-+  buildInputs = [
-+    accountsservice
-+    budgie.budgie-desktop
-+    gtk3
-+    libgee
-+    libpeas
-+    sassc
-+  ];
-+
-+  meta = with lib; {
-+    description = "Manage your user session from the Budgie panel";
-+    homepage = "https://github.com/EbonJaeger/budgie-user-indicator-redux";
-+    changelog = "https://github.com/EbonJaeger/budgie-user-indicator-redux/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.federicoschonborn ];
-+  };
-+}
-diff --git a/pkgs/desktops/budgie/plugins/default.nix b/pkgs/desktops/budgie/plugins/default.nix
-index 290618e9924d..e096802b6600 100644
---- a/pkgs/desktops/budgie/plugins/default.nix
-+++ b/pkgs/desktops/budgie/plugins/default.nix
-@@ -1,3 +1,4 @@
- { callPackage }: {
-   budgie-analogue-clock-applet = callPackage ./budgie-analogue-clock-applet { };
-+  budgie-user-indicator-redux = callPackage ./budgie-user-indicator-redux { };
- }
++          Note that this should be a last resort; patching the package is preferred (see GPaste).
++        '';
++        type = types.listOf types.package;
+         default = [];
++        example = literalExpression "[ pkgs.gnome.gpaste ]";
+       };
+ 
+       extraGSettingsOverrides = mkOption {
+@@ -59,20 +64,21 @@ in {
+ 
+       extraGSettingsOverridePackages = mkOption {
+         description = mdDoc "List of packages for which GSettings are overridden.";
+-        type = with types; listOf path;
++        type = types.listOf types.path;
+         default = [];
+       };
+ 
+       extraPlugins = mkOption {
+         description = mdDoc "Extra plugins for the Budgie desktop";
+-        type = with types; listOf package;
++        type = types.listOf types.package;
+         default = [];
++        example = literalExpression "[ pkgs.budgiePlugins.budgie-analogue-clock-applet ]";
+       };
+     };
+ 
+     environment.budgie.excludePackages = mkOption {
+       description = mdDoc "Which packages Budgie should exclude from the default environment.";
+-      type = with types; listOf package;
++      type = types.listOf types.package;
+       default = [];
+       example = literalExpression "[ pkgs.mate-terminal ]";
+     };
