@@ -1,38 +1,52 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zrythm: 1.0.0-beta.4.6.3 -> 1.0.0-beta.4.9.1
-Date: Fri, 12 May 2023 15:13:19 +0000
-Message-ID: <231486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zrythm: 1.0.0-beta.4.6.3 -> 1.0.0-beta.4.9.1
+Date: Fri, 12 May 2023 15:13:20 +0000
+Message-ID: <231486.patch.c9378b033dfc@nixpkgs.nixlore.dev>
+In-Reply-To: <231486@nixpkgs.nixlore.dev>
+References: <231486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231486/commits/c9378b033dfc45f394f43a72f8d34c4b5d4054d0
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231486
-base-commit: b22c35f05bee135148303428e8545aba302b5376
+ pkgs/applications/audio/zrythm/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/zrythm/default.nix b/pkgs/applications/audio/zrythm/default.nix
+index 953a97ac67f8..c3b6f37b4de8 100644
+--- a/pkgs/applications/audio/zrythm/default.nix
++++ b/pkgs/applications/audio/zrythm/default.nix
+@@ -76,24 +76,24 @@ let
+   # only available on Carla unstable as of 2023-02-24.
+   carla-unstable = carla.overrideAttrs (oldAttrs: rec {
+     pname = "carla";
+-    version = "unstable-2023-02-24";
++    version = "unstable-2023-05-12";
+ 
+     src = fetchFromGitHub {
+       owner = "falkTX";
+       repo = pname;
+-      rev = "33a142f447925f55d00532933a1f28e9745c13eb";
+-      hash = "sha256-hQj0HlcOYfwsxG05pq/qcuKcOwDMV1ED+YdxBToBzvk=";
++      rev = "0175570f1d41285f39efe0ee32234458e0ed941c";
++      hash = "sha256-yfVzZV8G4AUDM8+yS9finzobpOb1PUEPgBWFhEY4nFQ=";
+     };
+   });
+ in stdenv.mkDerivation rec {
+   pname = "zrythm";
+-  version = "1.0.0-beta.4.6.3";
++  version = "1.0.0-beta.4.9.1";
+ 
+   src = fetchFromSourcehut {
+     owner = "~alextee";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-5GBr8N+GzbptrvP/NisBXT0dsl9vn537B4InB00/N+A=";
++    hash = "sha256-U3IUqNbHu20uyWfkTsLOOlUZjcUL4QdHilB3srSsebw=";
+   };
+ 
+   nativeBuildInputs = [
