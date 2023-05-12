@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3: add some modules
-Date: Fri, 12 May 2023 16:58:19 +0000
-Message-ID: <230370.rc1192607832@nixpkgs.nixlore.dev>
+Date: Fri, 12 May 2023 17:00:42 +0000
+Message-ID: <230370.rc1192609778@nixpkgs.nixlore.dev>
 In-Reply-To: <230370.rc1192549899@nixpkgs.nixlore.dev>
 References: <230370@nixpkgs.nixlore.dev> <230370.rc1192549899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230370#discussion_r1192607832
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230370#discussion_r1192609778
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-It is listed here: https://github.com/superherointj/nix-auto-gpt/blob/master/shell.nix#L45, which is itself taken from here: https://github.com/nixpkgs-friendly/nixpkgs-friendly-overlay/blob/master/pkgs/python/sourcery/default.nix. I will make some tests and see if ChatGPT works without it. I guess yes.
+`sourcery` was removed from Auto-GPT. Can ignore it.
+https://github.com/Significant-Gravitas/Auto-GPT/commit/bb2066df044b301a7d7534faa755888aa4674608
