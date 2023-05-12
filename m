@@ -1,44 +1,87 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kind2: 0.3.7 -> 0.3.10
-Date: Fri, 12 May 2023 16:47:17 +0000
-Message-ID: <231503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kind2: 0.3.7 -> 0.3.10
+Date: Fri, 12 May 2023 16:47:18 +0000
+Message-ID: <231503.patch.bc3ae46139ac@nixpkgs.nixlore.dev>
+In-Reply-To: <231503@nixpkgs.nixlore.dev>
+References: <231503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231503/commits/bc3ae46139acfb0a3780ffe77efdedbd093f2543
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://diff.rs/kind2/0.3.7/0.3.10
-
-###### Description of changes
-
-also fixes the build
-
-ZHF #230712
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231503
-base-commit: 587ac4e842be36ca36900c6f3b0343b7e01117a6
+ pkgs/development/compilers/kind2/default.nix | 38 ++++++++++++++++----
+ 1 file changed, 32 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/kind2/default.nix b/pkgs/development/compilers/kind2/default.nix
+index f3ed8a45b88a..d307f6eac8b7 100644
+--- a/pkgs/development/compilers/kind2/default.nix
++++ b/pkgs/development/compilers/kind2/default.nix
+@@ -3,31 +3,57 @@
+ , fetchCrate
+ , stdenv
+ , darwin
++, fetchpatch
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "kind2";
+-  version = "0.3.7";
++  version = "0.3.10";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-ZG0BbGcjQBqeNTqfy7WweVHK7sUuKeQSsFi9KIsyIE4=";
++    hash = "sha256-X2sjfYrSSym289jDJV3hNmcwyQCMnrabmGCUKD5wfdY=";
+   };
+ 
+-  cargoSha256 = "sha256-j64L3HNk2r+MH9eDHWT/ARJ9DT4CchcuVxtIYYVsDxo=";
++  cargoHash = "sha256-KzoEh/kMKsHx9K3t1/uQZ7fdsZEM+v8UOft8JjEB1Zw=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk_11_0.frameworks.Security
+-  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+-    darwin.apple_sdk_11_0.frameworks.CoreFoundation
+   ];
+ 
++  postPatch =
++    let
++      hvmPatch = fetchpatch {
++        name = "revert-fix-remove-feature-automic-mut-ptr.patch";
++        url = "https://github.com/higherorderco/hvm/commit/c0e35c79b4e31c266ad33beadc397c428e4090ee.patch";
++        hash = "sha256-9xxu7NOtz3Tuzf5F0Mi4rw45Xnyh7h9hbTrzq4yfslg=";
++        revert = true;
++      };
++    in
++    ''
++      pushd $cargoDepsCopy/hvm
++
++      oldLibHash=$(sha256sum src/lib.rs | cut -d " " -f 1)
++      oldMainHash=$(sha256sum src/main.rs | cut -d " " -f 1)
++
++      patch -p1 < ${hvmPatch}
++
++      newLibHash=$(sha256sum src/lib.rs | cut -d " " -f 1)
++      newMainHash=$(sha256sum src/main.rs | cut -d " " -f 1)
++
++      substituteInPlace .cargo-checksum.json \
++        --replace "$oldLibHash" "$newLibHash" \
++        --replace "$oldMainHash" "$newMainHash"
++
++      popd
++    '';
++
+   # requires nightly features
+   RUSTC_BOOTSTRAP = true;
+ 
+   meta = with lib; {
+     description = "A functional programming language and proof assistant";
+-    homepage = "https://github.com/kindelia/kind";
++    homepage = "https://github.com/higherorderco/kind";
+     license = licenses.mit;
+     maintainers = with maintainers; [ figsoda ];
+   };
