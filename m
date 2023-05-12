@@ -1,40 +1,62 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "Philipp Middendorf" <philipp.middendorf@desy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crystfel: update dependencies
-Date: Fri, 12 May 2023 05:45:53 +0000
-Message-ID: <231413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crystfel: update dependencies
+Date: Fri, 12 May 2023 05:45:54 +0000
+Message-ID: <231413.patch.05f9ddb8b5d8@nixpkgs.nixlore.dev>
+In-Reply-To: <231413@nixpkgs.nixlore.dev>
+References: <231413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231413/commits/05f9ddb8b5d852b3683e05eb750c4446b68dacc4
 X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Some of CrystFEL's dependencies received (critical) fixes and I wanted to update them to the latest version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231413
-base-commit: 790a208ab942ea6ae537b5d008c800d352af22c5
+ .../science/physics/crystfel/default.nix           | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/science/physics/crystfel/default.nix b/pkgs/applications/science/physics/crystfel/default.nix
+index 1428ef826525..aac1e8c424ce 100644
+--- a/pkgs/applications/science/physics/crystfel/default.nix
++++ b/pkgs/applications/science/physics/crystfel/default.nix
+@@ -109,10 +109,10 @@ let
+ 
+   xgandalf = stdenv.mkDerivation rec {
+     pname = "xgandalf";
+-    version = "c15afa2381d5f87d4aefcc8181a15b4a6fd3a955";
++    version = "c6c5003ff1086e8c0fb5313660b4f02f3a3aab7b";
+     src = fetchurl {
+       url = "https://gitlab.desy.de/thomas.white/${pname}/-/archive/${version}/${pname}-${version}.tar.gz";
+-      sha256 = "11i1w57a3rpnb4x5y4n8d3iffn5m9w1zydl69syzljdk3aqg2pv8";
++      hash = "sha256-/uZlBwAINSoYqgLQFTMz8rS1Rpadu79JkO6Bu/+Nx9E=";
+     };
+ 
+     nativeBuildInputs = [ meson pkg-config ninja ];
+@@ -121,10 +121,10 @@ let
+ 
+   pinkIndexer = stdenv.mkDerivation rec {
+     pname = "pinkindexer";
+-    version = "8a828788f8272a89d484b00afbd2500c2c1ff974";
++    version = "5d4e016941eb2a9e50a10df96ded7ff1e2464503";
+     src = fetchurl {
+       url = "https://gitlab.desy.de/thomas.white/${pname}/-/archive/${version}/${pname}-${version}.tar.gz";
+-      sha256 = "1mkgf1xd91ay0z0632kzxm0z3wcxf0cayjvs6a3znds72dkhfsyh";
++      hash = "sha256-VnJOJJ247dNoBlos4Fu3GQBlAnTk9el+yZDRiicJtu0=";
+     };
+ 
+     nativeBuildInputs = [ meson pkg-config ninja ];
+@@ -133,10 +133,10 @@ let
+ 
+   fdip = stdenv.mkDerivation rec {
+     pname = "fdip";
+-    version = "29da626f17f66d5c0780fc59b1eafb7c85b81dd6";
++    version = "5628fedddd79323b4b26df9b85e9543d83286d4c";
+     src = fetchurl {
+-      url = "https://gitlab.desy.de/philipp.middendorf/fdip/-/archive/${version}/fdip-${version}.tar.gz";
+-      sha256 = "184l76r4fgznq54rnhgjk7dg41kqdl0d1da02vr5y4cs2fyqppky";
++      url = "https://gitlab.desy.de/thomas.white/fdip/-/archive/${version}/fdip-${version}.tar.gz";
++      hash = "sha256-EaihnW7p//ecgMn+KKlfmBeXrnAqs+HdhN+ovuSrtiQ=";
+     };
+ 
+     nativeBuildInputs = [ meson ninja pkg-config ];
