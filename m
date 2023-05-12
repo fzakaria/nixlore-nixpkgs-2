@@ -1,15 +1,15 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "nyanotech" <nyanotech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel_6: 6.1.2 -> 6.2.0
-Date: Fri, 12 May 2023 13:14:39 +0000
-Message-ID: <231439.c1545729139@nixpkgs.nixlore.dev>
-In-Reply-To: <231439@nixpkgs.nixlore.dev>
-References: <231439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/sshd: check for duplicate config keys
+Date: Fri, 12 May 2023 13:15:59 +0000
+Message-ID: <231467.reopened.1683897359@nixpkgs.nixlore.dev>
+In-Reply-To: <231467@nixpkgs.nixlore.dev>
+References: <231467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231439#issuecomment-1545729139
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231467
+X-GitHub-Login: nyanotech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.tensorflow-probability
+Reopened.
