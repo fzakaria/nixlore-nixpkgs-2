@@ -1,17 +1,19 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyside6: cleanup, fix build on darwin
-Date: Fri, 12 May 2023 00:46:25 +0000
-Message-ID: <231325.r1423621332@nixpkgs.nixlore.dev>
-In-Reply-To: <231325@nixpkgs.nixlore.dev>
-References: <231325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.0.1441 -> 9.0.1544
+Date: Fri, 12 May 2023 00:47:19 +0000
+Message-ID: <231375.r1423623716@nixpkgs.nixlore.dev>
+In-Reply-To: <231375@nixpkgs.nixlore.dev>
+References: <231375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231325#pullrequestreview-1423621332
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231375#pullrequestreview-1423623716
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Syncplay on runs successfully on macOS with this PR :+1:
+LGTM
+
+Reviewed-by: equirosa <equirosa@users.noreply.github.com>
