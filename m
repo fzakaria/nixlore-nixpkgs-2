@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldc: 1.30.0 -> 1.31.0, bump bootstrap ldc to 1.30.0, bump LLVM to 14
-Date: Wed, 10 May 2023 17:24:11 +0000
-Message-ID: <218905.merged.1683739451@nixpkgs.nixlore.dev>
-In-Reply-To: <218905@nixpkgs.nixlore.dev>
-References: <218905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdroidserver: 2.1.1 -> 2.2.0
+Date: Fri, 12 May 2023 06:11:02 +0000
+Message-ID: <218985.c1545223667@nixpkgs.nixlore.dev>
+In-Reply-To: <218985@nixpkgs.nixlore.dev>
+References: <218985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218905
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218985#issuecomment-1545223667
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1715b160f09aef325916afef5880f4b5bf5b2d50.
+The license is AGPL3+. https://gitlab.com/fdroid/fdroidserver/-/blob/master/fdroid#L8
