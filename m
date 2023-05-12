@@ -1,36 +1,16 @@
-From: "ajs124" <git@ajs124.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] postgresql_15: 15.2 -> 15.3
-Date: Fri, 12 May 2023 13:30:48 +0000
-Message-ID: <231475.patch.88ba7bde645a@nixpkgs.nixlore.dev>
-In-Reply-To: <231475@nixpkgs.nixlore.dev>
-References: <231475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: 15.3, 14.8, 13.11, 12.15 and 11.20
+Date: Fri, 12 May 2023 13:31:14 +0000
+Message-ID: <231306.c1545753192@nixpkgs.nixlore.dev>
+In-Reply-To: <231306@nixpkgs.nixlore.dev>
+References: <231306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231475/commits/88ba7bde645a8fedafc5d760ed03aeaa5be98600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231306#issuecomment-1545753192
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.postgresql.org/docs/release/15.3/
-(cherry picked from commit 3abafec08f228c6c592c8d7f8b449dff00bdb702)
----
- pkgs/servers/sql/postgresql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 0af4f0210ebb..36e0c74cfed5 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -243,9 +243,9 @@ in self: {
-   };
- 
-   postgresql_15 = self.callPackage generic {
--    version = "15.2";
-+    version = "15.3";
-     psqlSchema = "15";
--    hash = "sha256-maIXH8PWtbX1a3V6ejy4XVCaOOQnOAXe8jlB7SuEaMc=";
-+    hash = "sha256-/8fUiR8A/79cP06rf7vO2EYLjA7mPFpRZxM7nmWZ2TI=";
-     this = self.postgresql_15;
-     thisAttr = "postgresql_15";
-     inherit self;
+backport in https://github.com/NixOS/nixpkgs/pull/231475
+still running tests, will mark as ready once done
