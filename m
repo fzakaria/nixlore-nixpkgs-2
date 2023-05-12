@@ -1,17 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/doas: add options for sudo shim
-Date: Fri, 12 May 2023 13:41:44 +0000
-Message-ID: <228387.c1545771184@nixpkgs.nixlore.dev>
-In-Reply-To: <228387@nixpkgs.nixlore.dev>
-References: <228387@nixpkgs.nixlore.dev>
+Date: Fri, 12 May 2023 13:42:14 +0000
+Message-ID: <228387.rc1192396274@nixpkgs.nixlore.dev>
+In-Reply-To: <228387.patch.f99c00cdc7cd@nixpkgs.nixlore.dev>
+References: <228387@nixpkgs.nixlore.dev> <228387.patch.f99c00cdc7cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228387#issuecomment-1545771184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228387#discussion_r1192396274
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also I removed `lib.` due to global `with lib;`. I did it for the sake of consistency, since most of the functions weren't using `lib.` anyway. I now noticed that global `with lib;` is considered an antipattern, however I don't think there are consensus on this topic, or I didn't find it. So I can either keep it the way it is, revert it to an inconsistent state, or remove global `with lib;` in a separate commit. Not sure which one is better due to lack of consensus.
+> diff --git a/pkgs/tools/security/doas-sudo-shim/default.nix b/pkgs/tools/security/doas-sudo-shim/default.nix
+> @@ -41,6 +42,8 @@ stdenv.mkDerivation rec {
+>        ${doas-sudo-shim}/bin/sudo -h > $out
+>        grep -q "Execute a command as another user using doas(1)" $out
+>      '';
+> +
+> +    doas-sudo-shim = nixosTests.doas-sudo-shim;
 
-I would just leave it as is, as it does not really matter. Using with over the entire file is an anti pattern but for modules widely accepted.
+```suggestion
+    inherit (nixosTests) doas-sudo-shim;
+```
