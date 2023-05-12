@@ -1,31 +1,27 @@
-From: "divanorama" <divanorama@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/servers/http/envoy/default.nix
-Date: Fri, 12 May 2023 09:40:40 +0000
-Message-ID: <231439.patch.4d494b82ded1@nixpkgs.nixlore.dev>
-In-Reply-To: <231439@nixpkgs.nixlore.dev>
-References: <231439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kde/gear: 23.04.0 -> 23.04.1
+Date: Fri, 12 May 2023 09:41:23 +0000
+Message-ID: <231421.rc1192150884@nixpkgs.nixlore.dev>
+In-Reply-To: <231421.patch.2c85f9ecaa32@nixpkgs.nixlore.dev>
+References: <231421@nixpkgs.nixlore.dev> <231421.patch.2c85f9ecaa32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231439/commits/4d494b82ded158526dd53482da6e8c5af15c1921
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231421#discussion_r1192150884
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/envoy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/kde/angelfish.nix b/pkgs/applications/kde/angelfish.nix
+> @@ -20,26 +20,19 @@
+> [...]
+> -if cargoShaForVersion != srcs.angelfish.version
+> -then builtins.throw ''
+> -  angelfish package update is incomplete.
+> -         Hash for cargo dependencies is declared for version ${cargoShaForVersion}, but we're building ${srcs.angelfish.version}.
+> -         Update the cargoSha256 and cargoShaForVersion for angelfish.
+> -'' else
+> +, cargoShaForVersion ? "23.04.1"
+> +, cargoSha256 ? "sha256-whMfpElpFB7D+dHHJrbwINFL4bVpHTlcZX+mdBfiqEE="
 
-diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
-index 97f25ad71d3e..5fbaeb5e2391 100644
---- a/pkgs/servers/http/envoy/default.nix
-+++ b/pkgs/servers/http/envoy/default.nix
-@@ -81,7 +81,7 @@ buildBazelPackage rec {
-   fetchAttrs = {
-     sha256 = {
-       x86_64-linux = "sha256-mw3k2r4heoAcBdcc7uYdnotUBrF1nM5Vmqbay+2DkjI=";
--      aarch64-linux = "sha256-rR6EFEFh01P9T42g9OlM15xP7V4ya4TQJ2bjUWjSaxU=";
-+      aarch64-linux = "sha256-2gSxzm7SXvrGEgwZnp5KdEpbV/+zdosf8Z5lrkK3QiI=";
-     }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
-     dontUseCmakeConfigure = true;
-     dontUseGnConfigure = true;
+Can we inline this?
