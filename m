@@ -1,38 +1,31 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "Nick Novitski" <github@nicknovitski.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mruby: fix build on darwin
-Date: Fri, 12 May 2023 22:03:41 +0000
-Message-ID: <231543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mruby: fix build on darwin
+Date: Fri, 12 May 2023 22:03:42 +0000
+Message-ID: <231543.patch.d2bccc54e014@nixpkgs.nixlore.dev>
+In-Reply-To: <231543@nixpkgs.nixlore.dev>
+References: <231543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231543/commits/d2bccc54e014b55f4d12df90a54e870c8866a49e
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231543
-base-commit: bcfd7338d71c268a698011b603e81685b975cf6c
+ pkgs/development/compilers/mruby/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/mruby/default.nix b/pkgs/development/compilers/mruby/default.nix
+index f7c40f8a0e7b..6cebeed7378e 100644
+--- a/pkgs/development/compilers/mruby/default.nix
++++ b/pkgs/development/compilers/mruby/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+ 
+   # Necessary so it uses `gcc` instead of `ld` for linking.
+   # https://github.com/mruby/mruby/blob/35be8b252495d92ca811d76996f03c470ee33380/tasks/toolchains/gcc.rake#L25
+-  preBuild = if stdenv.isLinux then "unset LD" else null;
++  preBuild = "unset LD";
+ 
+   installPhase = ''
+     mkdir $out
