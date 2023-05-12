@@ -1,81 +1,59 @@
 From: "Ilya Elenskiy" <elenskiy.ilya@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.opencensus-ext-azure: init at 1.1.9
-Date: Fri, 12 May 2023 22:49:53 +0000
-Message-ID: <231548.patch.2ed439e02b95@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.hickle: fixed failing unit tests
+Date: Fri, 12 May 2023 22:49:54 +0000
+Message-ID: <231548.patch.938bca634ea5@nixpkgs.nixlore.dev>
 In-Reply-To: <231548@nixpkgs.nixlore.dev>
 References: <231548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231548/commits/2ed439e02b954e5be73377824e63ba6dacd2eedd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231548/commits/938bca634ea5a9c9936b139ff317cdb55dbbce5b
 X-GitHub-Login: evilmav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../opencensus-ext-azure/default.nix          | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/opencensus-ext-azure/default.nix
+ .../python-modules/hickle/default.nix          | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opencensus-ext-azure/default.nix b/pkgs/development/python-modules/opencensus-ext-azure/default.nix
-new file mode 100644
-index 000000000000..132ce33264e2
---- /dev/null
-+++ b/pkgs/development/python-modules/opencensus-ext-azure/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, azure-core
-+, azure-identity
-+, opencensus
-+, psutil
-+, requests
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "opencensus-ext-azure";
-+  version = "1.1.9";
+diff --git a/pkgs/development/python-modules/hickle/default.nix b/pkgs/development/python-modules/hickle/default.nix
+index 5374a9b6b53d..6fcb1d166ac9 100644
+--- a/pkgs/development/python-modules/hickle/default.nix
++++ b/pkgs/development/python-modules/hickle/default.nix
+@@ -12,8 +12,10 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname   = "hickle";
++  pname = "hickle";
+   version = "5.0.2";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-UHYIt36djqq2/9X/EbfOuH9U5KapQMS4FDMbTRsDQVE=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    azure-core
-+    azure-identity
-+    opencensus
-+    psutil
-+    requests
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+@@ -28,11 +30,23 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ h5py numpy dill ];
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook scipy pandas astropy
++    pytestCheckHook
++    scipy
++    pandas
++    astropy
+   ];
+ 
+   pythonImportsCheck = [ "hickle" ];
+ 
++  disabledTests = [
++    # broken in 5.0.2 with recent NumPy
++    # see https://github.com/telegraphic/hickle/issues/174
++    "test_scalar_compression"
++    # broken in 5.0.2 with python 3.11
++    # see https://github.com/telegraphic/hickle/issues/169
++    "test_H5NodeFilterProxy"
 +  ];
 +
-+  pythonImportsCheck = [ "opencensus.ext.azure" ];
-+
-+  doCheck = false; # tests are not included in the PyPi tarball
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/census-instrumentation/opencensus-python/tree/master/contrib/opencensus-ext-azure";
-+    description = "OpenCensus Azure Monitor Exporter";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ billhuang evilmav ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b4913daf8d35..8c331dd93678 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7036,6 +7036,8 @@ self: super: with self; {
- 
-   opencensus-context = callPackage ../development/python-modules/opencensus-context { };
- 
-+  opencensus-ext-azure = callPackage ../development/python-modules/opencensus-ext-azure { };
-+
-   opencontainers = callPackage ../development/python-modules/opencontainers { };
- 
-   opencv3 = toPythonModule (pkgs.opencv3.override {
+   meta = {
+     description = "Serialize Python data to HDF5";
+     homepage = "https://github.com/telegraphic/hickle";
