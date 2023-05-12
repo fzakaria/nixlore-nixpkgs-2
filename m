@@ -1,18 +1,23 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkg(zellij): include plugins when building
-Date: Thu, 11 May 2023 23:45:54 +0000
-Message-ID: <197377.c1544897075@nixpkgs.nixlore.dev>
-In-Reply-To: <197377@nixpkgs.nixlore.dev>
-References: <197377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] module system: Improve error messages around faulty imports
+Date: Fri, 12 May 2023 01:53:11 +0000
+Message-ID: <197547.c1544991309@nixpkgs.nixlore.dev>
+In-Reply-To: <197547@nixpkgs.nixlore.dev>
+References: <197547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197377#issuecomment-1544897075
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#issuecomment-1544991309
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@utkarshgupta137 , @colemickens 
+My goal is just to have a separate thread for it, not to put you through the bureaucratic wringer or something. This thread already has over a hundred messages, and changing the topic of a long thread makes things harder to find. GitHub hiding the middle also doesn't help.
 
-I pushed the plugin changes now to: [a-kenji/zellij-nix](https://github.com/a-kenji/zellij-nix)
-the default package is building the plugins now from source: `packages.x86_64-linux.default `, you should also be able to patch the default output successfully, or the  individual plugins: `plugins.x86_64-linux.compact-bar`
+> limitations are i think well-known (but with no foreseeable direct "fix")
+
+While there's an element of there being a fundamental problem that prevents the simplest fix imaginable, that doesn't stop is from finding practical solutions, like you did!
+
+> but i'd need guidance because i have so much less context
+
+Most issues are conversations. They don't have to be full-on research presentations. You might fill in the template and paste your existing prose in the appropriate header(s). Markdown source is under the comment edit button ;)
