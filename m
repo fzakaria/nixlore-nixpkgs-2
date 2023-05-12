@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylyzer: init at 0.0.26
-Date: Fri, 12 May 2023 12:52:03 +0000
-Message-ID: <229114.merged.1683895923@nixpkgs.nixlore.dev>
-In-Reply-To: <229114@nixpkgs.nixlore.dev>
-References: <229114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] github-runner: 2.303.0 -> 2.304.0
+Date: Fri, 12 May 2023 14:45:29 +0000
+Message-ID: <229169.c1545859317@nixpkgs.nixlore.dev>
+In-Reply-To: <229169@nixpkgs.nixlore.dev>
+References: <229169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229114
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229169#issuecomment-1545859317
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a51be412706d4636344be55c23df73e80c3a763.
+@newAM did you get a chance to look at this?
