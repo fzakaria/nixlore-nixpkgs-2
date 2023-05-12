@@ -1,15 +1,23 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Zero_Hydra_Failures?=
-Date: Fri, 12 May 2023 09:31:14 +0000
-Message-ID: <230712.c1545457447@nixpkgs.nixlore.dev>
-In-Reply-To: <230712@nixpkgs.nixlore.dev>
-References: <230712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocfft: split kernel compilation into separate derivations
+Date: Fri, 12 May 2023 09:37:57 +0000
+Message-ID: <230881.rc1192147493@nixpkgs.nixlore.dev>
+In-Reply-To: <230881.rc1189397718@nixpkgs.nixlore.dev>
+References: <230881@nixpkgs.nixlore.dev> <230881.rc1189397718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230712#issuecomment-1545457447
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230881#discussion_r1192147493
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I don't think everyone has enough permissions to add `0.kind: ZHF Fixes` label, so `ZHF: #230712` is probably the only available way to mark pull-requests?
+> diff --git a/pkgs/development/libraries/rocfft/default.nix b/pkgs/development/libraries/rocfft/default.nix
+> @@ -16,138 +16,40 @@
+>  , fftwFloat
+>  , buildTests ? false
+>  , buildBenchmarks ? false
+> +, gpuTargets ? [
+
+Actually you're right, and it makes sense to use them custom this time.
+Normally you don't have to specify them manually since the default is to build all, but since we're doing other stuff anyway this is fine.
