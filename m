@@ -1,23 +1,40 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] buildFlutterApplication: Wrap buildDartApplication
-Date: Fri, 12 May 2023 15:14:51 +0000
-Message-ID: <231483.c1545904432@nixpkgs.nixlore.dev>
-In-Reply-To: <231483@nixpkgs.nixlore.dev>
-References: <231483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] carlito: 20130920 -> 20230309
+Date: Fri, 12 May 2023 15:19:45 +0000
+Message-ID: <231487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231483#issuecomment-1545904432
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231487
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey!
-> 
-> May I ask why the deps list is required? My understanding was that fetching them being a FOD means that `depsHash` is everything that's needed, but that flutter apps need them because the sdk has additional stuff.
+###### Description of changes
 
-The deps list is used by `buildDartApplication` to work out which dependencies are in use by the application, and apply their corresponding package overrides.
+Bump carlito.
 
-For example, applications that use [`package:olm`](https://pub.dev/packages/olm) need [the olm library](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/libraries/olm/default.nix), so there's a [package override to add it to `runtimeDependencies`](https://github.com/NixOS/nixpkgs/blob/16bac62854a283e61f091af1712e169a3ae7e42f/pkgs/development/compilers/dart/package-overrides/olm/default.nix).
+###### Things done
 
-This allows Dart and Flutter apps with common dependencies to share derivation properties without repetition.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231487
+base-commit: b22c35f05bee135148303428e8545aba302b5376
