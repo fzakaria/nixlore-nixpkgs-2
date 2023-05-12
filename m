@@ -1,44 +1,34 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustfmt: fix warning
-Date: Fri, 12 May 2023 23:31:02 +0000
-Message-ID: <231555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustfmt: fix warning
+Date: Fri, 12 May 2023 23:31:03 +0000
+Message-ID: <231555.patch.0709ff81db36@nixpkgs.nixlore.dev>
+In-Reply-To: <231555@nixpkgs.nixlore.dev>
+References: <231555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231555/commits/0709ff81db36558cab010839c2217b8ded0278b7
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 rustPlatform.rust has been deprecated in https://github.com/NixOS/nixpkgs/pull/230951
-
-follow up to #231078
-
-ofborg evals are failing because of the deprecation message
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231555
-base-commit: 56a10ddc5ca191bef8b89c6cf1cade96a5ebc432
+ pkgs/development/compilers/rust/rustfmt.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/rustfmt.nix b/pkgs/development/compilers/rust/rustfmt.nix
+index a1e16b354cc3..b53be1633d56 100644
+--- a/pkgs/development/compilers/rust/rustfmt.nix
++++ b/pkgs/development/compilers/rust/rustfmt.nix
+@@ -22,8 +22,8 @@ rustPlatform.buildRustPackage rec {
+   # [0]: https://github.com/rust-lang/rust/blob/f77f4d55bdf9d8955d3292f709bd9830c2fdeca5/src/bootstrap/builder.rs#L1543
+   # [1]: https://github.com/rust-lang/rust/blob/f77f4d55bdf9d8955d3292f709bd9830c2fdeca5/compiler/rustc_codegen_ssa/src/back/linker.rs#L323-L331
+   preFixup = lib.optionalString stdenv.isDarwin ''
+-    install_name_tool -add_rpath "${rustPlatform.rust.rustc}/lib" "$out/bin/rustfmt"
+-    install_name_tool -add_rpath "${rustPlatform.rust.rustc}/lib" "$out/bin/git-rustfmt"
++    install_name_tool -add_rpath "${rustc}/lib" "$out/bin/rustfmt"
++    install_name_tool -add_rpath "${rustc}/lib" "$out/bin/git-rustfmt"
+   '';
+ 
+   # As of 1.0.0 and rustc 1.30 rustfmt requires a nightly compiler
