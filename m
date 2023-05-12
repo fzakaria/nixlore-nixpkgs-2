@@ -1,40 +1,52 @@
-From: "impl" <impl@users.noreply.github.com>
+From: "Noah Fontes" <noah@noahfontes.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] p4: 2022.1.2305383 -> 2022.2.2407422
-Date: Fri, 12 May 2023 17:51:45 +0000
-Message-ID: <231511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] p4: 2022.1.2305383 -> 2022.2.2407422
+Date: Fri, 12 May 2023 17:51:46 +0000
+Message-ID: <231511.patch.84c024115412@nixpkgs.nixlore.dev>
+In-Reply-To: <231511@nixpkgs.nixlore.dev>
+References: <231511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231511/commits/84c0241154125bc5a1c0b5d87dfbb09825566e8c
 X-GitHub-Login: impl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Minor version upgrade. We're now able to link against OpenSSL 3.0.
-
-Refs: #210452
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231511
-base-commit: 587ac4e842be36ca36900c6f3b0343b7e01117a6
+ pkgs/applications/version-management/p4/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                     | 1 -
+ 2 files changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/p4/default.nix b/pkgs/applications/version-management/p4/default.nix
+index 8a54d4eb77bf..188c5bbe2206 100644
+--- a/pkgs/applications/version-management/p4/default.nix
++++ b/pkgs/applications/version-management/p4/default.nix
+@@ -40,12 +40,12 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "p4";
+-  version = "2022.1.2305383";
++  version = "2022.2.2407422";
+ 
+   src = fetchurl {
+     # Upstream replaces minor versions, so use archived URL.
+-    url = "https://web.archive.org/web/20220901184735id_/https://ftp.perforce.com/perforce/r22.1/bin.tools/p4source.tgz";
+-    sha256 = "27ab3ddd7b178b05cf0b710e941650dac0688d294110ebafda9027732c0944c6";
++    url = "https://web.archive.org/web/20230512173806id_/https://ftp.perforce.com/perforce/r22.2/bin.tools/p4source.tgz";
++    sha256 = "4355375def3f3d2256d4a92ac1b9960173e7aa97404346c0c74caf23a0905e1b";
+   };
+ 
+   nativeBuildInputs = [ jam ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5be122b5c00..dcfd28fd4739 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32645,7 +32645,6 @@ with pkgs;
+ 
+   p4 = callPackage ../applications/version-management/p4 {
+     inherit (darwin.apple_sdk.frameworks) CoreServices Foundation Security;
+-    openssl = openssl_1_1;
+   };
+   p4d = callPackage ../applications/version-management/p4d { };
+   p4v = callPackage ../applications/version-management/p4v { };
