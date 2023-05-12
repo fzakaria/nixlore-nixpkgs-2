@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trytond: 6.6.7 -> 6.8.1
-Date: Fri, 12 May 2023 08:48:47 +0000
-Message-ID: <231434.patch.041329716f2d@nixpkgs.nixlore.dev>
-In-Reply-To: <231434@nixpkgs.nixlore.dev>
-References: <231434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.azure-mgmt-cosmosdb: 9.1.0 -> 9.2.0
+Date: Fri, 12 May 2023 08:51:37 +0000
+Message-ID: <231320.c1545403469@nixpkgs.nixlore.dev>
+In-Reply-To: <231320@nixpkgs.nixlore.dev>
+References: <231320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231434/commits/041329716f2deed3c3c7fc0cb2a50e45171ffb8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231320#issuecomment-1545403469
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trytond/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 231320` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/trytond/default.nix b/pkgs/development/python-modules/trytond/default.nix
-index bc7f94d5b3a7..73fa23157638 100644
---- a/pkgs/development/python-modules/trytond/default.nix
-+++ b/pkgs/development/python-modules/trytond/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "trytond";
--  version = "6.6.7";
-+  version = "6.8.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-pnFsIv7Rl6NHUV0ETqaN7UYQuRlV3G68F5p4gzHzihQ=";
-+    hash = "sha256-+G3ELH0KnBGA1YJk67ID7VedmCN0vrhGBN+WA8aEcNg=";
-   };
- 
-   propagatedBuildInputs = [
+  6 packages built:
+
+- azure-cli
+- azure-cli.dist
+- python310Packages.azure-mgmt-cosmosdb
+- python310Packages.azure-mgmt-cosmosdb.dist
+- python311Packages.azure-mgmt-cosmosdb
+- python311Packages.azure-mgmt-cosmosdb.dist
