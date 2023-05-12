@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-edit: 0.11.9 -> 0.11.11
-Date: Fri, 12 May 2023 11:34:42 +0000
-Message-ID: <231305.merged.1683891282@nixpkgs.nixlore.dev>
-In-Reply-To: <231305@nixpkgs.nixlore.dev>
-References: <231305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ligo: 0.64.2 -> 0.65.0
+Date: Fri, 12 May 2023 11:36:42 +0000
+Message-ID: <231142.r1424311624@nixpkgs.nixlore.dev>
+In-Reply-To: <231142@nixpkgs.nixlore.dev>
+References: <231142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231305
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231142#pullrequestreview-1424311624
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b603792fe436ecc3fa71e7b2e2789014985efff.
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
