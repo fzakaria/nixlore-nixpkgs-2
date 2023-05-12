@@ -1,37 +1,30 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tremor-rs: fix build
-Date: Fri, 12 May 2023 22:26:12 +0000
-Message-ID: <231545.patch.a0e5ea99ea57@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tremor-rs: unpin openssl
+Date: Fri, 12 May 2023 22:26:13 +0000
+Message-ID: <231545.patch.51883ea1e14e@nixpkgs.nixlore.dev>
 In-Reply-To: <231545@nixpkgs.nixlore.dev>
 References: <231545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231545/commits/a0e5ea99ea5726b85fbe29c6dea82e359af85903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231545/commits/51883ea1e14e7f5dd10976e93178f0f15b2ca328
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/tremor-rs/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
-index eadaae84eb60..91944817f3d8 100644
---- a/pkgs/tools/misc/tremor-rs/default.nix
-+++ b/pkgs/tools/misc/tremor-rs/default.nix
-@@ -38,6 +38,14 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security libiconv ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 195ab5e9155a..57bf30dd7796 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13667,7 +13667,6 @@ with pkgs;
  
-+  # relax lints to fix an error caused by invalid macro_export
-+  # error: `log_error` isn't a valid `#[macro_export]` argument
-+  # note: `#[deny(invalid_macro_export_arguments)]` implied by `#[deny(warnings)]`
-+  postPatch = ''
-+    substituteInPlace src/lib.rs \
-+      --replace '#![deny(' '#![warn('
-+  '';
-+
-   # TODO export TREMOR_PATH($out/lib) variable
-   postInstall = ''
-     # Copy the standard library to $out/lib
+   tremor-rs = callPackage ../tools/misc/tremor-rs {
+     inherit (darwin.apple_sdk.frameworks) Security;
+-    openssl = openssl_1_1;
+   };
+ 
+   tremor-language-server = callPackage ../tools/misc/tremor-rs/ls.nix { };
