@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winbox: 3.37 -> 3.38
-Date: Fri, 12 May 2023 17:17:24 +0000
-Message-ID: <230490.r1424891320@nixpkgs.nixlore.dev>
-In-Reply-To: <230490@nixpkgs.nixlore.dev>
-References: <230490@nixpkgs.nixlore.dev>
+Subject: Re: androidenv: the error messages when a package is missed are not helpful
+Date: Fri, 12 May 2023 18:27:59 +0000
+Message-ID: <230354.closed.1683916079@nixpkgs.nixlore.dev>
+In-Reply-To: <230354@nixpkgs.nixlore.dev>
+References: <230354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230490#pullrequestreview-1424891320
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230354
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should use stdenvNoCC.mkDerivation to build a real package instead of symlink joining multiple things
+Closed.
