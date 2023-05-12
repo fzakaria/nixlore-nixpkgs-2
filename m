@@ -1,22 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] linuxKernel.kernels: update
-Date: Fri, 12 May 2023 22:43:52 +0000
-Message-ID: <231352.rc1192844161@nixpkgs.nixlore.dev>
-In-Reply-To: <231352.rc1192827606@nixpkgs.nixlore.dev>
-References: <231352@nixpkgs.nixlore.dev> <231352.rc1192827606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustfmt: fix on darwin
+Date: Fri, 12 May 2023 22:44:16 +0000
+Message-ID: <231078.c1546395924@nixpkgs.nixlore.dev>
+In-Reply-To: <231078@nixpkgs.nixlore.dev>
+References: <231078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231352#discussion_r1192844161
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231078#issuecomment-1546395924
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-> @@ -158,7 +158,6 @@ in {
->          kernelPatches.bridge_stp_helper
->          kernelPatches.request_key_helper
->          kernelPatches.fix-em-ice-bonding
-> -        kernelPatches.CVE-2023-32233
-
-Yeah, seems so. :S
+Skipping OfBorg because I've already tested this extensively, and it seems to be very backed up right now.
