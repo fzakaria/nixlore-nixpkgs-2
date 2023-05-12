@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-roborock: 0.15.0 -> 0.17.3
-Date: Fri, 12 May 2023 19:03:46 +0000
-Message-ID: <231452.merged.1683918226@nixpkgs.nixlore.dev>
-In-Reply-To: <231452@nixpkgs.nixlore.dev>
-References: <231452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.trivialBuild: generate autoload file
+Date: Fri, 12 May 2023 19:10:08 +0000
+Message-ID: <231411.c1546166434@nixpkgs.nixlore.dev>
+In-Reply-To: <231411@nixpkgs.nixlore.dev>
+References: <231411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231452
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231411#issuecomment-1546166434
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a90463a8c1f9894e94a5afc2e62b67ad50a715c.
+Should this be fault-tolerant somehow, then?
