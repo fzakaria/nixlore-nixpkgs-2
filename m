@@ -1,15 +1,15 @@
-From: "ehllie" <ehllie@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ante: unstable-08-22 -> unstable-10-06
-Date: Fri, 05 May 2023 12:26:48 +0000
-Message-ID: <194890.closed.1683289608@nixpkgs.nixlore.dev>
-In-Reply-To: <194890@nixpkgs.nixlore.dev>
-References: <194890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add derivation for firefox-bin on macOS
+Date: Fri, 12 May 2023 07:31:33 +0000
+Message-ID: <194908.c1545305728@nixpkgs.nixlore.dev>
+In-Reply-To: <194908@nixpkgs.nixlore.dev>
+References: <194908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194890
-X-GitHub-Login: ehllie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194908#issuecomment-1545305728
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@jtojnar can you take a look at this PR when you get a chance?
