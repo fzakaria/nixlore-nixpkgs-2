@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3: add some modules
-Date: Fri, 12 May 2023 16:55:33 +0000
-Message-ID: <230370.rc1192605538@nixpkgs.nixlore.dev>
+Date: Fri, 12 May 2023 16:56:17 +0000
+Message-ID: <230370.rc1192606152@nixpkgs.nixlore.dev>
 In-Reply-To: <230370.rc1192549899@nixpkgs.nixlore.dev>
 References: <230370@nixpkgs.nixlore.dev> <230370.rc1192549899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230370#discussion_r1192605538
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230370#discussion_r1192606152
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Indeed, I just noticed.
-
-This PR has been inspired by the work of @superherointj at: https://github.com/superherointj/nix-auto-gpt/tree/master
-
-Should I get rid of this derivation then?
+Not sure what they are doing but it looks adventurous
