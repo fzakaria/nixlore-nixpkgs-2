@@ -1,21 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtile: move to python-modules
-Date: Fri, 12 May 2023 13:58:21 +0000
-Message-ID: <231252.c1545793175@nixpkgs.nixlore.dev>
-In-Reply-To: <231252@nixpkgs.nixlore.dev>
-References: <231252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libclc: 15.0.7 -> 16.0.3; fix cross
+Date: Fri, 12 May 2023 14:02:12 +0000
+Message-ID: <231107.rc1192421643@nixpkgs.nixlore.dev>
+In-Reply-To: <231107.patch.cd4ee43e3eb2@nixpkgs.nixlore.dev>
+References: <231107@nixpkgs.nixlore.dev> <231107.patch.cd4ee43e3eb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231252#issuecomment-1545793175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231107#discussion_r1192421643
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My bad. Actually `qtile` is both a library and an application.
+> diff --git a/pkgs/development/libraries/libclc/default.nix b/pkgs/development/libraries/libclc/default.nix
+> @@ -1,38 +1,48 @@
+> [...]
+> +                'find_program( LLVM_AS llvm-as PATHS "${buildPackages.llvm_14}/bin" NO_DEFAULT_PATH )' \
+> +      --replace 'find_program( LLVM_LINK llvm-link PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
+> +                'find_program( LLVM_LINK llvm-link PATHS "${buildPackages.llvm_14}/bin" NO_DEFAULT_PATH )' \
+> +      --replace 'find_program( LLVM_OPT opt PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
+> +                'find_program( LLVM_OPT opt PATHS "${buildPackages.llvm_14}/bin" NO_DEFAULT_PATH )' \
+> +      --replace 'find_program( LLVM_SPIRV llvm-spirv PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
+> +                'find_program( LLVM_SPIRV llvm-spirv PATHS "${buildPackages.spirv-llvm-translator}/bin" NO_DEFAULT_PATH )'
+> +  '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
 
-If it uses buildPythonApplication then it goes into python-modules, otherwise outside and gets converted into a pythonPackages inside of python-modules. Either way it has an entry in both pkgs. and pkgs.pythonPackages.
-
-> Case in point: `qtile-extras` imports `libqtile`.
-
-I am not sure what you mean with that.
+I am just guessing: Would canExecute be more correct here or not?
