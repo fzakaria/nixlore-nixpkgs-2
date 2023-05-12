@@ -1,17 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia-bin: 1.8.5 -> 1.9.0
-Date: Fri, 12 May 2023 07:58:22 +0000
-Message-ID: <230965.c1545336489@nixpkgs.nixlore.dev>
-In-Reply-To: <230965@nixpkgs.nixlore.dev>
-References: <230965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] yubioath-flutter: 6.1.0 -> 6.2.0
+Date: Fri, 12 May 2023 08:05:41 +0000
+Message-ID: <230674.c1545346203@nixpkgs.nixlore.dev>
+In-Reply-To: <230674@nixpkgs.nixlore.dev>
+References: <230674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230965#issuecomment-1545336489
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230674#issuecomment-1545346203
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe not, the log looks like it's successfully loading some libraries when it's not supposed to success, maybe related to our RPATH patching.
+Thanks for the explanation, @lukegb, it verifies my assumption that `pythonPackages` and `python3.pgks` can be used (more or less) interchangeably.
 
-Looking at https://github.com/JuliaLang/julia/blob/9002d1665cd849858fc3150361f5b33aacfaf688/test/compiler/codegen.jl#L688. The tests copies binaries into a temporary prefix, then remove the `libjulia-codegen.so` library to test the binaries behavior to see if it still works, however as the RPATHs were already patched to reference the installed libraries, `libjulia-codegen.so` could still be found and the expected failures just cannot be reproduced. I think this is a false positive, we may simply disable that particular test.
+I did try and use only `pythonRelaxDepsHook` without the `python3.pkgs` prefix, yet that failed the tests.
+
+Unfortunately something seems to be missing since the test run for the latest changes with `python3.pkgs. pythonRelaxDepsHook` in `nativeBuildDependencies` fails with: `No matching distribution found for yubikey-manager==5.1.0`.
+
+Any other ideas to approach this?
