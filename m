@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "n0emis" <n0emis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zammad: 5.1.1 -> 5.4.1
-Date: Fri, 12 May 2023 20:46:12 +0000
-Message-ID: <231512.rc1192779760@nixpkgs.nixlore.dev>
+Date: Fri, 12 May 2023 20:46:52 +0000
+Message-ID: <231512.rc1192780371@nixpkgs.nixlore.dev>
 In-Reply-To: <231512.rc1192747187@nixpkgs.nixlore.dev>
 References: <231512@nixpkgs.nixlore.dev> <231512.rc1192747187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231512#discussion_r1192779760
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231512#discussion_r1192780371
+X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -VERSION=$(curl -s https://ftp.zammad.com/ | grep -v latest | grep tar.gz | sed "s/<a href=\".*\">zammad-//" | sort -h | tail -n 1 | awk '{print $1}' | sed 's/.tar.gz<\/a>//')
 > +#VERSION=$(curl -s https://ftp.zammad.com/ | grep -v latest | grep tar.gz | sed "s/<a href=\".*\">zammad-//" | sort -h | tail -n 1 | awk '{print $1}' | sed 's/.tar.gz<\/a>//')
 
-Ah, thought you were looking for an alternative to what you have :D
+that too...
