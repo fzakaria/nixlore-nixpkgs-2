@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-pgx: 0.6.1 -> 0.7.1
-Date: Thu, 11 May 2023 09:59:41 +0000
-Message-ID: <217246.closed.1683799181@nixpkgs.nixlore.dev>
-In-Reply-To: <217246@nixpkgs.nixlore.dev>
-References: <217246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add pkgsCross.emscripten, replacing hand-crafted emscriptenPackages
+Date: Fri, 12 May 2023 20:13:44 +0000
+Message-ID: <217428.c1546239049@nixpkgs.nixlore.dev>
+In-Reply-To: <217428@nixpkgs.nixlore.dev>
+References: <217428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217246
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217428#issuecomment-1546239049
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Could you please fix the syntax errors in overlay.nix? And maybe update to latest nixpkgs?
