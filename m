@@ -1,25 +1,15 @@
-From: "kidanger" <kidanger@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vpv: init at 0.8.1
-Date: Fri, 12 May 2023 17:34:46 +0000
-Message-ID: <229180.rc1192638481@nixpkgs.nixlore.dev>
-In-Reply-To: <229180.rc1192624093@nixpkgs.nixlore.dev>
-References: <229180@nixpkgs.nixlore.dev> <229180.rc1192624093@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xivauncher
+Date: Fri, 12 May 2023 20:33:26 +0000
+Message-ID: <229476.c1546260104@nixpkgs.nixlore.dev>
+In-Reply-To: <229476@nixpkgs.nixlore.dev>
+References: <229476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229180#discussion_r1192638481
-X-GitHub-Login: kidanger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229476#issuecomment-1546260104
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -8161,6 +8161,11 @@
->      githubId = 16481032;
->      name = "Kiba Fox";
->    };
-> +  kidanger = {
-> +    github = "kidanger";
-> +    githubId = 297479;
-> +    name = "Jérémy Anger";
-
-I've added the email information.
+Since https://github.com/NixOS/nixpkgs/pull/229851 got merged, can we consider this issue resolved and close it? You can create a separate issue for the underlying kernel issue, but I think that's better tracked upstream?
