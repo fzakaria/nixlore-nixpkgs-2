@@ -1,40 +1,88 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.inlinestyler: init at 0.2.5
-Date: Fri, 12 May 2023 00:39:25 +0000
-Message-ID: <231381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.inlinestyler: init at 0.2.5
+Date: Fri, 12 May 2023 00:39:26 +0000
+Message-ID: <231381.patch.57cbbf5e64f3@nixpkgs.nixlore.dev>
+In-Reply-To: <231381@nixpkgs.nixlore.dev>
+References: <231381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231381/commits/57cbbf5e64f35247bc33f02cb8544116c359a777
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/dlanger/inlinestyler
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231381
-base-commit: 53875c54daf7271383d9a2a4c7ee0c102bf8693c
+ .../python-modules/inlinestyler/default.nix   | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/inlinestyler/default.nix
+
+diff --git a/pkgs/development/python-modules/inlinestyler/default.nix b/pkgs/development/python-modules/inlinestyler/default.nix
+new file mode 100644
+index 000000000000..c4cc47fabfa4
+--- /dev/null
++++ b/pkgs/development/python-modules/inlinestyler/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++# dependencies
++, cssutils
++, lxml
++, requests
++
++# tests
++, ipdb
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "inlinestyler";
++  version = "0.2.5";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "dlanger";
++    repo = "inlinestyler";
++    rev = version;
++    hash = "sha256-9TKXqW+5SiiNXnHW2lOVh3zhFhodM7a1UB2yXsEuX3I=";
++  };
++
++  propagatedBuildInputs = [
++    cssutils
++    lxml
++    requests
++  ];
++
++  pythonImportsCheck = [
++    "inlinestyler"
++  ];
++
++  nativeCheckInputs = [
++    ipdb
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "A simple CSS inliner for generating HTML email messages";
++    homepage = "https://github.com/dlanger/inlinestyler";
++    changelog = "https://github.com/dlanger/inlinestyler/blob/${src.rev}/CHANGELOG";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ac4340a0aa1b..e451dbd0b58e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4859,6 +4859,8 @@ self: super: with self; {
+ 
+   inkex = callPackage ../development/python-modules/inkex { };
+ 
++  inlinestyler = callPackage ../development/python-modules/inlinestyler { };
++
+   inotify = callPackage ../development/python-modules/inotify { };
+ 
+   inotify-simple = callPackage ../development/python-modules/inotify-simple { };
