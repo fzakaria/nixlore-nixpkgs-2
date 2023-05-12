@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xrootd: 5.5.4 -> 5.5.5
-Date: Fri, 12 May 2023 05:07:31 +0000
-Message-ID: <231410.patch.7c559c941cff@nixpkgs.nixlore.dev>
-In-Reply-To: <231410@nixpkgs.nixlore.dev>
-References: <231410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs.pkgs.trivialBuild: generate autoload file
+Date: Fri, 12 May 2023 05:12:22 +0000
+Message-ID: <231411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231410/commits/7c559c941cff96d962a2453e68a13ec16d6efb50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231411
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/xrootd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/xrootd/default.nix b/pkgs/tools/networking/xrootd/default.nix
-index 59bed9bc0279..05888cb6cc35 100644
---- a/pkgs/tools/networking/xrootd/default.nix
-+++ b/pkgs/tools/networking/xrootd/default.nix
-@@ -24,14 +24,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xrootd";
--  version = "5.5.4";
-+  version = "5.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "xrootd";
-     repo = "xrootd";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-6yjZ50ZTXfKcfYwuuAwqXOWsVucpNRWEC9F3rcYSRXQ=";
-+    hash = "sha256-SLmxv8opN7z4V07S9kLGo8HG7Ql62iZQLtf3zGemwA8=";
-   };
- 
-   outputs = [ "bin" "out" "dev" "man" ];
+Fixes #229386 cc @Vonfry
+
+cc @aidalgol This PR breaks your header-file-mode package.  I think it's a bug in your package: it should be named as `header-file` instead of `header-file-mode` if it `(provide 'header-file)`.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231411
+base-commit: 790a208ab942ea6ae537b5d008c800d352af22c5
