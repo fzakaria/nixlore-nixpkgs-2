@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thall" <thall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plaso: init at 20230311
-Date: Thu, 11 May 2023 16:40:41 +0000
-Message-ID: <224579.closed.1683823241@nixpkgs.nixlore.dev>
-In-Reply-To: <224579@nixpkgs.nixlore.dev>
-References: <224579@nixpkgs.nixlore.dev>
+Subject: Re: Firefox uses incorrect mouse cursor in Wayland sessions in KDE Plasma 5.27.3
+Date: Fri, 12 May 2023 06:15:25 +0000
+Message-ID: <224860.c1545227099@nixpkgs.nixlore.dev>
+In-Reply-To: <224860@nixpkgs.nixlore.dev>
+References: <224860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224579
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224860#issuecomment-1545227099
+X-GitHub-Login: thall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+isn't this a duplicate of https://github.com/NixOS/nixpkgs/issues/207339?
