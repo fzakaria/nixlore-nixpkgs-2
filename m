@@ -1,15 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtile: move to python-modules
-Date: Fri, 12 May 2023 19:44:50 +0000
-Message-ID: <231252.c1546205994@nixpkgs.nixlore.dev>
-In-Reply-To: <231252@nixpkgs.nixlore.dev>
-References: <231252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hello-wayland: fix cross
+Date: Fri, 12 May 2023 19:59:44 +0000
+Message-ID: <231445.merged.1683921584@nixpkgs.nixlore.dev>
+In-Reply-To: <231445@nixpkgs.nixlore.dev>
+References: <231445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231252#issuecomment-1546205994
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231445
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you again for helping me! I've addressed all your comments and tested the results (I'm running Qtile now).
+Merged into master as 1cc24f84842474bb6b2f5b29a3aeae760d5b8284.
