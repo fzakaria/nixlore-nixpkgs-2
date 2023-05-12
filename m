@@ -1,17 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] opensmalltalk-vm: init at 202206021410
-Date: Thu, 11 May 2023 19:55:41 +0000
-Message-ID: <215158.r1423334020@nixpkgs.nixlore.dev>
-In-Reply-To: <215158@nixpkgs.nixlore.dev>
-References: <215158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.finvizfinance: init at 0.14.5
+Date: Fri, 12 May 2023 01:09:20 +0000
+Message-ID: <215395.c1544961501@nixpkgs.nixlore.dev>
+In-Reply-To: <215395@nixpkgs.nixlore.dev>
+References: <215395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215158#pullrequestreview-1423334020
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215395#issuecomment-1544961501
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 215395` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+  4 packages built:
+
+- python310Packages.finvizfinance
+- python310Packages.finvizfinance.dist
+- python311Packages.finvizfinance
+- python311Packages.finvizfinance.dist
