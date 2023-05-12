@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-{,bin-}unwrapped: Update GPG signing key
-Date: Fri, 12 May 2023 21:16:37 +0000
-Message-ID: <231373.merged.1683926197@nixpkgs.nixlore.dev>
-In-Reply-To: <231373@nixpkgs.nixlore.dev>
-References: <231373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 9.5.1 -> 9.5.2
+Date: Fri, 12 May 2023 21:25:52 +0000
+Message-ID: <231264.merged.1683926752@nixpkgs.nixlore.dev>
+In-Reply-To: <231264@nixpkgs.nixlore.dev>
+References: <231264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231373
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231264
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dcc63b78f59d2adc4b26eefb81d5f5c95060e9c.
+Merged into master as bcfd7338d71c268a698011b603e81685b975cf6c.
