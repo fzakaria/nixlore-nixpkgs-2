@@ -1,27 +1,25 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] manual: fix matrix room link
-Date: Fri, 12 May 2023 20:49:47 +0000
-Message-ID: <231523.rc1192783165@nixpkgs.nixlore.dev>
-In-Reply-To: <231523.patch.77237e54accb@nixpkgs.nixlore.dev>
-References: <231523@nixpkgs.nixlore.dev> <231523.patch.77237e54accb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zammad: 5.1.1 -> 5.4.1
+Date: Fri, 12 May 2023 20:49:54 +0000
+Message-ID: <231512.rc1192783238@nixpkgs.nixlore.dev>
+In-Reply-To: <231512.patch.31edd3569233@nixpkgs.nixlore.dev>
+References: <231512@nixpkgs.nixlore.dev> <231512.patch.31edd3569233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231523#discussion_r1192783165
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231512#discussion_r1192783238
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/preface.md b/nixos/doc/manual/preface.md
-> @@ -4,7 +4,7 @@ This manual describes how to install, use and extend NixOS, a Linux distribution
->  
->  Additional information regarding the Nix package manager and the Nixpkgs project can be found in respectively the [Nix manual](https://nixos.org/nix/manual) and the [Nixpkgs manual](https://nixos.org/nixpkgs/manual).
->  
-> -If you encounter problems, please report them on the [`Discourse`](https://discourse.nixos.org), the [Matrix room](https://matrix.to/#nix:nixos.org), or on the [`#nixos` channel on Libera.Chat](irc://irc.libera.chat/#nixos). Alternatively, consider [contributing to this manual](#chap-contributing). Bugs should be reported in [NixOS’ GitHub issue tracker](https://github.com/NixOS/nixpkgs/issues).
-> +If you encounter problems, please report them on the [`Discourse`](https://discourse.nixos.org), the [Matrix room](https://matrix.to/#/#nix:nixos.org), or on the [`#nixos` channel on Libera.Chat](irc://irc.libera.chat/#nixos). Alternatively, consider [contributing to this manual](#chap-contributing). Bugs should be reported in [NixOS’ GitHub issue tracker](https://github.com/NixOS/nixpkgs/issues).
+> diff --git a/pkgs/applications/networking/misc/zammad/update.sh b/pkgs/applications/networking/misc/zammad/update.sh
+> @@ -8,7 +8,7 @@ if [ "$#" -gt 2 ] || [[ "$1" == -* ]]; then
+>    exit 1
+>  fi
+> 
+> -VERSION=$(curl -s https://ftp.zammad.com/ | grep -v latest | grep tar.gz | sed "s/<a href=\".*\">zammad-//" | sort -h | tail -n 1 | awk '{print $1}' | sed 's/.tar.gz<\/a>//')
+> +VERSION=$(xidel -s https://ftp.zammad.com/ --extract "//a" | grep -E "zammad-[0-9.]*.tar.gz" | sort --version-sort | tail -n 1)
 
-this works, interesting that it worked before this change
+> zammad-5.4.1.tar.gz
 
-```suggestion
-If you encounter problems, please report them on the [`Discourse`](https://discourse.nixos.org), the [Matrix room](https://matrix.to/#/%23nix:nixos.org), or on the [`#nixos` channel on Libera.Chat](irc://irc.libera.chat/#nixos). Alternatively, consider [contributing to this manual](#chap-contributing). Bugs should be reported in [NixOS’ GitHub issue tracker](https://github.com/NixOS/nixpkgs/issues).
-```
+that's not yet the version :)
