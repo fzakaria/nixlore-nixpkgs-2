@@ -1,40 +1,95 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ledgerwallet: 0.1.2 -> 0.2.4
-Date: Fri, 12 May 2023 17:22:12 +0000
-Message-ID: <231506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ledgerwallet: 0.1.2 -> 0.2.4
+Date: Fri, 12 May 2023 17:22:13 +0000
+Message-ID: <231506.patch.e013f45124d6@nixpkgs.nixlore.dev>
+In-Reply-To: <231506@nixpkgs.nixlore.dev>
+References: <231506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231506/commits/e013f45124d61b8456aaf5f62c94103ece19d614
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update ledgerctl to latest upstream version. Also fix issue with protobuf.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231506
-base-commit: 7e7c514e829a18ca954516cd845744fe617bd9eb
+ .../python-modules/ledgerwallet/default.nix   | 38 +++++++++++--------
+ 1 file changed, 22 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ledgerwallet/default.nix b/pkgs/development/python-modules/ledgerwallet/default.nix
+index 6d4687d1e08a..c13f57ffd3f0 100644
+--- a/pkgs/development/python-modules/ledgerwallet/default.nix
++++ b/pkgs/development/python-modules/ledgerwallet/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , fetchpatch
+ , buildPythonPackage
+@@ -6,38 +7,43 @@
+ , click
+ , construct
+ , ecdsa
++, flit-core
+ , hidapi
+ , intelhex
+ , pillow
+-, protobuf
++, protobuf3
+ , requests
++, setuptools
+ , tabulate
++, toml
+ , AppKit
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ledgerwallet";
+-  version = "0.1.2";
++  version = "0.2.4";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "LedgerHQ";
+     repo = "ledgerctl";
+     rev = "v${version}";
+-    sha256 = "0fb93h2wxm9as9rsywlgz2ng4wrlbjphn6mgbhj6nls2i86rrdxk";
++    hash = "sha256-IcStYYkKEdZxwgJKL8l2Y1BtO/Oncd4aKUAZD8umbHs=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # Fix removed function in construct library
+-      url = "https://github.com/LedgerHQ/ledgerctl/commit/fd23d0e14721b93789071e80632e6bd9e47c1256.patch";
+-      hash = "sha256-YNlENguPQW5FNFT7mqED+ghF3TJiKao4H+56Eu+j+Eo=";
+-      excludes = [ "setup.py" ];
+-    })
+-  ];
+-
+-  buildInputs = lib.optionals stdenv.isDarwin [ AppKit ];
++  buildInputs = [ flit-core setuptools ] ++ lib.optionals stdenv.isDarwin [ AppKit ];
+   propagatedBuildInputs = [
+-    cryptography click construct ecdsa hidapi intelhex pillow protobuf requests tabulate
++    cryptography
++    click
++    construct
++    ecdsa
++    hidapi
++    intelhex
++    pillow
++    protobuf3
++    requests
++    tabulate
++    toml
+   ];
+ 
+   pythonImportsCheck = [ "ledgerwallet" ];
+@@ -46,6 +52,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/LedgerHQ/ledgerctl";
+     description = "A library to control Ledger devices";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ d-xo ];
++    maintainers = with maintainers; [ d-xo erdnaxe ];
+   };
+ }
