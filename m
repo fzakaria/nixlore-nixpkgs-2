@@ -1,27 +1,25 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciscoPacketTracer8: 8.2.0 -> 8.2.1, refactor
-Date: Fri, 12 May 2023 14:33:12 +0000
-Message-ID: <231195.rc1192457284@nixpkgs.nixlore.dev>
-In-Reply-To: <231195.rc1190579035@nixpkgs.nixlore.dev>
-References: <231195@nixpkgs.nixlore.dev> <231195.rc1190579035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.trivialBuild: generate autoload file
+Date: Fri, 12 May 2023 14:39:18 +0000
+Message-ID: <231411.c1545850690@nixpkgs.nixlore.dev>
+In-Reply-To: <231411@nixpkgs.nixlore.dev>
+References: <231411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231195#discussion_r1192457284
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231411#issuecomment-1545850690
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cisco-packet-tracer/8.nix b/pkgs/applications/networking/cisco-packet-tracer/8.nix
-> @@ -21,106 +22,96 @@
-> [...]
-> -        --prefix LD_LIBRARY_PATH : "$out/opt/pt/bin"
-> -
-> -      # Keep source archive cached, to avoid re-downloading
-> -      ln -s $src $out/usr/share/
-> -    '';
-> +  hashes = {
-> +    "8.2.0" = "1b19885d59f6130ee55414fb02e211a1773460689db38bfd1ac7f0d45117ed16";
-> +    "8.2.1" = "1fh79r4fnh9gjxjh39gcp4j7npgs5hh3qhrhx74x8x546an3i0s2";
+> It can be the case of using some flag, doGenerateAutoloads defaulting to true...
 
-That's for withVersion
+Why?
+
+Generating `name-autoloads.el` file should be done when installing a package according the the elisp [manual][manual].  Installing packages via `package.el` does it, `elpaBuild` does it and `melpaBuild` (which uses `elpaBuild`) also do it.  It should not be conditional.
+
+Let's make it clear:
+1. this patch works in almost all cases
+2. if it does not work, then there is a bug in other places and this patch becomes a no-op
+
+[manual]: https://www.gnu.org/software/emacs/manual/html_node/elisp/Packaging-Basics.html
