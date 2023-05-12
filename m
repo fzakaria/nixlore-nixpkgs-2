@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] present-cli: init at 0.2.2
-Date: Fri, 12 May 2023 05:36:37 +0000
-Message-ID: <231398.rc1191924896@nixpkgs.nixlore.dev>
-In-Reply-To: <231398.patch.7eac722675d6@nixpkgs.nixlore.dev>
-References: <231398@nixpkgs.nixlore.dev> <231398.patch.7eac722675d6@nixpkgs.nixlore.dev>
+Date: Fri, 12 May 2023 05:40:42 +0000
+Message-ID: <231398.rc1191926984@nixpkgs.nixlore.dev>
+In-Reply-To: <231398.rc1191924896@nixpkgs.nixlore.dev>
+References: <231398@nixpkgs.nixlore.dev> <231398.rc1191924896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231398#discussion_r1191924896
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231398#discussion_r1191926984
+X-GitHub-Login: cameronfyfe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  preBuild = ''
 > +    patchShebangs bin/get_version
 
-This is normally done in the `postPatch` phase.
+Thanks, updated.
