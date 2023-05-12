@@ -1,12 +1,12 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/freshrss: Wait after network and database
-Date: Fri, 12 May 2023 15:40:13 +0000
-Message-ID: <231447.rc1192530107@nixpkgs.nixlore.dev>
-In-Reply-To: <231447.patch.cb0cb50d4bdc@nixpkgs.nixlore.dev>
-References: <231447@nixpkgs.nixlore.dev> <231447.patch.cb0cb50d4bdc@nixpkgs.nixlore.dev>
+Date: Fri, 12 May 2023 15:45:56 +0000
+Message-ID: <231447.rc1192535755@nixpkgs.nixlore.dev>
+In-Reply-To: <231447.rc1192530107@nixpkgs.nixlore.dev>
+References: <231447@nixpkgs.nixlore.dev> <231447.rc1192530107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231447#discussion_r1192530107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231447#discussion_r1192535755
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,15 +19,6 @@ Content-Transfer-Encoding: 8bit
 >            description = "Set up the state directory for FreshRSS before use";
 > +          after = [ "network.target" ] ++ lib.optional usePostgresql "postgresql.service" ++ lib.optional useMysql "mysql.service";
 
-If you want to make sure to connect the Internet, you need to use:
+>  to ensure doesn't fail on database upgrades
 
-```
-wants = [ "network-online.target" ];
-after = [ "network-online.target" ];
-```
-
-see `man systemd.special`
-
-`usePostgresql` and `useMysql` only used once, no need to make variables for them
-
-`lib.` can be omitted
+If you want this service `freshrss-config` (and probably also `freshrss-updater`) to be restarted after database is restarted, `after` is not enough.  Check `bindsTo` or similar things.
