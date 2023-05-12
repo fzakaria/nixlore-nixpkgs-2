@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: libglib
-Date: Tue, 09 May 2023 14:02:36 +0000
-Message-ID: <219672.closed.1683640956@nixpkgs.nixlore.dev>
-In-Reply-To: <219672@nixpkgs.nixlore.dev>
-References: <219672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/traefik: add environmentFiles option
+Date: Fri, 12 May 2023 19:06:15 +0000
+Message-ID: <219602.c1546162582@nixpkgs.nixlore.dev>
+In-Reply-To: <219602@nixpkgs.nixlore.dev>
+References: <219602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219672
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219602#issuecomment-1546162582
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2204
