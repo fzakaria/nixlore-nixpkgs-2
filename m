@@ -1,104 +1,81 @@
 From: "Ilya Elenskiy" <elenskiy.ilya@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.broadbean: init at 0.11.0
-Date: Fri, 12 May 2023 22:49:52 +0000
-Message-ID: <231548.patch.f56547c565a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.opencensus-ext-azure: init at 1.1.9
+Date: Fri, 12 May 2023 22:49:53 +0000
+Message-ID: <231548.patch.2ed439e02b95@nixpkgs.nixlore.dev>
 In-Reply-To: <231548@nixpkgs.nixlore.dev>
 References: <231548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231548/commits/f56547c565a40b549364bbb0e8c6f5c1027a4227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231548/commits/2ed439e02b954e5be73377824e63ba6dacd2eedd
 X-GitHub-Login: evilmav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |  6 +++
- .../python-modules/broadbean/default.nix      | 47 +++++++++++++++++++
+ .../opencensus-ext-azure/default.nix          | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/broadbean/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opencensus-ext-azure/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8055a1f5ed2f..a6fee242e695 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4928,6 +4928,12 @@
-     githubId = 2512008;
-     name = "Even Brenden";
-   };
-+  evilmav = {
-+    email = "elenskiy.ilya@gmail.com";
-+    github = "evilmav";
-+    githubId = 6803717;
-+    name = "Ilya Elenskiy";
-+  };
-   evils = {
-     email = "evils.devils@protonmail.com";
-     matrix = "@evils:nixos.dev";
-diff --git a/pkgs/development/python-modules/broadbean/default.nix b/pkgs/development/python-modules/broadbean/default.nix
+diff --git a/pkgs/development/python-modules/opencensus-ext-azure/default.nix b/pkgs/development/python-modules/opencensus-ext-azure/default.nix
 new file mode 100644
-index 000000000000..aa4df0961797
+index 000000000000..132ce33264e2
 --- /dev/null
-+++ b/pkgs/development/python-modules/broadbean/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/opencensus-ext-azure/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, pythonOlder
-+, setuptools
-+, versioningit
-+, numpy
-+, matplotlib
-+, schema
-+, hypothesis
-+, pytestCheckHook
++, azure-core
++, azure-identity
++, opencensus
++, psutil
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "broadbean";
-+  version = "0.11.0";
-+  format = "pyproject";
++  pname = "opencensus-ext-azure";
++  version = "1.1.9";
++  format = "setuptools";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-e+LAcmWxT+SkaWtToPgg+x3QRu5fCSm+w4dLCcyZrw8=";
++    hash = "sha256-UHYIt36djqq2/9X/EbfOuH9U5KapQMS4FDMbTRsDQVE=";
 +  };
 +
-+  nativeBuildInputs = [ setuptools versioningit ];
-+
 +  propagatedBuildInputs = [
-+    numpy
-+    matplotlib
-+    schema
++    azure-core
++    azure-identity
++    opencensus
++    psutil
++    requests
 +  ];
 +
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytestCheckHook
-+  ];
++  pythonImportsCheck = [ "opencensus.ext.azure" ];
 +
-+  pythonImportsCheck = [ "broadbean" ];
++  doCheck = false; # tests are not included in the PyPi tarball
 +
-+  meta = {
-+    homepage = "https://qcodes.github.io/broadbean";
-+    description = "A library for making pulses that can be leveraged with QCoDeS";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ evilmav ];
++  meta = with lib; {
++    homepage = "https://github.com/census-instrumentation/opencensus-python/tree/master/contrib/opencensus-ext-azure";
++    description = "OpenCensus Azure Monitor Exporter";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ billhuang evilmav ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8d7e8dd7c344..b4913daf8d35 100644
+index b4913daf8d35..8c331dd93678 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1485,6 +1485,8 @@ self: super: with self; {
+@@ -7036,6 +7036,8 @@ self: super: with self; {
  
-   brian2 = callPackage ../development/python-modules/brian2 { };
+   opencensus-context = callPackage ../development/python-modules/opencensus-context { };
  
-+  broadbean = callPackage ../development/python-modules/broadbean { };
++  opencensus-ext-azure = callPackage ../development/python-modules/opencensus-ext-azure { };
 +
-   broadlink = callPackage ../development/python-modules/broadlink { };
+   opencontainers = callPackage ../development/python-modules/opencontainers { };
  
-   brother = callPackage ../development/python-modules/brother { };
+   opencv3 = toPythonModule (pkgs.opencv3.override {
