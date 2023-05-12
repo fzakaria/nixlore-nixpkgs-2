@@ -1,34 +1,63 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] JXplorer: init at 3.3.1.2
-Date: Fri, 12 May 2023 10:06:32 +0000
-Message-ID: <210461.rc1192175994@nixpkgs.nixlore.dev>
-In-Reply-To: <210461.patch.20060ea76978@nixpkgs.nixlore.dev>
-References: <210461@nixpkgs.nixlore.dev> <210461.patch.20060ea76978@nixpkgs.nixlore.dev>
+Subject: Re: openssl_1_1 mark as insecure/remove before 23.05 branchoff
+Date: Fri, 12 May 2023 17:27:45 +0000
+Message-ID: <210452.c1546062900@nixpkgs.nixlore.dev>
+In-Reply-To: <210452@nixpkgs.nixlore.dev>
+References: <210452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210461#discussion_r1192175994
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210452#issuecomment-1546062900
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/jxplorer/default.nix b/pkgs/applications/networking/jxplorer/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname   = "jxplorer";
-> +  version = "3.3.1.2";
-> +
-> +  src = fetchurl {
-> +    url    = "https://github.com/pegacat/jxplorer/releases/download/v${version}/jxplorer-${version}-project.tar.bz2";
-> +    hash = "sha256-/lWkavH51OqNFSLpgT+4WcQcfW3WvnnOkB03jB7bE/s=";
+Heads up! We are planning to mark `openssl_1_1` as EOL before the 23.05 branch-off. This affects the following packages. Feel free to ping this issue for an expedited review/merge process.
 
-```suggestion
-  pname = "jxplorer";
-  version = "3.3.1.2";
-
-  src = fetchurl {
-    url = "https://github.com/pegacat/jxplorer/releases/download/v${version}/jxplorer-${version}-project.tar.bz2";
-    hash = "sha256-/lWkavH51OqNFSLpgT+4WcQcfW3WvnnOkB03jB7bE/s=";
-```
+- apeClex @yrashk
+- ape @yrashk
+- appflowy @DarkOnion0
+- arcanist @thoughtpolice
+- archiveopteryx @phunehehe
+- avalonia-ilspy @AngryAnt
+	- https://github.com/NixOS/nixpkgs/pull/231623
+- aws-workspaces @mausch, @dylanmtaylor
+- azure-static-sites-client @veehaitch
+- break-time @cdepillabout
+	- #231577 
+- cargo-dephell @figsoda
+	- #231514
+- cfdyndns @colemickens
+	- https://github.com/NixOS/nixpkgs/pull/231535
+- chit @lilyball
+	- #231562
+- cinny-desktop @aveltras
+	- https://github.com/NixOS/nixpkgs/issues/210452#issuecomment-1546531798
+- cqrlog @SCOTT-HAMILTON
+- dogdns @bbigras, @figsoda 
+	- #231508
+- erlang_23 @ankhers, @Br1ght0ne, @DianaOlympos, @gleber, @happysalada, @minijackson, @yurrriq
+  - wontfix; https://github.com/NixOS/nixpkgs/issues/210452#issuecomment-1546099928
+- espanso @kimat
+- freeradius @sheenobu, @WilliButz, @lheckemann
+	- https://github.com/NixOS/nixpkgs/pull/231491
+- git-backup @marsam
+	- #231575
+- github-desktop @dan4ik605743
+- gitlab-ee @globin, @krav, @talyz, @yayayayaka, @yu-re-ka
+- gitlab @globin, @krav, @talyz, @yayayayaka, @yu-re-ka
+- git-series @edef1c, @vmandela
+	- #231550
+- gvm-libs @fabaff
+- habitat @rushmorem
+	- #231526
+- hadoop_3_3. hadoop3, hadoop @illustris
+    - https://github.com/NixOS/nixpkgs/issues/210452#issuecomment-1546456540
+- heroic @aidalgol
+	- https://github.com/NixOS/nixpkgs/pull/229355
+- home-assistant-component-tests.matter @fabaff, @globin, @mweinelt, @Mic92
+	- wontfix
+- hydra-cli @gilligan, @nlewo
+	- #231524 
+- ioquake3 @rvolosatovs, @edolstra, @abbradar
+- kodiPackages.steam-launcher @aanderse, @cpages, @edwtjo, @minijackson, @peterhoeg, @sephalon
