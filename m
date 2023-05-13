@@ -1,75 +1,101 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.pfzy: init at 0.3.4
-Date: Sat, 13 May 2023 14:05:35 +0000
-Message-ID: <231676.patch.a39a8882c24b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.inquirerpy: init at 0.3.3
+Date: Sat, 13 May 2023 14:05:36 +0000
+Message-ID: <231676.patch.79cef7c6aa66@nixpkgs.nixlore.dev>
 In-Reply-To: <231676@nixpkgs.nixlore.dev>
 References: <231676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231676/commits/a39a8882c24b4f8237bad3896563d4a2234be5d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231676/commits/79cef7c6aa664d2a33d7b1a9f8e7fc381dcbebf1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pfzy/default.nix           | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/pfzy/default.nix
+ .../python-modules/inquirerpy/default.nix     | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/inquirerpy/default.nix
 
-diff --git a/pkgs/development/python-modules/pfzy/default.nix b/pkgs/development/python-modules/pfzy/default.nix
+diff --git a/pkgs/development/python-modules/inquirerpy/default.nix b/pkgs/development/python-modules/inquirerpy/default.nix
 new file mode 100644
-index 000000000000..48c084495a69
+index 000000000000..0ee321232d93
 --- /dev/null
-+++ b/pkgs/development/python-modules/pfzy/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/inquirerpy/default.nix
+@@ -0,0 +1,62 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, furo
++, myst-parser
++, pfzy
 +, poetry-core
++, prompt-toolkit
++, pytestCheckHook
 +, pythonOlder
++, sphinx
++, sphinx-autobuild
++, sphinx-copybutton
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pfzy";
-+  version = "0.3.4";
++  pname = "inquirerpy";
++  version = "0.3.3";
 +  format = "pyproject";
 +
-+  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "kazhala";
-+    repo = "pfzy";
++    repo = "InquirerPy";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-+Ba/yLUfT0SPPAJd+pKyjSvNrVpEwxW3xEKFx4JzpYk=";
++    hash = "sha256-Ktqzxuj4aBHrgjiOyoDLuqbN0FJqwUpoyq3LuqXxt2Y=";
 +  };
 +
 +  nativeBuildInputs = [
 +    poetry-core
 +  ];
 +
-+  pythonImportsCheck = [
-+    "pfzy"
++  propagatedBuildInputs = [
++    pfzy
++    prompt-toolkit
 +  ];
 +
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "InquirerPy"
++  ];
++
++  disabledTestPaths = [
++    # AttributeError: '_GeneratorContextManager' object has no attribute 'close'
++    "tests/prompts/"
++    "tests/base/test_simple.py"
++    "tests/base/test_complex.py"
++    "tests/base/test_list.py"
++  ];
++
++
 +  meta = with lib; {
-+    description = "Python port of the fzy fuzzy string matching algorithm";
-+    homepage = "https://github.com/kazhala/pfzy";
++    description = "Python port of Inquirer.js";
++    homepage = "https://github.com/kazhala/InquirerPy";
++    changelog = "https://github.com/kazhala/InquirerPy/blob/${src.rev}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ace7eaf4044e..797a5824117b 100644
+index 797a5824117b..8d1ab5ccee93 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7376,6 +7376,8 @@ self: super: with self; {
+@@ -4871,6 +4871,8 @@ self: super: with self; {
  
-   pexpect = callPackage ../development/python-modules/pexpect { };
+   inquirer = callPackage ../development/python-modules/inquirer { };
  
-+  pfzy = callPackage ../development/python-modules/pfzy { };
++  inquirerpy = callPackage ../development/python-modules/inquirerpy { };
 +
-   pg8000 = callPackage ../development/python-modules/pg8000 { };
+   inscriptis = callPackage ../development/python-modules/inscriptis { };
  
-   pgcli = callPackage ../development/python-modules/pgcli { };
+   insegel = callPackage ../development/python-modules/insegel { };
