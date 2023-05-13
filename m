@@ -1,17 +1,26 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dovecot(v 2.3.20): flaky tests
-Date: Sat, 13 May 2023 13:26:42 +0000
-Message-ID: <231525.c1546652751@nixpkgs.nixlore.dev>
-In-Reply-To: <231525@nixpkgs.nixlore.dev>
-References: <231525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zammad: 5.1.1 -> 5.4.1
+Date: Sat, 13 May 2023 13:40:34 +0000
+Message-ID: <231512.rc1192986049@nixpkgs.nixlore.dev>
+In-Reply-To: <231512.patch.06c774fb8e6d@nixpkgs.nixlore.dev>
+References: <231512@nixpkgs.nixlore.dev> <231512.patch.06c774fb8e6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231525#issuecomment-1546652751
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231512#discussion_r1192986049
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. We also build the package locally and I don't think I've ever seen this. It seems to also build just fine on hydra, as well https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.dovecot.x86_64-linux.
+> diff --git a/pkgs/applications/networking/misc/zammad/default.nix b/pkgs/applications/networking/misc/zammad/default.nix
+> @@ -129,6 +136,7 @@ stdenv.mkDerivation {
+>    passthru = {
+>      inherit rubyEnv yarnEnv;
+>      updateScript = [ "${callPackage ./update.nix {}}/bin/update.sh" pname (toString ./.) ];
+> +    passthru.tests.zammad = nixosTests.zammad;
 
-So this is either something about `withPgSQL` or a difference between your build environment and others.
+```suggestion
+    tests = { inherit (nixosTests) zammad; };
+```
+
+passthru.passthru....
