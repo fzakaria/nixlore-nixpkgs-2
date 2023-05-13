@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Requesting documentation team membership
-Date: Tue, 09 May 2023 09:05:24 +0000
-Message-ID: <221639.c1539741114@nixpkgs.nixlore.dev>
-In-Reply-To: <221639@nixpkgs.nixlore.dev>
-References: <221639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapper: support more options
+Date: Sat, 13 May 2023 14:34:54 +0000
+Message-ID: <221750.r1425410680@nixpkgs.nixlore.dev>
+In-Reply-To: <221750@nixpkgs.nixlore.dev>
+References: <221750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221639#issuecomment-1539741114
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221750#pullrequestreview-1425410680
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/2023-05-08-documentation-team-meeting-notes-46/27965/1
+Sorry for the delay.
+
+From a high level point of view looks great! Has this all been tested sufficiently? If so I think we're good to merge.
+
+@Artturin @SuperSandro2000 - any outstanding issues from your points of view?
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
