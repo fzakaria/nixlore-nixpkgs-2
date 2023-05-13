@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.deezer-python: 5.9.0 -> 5.12.0
-Date: Sat, 13 May 2023 19:38:24 +0000
-Message-ID: <231723.c1546737073@nixpkgs.nixlore.dev>
-In-Reply-To: <231723@nixpkgs.nixlore.dev>
-References: <231723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thanos: pin to Go 1.19
+Date: Sat, 13 May 2023 19:40:42 +0000
+Message-ID: <231624.c1546737501@nixpkgs.nixlore.dev>
+In-Reply-To: <231624@nixpkgs.nixlore.dev>
+References: <231624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231723#issuecomment-1546737073
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231624#issuecomment-1546737501
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231723` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.deezer-python
-- python310Packages.deezer-python.dist
-- python311Packages.deezer-python
-- python311Packages.deezer-python.dist
+@risicle would it make sense to add the prometheus test as a passthru.tests for the various packages that are tested in this test? I'm not sure what's the best practice here.
