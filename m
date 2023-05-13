@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.wrapt: build offline documentation
-Date: Sat, 13 May 2023 13:05:35 +0000
-Message-ID: <231539.merged.1683983135@nixpkgs.nixlore.dev>
-In-Reply-To: <231539@nixpkgs.nixlore.dev>
-References: <231539@nixpkgs.nixlore.dev>
+Subject: Re: dovecot(v 2.3.20): flaky tests
+Date: Sat, 13 May 2023 13:26:42 +0000
+Message-ID: <231525.c1546652751@nixpkgs.nixlore.dev>
+In-Reply-To: <231525@nixpkgs.nixlore.dev>
+References: <231525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231539
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231525#issuecomment-1546652751
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 27ce8eb0d1a5c2c9a9d181c748d52892d98555f4.
+Interesting. We also build the package locally and I don't think I've ever seen this. It seems to also build just fine on hydra, as well https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.dovecot.x86_64-linux.
+
+So this is either something about `withPgSQL` or a difference between your build environment and others.
