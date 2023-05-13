@@ -1,50 +1,40 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchzip appears to hang while downloading xonotic
-Date: Sat, 13 May 2023 18:45:23 +0000
-Message-ID: <231715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swfmill: 0.3.3 -> 0.3.6
+Date: Sat, 13 May 2023 18:49:03 +0000
+Message-ID: <231716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231715
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231716
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-fetchzip appears to hang while downloading xonotic. It does not print any of the normal curl progress information (bytes downloaded, expected time to complete the download). This makes the installation appear to hang.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install the xonotic-data package with `nix-env -iA nixpkgs.xonotic-data`
-2. Wait for the download of the xonotic package to start, it will say "trying https://dl.xonotic.org/xonotic-0.8.5.zip"
-3. Observe that no progress information is printed to the screen
-4. (optional step) Note that a file is actually being downloaded by looking at the size of the download growing e.g. on NixOS subsequent calls of `du -sh /tmp/nix-build-xonotic-data.drv-0/file`
+Updates swfmill from 0.3.3 to 0.3.6, including many bug fixes. We are now able to remove both of our patches.
 
-### Expected behavior
-fetchzip would print the normal curl progress output.
+###### Things done
 
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/10541219/f8974026-a188-4874-a3f2-49e59a2fd87e)
-
-### Additional context
-I reproduced this on normal Linux and NixOS, with and without flakes (nix run)
-
-### Notify maintainers
-
-I am unsure who maintains fetchzip.
-
-cc Xonotic maintainers @astsmtl @umazalakain
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.6-76060206-generic, Pop!_OS, 22.04 LTS, nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/231715
+GitHub: https://github.com/NixOS/nixpkgs/pull/231716
+base-commit: 15ad57a3f7c8a775e9ccd707fef1080719908e51
