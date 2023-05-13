@@ -1,38 +1,54 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "Federico Beffa" <beffa@fbengineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wolfram-engine: add 13.2.0
-Date: Sat, 13 May 2023 12:47:48 +0000
-Message-ID: <231661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wolfram-engine: add 13.2.0
+Date: Sat, 13 May 2023 12:47:49 +0000
+Message-ID: <231661.patch.9dd76ff79cf5@nixpkgs.nixlore.dev>
+In-Reply-To: <231661@nixpkgs.nixlore.dev>
+References: <231661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231661/commits/9dd76ff79cf5d6d8939a170787b0dfdec42a129b
 X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231661
-base-commit: 785633131d618eef193d1722025e0e51ce87a293
+ pkgs/applications/science/math/wolfram-engine/default.nix | 6 ++++--
+ pkgs/applications/science/math/wolfram-engine/l10ns.nix   | 7 +++++++
+ 2 files changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/wolfram-engine/default.nix b/pkgs/applications/science/math/wolfram-engine/default.nix
+index 8a5ea341e588..685bc1bff3b1 100644
+--- a/pkgs/applications/science/math/wolfram-engine/default.nix
++++ b/pkgs/applications/science/math/wolfram-engine/default.nix
+@@ -125,8 +125,10 @@ stdenv.mkDerivation rec {
+     wrapQtApp "$out/libexec/${dirName}/SystemFiles/FrontEnd/Binaries/Linux-x86-64/WolframPlayer" \
+       --set LD_LIBRARY_PATH "${zlib}/lib:${stdenv.cc.cc.lib}/lib:${libssh2}/lib:\''${LD_LIBRARY_PATH}" \
+       --set QT_XKB_CONFIG_ROOT "${xkeyboard_config}/share/X11/xkb"
+-    substituteInPlace $out/libexec/${dirName}/SystemFiles/FrontEnd/Binaries/Linux-x86-64/WolframPlayer \
+-      --replace "TopDirectory=" "TopDirectory=$out/libexec/${dirName} #"
++    if ! isELF "$out/libexec/${dirName}/SystemFiles/FrontEnd/Binaries/Linux-x86-64/WolframPlayer"; then
++      substituteInPlace $out/libexec/${dirName}/SystemFiles/FrontEnd/Binaries/Linux-x86-64/WolframPlayer \
++        --replace "TopDirectory=" "TopDirectory=$out/libexec/${dirName} #";
++    fi
+ 
+     for path in WolframPlayer wolframplayer; do
+       makeWrapper $out/libexec/${dirName}/Executables/$path $out/bin/$path
+diff --git a/pkgs/applications/science/math/wolfram-engine/l10ns.nix b/pkgs/applications/science/math/wolfram-engine/l10ns.nix
+index 8fb4b0d7e0fe..5a2963301603 100644
+--- a/pkgs/applications/science/math/wolfram-engine/l10ns.nix
++++ b/pkgs/applications/science/math/wolfram-engine/l10ns.nix
+@@ -7,6 +7,13 @@
+ let allVersions = with lib; flip map
+   # N.B. Versions in this list should be ordered from newest to oldest.
+   [
++    {
++      version = "13.2.0";
++      lang = "en";
++      language = "English";
++      sha256 = "1xvg1n64iq52jxnk9y551m5iwkkz6cxzwyw28h8d0kq36aaiky24";
++      installer = "WolframEngine_13.2.0_LINUX.sh";
++    }
+     {
+       version = "13.1.0";
+       lang = "en";
