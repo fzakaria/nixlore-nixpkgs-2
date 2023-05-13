@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_2_7: mark eol
-Date: Sat, 13 May 2023 08:24:05 +0000
-Message-ID: <230868.c1546595656@nixpkgs.nixlore.dev>
-In-Reply-To: <230868@nixpkgs.nixlore.dev>
-References: <230868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnn: add desktop file, fix nerd icons, add option to build with emojis
+Date: Sat, 13 May 2023 09:26:54 +0000
+Message-ID: <230764.c1546606552@nixpkgs.nixlore.dev>
+In-Reply-To: <230764@nixpkgs.nixlore.dev>
+References: <230764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230868#issuecomment-1546595656
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230764#issuecomment-1546606552
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updane nginx unit - https://github.com/NixOS/nixpkgs/pull/231629
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2206
