@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.find-libpython: init at 0.3.0
-Date: Sat, 13 May 2023 17:32:55 +0000
-Message-ID: <231183.merged.1683999175@nixpkgs.nixlore.dev>
-In-Reply-To: <231183@nixpkgs.nixlore.dev>
-References: <231183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixbench: init at unstable-2023-04-12
+Date: Sat, 13 May 2023 17:33:38 +0000
+Message-ID: <231127.rc1193017353@nixpkgs.nixlore.dev>
+In-Reply-To: <231127.rc1193014242@nixpkgs.nixlore.dev>
+References: <231127@nixpkgs.nixlore.dev> <231127.rc1193014242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231183
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231127#discussion_r1193017353
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80b81b2fc053acf268dd50175aafba0fb8c8bb68.
+> diff --git a/pkgs/development/tools/misc/unixbench/common.patch b/pkgs/development/tools/misc/unixbench/common.patch
+> @@ -0,0 +1,71 @@
+> [...]
+> +--- a/UnixBench/Run
+> ++++ b/UnixBench/Run
+> +@@ -81,23 +81,23 @@ my $longIterCount = 10;
+> + my $shortIterCount = 3;
+> + 
+> + # C compiler to use in compilation tests.
+> +-my $cCompiler = 'gcc';
+> ++my $cCompiler = 'cc -w';
+
+I think my argument is wrong, after checking `pkgsCross.aarch64-multiplatform.targetPackages.stdenv.cc`. Might still be valid on some exotic platforms, though.
