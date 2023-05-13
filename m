@@ -1,40 +1,74 @@
-From: "quentinmit" <quentinmit@users.noreply.github.com>
+From: "Quentin Smith" <quentin@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.routeros-api: init at 0.17.0
-Date: Sat, 13 May 2023 16:46:51 +0000
-Message-ID: <231701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.routeros-api: init at 0.17.0
+Date: Sat, 13 May 2023 16:46:52 +0000
+Message-ID: <231701.patch.b8ea3f17c803@nixpkgs.nixlore.dev>
+In-Reply-To: <231701@nixpkgs.nixlore.dev>
+References: <231701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231701/commits/b8ea3f17c8038baca3d377d6c6111f1dd9a8c94b
 X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`RouterOS-api` is a Python module for talking to Mikrotik RouterOS devices.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231701
-base-commit: 0cb867999eec4085e1c9ca61c09b72261fa63bb4
+ .../python-modules/routeros-api/default.nix   | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/routeros-api/default.nix
+
+diff --git a/pkgs/development/python-modules/routeros-api/default.nix b/pkgs/development/python-modules/routeros-api/default.nix
+new file mode 100644
+index 000000000000..622d29584f02
+--- /dev/null
++++ b/pkgs/development/python-modules/routeros-api/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, six
++, mock
++, tox
++}:
++
++buildPythonPackage rec {
++  pname = "routeros-api";
++  version = "0.17.0";
++
++  # N.B. The version published on PyPI is missing tests.
++  src = fetchFromGitHub {
++    owner = "socialwifi";
++    repo = pname;
++    rev = version;
++    sha256 = "wpIfeYZ1w/yoNCHLYFVjn0O4Rb+N5lfvYzhGuN+HDTA=";
++  };
++
++  nativeCheckInputs = [
++    mock
++    tox
++  ];
++
++  propagatedBuildInputs = [ six ];
++
++  meta = with lib; {
++    description = "Python API to RouterBoard devices produced by MikroTik.";
++    homepage = "https://github.com/socialwifi/RouterOS-api";
++    license = licenses.mit;
++    maintainers = with maintainers; [ quentin ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ace7eaf4044e..c30a69d0d0bc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10588,6 +10588,8 @@ self: super: with self; {
+ 
+   rouge-score = callPackage ../development/python-modules/rouge-score { };
+ 
++  routeros-api = callPackage ../development/python-modules/routeros-api { };
++
+   routes = callPackage ../development/python-modules/routes { };
+ 
+   rova = callPackage ../development/python-modules/rova { };
