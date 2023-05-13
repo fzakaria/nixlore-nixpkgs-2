@@ -1,39 +1,93 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twitch-dl: init at 2.1.3
-Date: Sat, 13 May 2023 20:18:54 +0000
-Message-ID: <231733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twitch-dl: init at 2.1.3
+Date: Sat, 13 May 2023 20:18:55 +0000
+Message-ID: <231733.patch.4b56c45aebaa@nixpkgs.nixlore.dev>
+In-Reply-To: <231733@nixpkgs.nixlore.dev>
+References: <231733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231733/commits/4b56c45aebaaa406e1fa4b43d7478a6193f546dd
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add https://github.com/ihabunek/twitch-dl
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231733
-base-commit: bd581dceaae25d197c663c17e9c5e3b9b1164bc6
+ pkgs/tools/misc/twitch-dl/default.nix | 54 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/tools/misc/twitch-dl/default.nix
+
+diff --git a/pkgs/tools/misc/twitch-dl/default.nix b/pkgs/tools/misc/twitch-dl/default.nix
+new file mode 100644
+index 000000000000..dd24c1c64447
+--- /dev/null
++++ b/pkgs/tools/misc/twitch-dl/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, fetchFromGitHub
++, python3Packages
++, ffmpeg
++, installShellFiles
++, scdoc
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "twitch-dl";
++  version = "2.1.3";
++
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "ihabunek";
++    repo = "twitch-dl";
++    rev = "refs/tags/${version}";
++    hash = "sha256-uxIBt/mGmld8bxUWQvAspaX39EVfguX5qDgJ/ecz3hM=";
++  };
++
++  nativeCheckInputs = [
++    installShellFiles
++    python3Packages.pytestCheckHook
++    scdoc
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    httpx
++    m3u8
++  ];
++
++  disabledTestPaths = [
++    # Requires network access
++    "tests/test_api.py"
++  ];
++
++  pythonImportsCheck = [
++    "twitchdl"
++  ];
++
++  postInstall = ''
++    scdoc < twitch-dl.1.scd > twitch-dl.1
++    installManPage twitch-dl.1
++  '';
++
++  meta = with lib; {
++    description = "CLI tool for downloading videos from Twitch";
++    homepage = "https://github.com/ihabunek/twitch-dl";
++    changelog = "https://github.com/ihabunek/twitch-dl/blob/${version}/CHANGELOG.md";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ marsam ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e41d9e3315e..87dc393a0175 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13181,6 +13181,8 @@ with pkgs;
+ 
+   twitch-chat-downloader = python3Packages.callPackage ../applications/misc/twitch-chat-downloader { };
+ 
++  twitch-dl = callPackage ../tools/misc/twitch-dl { };
++
+   twitterBootstrap = callPackage ../development/web/twitter-bootstrap { };
+ 
+   twspace-crawler = callPackage ../tools/misc/twspace-crawler { };
