@@ -1,23 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wapp: init at 1.0
-Date: Sat, 13 May 2023 09:30:45 +0000
-Message-ID: <231178.rc1192955717@nixpkgs.nixlore.dev>
-In-Reply-To: <231178.rc1191048635@nixpkgs.nixlore.dev>
-References: <231178@nixpkgs.nixlore.dev> <231178.rc1191048635@nixpkgs.nixlore.dev>
+Subject: Re: Thunderbird crashes on startup if hardware acceleration is enabled
+Date: Sat, 13 May 2023 09:50:57 +0000
+Message-ID: <231347.reopened.1683971457@nixpkgs.nixlore.dev>
+In-Reply-To: <231347@nixpkgs.nixlore.dev>
+References: <231347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231178#discussion_r1192955717
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231347
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wapp/default.nix b/pkgs/development/libraries/wapp/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib, fetchurl, tcl }:
-> +
-> +tcl.mkTclDerivation {
-> +  pname = "wapp";
-> +  version = "1.0";
-
-OK, then the version should be `unstable-YYYY-MM-DD`.
+Reopened.
