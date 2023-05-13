@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3: add some modules
-Date: Sat, 13 May 2023 07:20:45 +0000
-Message-ID: <230370.rc1192940987@nixpkgs.nixlore.dev>
-In-Reply-To: <230370.rc1192547920@nixpkgs.nixlore.dev>
-References: <230370@nixpkgs.nixlore.dev> <230370.rc1192547920@nixpkgs.nixlore.dev>
+Subject: Re: GNOME 44 problems with Qt-applications
+Date: Sat, 13 May 2023 09:04:51 +0000
+Message-ID: <230097.c1546602578@nixpkgs.nixlore.dev>
+In-Reply-To: <230097@nixpkgs.nixlore.dev>
+References: <230097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230370#discussion_r1192940987
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230097#issuecomment-1546602578
+X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/auto-gpt-plugin-template/default.nix b/pkgs/development/python-modules/auto-gpt-plugin-template/default.nix
-
-Fixed.
+I am also experiencing this issue, under x11. `picard`'s drag and drop does not work, which renders the program almost unusable.
