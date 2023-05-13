@@ -1,16 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.82.0 -> 1.83.0
-Date: Sat, 13 May 2023 10:55:57 +0000
-Message-ID: <230981.c1546621526@nixpkgs.nixlore.dev>
-In-Reply-To: <230981@nixpkgs.nixlore.dev>
-References: <230981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koreader: 2022.08 -> 2023.04
+Date: Sat, 13 May 2023 10:56:08 +0000
+Message-ID: <230938.rc1192964720@nixpkgs.nixlore.dev>
+In-Reply-To: <230938.rc1189068184@nixpkgs.nixlore.dev>
+References: <230938@nixpkgs.nixlore.dev> <230938.rc1189068184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230981#issuecomment-1546621526
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230938#discussion_r1192964720
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #231649
+> diff --git a/pkgs/applications/misc/koreader/default.nix b/pkgs/applications/misc/koreader/default.nix
+> @@ -37,16 +46,19 @@ in stdenv.mkDerivation rec {
+>    dontBuild = true;
+>  
+>    installPhase = ''
+> +    # like ln -s but checks that the pointee exists
+
+I removed the wrapper.
