@@ -1,15 +1,23 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "n0emis" <n0emis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter: Remove Flutter 2
-Date: Sat, 13 May 2023 10:13:34 +0000
-Message-ID: <231484.c1546614171@nixpkgs.nixlore.dev>
-In-Reply-To: <231484@nixpkgs.nixlore.dev>
-References: <231484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zammad: 5.1.1 -> 5.4.1
+Date: Sat, 13 May 2023 10:26:17 +0000
+Message-ID: <231512.rc1192961640@nixpkgs.nixlore.dev>
+In-Reply-To: <231512.rc1192783238@nixpkgs.nixlore.dev>
+References: <231512@nixpkgs.nixlore.dev> <231512.rc1192783238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231484#issuecomment-1546614171
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231512#discussion_r1192961640
+X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on master.
+> diff --git a/pkgs/applications/networking/misc/zammad/update.sh b/pkgs/applications/networking/misc/zammad/update.sh
+> @@ -8,7 +8,7 @@ if [ "$#" -gt 2 ] || [[ "$1" == -* ]]; then
+>    exit 1
+>  fi
+> 
+> -VERSION=$(curl -s https://ftp.zammad.com/ | grep -v latest | grep tar.gz | sed "s/<a href=\".*\">zammad-//" | sort -h | tail -n 1 | awk '{print $1}' | sed 's/.tar.gz<\/a>//')
+> +VERSION=$(xidel -s https://ftp.zammad.com/ --extract "//a" | grep -E "zammad-[0-9.]*.tar.gz" | sort --version-sort | tail -n 1)
+
+reminder to self: don't commit if your tired
