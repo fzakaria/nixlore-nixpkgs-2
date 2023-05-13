@@ -1,32 +1,22 @@
-From: "John Chadwick" <john@jchw.io>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swfmill: add -lz to LDFLAGS explicitly
-Date: Sat, 13 May 2023 15:20:01 +0000
-Message-ID: <231682.patch.f4785f6dd79d@nixpkgs.nixlore.dev>
-In-Reply-To: <231682@nixpkgs.nixlore.dev>
-References: <231682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tensorboard: fix build
+Date: Sat, 13 May 2023 15:20:32 +0000
+Message-ID: <231669.rc1193002980@nixpkgs.nixlore.dev>
+In-Reply-To: <231669.rc1192996806@nixpkgs.nixlore.dev>
+References: <231669@nixpkgs.nixlore.dev> <231669.rc1192996806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231682/commits/f4785f6dd79d4215e8f3f15c2dbf85847bf25496
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231669#discussion_r1193002980
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/swfmill/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
+> @@ -26,7 +26,7 @@ buildPythonPackage rec {
+>    pname = "tensorboard";
+>    version = "2.11.0";
+>    format = "wheel";
+> -  disabled = pythonOlder "3.6" || pythonAtLeast "3.11";
 
-diff --git a/pkgs/tools/video/swfmill/default.nix b/pkgs/tools/video/swfmill/default.nix
-index c2b0efbdec80..67ffc1bd6982 100644
---- a/pkgs/tools/video/swfmill/default.nix
-+++ b/pkgs/tools/video/swfmill/default.nix
-@@ -14,6 +14,9 @@ stdenv.mkDerivation rec {
-   # Fixes build with GCC 6
-   env.NIX_CFLAGS_COMPILE = "-std=c++03";
- 
-+  # Remove once updated past 0.3.5
-+  env.NIX_LDFLAGS = "-lz";
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libxslt freetype libpng libxml2 ];
- 
+I don't know. From what I see, what breaks it is having it disabled because it builds for Python 3.11. I'm not aware of a GitHub issue related. I have proposed what works for me. Having this package disabled breaks other python packages for python 3.11, such as `torchaudio`.
