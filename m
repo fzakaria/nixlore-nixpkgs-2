@@ -1,8 +1,8 @@
 From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rubyfmt: init at 0.8.1
-Date: Sat, 13 May 2023 19:14:23 +0000
-Message-ID: <215651.closed.1684005263@nixpkgs.nixlore.dev>
+Date: Sat, 13 May 2023 19:14:28 +0000
+Message-ID: <215651.reopened.1684005268@nixpkgs.nixlore.dev>
 In-Reply-To: <215651@nixpkgs.nixlore.dev>
 References: <215651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
