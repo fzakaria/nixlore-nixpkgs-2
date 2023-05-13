@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dart: 2.19.6 -> 3.0.0
-Date: Sat, 13 May 2023 01:14:49 +0000
-Message-ID: <231083.merged.1683940489@nixpkgs.nixlore.dev>
-In-Reply-To: <231083@nixpkgs.nixlore.dev>
-References: <231083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyqt6-sip: 13.4.0 -> 13.5.1
+Date: Sat, 13 May 2023 01:58:12 +0000
+Message-ID: <231391.merged.1683943092@nixpkgs.nixlore.dev>
+In-Reply-To: <231391@nixpkgs.nixlore.dev>
+References: <231391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231083
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231391
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49ce83d5b4d31c6dbd8d48f0a6c872b95f2f2774.
+Merged into master as 72f3e66a791acd7bc9ba60772c6f7eb718791c35.
