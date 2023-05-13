@@ -1,27 +1,15 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giada: unstable-2021-09-24 -> 0.24.0
-Date: Sat, 13 May 2023 20:43:57 +0000
-Message-ID: <231389.rc1193035701@nixpkgs.nixlore.dev>
-In-Reply-To: <231389.rc1193019700@nixpkgs.nixlore.dev>
-References: <231389@nixpkgs.nixlore.dev> <231389.rc1193019700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffsitter: 0.7.3 -> 0.8.0
+Date: Sat, 13 May 2023 20:49:50 +0000
+Message-ID: <231459.merged.1684010990@nixpkgs.nixlore.dev>
+In-Reply-To: <231459@nixpkgs.nixlore.dev>
+References: <231459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231389#discussion_r1193035701
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231459
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/giada/default.nix b/pkgs/applications/audio/giada/default.nix
-> @@ -1,35 +1,48 @@
-> [...]
->      fetchSubmodules = true;
->    };
->  
-> +  patches = [
-> +    # Remove when updating to the next release, this PR is already merged
-> +    # Fix fmt type error: https://github.com/monocasual/giada/pull/635
-> +    (fetchpatch {
-> +      url = "https://github.com/monocasual/giada/commit/032af4334f6d2bb7e77a49e7aef5b4c4d696df9a.patch";
-
-Fixed.
+Merged into master as 11ce4807075c96d26c4a9a73a0762e83dea845ac.
