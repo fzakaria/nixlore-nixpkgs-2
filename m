@@ -1,46 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.aiolifx: 0.8.10 -> 0.9.0
-Date: Sat, 13 May 2023 14:25:16 +0000
-Message-ID: <231676.c1546664655@nixpkgs.nixlore.dev>
-In-Reply-To: <231676@nixpkgs.nixlore.dev>
-References: <231676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice: add pango as runtime dependencies
+Date: Sat, 13 May 2023 14:27:23 +0000
+Message-ID: <231607.rc1192992375@nixpkgs.nixlore.dev>
+In-Reply-To: <231607.patch.4784bbfbd1fa@nixpkgs.nixlore.dev>
+References: <231607@nixpkgs.nixlore.dev> <231607.patch.4784bbfbd1fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231676#issuecomment-1546664655
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231607#discussion_r1192992375
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231676` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
+> @@ -58,6 +59,7 @@ stdenv.mkDerivation rec {
+>  
+>    runtimeDependencies = [
+>      cups.lib
+> +    pango.out
 
-  5 packages failed to build:
-
-- home-assistant-component-tests.lifx
-- python310Packages.aiolifx-themes
-- python310Packages.aiolifx-themes.dist
-- python311Packages.aiolifx-themes
-- python311Packages.aiolifx-themes.dist
-
-  20 packages built:
-
-- python310Packages.aiolifx
-- python310Packages.aiolifx-connection
-- python310Packages.aiolifx-connection.dist
-- python310Packages.aiolifx-effects
-- python310Packages.aiolifx-effects.dist
-- python310Packages.aiolifx.dist
-- python310Packages.inquirerpy
-- python310Packages.inquirerpy.dist
-- python310Packages.pfzy
-- python310Packages.pfzy.dist
-- python311Packages.aiolifx
-- python311Packages.aiolifx-connection
-- python311Packages.aiolifx-connection.dist
-- python311Packages.aiolifx-effects
-- python311Packages.aiolifx-effects.dist
-- python311Packages.aiolifx.dist
-- python311Packages.inquirerpy
-- python311Packages.inquirerpy.dist
-- python311Packages.pfzy
-- python311Packages.pfzy.dist
+use `(lib.getLib pango)` is a cleaner approach, and you may change `cups.lib` to this style by the way.
