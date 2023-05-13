@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtool: init at 0.12.0
-Date: Sat, 13 May 2023 02:31:47 +0000
-Message-ID: <226460.r1425309617@nixpkgs.nixlore.dev>
-In-Reply-To: <226460@nixpkgs.nixlore.dev>
-References: <226460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 0.17.6 -> 0.20.13
+Date: Sat, 13 May 2023 13:56:04 +0000
+Message-ID: <226270.r1425404220@nixpkgs.nixlore.dev>
+In-Reply-To: <226270@nixpkgs.nixlore.dev>
+References: <226270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226460#pullrequestreview-1425309617
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226270#pullrequestreview-1425404220
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`dtool usage` throws this error; `Segmentation fault (core dumped)` but `dtool ue` works, do you know why this is?
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
