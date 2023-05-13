@@ -1,29 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "CedricFinance" <CedricFinance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sish: 2.8.1 -> 2.9.2
-Date: Sat, 13 May 2023 09:34:41 +0000
-Message-ID: <231636.c1546607763@nixpkgs.nixlore.dev>
-In-Reply-To: <231636@nixpkgs.nixlore.dev>
-References: <231636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.boto: add a patch to fix a test
+Date: Sat, 13 May 2023 09:37:26 +0000
+Message-ID: <231637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231636#issuecomment-1546607763
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231637
+X-GitHub-Login: CedricFinance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```bash
-$ ./result/bin/sish --admin-console
-panic: runtime error: invalid memory address or nil pointer dereference
-[signal SIGSEGV: segmentation violation code=0x1 addr=0x20 pc=0xb07d6d]
+###### Description of changes
 
-goroutine 1 [running]:
-github.com/antoniomika/sish/utils.loadKeys.func2({0xcada41, 0xf}, {0x0, 0x0}, {0xdd22a0?, 0xc000435f80})
-	github.com/antoniomika/sish/utils/utils.go:418 +0x4d
-path/filepath.WalkDir({0xcada41, 0xf}, 0xc000543b70)
-	path/filepath/path.go:533 +0x50
-github.com/antoniomika/sish/utils.loadKeys()
-	github.com/antoniomika/sish/utils/utils.go:417 +0xb0
-github.com/antoniomika/sish/utils.WatchKeys()
-[...]
-```
+Add 0005-Don-t-mock-list-subclass.patch Debian patch to fix a unit test
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231637
+base-commit: ea11a3977f4cba013d8680667616be827c967ac0
