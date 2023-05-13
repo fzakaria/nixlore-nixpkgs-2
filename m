@@ -1,27 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kde/gear: 23.04.0 -> 23.04.1
-Date: Sat, 13 May 2023 11:20:54 +0000
-Message-ID: <231421.rc1192967341@nixpkgs.nixlore.dev>
-In-Reply-To: <231421.rc1192151295@nixpkgs.nixlore.dev>
-References: <231421@nixpkgs.nixlore.dev> <231421.rc1192151295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixbench: init at unstable-2023-04-12
+Date: Sat, 13 May 2023 12:25:15 +0000
+Message-ID: <231127.rc1192975455@nixpkgs.nixlore.dev>
+In-Reply-To: <231127.rc1190348944@nixpkgs.nixlore.dev>
+References: <231127@nixpkgs.nixlore.dev> <231127.rc1190348944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231421#discussion_r1192967341
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231127#discussion_r1192975455
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/angelfish.nix b/pkgs/applications/kde/angelfish.nix
-> @@ -20,26 +20,19 @@
+> diff --git a/pkgs/development/tools/misc/unixbench/default.nix b/pkgs/development/tools/misc/unixbench/default.nix
+> @@ -0,0 +1,71 @@
 > [...]
->    pname = "angelfish";
->  
->    cargoDeps = rustPlatform.fetchCargoTarball {
->      src = srcs.angelfish.src;
->      name = "${pname}-${srcs.angelfish.version}";
-> -    sha256 = cargoSha256;
-> +    # Fail at build time so this gets caught by nixpkgs-review.
-> +    sha256 = if cargoShaForVersion == srcs.angelfish.version then cargoSha256 else lib.fakeHash;
+> +    ./no_make_in_runtime.patch
+> +  ];
+> +
+> +  sourceRoot = "source/UnixBench";
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  buildInputs = [ perl ];
 
-Confirmed, removed
+Perl exists there to tell `patchShebang` the correct path to use. Placing it in nativeBuildInputs does not work.
