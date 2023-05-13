@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-05-10
-Date: Sat, 13 May 2023 20:10:59 +0000
-Message-ID: <231026.merged.1684008659@nixpkgs.nixlore.dev>
-In-Reply-To: <231026@nixpkgs.nixlore.dev>
-References: <231026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudcompare: fix missing libxt pcl plugins
+Date: Sat, 13 May 2023 20:19:40 +0000
+Message-ID: <230587.c1546743338@nixpkgs.nixlore.dev>
+In-Reply-To: <230587@nixpkgs.nixlore.dev>
+References: <230587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231026
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230587#issuecomment-1546743338
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51c2025d5a128c485420c13f0e5962eaf08c289d.
+You are right! I guess it changed between my latest local nixpkgs sync. I will close this.
