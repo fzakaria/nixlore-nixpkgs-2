@@ -1,29 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixbench: init at unstable-2023-04-12
-Date: Sat, 13 May 2023 17:31:18 +0000
-Message-ID: <231127.rc1193017083@nixpkgs.nixlore.dev>
-In-Reply-To: <231127.rc1193014242@nixpkgs.nixlore.dev>
-References: <231127@nixpkgs.nixlore.dev> <231127.rc1193014242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.find-libpython: init at 0.3.0
+Date: Sat, 13 May 2023 17:32:42 +0000
+Message-ID: <231183.r1425444381@nixpkgs.nixlore.dev>
+In-Reply-To: <231183@nixpkgs.nixlore.dev>
+References: <231183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231127#discussion_r1193017083
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231183#pullrequestreview-1425444381
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/unixbench/common.patch b/pkgs/development/tools/misc/unixbench/common.patch
-> @@ -0,0 +1,71 @@
-> [...]
-> +--- a/UnixBench/Run
-> ++++ b/UnixBench/Run
-> +@@ -81,23 +81,23 @@ my $longIterCount = 10;
-> + my $shortIterCount = 3;
-> + 
-> + # C compiler to use in compilation tests.
-> +-my $cCompiler = 'gcc';
-> ++my $cCompiler = 'cc -w';
+Approved.
 
-> `target != build`, sorry.
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
 
-You mean, if I cross compile a cc package, which serves as the native compiler on that platform, it still doesn't contain a `cc`? I've never did that anyway.
+Reviewed-by: risicle <risicle@users.noreply.github.com>
