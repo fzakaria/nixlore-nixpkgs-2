@@ -1,15 +1,21 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: openssl_1_1 mark as insecure/remove before 23.05 branchoff
-Date: Sat, 13 May 2023 00:13:12 +0000
-Message-ID: <210452.c1546456540@nixpkgs.nixlore.dev>
+Date: Sat, 13 May 2023 01:31:50 +0000
+Message-ID: <210452.c1546485223@nixpkgs.nixlore.dev>
 In-Reply-To: <210452@nixpkgs.nixlore.dev>
 References: <210452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210452#issuecomment-1546456540
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210452#issuecomment-1546485223
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hadoop does not support openssl 3 yet. Skein, dask-yarn and spark are all downstream of that. A quick scan of the jira suggests that openssl 3 support is not being worked on yet either. I've asked for access to the jira to open an issue. There is a good chance it won't get fixed by September.
+As aws-workspaces is a pre-built binary distributed by Amazon and it is built against Ubuntu 20.04, 'focal', we do not have too much control over what libraries it is built against. OpenSSL 3 might work, but I am skeptical since Ubuntu Focal is still shipping version 1.1. https://packages.ubuntu.com/source/focal/openssl
+
+I imagine that Amazon will release a newer version compiled against Ubuntu 22.04 LTS ('jammy') in the future, which ships with OpenSSL 3. https://launchpad.net/ubuntu/jammy/+source/openssl 
+
+Until then, there's not much we can do to switch it without possibly breaking things for users. 
+
+Thanks for the EOL notice, I will keep an eye out for a newer release of WorkSpaces and update it if one ships from Amazon to a version built against 22.04.
