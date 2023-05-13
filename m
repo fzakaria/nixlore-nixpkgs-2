@@ -1,25 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testers.runNixOSTest: init
-Date: Fri, 12 May 2023 14:05:05 +0000
-Message-ID: <225313.c1545803066@nixpkgs.nixlore.dev>
-In-Reply-To: <225313@nixpkgs.nixlore.dev>
-References: <225313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bring gnat6 back
+Date: Sat, 13 May 2023 09:33:40 +0000
+Message-ID: <225191.c1546607619@nixpkgs.nixlore.dev>
+In-Reply-To: <225191@nixpkgs.nixlore.dev>
+References: <225191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225313#issuecomment-1545803066
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191#issuecomment-1546607619
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+I feel like I'm still missing answers to some important questions here.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-225313-to-release-22.11 origin/release-22.11
-cd .worktree/backport-225313-to-release-22.11
-git checkout -b backport-225313-to-release-22.11
-ancref=$(git merge-base 6948ef4deff7a72ebe5242244bd3730e8542b925 ac1134f321b60f9e27ab0d973a4544480acc0709)
-git cherry-pick -x $ancref..ac1134f321b60f9e27ab0d973a4544480acc0709
-```
+1. Would this be a useful step towards obtaining a binary-free bootstrap of modern GNAT?  If so, how far away are we from such a bootstrap?  That would sidestep my concerns about packaging compilers only used by unmaintained software, because it provides another reason to keep it around.
+2. > @tlaurion has anybody tried backporting the libgfxinit (the only gnat-using part of coreboot) from a recent coreboot back to 4.11? Since it's written in a completely different language (Ada) than the rest of coreboot (C) the interfaces should be well-defined.
