@@ -1,41 +1,40 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/vikunja: test 'port' option
-Date: Sat, 13 May 2023 17:01:46 +0000
-Message-ID: <231705.patch.b981ba288c46@nixpkgs.nixlore.dev>
-In-Reply-To: <231705@nixpkgs.nixlore.dev>
-References: <231705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orogene: init at 0.3.25
+Date: Sat, 13 May 2023 17:05:07 +0000
+Message-ID: <231706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231705/commits/b981ba288c463ea8e0f2d476e3bd8a9525e15d39
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231706
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/vikunja.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+https://github.com/orogene/orogene
 
-diff --git a/nixos/tests/vikunja.nix b/nixos/tests/vikunja.nix
-index 2f6c4c1f4661..2660aa9767ca 100644
---- a/nixos/tests/vikunja.nix
-+++ b/nixos/tests/vikunja.nix
-@@ -26,6 +26,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-         };
-         frontendScheme = "http";
-         frontendHostname = "localhost";
-+        port = 9090;
-       };
-       services.postgresql = {
-         enable = true;
-@@ -52,8 +53,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-       vikunjaSqlite.succeed("curl --fail http://localhost")
- 
-       vikunjaPostgresql.wait_for_unit("vikunja-api.service")
--      vikunjaPostgresql.wait_for_open_port(3456)
--      vikunjaPostgresql.succeed("curl --fail http://localhost:3456/api/v1/info")
-+      vikunjaPostgresql.wait_for_open_port(9090)
-+      vikunjaPostgresql.succeed("curl --fail http://localhost:9090/api/v1/info")
- 
-       vikunjaPostgresql.wait_for_unit("nginx.service")
-       vikunjaPostgresql.wait_for_open_port(80)
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231706
+base-commit: 831e41f469312c8407dab6a6884e950afe9929c3
