@@ -1,24 +1,45 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "7c78" <7c78@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tensorboard: fix build
-Date: Sat, 13 May 2023 16:03:29 +0000
-Message-ID: <231669.rc1193008144@nixpkgs.nixlore.dev>
-In-Reply-To: <231669.rc1192996806@nixpkgs.nixlore.dev>
-References: <231669@nixpkgs.nixlore.dev> <231669.rc1192996806@nixpkgs.nixlore.dev>
+Subject: calibre not working
+Date: Sat, 13 May 2023 16:05:41 +0000
+Message-ID: <231692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231669#discussion_r1193008144
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231692
+X-GitHub-Login: 7c78
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
-> @@ -26,7 +26,7 @@ buildPythonPackage rec {
->    pname = "tensorboard";
->    version = "2.11.0";
->    format = "wheel";
-> -  disabled = pythonOlder "3.6" || pythonAtLeast "3.11";
+### Describe the bug
+Calibre does not work.
 
-I have taken into consideration your request of: "add a comment here clarifying what's going on"
-But I don't know what to say. I have nothing to say. I suppose nothing is better than noise? I'd rather default to not say anything once I don't have anything to say. So for now, I consider the matter of lack of comment settled on my part at least.
-Let me know the content of clarification if necessary.
+### Steps To Reproduce
+Run `nix-shell -p calibre --run calibre`.
+Error:
+```
+(process:23645): Gtk-WARNING **: 12:04:15.697: Locale not supported by C library.
+	Using the fallback 'C' locale.
+...
+Could not initialize GLX
+/tmp/nix-shell-19984-0/rc: line 3: 23645 Aborted                 (core dumped) calibre
+```
+
+### Notify maintainers
+
+@kilianar @AndersonTorres 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.14-300.fc38.x86_64, Fedora Linux, 38 (Xfce), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/231692
