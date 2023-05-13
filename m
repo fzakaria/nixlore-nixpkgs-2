@@ -1,40 +1,61 @@
-From: "CedricFinance" <CedricFinance@users.noreply.github.com>
+From: =?utf-8?q?C=C3=A9dric_Finance?= <cedric.finance@finandric.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.boto: add a patch to fix a test
-Date: Sat, 13 May 2023 09:37:26 +0000
-Message-ID: <231637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.boto: fix build
+Date: Sat, 13 May 2023 09:37:27 +0000
+Message-ID: <231637.patch.9efcaa10c5c8@nixpkgs.nixlore.dev>
+In-Reply-To: <231637@nixpkgs.nixlore.dev>
+References: <231637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231637/commits/9efcaa10c5c8a409684935cb921450f1b8007523
 X-GitHub-Login: CedricFinance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add 0005-Don-t-mock-list-subclass.patch Debian patch to fix a unit test
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231637
-base-commit: ea11a3977f4cba013d8680667616be827c967ac0
+ .../boto/0005-Don-t-mock-list-subclass.patch  | 21 +++++++++++++++++++
+ .../python-modules/boto/default.nix           |  3 +++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/boto/0005-Don-t-mock-list-subclass.patch
+
+diff --git a/pkgs/development/python-modules/boto/0005-Don-t-mock-list-subclass.patch b/pkgs/development/python-modules/boto/0005-Don-t-mock-list-subclass.patch
+new file mode 100644
+index 000000000000..4add58640d7a
+--- /dev/null
++++ b/pkgs/development/python-modules/boto/0005-Don-t-mock-list-subclass.patch
+@@ -0,0 +1,21 @@
++From: Jochen Sprickerhof <jspricke@debian.org>
++Date: Thu, 15 Dec 2022 07:44:54 +0100
++Subject: Don't mock list subclass
++
++---
++ tests/unit/ec2/test_volume.py | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/tests/unit/ec2/test_volume.py b/tests/unit/ec2/test_volume.py
++index 81d7f55..d4d8e4f 100644
++--- a/tests/unit/ec2/test_volume.py
+++++ b/tests/unit/ec2/test_volume.py
++@@ -55,7 +55,7 @@ class VolumeTests(unittest.TestCase):
++     @mock.patch("boto.resultset.ResultSet")
++     def test_startElement_with_name_tagSet_calls_ResultSet(self, ResultSet, startElement):
++         startElement.return_value = None
++-        result_set = mock.Mock(ResultSet([("item", Tag)]))
+++        result_set = ResultSet([("item", Tag)])
++         volume = Volume()
++         volume.tags = result_set
++         retval = volume.startElement("tagSet", None, None)
+diff --git a/pkgs/development/python-modules/boto/default.nix b/pkgs/development/python-modules/boto/default.nix
+index 8d4d8255b953..08a773cf6bb2 100644
+--- a/pkgs/development/python-modules/boto/default.nix
++++ b/pkgs/development/python-modules/boto/default.nix
+@@ -22,6 +22,9 @@ buildPythonPackage rec {
+     # fixes hmac tests
+     # https://sources.debian.org/src/python-boto/2.49.0-4/debian/patches/bug-953970_python3.8-compat.patch/
+     ./bug-953970_python3.8-compat.patch
++    # fixes test_startElement_with_name_tagSet_calls_ResultSet
++    # https://sources.debian.org/src/python-boto/2.49.0-4.1/debian/patches/0005-Don-t-mock-list-subclass.patch/
++    ./0005-Don-t-mock-list-subclass.patch
+   ];
+ 
+   # boto is deprecated by upstream as of 2021-05-27 (https://github.com/boto/boto/commit/4980ac58764c3d401cb0b9552101f9c61c18f445)
