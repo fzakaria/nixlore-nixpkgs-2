@@ -1,21 +1,26 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CCache: system wide support
-Date: Sat, 13 May 2023 14:07:49 +0000
-Message-ID: <227940.c1546660889@nixpkgs.nixlore.dev>
-In-Reply-To: <227940@nixpkgs.nixlore.dev>
-References: <227940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensorboard: 2.11.0 -> 2.13.0
+Date: Sat, 13 May 2023 18:58:17 +0000
+Message-ID: <227957.rc1193025943@nixpkgs.nixlore.dev>
+In-Reply-To: <227957.patch.71987f43cb4c@nixpkgs.nixlore.dev>
+References: <227957@nixpkgs.nixlore.dev> <227957.patch.71987f43cb4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227940#issuecomment-1546660889
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227957#discussion_r1193025943
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah sorry, forgot to get back to this! Thanks @trofi for answering!
+> diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
+> @@ -24,15 +23,15 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "tensorboard";
+> -  version = "2.11.0";
+> +  version = "2.12.2";
 
-@r-burns and I picked up maintenance when we realized that the package was left unmaintained, but we didn't originally setup the NixOS module (that's probably something I should re-familiarize myself with again 😅).
-
-Like @trofi pointed out, we'd run into ccache bootstrap problems with system-wide support, but then again, I don't think the special handling would be _that_ complicated to setup, someone would just have to put the effort in. One possibility I could think of is that we could create a `pkgsCcache` set (a lot like `pkgsi686Linux` & `pkgsCross`) and continue using the ccache from `pkgs` for the `ccacheStdenv`.
-
-It's not really a priority for me right now so I don't think I'll get to it soon, but it would be really nice to have something like this working eventually!!
+```suggestion
+  version = "2.13.0";
+```
+Any reason not to?
