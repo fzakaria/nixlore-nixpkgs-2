@@ -1,21 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/alertmanager: add checkConfig option
-Date: Tue, 09 May 2023 00:20:22 +0000
-Message-ID: <207093.c1539223761@nixpkgs.nixlore.dev>
-In-Reply-To: <207093@nixpkgs.nixlore.dev>
-References: <207093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
+Date: Sat, 13 May 2023 14:21:13 +0000
+Message-ID: <207194.rc1192991508@nixpkgs.nixlore.dev>
+In-Reply-To: <207194.patch.f341151cfa87@nixpkgs.nixlore.dev>
+References: <207194@nixpkgs.nixlore.dev> <207194.patch.f341151cfa87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207093#issuecomment-1539223761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1192991508
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the `environmentFile` option could be greatly improved by using [LoadCredential](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#LoadCredential=ID:PATH) as well because of this modules use of `DynamicUser`.
+> diff --git a/pkgs/servers/web-apps/pixelfed/default.nix b/pkgs/servers/web-apps/pixelfed/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      rm -R $out/bootstrap/cache
+> +      # Move static contents for the NixOS module to pick it up, if needed.
+> +      mv $out/bootstrap $out/bootstrap-static
+> +      mv $out/storage $out/storage-static
+> +      ln -s ${dataDir}/.env $out/.env
+> +      ln -s ${dataDir}/storage $out/
+> +      ln -s ${dataDir}/storage/app/public $out/public/storage
+> +      ln -s ${runtimeDir} $out/bootstrap
 
-Not sure if you're interested in tackling that too @ymarkus.
-
-:smile:
-
-Regardless... thanks for the PR :clinking_glasses:
+This is a reasonable approach, though I recall that if you _really_ dig deep into `laravel` internals there is a way to avoid this. Probably not worth the effort, though...
