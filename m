@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carlito: 20130920 -> 20230309
-Date: Sat, 13 May 2023 14:15:33 +0000
-Message-ID: <231487.c1546662814@nixpkgs.nixlore.dev>
-In-Reply-To: <231487@nixpkgs.nixlore.dev>
-References: <231487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zammad: 5.1.1 -> 5.4.1
+Date: Sat, 13 May 2023 14:32:12 +0000
+Message-ID: <231512.c1546665996@nixpkgs.nixlore.dev>
+In-Reply-To: <231512@nixpkgs.nixlore.dev>
+References: <231512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231487#issuecomment-1546662814
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231512#issuecomment-1546665996
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this is something we should report to libreoffice upstream? (or maybe they should vendor the fonts they use for tests)
+Tests also work on aarch64-linux.
