@@ -1,188 +1,31 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/vmalert: init
-Date: Sat, 13 May 2023 13:29:42 +0000
-Message-ID: <231665.patch.d098eec2da9b@nixpkgs.nixlore.dev>
-In-Reply-To: <231665@nixpkgs.nixlore.dev>
-References: <231665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unit: 1.29.1 -> 1.30.0
+Date: Sat, 13 May 2023 13:37:38 +0000
+Message-ID: <231629.r1425400628@nixpkgs.nixlore.dev>
+In-Reply-To: <231629@nixpkgs.nixlore.dev>
+References: <231629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231665/commits/d098eec2da9b8150582340ba2aa7ad62b56faa53
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231629#pullrequestreview-1425400628
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2305.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/monitoring/vmalert.nix | 136 ++++++++++++++++++
- 3 files changed, 139 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/vmalert.nix
+Changes requested.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index c2a4b69b8625..46c2c4a77d52 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -97,6 +97,8 @@ In addition to numerous new and updated packages, this release has the following
- 
- - [ivpn](https://www.ivpn.net/), a secure, private VPN with fast WireGuard connections. Available as [services.ivpn](#opt-services.ivpn.enable).
- 
-+- [vmalert](https://victoriametrics.com/), an alerting engine for VictoriaMetrics. Available as [services.vmalert](#opt-services.vmalert.enable).
-+
- - [jellyseerr](https://github.com/Fallenbagel/jellyseerr), a web-based requests manager for Jellyfin, forked from Overseerr. Available as [services.jellyseerr](#opt-services.jellyseerr.enable).
- 
- - [kavita](https://kavitareader.com), a self-hosted digital library. Available as [services.kavita](options.html#opt-services.kavita.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 10d5edce3151..fbc10cd3e058 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -777,6 +777,7 @@
-   ./services/monitoring/uptime-kuma.nix
-   ./services/monitoring/uptime.nix
-   ./services/monitoring/vmagent.nix
-+  ./services/monitoring/vmalert.nix
-   ./services/monitoring/vnstat.nix
-   ./services/monitoring/zabbix-agent.nix
-   ./services/monitoring/zabbix-proxy.nix
-diff --git a/nixos/modules/services/monitoring/vmalert.nix b/nixos/modules/services/monitoring/vmalert.nix
-new file mode 100644
-index 000000000000..27fb34e199b5
---- /dev/null
-+++ b/nixos/modules/services/monitoring/vmalert.nix
-@@ -0,0 +1,136 @@
-+{ config, pkgs, lib, ... }: with lib;
-+let
-+  cfg = config.services.vmalert;
-+
-+  format = pkgs.formats.yaml {};
-+
-+  confOpts = concatStringsSep " \\\n" (mapAttrsToList mkLine (filterAttrs (_: v: v != false) cfg.settings));
-+  confType = with types;
-+    let
-+      valueType = oneOf [ bool int path str ];
-+    in
-+    attrsOf (either valueType (listOf valueType));
-+
-+  mkLine = key: value:
-+    if value == true then "-${key}"
-+    else if isList value then concatMapStringsSep " " (v: "-${key}=${escapeShellArg (toString v)}") value
-+    else "-${key}=${escapeShellArg (toString value)}"
-+  ;
-+in
-+{
-+  # interface
-+  options.services.vmalert = {
-+    enable = mkEnableOption (mdDoc "vmalert");
-+
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.victoriametrics;
-+      defaultText = "pkgs.victoriametrics";
-+      description = mdDoc ''
-+        The VictoriaMetrics derivation to use.
-+      '';
-+    };
-+
-+    settings = mkOption {
-+      type = types.submodule {
-+        freeformType = confType;
-+        options = {
-+
-+          "datasource.url" = mkOption {
-+            type = types.nonEmptyStr;
-+            example = "http://localhost:8428";
-+            description = mdDoc ''
-+              Datasource compatible with Prometheus HTTP API.
-+            '';
-+          };
-+
-+          "notifier.url" = mkOption {
-+            type = with types; listOf nonEmptyStr;
-+            default = [];
-+            example = [ "http://127.0.0.1:9093" ];
-+            description = mdDoc ''
-+              Prometheus Alertmanager URL. List all Alertmanager URLs if it runs in the cluster mode to ensure high availability.
-+            '';
-+          };
-+
-+          "rule" = mkOption {
-+            type = with types; listOf path;
-+            description = mdDoc ''
-+              Path to the files with alerting and/or recording rules.
-+
-+              ::: {.note}
-+              Consider using the {option}`services.vmalert.rules` option as a convenient alternative for declaring rules
-+              directly in the `nix` language.
-+              :::
-+            '';
-+          };
-+
-+        };
-+      };
-+      default = { };
-+      example = {
-+        "datasource.url" = "http://localhost:8428";
-+        "datasource.disableKeepAlive" = true;
-+        "datasource.showURL" = false;
-+        "rule" = [
-+          "http://<some-server-addr>/path/to/rules"
-+          "dir/*.yaml"
-+        ];
-+      };
-+      description = mdDoc ''
-+        `vmalert` configuration, passed via command line flags. Refer to
-+        <https://github.com/VictoriaMetrics/VictoriaMetrics/blob/master/app/vmalert/README.md#configuration>
-+        for details on supported values.
-+      '';
-+    };
-+
-+    rules = mkOption {
-+      type = format.type;
-+      default = {};
-+      example = {
-+        group = [
-+          { name = "TestGroup";
-+            rules = [
-+              { alert = "ExampleAlertAlwaysFiring";
-+                expr = ''
-+                  sum by(job)
-+                  (up == 1)
-+                '';
-+              }
-+            ];
-+          }
-+        ];
-+      };
-+      description = mdDoc ''
-+        A list of the given alerting or recording rules against configured `"datasource.url"` compatible with
-+        Prometheus HTTP API for `vmalert` to execute. Refer to
-+        <https://github.com/VictoriaMetrics/VictoriaMetrics/blob/master/app/vmalert/README.md#rules>
-+        for details on supported values.
-+      '';
-+    };
-+  };
-+
-+  # implementation
-+  config = mkIf cfg.enable {
-+
-+    environment.etc."vmalert/rules.yml".source = format.generate "rules.yml" cfg.rules;
-+
-+    services.vmalert.settings.rule = [
-+      "/etc/vmalert/rules.yml"
-+    ];
-+
-+    systemd.services.vmalert = {
-+      description = "vmalert service";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      reloadTriggers = [ config.environment.etc."vmalert/rules.yml".source ];
-+
-+      serviceConfig = {
-+        DynamicUser = true;
-+        Restart = "on-failure";
-+        ExecStart = "${cfg.package}/bin/vmalert ${confOpts}";
-+        ExecReload = ''${pkgs.coreutils}/bin/kill -SIGHUP "$MAINPID"'';
-+      };
-+    };
-+  };
-+}
+fails to build for me:
+```
+        /nix/store/skr7af4dd35ysk95pic756nc3s6kmazw-unit-1.30.0/lib/unit/modules/
+install -d /nix/store/skr7af4dd35ysk95pic756nc3s6kmazw-unit-1.30.0/lib/unit/modules
+install -p build/lib/unit/modules/php81.unit.so \
+        /nix/store/skr7af4dd35ysk95pic756nc3s6kmazw-unit-1.30.0/lib/unit/modules/
+install -d /nix/store/skr7af4dd35ysk95pic756nc3s6kmazw-unit-1.30.0/lib/unit/modules
+install -p build/lib/unit/modules/perl536.unit.so \
+        /nix/store/skr7af4dd35ysk95pic756nc3s6kmazw-unit-1.30.0/lib/unit/modules/
+install -d /nix/store/skr7af4dd35ysk95pic756nc3s6kmazw-unit-1.30.0/lib/unit/modules
+install -p build/lib/unit/modules/ruby31.unit.so \
+        /nix/store/skr7af4dd35ysk95pic756nc3s6kmazw-unit-1.30.0/lib/unit/modules/
+rmdir: failed to remove '/nix/store/skr7af4dd35ysk95pic756nc3s6kmazw-unit-1.30.0/state': No such file or directory
+/nix/store/smcpmkfc7bx90ry7wmr6nckg83anjj0k-stdenv-linux/setup: line 136: pop_var_context: head of shell_variables not a function context
+```
