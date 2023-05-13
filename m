@@ -1,46 +1,29 @@
-From: "carlthome" <carlthome@users.noreply.github.com>
+From: =?utf-8?q?Carl_Thom=C3=A9?= <carlthome@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jupyter: make sure `nix run` starts notebook server
-Date: Sat, 13 May 2023 12:00:30 +0000
-Message-ID: <231657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Set mainProgram to `jupyter-notebook`
+Date: Sat, 13 May 2023 12:00:31 +0000
+Message-ID: <231657.patch.02344caa07d8@nixpkgs.nixlore.dev>
+In-Reply-To: <231657@nixpkgs.nixlore.dev>
+References: <231657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231657/commits/02344caa07d83fcb95617fafb277fe670d5ba218
 X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Currently,  nix run nixpkgs#jupyter leads to
-```
-error: unable to execute '/nix/store/kzc9ihbzlag6adbh3f86npm1rwk4qx7n-python3.10-notebook-6.5.2/bin/notebook': No such file or directory
-```
-but I'd expect it to launch a notebook server instance.
-
-Looks like the entrypoint is actually named `jupyter-notebook`. With this change `nix run` launches Jupyter as I'd expect.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231657
-base-commit: c56f804721f9c47a51ae41ef94df7000165493c5
+ pkgs/development/python-modules/notebook/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
+index 5e0d4a1b064a..ba30e6c1d798 100644
+--- a/pkgs/development/python-modules/notebook/default.nix
++++ b/pkgs/development/python-modules/notebook/default.nix
+@@ -82,5 +82,6 @@ buildPythonPackage rec {
+     homepage = "https://jupyter.org/";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fridh ];
++    mainProgram = "jupyter-notebook";
+   };
+ }
