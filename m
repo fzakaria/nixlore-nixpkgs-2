@@ -1,21 +1,19 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video-trimmer: 0.8.0 -> 0.8.1
-Date: Sat, 13 May 2023 01:15:46 +0000
-Message-ID: <231492.c1546481003@nixpkgs.nixlore.dev>
-In-Reply-To: <231492@nixpkgs.nixlore.dev>
-References: <231492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: init at 0.5.2
+Date: Sat, 13 May 2023 01:23:45 +0000
+Message-ID: <231553.c1546483182@nixpkgs.nixlore.dev>
+In-Reply-To: <231553@nixpkgs.nixlore.dev>
+References: <231553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231492#issuecomment-1546481003
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231553#issuecomment-1546483182
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231492` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 231553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- video-trimmer
-
-seems to work fine for me :) thanks!
+- ast-grep
