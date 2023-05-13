@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.finvizfinance: init at 0.14.5
-Date: Fri, 12 May 2023 19:31:01 +0000
-Message-ID: <215395.merged.1683919861@nixpkgs.nixlore.dev>
-In-Reply-To: <215395@nixpkgs.nixlore.dev>
-References: <215395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] POC: vulkan-gaming with HDR using latest gamescope and linux-hdr
+Date: Sat, 13 May 2023 15:58:58 +0000
+Message-ID: <215343.c1546698635@nixpkgs.nixlore.dev>
+In-Reply-To: <215343@nixpkgs.nixlore.dev>
+References: <215343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215395
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215343#issuecomment-1546698635
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aed0f77b5b7ef63392cad41fcc8530d4197d676f.
+Most of this is already merged upstream now, except `linux_hdr` which will be unstable until upstreamed and does not comply with nixpkgs. If anyone ever needs it, I keep it updated and cached in this project: https://github.com/chaotic-cx/nyx
