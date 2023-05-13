@@ -1,43 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.reolink-aio: 0.5.13 -> 0.5.15
-Date: Sat, 13 May 2023 07:15:48 +0000
-Message-ID: <231619.patch.8c46935fcf53@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.reolink-aio: 0.5.13 -> 0.5.15
+Date: Sat, 13 May 2023 07:22:40 +0000
+Message-ID: <231619.c1546584454@nixpkgs.nixlore.dev>
 In-Reply-To: <231619@nixpkgs.nixlore.dev>
 References: <231619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231619/commits/8c46935fcf5328eeeeff8c18e5b230a3bd353f34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231619#issuecomment-1546584454
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/starkillerOG/reolink_aio/compare/refs/tags/0.5.13...0.5.15
+Result of `nixpkgs-review pr 231619` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.5.15
----
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  5 packages built:
 
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index 424ec8aaed51..65b38637cc3a 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "reolink-aio";
--  version = "0.5.13";
-+  version = "0.5.15";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     rev = "refs/tags/${version}";
--    hash = "sha256-jIdKNOYj+ahqfMqTPYwf5fCwHVRn+CLecqlQCXslVG4=";
-+    hash = "sha256-YTBx0tMWSyy6A1OuTBmfEpRnZE4gHLIY5qFH9YL+YEo=";
-   };
- 
-   postPatch = ''
+- home-assistant-component-tests.reolink
+- python310Packages.reolink-aio
+- python310Packages.reolink-aio.dist
+- python311Packages.reolink-aio
+- python311Packages.reolink-aio.dist
