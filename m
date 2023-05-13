@@ -1,49 +1,42 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.82.0 -> 1.83.0
-Date: Sat, 13 May 2023 10:55:57 +0000
-Message-ID: <231649.patch.08a17d8437b0@nixpkgs.nixlore.dev>
-In-Reply-To: <231649@nixpkgs.nixlore.dev>
-References: <231649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.wagtail: relax beautifulsoup4 constraint
+Date: Sat, 13 May 2023 11:10:51 +0000
+Message-ID: <231650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231649/commits/08a17d8437b07a1ef4c0e67b3c4355a181b0e150
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231650
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/releases/tag/v1.83.0
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
-(cherry picked from commit 338f9cb5be2ea463b0eb772898fbbc9b4a29e81a)
----
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This fixes the build.
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 92cae18208c7..ba2598a77558 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -11,20 +11,20 @@ in
- with python3.pkgs;
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.82.0";
-+  version = "1.83.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-j2lsdLYN5LqnIevUkD85i1XNIJa/Vpc1NHhIf2djlis=";
-+    hash = "sha256-7LMNLXTBkY7ib9DWpwccVrHxulUW8ScFr37hSGO72GM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-iEPfYZd8RWlG5z8BbzESD9O0QV60EBiIIaxm9skt8Uc=";
-+    hash = "sha256-tzkJtkAbZ9HmOQq2O7QAbRb5pYS/WoU3k1BJhZAE6OU=";
-   };
- 
-   postPatch = ''
+cc #231026
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231650
+base-commit: 2f14e73e15c056d60e250a1d08866e839c82bf08
