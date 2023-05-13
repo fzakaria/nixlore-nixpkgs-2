@@ -1,23 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.icnsutil: 1.0.1 -> 1.1.0
-Date: Sat, 13 May 2023 07:44:43 +0000
-Message-ID: <231417.c1546588154@nixpkgs.nixlore.dev>
-In-Reply-To: <231417@nixpkgs.nixlore.dev>
-References: <231417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.strictyaml: 1.6.2 -> 1.7.3
+Date: Sat, 13 May 2023 07:48:09 +0000
+Message-ID: <231350.r1425356956@nixpkgs.nixlore.dev>
+In-Reply-To: <231350@nixpkgs.nixlore.dev>
+References: <231350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231417#issuecomment-1546588154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231350#pullrequestreview-1425356956
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231417` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+Change looks good to me. `devpi` is already broken.
 
-- desktopToDarwinBundle
-- python310Packages.icnsutil
-- python310Packages.icnsutil.dist
-- python311Packages.icnsutil
-- python311Packages.icnsutil.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
