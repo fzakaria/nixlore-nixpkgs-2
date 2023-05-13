@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgproxy: 3.16.1 -> 3.17.0
-Date: Sat, 13 May 2023 21:02:24 +0000
-Message-ID: <231608.merged.1684011744@nixpkgs.nixlore.dev>
-In-Reply-To: <231608@nixpkgs.nixlore.dev>
-References: <231608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypoint: 0.11.0 -> 0.11.1
+Date: Sat, 13 May 2023 21:03:58 +0000
+Message-ID: <231614.merged.1684011838@nixpkgs.nixlore.dev>
+In-Reply-To: <231614@nixpkgs.nixlore.dev>
+References: <231614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231614
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ea772b83a77d8e8b0c499c5ec10ccce50e3bef0.
+Merged into master as be72cc2f4424ef7f085aac858d5e215f70f2ae15.
