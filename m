@@ -1,22 +1,19 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.opam-publish: init at 2.2.0
-Date: Fri, 12 May 2023 20:19:46 +0000
-Message-ID: <229665.rc1192763388@nixpkgs.nixlore.dev>
-In-Reply-To: <229665.rc1190342689@nixpkgs.nixlore.dev>
-References: <229665@nixpkgs.nixlore.dev> <229665.rc1190342689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 4.10.2 -> 4.11.0
+Date: Sat, 13 May 2023 00:57:55 +0000
+Message-ID: <229601.r1425295710@nixpkgs.nixlore.dev>
+In-Reply-To: <229601@nixpkgs.nixlore.dev>
+References: <229601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229665#discussion_r1192763388
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229601#pullrequestreview-1425295710
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -1242,6 +1242,8 @@ let
->        inherit (pkgs) unzip;
->      };
->  
-> +    opam-publish = callPackage ../development/ocaml-modules/opam-publish { };
+Approved.
 
-Fine. One more question: if I move the package to top-level, should I also move the corresponding Nix file? (from `development/ocaml-modules` to `development/tools` maybe? Thank you for your patience :-)
+I tested this and didn't see issues with letsencrypt certificate renewals on my x86_64 NixOS master.
+
+Reviewed-by: ivan <ivan@users.noreply.github.com>
