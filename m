@@ -1,22 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: fix cross build with different gcc version
-Date: Sat, 13 May 2023 13:44:42 +0000
-Message-ID: <231668.c1546656490@nixpkgs.nixlore.dev>
-In-Reply-To: <231668@nixpkgs.nixlore.dev>
-References: <231668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.tensorboard: fix build
+Date: Sat, 13 May 2023 13:47:56 +0000
+Message-ID: <231669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231668#issuecomment-1546656490
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231669
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change is not huge rebuild-wise:
+python311Packages.tensorboard: fix build
 
-```
-$ ./maintainers/scripts/rebuild-amount.sh HEAD^
-Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
-     21 x86_64-darwin
-    438 x86_64-linux
- ```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231669
+base-commit: 3d4f58434e4c3fefaa7d31d388a52364fbdef8f4
