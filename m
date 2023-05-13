@@ -1,20 +1,20 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Norbert Melzer" <timmelzer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] betterlockscreen: make dunst optional
-Date: Sat, 13 May 2023 18:33:37 +0000
-Message-ID: <231714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] betterlockscreen: make dunst optional
+Date: Sat, 13 May 2023 18:33:38 +0000
+Message-ID: <231714.patch.64b347a30a7f@nixpkgs.nixlore.dev>
+In-Reply-To: <231714@nixpkgs.nixlore.dev>
+References: <231714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231714/commits/64b347a30a7f82d9746bf95a34a648360c1199f4
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-When `dunst` is detected *and* awesomeWM is used (its internal notification system to be exact)
-then b`etterlockscreen` waits for dunst to reply on the DBus. Due to `dunstctl` being in PATH
-through the wrapper, `dunst` will always be tried to reach.
+When dunst is detected *and* awesomeWM is used (its internal notification system to be exact)
+then betterlockscreen waits for dunst to reply on the DBus. Due to dunstctl being in PATH
+through the wrapper, dunst will always be tried to reach.
 
 None of the workarounds mentioned in the awesome and betterlockscreen repos do not work with
 this version, as dunstctl is always called and has to time out first.
@@ -23,32 +23,41 @@ In the current master of BLS there is a change that makes BLS check and env-var 
 would ignore any dunstctl in PATH.
 
 Once the new release happened this could still be used to reduce the closure size.
-
-* Commit with extra env-var: https://github.com/betterlockscreen/betterlockscreen/commit/2a63fab54c9eccdcb81da78d781fb75ebc284b2d
-* Issue on BLS: https://github.com/betterlockscreen/betterlockscreen/issues/284
-* Issue on AwesomeWM: https://github.com/awesomeWM/awesome/issues/1285
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231714
-base-commit: 2af6abf1f349532270865640095b85254bf11502
+ pkgs/misc/screensavers/betterlockscreen/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/screensavers/betterlockscreen/default.nix b/pkgs/misc/screensavers/betterlockscreen/default.nix
+index f53cb5a97760..8c7740ae7bb5 100644
+--- a/pkgs/misc/screensavers/betterlockscreen/default.nix
++++ b/pkgs/misc/screensavers/betterlockscreen/default.nix
+@@ -7,6 +7,7 @@
+ , bc
+ , coreutils
+ , dbus
++, withDunst ? true
+ , dunst
+ , i3lock-color
+ , gawk
+@@ -17,6 +18,12 @@
+ , xorg
+ }:
+ 
++let
++  runtimeDeps =
++    [ bc coreutils dbus i3lock-color gawk gnugrep gnused imagemagick procps xorg.xdpyinfo xorg.xrandr xorg.xset ]
++    ++ lib.optionals withDunst [ dunst ];
++in
++
+ stdenv.mkDerivation rec {
+   pname = "betterlockscreen";
+   version = "4.0.4";
+@@ -36,7 +43,7 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/bin
+     cp betterlockscreen $out/bin/betterlockscreen
+     wrapProgram "$out/bin/betterlockscreen" \
+-      --prefix PATH : "$out/bin:${lib.makeBinPath [ bc coreutils dbus dunst i3lock-color gawk gnugrep gnused imagemagick procps xorg.xdpyinfo xorg.xrandr xorg.xset ]}"
++      --prefix PATH : "$out/bin:${lib.makeBinPath runtimeDeps}"
+ 
+     runHook postInstall
+   '';
