@@ -1,42 +1,43 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lldap: build lldap_set_password and migration-tool
-Date: Sat, 13 May 2023 21:12:44 +0000
-Message-ID: <231740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lldap: build lldap_set_password and migration-tool
+Date: Sat, 13 May 2023 21:12:45 +0000
+Message-ID: <231740.patch.36c70c49d378@nixpkgs.nixlore.dev>
+In-Reply-To: <231740@nixpkgs.nixlore.dev>
+References: <231740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231740/commits/36c70c49d378a3e5b9dbaee6455268f324629f24
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-lldap provides two extra tools: `lldap_set_password` and `migration-tool`
-
-this PR builds these two tools and renames `migration-tool` to `lldap_migration_tool` for consistency and distinction
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231740
-base-commit: c15062997e485f64599569d6ae0046ac92ef6c96
+ pkgs/servers/ldap/lldap/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
+index 1eb885be7854..a141f4f3dc9c 100644
+--- a/pkgs/servers/ldap/lldap/default.nix
++++ b/pkgs/servers/ldap/lldap/default.nix
+@@ -90,6 +90,9 @@ let
+   });
+ 
+ in rustPlatform.buildRustPackage (commonDerivationAttrs // {
++
++  cargoBuildFlags = [ "-p" "lldap" "-p" "migration-tool" "-p" "lldap_set_password" ];
++
+   patches = [
+     ./static-frontend-path.patch
+   ];
+@@ -98,6 +101,10 @@ in rustPlatform.buildRustPackage (commonDerivationAttrs // {
+     substituteInPlace server/src/infra/tcp_server.rs --subst-var-by frontend '${frontend}'
+   '';
+ 
++  postInstall = ''
++    mv $out/bin/migration-tool $out/bin/lldap_migration_tool
++  '';
++
+   passthru = {
+     inherit frontend;
+     tests = {
