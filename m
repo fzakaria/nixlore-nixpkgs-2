@@ -1,29 +1,39 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.torchaudio: 2.0.1 -> 2.0.2
-Date: Sat, 13 May 2023 14:23:26 +0000
-Message-ID: <231680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.tensorboard: fix build
+Date: Sat, 13 May 2023 14:23:27 +0000
+Message-ID: <231680.patch.81cbc9f10699@nixpkgs.nixlore.dev>
+In-Reply-To: <231680@nixpkgs.nixlore.dev>
+References: <231680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231680/commits/81cbc9f10699f2d083a22351d5222aeadf05ecb8
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python311Packages.torchaudio: 2.0.1 -> 2.0.2
-    
-Release: https://github.com/pytorch/audio/releases/tag/v2.0.2
-    
-* By default inherits "config.cudaSupport" configuration.
-* Fixes build error for lack of cuda_cudart.
-
-CC @NixOS/cuda-maintainers 
-
-Depends on: #231669
-
-Cherry-picks:
-* 81cbc9f10699f2d083a22351d5222aeadf05ecb8
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231680
-base-commit: 2b60f353f6a0c4a6b8ad3385ee96876add33ad8e
+ pkgs/development/python-modules/tensorboard/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
+index 7a10279ce88f..c49fcad07531 100644
+--- a/pkgs/development/python-modules/tensorboard/default.nix
++++ b/pkgs/development/python-modules/tensorboard/default.nix
+@@ -2,7 +2,6 @@
+ , fetchPypi
+ , buildPythonPackage
+ , pythonOlder
+-, pythonAtLeast
+ , pythonRelaxDepsHook
+ , numpy
+ , wheel
+@@ -26,7 +25,7 @@ buildPythonPackage rec {
+   pname = "tensorboard";
+   version = "2.11.0";
+   format = "wheel";
+-  disabled = pythonOlder "3.6" || pythonAtLeast "3.11";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version format;
