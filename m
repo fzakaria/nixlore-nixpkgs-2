@@ -1,40 +1,64 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_shotwell:_0.32.0_=E2=86=92_0.32.1?=
-Date: Sat, 13 May 2023 14:18:46 +0000
-Message-ID: <231678@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_shotwell:_0.32.0_=E2=86=92_0.32.1?=
+Date: Sat, 13 May 2023 14:18:47 +0000
+Message-ID: <231678.patch.ee1b987b8163@nixpkgs.nixlore.dev>
+In-Reply-To: <231678@nixpkgs.nixlore.dev>
+References: <231678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231678/commits/ee1b987b8163fcf6e4800894343918635dd15762
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.gnome.org/GNOME/shotwell/-/compare/shotwell-0.32.0...shotwell-0.32.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231678
-base-commit: ce1ed97c338d249868ade7be815879eb3a55c311
+ pkgs/applications/graphics/shotwell/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
+index c326b9725b8e..555770f7e187 100644
+--- a/pkgs/applications/graphics/shotwell/default.nix
++++ b/pkgs/applications/graphics/shotwell/default.nix
+@@ -34,18 +34,17 @@
+ , libsecret
+ , libportal-gtk3
+ , gsettings-desktop-schemas
+-, python3
+ }:
+ 
+ # for dependencies see https://wiki.gnome.org/Apps/Shotwell/BuildingAndInstalling
+ 
+ stdenv.mkDerivation rec {
+   pname = "shotwell";
+-  version = "0.32.0";
++  version = "0.32.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-F3Ky+h56VHnVKAKLyaMD8oVeHZWaWzyReSLmOpipCxk=";
++    sha256 = "sha256-SsRRdBatiqI7ROdcNL1uFrq3Nj+iCZG7CbrN+rP3Y84=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -56,7 +55,6 @@ stdenv.mkDerivation rec {
+     itstool
+     gettext
+     desktop-file-utils
+-    python3
+     wrapGAppsHook
+     gobject-introspection
+   ];
+@@ -91,11 +89,6 @@ stdenv.mkDerivation rec {
+     libportal-gtk3
+   ];
+ 
+-  postPatch = ''
+-    chmod +x build-aux/meson/postinstall.py # patchShebangs requires executable file
+-    patchShebangs build-aux/meson/postinstall.py
+-  '';
+-
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = pname;
