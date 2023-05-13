@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unixbench: init at unstable-2023-04-12
-Date: Sat, 13 May 2023 17:05:14 +0000
-Message-ID: <231127.rc1193014407@nixpkgs.nixlore.dev>
+Date: Sat, 13 May 2023 17:09:27 +0000
+Message-ID: <231127.rc1193014831@nixpkgs.nixlore.dev>
 In-Reply-To: <231127.rc1193014242@nixpkgs.nixlore.dev>
 References: <231127@nixpkgs.nixlore.dev> <231127.rc1193014242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231127#discussion_r1193014407
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231127#discussion_r1193014831
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-my $cCompiler = 'gcc';
 > ++my $cCompiler = 'cc -w';
 
-Don't worry, they are already here:
-https://github.com/NixOS/nixpkgs/blob/a8dc1d1888d8eeca36a410cce16e58b30c8695c8/pkgs/development/tools/misc/unixbench/default.nix#L91
+Yes, but `cc` may not refer to anything when you do `host != target`.
