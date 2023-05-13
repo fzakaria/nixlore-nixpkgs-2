@@ -1,39 +1,72 @@
 From: "n3oney" <neo@neoney.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add n3oney
-Date: Sat, 13 May 2023 18:15:14 +0000
-Message-ID: <231712.patch.b3b51a93c8a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prettierd: init at 0.23.3
+Date: Sat, 13 May 2023 18:15:15 +0000
+Message-ID: <231712.patch.bff93b355595@nixpkgs.nixlore.dev>
 In-Reply-To: <231712@nixpkgs.nixlore.dev>
 References: <231712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231712/commits/b3b51a93c8a19d9c939f36b73def6f97416b315e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231712/commits/bff93b3555959124a1ede0084fe7c2d1557b2999
 X-GitHub-Login: n3oney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/tools/prettierd/default.nix | 33 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/tools/prettierd/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5f02e3ba495e..1d21d979ae57 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10950,6 +10950,16 @@
-     githubId = 22817873;
-     name = "Ember Keske";
-   };
-+  n3oney = {
-+    name = "Michał Minarowski";
-+    email = "nixpkgs@neoney.dev";
-+    github = "n3oney";
-+    githubId = 30625554;
-+    matrix = "@neoney:matrix.org";
-+    keys = [{
-+      fingerprint = "9E6A 25F2 C1F2 9D76 ED00  1932 1261 173A 01E1 0298";
-+    }];
+diff --git a/pkgs/development/tools/prettierd/default.nix b/pkgs/development/tools/prettierd/default.nix
+new file mode 100644
+index 000000000000..2b0f60676a62
+--- /dev/null
++++ b/pkgs/development/tools/prettierd/default.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  mkYarnPackage,
++  fetchFromGitHub,
++}:
++mkYarnPackage rec {
++  pname = "prettierd";
++  version = "0.23.3";
++
++  src = fetchFromGitHub {
++    owner = "fsouza";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-M9VA67Ix2aKS5V0cA0cFPXkASoAyFxW6rEopSYXtyiA=";
 +  };
-   nadrieril = {
-     email = "nadrieril@gmail.com";
-     github = "Nadrieril";
++
++  packageJSON = "${src}/package.json";
++  yarnLock = "${src}/yarn.lock";
++
++  buildPhase = ''
++    yarn build
++  '';
++
++  distPhase = "true";
++
++  meta = with lib; {
++    mainProgram = "prettier";
++    description = "prettier, as a daemon, for improved formatting speed.";
++    homepage = "https://github.com/fsouza/prettierd";
++    license = licenses.isc;
++    maintainers = with maintainers; [NotAShelf n3oney];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e91d5c80b64c..491c17abf0a0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3569,6 +3569,8 @@ with pkgs;
+ 
+   platformsh = callPackage ../misc/platformsh { };
+ 
++  prettierd = callPackage ../development/tools/prettierd { };
++
+   inherd-quake = callPackage ../applications/misc/inherd-quake {
+     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   };
