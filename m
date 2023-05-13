@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "thefenriswolf" <thefenriswolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bcachefs-tools: unstable-2023-01-31 -> unstable-2023-05-13
-Date: Sat, 13 May 2023 06:15:14 +0000
-Message-ID: <231609.c1546540621@nixpkgs.nixlore.dev>
-In-Reply-To: <231609@nixpkgs.nixlore.dev>
-References: <231609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorman: 0.1.0 -> unstable-2023-03-13
+Date: Sat, 13 May 2023 06:18:46 +0000
+Message-ID: <231567.r1425331993@nixpkgs.nixlore.dev>
+In-Reply-To: <231567@nixpkgs.nixlore.dev>
+References: <231567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231609#issuecomment-1546540621
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231567#pullrequestreview-1425331993
+X-GitHub-Login: thefenriswolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @YellowOnion
+Approved.
+
+Looks good to me. I didn't think to update the package because upstream doesn't have any significant changes but this is definitely a improvement 👍
+Thank you
+
+Reviewed-by: thefenriswolf <thefenriswolf@users.noreply.github.com>
