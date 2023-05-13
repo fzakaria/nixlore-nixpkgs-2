@@ -1,61 +1,42 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thanos: pin to Go 1.19
-Date: Sat, 13 May 2023 08:08:57 +0000
-Message-ID: <231624.patch.3757137462ea@nixpkgs.nixlore.dev>
-In-Reply-To: <231624@nixpkgs.nixlore.dev>
-References: <231624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.ossfs: 2023.4.0 -> 2023.5.0
+Date: Sat, 13 May 2023 08:09:42 +0000
+Message-ID: <231625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231624/commits/3757137462eadc03273cdab012c1e2965c91af9d
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231625
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It panics when running with Go 1.20 with the following error:
+Diff: https://github.com/fsspec/ossfs/compare/refs/tags/2023.4.0...2023.5.0
 
-```
-panic: Something in this program imports go4.org/unsafe/assume-no-moving-gc
-to declare that it assumes a non-moving garbage collector,
-but your version of go4.org/unsafe/assume-no-moving-gc hasn't been updated
-to assert that it's safe against the go1.20 runtime.
-If you want to risk it, run with environment variable
-ASSUME_NO_MOVING_GC_UNSAFE_RISK_IT_WITH=go1.20 set.
-Notably, if go1.20 adds a moving garbage collector,
-this program is unsafe to use.
-```
+Changelog: https://github.com/fsspec/ossfs/releases/tag/2023.5.0
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/monitoring/thanos/default.nix | 2 +-
- pkgs/top-level/all-packages.nix            | 6 +++++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/thanos/default.nix b/pkgs/servers/monitoring/thanos/default.nix
-index 76c8996dd7f8..240b77168d35 100644
---- a/pkgs/servers/monitoring/thanos/default.nix
-+++ b/pkgs/servers/monitoring/thanos/default.nix
-@@ -12,7 +12,7 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-bNQwDttJ7YuQFrpp0alqe37/lue0CX5gB2UDRWWtTXQ=";
- 
--  doCheck = false;
-+  doCheck = true;
- 
-   subPackages = "cmd/thanos";
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c57fe2eef51a..1b3046329c64 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26096,7 +26096,11 @@ with pkgs;
- 
-   tailspin = callPackage ../tools/misc/tailspin { };
- 
--  thanos = callPackage ../servers/monitoring/thanos { };
-+  thanos = callPackage ../servers/monitoring/thanos {
-+    # Fails to run with go1.20 due to go4.org/unsafe/assume-no-moving-gc not being
-+    # update to be compatible with Go 1.20
-+    buildGoModule = buildGo119Module;
-+  };
- 
-   trafficserver = callPackage ../servers/http/trafficserver { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/231625
+base-commit: 1f68716877f8fde4c9f70ee2b237b3f405792b98
