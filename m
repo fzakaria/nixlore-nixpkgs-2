@@ -1,40 +1,39 @@
-From: "n3oney" <n3oney@users.noreply.github.com>
+From: "n3oney" <neo@neoney.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prettierd: init at 0.23.3
-Date: Sat, 13 May 2023 18:15:13 +0000
-Message-ID: <231712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add n3oney
+Date: Sat, 13 May 2023 18:15:14 +0000
+Message-ID: <231712.patch.b3b51a93c8a1@nixpkgs.nixlore.dev>
+In-Reply-To: <231712@nixpkgs.nixlore.dev>
+References: <231712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231712/commits/b3b51a93c8a19d9c939f36b73def6f97416b315e
 X-GitHub-Login: n3oney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#215416 seems abandoned, so I made a new PR, that works and uses mkYarnPackage instead of the node2nix script.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231712
-base-commit: 6e650037265bd4e95d009e7b4372b08c55019cb7
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5f02e3ba495e..1d21d979ae57 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10950,6 +10950,16 @@
+     githubId = 22817873;
+     name = "Ember Keske";
+   };
++  n3oney = {
++    name = "Michał Minarowski";
++    email = "nixpkgs@neoney.dev";
++    github = "n3oney";
++    githubId = 30625554;
++    matrix = "@neoney:matrix.org";
++    keys = [{
++      fingerprint = "9E6A 25F2 C1F2 9D76 ED00  1932 1261 173A 01E1 0298";
++    }];
++  };
+   nadrieril = {
+     email = "nadrieril@gmail.com";
+     github = "Nadrieril";
