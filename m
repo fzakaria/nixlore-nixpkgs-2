@@ -1,12 +1,12 @@
 From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nerdfonts: 3.0.0 -> 3.0.1
-Date: Sat, 13 May 2023 22:42:22 +0000
-Message-ID: <231749.rc1193048102@nixpkgs.nixlore.dev>
+Date: Sat, 13 May 2023 22:42:55 +0000
+Message-ID: <231749.rc1193048120@nixpkgs.nixlore.dev>
 In-Reply-To: <231749.patch.3de246057120@nixpkgs.nixlore.dev>
 References: <231749@nixpkgs.nixlore.dev> <231749.patch.3de246057120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231749#discussion_r1193048102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231749#discussion_r1193048120
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    printf '  "%s" = "%s";\n' "${name%.*}" "$(nix-prefetch-url "$url")" >>"$dirname/shas.nix"
 > -done < <(jq -r '.assets[] | .name, .browser_download_url' <<<"$latest_release")
 > +    printf '  "%s" = "%s";\n' "${name%%.*}" "$(nix-prefetch-url "$url")" >>"$dirname/shas.nix"
+> +done < <(jq -r '.assets[] | .name, .browser_download_url | select(test("xz"))' <<<"$latest_release")
 
-This change is to ensure we split on the first delimiter rather than the last, without this we'll end up with font names with `.tar` suffixes.
+I'm not much of a jq whiz so I did the simplest thing I could think of which was a regex match.
