@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 6.17.0 -> 6.17.1, signal-desktop-beta: 6.17.0-beta.1 ->
-Date: Sat, 13 May 2023 02:00:16 +0000
-Message-ID: <231406.c1546493789@nixpkgs.nixlore.dev>
-In-Reply-To: <231406@nixpkgs.nixlore.dev>
-References: <231406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vagrant: disable version check
+Date: Sat, 13 May 2023 02:01:47 +0000
+Message-ID: <231409.rc1192899941@nixpkgs.nixlore.dev>
+In-Reply-To: <231409.patch.9e177809688a@nixpkgs.nixlore.dev>
+References: <231409@nixpkgs.nixlore.dev> <231409.patch.9e177809688a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231406#issuecomment-1546493789
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231409#discussion_r1192899941
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #231573
+> diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
+> @@ -79,7 +79,8 @@ in buildRubyGem rec {
+>      in ''
+>      wrapProgram "$out/bin/vagrant" \
+>        --set GEM_PATH "${deps}/lib/ruby/gems/${ruby.version.libDir}" \
+> -      --prefix PATH ':' ${pathAdditions}
+> +      --prefix PATH ':' ${pathAdditions} \
+> +      --set VAGRANT_CHECKPOINT_DISABLE '✓'
+
+Do we have to use these unicode?
+```suggestion
+      --set-default VAGRANT_CHECKPOINT_DISABLE 1
+```
