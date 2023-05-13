@@ -1,21 +1,45 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-22.11]_microcodeIntel:_202302?= =?utf-8?q?14_=E2=86=92_20230512?=
-Date: Sat, 13 May 2023 00:20:50 +0000
-Message-ID: <231558.c1546462263@nixpkgs.nixlore.dev>
-In-Reply-To: <231558@nixpkgs.nixlore.dev>
-References: <231558@nixpkgs.nixlore.dev>
+Subject: NixOS Stage 1 failure when booting 22.11.4091.a08e061a4ee-x86_64 isos
+Date: Sat, 13 May 2023 00:31:55 +0000
+Message-ID: <231559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231558#issuecomment-1546462263
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231559
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m running it now on my Core i7-10710U.
+### Describe the bug
+The ISO image does not get past stage one for the gnome image or the kde image, with the message "cannot open blockdev ... unable to read id index table". The gnome iso provides an extra two lines about IO errors that the KDE iso does not.
+The gnome one shows that it stops at sector 4597130 consistently.
 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Boot either iso image off a usb
+2. Select normal boot
+3. wait
+
+### Expected behavior
+Continue to stage 2
+
+### Screenshots
+Gnome iso:
+![IMG_20230513_012019a](https://github.com/NixOS/nixpkgs/assets/50517631/dc151744-e33d-42c1-9746-28756839bd80)
+Kde iso:
+![IMG_20230513_012019](https://github.com/NixOS/nixpkgs/assets/50517631/3d734666-1da3-4887-918d-02430e8060ea)
+
+### Additional context
+The laptop im testing this on is already running NixOS so it's not the laptop being funky.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```console
-$ dmesg | head -n2
-[    0.000000] microcode: updated early: 0xf0 -> 0xf6, date = 2022-12-26
-[    0.000000] Linux version 6.3.1 (nixbld@localhost) (gcc (GCC) 12.2.0, GNU ld (GNU Binutils) 2.40) #1-NixOS SMP PREEMPT_DYNAMIC Sun Apr 30 23:32:26 UTC 2023
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/231559
