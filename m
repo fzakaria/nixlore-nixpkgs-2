@@ -1,36 +1,39 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bundler: 2.4.12 -> 2.4.13
-Date: Sat, 13 May 2023 20:53:33 +0000
-Message-ID: <231737.patch.26f6badb14b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ruby.rubygems: 3.4.12 -> 3.4.13
+Date: Sat, 13 May 2023 20:53:34 +0000
+Message-ID: <231737.patch.a9610a4dde74@nixpkgs.nixlore.dev>
 In-Reply-To: <231737@nixpkgs.nixlore.dev>
 References: <231737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231737/commits/26f6badb14b4d6c7c5e36cd4a67396a0fb006353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231737/commits/a9610a4dde74873fc039e50170e40b4270ff2cec
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rubygems/rubygems/compare/bundler-v2.4.12...bundler-v2.4.13
+Diff: https://github.com/rubygems/rubygems/compare/v3.4.12...v3.4.13
 
-Changelog: https://github.com/rubygems/rubygems/releases/tag/bundler-v2.4.13
+Changelog: https://github.com/rubygems/rubygems/releases/tag/v3.4.13
 ---
- pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
+ pkgs/development/interpreters/ruby/rubygems/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index 4e807716a776..774e29e49d06 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -4,8 +4,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "2.4.12";
--  source.sha256 = "sha256-y1VM1Pi/Rx0XeTff5vUv7mCtcLtKr3ENcnD6SiTezk0=";
-+  version = "2.4.13";
-+  source.sha256 = "sha256-EWU6pa5QfG29Vb9+m+iSbZmvrJtsDAjToZOK/rPnWos=";
-   dontPatchShebangs = true;
+diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
+index 4577d6d33b37..34c49cea9021 100644
+--- a/pkgs/development/interpreters/ruby/rubygems/default.nix
++++ b/pkgs/development/interpreters/ruby/rubygems/default.nix
+@@ -2,11 +2,11 @@
  
-   postFixup = ''
+ stdenv.mkDerivation rec {
+   pname = "rubygems";
+-  version = "3.4.12";
++  version = "3.4.13";
+ 
+   src = fetchurl {
+     url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
+-    sha256 = "sha256-WFCnwvw4DN09pwShznuwSNQtSACTPfULiSAmW1hF4Vs=";
++    sha256 = "sha256-s/7KCbf07zezuASA7E03t83UDY6W/fFw9bljOprXWls=";
+   };
+ 
+   patches = [
