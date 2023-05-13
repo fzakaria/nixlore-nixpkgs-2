@@ -1,76 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tensorman: 0.1.0 -> unstable-2023-03-13
-Date: Sat, 13 May 2023 01:16:07 +0000
-Message-ID: <231567.patch.e8b5be784961@nixpkgs.nixlore.dev>
-In-Reply-To: <231567@nixpkgs.nixlore.dev>
-References: <231567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miden-vm: init at 0.5.0
+Date: Sat, 13 May 2023 01:22:10 +0000
+Message-ID: <231568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231567/commits/e8b5be784961265f75a824e3e09a764e2fa07bf7
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231568
+X-GitHub-Login: cameronfyfe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/tensorman/compare/0.1.0...b1125f71b55a8d9a4d674a62fa1e8868d40d0f0d
----
- pkgs/tools/misc/tensorman/default.nix | 22 +++++++++++-----------
- pkgs/top-level/all-packages.nix       |  4 +---
- 2 files changed, 12 insertions(+), 14 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/tensorman/default.nix b/pkgs/tools/misc/tensorman/default.nix
-index 307a472c73f7..c5742b21afa4 100644
---- a/pkgs/tools/misc/tensorman/default.nix
-+++ b/pkgs/tools/misc/tensorman/default.nix
-@@ -1,25 +1,25 @@
--{ pkg-config, lib, rustPlatform, rustc, cargo, docker, openssl, fetchFromGitHub }:
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+}:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage {
-   pname = "tensorman";
--  version = "0.1.0";
-+  version = "unstable-2023-03-13";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "tensorman";
--    rev = version;
--    sha256 = "0ywb53snvymmwh10hm6whckz7dwmpqa4rxiggd24y178jdfrm2ns";
-+    rev = "b1125f71b55a8d9a4d674a62fa1e8868d40d0f0d";
-+    hash = "sha256-WMX+nzNQTGeSUxOfMHo+U0ICYx8rttXpQrQClwU2zX8=";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ openssl ];
--  cargoSha256 = "1lza3kc43581a09ss82bb5p0r74dy7si2x07cj4cb8dizl60b71v";
-+  cargoHash = "sha256-y/AE2jTVetqBBExBlPEB0LwIVk+LjB2i0ZjijLPs9js=";
- 
-   meta = with lib; {
-     description = "Utility for easy management of Tensorflow containers";
--    homepage = "https://github.com/pop-os/tensorman/";
--    license = lib.licenses.gpl3;
--    platforms =  [ "x86_64-linux" ];
-+    homepage = "https://github.com/pop-os/tensorman";
-+    license = licenses.gpl3Only;
-     maintainers = with maintainers; [ thefenriswolf ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 56043e998bfe..eed4f7d20a54 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33819,9 +33819,7 @@ with pkgs;
- 
-   spike = callPackage ../applications/virtualization/spike { };
- 
--  tensorman = callPackage ../tools/misc/tensorman {
--    openssl = openssl_1_1;
--  };
-+  tensorman = callPackage ../tools/misc/tensorman { };
- 
-   spideroak = callPackage ../applications/networking/spideroak { };
- 
+Adds Miden VM, a STARK-based virtual machine for compiling, running, and generating zero-knowledge proofs of compute for .masm assembly and higher level programs compiled to .masm.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231568
+base-commit: 0b33d24a1c5f81da1e6e5dd05c2850b8fe892ffc
