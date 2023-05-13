@@ -1,15 +1,15 @@
-From: "jgonyea" <jgonyea@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ddev: init at 1.21.4
-Date: Mon, 08 May 2023 19:04:08 +0000
-Message-ID: <210579.closed.1683572648@nixpkgs.nixlore.dev>
-In-Reply-To: <210579@nixpkgs.nixlore.dev>
-References: <210579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix Julia packages with binary blobs failures and add `withPackages` attribute
+Date: Sat, 13 May 2023 10:22:49 +0000
+Message-ID: <210685.c1546615859@nixpkgs.nixlore.dev>
+In-Reply-To: <210685@nixpkgs.nixlore.dev>
+References: <210685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210579
-X-GitHub-Login: jgonyea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#issuecomment-1546615859
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+ZHF: #230712
