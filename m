@@ -1,37 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pkgsMusl.haskellPackages.foldl
-Date: Sat, 13 May 2023 11:39:59 +0000
-Message-ID: <231653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udp2raw: build with cmake
+Date: Sat, 13 May 2023 11:42:31 +0000
+Message-ID: <231599.c1546629499@nixpkgs.nixlore.dev>
+In-Reply-To: <231599@nixpkgs.nixlore.dev>
+References: <231599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231653
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231599#issuecomment-1546629499
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. build `pkgsMusl.haskellPackages.foldl`
-
-### Build log
-
-https://termbin.com/bafh
-
-### Additional context
-
-maybe similar to issues we had in the past with libxcrypt?
-
-### Notify maintainers
-
-pinging mostly musl people here
-
-@alyssais @superherointj
-
-### Metadata
-
-nixpkgs c56f804721f9c47a51ae41ef94df7000165493c5
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/231653
+Why do we want this? It seems weird to me to pull in a patch for building with CMake when it also builds fine without the patch?
