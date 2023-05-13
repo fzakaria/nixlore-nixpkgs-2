@@ -1,22 +1,17 @@
-From: "Chickensoupwithrice" <Chickensoupwithrice@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/freshrss: Wait after network and database
-Date: Sat, 13 May 2023 01:05:51 +0000
-Message-ID: <231447.rc1192890868@nixpkgs.nixlore.dev>
-In-Reply-To: <231447.rc1192530107@nixpkgs.nixlore.dev>
-References: <231447@nixpkgs.nixlore.dev> <231447.rc1192530107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [22.11] postgresql: 15.3, 14.8, 13.11, 12.15 and 11.20
+Date: Sat, 13 May 2023 01:14:28 +0000
+Message-ID: <231475.r1425298003@nixpkgs.nixlore.dev>
+In-Reply-To: <231475@nixpkgs.nixlore.dev>
+References: <231475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231447#discussion_r1192890868
-X-GitHub-Login: Chickensoupwithrice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231475#pullrequestreview-1425298003
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
-> @@ -243,6 +244,7 @@ in
->          in
->          {
->            description = "Set up the state directory for FreshRSS before use";
-> +          after = [ "network.target" ] ++ lib.optional usePostgresql "postgresql.service" ++ lib.optional useMysql "mysql.service";
+Approved.
 
-Alrighty, updated :)
+Reviewed-by: marsam <marsam@users.noreply.github.com>
