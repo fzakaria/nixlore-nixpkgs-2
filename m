@@ -1,42 +1,91 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] movine: 0.11.0 -> 0.11.4, unpin openssl
-Date: Sat, 13 May 2023 00:58:08 +0000
-Message-ID: <231565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] movine: 0.11.0 -> 0.11.4, unpin openssl
+Date: Sat, 13 May 2023 00:58:09 +0000
+Message-ID: <231565.patch.9806e8263236@nixpkgs.nixlore.dev>
+In-Reply-To: <231565@nixpkgs.nixlore.dev>
+References: <231565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231565/commits/9806e82632362fb138491687f917df7d9ca863d2
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-the github repo no tag releases, so I  switched to `fetchCrate`
-
-#210452
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231565
-base-commit: 07e37a2e2335f4235b89085d1e30291356de568b
+ .../tools/database/movine/default.nix         | 38 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  5 +--
+ 2 files changed, 20 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/tools/database/movine/default.nix b/pkgs/development/tools/database/movine/default.nix
+index fd5debcb9a20..a0342bcfc0a4 100644
+--- a/pkgs/development/tools/database/movine/default.nix
++++ b/pkgs/development/tools/database/movine/default.nix
+@@ -1,32 +1,32 @@
+-{ rustPlatform
+-, fetchFromGitHub
+-, lib
+-, stdenv
++{ lib
++, rustPlatform
++, fetchCrate
+ , pkg-config
+-, postgresql
+-, sqlite
+ , openssl
+-, Security
+-, libiconv
++, stdenv
++, darwin
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "movine";
+-  version = "0.11.0";
++  version = "0.11.4";
+ 
+-  src = fetchFromGitHub {
+-    owner = "byronwasti";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0rms8np8zd23xzrd5avhp2q1ndhdc8f49lfwpff9h0slw4rnzfnj";
++  src = fetchCrate {
++    inherit pname version;
++    hash = "sha256-wa2GfV2Y8oX8G+1LbWnb2KH/+QbUYL9GXgOOVHpzbN8=";
+   };
+ 
+-  cargoSha256 = "sha256-4ghfenwmauR4Ft9n7dvBflwIMXPdFq1vh6FpIegHnZk=";
++  cargoHash = "sha256-brM6QObhl9W5SZ+79Kv9oNxnglO24BUgjPSQy9jV1/Q=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ postgresql sqlite ] ++ (
+-    if !stdenv.isDarwin then [ openssl ] else [ Security libiconv ]
+-  );
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
+ 
+   meta = with lib; {
+     description = "A migration manager written in Rust, that attempts to be smart yet minimal";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 56043e998bfe..6c7dd03eb654 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22833,10 +22833,7 @@ with pkgs;
+ 
+   mono-addins = callPackage ../development/libraries/mono-addins { };
+ 
+-  movine = callPackage ../development/tools/database/movine {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-    openssl = openssl_1_1;
+-  };
++  movine = callPackage ../development/tools/database/movine { };
+ 
+   movit = callPackage ../development/libraries/movit { };
+ 
