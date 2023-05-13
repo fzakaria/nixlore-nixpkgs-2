@@ -1,40 +1,24 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roon-server: 2.0-1259 -> 2.0-1272
-Date: Sat, 13 May 2023 22:41:14 +0000
-Message-ID: <231750.patch.183249ec0222@nixpkgs.nixlore.dev>
-In-Reply-To: <231750@nixpkgs.nixlore.dev>
-References: <231750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfonts: 3.0.0 -> 3.0.1
+Date: Sat, 13 May 2023 22:42:22 +0000
+Message-ID: <231749.rc1193048102@nixpkgs.nixlore.dev>
+In-Reply-To: <231749.patch.3de246057120@nixpkgs.nixlore.dev>
+References: <231749@nixpkgs.nixlore.dev> <231749.patch.3de246057120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231750/commits/183249ec02223dbb4748082b1eb76d17e475bb8f
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231749#discussion_r1193048102
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/roon-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/fonts/nerdfonts/update.sh b/pkgs/data/fonts/nerdfonts/update.sh
+> @@ -20,7 +20,7 @@ while
+>    read -r name
+>    read -r url
+>  do
+> -    printf '  "%s" = "%s";\n' "${name%.*}" "$(nix-prefetch-url "$url")" >>"$dirname/shas.nix"
+> -done < <(jq -r '.assets[] | .name, .browser_download_url' <<<"$latest_release")
+> +    printf '  "%s" = "%s";\n' "${name%%.*}" "$(nix-prefetch-url "$url")" >>"$dirname/shas.nix"
 
-diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
-index 0548ed569038..d46be38781de 100644
---- a/pkgs/servers/roon-server/default.nix
-+++ b/pkgs/servers/roon-server/default.nix
-@@ -15,7 +15,7 @@
- , stdenv
- }:
- let
--  version = "2.0-1259";
-+  version = "2.0-1272";
-   urlVersion = builtins.replaceStrings [ "." "-" ] [ "00" "0" ] version;
- in
- stdenv.mkDerivation {
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://download.roonlabs.com/updates/production/RoonServer_linuxx64_${urlVersion}.tar.bz2";
--    hash = "sha256-nd0dDiiUmwhuVivB78EXdj6LrK0ufdSrVYH/0Y++img=";
-+    hash = "sha256-oLHdgOaGnu7hRm863ryf4r05nN8wQL7WKxN3ONG67J4=";
-   };
- 
-   dontConfigure = true;
+This change is to ensure we split on the first delimiter rather than the last, without this we'll end up with font names with `.tar` suffixes.
