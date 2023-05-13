@@ -1,56 +1,40 @@
-From: "William Kral" <william.kral@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minissdpd: fix makefile install dir
-Date: Sat, 13 May 2023 02:43:40 +0000
-Message-ID: <231583.patch.52f3be635d95@nixpkgs.nixlore.dev>
-In-Reply-To: <231583@nixpkgs.nixlore.dev>
-References: <231583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paperoni: update Cargo.lock and unpin openssl
+Date: Sat, 13 May 2023 02:46:52 +0000
+Message-ID: <231584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231583/commits/52f3be635d955695f539ea8e483734e6346dd821
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231584
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/minissdpd/default.nix       |  4 ++++
- .../minissdpd/makefile-install-dir.patch          | 15 +++++++++++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/tools/networking/minissdpd/makefile-install-dir.patch
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/minissdpd/default.nix b/pkgs/tools/networking/minissdpd/default.nix
-index 9b24f4fc6bf4..088645705f62 100644
---- a/pkgs/tools/networking/minissdpd/default.nix
-+++ b/pkgs/tools/networking/minissdpd/default.nix
-@@ -10,6 +10,10 @@ stdenv.mkDerivation rec {
-     name = "${pname}-${version}.tar.gz";
-   };
- 
-+  patches = [
-+    ./makefile-install-dir.patch
-+  ];
-+
-   buildInputs = [ libnfnetlink ];
- 
-   installFlags = [ "PREFIX=$(out)" "INSTALLPREFIX=$(out)" ];
-diff --git a/pkgs/tools/networking/minissdpd/makefile-install-dir.patch b/pkgs/tools/networking/minissdpd/makefile-install-dir.patch
-new file mode 100644
-index 000000000000..e887c28878a0
---- /dev/null
-+++ b/pkgs/tools/networking/minissdpd/makefile-install-dir.patch
-@@ -0,0 +1,15 @@
-+diff --git a/Makefile b/Makefile
-+index b14e2fa..4472598 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -74,8 +74,8 @@ install:	minissdpd
-+ 	$(INSTALL) -d $(DESTDIR)$(MANINSTALLDIR)/man1
-+ 	$(INSTALL) minissdpd.1 $(DESTDIR)$(MANINSTALLDIR)/man1/minissdpd.1
-+ ifeq (, $(findstring darwin, $(OS)))
-+-	$(INSTALL) -d $(DESTDIR)/etc/init.d
-+-	$(INSTALL) minissdpd.init.d.script $(DESTDIR)/etc/init.d/minissdpd
-++	$(INSTALL) -d $(DESTDIR)$(INSTALLPREFIX)/etc/init.d
-++	$(INSTALL) minissdpd.init.d.script $(DESTDIR)$(INSTALLPREFIX)/etc/init.d/minissdpd
-+ endif
-+ 
-+ check:	validateminissdpd validatecodelength
+#210452
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231584
+base-commit: cedb320a5075514d97dcdbb1f7a87da792b7316e
