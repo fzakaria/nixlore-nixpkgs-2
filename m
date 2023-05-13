@@ -1,22 +1,19 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nitter: update module options
-Date: Fri, 12 May 2023 18:49:42 +0000
-Message-ID: <226116.rc1192700033@nixpkgs.nixlore.dev>
-In-Reply-To: <226116.rc1192626079@nixpkgs.nixlore.dev>
-References: <226116@nixpkgs.nixlore.dev> <226116.rc1192626079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtool: init at 0.12.0
+Date: Sat, 13 May 2023 02:27:36 +0000
+Message-ID: <226460.c1546500357@nixpkgs.nixlore.dev>
+In-Reply-To: <226460@nixpkgs.nixlore.dev>
+References: <226460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226116#discussion_r1192700033
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226460#issuecomment-1546500357
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nitter.nix b/nixos/modules/services/misc/nitter.nix
-> @@ -155,6 +160,30 @@ in
->            description = lib.mdDoc "Use base64 encoding for proxied media URLs.";
->          };
->  
-> +        enableRSS = mkOption {
+Result of `nixpkgs-review pr 226460` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Should I also change the following similar entries?
+  1 package built:
+
+- dtool
