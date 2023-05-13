@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CedricFinance" <CedricFinance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hubble: 0.11.4 -> 0.11.5
-Date: Sat, 13 May 2023 09:40:12 +0000
-Message-ID: <231639.patch.c25f4f72742e@nixpkgs.nixlore.dev>
-In-Reply-To: <231639@nixpkgs.nixlore.dev>
-References: <231639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boto: add a patch to fix a test
+Date: Sat, 13 May 2023 09:40:46 +0000
+Message-ID: <231637.c1546608701@nixpkgs.nixlore.dev>
+In-Reply-To: <231637@nixpkgs.nixlore.dev>
+References: <231637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231639/commits/c25f4f72742ec5b0888df9a3d78d299be397bd8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231637#issuecomment-1546608701
+X-GitHub-Login: CedricFinance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/hubble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/hubble/default.nix b/pkgs/applications/networking/cluster/hubble/default.nix
-index 591e9b92c0bf..06596c9a392c 100644
---- a/pkgs/applications/networking/cluster/hubble/default.nix
-+++ b/pkgs/applications/networking/cluster/hubble/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "hubble";
--  version = "0.11.4";
-+  version = "0.11.5";
- 
-   src = fetchFromGitHub {
-     owner = "cilium";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-1AjOJ5irfX/EqKCb8hhu5g3i6hgvet+g+IN1rm1dMQE=";
-+    sha256 = "sha256-OqL0L0VyYeg3Vk46LouuqHWpwYTu1vphJSVd6/hWsvA=";
-   };
- 
-   vendorHash = null;
+  4 packages failed to build:
+
+- python310Packages.amazon_kclpy
+- python310Packages.amazon_kclpy.dist
+- python311Packages.amazon_kclpy
+- python311Packages.amazon_kclpy.dist
+
+  29 packages built:
+
+- datalad
+- datalad.dist
+- google-cloud-sdk-gce
+- google-compute-engine
+- google-compute-engine.dist
+- kargo
+- kargo.dist
+- patroni
+- patroni.dist
+- python310Packages.boto
+- python310Packages.boto.dist
+- python310Packages.gcs-oauth2-boto-plugin
+- python310Packages.gcs-oauth2-boto-plugin.dist
+- python310Packages.google-compute-engine
+- python310Packages.google-compute-engine.dist
+- python310Packages.qds_sdk
+- python310Packages.qds_sdk.dist
+- python311Packages.boto
+- python311Packages.boto.dist
+- python311Packages.gcs-oauth2-boto-plugin
+- python311Packages.gcs-oauth2-boto-plugin.dist
+- python311Packages.google-compute-engine
+- python311Packages.google-compute-engine.dist
+- python311Packages.qds_sdk
+- python311Packages.qds_sdk.dist
+- toil
+- toil.dist
+- wal_e
+- wal_e.dist
