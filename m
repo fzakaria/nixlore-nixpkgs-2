@@ -1,49 +1,39 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] truvari: add patches to fix `truvari anno`
-Date: Sat, 13 May 2023 04:35:47 +0000
-Message-ID: <231598.patch.7edb72db10be@nixpkgs.nixlore.dev>
-In-Reply-To: <231598@nixpkgs.nixlore.dev>
-References: <231598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udp2raw: build with cmake
+Date: Sat, 13 May 2023 04:42:26 +0000
+Message-ID: <231599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231598/commits/7edb72db10be8a47a818c3a808fe2926a767ed29
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231599
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/truvari/default.nix            | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/science/biology/truvari/default.nix b/pkgs/applications/science/biology/truvari/default.nix
-index cf64070d782f..e626af56278f 100644
---- a/pkgs/applications/science/biology/truvari/default.nix
-+++ b/pkgs/applications/science/biology/truvari/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , fetchFromGitHub
-+, fetchpatch
- , python3Packages
- , runtimeShell
- , bcftools
-@@ -24,6 +25,19 @@ in python3Packages.buildPythonApplication rec {
-     hash = "sha256-UJNMKEV5m2jFqnWvkVAtymkcE2TjPIXp7JqRZpMSqsE=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-anno-trf-on-darwin.patch";
-+      url = "https://github.com/ACEnglish/truvari/commit/f9f36305e8eaa88f951562210e3672a4d4f71265.patch";
-+      hash = "sha256-7O9jTQDCC2b8hUBm0qJQCYMzTC9NFtn/E0dTHSfJALU=";
-+    })
-+    (fetchpatch {
-+      name = "fix-anno-grm-on-darwin.patch";
-+      url = "https://github.com/ACEnglish/truvari/commit/31416552008a506204ed4e2add55474f10392357.patch";
-+      hash = "sha256-42u0ewZU38GCoSfff+XQFv9hEFeO3WlJufTHcl6vkN4=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "rich==" "rich>="
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] riscv64-linux (cross)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231599
+base-commit: 5c8592612144baac82cc28aa73fd4bbeaa359c76
