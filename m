@@ -1,40 +1,48 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.crc32c: 2.2.post0 -> 2.3.post0
-Date: Sat, 13 May 2023 18:01:42 +0000
-Message-ID: <231711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.crc32c: 2.2.post0 -> 2.3.post0
+Date: Sat, 13 May 2023 18:01:43 +0000
+Message-ID: <231711.patch.192ebc0adcb8@nixpkgs.nixlore.dev>
+In-Reply-To: <231711@nixpkgs.nixlore.dev>
+References: <231711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231711/commits/192ebc0adcb8b7635636f9497c1921c8b067e463
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update package; enable tests; routine maintenance.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231711
-base-commit: b4286ceedd42e457222047c3fbb18ff23707d23b
+ pkgs/development/python-modules/crc32c/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/crc32c/default.nix b/pkgs/development/python-modules/crc32c/default.nix
+index d8f4e2662e38..66d77756f780 100644
+--- a/pkgs/development/python-modules/crc32c/default.nix
++++ b/pkgs/development/python-modules/crc32c/default.nix
+@@ -1,16 +1,21 @@
+-{ lib, buildPythonPackage, fetchFromGitHub }:
++{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, pytestCheckHook }:
+ 
+ buildPythonPackage rec {
+-  version = "2.2.post0";
++  version = "2.3.post0";
+   pname = "crc32c";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "ICRAR";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-0FgNOVpgJTxRALuufZ7Dt1TwuX+zqw35yCq8kmq4RTc=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-lPEojWeAhfWpGR+k+Tuo4n68iZOk7lUDxjWXj5vN4I0=";
+   };
+ 
++  nativeCheckInputs = [ pytestCheckHook ];
++
+   meta = {
+     description = "Python software implementation and hardware API of CRC32C checksum algorithm";
+     homepage = "https://github.com/ICRAR/crc32c";
