@@ -1,13 +1,13 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vagrant: disable version check
-Date: Sat, 13 May 2023 02:24:01 +0000
-Message-ID: <231409.rc1192902120@nixpkgs.nixlore.dev>
+Date: Sat, 13 May 2023 02:27:17 +0000
+Message-ID: <231409.rc1192902506@nixpkgs.nixlore.dev>
 In-Reply-To: <231409.rc1192899941@nixpkgs.nixlore.dev>
 References: <231409@nixpkgs.nixlore.dev> <231409.rc1192899941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231409#discussion_r1192902120
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231409#discussion_r1192902506
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      --prefix PATH ':' ${pathAdditions} \
 > +      --set VAGRANT_CHECKPOINT_DISABLE '✓'
 
-Thanks, I didn’t know about `--set-default`.
-
-All non-empty values enable the disabling, so I avoided common representations of booleans (e.g. `true`, `yes`, `1`) so as not to imply that setting their opposite (`false`, `no`, `0`) would disable disabling. It’s confusing enough that this is a negative setting.
-
-Happy to use whatever is conventional though.
+Maybe there's no such convention here, just unicode sometimes breaks things in subtle ways, such as in https://github.com/NixOS/nixpkgs/pull/225965. And upstream is using `1` in their own tests: https://github.com/hashicorp/vagrant/blob/62c40e7395b57f32c84b95756e81b3164c17a131/test/unit/vagrant/util/checkpoint_client_test.rb#L37
