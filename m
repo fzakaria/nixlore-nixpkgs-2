@@ -1,68 +1,19 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ldtk: use finalAttrs pattern with mkDerivation instead of rec
-Date: Sat, 13 May 2023 10:03:19 +0000
-Message-ID: <231644.patch.24114b5f834c@nixpkgs.nixlore.dev>
-In-Reply-To: <231644@nixpkgs.nixlore.dev>
-References: <231644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 0.58.9 -> 0.58.10
+Date: Sat, 13 May 2023 10:04:05 +0000
+Message-ID: <231641.c1546612650@nixpkgs.nixlore.dev>
+In-Reply-To: <231641@nixpkgs.nixlore.dev>
+References: <231641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231644/commits/24114b5f834cfa732781e1cf901ab07ef995caab
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231641#issuecomment-1546612650
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/ldtk/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 231641` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/ldtk/default.nix b/pkgs/applications/editors/ldtk/default.nix
-index 2777c260a664..48d635138326 100644
---- a/pkgs/applications/editors/ldtk/default.nix
-+++ b/pkgs/applications/editors/ldtk/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, makeDesktopItem, copyDesktopItems, unzip
- , appimage-run }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ldtk";
-   version = "1.3.3";
- 
-   src = fetchurl {
--    url = "https://github.com/deepnight/ldtk/releases/download/v${version}/ubuntu-distribution.zip";
-+    url = "https://github.com/deepnight/ldtk/releases/download/v${finalAttrs.version}/ubuntu-distribution.zip";
-     hash = "sha256-egvAe4nAzPDBeTaAzrqhlDsG60bGNnKXB5Vt16vIZrQ";
-   };
- 
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     runHook preUnpack
- 
-     unzip $src
--    appimage-run -x src 'LDtk ${version} installer.AppImage'
-+    appimage-run -x src 'LDtk ${finalAttrs.version} installer.AppImage'
- 
-     runHook postUnpack
-   '';
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm644 'LDtk ${version} installer.AppImage' $out/share/ldtk.AppImage
-+    install -Dm644 'LDtk ${finalAttrs.version} installer.AppImage' $out/share/ldtk.AppImage
-     makeWrapper ${appimage-run}/bin/appimage-run $out/bin/ldtk \
-       --add-flags $out/share/ldtk.AppImage
-     install -Dm644 src/ldtk.png $out/share/icons/hicolor/1024x1024/apps/ldtk.png
-@@ -50,10 +50,10 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Modern, lightweight and efficient 2D level editor";
-     homepage = "https://ldtk.io/";
--    changelog = "https://github.com/deepnight/ldtk/releases/tag/v${version}";
-+    changelog = "https://github.com/deepnight/ldtk/releases/tag/v${finalAttrs.version}";
-     license = licenses.mit;
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ felschr ];
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-   };
--}
-+})
+  1 package built:
+
+- qovery-cli
