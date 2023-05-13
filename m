@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordic: unstable-2022-06-21 -> unstable-2023-05-12
-Date: Sat, 13 May 2023 13:55:29 +0000
-Message-ID: <231640.merged.1683986129@nixpkgs.nixlore.dev>
-In-Reply-To: <231640@nixpkgs.nixlore.dev>
-References: <231640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: fix cross build with different gcc version
+Date: Sat, 13 May 2023 13:55:51 +0000
+Message-ID: <231668.c1546658559@nixpkgs.nixlore.dev>
+In-Reply-To: <231668@nixpkgs.nixlore.dev>
+References: <231668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231640
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231668#issuecomment-1546658559
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 317b8a1b65e2aeb32ee2fd5eb6ff9be13c4978c2.
+`riscv64` is a bad example. it genuinely fails to build `gomp`. Converting to draft. My main target is cross-`gcc13`.
