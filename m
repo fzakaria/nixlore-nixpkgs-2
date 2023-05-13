@@ -1,62 +1,40 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: quickemu: fails w/ "Couldn't find current GLX or EGL context"
-Date: Sat, 13 May 2023 00:38:29 +0000
-Message-ID: <231561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chit: update Cargo.lock, unpin openssl, add figsoda as a maintainer
+Date: Sat, 13 May 2023 00:42:21 +0000
+Message-ID: <231562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231561
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231562
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-`quickemu` 4.7 fails:
+#210452
 
-````console
-$ quickemu --vm alpine-latest.conf
-/nix/store/kvwq3y9xfbiiiymirgm34hr35gl5b8ix-quickemu-4.7/bin/.quickemu-wrapped: line 1746: kill: (23959) - No such process
-Quickemu 4.7 using /nix/store/h601yz544qv1vw8r621ixlqrf71bnf78-qemu-8.0.0/bin/qemu-system-x86_64 v8.0.0
- - Host:     "openSUSE Tumbleweed" running Linux 6.3 (pop)
- - CPU:      AMD Ryzen 9 5900X 12-Core Processor
- - CPU VM:   1 Socket(s), 8 Core(s), 2 Thread(s), 8G RAM
- - BOOT:     EFI (Linux), OVMF (/nix/store/lrlk1f5c1vd6b3mi21q42pxj9cgf94w5-OVMF-202211-fd/FV/OVMF_CODE.fd), SecureBoot (off).
- - Disk:     alpine-latest/disk.qcow2 (16G)
-             Looks unused, booting from alpine-latest/alpine-virt-3.18.0-x86_64.iso
- - Boot ISO: alpine-latest/alpine-virt-3.18.0-x86_64.iso
- - Display:  SDL, virtio-vga-gl, GL (on), VirGL (on)
- - ssh:      On host:  ssh user@localhost -p 22220
- - WebDAV:   On guest: dav://localhost:9843/
- - 9P:       On guest: sudo mount -t 9p -o trans=virtio,version=9p2000.L,msize=104857600 Public-myuser ~/myuser
- - smbd:     On guest: smb://10.0.2.4/qemu
- - Network:  User (virtio-net)
- - Monitor:  On host:  nc -U "alpine-latest/alpine-latest-monitor.socket"
-             or     :  socat -,echo=0,icanon=0 unix-connect:alpine-latest/alpine-latest-monitor.socket
- - Serial:   On host:  nc -U "alpine-latest/alpine-latest-serial.socket"
-             or     :  socat -,echo=0,icanon=0 unix-connect:alpine-latest/alpine-latest-serial.socket
-qemu-system-x86_64: ../src/dispatch_common.c:885: epoxy_get_proc_address: Assertion `0 && "Couldn't find current GLX or EGL context.\n"' failed.
- - Process:  Starting alpine-latest.conf as alpine-latest (28946)
-~/tmp [1] c quickemu-4.7
-````
+###### Things done
 
-### Steps To Reproduce
-Happens systematically on my system (opensuse tumbleweed, quickemu installed via home-manager)
-
-### Notify maintainers
-@FedX-sudo 
-
-### Metadata
-```console
-$nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.1-1-default, openSUSE Tumbleweed, noversion, nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(giorgio): `"home-manager"`
- - nixpkgs: `/nix/store/cyqa3d8y0q5dn6mmpyvpr10cz946scqf-source`
-````
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/231561
+GitHub: https://github.com/NixOS/nixpkgs/pull/231562
+base-commit: 1e5e280decab945c1e325feb2768d96af603d9ec
