@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libevdev: 1.13.0 -> 1.13.1
-Date: Sat, 13 May 2023 19:09:46 +0000
-Message-ID: <231718.patch.5d7a3d7bfc91@nixpkgs.nixlore.dev>
-In-Reply-To: <231718@nixpkgs.nixlore.dev>
-References: <231718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] libmodsecurity: 3.0.8 -> 3.0.9
+Date: Sat, 13 May 2023 19:14:59 +0000
+Message-ID: <231719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231718/commits/5d7a3d7bfc913b469c3c8f9d85cb11f30f2aed84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231719
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libevdev/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #226568.
 
-diff --git a/pkgs/development/libraries/libevdev/default.nix b/pkgs/development/libraries/libevdev/default.nix
-index 6af1e5d87182..90853d5f2db4 100644
---- a/pkgs/development/libraries/libevdev/default.nix
-+++ b/pkgs/development/libraries/libevdev/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libevdev";
--  version = "1.13.0";
-+  version = "1.13.1";
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-nt8gBsyGpQVSeWR8OOySPRGoIe5NwsMDPo0g6O4jfNk=";
-+    sha256 = "sha256-Bqd78qxcmTMFiCvBZBAX9b7BWS1tG2R4e61JKrNPLzY=";
-   };
- 
-   nativeBuildInputs = [ python3 ];
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231719
+base-commit: e28ffb8f487503362962f05718bec6b95f27a672
