@@ -1,44 +1,40 @@
-From: "John Chadwick" <john@jchw.io>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swfmill: 0.3.3 -> 0.3.6
-Date: Sat, 13 May 2023 18:49:04 +0000
-Message-ID: <231716.patch.64825e22936b@nixpkgs.nixlore.dev>
-In-Reply-To: <231716@nixpkgs.nixlore.dev>
-References: <231716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pplatex: unstable-2015-09-14 -> unstable-2023-04-18
+Date: Sat, 13 May 2023 19:07:46 +0000
+Message-ID: <231717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231716/commits/64825e22936b1bcf4955579c12d2f0f535302428
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231717
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/swfmill/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/video/swfmill/default.nix b/pkgs/tools/video/swfmill/default.nix
-index 67ffc1bd6982..28d7e0039edd 100644
---- a/pkgs/tools/video/swfmill/default.nix
-+++ b/pkgs/tools/video/swfmill/default.nix
-@@ -4,19 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "swfmill";
--  version = "0.3.3";
-+  version = "0.3.6";
- 
-   src = fetchurl {
-     url = "http://swfmill.org/releases/swfmill-${version}.tar.gz";
--    sha256 = "15mcpql448vvgsbxs7wd0vdk1ln6rdcpnif6i2zjm5l4xng55s7r";
-+    sha256 = "sha256-2yT2OWOVf67AK7FLi2HNr3CWd0+M/eudNXPi4ZIxVI4=";
-   };
- 
--  # Fixes build with GCC 6
--  env.NIX_CFLAGS_COMPILE = "-std=c++03";
--
--  # Remove once updated past 0.3.5
--  env.NIX_LDFLAGS = "-lz";
--
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libxslt freetype libpng libxml2 ];
- 
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231717
+base-commit: 119f3406720b5eaa9b41c3efa9a7df3621b9dee4
