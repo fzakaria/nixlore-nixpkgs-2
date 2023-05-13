@@ -1,23 +1,15 @@
-From: "n0emis" <n0emis@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zammad: 5.1.1 -> 5.4.1
-Date: Sat, 13 May 2023 10:26:17 +0000
-Message-ID: <231512.rc1192961640@nixpkgs.nixlore.dev>
-In-Reply-To: <231512.rc1192783238@nixpkgs.nixlore.dev>
-References: <231512@nixpkgs.nixlore.dev> <231512.rc1192783238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carlito: 20130920 -> 20230309
+Date: Sat, 13 May 2023 11:09:49 +0000
+Message-ID: <231487.c1546624034@nixpkgs.nixlore.dev>
+In-Reply-To: <231487@nixpkgs.nixlore.dev>
+References: <231487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231512#discussion_r1192961640
-X-GitHub-Login: n0emis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231487#issuecomment-1546624034
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/misc/zammad/update.sh b/pkgs/applications/networking/misc/zammad/update.sh
-> @@ -8,7 +8,7 @@ if [ "$#" -gt 2 ] || [[ "$1" == -* ]]; then
->    exit 1
->  fi
-> 
-> -VERSION=$(curl -s https://ftp.zammad.com/ | grep -v latest | grep tar.gz | sed "s/<a href=\".*\">zammad-//" | sort -h | tail -n 1 | awk '{print $1}' | sed 's/.tar.gz<\/a>//')
-> +VERSION=$(xidel -s https://ftp.zammad.com/ --extract "//a" | grep -E "zammad-[0-9.]*.tar.gz" | sort --version-sort | tail -n 1)
-
-reminder to self: don't commit if your tired
+This broke LibreOffice tests. https://hydra.nixos.org/build/219663164
