@@ -1,40 +1,63 @@
-From: "bhootd" <bhootd@users.noreply.github.com>
+From: "Jayesh Bhoot" <jayesh@bhoot.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.chenglou92.rescript-vscode: 1.8.1 -> 1.16.0
-Date: Sat, 13 May 2023 10:46:09 +0000
-Message-ID: <231648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chenglou92.rescript-vscode: 1.8.1 -> 1.16.0
+Date: Sat, 13 May 2023 10:46:10 +0000
+Message-ID: <231648.patch.48b17fd0aacd@nixpkgs.nixlore.dev>
+In-Reply-To: <231648@nixpkgs.nixlore.dev>
+References: <231648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231648/commits/48b17fd0aacd261c4314978be59e9fbc2eef1e39
 X-GitHub-Login: bhootd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Release notes](https://github.com/rescript-lang/rescript-vscode/releases/tag/1.16.0)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231648
-base-commit: cd4d3f401a313052aac1df3f549e5da38bed7b72
+ .../extensions/chenglou92.rescript-vscode/default.nix       | 4 ++--
+ .../chenglou92.rescript-vscode/rescript-editor-analysis.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/default.nix
+index 76af53164faa..8bb4a5f5ce1a 100644
+--- a/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, vscode-utils, callPackage }:
+ let
+-  version = "1.8.1";
++  version = "1.16.0";
+   rescript-editor-analysis = callPackage ./rescript-editor-analysis.nix { inherit version; };
+   arch =
+     if stdenv.isLinux then "linux"
+@@ -13,7 +13,7 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
+     name = "rescript-vscode";
+     publisher = "chenglou92";
+     inherit version;
+-    sha256 = "sha256-XZG0PRzc3wyAVq9tQeGDlaUZg5YAgkPxJ3NsrdUHoOk=";
++    sha256 = "sha256-JoC9+NkbLAZXkOKDDMB0Xgzmn+w90pHcokerMrdACi4=";
+   };
+   postPatch = ''
+     rm -r ${analysisDir}
+diff --git a/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/rescript-editor-analysis.nix b/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/rescript-editor-analysis.nix
+index 11d9b8a6fe0b..125dfa0041bb 100644
+--- a/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/rescript-editor-analysis.nix
++++ b/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/rescript-editor-analysis.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, bash, ocaml, dune_3, version }:
++{ lib, stdenv, fetchFromGitHub, bash, ocaml, ocamlPackages, dune_3, version }:
+ 
+ stdenv.mkDerivation {
+   pname = "rescript-editor-analysis";
+@@ -8,10 +8,10 @@ stdenv.mkDerivation {
+     owner = "rescript-lang";
+     repo = "rescript-vscode";
+     rev = version;
+-    sha256 = "sha256-a8otK0BxZbl0nOp4QWQRkjb5fM85JA4nVkLuKAz71xU=";
++    sha256 = "sha256-+Ht8qWwxtFWHFMiV/aoZIs2S3SxkOWgdwSKN+akp/LU=";
+   };
+ 
+-  nativeBuildInputs = [ ocaml dune_3 ];
++  nativeBuildInputs = [ ocaml dune_3 ocamlPackages.cppo ];
+ 
+   # Skip testing phases because they need to download and install node modules
+   postPatch = ''
