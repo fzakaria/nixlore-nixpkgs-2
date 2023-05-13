@@ -1,24 +1,17 @@
-From: "jalil-salame" <jalil-salame@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: git-mit
-Date: Sat, 13 May 2023 17:49:24 +0000
-Message-ID: <231710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update details
+Date: Sat, 13 May 2023 18:00:22 +0000
+Message-ID: <231688.r1425446815@nixpkgs.nixlore.dev>
+In-Reply-To: <231688@nixpkgs.nixlore.dev>
+References: <231688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231710
-X-GitHub-Login: jalil-salame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231688#pullrequestreview-1425446815
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Minimalist set of hooks to aid pairing and link commits to issues
+Approved.
 
-**Metadata**
-
-* homepage URL: https://github.com/PurpleBooth/git-mit
-* source URL: https://github.com/PurpleBooth/git-mit
-* license: CC0-1.0
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/231710
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
