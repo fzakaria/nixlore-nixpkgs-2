@@ -1,15 +1,15 @@
-From: "IceDBorn" <IceDBorn@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mangohud no longer appears when loading games
-Date: Sat, 13 May 2023 07:16:38 +0000
-Message-ID: <230978.c1546573428@nixpkgs.nixlore.dev>
-In-Reply-To: <230978@nixpkgs.nixlore.dev>
-References: <230978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_2_7: mark eol
+Date: Sat, 13 May 2023 08:24:05 +0000
+Message-ID: <230868.c1546595656@nixpkgs.nixlore.dev>
+In-Reply-To: <230868@nixpkgs.nixlore.dev>
+References: <230868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230978#issuecomment-1546573428
-X-GitHub-Login: IceDBorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230868#issuecomment-1546595656
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem too. I'm using Hyprland btw.
+Updane nginx unit - https://github.com/NixOS/nixpkgs/pull/231629
