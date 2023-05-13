@@ -1,82 +1,129 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "FlafyDev" <flafyarazi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flutter: Move artifact installation logic to the wrapper
-Date: Sat, 13 May 2023 14:02:23 +0000
-Message-ID: <231675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flutter: Move artifact installation logic to the wrapper
+Date: Sat, 13 May 2023 14:02:24 +0000
+Message-ID: <231675.patch.b1efbff8ec70@nixpkgs.nixlore.dev>
+In-Reply-To: <231675@nixpkgs.nixlore.dev>
+References: <231675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231675/commits/b1efbff8ec70f5a6ad564b32f7d5829139bad3be
 X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-this PR moves the artifacts installation logic to the wrapper, rather than the unwrapped flutter.
-This way users will be able to easily decide which parts of flutter they want to install, and `supportsLinuxDesktop` will not only be for dependencies, but also for artifacts.
-
-Previously, to wrap flutter without android artifacts, you'd had to do this:
-```nix
-pkgs.flutterPackages.wrapFlutter (let
-  inherit (pkgs) lib stdenv;
-in
-  pkgs.flutter-unwrapped.override {
-    includedEngineArtifacts = {
-      common = [
-        "flutter_patched_sdk"
-        "flutter_patched_sdk_product"
-      ];
-      platform = {
-        android = {};
-        linux =
-          lib.optionals stdenv.hostPlatform.isLinux
-          (lib.genAttrs ((lib.optional stdenv.hostPlatform.isx86_64 "x64") ++ (lib.optional stdenv.hostPlatform.isAarch64 "arm64"))
-            (architecture: ["debug" "profile" "release"]));
-      };
-    };
-  })
-```
-now it is as simple as:
-```nix
-pkgs.flutter.override {
-  supportsAndroid = false;
-  supportsLinuxDesktop = true; # true by default
-}
-```
-And still allows greater control over the artifacts if needed:
-```nix
-pkgs.flutter.override {
-  includedEngineArtifacts = let
-    inherit (pkgs) lib stdenv;
-  in {
-    common = [ "flutter_patched_sdk_product" ];
-    platform.linux = lib.optionals stdenv.hostPlatform.isLinux
-      (lib.genAttrs ((lib.optional stdenv.hostPlatform.isx86_64 "x64") ++ (lib.optional stdenv.hostPlatform.isAarch64 "arm64"))
-        (architecture: [ "release" ]));
-  };
-}
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231675
-base-commit: e68bb9dc1eb47aa0b09e06f20b60bda8864d2d09
+ .../development/compilers/flutter/default.nix | 18 +++++------
+ .../development/compilers/flutter/flutter.nix |  8 +----
+ .../development/compilers/flutter/wrapper.nix | 30 +++++++++++++++----
+ 3 files changed, 34 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
+index b96452d0c89f..0f57919a9508 100644
+--- a/pkgs/development/compilers/flutter/default.nix
++++ b/pkgs/development/compilers/flutter/default.nix
+@@ -34,15 +34,15 @@ let
+         inherit wrapFlutter mkCustomFlutter mkFlutter;
+         buildFlutterApplication = callPackage ../../../build-support/flutter {
+           # Package a minimal version of Flutter that only uses Linux desktop release artifacts.
+-          flutter = wrapFlutter
+-            (mkCustomFlutter (args // {
+-              includedEngineArtifacts = {
+-                common = [ "flutter_patched_sdk_product" ];
+-                platform.linux = lib.optionals stdenv.hostPlatform.isLinux
+-                  (lib.genAttrs ((lib.optional stdenv.hostPlatform.isx86_64 "x64") ++ (lib.optional stdenv.hostPlatform.isAarch64 "arm64"))
+-                    (architecture: [ "release" ]));
+-              };
+-            }));
++          flutter = (wrapFlutter (mkCustomFlutter args)).override {
++            supportsAndroid = false;
++            includedEngineArtifacts = {
++              common = [ "flutter_patched_sdk_product" ];
++              platform.linux = lib.optionals stdenv.hostPlatform.isLinux
++                (lib.genAttrs ((lib.optional stdenv.hostPlatform.isx86_64 "x64") ++ (lib.optional stdenv.hostPlatform.isAarch64 "arm64"))
++                  (architecture: [ "release" ]));
++            };
++          };
+         };
+       };
+     });
+diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+index 71f70acf9da5..3dbab3529e77 100644
+--- a/pkgs/development/compilers/flutter/flutter.nix
++++ b/pkgs/development/compilers/flutter/flutter.nix
+@@ -8,13 +8,7 @@
+       "flutter_patched_sdk"
+       "flutter_patched_sdk_product"
+     ];
+-    platform = {
+-      android = lib.optionalAttrs stdenv.hostPlatform.isx86_64
+-        ((lib.genAttrs [ "arm" "arm64" "x64" ] (architecture: [ "profile" "release" ])) // { x86 = [ "jit-release" ]; });
+-      linux = lib.optionals stdenv.hostPlatform.isLinux
+-        (lib.genAttrs ((lib.optional stdenv.hostPlatform.isx86_64 "x64") ++ (lib.optional stdenv.hostPlatform.isAarch64 "arm64"))
+-          (architecture: [ "debug" "profile" "release" ]));
+-    };
++    platform = { };
+   }
+ 
+ , lib
+diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
+index cac1bcf41d8b..81e5e6e4fdcd 100644
+--- a/pkgs/development/compilers/flutter/wrapper.nix
++++ b/pkgs/development/compilers/flutter/wrapper.nix
+@@ -2,7 +2,9 @@
+ , stdenv
+ , callPackage
+ , flutter
+-, supportsLinuxDesktop ? stdenv.isLinux
++, supportsLinuxDesktop ? stdenv.hostPlatform.isLinux
++, supportsAndroid ? stdenv.hostPlatform.isx86_64
++, includedEngineArtifacts ? null
+ , extraPkgConfigPackages ? [ ]
+ , extraLibraries ? [ ]
+ , extraIncludes ? [ ]
+@@ -33,11 +35,27 @@
+ }:
+ 
+ let
++  flutterWithArtifacts = flutter.override {
++    includedEngineArtifacts = if includedEngineArtifacts != null then includedEngineArtifacts else {
++      common = [
++        "flutter_patched_sdk"
++        "flutter_patched_sdk_product"
++      ];
++      platform = {
++        android = lib.optionalAttrs supportsAndroid
++          ((lib.genAttrs [ "arm" "arm64" "x64" ] (architecture: [ "profile" "release" ])) // { x86 = [ "jit-release" ]; });
++        linux = lib.optionalAttrs supportsLinuxDesktop
++          (lib.genAttrs ((lib.optional stdenv.hostPlatform.isx86_64 "x64") ++ (lib.optional stdenv.hostPlatform.isAarch64 "arm64"))
++            (architecture: [ "debug" "profile" "release" ]));
++      };
++    };
++  };
++
+   # By default, Flutter stores downloaded files (such as the Pub cache) in the SDK directory.
+   # Wrap it to ensure that it does not do that, preferring home directories instead.
+   immutableFlutter = writeShellScript "flutter_immutable" ''
+     export PUB_CACHE=''${PUB_CACHE:-"$HOME/.pub-cache"}
+-    ${flutter}/bin/flutter "$@"
++    ${flutterWithArtifacts}/bin/flutter "$@"
+   '';
+ 
+   # Tools that the Flutter tool depends on.
+@@ -87,12 +105,12 @@ in
+ {
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  passthru = flutter.passthru // {
+-    inherit (flutter) version;
+-    unwrapped = flutter;
++  passthru = flutterWithArtifacts.passthru // {
++    inherit (flutterWithArtifacts) version;
++    unwrapped = flutterWithArtifacts;
+   };
+ 
+-  inherit (flutter) meta;
++  inherit (flutterWithArtifacts) meta;
+ } ''
+   for path in ${builtins.concatStringsSep " " (builtins.foldl' (paths: pkg: paths ++ (map (directory: "'${pkg}/${directory}/pkgconfig'") ["lib" "share"])) [ ] pkgConfigPackages)}; do
+     addToSearchPath FLUTTER_PKG_CONFIG_PATH "$path"
