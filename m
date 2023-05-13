@@ -1,16 +1,16 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: fix cross build with different gcc version
-Date: Sat, 13 May 2023 13:43:31 +0000
-Message-ID: <231668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: fix cross build with different gcc version
+Date: Sat, 13 May 2023 13:43:32 +0000
+Message-ID: <231668.patch.41cbe48a4f2c@nixpkgs.nixlore.dev>
+In-Reply-To: <231668@nixpkgs.nixlore.dev>
+References: <231668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231668/commits/41cbe48a4f2cb8dee0a1746ac16421e959d9b0c4
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-gcc: fix cross build with different gcc version
 
 Without the change we pass --disable-bootstrap` and try to build runtime
 libraries like `libgomp` or `libgcc` by non-local compiler for cases.
@@ -29,30 +29,35 @@ here we will need to add precise compiler version checks in respective
 toolchains.
 
 This fixes an example build of aarch64-gcc-13 with x86_64-gcc-12.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231668
-base-commit: dfd4fd8265520931f0c389f5a53b8f656f298f09
+ .../compilers/gcc/common/configure-flags.nix           | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index aa8ecc62e55a..d9e78acb790b 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -24,7 +24,7 @@
+ , langObjC
+ , langObjCpp
+ , langJit
+-, disableBootstrap ? stdenv.targetPlatform != stdenv.hostPlatform
++, disableBootstrap ? true
+ }:
+ 
+ assert !enablePlugin -> disableGdbPlugin;
+@@ -45,7 +45,13 @@ let
+     buildPlatform hostPlatform targetPlatform;
+ 
+   # See https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1500550903
+-  disableBootstrap' = disableBootstrap && !langFortran && !langGo;
++  disableBootstrap' = disableBootstrap
++     # Local libraries always have to be built with inplace gcc.
++     # Otherwise we risk using wrong gcc version that does not support
++     # required features.
++     && (stdenv.buildPlatform == stdenv.hostPlatform && stdenv.hostPlatform == stdenv.targetPlatform)
++     && !langFortran
++     && !langGo;
+ 
+   crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+   crossDarwin = targetPlatform != hostPlatform && targetPlatform.libc == "libSystem";
