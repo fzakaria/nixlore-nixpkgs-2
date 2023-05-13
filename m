@@ -1,38 +1,27 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] faust: replace qt4 with qt5
-Date: Fri, 12 May 2023 08:28:13 +0000
-Message-ID: <215561.c1545374939@nixpkgs.nixlore.dev>
-In-Reply-To: <215561@nixpkgs.nixlore.dev>
-References: <215561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ouroboros: init at 0.19.3
+Date: Sat, 13 May 2023 10:53:52 +0000
+Message-ID: <216044.rc1192964453@nixpkgs.nixlore.dev>
+In-Reply-To: <216044.rc1104145168@nixpkgs.nixlore.dev>
+References: <216044@nixpkgs.nixlore.dev> <216044.rc1104145168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215561#issuecomment-1545374939
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216044#discussion_r1192964453
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215561` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/ouroboros/default.nix b/pkgs/applications/networking/ouroboros/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    fuse
+> +    libgcrypt
+> +    pkgconfig
+> +    protobuf
+> +    protobufc
+> +    systemd
+> +  ];
+> +  cmakeFlags = [ "-DSYSTEMD_UNITDIR=${placeholder "out"}/etc/systemd/system" ];
 
-  2 packages failed to build:
-
-- magnetophonDSP.ConstantDetuneChorus
-- zrythm
-
-  15 packages built:
-
-- faust2alqt
-- faust2jaqt
-- faust2lv2
-- faustPhysicalModeling
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.CompBus
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.MBdistortion
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.VoiceOfFaust
-- magnetophonDSP.faustCompressors
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
-- mooSpace
-- tambura
+Hey @Twey, the way to setup systemd units on nixos is to create a nixos module ! You can't write to `/etc` from inside a nix build because they are performed in a sandbox.
