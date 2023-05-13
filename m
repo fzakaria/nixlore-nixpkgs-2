@@ -1,32 +1,15 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gnupg: default to qt pinentry program in deepin
-Date: Sat, 13 May 2023 21:34:12 +0000
-Message-ID: <231744.patch.71d6ed698f6a@nixpkgs.nixlore.dev>
-In-Reply-To: <231744@nixpkgs.nixlore.dev>
-References: <231744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.webtorrent-mpv-hook: fix build on aarch64-linux
+Date: Sat, 13 May 2023 21:34:13 +0000
+Message-ID: <231702.reopened.1684013653@nixpkgs.nixlore.dev>
+In-Reply-To: <231702@nixpkgs.nixlore.dev>
+References: <231702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231744/commits/71d6ed698f6a6228fe97f69ea761614dd602a8bd
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231702
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/gnupg.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
-index cb8d0ecff4cb..764a67a160c1 100644
---- a/nixos/modules/programs/gnupg.nix
-+++ b/nixos/modules/programs/gnupg.nix
-@@ -10,7 +10,8 @@ let
- 
-   defaultPinentryFlavor =
-     if xserverCfg.desktopManager.lxqt.enable
--    || xserverCfg.desktopManager.plasma5.enable then
-+    || xserverCfg.desktopManager.plasma5.enable
-+    || xserverCfg.desktopManager.deepin.enable then
-       "qt"
-     else if xserverCfg.desktopManager.xfce.enable then
-       "gtk2"
+Reopened.
