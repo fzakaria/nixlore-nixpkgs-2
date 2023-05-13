@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixbench: init at unstable-2023-04-12
-Date: Sat, 13 May 2023 19:24:22 +0000
-Message-ID: <231127.c1546734940@nixpkgs.nixlore.dev>
-In-Reply-To: <231127@nixpkgs.nixlore.dev>
-References: <231127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crosvm: 112.0 -> 113.0
+Date: Sat, 13 May 2023 19:25:40 +0000
+Message-ID: <231454.r1425453735@nixpkgs.nixlore.dev>
+In-Reply-To: <231454@nixpkgs.nixlore.dev>
+References: <231454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231127#issuecomment-1546734940
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231454#pullrequestreview-1425453735
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Looks like the patch doesn't apply properly.
->
-> Why say that?
+Approved.
 
-https://github.com/NixOS/nixpkgs/assets/9713184/95299acb-3ae4-4ff3-a998-9d97aa3a6524
+Tested with `nix run -vL github:astro/microvm.nix#crosvm-example --override-input nixpkgs github:alyssais/nixpkgs/crosvm-113.0`
+
+Reviewed-by: astro <astro@users.noreply.github.com>
