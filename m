@@ -1,40 +1,39 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pplatex: unstable-2015-09-14 -> unstable-2023-04-18
-Date: Sat, 13 May 2023 19:07:46 +0000
-Message-ID: <231717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pplatex: unstable-2015-09-14 -> unstable-2023-04-18
+Date: Sat, 13 May 2023 19:07:47 +0000
+Message-ID: <231717.patch.d2313a5a5854@nixpkgs.nixlore.dev>
+In-Reply-To: <231717@nixpkgs.nixlore.dev>
+References: <231717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231717/commits/d2313a5a58544f2809d08944aeff6e517de82232
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231717
-base-commit: 119f3406720b5eaa9b41c3efa9a7df3621b9dee4
+ pkgs/tools/typesetting/tex/pplatex/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/pplatex/default.nix b/pkgs/tools/typesetting/tex/pplatex/default.nix
+index 1a0293255d8e..355546d751cc 100644
+--- a/pkgs/tools/typesetting/tex/pplatex/default.nix
++++ b/pkgs/tools/typesetting/tex/pplatex/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "pplatex";
+-  version = "unstable-2015-09-14";
++  version = "unstable-2023-04-18";
+ 
+   src = fetchFromGitHub {
+     owner = "stefanhepp";
+     repo = "pplatex";
+-    rev = "5cec891ad6aec0115081cdd114ae1cc4f1ed7c06";
+-    sha256 = "0wrkkbz6b6x91650nm8gccz7xghlp7b1i31fxwalz9xw3py9xygb";
++    rev = "8487b00b25127d9a4883e878000f4be6f89d56d5";
++    sha256 = "sha256-wPPJBn/UfmTWsD5JOg6po83Qn4qlpwgsPUV3iJzw5KU=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
