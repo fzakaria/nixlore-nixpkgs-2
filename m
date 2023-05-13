@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ciscoPacketTracer8: 8.2.0 -> 8.2.1, refactor
-Date: Sat, 13 May 2023 13:57:14 +0000
-Message-ID: <231195.rc1192988591@nixpkgs.nixlore.dev>
-In-Reply-To: <231195.rc1192335470@nixpkgs.nixlore.dev>
-References: <231195@nixpkgs.nixlore.dev> <231195.rc1192335470@nixpkgs.nixlore.dev>
+Date: Sat, 13 May 2023 14:02:25 +0000
+Message-ID: <231195.rc1192989193@nixpkgs.nixlore.dev>
+In-Reply-To: <231195.rc1192336328@nixpkgs.nixlore.dev>
+References: <231195@nixpkgs.nixlore.dev> <231195.rc1192336328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231195#discussion_r1192988591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231195#discussion_r1192989193
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/networking/cisco-packet-tracer/8.nix b/pkgs/applications/networking/cisco-packet-tracer/8.nix
 > @@ -21,106 +22,96 @@
 > [...]
-> +  ];
->  
->    installPhase = ''
-> -    mkdir $out
-> -    ${lndir}/bin/lndir -silent ${fhs} $out
-> +    runHook preInstall
+> +      --prefix LD_LIBRARY_PATH : "$out/opt/pt/bin"
 > +
-> +    dpkg-deb -x $src $out
+> +    install -D $out/opt/pt/art/app.png $out/share/icons/hicolor/128x128/apps/ciscoPacketTracer8.png
+> +
+> +    rm $out/opt/pt/bin/libQt5* -f
+> +
+> +    # Keep source archive cached, to avoid re-downloading
+> +    ln -s $src $out/usr/share/
 
-Done
+Do you mean `keep-outputs` from nix.conf?
