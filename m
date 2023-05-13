@@ -1,60 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dogpile-cache: 1.1.8 -> 1.2.0
-Date: Sat, 13 May 2023 21:33:58 +0000
-Message-ID: <231728.c1546753493@nixpkgs.nixlore.dev>
-In-Reply-To: <231728@nixpkgs.nixlore.dev>
-References: <231728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gnupg: default to qt pinentry program in deepin
+Date: Sat, 13 May 2023 21:34:11 +0000
+Message-ID: <231744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231728#issuecomment-1546753493
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231744
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231728` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  42 packages built:
+###### Things done
 
-- heatclient (python310Packages.python-heatclient)
-- heatclient.dist (python310Packages.python-heatclient.dist)
-- ironicclient (python310Packages.python-ironicclient)
-- ironicclient.dist (python310Packages.python-ironicclient.dist)
-- manilaclient (python310Packages.python-manilaclient)
-- manilaclient.dist (python310Packages.python-manilaclient.dist)
-- nox
-- nox.dist
-- openstackclient (python310Packages.python-openstackclient)
-- openstackclient.dist (python310Packages.python-openstackclient.dist)
-- python310Packages.bugwarrior
-- python310Packages.bugwarrior.dist
-- python310Packages.dogpile-cache
-- python310Packages.dogpile-cache.dist
-- python310Packages.openstacksdk
-- python310Packages.openstacksdk.dist
-- python310Packages.osc-lib
-- python310Packages.osc-lib.dist
-- swiftclient (python310Packages.python-swiftclient)
-- swiftclient.dist (python310Packages.python-swiftclient.dist)
-- python310Packages.subliminal
-- python310Packages.subliminal.dist
-- python311Packages.bugwarrior
-- python311Packages.bugwarrior.dist
-- python311Packages.dogpile-cache
-- python311Packages.dogpile-cache.dist
-- python311Packages.openstacksdk
-- python311Packages.openstacksdk.dist
-- python311Packages.osc-lib
-- python311Packages.osc-lib.dist
-- python311Packages.python-heatclient
-- python311Packages.python-heatclient.dist
-- python311Packages.python-ironicclient
-- python311Packages.python-ironicclient.dist
-- python311Packages.python-manilaclient
-- python311Packages.python-manilaclient.dist
-- python311Packages.python-openstackclient
-- python311Packages.python-openstackclient.dist
-- python311Packages.python-swiftclient
-- python311Packages.python-swiftclient.dist
-- python311Packages.subliminal
-- python311Packages.subliminal.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231744
+base-commit: d86df2d640910626c1048867a142cff77d5354dc
