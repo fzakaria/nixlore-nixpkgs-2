@@ -1,39 +1,31 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] terraform-providers.grafana: 1.40.0 -> 1.40.1
-Date: Sat, 13 May 2023 03:25:27 +0000
-Message-ID: <231588.patch.fbdb66f3267a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] terraform-providers.linode: 2.1.0 -> 2.1.1
+Date: Sat, 13 May 2023 03:25:28 +0000
+Message-ID: <231588.patch.6c231cd3fe70@nixpkgs.nixlore.dev>
 In-Reply-To: <231588@nixpkgs.nixlore.dev>
 References: <231588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231588/commits/fbdb66f3267ac50458fe9e03d57be406d662d05c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231588/commits/6c231cd3fe703e5cefa8365d4ef287bf9b7e1a12
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 8de84cbc224c..839c1a95f21c 100644
+index 839c1a95f21c..e5d6611b5040 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -466,13 +466,13 @@
-     "vendorHash": "sha256-fqVBnAivVekV+4tpkl+E6eNA3wi8mhLevJRCs3W7L2g="
-   },
-   "grafana": {
--    "hash": "sha256-b+sO+0GoRgWqw5gEuXraIlvA+/QDhAYEGHnfqjTqUY4=",
-+    "hash": "sha256-3vFFwCbSOimKitayrbVWyTyWQcI+lYJOtI50ZI7+q+g=",
-     "homepage": "https://registry.terraform.io/providers/grafana/grafana",
-     "owner": "grafana",
-     "repo": "terraform-provider-grafana",
--    "rev": "v1.40.0",
-+    "rev": "v1.40.1",
+@@ -669,7 +669,7 @@
+     "homepage": "https://registry.terraform.io/providers/linode/linode",
+     "owner": "linode",
+     "repo": "terraform-provider-linode",
+-    "rev": "v2.1.0",
++    "rev": "v2.1.1",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-j0UiIyvJ3nISiEu1S/NPt/15FWacFjvfRYg4AhLCU/U="
-+    "vendorHash": "sha256-w6xyEqdHmKsAqT8X7wE48pWtcGWZO8rkidjse62L/EM="
+     "vendorHash": "sha256-om6Onp+Go74YfA8J2DALhJy1c+s5GbXYMpUM9a28bdI="
    },
-   "gridscale": {
-     "hash": "sha256-61LZyXqb+1kWHBk1/lw5C5hmeL4aHwSSS++9/9L/tDw=",
