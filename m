@@ -1,43 +1,83 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_electron-fiddle:_0.32.1_=E2=86=92_0.32.6?=
-Date: Sat, 13 May 2023 00:04:47 +0000
-Message-ID: <231557@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_electron-fiddle:_0.32.1_=E2=86=92_0.32.6?=
+Date: Sat, 13 May 2023 00:04:48 +0000
+Message-ID: <231557.patch.16ad0ec345e1@nixpkgs.nixlore.dev>
+In-Reply-To: <231557@nixpkgs.nixlore.dev>
+References: <231557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231557/commits/16ad0ec345e1f54f64d3b05d568c3746b701edb8
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade Electron Fiddle from 0.32.1 to 0.32.6.
-
-https://github.com/electron/fiddle/releases/tag/v0.32.6
-https://github.com/electron/fiddle/compare/v0.32.1...v0.32.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231557
-base-commit: 15f699fbf924c7a0c44d6411e1fe3bfd629f4e9c
+ .../tools/electron-fiddle/default.nix         | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/electron-fiddle/default.nix b/pkgs/development/tools/electron-fiddle/default.nix
+index 102c3cbaf31a..eb4874750fae 100644
+--- a/pkgs/development/tools/electron-fiddle/default.nix
++++ b/pkgs/development/tools/electron-fiddle/default.nix
+@@ -1,12 +1,13 @@
+ { buildFHSEnv
+-, electron_22
++, electron_24
+ , fetchFromGitHub
+ , fetchYarnDeps
++, fetchurl
+ , fixup_yarn_lock
+ , git
+ , lib
+ , makeDesktopItem
+-, nodejs_16
++, nodejs_18
+ , stdenvNoCC
+ , util-linux
+ , zip
+@@ -14,21 +15,29 @@
+ 
+ let
+   pname = "electron-fiddle";
+-  version = "0.32.1";
+-  electron = electron_22;
+-  nodejs = nodejs_16;
++  version = "0.32.6";
++  electron = electron_24;
++  nodejs = nodejs_18;
+ 
+   src = fetchFromGitHub {
+     owner = "electron";
+     repo = "fiddle";
+     rev = "v${version}";
+-    hash = "sha256-k+cbg03mwvobyazIUqm+TO9OMYVFQICy4CtkUZmvkr8=";
++    hash = "sha256-Iuss2xwts1aWy2rKYG7J2EvFdH8Bbedn/uZG2bi9UHw=";
++  };
++
++  # As of https://github.com/electron/fiddle/pull/1316 this is fetched
++  # from the network and has no stable hash.  Grab an old version from
++  # the repository.
++  releasesJson = fetchurl {
++    url = "https://raw.githubusercontent.com/electron/fiddle/v0.32.4~18/static/releases.json";
++    hash = "sha256-1sxd3eJ6/WjXS6XQbrgKUTNUmrhuc1dAvy+VAivGErg=";
+   };
+ 
+   inherit (nodejs.pkgs) yarn;
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-3vM+YPIA3zeWBaEFXU5lFl+VaGmAY0Qdg4pSA6mIKl0=";
++    hash = "sha256-dwhwUWwv6RYKEMdhRBvKVXvM8n1r+Qo0D3/uFsWIOpw=";
+   };
+ 
+   electronDummyMirror = "https://electron.invalid/";
+@@ -55,6 +64,8 @@ let
+       cp -ra '${electron}/lib/electron' "$TMPDIR/electron"
+       chmod -R u+w "$TMPDIR/electron"
+       (cd "$TMPDIR/electron" && zip -0Xr ~/.cache/electron/${electronDummyHash}/${electronDummyFilename} .)
++
++      ln -s ${releasesJson} static/releases.json
+     '';
+ 
+     buildPhase = ''
