@@ -1,15 +1,29 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundletool: 1.14.1 -> 1.15.0
-Date: Sun, 14 May 2023 03:19:44 +0000
-Message-ID: <231667.merged.1684034384@nixpkgs.nixlore.dev>
-In-Reply-To: <231667@nixpkgs.nixlore.dev>
-References: <231667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-mit: init at 5.12.146
+Date: Sun, 14 May 2023 03:34:46 +0000
+Message-ID: <231726.rc1193068339@nixpkgs.nixlore.dev>
+In-Reply-To: <231726.patch.791dc667f29b@nixpkgs.nixlore.dev>
+References: <231726@nixpkgs.nixlore.dev> <231726.patch.791dc667f29b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231667
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231726#discussion_r1193068339
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1d7be84e0dc98a7d7b81fdbd7d8c4790d00846f.
+> diff --git a/pkgs/applications/version-management/git-mit/default.nix b/pkgs/applications/version-management/git-mit/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +, fetchFromGitHub
+> +, rustPlatform
+> +, openssl
+> +, pkg-config
+> +}:
+> +let
+> +  pname = "git-mit";
+> +  owner = "PurpleBooth";
+
+There is no need to "factor" everything.
+```suggestion
+```
