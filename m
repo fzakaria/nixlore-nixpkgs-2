@@ -1,40 +1,43 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iosevka: 22.1.0 -> 22.1.2
-Date: Sun, 14 May 2023 21:25:18 +0000
-Message-ID: <231926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iosevka: 22.1.0 -> 22.1.2
+Date: Sun, 14 May 2023 21:25:19 +0000
+Message-ID: <231926.patch.fb6af7248c90@nixpkgs.nixlore.dev>
+In-Reply-To: <231926@nixpkgs.nixlore.dev>
+References: <231926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231926/commits/fb6af7248c906d6c8a91cf99a2129e2560cc1f38
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Diff: https://github.com/be5invis/iosevka/compare/v22.1.0...v22.1.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231926
-base-commit: e68bb9dc1eb47aa0b09e06f20b60bda8864d2d09
+ pkgs/data/fonts/iosevka/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
+index ac798c8609c5..788b2c46e030 100644
+--- a/pkgs/data/fonts/iosevka/default.nix
++++ b/pkgs/data/fonts/iosevka/default.nix
+@@ -55,16 +55,16 @@ assert (extraParameters != null) -> set != null;
+ 
+ buildNpmPackage rec {
+   pname = if set != null then "iosevka-${set}" else "iosevka";
+-  version = "22.1.0";
++  version = "22.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "be5invis";
+     repo = "iosevka";
+     rev = "v${version}";
+-    hash = "sha256-aq8IKWGOOYf83ed5Z10/B+42SsI7JY5ED3AwAlk/24k=";
++    hash = "sha256-RVBgJVMNyxV1KeNniwySsJUOmLDh6sFZju8szvzKlH4=";
+   };
+ 
+-  npmDepsHash = "sha256-6zt7q5aGb6jaa6YBr4HqawZjf2jqNnR9xQM/abKpT04=";
++  npmDepsHash = "sha256-yogUBf+yfjfK8DE4gGgoGaTaYZagW8R1pCn7y0rEPt4=";
+ 
+   nativeBuildInputs = [
+     remarshal
