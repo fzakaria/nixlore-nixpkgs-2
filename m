@@ -1,82 +1,199 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Sun, 14 May 2023 23:13:02 +0000
-Message-ID: <231951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib/systems: add UEFI triples
+Date: Sun, 14 May 2023 23:13:03 +0000
+Message-ID: <231951.patch.42cd251787b6@nixpkgs.nixlore.dev>
+In-Reply-To: <231951@nixpkgs.nixlore.dev>
+References: <231951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951/commits/42cd251787b6c905888d52596c3ea7c487e88cde
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This brings https://github.com/nix-community/lanzaboote UEFI stub in-tree.
-
-Dependents:
-- https://github.com/NixOS/nixpkgs/pull/263713
-
-Dependencies:
-
-- Either of:
-  - https://github.com/NixOS/nixpkgs/pull/263711
-  - https://github.com/NixOS/nixpkgs/pull/264297
-
-Related:
-- https://github.com/NixOS/nixpkgs/pull/263712
-- https://github.com/NixOS/nixpkgs/pull/263714.
-
-###### Current design
-
-Stub and tool are packaged in the global hierarchy as: `lanzaboote-tool` and `lanzaboote-uefi-stub`, no assumption on the system are encoded inside their package respectively.
-
-It is expected to build the UEFI stub using a UEFI system with a UEFI compiler.
-
-The linker is a flavored linker which will propagate adequately the `lld` Windows-style driver for arguments.
-
-`lanzaboote-tool` is supposed to be wrapped to know about its `lanzaboote-stub`, unfortunately, this is impossible to achieve inside of nixpkgs, multiple attempts were proposed to the reviewers in the next section and were all rejected. Therefore, the only solution is to give up on having a wrapped `lanzaboote-tool` and propose a **semi-wrapped** `lanzaboote-tool` and expect the user to understand they have to export the `LANZABOOTE_STUB` environment variable to know about the stub itself.
-
-This is what we do in the systemd-boot NixOS module ourselves and we expect to work in many cases, either case, author would like to move this PR forward ideally and not concern themselves further with the semi wrapping issue stemming from the impossibility to build a package as a data via cross-compilation inside of nixpkgs, alas.
-
-###### What has been tried?
-
-- [x] Trivial implementation using nixpkgs reimport inside of `pkgs/` hierarchy: NACK because it reimports nixpkgs inside nixpkgs.
-- [x] Introduction of a UEFI system example: NACK because there is divergence on the system data, see discussion on MinGW style vs MSVC and GNU-Config as a general.
-- [x] Complicated implementation by locally rebooting nixpkgs inside the package definition of the tool to compile the stub using a hacked stdenv: NACK because it's too complicated.
-- [x] Complicated implementation by locally rebooting a new package scope called `uefiPkgs` for cross compilation inside nixpkgs without a direct reimport: NACK because it's too complicated and does not compose well.
-
-###### Some funny questions
-
-It seems like this PR tries to move to make UEFI a proper target in nixpkgs, but there's already plenty of "data as UEFI binaries" inside of nixpkgs without any cross compilation involved per se:
-
-- EDK2/OVMF firmware
-- systemd-boot
-- GRUB EFI
-
-Ideally, we should treat the same way as in this PR, I suppose this will be very hard given their build system.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+With the new gnu-config support, we add UEFI system triples and system doubles in nixpkgs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231951
-base-commit: 1ca64d6d366bda303147074561e89c615cbfc136
+ lib/systems/doubles.nix                       |  3 +
+ lib/systems/examples.nix                      | 26 ++++++++
+ lib/systems/inspect.nix                       |  4 ++
+ lib/systems/parse.nix                         |  3 +-
+ .../libraries/gnu-config/default.nix          |  4 ++
+ .../gnu-config/support-uefi-triples.patch     | 66 +++++++++++++++++++
+ 6 files changed, 105 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/gnu-config/support-uefi-triples.patch
+
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index 13f029ee1f40..78dd4fc08667 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -56,6 +56,9 @@ let
+ 
+     # Windows
+     "x86_64-windows" "i686-windows"
++
++    # UEFI
++    "x86_64-uefi" "i686-uefi" "aarch64-uefi"
+   ];
+ 
+   allParsed = map parse.mkSystemFromString all;
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 0e704b7d7de0..41648ab0bc09 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -297,6 +297,32 @@ rec {
+     platform = {};
+   };
+ 
++  #
++  # UEFI
++  #
++
++  x86_64-unknown-uefi = {
++    config = "x86_64-unknown-uefi";
++    libc = null;
++    useLLVM = true;
++    linker = "lld";
++  };
++
++  i686-unknown-uefi = {
++    config = "i686-unknown-uefi";
++    libc = null;
++    useLLVM = true;
++    linker = "lld";
++  };
++
++
++  aarch64-unknown-uefi = {
++    config = "aarch64-unknown-uefi";
++    libc = null;
++    useLLVM = true;
++    linker = "lld";
++  };
++
+   #
+   # Windows
+   #
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index 022e459c3945..50f8dfa5ee91 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -91,6 +91,10 @@ rec {
+     isMusl         = with abis; map (a: { abi = a; }) [ musl musleabi musleabihf muslabin32 muslabi64 ];
+     isUClibc       = with abis; map (a: { abi = a; }) [ uclibc uclibceabi uclibceabihf ];
+ 
++    isEfiEnvironment = [
++      { kernel = kernels.uefi; }
++    ];
++
+     isEfi = [
+       { cpu = { family = "arm"; version = "6"; }; }
+       { cpu = { family = "arm"; version = "7"; }; }
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index b69ad669e187..9f80981b040e 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -308,6 +308,7 @@ rec {
+     ghcjs    = { execFormat = unknown; families = { }; };
+     genode   = { execFormat = elf;     families = { }; };
+     mmixware = { execFormat = unknown; families = { }; };
++    uefi     = { execFormat = pe;      families = { }; };
+   } // { # aliases
+     # 'darwin' is the kernel for all of them. We choose macOS by default.
+     darwin = kernels.macos;
+@@ -436,7 +437,7 @@ rec {
+       }
+       # cpu-vendor-os
+       else if elemAt l 1 == "apple" ||
+-              elem (elemAt l 2) [ "wasi" "redox" "mmixware" "ghcjs" "mingw32" ] ||
++              elem (elemAt l 2) [ "wasi" "redox" "mmixware" "ghcjs" "mingw32" "uefi" ] ||
+               hasPrefix "freebsd" (elemAt l 2) ||
+               hasPrefix "netbsd" (elemAt l 2) ||
+               hasPrefix "genode" (elemAt l 2)
+diff --git a/pkgs/development/libraries/gnu-config/default.nix b/pkgs/development/libraries/gnu-config/default.nix
+index 0315f39c6059..06d07d3f0b58 100644
+--- a/pkgs/development/libraries/gnu-config/default.nix
++++ b/pkgs/development/libraries/gnu-config/default.nix
+@@ -23,6 +23,10 @@ in stdenv.mkDerivation {
+   pname = "gnu-config";
+   version = "2023-09-19";
+ 
++  patches = [
++    ./support-uefi-triples.patch
++  ];
++
+   unpackPhase = ''
+     runHook preUnpack
+     cp ${configGuess} ./config.guess
+diff --git a/pkgs/development/libraries/gnu-config/support-uefi-triples.patch b/pkgs/development/libraries/gnu-config/support-uefi-triples.patch
+new file mode 100644
+index 000000000000..87933f3c33df
+--- /dev/null
++++ b/pkgs/development/libraries/gnu-config/support-uefi-triples.patch
+@@ -0,0 +1,66 @@
++This commit causes gnu-config to recognize the *-*-uefi triples.
++
++These triples describe binaries which use the PE object file format
++and UEFI calling "convention" (which is actually a family of
++completely unrelated calling conventions, one per CPU architecture):
++
++- https://uefi.org/specs/UEFI/2.9_A/02_Overview.html#detailed-calling-convention
++- 
++https://uefi.org/specs/UEFI/2.9_A/02_Overview.html#detailed-calling-convention-1
++- 
++https://uefi.org/specs/UEFI/2.9_A/02_Overview.html#detailed-calling-convention-2
++- https://wiki.osdev.org/UEFI#Calling_Conventions
++
++This is in contrast to the *-w64-mingw32 triple of GNU-EFI, which
++uses the ELF format and cdecl calling convention:
++
++- https://wiki.osdev.org/UEFI#Calling_Conventions
++
++Because *-*-uefi uses a different object file format (everywhere)
++and calling convention (everywhere except x86_32) from
++*-w64-mingw32, the resulting binaries cannot be linked against each
++other.  This is the primary justification for introducing a new
++triple.
++
++Since gnu-config does not yet have triples for these builds, we
++might as well use the same ones already selected by LLVM.  It
++considers uefi to be an operating system:
++
++- https://reviews.llvm.org/D131594
++
++* config.sub (*-*-uefi): Recognize.
++
++Signed-off-by: Adam Joseph <adam@westernsemico.com>
++X-Disclaimer: This commit shall not be construed as the author's approval of 
++the UEFI boondoggle in any way, shape or form.
++---
++ config.sub                | 9 +++++++++
++ 1 files changed, 9 insertions(+)
++
++diff --git i/config.sub w/config.sub
++index defe52c..b2078d9 100755
++--- i/config.sub
+++++ w/config.sub
++@@ -1772,6 +1772,13 @@ case $os in
++ 	sco3.2v2 | sco3.2v[4-9]* | sco5v6*)
++ 		# Don't forget version if it is 3.2v4 or newer.
++ 		;;
+++       # This refers to builds using the UEFI calling convention
+++       # (which depends on the architecture) and PE file format.
+++       # Note that this is both a different calling convention and
+++       # different file format than that of GNU-EFI
+++       # (x86_64-w64-mingw32).
+++       uefi)
+++               ;;
++ 	none)
++ 		;;
++ 	kernel* | msvc* )
++@@ -1859,6 +1866,8 @@ case $kernel-$os-$obj in
++ 		# None (no kernel, i.e. freestanding / bare metal),
++ 		# can be paired with an machine code file format
++ 		;;
+++       -uefi)
+++               ;;
++ 	-*-)
++ 		# Blank kernel with real OS is always fine.
++ 		;;
