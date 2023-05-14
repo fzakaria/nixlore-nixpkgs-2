@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsMusl.haskellPackages.foldl
-Date: Sun, 14 May 2023 10:30:57 +0000
-Message-ID: <231653.c1546865883@nixpkgs.nixlore.dev>
-In-Reply-To: <231653@nixpkgs.nixlore.dev>
-References: <231653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 12.0.5 -> 12.0.6
+Date: Sun, 14 May 2023 10:39:46 +0000
+Message-ID: <231708.c1546867369@nixpkgs.nixlore.dev>
+In-Reply-To: <231708@nixpkgs.nixlore.dev>
+References: <231708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231653#issuecomment-1546865883
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231708#issuecomment-1546867369
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same failure case for pkgsMusl.haskellPackages.iproute. host kernel is 6.1.27
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2209
