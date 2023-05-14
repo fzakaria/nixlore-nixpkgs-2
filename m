@@ -1,40 +1,69 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "Anna Aurora" <anna@annaaurora.eu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_kaufkauflist:_2.0.0_=E2=86=92_2.2.0?=
-Date: Sun, 14 May 2023 19:41:25 +0000
-Message-ID: <231904@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_kaufkauflist:_2.0.0_=E2=86=92_2.2.0?=
+Date: Sun, 14 May 2023 19:41:26 +0000
+Message-ID: <231904.patch.e9c96e43993b@nixpkgs.nixlore.dev>
+In-Reply-To: <231904@nixpkgs.nixlore.dev>
+References: <231904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231904/commits/e9c96e43993b9baf13e86051fe1cb9bdb533b5fd
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated kaufkauflist.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231904
-base-commit: 3007746b3f5bfcb49e102b517bca891822a41b31
+ pkgs/applications/misc/kaufkauflist/default.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/misc/kaufkauflist/default.nix b/pkgs/applications/misc/kaufkauflist/default.nix
+index a0034d203ce3..1d72341a3981 100644
+--- a/pkgs/applications/misc/kaufkauflist/default.nix
++++ b/pkgs/applications/misc/kaufkauflist/default.nix
+@@ -3,40 +3,36 @@
+ let
+   esbuild' = buildPackages.esbuild.override {
+     buildGoModule = args: buildPackages.buildGoModule (args // rec {
+-      version = "0.16.15";
++      version = "0.17.19";
+       src = fetchFromGitHub {
+         owner = "evanw";
+         repo = "esbuild";
+         rev = "v${version}";
+-        hash = "sha256-iTAtPHjrBvHweSIiAbkkbBLgjF3v68jipJEzc0I4G04=";
++        hash = "sha256-PLC7OJLSOiDq4OjvrdfCawZPfbfuZix4Waopzrj8qsU=";
+       };
+       vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+     });
+   };
+ in buildNpmPackage rec {
+   pname = "kaufkauflist";
+-  version = "2.0.0";
++  version = "2.2.0";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "annaaurora";
+     repo = "kaufkauflist";
+     rev = "v${version}";
+-    hash = "sha256-oXrb6n1oD27bHt/zPWP0REQyCyZXI8BB57pdR/q42gY=";
++    hash = "sha256-a7C4yHTHPhL5/p1/XsrMA0PnbIzer6FShDiwUMOg69Y=";
+   };
+ 
+-  npmDepsHash = "sha256-lSnGLK7+ac/wEpAxlpkZS/kgr9F+8WK+nRjCzkrPJt0=";
++  npmDepsHash = "sha256-uQ4XoaR3JjvPm8EQ2pnDM+x4zjVn4PEHq7BRqVbvFyw=";
+ 
+   ESBUILD_BINARY_PATH = "${lib.getExe esbuild'}";
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
++  postInstall = ''
+     mkdir -p $out/share/kaufkauflist $out/share/pocketbase
+     cp -vr build/* $out/share/kaufkauflist/
+     cp -v pb_schema.json $out/share/pocketbase/
+-
+-    runHook postInstall
+   '';
+ 
+   # Uncomment this when nix-update-script supports Gitea.
