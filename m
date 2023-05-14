@@ -1,17 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: fix extraCompactArgs
-Date: Sun, 14 May 2023 14:45:13 +0000
-Message-ID: <231518.c1546916364@nixpkgs.nixlore.dev>
-In-Reply-To: <231518@nixpkgs.nixlore.dev>
-References: <231518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gphotos-sync: 3.04 -> 3.1.2
+Date: Sun, 14 May 2023 14:46:51 +0000
+Message-ID: <231480.rc1193160489@nixpkgs.nixlore.dev>
+In-Reply-To: <231480.rc1192901138@nixpkgs.nixlore.dev>
+References: <231480@nixpkgs.nixlore.dev> <231480.rc1192901138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231518#issuecomment-1546916364
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231480#discussion_r1193160489
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bjornfor I added that line to the commit message.
+> diff --git a/pkgs/tools/backup/gphotos-sync/default.nix b/pkgs/tools/backup/gphotos-sync/default.nix
+> @@ -30,36 +16,36 @@ py.pkgs.buildPythonApplication rec {
+> [...]
+>      ./skip-network-tests.patch
+>    ];
+>  
+> -  propagatedBuildInputs = with py.pkgs; [
+> +  postPatch = ''
+> +    sed -i 's/psutil==5.9.4/psutil/' setup.cfg
+> +    sed -i 's/exif==1.6.0/exif/' setup.cfg
+> +    '';
 
-Thanks. Can you also wrap it at 72 chars, following standard git commit message style?
+Thanks, didn't knew about this :)
+
+Fixed.
