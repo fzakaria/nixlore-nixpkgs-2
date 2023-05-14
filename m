@@ -1,40 +1,44 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] topydo: apply patch to fix test
-Date: Sun, 14 May 2023 21:00:16 +0000
-Message-ID: <231914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] topydo: apply patch to fix test
+Date: Sun, 14 May 2023 21:00:17 +0000
+Message-ID: <231914.patch.5fc7480c9424@nixpkgs.nixlore.dev>
+In-Reply-To: <231914@nixpkgs.nixlore.dev>
+References: <231914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231914/commits/5fc7480c9424362651eb089b0a8ebddbe122364e
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF #230712
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231914
-base-commit: 26fb2783829479dc89c31a9079a40acb6077f877
+ pkgs/applications/misc/topydo/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/topydo/default.nix b/pkgs/applications/misc/topydo/default.nix
+index a20e3e2650f1..84bf6c016ef1 100644
+--- a/pkgs/applications/misc/topydo/default.nix
++++ b/pkgs/applications/misc/topydo/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, python3Packages, fetchFromGitHub, glibcLocales }:
++{ lib, python3Packages, fetchFromGitHub, fetchpatch, glibcLocales }:
+ 
+ with python3Packages;
+ 
+@@ -13,6 +13,15 @@ buildPythonApplication rec {
+     sha256 = "1lpfdai0pf90ffrzgmmkadbd86rb7250i3mglpkc82aj6prjm6yb";
+   };
+ 
++  patches = [
++    # fixes a failing test
++    (fetchpatch {
++      name = "update-a-test-reference-ics-file.patch";
++      url = "https://github.com/topydo/topydo/commit/9373bb4702b512b10f0357df3576c129901e3ac6.patch";
++      hash = "sha256-JpyQfryWSoJDdyzbrESWY+RmRbDw1myvTlsFK7+39iw=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     arrow
+     icalendar
