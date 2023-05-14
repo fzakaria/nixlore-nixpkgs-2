@@ -1,33 +1,32 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python311Packages.weaviate-client: add pythonImportsCheck
-Date: Sun, 14 May 2023 07:22:36 +0000
-Message-ID: <231802.patch.77f755bb8b43@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python311Packages.weaviate-client: relax requests constraint
+Date: Sun, 14 May 2023 07:22:37 +0000
+Message-ID: <231802.patch.cc68809a6795@nixpkgs.nixlore.dev>
 In-Reply-To: <231802@nixpkgs.nixlore.dev>
 References: <231802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231802/commits/77f755bb8b436cbb31a10eb3464823bfcf7ee25b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231802/commits/cc68809a67955bc66d933ef8997d6b5e399242b4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/weaviate-client/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/weaviate-client/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/weaviate-client/default.nix b/pkgs/development/python-modules/weaviate-client/default.nix
-index 17a6127595dd..45df76de2319 100644
+index 45df76de2319..5d69d2a29b3f 100644
 --- a/pkgs/development/python-modules/weaviate-client/default.nix
 +++ b/pkgs/development/python-modules/weaviate-client/default.nix
-@@ -32,6 +32,10 @@ buildPythonPackage rec {
+@@ -21,7 +21,8 @@ buildPythonPackage rec {
  
-   doCheck = false;
+   postPatch = ''
+     substituteInPlace setup.cfg \
+-      --replace "validators>=0.18.2,<0.20.0" "validators>=0.18.2,<0.21.0"
++      --replace "validators>=0.18.2,<0.20.0" "validators>=0.18.2" \
++      --replace "requests>=2.28.0,<2.29.0" "requests>=2.28.0"
+   '';
  
-+  pythonImportsCheck = [
-+    "weaviate"
-+  ];
-+
-   meta = with lib; {
-     description = "Python native client for easy interaction with a Weaviate instance";
-     homepage = "https://github.com/weaviate/weaviate-python-client";
+   propagatedBuildInputs = [
