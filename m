@@ -1,18 +1,24 @@
-From: "n3oney" <n3oney@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prettierd: init at 0.23.3
-Date: Sun, 14 May 2023 12:52:23 +0000
-Message-ID: <231712.c1546893636@nixpkgs.nixlore.dev>
-In-Reply-To: <231712@nixpkgs.nixlore.dev>
-References: <231712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldap: build lldap_set_password and migration-tool
+Date: Sun, 14 May 2023 12:53:00 +0000
+Message-ID: <231740.rc1193141858@nixpkgs.nixlore.dev>
+In-Reply-To: <231740.rc1193139329@nixpkgs.nixlore.dev>
+References: <231740@nixpkgs.nixlore.dev> <231740.rc1193139329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231712#issuecomment-1546893636
-X-GitHub-Login: n3oney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231740#discussion_r1193141858
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think to package a node module like this you need to provide the hash to the deps, like explained in here : https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/javascript.section.md
+> diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
+> @@ -98,6 +101,10 @@ in rustPlatform.buildRustPackage (commonDerivationAttrs // {
+>      substituteInPlace server/src/infra/tcp_server.rs --subst-var-by frontend '${frontend}'
+>    '';
+>  
+> +  postInstall = ''
+> +    mv $out/bin/migration-tool $out/bin/lldap_migration_tool
+> +  '';
 
-This is using mkYarnPackage, which doesn't have a hash option. I believe it works by just reading the yarn.lock file.
-See eg. https://github.com/NixOS/nixpkgs/blob/d5d16930f3010c1ceeb85270c62cd3ccb00542b8/pkgs/tools/admin/synapse-admin/default.nix#L3
+Basically reverting this commit before the next lldap update? Or will the cargoBuildFlags stay?
