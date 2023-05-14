@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.numpyro: add missing input for tests
-Date: Sun, 14 May 2023 23:14:07 +0000
-Message-ID: <231808.rc1193224079@nixpkgs.nixlore.dev>
-In-Reply-To: <231808.rc1193197016@nixpkgs.nixlore.dev>
-References: <231808@nixpkgs.nixlore.dev> <231808.rc1193197016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] backgroundremover: init at 0.2.1
+Date: Sun, 14 May 2023 23:16:35 +0000
+Message-ID: <231950.c1547024339@nixpkgs.nixlore.dev>
+In-Reply-To: <231950@nixpkgs.nixlore.dev>
+References: <231950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231808#discussion_r1193224079
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231950#issuecomment-1547024339
+X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/h5netcdf/default.nix b/pkgs/development/python-modules/h5netcdf/default.nix
-> @@ -10,7 +10,7 @@
->  }:
->  
->  buildPythonPackage rec {
-> -  pname = "h5netcdf";
-> +  pname = "git comm";
-
-Fixed, thanks.
+Noting again, closes: https://github.com/NixOS/nixpkgs/issues/230522
