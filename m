@@ -1,40 +1,79 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pokete: 0.9.0 -> 0.9.1
-Date: Sun, 14 May 2023 12:37:58 +0000
-Message-ID: <231840.patch.baa7ca476f37@nixpkgs.nixlore.dev>
-In-Reply-To: <231840@nixpkgs.nixlore.dev>
-References: <231840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.numpyro: add missing input for tests
+Date: Sun, 14 May 2023 12:39:38 +0000
+Message-ID: <231808.c1546891006@nixpkgs.nixlore.dev>
+In-Reply-To: <231808@nixpkgs.nixlore.dev>
+References: <231808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231840/commits/baa7ca476f377871597eaaba7b6787cfc60852f5
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231808#issuecomment-1546891006
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/pokete/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 231808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/pokete/default.nix b/pkgs/games/pokete/default.nix
-index c11e65ad6357..f9fd3c514e31 100644
---- a/pkgs/games/pokete/default.nix
-+++ b/pkgs/games/pokete/default.nix
-@@ -7,7 +7,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "pokete";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   format = "other";
- 
-@@ -15,7 +15,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "lxgr-linux";
-     repo = "pokete";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-55BqUSZJPDz5g1FTdkuWa9wcsrLwh6YagD5bQ9ZpQv4=";
-+    sha256 = "sha256-T18908Einsgful8hYMVHl0cL4sIYFvhpy0MbLIcVhxs=";
-   };
- 
-   pythonPath = with python3.pkgs; [
+  48 packages failed to build:
+
+- python310Packages.arviz
+- python310Packages.arviz.dist
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.blackjax
+- python310Packages.blackjax.dist
+- python310Packages.h5netcdf
+- python310Packages.h5netcdf.dist
+- python310Packages.jaxopt
+- python310Packages.jaxopt.dist
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.qiskit
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-aer.dist
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-finance.dist
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ibmq-provider.dist
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-ignis.dist
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-nature.dist
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-optimization.dist
+- python310Packages.qiskit.dist
+- python310Packages.sunpy
+- python310Packages.sunpy.dist
+- python311Packages.blackjax
+- python311Packages.blackjax.dist
+- python311Packages.h5netcdf
+- python311Packages.h5netcdf.dist
+- python311Packages.jaxopt
+- python311Packages.jaxopt.dist
+- python311Packages.qiskit-aer
+- python311Packages.qiskit-aer.dist
+- python311Packages.qiskit-finance
+- python311Packages.qiskit-finance.dist
+- python311Packages.qiskit-ibmq-provider
+- python311Packages.qiskit-ibmq-provider.dist
+- python311Packages.qiskit-ignis
+- python311Packages.qiskit-ignis.dist
+- python311Packages.qiskit-nature
+- python311Packages.qiskit-nature.dist
+- python311Packages.qiskit-optimization
+- python311Packages.qiskit-optimization.dist
+- python311Packages.sunpy
+- python311Packages.sunpy.dist
+
+  10 packages built:
+
+- python310Packages.cvxpy
+- python310Packages.cvxpy.dist
+- python310Packages.numpyro
+- python310Packages.numpyro.dist
+- python310Packages.qutip
+- python310Packages.qutip.dist
+- python311Packages.cvxpy
+- python311Packages.cvxpy.dist
+- python311Packages.qutip
+- python311Packages.qutip.dist
