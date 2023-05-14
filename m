@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.ounit2: disable for OCaml < 4.08
-Date: Sun, 14 May 2023 17:55:39 +0000
-Message-ID: <231536.c1546960679@nixpkgs.nixlore.dev>
-In-Reply-To: <231536@nixpkgs.nixlore.dev>
-References: <231536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/portunus: use openldap compiled with libxcrypt-legacy
+Date: Sun, 14 May 2023 18:00:58 +0000
+Message-ID: <231502.c1546962172@nixpkgs.nixlore.dev>
+In-Reply-To: <231502@nixpkgs.nixlore.dev>
+References: <231502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231536#issuecomment-1546960679
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231502#issuecomment-1546962172
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg is complaining about `rustc` which is not from this PR as far as I can see
+It hardcodes sha256 crypt and the managed slapd crash loops otherwise.
