@@ -1,40 +1,40 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pokete: 0.9.0 -> 0.9.1
-Date: Sun, 14 May 2023 12:37:57 +0000
-Message-ID: <231840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pokete: 0.9.0 -> 0.9.1
+Date: Sun, 14 May 2023 12:37:58 +0000
+Message-ID: <231840.patch.baa7ca476f37@nixpkgs.nixlore.dev>
+In-Reply-To: <231840@nixpkgs.nixlore.dev>
+References: <231840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231840/commits/baa7ca476f377871597eaaba7b6787cfc60852f5
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/lxgr-linux/pokete/releases/tag/0.9.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231840
-base-commit: d5d16930f3010c1ceeb85270c62cd3ccb00542b8
+ pkgs/games/pokete/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/pokete/default.nix b/pkgs/games/pokete/default.nix
+index c11e65ad6357..f9fd3c514e31 100644
+--- a/pkgs/games/pokete/default.nix
++++ b/pkgs/games/pokete/default.nix
+@@ -7,7 +7,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "pokete";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
+   format = "other";
+ 
+@@ -15,7 +15,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "lxgr-linux";
+     repo = "pokete";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-55BqUSZJPDz5g1FTdkuWa9wcsrLwh6YagD5bQ9ZpQv4=";
++    sha256 = "sha256-T18908Einsgful8hYMVHl0cL4sIYFvhpy0MbLIcVhxs=";
+   };
+ 
+   pythonPath = with python3.pkgs; [
