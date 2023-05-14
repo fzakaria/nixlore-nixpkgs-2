@@ -1,40 +1,41 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flashrom-stable: Unbreak Darwin
-Date: Sun, 14 May 2023 03:29:23 +0000
-Message-ID: <231782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flashrom-stable: Unbreak Darwin
+Date: Sun, 14 May 2023 03:29:24 +0000
+Message-ID: <231782.patch.54afef0e6bb1@nixpkgs.nixlore.dev>
+In-Reply-To: <231782@nixpkgs.nixlore.dev>
+References: <231782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231782/commits/54afef0e6bb143876d9cc51f1a674ecc2789a772
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As tested in #230794, Darwin works fine.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231782
-base-commit: a1d7be84e0dc98a7d7b81fdbd7d8c4790d00846f
+ pkgs/tools/misc/flashrom-stable/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/flashrom-stable/default.nix b/pkgs/tools/misc/flashrom-stable/default.nix
+index 168b355475bc..6853773c507e 100644
+--- a/pkgs/tools/misc/flashrom-stable/default.nix
++++ b/pkgs/tools/misc/flashrom-stable/default.nix
+@@ -30,8 +30,8 @@ stdenv.mkDerivation rec {
+     libgpiod
+     libjaylink
+     libusb1
+-    pciutils
+-  ];
++  ]
++  lib.optional (!stdenv.isDarwin) [ pciutils ];
+ 
+   makeFlags = [ "PREFIX=$(out)" "libinstall" ];
+ 
+@@ -41,6 +41,5 @@ stdenv.mkDerivation rec {
+     license = with licenses; [ gpl2 gpl2Plus ];
+     maintainers = with maintainers; [ felixsinger ];
+     platforms = platforms.all;
+-    broken = stdenv.isDarwin; # requires DirectHW
+   };
+ }
