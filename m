@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_0: make it use OpenSSL 3
-Date: Sun, 14 May 2023 21:03:57 +0000
-Message-ID: <231899.c1547001055@nixpkgs.nixlore.dev>
-In-Reply-To: <231899@nixpkgs.nixlore.dev>
-References: <231899@nixpkgs.nixlore.dev>
+Subject: Re: gitlab backup restore doesn't work because of store path
+Date: Sun, 14 May 2023 21:05:49 +0000
+Message-ID: <231818.c1547001613@nixpkgs.nixlore.dev>
+In-Reply-To: <231818@nixpkgs.nixlore.dev>
+References: <231818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231899#issuecomment-1547001055
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231818#issuecomment-1547001613
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build rubyPackages_3_0.nokogiri
+Thanks, I'll take a look at it tomorrow.
