@@ -1,31 +1,26 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pokete: fix version test
-Date: Sun, 14 May 2023 14:50:31 +0000
-Message-ID: <231854.rc1193161016@nixpkgs.nixlore.dev>
-In-Reply-To: <231854.rc1193160627@nixpkgs.nixlore.dev>
-References: <231854@nixpkgs.nixlore.dev> <231854.rc1193160627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kvdo: 8.2.0.2 -> 8.2.1.6; unbreak
+Date: Sun, 14 May 2023 14:50:51 +0000
+Message-ID: <231813.rc1193161051@nixpkgs.nixlore.dev>
+In-Reply-To: <231813.patch.86e11e5924c2@nixpkgs.nixlore.dev>
+References: <231813@nixpkgs.nixlore.dev> <231813.patch.86e11e5924c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231854#discussion_r1193161016
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231813#discussion_r1193161051
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/pokete/default.nix b/pkgs/games/pokete/default.nix
-> @@ -41,7 +42,8 @@ python3.pkgs.buildPythonApplication rec {
->    passthru.tests = {
->      pokete-version = testers.testVersion {
->        package = pokete;
-> -      command = "pokete --help";
-> +      command = "${faketty}/bin/faketty pokete --help";
-> +      version = "v${version}";
+> diff --git a/pkgs/os-specific/linux/kvdo/default.nix b/pkgs/os-specific/linux/kvdo/default.nix
+> @@ -1,16 +1,19 @@
+> -{ stdenv, lib, fetchFromGitHub, vdo, kernel }:
+> +{ stdenv, lib, fetchFromGitHub, vdo, kernel, pahole }:
+>  
+>  stdenv.mkDerivation rec {
+> -  inherit (vdo) version;
+> +  inherit (vdo);
+>    pname = "kvdo";
+> +  version = "8.2.1.6"; # bump this version with vdo
 
-the default version picks up the wrong line
-```
-Usage: /nix/store/f2mlz7c7ls0v11mb5jdg54fwbaahvgk6-pokete-0.9.1/share/pokete/pokete.py (<options>)
-```
-with this change it picks up the line with the version output
-```
-Pokete Grey Edition v0.9.1
-```
+Why the version are decorrelated now?
