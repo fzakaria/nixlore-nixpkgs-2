@@ -1,15 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bcachefs-tools: unstable-2023-01-31 -> unstable-2023-05-13
-Date: Sun, 14 May 2023 11:56:08 +0000
-Message-ID: <231609.c1546882377@nixpkgs.nixlore.dev>
-In-Reply-To: <231609@nixpkgs.nixlore.dev>
-References: <231609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-mit: init at 5.12.146
+Date: Sun, 14 May 2023 12:05:20 +0000
+Message-ID: <231726.rc1193134654@nixpkgs.nixlore.dev>
+In-Reply-To: <231726.patch.791dc667f29b@nixpkgs.nixlore.dev>
+References: <231726@nixpkgs.nixlore.dev> <231726.patch.791dc667f29b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231609#issuecomment-1546882377
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231726#discussion_r1193134654
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also added a kernel but I have now issues unlocking the filesystem. It works in a VM but not inside the nixos test in the non-interactive version.
+> diff --git a/pkgs/applications/version-management/git-mit/default.nix b/pkgs/applications/version-management/git-mit/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +, rustPlatform
+> +, openssl
+> +, libgit2
+> +, libssh2
+> +, zlib
+> +, pkg-config
+> +}:
+> +let
+
+```suggestion
+
+let
+```
