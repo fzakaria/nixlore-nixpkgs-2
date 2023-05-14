@@ -1,26 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: text-generation-webui
-Date: Sun, 14 May 2023 08:48:39 +0000
-Message-ID: <231810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snac2: 2.30 -> 2.31
+Date: Sun, 14 May 2023 08:58:05 +0000
+Message-ID: <231803.merged.1684054685@nixpkgs.nixlore.dev>
+In-Reply-To: <231803@nixpkgs.nixlore.dev>
+References: <231803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231810
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231803
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-https://github.com/oobabooga/text-generation-webui
-
-A gradio web UI for running Large Language Models like LLaMA, llama.cpp, GPT-J, Pythia, OPT, and GALACTICA.
-**Metadata**
-
-* homepage URL:https://github.com/oobabooga/text-generation-webui
-* source URL:https://github.com/oobabooga/text-generation-webui
-* license: agpl3
-* platforms: all?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/231810
+Merged into master as ac833106469f560c6bb20743bebc45ac47d22c55.
