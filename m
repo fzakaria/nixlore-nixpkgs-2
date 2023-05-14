@@ -1,27 +1,19 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prettierd: init at 0.23.3
-Date: Sun, 14 May 2023 13:29:46 +0000
-Message-ID: <231712.rc1193147990@nixpkgs.nixlore.dev>
-In-Reply-To: <231712.patch.bff93b355595@nixpkgs.nixlore.dev>
-References: <231712@nixpkgs.nixlore.dev> <231712.patch.bff93b355595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cmarkit: init at 0.1.0
+Date: Sun, 14 May 2023 13:30:21 +0000
+Message-ID: <231756.r1425551649@nixpkgs.nixlore.dev>
+In-Reply-To: <231756@nixpkgs.nixlore.dev>
+References: <231756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231712#discussion_r1193147990
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231756#pullrequestreview-1425551649
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/prettierd/default.nix b/pkgs/development/tools/prettierd/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  distPhase = "true";
-> +
-> +  meta = with lib; {
-> +    mainProgram = "prettier";
-> +    description = "prettier, as a daemon, for improved formatting speed.";
-> +    homepage = "https://github.com/fsouza/prettierd";
-> +    license = licenses.isc;
-> +    maintainers = with maintainers; [notashelf n3oney];
+Approved.
 
-Looks like notashelf does not exists
+I don't have my computer so can't test, but the code looks good
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
