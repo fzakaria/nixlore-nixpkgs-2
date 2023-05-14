@@ -1,15 +1,30 @@
-From: "n3oney" <n3oney@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prettierd: init at 0.23.3
-Date: Sun, 14 May 2023 19:59:24 +0000
-Message-ID: <231712.c1546988926@nixpkgs.nixlore.dev>
-In-Reply-To: <231712@nixpkgs.nixlore.dev>
-References: <231712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.routeros-api: init at 0.17.0
+Date: Sun, 14 May 2023 20:04:09 +0000
+Message-ID: <231701.rc1193201816@nixpkgs.nixlore.dev>
+In-Reply-To: <231701.patch.b8ea3f17c803@nixpkgs.nixlore.dev>
+References: <231701@nixpkgs.nixlore.dev> <231701.patch.b8ea3f17c803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231712#issuecomment-1546988926
-X-GitHub-Login: n3oney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231701#discussion_r1193201816
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...is it still broken?
+> diff --git a/pkgs/development/python-modules/routeros-api/default.nix b/pkgs/development/python-modules/routeros-api/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +, tox
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "routeros-api";
+> +  version = "0.17.0";
+> +
+> +
+
+I would remove this line from here.
+```suggestion
+
+```
