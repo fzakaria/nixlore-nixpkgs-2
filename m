@@ -1,33 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: 3.5.1 -> 3.5.2
-Date: Sun, 14 May 2023 10:00:56 +0000
-Message-ID: <231807.c1546860423@nixpkgs.nixlore.dev>
-In-Reply-To: <231807@nixpkgs.nixlore.dev>
-References: <231807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine: 8.0 -> 8.0.1
+Date: Sun, 14 May 2023 10:06:36 +0000
+Message-ID: <231785.c1546861635@nixpkgs.nixlore.dev>
+In-Reply-To: <231785@nixpkgs.nixlore.dev>
+References: <231785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231807#issuecomment-1546860423
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231785#issuecomment-1546861635
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  15 packages built:
-
-- gdtoolkit
-- gdtoolkit.dist
-- godot
-- godot-export-templates
-- godot-headless
-- godot-headless.dev
-- godot-headless.man
-- godot-server
-- godot-server.dev
-- godot-server.man
-- godot.dev
-- godot.man
-- lorien
-- oh-my-git
-- pixelorama
+This automatic update is incorrect, stable gecko should not be updated. Cf. first commit of https://github.com/NixOS/nixpkgs/pull/227785 .
