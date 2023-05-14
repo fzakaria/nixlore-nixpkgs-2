@@ -1,44 +1,50 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] minimal-bootstrap: Parallelize + separate compilers & libs
-Date: Sun, 14 May 2023 18:09:29 +0000
-Message-ID: <231894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] minimal-bootstrap: Expose some details
+Date: Sun, 14 May 2023 18:09:30 +0000
+Message-ID: <231894.patch.ce85120cbcbc@nixpkgs.nixlore.dev>
+In-Reply-To: <231894@nixpkgs.nixlore.dev>
+References: <231894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231894/commits/ce85120cbcbccb02d9d864a34802efd72d91fe72
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`mes` now builds fast. The only slow step is `mes` building the first `tcc`.
-
-Also, I separated compilers and libs. This is something I generally like to do; it matches Nixpkgs practice; and it will help with cross compilation once we get there.
-
-Similarly, pulled out the `--version` smoke tests, see the new `minimal-bootstrap.test` attribute.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Nice for poking around in the repl.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231894
-base-commit: 61f087d285d7f6283bc8f84f9950e5a8087afbe2
+ pkgs/os-specific/linux/minimal-bootstrap/default.nix          | 4 +++-
+ .../linux/minimal-bootstrap/stage0-posix/default.nix          | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index 9c897aa1558a..6b3236ce4587 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -20,7 +20,9 @@ lib.makeScope
+     mes = callPackage ./mes { };
+     mes-libc = callPackage ./mes/libc.nix { };
+ 
+-    inherit (callPackage ./stage0-posix { }) kaem m2libc mescc-tools mescc-tools-extra;
++    stage0-posix = callPackage ./stage0-posix { };
++
++    inherit (self.stage0-posix) kaem m2libc mescc-tools mescc-tools-extra;
+ 
+     tinycc-bootstrappable = callPackage ./tinycc/bootstrappable.nix { };
+     tinycc-mes = callPackage ./tinycc/mes.nix { };
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix
+index 650644f6ef02..2b41261add3a 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix
+@@ -12,7 +12,9 @@ lib.makeScope newScope (self: with self; {
+   kaem = callPackage ./kaem { };
+   kaem-minimal = callPackage ./kaem/minimal.nix { };
+ 
+-  inherit (callPackage ./stage0-posix-x86.nix { }) blood-elf-0 hex2 kaem-unwrapped M1 M2;
++  stage0-posix-x86 = callPackage ./stage0-posix-x86.nix { };
++
++  inherit (self.stage0-posix-x86) blood-elf-0 hex2 kaem-unwrapped M1 M2;
+ 
+   mescc-tools = callPackage ./mescc-tools { };
+ 
