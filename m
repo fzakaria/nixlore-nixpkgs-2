@@ -1,19 +1,17 @@
 From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] craftos-pc: 2.7.3 -> 2.7.4
-Date: Sun, 14 May 2023 10:35:37 +0000
-Message-ID: <231795.c1546866684@nixpkgs.nixlore.dev>
+Date: Sun, 14 May 2023 10:35:48 +0000
+Message-ID: <231795.r1425525648@nixpkgs.nixlore.dev>
 In-Reply-To: <231795@nixpkgs.nixlore.dev>
 References: <231795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231795#issuecomment-1546866684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231795#pullrequestreview-1425525648
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231795` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- craftos-pc
+Reviewed-by: NobbZ <NobbZ@users.noreply.github.com>
