@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zwave-js: module init, zwave-js-server: init at 1.33.0
-Date: Sun, 14 May 2023 12:15:45 +0000
-Message-ID: <230380.rc1193136245@nixpkgs.nixlore.dev>
-In-Reply-To: <230380.patch.b2fccae80913@nixpkgs.nixlore.dev>
-References: <230380@nixpkgs.nixlore.dev> <230380.patch.b2fccae80913@nixpkgs.nixlore.dev>
+Date: Sun, 14 May 2023 12:24:31 +0000
+Message-ID: <230380.rc1193137569@nixpkgs.nixlore.dev>
+In-Reply-To: <230380.rc1193136245@nixpkgs.nixlore.dev>
+References: <230380@nixpkgs.nixlore.dev> <230380.rc1193136245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230380#discussion_r1193136245
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230380#discussion_r1193137569
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      '';
 > +    };
 
-Wondering if such an option is even useful outside of our test. If not we could also live with an `extraArgs` option, correct?
+Definitely debatable, I went with this approach since it seemed a bit weird to require a serialPort in the case the mock driver is being used, and pass it on the command line even though we don't want it to be used.
