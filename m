@@ -1,32 +1,42 @@
-From: "Robert Hensing" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] doc/using/configuration: Update
-Date: Sun, 14 May 2023 22:11:27 +0000
-Message-ID: <231940.patch.4f51d81b0aa4@nixpkgs.nixlore.dev>
-In-Reply-To: <231940@nixpkgs.nixlore.dev>
-References: <231940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.sensor-state-data: 2.14.0 -> 2.15.1
+Date: Sun, 14 May 2023 22:16:06 +0000
+Message-ID: <231941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231940/commits/4f51d81b0aa49bb87e55c3cc12e3e7bd7670ebb0
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231941
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: David Arnold <dgx.arnold@gmail.com>
----
- doc/using/configuration.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/Bluetooth-Devices/sensor-state-data/compare/refs/tags/v2.14.0...v2.15.1
 
-diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
-index 69f5f8f191cc..38ef21a40b1e 100644
---- a/doc/using/configuration.chapter.md
-+++ b/doc/using/configuration.chapter.md
-@@ -193,7 +193,7 @@ source: ../config-options.json
- 
- ## Calling Nixpkgs from the Module System {#sec-invoke-nixpkgs-by-module}
- 
--For [module system](#module-system) application authors, Nixpkgs provides a reusable module for the purpose of invoking Nixpkgs. Most users should not have to be aware of this. The documentation for its options is meant to be re-exposed in the application's documentation and is therefore not repeated here.
-+For [module system](#module-system) application authors, Nixpkgs provides a reusable module for the purpose of configuring Nixpkgs. Other users should not have to be aware of this. Therefore, the documentation of its options is not rendered here. Module system authors should re-expose it in their own documentation.
- 
- Applications can import the implementation file [`"${nixpkgs}/pkgs/top-level/module/module.nix"`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/module/module.nix).
- 
+Changelog: https://github.com/Bluetooth-Devices/sensor-state-data/releases/tag/v2.15.1
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231941
+base-commit: e68bb9dc1eb47aa0b09e06f20b60bda8864d2d09
