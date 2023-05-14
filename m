@@ -1,44 +1,40 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Clash Verge ships unfree Clash Premium core
-Date: Sun, 14 May 2023 03:21:15 +0000
-Message-ID: <231778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minimal-bootstrap.kaem-minimal: remove kaem-minimal as unused
+Date: Sun, 14 May 2023 03:24:20 +0000
+Message-ID: <231779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231778
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231779
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Clash Verge itself is licensed under GPLv3, but it ships the proprietary (premium) version of the official clash core.
+###### Description of changes
 
-### Steps To Reproduce
-```console
-$ nix shell 'nixpkgs#clash-verge' -c clash -v
-Clash 2023.03.18 linux amd64 with go1.20.2 Sat Mar 18 12:37:05 UTC 2023
-```
-### Expected behavior
-Clash Verge should not bundle the unfree Clash Premium core.
+Remove `minimal-bootstrap.kaem-minimal` package as it is no longer needed in the bootstrap chain. Thanks @Ericson2314 for catching!
 
-### Screenshots
-![图片](https://github.com/NixOS/nixpkgs/assets/12882091/1363e88f-009e-4c00-abe5-0aab28ee5216)
+###### Things done
 
-### Additional context
-It is documented how to replace the premium core with the free/opensource one (in Chinese): https://github.com/zzzgydi/clash-verge/wiki/%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97#clash-core%E7%9A%84%E4%BD%BF%E7%94%A8
-
-Maybe we can replace the bundled clash cores with `clash` and `clash-meta` in nixpkgs.
-
-### Notify maintainers
-@zendo
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.27, NixOS, 23.05 (Stoat), 23.05.20230506.897876e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/231778
+GitHub: https://github.com/NixOS/nixpkgs/pull/231779
+base-commit: a1d7be84e0dc98a7d7b81fdbd7d8c4790d00846f
