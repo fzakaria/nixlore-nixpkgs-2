@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lldap: build lldap_set_password and migration-tool
-Date: Sun, 14 May 2023 12:53:00 +0000
-Message-ID: <231740.rc1193141858@nixpkgs.nixlore.dev>
+Date: Sun, 14 May 2023 12:56:42 +0000
+Message-ID: <231740.rc1193142458@nixpkgs.nixlore.dev>
 In-Reply-To: <231740.rc1193139329@nixpkgs.nixlore.dev>
 References: <231740@nixpkgs.nixlore.dev> <231740.rc1193139329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231740#discussion_r1193141858
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231740#discussion_r1193142458
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    mv $out/bin/migration-tool $out/bin/lldap_migration_tool
 > +  '';
 
-Basically reverting this commit before the next lldap update? Or will the cargoBuildFlags stay?
+I think the cargo build flags will need to stay, otherwise only `lldap` is built
