@@ -1,15 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] murex: 3.1.3100 -> 4.1.1100
-Date: Sun, 14 May 2023 11:41:46 +0000
-Message-ID: <230813.closed.1684064506@nixpkgs.nixlore.dev>
-In-Reply-To: <230813@nixpkgs.nixlore.dev>
-References: <230813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infra-arcana: 21.0.1 -> 22.0.0
+Date: Sun, 14 May 2023 11:45:36 +0000
+Message-ID: <231053.merged.1684064736@nixpkgs.nixlore.dev>
+In-Reply-To: <231053@nixpkgs.nixlore.dev>
+References: <231053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230813
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231053
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d9a32fcdb98dc84151854e0efd4eea03c88f4bba.
