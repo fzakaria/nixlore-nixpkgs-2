@@ -1,61 +1,107 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lib.systems: fix CI failures at https://gist.github.com/GrahamcOfBorg/5495945c851a7bc9770eda5a3ed63c25
-Date: Sun, 14 May 2023 23:13:05 +0000
-Message-ID: <231951.patch.6bc656bda3fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gnu-config: drop support-uefi-triples.patch patch
+Date: Sun, 14 May 2023 23:13:06 +0000
+Message-ID: <231951.patch.a17e894deec1@nixpkgs.nixlore.dev>
 In-Reply-To: <231951@nixpkgs.nixlore.dev>
 References: <231951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951/commits/6bc656bda3fa07b98247f019dede8db04baa2eb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951/commits/a17e894deec18892c1c930f293733517dfdb51cf
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit fixes the CI failures with PR 231951:
-
-- https://gist.github.com/GrahamcOfBorg/5495945c851a7bc9770eda5a3ed63c25
 ---
- lib/systems/doubles.nix | 1 +
- lib/tests/systems.nix   | 6 +++---
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ .../libraries/gnu-config/default.nix          |  4 --
+ .../gnu-config/support-uefi-triples.patch     | 66 -------------------
+ 2 files changed, 70 deletions(-)
+ delete mode 100644 pkgs/development/libraries/gnu-config/support-uefi-triples.patch
 
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index 78dd4fc08667..ff45aa6a39e1 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -115,6 +115,7 @@ in {
-   redox         = filterDoubles predicates.isRedox;
-   windows       = filterDoubles predicates.isWindows;
-   genode        = filterDoubles predicates.isGenode;
-+  uefi          = filterDoubles predicates.isEfiEnvironment;
+diff --git a/pkgs/development/libraries/gnu-config/default.nix b/pkgs/development/libraries/gnu-config/default.nix
+index 06d07d3f0b58..0315f39c6059 100644
+--- a/pkgs/development/libraries/gnu-config/default.nix
++++ b/pkgs/development/libraries/gnu-config/default.nix
+@@ -23,10 +23,6 @@ in stdenv.mkDerivation {
+   pname = "gnu-config";
+   version = "2023-09-19";
  
-   embedded      = filterDoubles predicates.isNone;
- 
-diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
-index e142ff307fbd..e1df8c7f0737 100644
---- a/lib/tests/systems.nix
-+++ b/lib/tests/systems.nix
-@@ -36,11 +36,11 @@ lib.runTests (
- # sanity check before committing :).
- 
- (with lib.systems.doubles; {
--  testall = mseteq all (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ wasi ++ windows ++ embedded ++ mmix ++ js ++ genode ++ redox);
-+  testall = mseteq all (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ wasi ++ windows ++ embedded ++ mmix ++ js ++ genode ++ redox ++ uefi);
- 
-   testarm = mseteq arm [ "armv5tel-linux" "armv6l-linux" "armv6l-netbsd" "armv6l-none" "armv7a-linux" "armv7a-netbsd" "armv7l-linux" "armv7l-netbsd" "arm-none" "armv7a-darwin" ];
-   testarmv7 = mseteq armv7 [ "armv7a-darwin" "armv7a-linux" "armv7l-linux" "armv7a-netbsd" "armv7l-netbsd" ];
--  testi686 = mseteq i686 [ "i686-linux" "i686-freebsd13" "i686-genode" "i686-netbsd" "i686-openbsd" "i686-cygwin" "i686-windows" "i686-none" "i686-darwin" ];
-+  testi686 = mseteq i686 [ "i686-linux" "i686-freebsd13" "i686-genode" "i686-netbsd" "i686-openbsd" "i686-cygwin" "i686-windows" "i686-none" "i686-darwin" "i686-uefi" ];
-   testmips = mseteq mips [ "mips-none" "mips64-none" "mips-linux" "mips64-linux" "mips64el-linux" "mipsel-linux" "mipsel-netbsd" ];
-   testmmix = mseteq mmix [ "mmix-mmixware" ];
-   testpower = mseteq power [ "powerpc-netbsd" "powerpc-none" "powerpc64-linux" "powerpc64le-linux" "powerpcle-none" ];
-@@ -48,7 +48,7 @@ lib.runTests (
-   testriscv32 = mseteq riscv32 [ "riscv32-linux" "riscv32-netbsd" "riscv32-none" ];
-   testriscv64 = mseteq riscv64 [ "riscv64-linux" "riscv64-netbsd" "riscv64-none" ];
-   tests390x = mseteq s390x [ "s390x-linux" "s390x-none" ];
--  testx86_64 = mseteq x86_64 [ "x86_64-linux" "x86_64-darwin" "x86_64-freebsd13" "x86_64-genode" "x86_64-redox" "x86_64-openbsd" "x86_64-netbsd" "x86_64-cygwin" "x86_64-solaris" "x86_64-windows" "x86_64-none" ];
-+  testx86_64 = mseteq x86_64 [ "x86_64-linux" "x86_64-darwin" "x86_64-freebsd13" "x86_64-genode" "x86_64-redox" "x86_64-openbsd" "x86_64-netbsd" "x86_64-cygwin" "x86_64-solaris" "x86_64-windows" "x86_64-none" "x86_64-uefi" ];
- 
-   testcygwin = mseteq cygwin [ "i686-cygwin" "x86_64-cygwin" ];
-   testdarwin = mseteq darwin [ "x86_64-darwin" "i686-darwin" "aarch64-darwin" "armv7a-darwin" ];
+-  patches = [
+-    ./support-uefi-triples.patch
+-  ];
+-
+   unpackPhase = ''
+     runHook preUnpack
+     cp ${configGuess} ./config.guess
+diff --git a/pkgs/development/libraries/gnu-config/support-uefi-triples.patch b/pkgs/development/libraries/gnu-config/support-uefi-triples.patch
+deleted file mode 100644
+index 87933f3c33df..000000000000
+--- a/pkgs/development/libraries/gnu-config/support-uefi-triples.patch
++++ /dev/null
+@@ -1,66 +0,0 @@
+-This commit causes gnu-config to recognize the *-*-uefi triples.
+-
+-These triples describe binaries which use the PE object file format
+-and UEFI calling "convention" (which is actually a family of
+-completely unrelated calling conventions, one per CPU architecture):
+-
+-- https://uefi.org/specs/UEFI/2.9_A/02_Overview.html#detailed-calling-convention
+-- 
+-https://uefi.org/specs/UEFI/2.9_A/02_Overview.html#detailed-calling-convention-1
+-- 
+-https://uefi.org/specs/UEFI/2.9_A/02_Overview.html#detailed-calling-convention-2
+-- https://wiki.osdev.org/UEFI#Calling_Conventions
+-
+-This is in contrast to the *-w64-mingw32 triple of GNU-EFI, which
+-uses the ELF format and cdecl calling convention:
+-
+-- https://wiki.osdev.org/UEFI#Calling_Conventions
+-
+-Because *-*-uefi uses a different object file format (everywhere)
+-and calling convention (everywhere except x86_32) from
+-*-w64-mingw32, the resulting binaries cannot be linked against each
+-other.  This is the primary justification for introducing a new
+-triple.
+-
+-Since gnu-config does not yet have triples for these builds, we
+-might as well use the same ones already selected by LLVM.  It
+-considers uefi to be an operating system:
+-
+-- https://reviews.llvm.org/D131594
+-
+-* config.sub (*-*-uefi): Recognize.
+-
+-Signed-off-by: Adam Joseph <adam@westernsemico.com>
+-X-Disclaimer: This commit shall not be construed as the author's approval of 
+-the UEFI boondoggle in any way, shape or form.
+----
+- config.sub                | 9 +++++++++
+- 1 files changed, 9 insertions(+)
+-
+-diff --git i/config.sub w/config.sub
+-index defe52c..b2078d9 100755
+---- i/config.sub
+-+++ w/config.sub
+-@@ -1772,6 +1772,13 @@ case $os in
+- 	sco3.2v2 | sco3.2v[4-9]* | sco5v6*)
+- 		# Don't forget version if it is 3.2v4 or newer.
+- 		;;
+-+       # This refers to builds using the UEFI calling convention
+-+       # (which depends on the architecture) and PE file format.
+-+       # Note that this is both a different calling convention and
+-+       # different file format than that of GNU-EFI
+-+       # (x86_64-w64-mingw32).
+-+       uefi)
+-+               ;;
+- 	none)
+- 		;;
+- 	kernel* | msvc* )
+-@@ -1859,6 +1866,8 @@ case $kernel-$os-$obj in
+- 		# None (no kernel, i.e. freestanding / bare metal),
+- 		# can be paired with an machine code file format
+- 		;;
+-+       -uefi)
+-+               ;;
+- 	-*-)
+- 		# Blank kernel with real OS is always fine.
+- 		;;
