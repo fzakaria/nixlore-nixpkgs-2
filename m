@@ -1,17 +1,28 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] craftos-pc: 2.7.3 -> 2.7.4
-Date: Sun, 14 May 2023 10:35:48 +0000
-Message-ID: <231795.r1425525648@nixpkgs.nixlore.dev>
-In-Reply-To: <231795@nixpkgs.nixlore.dev>
-References: <231795@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_pokete_0.9.0_=E2=86=92_0.9.1?=
+Date: Sun, 14 May 2023 10:40:47 +0000
+Message-ID: <231823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231795#pullrequestreview-1425525648
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231823
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: pokete
+- Latest released version: 0.9.1
+- Current version on the unstable channel: 0.9.0
+- Current version on the stable/release channel: 0.9.0
 
-Reviewed-by: NobbZ <NobbZ@users.noreply.github.com>
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@fgaz
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/231823
