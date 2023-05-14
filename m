@@ -1,58 +1,42 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pyrosimple: 2.7.0 -> 2.8.0
-Date: Sun, 14 May 2023 22:23:56 +0000
-Message-ID: <231944.patch.5a1b0839ab55@nixpkgs.nixlore.dev>
-In-Reply-To: <231944@nixpkgs.nixlore.dev>
-References: <231944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.rns: 0.5.1 -> 0.5.2
+Date: Sun, 14 May 2023 22:24:40 +0000
+Message-ID: <231945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231944/commits/5a1b0839ab550d7566c7a976e51249c41eea8a09
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231945
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/p2p/pyrosimple/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Diff: https://github.com/markqvist/Reticulum/compare/refs/tags/0.5.1...0.5.2
 
-diff --git a/pkgs/applications/networking/p2p/pyrosimple/default.nix b/pkgs/applications/networking/p2p/pyrosimple/default.nix
-index 15a9ce266e00..3fc4fcb3bd00 100644
---- a/pkgs/applications/networking/p2p/pyrosimple/default.nix
-+++ b/pkgs/applications/networking/p2p/pyrosimple/default.nix
-@@ -6,6 +6,7 @@
- , testers
- , fetchPypi
- , buildPythonPackage
-+, poetry-core
- , bencode-py
- , apscheduler
- , jinja2
-@@ -25,13 +26,14 @@
- 
- let
-   pname = "pyrosimple";
--  version = "2.7.0";
-+  version = "2.8.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-SMqzvTbWFHwnbMQ+6K0m1v+PybceQK5EHEuN8FB6SaU=";
-+    hash = "sha256-K0QjEcGzROlSWuUHWqUbcOdKccrHex2SlwPAmsmIbaQ=";
-   };
- 
-+  nativeBuildInputs = [ poetry-core ];
-   propagatedBuildInputs = [
-     bencode-py
-     apscheduler
-@@ -49,7 +51,9 @@ let
-   ] ++ lib.optional withInotify inotify;
- 
- in buildPythonPackage {
--  inherit pname version src propagatedBuildInputs;
-+  inherit pname version src nativeBuildInputs propagatedBuildInputs;
-+
-+  format = "pyproject";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+Changelog: https://github.com/markqvist/Reticulum/releases/tag/0.5.2
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231945
+base-commit: b27fac642c641b41952ecd02cbaa85bc25608190
