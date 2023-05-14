@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faust: 2.54.9 -> 2.59.6
-Date: Sun, 14 May 2023 14:02:01 +0000
-Message-ID: <231700.c1546907611@nixpkgs.nixlore.dev>
-In-Reply-To: <231700@nixpkgs.nixlore.dev>
-References: <231700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldap: build lldap_set_password and migration-tool
+Date: Sun, 14 May 2023 14:02:56 +0000
+Message-ID: <231740.merged.1684072976@nixpkgs.nixlore.dev>
+In-Reply-To: <231740@nixpkgs.nixlore.dev>
+References: <231740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231700#issuecomment-1546907611
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231740
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` revealed no new failures on macos 10.15 & nixos x86_64 before the last push, haven't tried again..
+Merged into master as 891d21166f7b0ee066898611755c3a86d5275e5d.
