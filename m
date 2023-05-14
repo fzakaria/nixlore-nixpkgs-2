@@ -1,40 +1,62 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minimal-bootstrap.kaem-minimal: remove kaem-minimal as unused
-Date: Sun, 14 May 2023 03:24:20 +0000
-Message-ID: <231779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minimal-bootstrap.kaem-minimal: remove kaem-minimal as unused
+Date: Sun, 14 May 2023 03:24:21 +0000
+Message-ID: <231779.patch.2f059e993d20@nixpkgs.nixlore.dev>
+In-Reply-To: <231779@nixpkgs.nixlore.dev>
+References: <231779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231779/commits/2f059e993d20390d2f202cb6b45a722b4905ee73
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Remove `minimal-bootstrap.kaem-minimal` package as it is no longer needed in the bootstrap chain. Thanks @Ericson2314 for catching!
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231779
-base-commit: a1d7be84e0dc98a7d7b81fdbd7d8c4790d00846f
+ .../stage0-posix/default.nix                  |  1 -
+ .../stage0-posix/kaem/minimal.nix             | 24 -------------------
+ 2 files changed, 25 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem/minimal.nix
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix
+index 650644f6ef02..81ad0d4b5982 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix
+@@ -10,7 +10,6 @@ lib.makeScope newScope (self: with self; {
+   hex0 = callPackage ./hex0.nix { };
+ 
+   kaem = callPackage ./kaem { };
+-  kaem-minimal = callPackage ./kaem/minimal.nix { };
+ 
+   inherit (callPackage ./stage0-posix-x86.nix { }) blood-elf-0 hex2 kaem-unwrapped M1 M2;
+ 
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem/minimal.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem/minimal.nix
+deleted file mode 100644
+index 2fa1cefd7227..000000000000
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem/minimal.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ lib
+-, derivationWithMeta
+-, src
+-, hex0
+-, version
+-}:
+-derivationWithMeta {
+-  inherit version;
+-  pname = "kaem-minimal";
+-  builder = hex0;
+-  args = [
+-    "${src}/bootstrap-seeds/POSIX/x86/kaem-minimal.hex0"
+-    (placeholder "out")
+-  ];
+-
+-  meta = with lib; {
+-    description = "First stage minimal scriptable build tool for bootstrapping";
+-    homepage = "https://github.com/oriansj/stage0-posix";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ emilytrau ];
+-    platforms = [ "i686-linux" ];
+-  };
+-}
+-
