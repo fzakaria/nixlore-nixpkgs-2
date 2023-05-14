@@ -1,72 +1,116 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.ecos: 2.0.10 -> 2.0.11
-Date: Sun, 14 May 2023 12:55:38 +0000
-Message-ID: <231842.patch.33465c23ea64@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.cvxpy: 1.3.0 -> 1.3.1
+Date: Sun, 14 May 2023 12:55:39 +0000
+Message-ID: <231842.patch.8b16fe92d62a@nixpkgs.nixlore.dev>
 In-Reply-To: <231842@nixpkgs.nixlore.dev>
 References: <231842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231842/commits/33465c23ea6464cf353083c45beb8f4eadbba75e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231842/commits/8b16fe92d62a4913618c8673bd1cab4332fa2670
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/embotech/ecos-python.git/compare/refs/tags/v2.0.10...v2.0.11
+Changelog: https://github.com/cvxgrp/cvxpy/releases/tag/v1.3.1
 ---
- .../python-modules/ecos/default.nix            | 18 ++++--------------
- 1 file changed, 4 insertions(+), 14 deletions(-)
+ .../python-modules/cvxpy/default.nix          | 42 +++++++++----------
+ 1 file changed, 21 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ecos/default.nix b/pkgs/development/python-modules/ecos/default.nix
-index 24df1f56b8d7..0327845506b8 100644
---- a/pkgs/development/python-modules/ecos/default.nix
-+++ b/pkgs/development/python-modules/ecos/default.nix
-@@ -1,7 +1,6 @@
+diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
+index 3ca704d1066c..393418555305 100644
+--- a/pkgs/development/python-modules/cvxpy/default.nix
++++ b/pkgs/development/python-modules/cvxpy/default.nix
+@@ -1,37 +1,31 @@
  { lib
+ , stdenv
+-, pythonOlder
  , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- , nose
+-, fetchPypi
+ , cvxopt
+ , ecos
++, fetchPypi
  , numpy
- , pythonOlder
-@@ -10,7 +9,7 @@
+ , osqp
++, pytestCheckHook
++, pythonOlder
+ , scipy
+ , scs
+ , setuptools
+ , useOpenmp ? (!stdenv.isDarwin)
+-  # Check inputs
+-, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "ecos";
--  version = "2.0.10";
-+  version = "2.0.11";
-   format = "setuptools";
+   pname = "cvxpy";
+-  version = "1.3.0";
++  version = "1.3.1";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.6";
-@@ -18,20 +17,11 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "embotech";
-     repo = "ecos-python";
--    rev = "v${version}";
--    hash = "sha256-TPxrTyVZ1KXgPoDbZZqXT5+NEIEndg9qepujqFQwK+Q=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-jflmXR7fuGRSyI6NoQrHFvkKqF/D4iq47StNSCdLbqQ=";
-     fetchSubmodules = true;
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Zszme9xjW5spBmUQR0OSwM/A2V24rdpAENyM3Y4EYlA=";
++    hash = "sha256-8Hv+k2d6dVqFVMT9piLvAeIkes6Zs6eBB6qQcODQo8s=";
    };
  
--  patches = [
--    # Fix for test_interface_bb.py tests
--    (fetchpatch {
--      name = "test_interface_bb_use_nparray.patch";
--      url = "https://github.com/embotech/ecos-python/commit/4440dcb7ddbd92217bc83d8916b72b61537dffbf.patch";
--      hash = "sha256-pcTPviK916jzCLllRhopbC9wDHv+aS6GmV/92sUwzHc=";
--    })
--  ];
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "setuptools <= 64.0.2" "setuptools"
+-  '';
 -
    propagatedBuildInputs = [
-     numpy
-     scipy
-@@ -51,7 +41,7 @@ buildPythonPackage rec {
+     cvxopt
+     ecos
+@@ -42,33 +36,39 @@ buildPythonPackage rec {
+     setuptools
    ];
  
+-  # Required flags from https://github.com/cvxgrp/cvxpy/releases/tag/v1.1.11
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # Required flags from https://github.com/cvxpy/cvxpy/releases/tag/v1.1.11
+   preBuild = lib.optionalString useOpenmp ''
+     export CFLAGS="-fopenmp"
+     export LDFLAGS="-lgomp"
+   '';
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  pytestFlagsArray = [ "./cvxpy" ];
++  pytestFlagsArray = [
++    "cvxpy"
++  ];
+ 
+-   # Disable the slowest benchmarking tests, cuts test time in half
+   disabledTests = [
++   # Disable the slowest benchmarking tests, cuts test time in half
+     "test_tv_inpainting"
+     "test_diffcp_sdp_example"
+     "test_huber"
+     "test_partial_problem"
+   ] ++ lib.optionals stdenv.isAarch64 [
+-    "test_ecos_bb_mi_lp_2" # https://github.com/cvxgrp/cvxpy/issues/1241#issuecomment-780912155
++    "test_ecos_bb_mi_lp_2" # https://github.com/cvxpy/cvxpy/issues/1241#issuecomment-780912155
+   ];
+ 
+-  pythonImportsCheck = [ "cvxpy" ];
++  pythonImportsCheck = [
++    "cvxpy"
++  ];
+ 
    meta = with lib; {
--    description = "Python package for ECOS: Embedded Cone Solver";
-+    description = "Python interface for ECOS";
-     homepage = "https://github.com/embotech/ecos-python";
-     license = licenses.gpl3Only;
+     description = "A domain-specific language for modeling convex optimization problems in Python";
+     homepage = "https://www.cvxpy.org/";
+-    downloadPage = "https://github.com/cvxgrp/cvxpy/releases";
+-    changelog = "https://github.com/cvxgrp/cvxpy/releases/tag/v${version}";
++    downloadPage = "https://github.com/cvxpy/cvxpy//releases";
++    changelog = "https://github.com/cvxpy/cvxpy/releases/tag/v${version}";
+     license = licenses.asl20;
      maintainers = with maintainers; [ drewrisinger ];
+   };
