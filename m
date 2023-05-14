@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: native riscv64-linux: error: cannot bootstrap GHC on this platform ('riscv64-linux' with libc 'defaultLibc')
-Date: Sun, 14 May 2023 08:36:33 +0000
-Message-ID: <231537.c1546841982@nixpkgs.nixlore.dev>
-In-Reply-To: <231537@nixpkgs.nixlore.dev>
-References: <231537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mruby: fix build on darwin
+Date: Sun, 14 May 2023 13:04:59 +0000
+Message-ID: <231543.merged.1684069499@nixpkgs.nixlore.dev>
+In-Reply-To: <231543@nixpkgs.nixlore.dev>
+References: <231543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231537#issuecomment-1546841982
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231543
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to ping the actual GHC maintainers on such issues!
-
-I agree that cross compiling GHC and using it as part of a stdenv bootstrap-esque solution is probably the best bet for the future, especially since GHC upstream has rather opted to get rid of troublesome platforms than continue to maintain CI support in the past (see also #193058). Cross compiling GHC is not yet supported and would be an investment in the past sadly, since it has apparently regressed in 9.6 (with no news since). More details on this here: https://github.com/NixOS/nixpkgs/issues/193058#issuecomment-1266938098
+Merged into master as 1bec3725299c1229ed03e2cc6550b86dddeaf2b1.
