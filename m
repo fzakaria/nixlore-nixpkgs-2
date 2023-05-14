@@ -1,15 +1,22 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: fix extraCompactArgs
-Date: Sun, 14 May 2023 14:10:14 +0000
-Message-ID: <231518.c1546909413@nixpkgs.nixlore.dev>
-In-Reply-To: <231518@nixpkgs.nixlore.dev>
-References: <231518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: init at 0.5.2
+Date: Sun, 14 May 2023 14:15:56 +0000
+Message-ID: <231553.rc1193155581@nixpkgs.nixlore.dev>
+In-Reply-To: <231553.rc1193154249@nixpkgs.nixlore.dev>
+References: <231553@nixpkgs.nixlore.dev> <231553.rc1193154249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231518#issuecomment-1546909413
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231553#discussion_r1193155581
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor I added that line to the commit message.
+> diff --git a/pkgs/development/tools/misc/ast-grep/default.nix b/pkgs/development/tools/misc/ast-grep/default.nix
+> @@ -0,0 +1,27 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+
+Yes you are right I have overlooked that.
