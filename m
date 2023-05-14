@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 12.0.5 -> 12.0.6
-Date: Sun, 14 May 2023 10:39:46 +0000
-Message-ID: <231708.c1546867369@nixpkgs.nixlore.dev>
-In-Reply-To: <231708@nixpkgs.nixlore.dev>
-References: <231708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.peft: 0.2.0 -> 0.3.0
+Date: Sun, 14 May 2023 10:54:59 +0000
+Message-ID: <231721.merged.1684061699@nixpkgs.nixlore.dev>
+In-Reply-To: <231721@nixpkgs.nixlore.dev>
+References: <231721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231708#issuecomment-1546867369
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231721
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2209
+Merged into master as 0d1dbf8caa1f6e6c0cd45627165a6ed694855717.
