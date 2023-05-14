@@ -1,33 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] popcorntime: fix desktop launcher item
-Date: Thu, 11 May 2023 11:02:36 +0000
-Message-ID: <201657.c1543788127@nixpkgs.nixlore.dev>
-In-Reply-To: <201657@nixpkgs.nixlore.dev>
-References: <201657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
+Date: Sun, 14 May 2023 19:07:21 +0000
+Message-ID: <201562.c1546978039@nixpkgs.nixlore.dev>
+In-Reply-To: <201562@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201657#issuecomment-1543788127
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#issuecomment-1546978039
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@onny thank you for clarrifying
-
-hopefully this helps other people as well
-
-according to github
-
-![image](https://github.com/NixOS/nixpkgs/assets/12160/7f52ae04-50ed-4579-92c2-939da0577168)
-
-but indeed if you look at git,
-
-tig 7dbb6f304895153b373677b7e21841b94dc3e897
-
-
-this PR was squashed and pushed to master without merge commit
-
-
-I am not sure whats the official opinion, but I would prefer to have explicit merge commits
-
-either way, thank you and all good @onny
+We are very close to the branch-off window. What do you think @jdbaldry you can do on this PR? It's fine to have it for unstable or let someone take over it for the finish line.
