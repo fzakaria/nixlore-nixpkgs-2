@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-papirus-folders: 20221204 -> 20230802
-Date: Sun, 14 May 2023 21:14:59 +0000
-Message-ID: <231873.merged.1684098899@nixpkgs.nixlore.dev>
-In-Reply-To: <231873@nixpkgs.nixlore.dev>
-References: <231873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] tor-browser-bundle-bin: 12.0.5 -> 12.0.6
+Date: Sun, 14 May 2023 21:15:00 +0000
+Message-ID: <231918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231873
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231918
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db70bbfe75f08b5337ec8bb9b1b202d817224188.
+Bot-based backport to `release-22.11`, triggered by a label in #231708.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231918
+base-commit: c6d2f3dc0d3efd4285eebe4f8a36a47ba438138e
