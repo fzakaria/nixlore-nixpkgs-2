@@ -1,24 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ndindex: 1.6 -> 1.7
+Subject: Re: [PATCH 0/2] openvscode-server: add NixOS module and tests
 Date: Sun, 14 May 2023 12:06:25 +0000
-Message-ID: <231430.c1546884654@nixpkgs.nixlore.dev>
-In-Reply-To: <231430@nixpkgs.nixlore.dev>
-References: <231430@nixpkgs.nixlore.dev>
+Message-ID: <231435.rc1193134793@nixpkgs.nixlore.dev>
+In-Reply-To: <231435.patch.1d37fe1526f1@nixpkgs.nixlore.dev>
+References: <231435@nixpkgs.nixlore.dev> <231435.patch.1d37fe1526f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231430#issuecomment-1546884654
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231435#discussion_r1193134793
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-2 packages marked as broken and skipped:
-python310Packages.stytra python310Packages.stytra.dist
+> diff --git a/nixos/modules/services/web-apps/openvscode-server.nix b/nixos/modules/services/web-apps/openvscode-server.nix
+> @@ -0,0 +1,218 @@
+> [...]
+> +        example = "[ pkgs.go ]";
+> +        type = types.listOf types.package;
+> +      };
+> +
+> +      extraEnvironment = mkOption {
+> +        type = types.attrsOf types.str;
+> +        description = lib.mdDoc ''
+> +          Additional environment variables to passed to openvscode-server.
 
-4 packages failed to build:
-python310Packages.elegy python310Packages.elegy.dist python310Packages.flammkuchen python310Packages.flammkuchen.dist
-
-22 packages built:
-openai-full openai-full.dist python310Packages.apptools python310Packages.apptools.dist python310Packages.blosc2 python310Packages.blosc2.dist python310Packages.deepdish python310Packages.deepdish.dist python310Packages.envisage python310Packages.envisage.dist python310Packages.mayavi python310Packages.mayavi.dist python310Packages.ndindex python310Packages.ndindex.dist python310Packages.pandas-stubs python310Packages.pandas-stubs.dist python310Packages.sfepy python310Packages.sfepy.dist python310Packages.tables python310Packages.tables.dist python311Packages.ndindex python311Packages.ndindex.dist
+```suggestion
+          Additional environment variables to pass to openvscode-server.
 ```
