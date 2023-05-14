@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir-ls: 0.14.5 -> 0.14.6
-Date: Sun, 14 May 2023 17:26:38 +0000
-Message-ID: <231871.merged.1684085198@nixpkgs.nixlore.dev>
-In-Reply-To: <231871@nixpkgs.nixlore.dev>
-References: <231871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mangohud: add bitness suffix to layer name
+Date: Sun, 14 May 2023 17:27:00 +0000
+Message-ID: <231874.rc1193182505@nixpkgs.nixlore.dev>
+In-Reply-To: <231874.rc1193175850@nixpkgs.nixlore.dev>
+References: <231874@nixpkgs.nixlore.dev> <231874.rc1193175850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231871
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231874#discussion_r1193182505
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d0f783de21f945708b74d8b998eb0393f3619aa.
+> diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+> @@ -194,16 +195,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    };
+> +    layerPlatform = archMap."${stdenv.hostPlatform.system}" or null;
+> +    # We need to give the different layers separate names or else the loader
+> +    # might try the 32-bit one first, fail and not attempt to load the 64-bit
+> +    # layer under the same name.
+> +  in lib.optionalString (layerPlatform != null) ''
+> +    substituteInPlace $out/share/vulkan/implicit_layer.d/MangoHud.${layerPlatform}.json \
+> +      --replace "VK_LAYER_MANGOHUD_overlay" "VK_LAYER_MANGOHUD_overlay_${toString stdenv.hostPlatform.parsed.cpu.bits}"
+
+Oh wait sorry nvm!
