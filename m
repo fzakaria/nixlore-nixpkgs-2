@@ -1,46 +1,47 @@
-From: "hall" <hall@users.noreply.github.com>
+From: "Bryton Hall" <email@bryton.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] koreader: add support for aarch64-linux
-Date: Sun, 14 May 2023 21:21:15 +0000
-Message-ID: <231925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] koreader: add support for aarch64-linux
+Date: Sun, 14 May 2023 21:21:16 +0000
+Message-ID: <231925.patch.47e8bebacd67@nixpkgs.nixlore.dev>
+In-Reply-To: <231925@nixpkgs.nixlore.dev>
+References: <231925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231925/commits/47e8bebacd676c7c0fdd577b6a933b36db078e8b
 X-GitHub-Login: hall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add support for aarch64-linux in koreader.
-
-Tested on a Pinephone Pro. Initially crashes with
-```
-PANIC: unprotected error in call to Lua API (cannot open /home/bryton/.local/share/fonts: No such file or directory)
-```
-but works fine after `mkdir ~/.local/share/fonts` (which is almost certainly an upstream bug).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231925
-base-commit: e68bb9dc1eb47aa0b09e06f20b60bda8864d2d09
+ pkgs/applications/misc/koreader/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/koreader/default.nix b/pkgs/applications/misc/koreader/default.nix
+index 222e56b56619..dd7537194274 100644
+--- a/pkgs/applications/misc/koreader/default.nix
++++ b/pkgs/applications/misc/koreader/default.nix
+@@ -16,9 +16,12 @@ stdenv.mkDerivation rec {
+   pname = "koreader";
+   version = "2023.04";
+ 
+-  src = fetchurl {
+-    url =
+-      "https://github.com/koreader/koreader/releases/download/v${version}/koreader-${version}-amd64.deb";
++
++  src = if stdenv.isAarch64 then fetchurl {
++    url = "https://github.com/koreader/koreader/releases/download/v${version}/koreader-${version}-arm64.deb";
++    sha256 = "sha256-uuspjno0750hQMIB5HEhbV63wCna2izKOHEGIg/X0bU=";
++  } else fetchurl {
++    url = "https://github.com/koreader/koreader/releases/download/v${version}/koreader-${version}-amd64.deb";
+     sha256 = "sha256-tRUeRB1+UcWT49dchN0YDvd0L5n1YRdtMSFc8yy6m5o=";
+   };
+ 
+@@ -63,7 +66,7 @@ stdenv.mkDerivation rec {
+     description =
+       "An ebook reader application supporting PDF, DjVu, EPUB, FB2 and many more formats, running on Cervantes, Kindle, Kobo, PocketBook and Android devices";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    platforms = intersectLists platforms.x86_64 platforms.linux;
++    platforms = with platforms; intersectLists linux (x86_64 ++ aarch64);
+     license = licenses.agpl3Only;
+     maintainers = with maintainers; [ contrun neonfuz];
+   };
