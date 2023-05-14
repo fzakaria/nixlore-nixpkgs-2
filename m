@@ -1,38 +1,38 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] apache-airflow: 2.5.1 -> 2.6.0, python3Packages.apache-airflow still broken due to sqlalchemy requirements
-Date: Sun, 14 May 2023 22:23:51 +0000
-Message-ID: <231944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] apache-airflow: 2.5.1 -> 2.6.0
+Date: Sun, 14 May 2023 22:23:52 +0000
+Message-ID: <231944.patch.6418a27484a9@nixpkgs.nixlore.dev>
+In-Reply-To: <231944@nixpkgs.nixlore.dev>
+References: <231944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231944/commits/6418a27484a936c9b6fa1b5882aa4e74930c968a
 X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231944
-base-commit: b27fac642c641b41952ecd02cbaa85bc25608190
+ .../python-modules/apache-airflow/default.nix |   21 +-
+ .../apache-airflow/package.json               |   28 +-
+ .../apache-airflow/providers.nix              |   82 +-
+ .../apache-airflow/update-providers.py        |    1 +
+ .../python-modules/apache-airflow/yarn.lock   | 1940 +++++++++++++---
+ .../python-modules/apache-airflow/yarn.nix    | 1952 ++++++++++++++---
+ pkgs/servers/apache-airflow/default.nix       |   39 +
+ pkgs/top-level/all-packages.nix               |    2 +-
+ 8 files changed, 3450 insertions(+), 615 deletions(-)
+ create mode 100644 pkgs/servers/apache-airflow/default.nix
+
+[nixlore: this patch is 350336 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
+diff --git a/pkgs/development/python-modules/apache-airflow/package.json b/pkgs/development/python-modules/apache-airflow/package.json
+diff --git a/pkgs/development/python-modules/apache-airflow/providers.nix b/pkgs/development/python-modules/apache-airflow/providers.nix
+diff --git a/pkgs/development/python-modules/apache-airflow/update-providers.py b/pkgs/development/python-modules/apache-airflow/update-providers.py
+diff --git a/pkgs/development/python-modules/apache-airflow/yarn.lock b/pkgs/development/python-modules/apache-airflow/yarn.lock
+diff --git a/pkgs/development/python-modules/apache-airflow/yarn.nix b/pkgs/development/python-modules/apache-airflow/yarn.nix
+diff --git a/pkgs/servers/apache-airflow/default.nix b/pkgs/servers/apache-airflow/default.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/6418a27484a936c9b6fa1b5882aa4e74930c968a.patch
