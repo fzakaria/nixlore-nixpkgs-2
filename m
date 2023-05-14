@@ -1,27 +1,23 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] topydo: apply patch to fix test
-Date: Sun, 14 May 2023 22:26:35 +0000
-Message-ID: <231914.rc1193218793@nixpkgs.nixlore.dev>
-In-Reply-To: <231914.rc1193217931@nixpkgs.nixlore.dev>
-References: <231914@nixpkgs.nixlore.dev> <231914.rc1193217931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.onvif-zeep-async: 3.1.3 -> 3.1.7
+Date: Sun, 14 May 2023 22:26:37 +0000
+Message-ID: <231929.c1547014778@nixpkgs.nixlore.dev>
+In-Reply-To: <231929@nixpkgs.nixlore.dev>
+References: <231929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231914#discussion_r1193218793
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231929#issuecomment-1547014778
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/topydo/default.nix b/pkgs/applications/misc/topydo/default.nix
-> @@ -1,29 +1,41 @@
-> [...]
-> +      hash = "sha256-JpyQfryWSoJDdyzbrESWY+RmRbDw1myvTlsFK7+39iw=";
-> +    })
-> +  ];
-> +
-> +  nativeCheckInputs = with python3.pkgs; [
-> +    freezegun
-> +    mock
-> +    pylint
+Result of `nixpkgs-review pr 231929` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-also removed `mock` since that also seems unused
+  5 packages built:
+
+- home-assistant-component-tests.onvif
+- python310Packages.onvif-zeep-async
+- python310Packages.onvif-zeep-async.dist
+- python311Packages.onvif-zeep-async
+- python311Packages.onvif-zeep-async.dist
