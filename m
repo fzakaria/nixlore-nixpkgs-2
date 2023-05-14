@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snac2: 2.30 -> 2.31
-Date: Sun, 14 May 2023 07:39:28 +0000
-Message-ID: <231803.patch.6d27a486806a@nixpkgs.nixlore.dev>
-In-Reply-To: <231803@nixpkgs.nixlore.dev>
-References: <231803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pahole: patch to force single-threaded mode if reproducibility is desired
+Date: Sun, 14 May 2023 07:40:21 +0000
+Message-ID: <231768.c1546831678@nixpkgs.nixlore.dev>
+In-Reply-To: <231768@nixpkgs.nixlore.dev>
+References: <231768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231803/commits/6d27a486806ae653174351df2dc56d27a6a7e197
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231768#issuecomment-1546831678
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/snac2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Great find! Does this slow down the kernel build or is the parallelism inconsequential here?
 
-diff --git a/pkgs/servers/snac2/default.nix b/pkgs/servers/snac2/default.nix
-index 8b67a41571d2..13e169485509 100644
---- a/pkgs/servers/snac2/default.nix
-+++ b/pkgs/servers/snac2/default.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snac2";
--  version = "2.30";
-+  version = "2.31";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "grunfink";
-     repo = pname;
-     rev = version;
--    hash = "sha256-iHVoecIvRKE1nzzq8WdI4wuNBRfad0usOVHpyz6iekU=";
-+    hash = "sha256-zkeoj+l82aP3/rXn7JuNS4OvAGnHaVRz+xXxPEPMEs8=";
-   };
- 
-   buildInputs = [ curl openssl ];
+> > Unless there's any reason to hurry let's give upstream a couple of days to reply (at least Arnaldo does this for work so we should wait for weekdays); otherwise LGTM
+> 
+> No objection, I don't think there's any hurry. @raboof any particular timeline we should try to keep in mind re: reproducible builds and 23.05 release?
+
+I don't think we expect to fix #188978 for 23.05, so I agree there's no hurry and we can take this at its 'natural pace' :+1:
