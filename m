@@ -1,65 +1,26 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chipsec: 1.8.1 -> 1.10.6; unbreak
-Date: Sun, 14 May 2023 19:19:06 +0000
-Message-ID: <231806.c1546980282@nixpkgs.nixlore.dev>
-In-Reply-To: <231806@nixpkgs.nixlore.dev>
-References: <231806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kvdo: 8.2.0.2 -> 8.2.1.6; unbreak
+Date: Sun, 14 May 2023 19:24:10 +0000
+Message-ID: <231813.rc1193196930@nixpkgs.nixlore.dev>
+In-Reply-To: <231813.rc1193161051@nixpkgs.nixlore.dev>
+References: <231813@nixpkgs.nixlore.dev> <231813.rc1193161051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231806#issuecomment-1546980282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231813#discussion_r1193196930
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231806` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/kvdo/default.nix b/pkgs/os-specific/linux/kvdo/default.nix
+> @@ -1,16 +1,19 @@
+> -{ stdenv, lib, fetchFromGitHub, vdo, kernel }:
+> +{ stdenv, lib, fetchFromGitHub, vdo, kernel, pahole }:
+>  
+>  stdenv.mkDerivation rec {
+> -  inherit (vdo) version;
+> +  inherit (vdo);
+>    pname = "kvdo";
+> +  version = "8.2.1.6"; # bump this version with vdo
 
-  6 packages failed to build:
-
-- linuxKernel.packages.linux_4_14_hardened.chipsec
-- linuxKernel.packages.linux_4_14_hardened.chipsec.dist
-- linuxKernel.packages.linux_4_19_hardened.chipsec
-- linuxKernel.packages.linux_4_19_hardened.chipsec.dist
-- linuxKernel.packages.linux_5_4_hardened.chipsec
-- linuxKernel.packages.linux_5_4_hardened.chipsec.dist
-
-  38 packages built:
-
-- chipsec
-- chipsec.dist
-- linuxKernel.packages.linux_4_14.chipsec
-- linuxKernel.packages.linux_4_14.chipsec.dist
-- linuxKernel.packages.linux_4_19.chipsec
-- linuxKernel.packages.linux_4_19.chipsec.dist
-- linuxKernel.packages.linux_5_10.chipsec
-- linuxKernel.packages.linux_5_10.chipsec.dist
-- linuxKernel.packages.linux_5_10_hardened.chipsec
-- linuxKernel.packages.linux_5_10_hardened.chipsec.dist
-- linuxKernel.packages.linux_5_15.chipsec
-- linuxKernel.packages.linux_5_15.chipsec.dist
-- linuxKernel.packages.linux_5_15_hardened.chipsec
-- linuxKernel.packages.linux_5_15_hardened.chipsec.dist
-- linuxKernel.packages.linux_5_4.chipsec
-- linuxKernel.packages.linux_5_4.chipsec.dist
-- linuxKernel.packages.linux_6_1.chipsec
-- linuxKernel.packages.linux_6_1.chipsec.dist
-- linuxKernel.packages.linux_hardened.chipsec (linuxKernel.packages.linux_6_1_hardened.chipsec)
-- linuxKernel.packages.linux_hardened.chipsec.dist (linuxKernel.packages.linux_6_1_hardened.chipsec.dist)
-- linuxKernel.packages.linux_6_2.chipsec
-- linuxKernel.packages.linux_6_2.chipsec.dist
-- linuxKernel.packages.linux_6_3.chipsec
-- linuxKernel.packages.linux_6_3.chipsec.dist
-- linuxKernel.packages.linux_latest_libre.chipsec
-- linuxKernel.packages.linux_latest_libre.chipsec.dist
-- linuxKernel.packages.linux_libre.chipsec
-- linuxKernel.packages.linux_libre.chipsec.dist
-- linuxKernel.packages.linux_lqx.chipsec
-- linuxKernel.packages.linux_lqx.chipsec.dist
-- linuxKernel.packages.linux_testing_bcachefs.chipsec
-- linuxKernel.packages.linux_testing_bcachefs.chipsec.dist
-- linuxKernel.packages.linux_xanmod.chipsec
-- linuxKernel.packages.linux_xanmod.chipsec.dist
-- linuxKernel.packages.linux_xanmod_latest.chipsec (linuxKernel.packages.linux_xanmod_stable.chipsec)
-- linuxKernel.packages.linux_xanmod_latest.chipsec.dist (linuxKernel.packages.linux_xanmod_stable.chipsec.dist)
-- linuxKernel.packages.linux_zen.chipsec
-- linuxKernel.packages.linux_zen.chipsec.dist
+I think a small test would go a long way yes
