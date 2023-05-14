@@ -1,85 +1,40 @@
-From: "Antoine Labarussias" <antoinelabarussias@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] filezilla: 3.63.1 -> 3.66.4
-Date: Sun, 14 May 2023 11:24:41 +0000
-Message-ID: <231828.patch.ac462d20a6c0@nixpkgs.nixlore.dev>
-In-Reply-To: <231828@nixpkgs.nixlore.dev>
-References: <231828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poetry: make sure we don't load stuff from ambient PYTHONPATH
+Date: Sun, 14 May 2023 11:26:01 +0000
+Message-ID: <231829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231828/commits/ac462d20a6c074d701bfb0bd8ce22998125c0965
-X-GitHub-Login: Intuinewin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231829
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/ftp/filezilla/default.nix         | 16 ++++++++++++----
- pkgs/top-level/all-packages.nix                  |  4 +++-
- 2 files changed, 15 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
-index ee114446ac1f..16a4e9b200c1 100644
---- a/pkgs/applications/networking/ftp/filezilla/default.nix
-+++ b/pkgs/applications/networking/ftp/filezilla/default.nix
-@@ -11,19 +11,22 @@
- , pugixml
- , sqlite
- , tinyxml
-+, boost
- , wrapGAppsHook
- , wxGTK32
- , gtk3
- , xdg-utils
-+, CoreServices
-+, Security
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "filezilla";
--  version = "3.63.1";
-+  version = "3.66.4";
- 
-   src = fetchurl {
--    url = "https://download.filezilla-project.org/client/FileZilla_${version}_src.tar.bz2";
--    hash = "sha256-TgtcD3n0+LykuiHnE7qXuG1bRcRyPeZ7nBDSO/QXo38=";
-+    url = "https://download.filezilla-project.org/client/FileZilla_${version}_src.tar.xz";
-+    hash = "sha256-pA8E4C76rntQ0VFe4cNsSw5EWBhWbEUORAv9bHDpsgM=";
-   };
- 
-   configureFlags = [
-@@ -34,6 +37,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook pkg-config wrapGAppsHook ];
- 
-   buildInputs = [
-+    boost
-     dbus
-     gettext
-     gnutls
-@@ -46,7 +50,11 @@ stdenv.mkDerivation rec {
-     wxGTK32
-     gtk3
-     xdg-utils
--  ];
-+  ] ++ lib.optionals stdenv.isDarwin [ CoreServices Security ];
-+
-+  preBuild = lib.optionalString (stdenv.isDarwin) ''
-+    export MACOSX_DEPLOYMENT_TARGET=11.0
-+  '';
- 
-   enableParallelBuilding = true;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 18538c0d86fd..49769cb79a74 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31909,7 +31909,9 @@ with pkgs;
- 
-   feishu = callPackage ../applications/networking/instant-messengers/feishu { };
- 
--  filezilla = callPackage ../applications/networking/ftp/filezilla { };
-+  filezilla = darwin.apple_sdk_11_0.callPackage ../applications/networking/ftp/filezilla {
-+    inherit (darwin.apple_sdk_11_0.frameworks) CoreServices Security;
-+  };
- 
-   fire = darwin.apple_sdk_11_0.callPackage ../applications/audio/fire {
-     inherit (darwin.apple_sdk_11_0.frameworks) Accelerate Cocoa WebKit CoreServices DiscRecording CoreAudioKit MetalKit;
+Otherwise, explosions happen.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231829
+base-commit: 5cc4232087c481a9fbc2840196b9bbe5a62efc5e
