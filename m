@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.aiolifx: 0.8.10 -> 0.9.0
-Date: Sun, 14 May 2023 08:10:00 +0000
-Message-ID: <231676.merged.1684051800@nixpkgs.nixlore.dev>
-In-Reply-To: <231676@nixpkgs.nixlore.dev>
-References: <231676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orogene: init at 0.3.25
+Date: Sun, 14 May 2023 08:25:30 +0000
+Message-ID: <231706.c1546840164@nixpkgs.nixlore.dev>
+In-Reply-To: <231706@nixpkgs.nixlore.dev>
+References: <231706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231676
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231706#issuecomment-1546840164
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b7127e2af8c069ed74b52d1b505e864151e0040.
+Result of `nixpkgs-review pr 231706` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- orogene
