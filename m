@@ -1,37 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.numpyro: add missing input for tests
-Date: Sun, 14 May 2023 23:22:15 +0000
-Message-ID: <231808.c1547025572@nixpkgs.nixlore.dev>
-In-Reply-To: <231808@nixpkgs.nixlore.dev>
-References: <231808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zim: install desktop application icon
+Date: Sun, 14 May 2023 23:26:20 +0000
+Message-ID: <231952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231808#issuecomment-1547025572
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231952
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+Fix the Zim desktop menu launcher not having an icon.
 
-  8 packages failed to build:
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python310Packages.bambi
-- python310Packages.bambi.dist
-- python310Packages.pymc
-- python310Packages.pymc.dist
-- python310Packages.sunpy
-- python310Packages.sunpy.dist
-- python311Packages.sunpy
-- python311Packages.sunpy.dist
-
-  8 packages built:
-
-- python310Packages.arviz
-- python310Packages.arviz.dist
-- python310Packages.h5netcdf
-- python310Packages.h5netcdf.dist
-- python310Packages.numpyro
-- python310Packages.numpyro.dist
-- python311Packages.h5netcdf
-- python311Packages.h5netcdf.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231952
+base-commit: 3682aff2ae1efca20eca014558a6168ca4e957fd
