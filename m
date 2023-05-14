@@ -1,19 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keycloak: 20.0.5 -> 21.1.1, keycloak-metrics-spi: 2.5.3 -> 3.0.0
-Date: Sun, 14 May 2023 14:26:06 +0000
-Message-ID: <229344.c1546912442@nixpkgs.nixlore.dev>
-In-Reply-To: <229344@nixpkgs.nixlore.dev>
-References: <229344@nixpkgs.nixlore.dev>
+Subject: Re: Repackage node2nix generated packages using buildNpmPackage
+Date: Sun, 14 May 2023 15:15:23 +0000
+Message-ID: <229475.c1546922573@nixpkgs.nixlore.dev>
+In-Reply-To: <229475@nixpkgs.nixlore.dev>
+References: <229475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229344#issuecomment-1546912442
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229475#issuecomment-1546922573
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 229344` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 test built:
-
-- nixosTests.keycloak.postgres
+Apologies for my confusion, I didn't understand it was about adding only those who had package-lock.json in tree. :+1: for the approach!
