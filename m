@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] netdata: backport security patches contained in 1.37.0
-Date: Sun, 14 May 2023 21:41:12 +0000
-Message-ID: <230758.merged.1684100472@nixpkgs.nixlore.dev>
-In-Reply-To: <230758@nixpkgs.nixlore.dev>
-References: <230758@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Zero_Hydra_Failures?=
+Date: Sun, 14 May 2023 21:50:19 +0000
+Message-ID: <230712.c1547008960@nixpkgs.nixlore.dev>
+In-Reply-To: <230712@nixpkgs.nixlore.dev>
+References: <230712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230758
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230712#issuecomment-1547008960
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as f704732fbcea14d92b2551573d54f88f9fcd3d9e.
+I think we need to get rid of the old retworkx package before 23.05 #225812
