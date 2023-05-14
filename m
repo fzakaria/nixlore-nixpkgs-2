@@ -1,15 +1,37 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector-contrib: 0.76.1 -> 0.77.0
-Date: Sun, 14 May 2023 23:17:25 +0000
-Message-ID: <231812.merged.1684106245@nixpkgs.nixlore.dev>
-In-Reply-To: <231812@nixpkgs.nixlore.dev>
-References: <231812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.numpyro: add missing input for tests
+Date: Sun, 14 May 2023 23:22:15 +0000
+Message-ID: <231808.c1547025572@nixpkgs.nixlore.dev>
+In-Reply-To: <231808@nixpkgs.nixlore.dev>
+References: <231808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231812
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231808#issuecomment-1547025572
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a5b848a70c5e22b7b7bab59ae094dd12dacd750.
+Result of `nixpkgs-review pr 231808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages failed to build:
+
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.sunpy
+- python310Packages.sunpy.dist
+- python311Packages.sunpy
+- python311Packages.sunpy.dist
+
+  8 packages built:
+
+- python310Packages.arviz
+- python310Packages.arviz.dist
+- python310Packages.h5netcdf
+- python310Packages.h5netcdf.dist
+- python310Packages.numpyro
+- python310Packages.numpyro.dist
+- python311Packages.h5netcdf
+- python311Packages.h5netcdf.dist
