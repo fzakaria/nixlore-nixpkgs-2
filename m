@@ -1,41 +1,25 @@
-From: "gilice" <104317939+gilice@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fluffychat: add zenity (fix #229879)
-Date: Sun, 14 May 2023 15:13:22 +0000
-Message-ID: <231861.patch.2386b444c747@nixpkgs.nixlore.dev>
-In-Reply-To: <231861@nixpkgs.nixlore.dev>
-References: <231861@nixpkgs.nixlore.dev>
+Subject: Papirus-icon-theme LibreOffice Calc wrong icon
+Date: Sun, 14 May 2023 15:13:57 +0000
+Message-ID: <231862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231861/commits/2386b444c74738f141920eb4350a28114cb6e6eb
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231862
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/fluffychat/default.nix      | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### Describe the bug
+After installing Papirus-icon-theme i have noticed, that LibreOffice Calc has wrong icon (like calculator app).
 
-diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-index e9f8eee81687..2a8ebf35c873 100644
---- a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-@@ -3,6 +3,7 @@
- , imagemagick
- , flutter37
- , makeDesktopItem
-+, gnome
- }:
- 
- flutter37.buildFlutterApplication rec {
-@@ -27,8 +28,9 @@ flutter37.buildFlutterApplication rec {
-     genericName = "Chat with your friends (matrix client)";
-     categories = [ "Chat" "Network" "InstantMessaging" ];
-   };
--  nativeBuildInputs = [ imagemagick ];
- 
-+  nativeBuildInputs = [ imagemagick ];
-+  extraWrapProgramArgs = "--prefix PATH : ${gnome.zenity}/bin";
-   postInstall = ''
-     FAV=$out/app/data/flutter_assets/assets/favicon.png
-     ICO=$out/share/icons
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install LibreOffice
+2. Install Papirus-icon-theme
+
+
+![image](https://github.com/NixOS/nixpkgs/assets/73298492/cf7f373d-6364-46ab-ba9d-1aee1ccbd3a3)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/231862
