@@ -1,43 +1,38 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] godot: 3.5.1 -> 3.5.2
-Date: Sun, 14 May 2023 08:18:38 +0000
-Message-ID: <231807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] godot: 3.5.1 -> 3.5.2
+Date: Sun, 14 May 2023 08:18:39 +0000
+Message-ID: <231807.patch.f0cab06f93d4@nixpkgs.nixlore.dev>
+In-Reply-To: <231807@nixpkgs.nixlore.dev>
+References: <231807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231807/commits/f0cab06f93d4ee25d437015a57aaa6789a102143
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-fixes
-https://github.com/NixOS/nixpkgs/issues/231703
-
-https://github.com/godotengine/godot/blob/3.5.2-stable/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231807
-base-commit: 5b7127e2af8c069ed74b52d1b505e864151e0040
+ pkgs/development/tools/godot/3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/godot/3/default.nix b/pkgs/development/tools/godot/3/default.nix
+index f4d1a1ae5b41..6873fc44f94a 100644
+--- a/pkgs/development/tools/godot/3/default.nix
++++ b/pkgs/development/tools/godot/3/default.nix
+@@ -33,13 +33,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "godot";
+-  version = "3.5.1";
++  version = "3.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "godotengine";
+     repo = "godot";
+     rev = "${version}-stable";
+-    sha256 = "sha256-uHwTthyhfeQN0R1XjqZ+kGRa5WcpeQzA/DO9hZk4lvU=";
++    sha256 = "sha256-C+1J5N0ETL1qKust+2xP9uB4x9NwrMqIm8aFAivVYQw=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config makeWrapper ];
