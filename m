@@ -1,27 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] Add SerenityOS as target
-Date: Sun, 14 May 2023 13:09:43 +0000
-Message-ID: <186484.rc1193144754@nixpkgs.nixlore.dev>
-In-Reply-To: <186484.r1425547919@nixpkgs.nixlore.dev>
-References: <186484@nixpkgs.nixlore.dev> <186484.r1425547919@nixpkgs.nixlore.dev>
+Date: Sun, 14 May 2023 13:12:08 +0000
+Message-ID: <186484.rc1193145194@nixpkgs.nixlore.dev>
+In-Reply-To: <186484.patch.a4f796610fce@nixpkgs.nixlore.dev>
+References: <186484@nixpkgs.nixlore.dev> <186484.patch.a4f796610fce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484#discussion_r1193144754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484#discussion_r1193145194
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -224,30 +225,42 @@ in {
+> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+> @@ -229,6 +229,14 @@ let
 > [...]
-> +
-> +      ]
-> +      # Add support for serenity
-> +      # https://github.com/SerenityOS/serenity/tree/9ca21ba1d55a5d02c1c92154cd682adc695d2c81/Ports/openssl/patches
-> +      ++ lib.optionals stdenv.hostPlatform.isSerenity ([
-> +        ./support-serenity.patch
-> +        ./3.0/serenity-os-data.patch
-> +      ]);
+>      ]
+> +    ++ lib.optionals (targetPlatform.libc == "serenity") [
+> +      "--enable-initfini-array"
+> +      "--enable-threads=posix"
+> +      "--with-linker-hash-style=gnu"
+> +      "--disable-nls"
+> +      # provided by libc
+> +      "--disable-libssp"
 
-parens here are unnecessary
+Maybe this could be merged into the NetBSD case above? Unsure whether that would be better.
