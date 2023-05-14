@@ -1,20 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_treewide:_replace_`lib/${python.libPrefix}/site?= =?utf-8?q?-packages`_with_its_sh=E2=80=A6?=
-Date: Sun, 14 May 2023 18:21:08 +0000
-Message-ID: <222817.c1546967771@nixpkgs.nixlore.dev>
-In-Reply-To: <222817@nixpkgs.nixlore.dev>
-References: <222817@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_matrix-synapse.plugins.matrix-synapse-ldap3:_ad?= =?utf-8?q?d_patch_to_read_passwo=E2=80=A6?=
+Date: Sun, 14 May 2023 18:28:10 +0000
+Message-ID: <222819.merged.1684088890@nixpkgs.nixlore.dev>
+In-Reply-To: <222819@nixpkgs.nixlore.dev>
+References: <222819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222817#issuecomment-1546967771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222819
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebuilds are triggered because changes like the following where the quote must be moved:
-
-```diff
--eapth="$out/lib/${python.libPrefix}"/site-packages/easy-install.pth
-+eapth="$out/${python.sitePackages}/easy-install.pth"
-```
+Merged into master as 9d1226bd251205090efd656adafe5664be94b502.
