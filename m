@@ -1,48 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.llfuse: use pyproject format
-Date: Sun, 14 May 2023 03:26:31 +0000
-Message-ID: <231781.patch.5c75a4ef8125@nixpkgs.nixlore.dev>
-In-Reply-To: <231781@nixpkgs.nixlore.dev>
-References: <231781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashrom-stable: Unbreak Darwin
+Date: Sun, 14 May 2023 03:29:23 +0000
+Message-ID: <231782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231781/commits/5c75a4ef812579d0b1a708c3834e046f4d242ce3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231782
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llfuse/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/llfuse/default.nix b/pkgs/development/python-modules/llfuse/default.nix
-index e88dc9b049a7..04801eae96eb 100644
---- a/pkgs/development/python-modules/llfuse/default.nix
-+++ b/pkgs/development/python-modules/llfuse/default.nix
-@@ -8,6 +8,7 @@
- , pkg-config
- , pytestCheckHook
- , python
-+, setuptools
- , which
- }:
- 
-@@ -15,6 +16,8 @@ buildPythonPackage rec {
-   pname = "llfuse";
-   version = "1.4.3";
- 
-+  format = "pyproject";
-+
-   disabled = pythonOlder "3.5";
- 
-   src = fetchFromGitHub {
-@@ -24,7 +27,7 @@ buildPythonPackage rec {
-     hash = "sha256-37l6HrAKrXtEhlWTIdlw3L6wCGeOA7IW/aaJn3wf4QY=";
-   };
- 
--  nativeBuildInputs = [ cython pkg-config ];
-+  nativeBuildInputs = [ cython pkg-config setuptools ];
- 
-   buildInputs = [ fuse ];
- 
+As tested in #230794, Darwin works fine.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231782
+base-commit: a1d7be84e0dc98a7d7b81fdbd7d8c4790d00846f
