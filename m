@@ -1,19 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdslides: init at unstable-2022-12-15
-Date: Sun, 14 May 2023 08:08:34 +0000
-Message-ID: <227251.r1425505754@nixpkgs.nixlore.dev>
-In-Reply-To: <227251@nixpkgs.nixlore.dev>
-References: <227251@nixpkgs.nixlore.dev>
+Subject: Re: Tailscale: support nginx-auth
+Date: Sun, 14 May 2023 17:12:13 +0000
+Message-ID: <227380.c1546950001@nixpkgs.nixlore.dev>
+In-Reply-To: <227380@nixpkgs.nixlore.dev>
+References: <227380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227251#pullrequestreview-1425505754
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227380#issuecomment-1546950001
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Lgtm.
-
-Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
+I have constructed a similar overlay myself for the sake of `nginx-auth`. I think there's no harm to include it upstream. I'll submit a PR when I have the time for it.
