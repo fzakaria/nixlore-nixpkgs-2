@@ -1,22 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Transparent import of json and toml files
-Date: Sun, 14 May 2023 17:16:30 +0000
-Message-ID: <231885.c1546951138@nixpkgs.nixlore.dev>
-In-Reply-To: <231885@nixpkgs.nixlore.dev>
-References: <231885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mangohud: add bitness suffix to layer name
+Date: Sun, 14 May 2023 17:17:17 +0000
+Message-ID: <231874.rc1193181276@nixpkgs.nixlore.dev>
+In-Reply-To: <231874.rc1193175850@nixpkgs.nixlore.dev>
+References: <231874@nixpkgs.nixlore.dev> <231874.rc1193175850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231885#issuecomment-1546951138
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231874#discussion_r1193181276
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[As this was originally reported in NixOS/nix]
-This would be more appropriate for Nixpkgs `lib`.
+> diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+> @@ -194,16 +195,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    };
+> +    layerPlatform = archMap."${stdenv.hostPlatform.system}" or null;
+> +    # We need to give the different layers separate names or else the loader
+> +    # might try the 32-bit one first, fail and not attempt to load the 64-bit
+> +    # layer under the same name.
+> +  in lib.optionalString (layerPlatform != null) ''
+> +    substituteInPlace $out/share/vulkan/implicit_layer.d/MangoHud.${layerPlatform}.json \
+> +      --replace "VK_LAYER_MANGOHUD_overlay" "VK_LAYER_MANGOHUD_overlay_${toString stdenv.hostPlatform.parsed.cpu.bits}"
 
-Nix itself has the requirement that expressions should be reproducible, which is a significant liability for any new builtin.
-For instance, changing the behavior for `.yaml` files might technically be a breaking change.
-Other potential improvements are likely also breaking changes and therefore can not be made to this builtin.
-
-Nixpkgs `lib` doesn't suffer from this problem because it is pinned or locked by users who care about reproducing their expressions. It also does not burden alternate implementations of the Nix language.
+Yep, this should be done for MangoApp too!
