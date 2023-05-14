@@ -1,39 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2023-05-12 -> 2023-05-14
-Date: Sun, 14 May 2023 22:16:16 +0000
-Message-ID: <231942.patch.5544f2430f23@nixpkgs.nixlore.dev>
-In-Reply-To: <231942@nixpkgs.nixlore.dev>
-References: <231942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.guppy3: 3.1.2 -> 3.1.3
+Date: Sun, 14 May 2023 22:16:47 +0000
+Message-ID: <231930.c1547013281@nixpkgs.nixlore.dev>
+In-Reply-To: <231930@nixpkgs.nixlore.dev>
+References: <231930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231942/commits/5544f2430f2345e73d200ece069f5bd8bc4dbc30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231930#issuecomment-1547013281
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2023-05-12...2023-05-14
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 231930` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index ffe29fb1d886..712f90b4c22f 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2023-05-12";
-+  version = "2023-05-14";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-G7ig1MtdAWz8eCxNhGjP1ekSp61aIyncbtAexBoOCXY=";
-+    hash = "sha256-LC/BIyA6dbTut+2tU9D7PS9AfauRIHfdSY0gF2rVOLI=";
-   };
- 
-   nativeBuildInputs = [
+  5 packages built:
+
+- home-assistant-component-tests.profiler
+- python310Packages.guppy3
+- python310Packages.guppy3.dist
+- python311Packages.guppy3
+- python311Packages.guppy3.dist
