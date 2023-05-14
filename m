@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpkg: add setup-hook for unpacking .deb files
-Date: Sat, 13 May 2023 16:52:27 +0000
-Message-ID: <225504.merged.1683996747@nixpkgs.nixlore.dev>
-In-Reply-To: <225504@nixpkgs.nixlore.dev>
-References: <225504@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_heroic_&_heroic-unwrapped_2.6.2_=E2=86=92_2?= =?utf-8?q?.7.0?=
+Date: Sun, 14 May 2023 23:14:57 +0000
+Message-ID: <225372.closed.1684106097@nixpkgs.nixlore.dev>
+In-Reply-To: <225372@nixpkgs.nixlore.dev>
+References: <225372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225504
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225372
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a49233b913abec2e5262209d893a291b37328a6.
+Closed.
