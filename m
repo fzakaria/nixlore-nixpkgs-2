@@ -1,22 +1,22 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "montchr" <montchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/portunus: use openldap compiled with libxcrypt-legacy
-Date: Sun, 14 May 2023 23:24:29 +0000
-Message-ID: <231502.rc1193225478@nixpkgs.nixlore.dev>
-In-Reply-To: <231502@nixpkgs.nixlore.dev>
-References: <231502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: init at 0.5.2
+Date: Sun, 14 May 2023 23:48:29 +0000
+Message-ID: <231553.rc1193229005@nixpkgs.nixlore.dev>
+In-Reply-To: <231553.rc1193154249@nixpkgs.nixlore.dev>
+References: <231553@nixpkgs.nixlore.dev> <231553.rc1193154249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231502#discussion_r1193225478
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231553#discussion_r1193229005
+X-GitHub-Login: montchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -23144,6 +23144,7 @@ with pkgs;
->    openldap = callPackage ../development/libraries/openldap {
->      openssl = openssl_legacy;
->    };
-> +  openldap-libxcrypt-legacy = openldap.override { libxcrypt = libxcrypt-legacy; };
+> diff --git a/pkgs/development/tools/misc/ast-grep/default.nix b/pkgs/development/tools/misc/ast-grep/default.nix
+> @@ -0,0 +1,27 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
 
-Maybe it's worth overriding the description so things like s.n.o show the difference between the two?
+Reformatted with `nixpkgs-fmt`
