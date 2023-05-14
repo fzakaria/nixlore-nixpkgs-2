@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resumed: init at 3.0.1
-Date: Sun, 14 May 2023 17:22:20 +0000
-Message-ID: <228786.c1546952582@nixpkgs.nixlore.dev>
-In-Reply-To: <228786@nixpkgs.nixlore.dev>
-References: <228786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pam: enable unlocking ZFS home dataset
+Date: Sun, 14 May 2023 19:33:19 +0000
+Message-ID: <228956.c1546983838@nixpkgs.nixlore.dev>
+In-Reply-To: <228956@nixpkgs.nixlore.dev>
+References: <228956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228786#issuecomment-1546952582
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228956#issuecomment-1546983838
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Still no NixOS test though.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2211
+We have a test in 70c0ee7043902bc25c4a707c1cd44e673551821e now!
