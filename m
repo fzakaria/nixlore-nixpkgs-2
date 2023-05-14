@@ -1,38 +1,56 @@
 From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] apache-airflow: 2.5.1 -> 2.6.0
-Date: Sun, 14 May 2023 22:23:52 +0000
-Message-ID: <231944.patch.6418a27484a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] flask-appbuilder: 4.2.1 -> 4.3.1
+Date: Sun, 14 May 2023 22:23:53 +0000
+Message-ID: <231944.patch.daae65a6fab0@nixpkgs.nixlore.dev>
 In-Reply-To: <231944@nixpkgs.nixlore.dev>
 References: <231944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231944/commits/6418a27484a936c9b6fa1b5882aa4e74930c968a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231944/commits/daae65a6fab034abb7674fd435845e9afb8b2474
 X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/apache-airflow/default.nix |   21 +-
- .../apache-airflow/package.json               |   28 +-
- .../apache-airflow/providers.nix              |   82 +-
- .../apache-airflow/update-providers.py        |    1 +
- .../python-modules/apache-airflow/yarn.lock   | 1940 +++++++++++++---
- .../python-modules/apache-airflow/yarn.nix    | 1952 ++++++++++++++---
- pkgs/servers/apache-airflow/default.nix       |   39 +
- pkgs/top-level/all-packages.nix               |    2 +-
- 8 files changed, 3450 insertions(+), 615 deletions(-)
- create mode 100644 pkgs/servers/apache-airflow/default.nix
+ .../development/python-modules/flask-appbuilder/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-[nixlore: this patch is 350336 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
-diff --git a/pkgs/development/python-modules/apache-airflow/package.json b/pkgs/development/python-modules/apache-airflow/package.json
-diff --git a/pkgs/development/python-modules/apache-airflow/providers.nix b/pkgs/development/python-modules/apache-airflow/providers.nix
-diff --git a/pkgs/development/python-modules/apache-airflow/update-providers.py b/pkgs/development/python-modules/apache-airflow/update-providers.py
-diff --git a/pkgs/development/python-modules/apache-airflow/yarn.lock b/pkgs/development/python-modules/apache-airflow/yarn.lock
-diff --git a/pkgs/development/python-modules/apache-airflow/yarn.nix b/pkgs/development/python-modules/apache-airflow/yarn.nix
-diff --git a/pkgs/servers/apache-airflow/default.nix b/pkgs/servers/apache-airflow/default.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/6418a27484a936c9b6fa1b5882aa4e74930c968a.patch
+diff --git a/pkgs/development/python-modules/flask-appbuilder/default.nix b/pkgs/development/python-modules/flask-appbuilder/default.nix
+index c9c4bbff7262..b4f5c63d643d 100644
+--- a/pkgs/development/python-modules/flask-appbuilder/default.nix
++++ b/pkgs/development/python-modules/flask-appbuilder/default.nix
+@@ -7,6 +7,7 @@
+ , email-validator
+ , flask
+ , flask-babel
++, flask-limiter
+ , flask-login
+ , flask-openid
+ , flask-sqlalchemy
+@@ -26,7 +27,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "flask-appbuilder";
+-  version = "4.2.1";
++  version = "4.3.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -34,7 +35,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "Flask-AppBuilder";
+     inherit version;
+-    hash = "sha256-rZbu0Bif5pOa/zu6MCrbGJpkqUdYzWyVgp6tqRzGyIc=";
++    hash = "sha256-FP92HEGOsufHtaIySqDiScD3QUu3iQhWdtvkOecUvuI=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -44,6 +45,7 @@ buildPythonPackage rec {
+     email-validator
+     flask
+     flask-babel
++    flask-limiter
+     flask-login
+     flask-openid
+     flask-sqlalchemy
