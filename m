@@ -1,17 +1,15 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.brian2: add patch to fix deprecated numpy types
-Date: Sun, 14 May 2023 07:47:47 +0000
-Message-ID: <231679.r1425502643@nixpkgs.nixlore.dev>
-In-Reply-To: <231679@nixpkgs.nixlore.dev>
-References: <231679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.aiolifx: 0.8.10 -> 0.9.0
+Date: Sun, 14 May 2023 08:10:00 +0000
+Message-ID: <231676.merged.1684051800@nixpkgs.nixlore.dev>
+In-Reply-To: <231676@nixpkgs.nixlore.dev>
+References: <231676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231679#pullrequestreview-1425502643
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231676
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jiegec <jiegec@users.noreply.github.com>
+Merged into master as 5b7127e2af8c069ed74b52d1b505e864151e0040.
