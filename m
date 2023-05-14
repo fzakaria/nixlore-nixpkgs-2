@@ -1,23 +1,17 @@
-From: "kevinmehall" <kevinmehall@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cloud-init module: adopt the settings format
-Date: Sun, 14 May 2023 00:52:54 +0000
-Message-ID: <229111.c1546779498@nixpkgs.nixlore.dev>
-In-Reply-To: <229111@nixpkgs.nixlore.dev>
-References: <229111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple_sdks: init with 11.1, 11.3, 12.1, 12.3, 13.1, and 13.3
+Date: Sun, 14 May 2023 07:06:21 +0000
+Message-ID: <229210.c1546826006@nixpkgs.nixlore.dev>
+In-Reply-To: <229210@nixpkgs.nixlore.dev>
+References: <229210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229111#issuecomment-1546779498
-X-GitHub-Login: kevinmehall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229210#issuecomment-1546826006
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding these to my configuration with the new settings mechanism is a workaround for the network issue:
-```
-services.cloud-init.settings = {
-    system_info.network.renderers = ["networkd"];
-    system_info.network.activators = ["networkd"];
-};
-```
+Made a first pass at generating information for OSS distributions using https://github.com/NixOS/nixpkgs/blob/7713b3235abf54d8b5cdc25576df3917134cc76f/pkgs/os-specific/darwin/apple-source-releases/generate-distribution-releases.py.
 
-Note that the (currently-ignored) defaults only include `renderers` not `activators` -- the latter should maybe be added as a default to make it use `networkd` for DHCP, which might also make https://github.com/NixOS/nixpkgs/pull/226216 unnecessary.
+Haven't tried building any of the actual distributions with that, but should be doable using the releases/generic builder pattern.
