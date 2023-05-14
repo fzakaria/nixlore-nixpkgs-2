@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerd-font-patcher: 2.2.2 -> 3.0.1
-Date: Sun, 14 May 2023 13:51:41 +0000
-Message-ID: <231301.r1425553573@nixpkgs.nixlore.dev>
-In-Reply-To: <231301@nixpkgs.nixlore.dev>
-References: <231301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etcd: Fix mapping of clientCertAuth option
+Date: Sun, 14 May 2023 14:22:45 +0000
+Message-ID: <231307.r1425559276@nixpkgs.nixlore.dev>
+In-Reply-To: <231307@nixpkgs.nixlore.dev>
+References: <231307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231301#pullrequestreview-1425553573
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231307#pullrequestreview-1425559276
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
