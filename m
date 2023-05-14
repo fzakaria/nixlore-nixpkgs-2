@@ -1,39 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python311Packages.weaviate-client: relax requests constraint
-Date: Sun, 14 May 2023 07:22:32 +0000
-Message-ID: <231802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python311Packages.weaviate-client: equalize
+Date: Sun, 14 May 2023 07:22:33 +0000
+Message-ID: <231802.patch.76c3146e9a1f@nixpkgs.nixlore.dev>
+In-Reply-To: <231802@nixpkgs.nixlore.dev>
+References: <231802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231802/commits/76c3146e9a1f7904a356e92f65a06ee8f52d74dc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-ZHF: #230712
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231802
-base-commit: 4242634035eae9139635430f9cee6dfa878e5185
+ .../python-modules/weaviate-client/default.nix     | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/weaviate-client/default.nix b/pkgs/development/python-modules/weaviate-client/default.nix
+index da0e6348024e..eccc7fe7d267 100644
+--- a/pkgs/development/python-modules/weaviate-client/default.nix
++++ b/pkgs/development/python-modules/weaviate-client/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, buildPythonPackage, fetchPypi, authlib, tqdm, validators }:
++{ lib
++, authlib
++, buildPythonPackage
++, fetchPypi
++, tqdm
++, validators
++}:
+ 
+ buildPythonPackage rec {
+   pname = "weaviate-client";
+@@ -14,7 +20,11 @@ buildPythonPackage rec {
+       --replace "validators>=0.18.2,<0.20.0" "validators>=0.18.2,<0.21.0"
+   '';
+ 
+-  propagatedBuildInputs = [ authlib tqdm validators ];
++  propagatedBuildInputs = [
++    authlib
++    tqdm
++    validators
++  ];
+ 
+   doCheck = false;
+ 
