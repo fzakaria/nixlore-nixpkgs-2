@@ -1,30 +1,17 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] chipsec: mark broken on hardened kernels older than 5.4
-Date: Sun, 14 May 2023 08:13:59 +0000
-Message-ID: <231806.patch.eae5f8364964@nixpkgs.nixlore.dev>
-In-Reply-To: <231806@nixpkgs.nixlore.dev>
-References: <231806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snac2: 2.30 -> 2.31
+Date: Sun, 14 May 2023 08:17:13 +0000
+Message-ID: <231803.r1425506968@nixpkgs.nixlore.dev>
+In-Reply-To: <231803@nixpkgs.nixlore.dev>
+References: <231803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231806/commits/eae5f83649645c1db5fd0474b95ab709aabed5fd
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231803#pullrequestreview-1425506968
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/chipsec/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
-index 601cc145bd89..8842cbab248c 100644
---- a/pkgs/tools/security/chipsec/default.nix
-+++ b/pkgs/tools/security/chipsec/default.nix
-@@ -74,5 +74,7 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://github.com/chipsec/chipsec";
-     maintainers = with maintainers; [ johnazoidberg erdnaxe ];
-     platforms = [ "x86_64-linux" ] ++ lib.optional (!withDriver) "x86_64-darwin";
-+    # https://github.com/chipsec/chipsec/issues/1793
-+    broken = withDriver && kernel.kernelOlder "5.4" && kernel.isHardened;
-   };
- }
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
