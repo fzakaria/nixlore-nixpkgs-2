@@ -1,24 +1,24 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pokete: fix version test
-Date: Sun, 14 May 2023 14:47:54 +0000
-Message-ID: <231854.rc1193160627@nixpkgs.nixlore.dev>
-In-Reply-To: <231854.patch.15c18b6319bf@nixpkgs.nixlore.dev>
-References: <231854@nixpkgs.nixlore.dev> <231854.patch.15c18b6319bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chipsec: 1.8.1 -> 1.10.6; unbreak
+Date: Sun, 14 May 2023 14:49:11 +0000
+Message-ID: <231806.rc1193160822@nixpkgs.nixlore.dev>
+In-Reply-To: <231806.patch.eae5f8364964@nixpkgs.nixlore.dev>
+References: <231806@nixpkgs.nixlore.dev> <231806.patch.eae5f8364964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231854#discussion_r1193160627
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231806#discussion_r1193160822
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/pokete/default.nix b/pkgs/games/pokete/default.nix
-> @@ -41,7 +42,8 @@ python3.pkgs.buildPythonApplication rec {
->    passthru.tests = {
->      pokete-version = testers.testVersion {
->        package = pokete;
-> -      command = "pokete --help";
-> +      command = "${faketty}/bin/faketty pokete --help";
-> +      version = "v${version}";
+> diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
+> @@ -28,6 +29,7 @@ python3.pkgs.buildPythonApplication rec {
+>    nativeBuildInputs = [
+>      libelf
+>      nasm
+> +    pahole
 
-doesn't the default version work?
+```suggestion
+] ++ kernel.moduleBuildDependencies;
+```
