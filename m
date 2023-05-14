@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "THERAAB" <THERAAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvr: mark as broken on Darwin
-Date: Sun, 14 May 2023 11:46:06 +0000
-Message-ID: <230903.merged.1684064766@nixpkgs.nixlore.dev>
-In-Reply-To: <230903@nixpkgs.nixlore.dev>
-References: <230903@nixpkgs.nixlore.dev>
+Subject: Re: Mangohud no longer appears when loading games
+Date: Sun, 14 May 2023 12:01:56 +0000
+Message-ID: <230978.c1546883486@nixpkgs.nixlore.dev>
+In-Reply-To: <230978@nixpkgs.nixlore.dev>
+References: <230978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230903
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230978#issuecomment-1546883486
+X-GitHub-Login: THERAAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84423955705e83912d29445946882f2e97ceeed8.
+If it helps you narrow down, here's my repo with the exact commit where mangohud stopped working. If I revert back to previous commit mangohud starts working again: https://github.com/THERAAB/nix-dotfiles/commit/0c4fb2b4fe61e7abcccfedc0ef79f647c5da1d85
