@@ -1,15 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.ax: init at 0.3.2
-Date: Wed, 10 May 2023 23:45:18 +0000
-Message-ID: <195526.merged.1683762318@nixpkgs.nixlore.dev>
-In-Reply-To: <195526@nixpkgs.nixlore.dev>
-References: <195526@nixpkgs.nixlore.dev>
+Subject: Re: discord: krisp module doesn't load
+Date: Sun, 14 May 2023 02:54:39 +0000
+Message-ID: <195512.c1546794291@nixpkgs.nixlore.dev>
+In-Reply-To: <195512@nixpkgs.nixlore.dev>
+References: <195512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195526
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195512#issuecomment-1546794291
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 204f2bf5ffd914b5d8b5baa0402631470f574879.
+```bash
+#!/usr/bin/env nix-shell
+#!nix-shell -i bash -p rizin
+
+addr=$(rz-find -x '4889dfe8........4889dfe8' discord_krisp.node | head -n1)
+rizin -q -w -c "s $addr + 0x12 ; wao nop" discord_krisp.node
+```
+
+Here is a patcher script, it should work for future versions given the AoB stays valid. It requires no interaction and does not require distributing a patched file so someone can incorporate this into nixpkgs.
