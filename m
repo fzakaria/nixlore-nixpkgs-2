@@ -1,40 +1,94 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nzbget: make compatible with openssl 3
-Date: Sun, 14 May 2023 00:06:36 +0000
-Message-ID: <231755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nzbget: make compatible with openssl 3
+Date: Sun, 14 May 2023 00:06:37 +0000
+Message-ID: <231755.patch.d300f60beaf3@nixpkgs.nixlore.dev>
+In-Reply-To: <231755@nixpkgs.nixlore.dev>
+References: <231755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231755/commits/d300f60beaf3012d357e14d61d30e254ccb78634
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#210452
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231755
-base-commit: a3fe093364f627e621deb52e71071e59b14763a4
+ pkgs/tools/networking/nzbget/default.nix | 41 +++++++++++++++++++++---
+ pkgs/top-level/all-packages.nix          |  4 +--
+ 2 files changed, 37 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/networking/nzbget/default.nix b/pkgs/tools/networking/nzbget/default.nix
+index fc44c193b069..9141a2932bbb 100644
+--- a/pkgs/tools/networking/nzbget/default.nix
++++ b/pkgs/tools/networking/nzbget/default.nix
+@@ -1,5 +1,18 @@
+-{ lib, stdenv, fetchurl, pkg-config, libxml2, ncurses, libsigcxx, libpar2
+-, gnutls, libgcrypt, zlib, openssl, nixosTests }:
++{ lib
++, stdenv
++, fetchurl
++, fetchpatch
++, pkg-config
++, gnutls
++, libgcrypt
++, libpar2
++, libsigcxx
++, libxml2
++, ncurses
++, openssl
++, zlib
++, nixosTests
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "nzbget";
+@@ -7,13 +20,31 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/nzbget/nzbget/releases/download/v${version}/nzbget-${version}-src.tar.gz";
+-    sha256 = "sha256-To/BvrgNwq8tajajOjP0Te3d1EhgAsZE9MR5MEMHICU=";
++    hash = "sha256-To/BvrgNwq8tajajOjP0Te3d1EhgAsZE9MR5MEMHICU=";
+   };
+ 
++  patches = [
++    # openssl 3 compatibility
++    # https://github.com/nzbget/nzbget/pull/793
++    (fetchpatch {
++      name = "daemon-connect-dont-use-fips-mode-set-with-openssl-3.patch";
++      url = "https://github.com/nzbget/nzbget/commit/f76e8555504e3af4cf8dd4a8c8e374b3ca025099.patch";
++      hash = "sha256-39lvnhBK4126TYsRbJOUxsV9s9Hjuviw7CH/wWn/VkM=";
++    })
++  ];
++
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ libxml2 ncurses libsigcxx libpar2 gnutls
+-                  libgcrypt zlib openssl ];
++  buildInputs = [
++    gnutls
++    libgcrypt
++    libpar2
++    libsigcxx
++    libxml2
++    ncurses
++    openssl
++    zlib
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 227db0bd3009..8bfebe848616 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10568,9 +10568,7 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
+-  nzbget = callPackage ../tools/networking/nzbget {
+-    openssl = openssl_1_1;
+-  };
++  nzbget = callPackage ../tools/networking/nzbget { };
+ 
+   nzbhydra2 = callPackage ../servers/nzbhydra2 {
+     # You need Java (at least 8, at most 15)
