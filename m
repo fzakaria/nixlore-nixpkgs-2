@@ -1,27 +1,33 @@
-From: "locallycompact" <locallycompact@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gitlab backup restore doesn't work because of store path
-Date: Sun, 14 May 2023 09:48:46 +0000
-Message-ID: <231818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: 3.5.1 -> 3.5.2
+Date: Sun, 14 May 2023 10:00:56 +0000
+Message-ID: <231807.c1546860423@nixpkgs.nixlore.dev>
+In-Reply-To: <231807@nixpkgs.nixlore.dev>
+References: <231807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231818
-X-GitHub-Login: locallycompact
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231807#issuecomment-1546860423
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The command
+Result of `nixpkgs-review pr 231807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-gitlab-rake gitlab:backup:restore
-```
+  15 packages built:
 
-does not work as it fails trying to open a store path as a log file
-
-```
-rake aborted!
-Errno::EACCES: Permission denied @ rb_sysopen - /nix/store/ax15nk17lry7bx62rz83pvysc796dka3-gitlab-15.9.3/share/gitlab/log/backup_json.log
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/231818
+- gdtoolkit
+- gdtoolkit.dist
+- godot
+- godot-export-templates
+- godot-headless
+- godot-headless.dev
+- godot-headless.man
+- godot-server
+- godot-server.dev
+- godot-server.man
+- godot.dev
+- godot.man
+- lorien
+- oh-my-git
+- pixelorama
