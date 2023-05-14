@@ -1,38 +1,47 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add variable to allow the use of starship inside of emacs
-Date: Sun, 14 May 2023 22:18:53 +0000
-Message-ID: <231943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add variable to allow the use of starship inside of emacs
+Date: Sun, 14 May 2023 22:18:54 +0000
+Message-ID: <231943.patch.6a18b116fa5d@nixpkgs.nixlore.dev>
+In-Reply-To: <231943@nixpkgs.nixlore.dev>
+References: <231943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231943/commits/6a18b116fa5d01b21ec783bdeb4fbc0f166ee499
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231943
-base-commit: d7de02dd0beb90dc9443260e0996d0426ca15245
+ nixos/modules/programs/starship.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
+index cacad8eafe3d..aafc743912bb 100644
+--- a/nixos/modules/programs/starship.nix
++++ b/nixos/modules/programs/starship.nix
+@@ -43,21 +43,21 @@ in
+ 
+   config = mkIf cfg.enable {
+     programs.bash.${initOption} = ''
+-      if [[ $TERM != "dumb" && (-z $INSIDE_EMACS || $INSIDE_EMACS == "vterm") ]]; then
++      if [[ $TERM != "dumb" && (-z $INSIDE_EMACS || $INSIDE_EMACS == "vterm" || $STARSHIP_INSIDE_EMACS == "yes") ]]; then
+         export STARSHIP_CONFIG=${settingsFile}
+         eval "$(${pkgs.starship}/bin/starship init bash)"
+       fi
+     '';
+ 
+     programs.fish.${initOption} = ''
+-      if test "$TERM" != "dumb" -a \( -z "$INSIDE_EMACS" -o "$INSIDE_EMACS" = "vterm" \)
++      if test "$TERM" != "dumb" -a \( -z "$INSIDE_EMACS" -o "$INSIDE_EMACS" = "vterm" -o "$STARSHIP_INSIDE_EMACS" = "yes" \)
+         set -x STARSHIP_CONFIG ${settingsFile}
+         eval (${pkgs.starship}/bin/starship init fish)
+       end
+     '';
+ 
+     programs.zsh.${initOption} = ''
+-      if [[ $TERM != "dumb" && (-z $INSIDE_EMACS || $INSIDE_EMACS == "vterm") ]]; then
++      if [[ $TERM != "dumb" && (-z $INSIDE_EMACS || $INSIDE_EMACS == "vterm" || $STARSHIP_INSIDE_EMACS == "yes") ]]; then
+         export STARSHIP_CONFIG=${settingsFile}
+         eval "$(${pkgs.starship}/bin/starship init zsh)"
+       fi
