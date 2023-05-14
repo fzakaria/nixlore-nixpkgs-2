@@ -1,61 +1,63 @@
 From: "Jay Rovacsek" <jay@rovacsek.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] commandlines: init at 0.4.1
-Date: Sun, 14 May 2023 23:07:41 +0000
-Message-ID: <231950.patch.08b60ca08621@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] hsh: init at 1.1.0
+Date: Sun, 14 May 2023 23:07:42 +0000
+Message-ID: <231950.patch.b97e18459363@nixpkgs.nixlore.dev>
 In-Reply-To: <231950@nixpkgs.nixlore.dev>
 References: <231950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231950/commits/08b60ca0862192784155657212d2ad3cd2612448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231950/commits/b97e184593639d0f1f0740db8e6ae1d2c511a5dc
 X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/commandlines/default.nix   | 22 +++++++++++++++++++
+ .../python-modules/hsh/default.nix            | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/commandlines/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hsh/default.nix
 
-diff --git a/pkgs/development/python-modules/commandlines/default.nix b/pkgs/development/python-modules/commandlines/default.nix
+diff --git a/pkgs/development/python-modules/hsh/default.nix b/pkgs/development/python-modules/hsh/default.nix
 new file mode 100644
-index 000000000000..38330cae0fad
+index 000000000000..da0d452b62c3
 --- /dev/null
-+++ b/pkgs/development/python-modules/commandlines/default.nix
-@@ -0,0 +1,22 @@
-+{ buildPythonPackage, fetchPypi, lib }:
++++ b/pkgs/development/python-modules/hsh/default.nix
+@@ -0,0 +1,24 @@
++{ buildPythonPackage, fetchPypi, lib, commandlines }:
 +
 +buildPythonPackage rec {
-+  pname = "commandlines";
++  pname = "hsh";
 +
-+  version = "0.4.1";
++  version = "1.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-hrZQt4RwrJWWbXsanSFcFlkbzLNLKK4ruQJsO0Fm/WQ=";
++    sha256 = "sha256-wE5DrFOP6vsCnbo8SXIgenBPX83w7icevd3QPZa134U=";
 +  };
++
++  propagatedBuildInputs = [ commandlines ];
 +
 +  meta = with lib; {
 +    description =
-+      "Commandlines is a Python library for command line application development that supports command line argument parsing";
++      "hsh is a cross-platform command line application that generates file hash digests and performs file integrity checks via file hash digest comparisons.";
 +    platforms = platforms.all;
-+    homepage = "https://github.com/chrissimpkins/commandlines";
-+    downloadPage = "https://github.com/chrissimpkins/commandlines/releases";
++    homepage = "https://github.com/chrissimpkins/hsh";
++    downloadPage = "https://github.com/chrissimpkins/hsh/releases";
 +    license = licenses.mit;
 +    maintainers = [ maintainers.jayrovacsek ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f6585c109103..40cd1a09003f 100644
+index 40cd1a09003f..6e97d9018a6f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2005,6 +2005,8 @@ self: super: with self; {
+@@ -4597,6 +4597,8 @@ self: super: with self; {
  
-   comm = callPackage ../development/python-modules/comm { };
+   hsaudiotag3k = callPackage ../development/python-modules/hsaudiotag3k { };
  
-+  commandlines = callPackage ../development/python-modules/commandlines { };
++  hsh = callPackage ../development/python-modules/hsh { };
 +
-   commandparse = callPackage ../development/python-modules/commandparse { };
+   hsluv = callPackage ../development/python-modules/hsluv { };
  
-   commentjson = callPackage ../development/python-modules/commentjson { };
+   hstspreload = callPackage ../development/python-modules/hstspreload { };
