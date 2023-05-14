@@ -1,17 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mangohud no longer appears when loading games
-Date: Sun, 14 May 2023 15:16:52 +0000
-Message-ID: <230978.c1546922858@nixpkgs.nixlore.dev>
-In-Reply-To: <230978@nixpkgs.nixlore.dev>
-References: <230978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sq: 0.33.0 -> 0.35.0
+Date: Sun, 14 May 2023 15:25:06 +0000
+Message-ID: <230621.r1425567771@nixpkgs.nixlore.dev>
+In-Reply-To: <230621@nixpkgs.nixlore.dev>
+References: <230621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230978#issuecomment-1546922858
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230621#pullrequestreview-1425567771
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mangohud uses its own internal copy of vulkan-headers: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/graphics/mangohud/default.nix#L64
+Approved.
 
-So it's probably the loader? If it is though, it might be tricky to bisect...
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
