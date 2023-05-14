@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundletool: 1.14.1 -> 1.15.0
-Date: Sun, 14 May 2023 00:30:01 +0000
-Message-ID: <231667.c1546776734@nixpkgs.nixlore.dev>
-In-Reply-To: <231667@nixpkgs.nixlore.dev>
-References: <231667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3llo: use ruby 3.1
+Date: Sun, 14 May 2023 00:30:05 +0000
+Message-ID: <231751.r1425473658@nixpkgs.nixlore.dev>
+In-Reply-To: <231751@nixpkgs.nixlore.dev>
+References: <231751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231667#issuecomment-1546776734
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231751#pullrequestreview-1425473658
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, both tags point to the same commit; but we aren't building from source, we are using the released .jar which seems to be different.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
