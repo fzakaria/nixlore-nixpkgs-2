@@ -1,18 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvscode-server: add NixOS module and tests
-Date: Sun, 14 May 2023 12:31:40 +0000
-Message-ID: <231435.r1425538931@nixpkgs.nixlore.dev>
-In-Reply-To: <231435@nixpkgs.nixlore.dev>
-References: <231435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crosvm: 112.0 -> 113.0
+Date: Sun, 14 May 2023 13:00:06 +0000
+Message-ID: <231454.merged.1684069206@nixpkgs.nixlore.dev>
+In-Reply-To: <231454@nixpkgs.nixlore.dev>
+References: <231454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231435#pullrequestreview-1425538931
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231454
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Module needs to be referenced in `nixos/modules/module-list.nix`.
-Can you also add a test?
+Merged into master as 1fed084b65935d70a64b6cb0eddac92a2b0d5984.
