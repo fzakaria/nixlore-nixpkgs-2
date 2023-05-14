@@ -1,69 +1,26 @@
-From: "Anna Aurora" <anna@annaaurora.eu>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_kaufkauflist:_2.0.0_=E2=86=92_2.2.0?=
-Date: Sun, 14 May 2023 19:41:26 +0000
-Message-ID: <231904.patch.e9c96e43993b@nixpkgs.nixlore.dev>
-In-Reply-To: <231904@nixpkgs.nixlore.dev>
-References: <231904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kvdo: 8.2.0.2 -> 8.2.1.6; unbreak
+Date: Sun, 14 May 2023 19:44:11 +0000
+Message-ID: <231813.rc1193199433@nixpkgs.nixlore.dev>
+In-Reply-To: <231813.rc1193161051@nixpkgs.nixlore.dev>
+References: <231813@nixpkgs.nixlore.dev> <231813.rc1193161051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231904/commits/e9c96e43993b9baf13e86051fe1cb9bdb533b5fd
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231813#discussion_r1193199433
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/kaufkauflist/default.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kvdo/default.nix b/pkgs/os-specific/linux/kvdo/default.nix
+> @@ -1,16 +1,19 @@
+> -{ stdenv, lib, fetchFromGitHub, vdo, kernel }:
+> +{ stdenv, lib, fetchFromGitHub, vdo, kernel, pahole }:
+>  
+>  stdenv.mkDerivation rec {
+> -  inherit (vdo) version;
+> +  inherit (vdo);
+>    pname = "kvdo";
+> +  version = "8.2.1.6"; # bump this version with vdo
 
-diff --git a/pkgs/applications/misc/kaufkauflist/default.nix b/pkgs/applications/misc/kaufkauflist/default.nix
-index a0034d203ce3..1d72341a3981 100644
---- a/pkgs/applications/misc/kaufkauflist/default.nix
-+++ b/pkgs/applications/misc/kaufkauflist/default.nix
-@@ -3,40 +3,36 @@
- let
-   esbuild' = buildPackages.esbuild.override {
-     buildGoModule = args: buildPackages.buildGoModule (args // rec {
--      version = "0.16.15";
-+      version = "0.17.19";
-       src = fetchFromGitHub {
-         owner = "evanw";
-         repo = "esbuild";
-         rev = "v${version}";
--        hash = "sha256-iTAtPHjrBvHweSIiAbkkbBLgjF3v68jipJEzc0I4G04=";
-+        hash = "sha256-PLC7OJLSOiDq4OjvrdfCawZPfbfuZix4Waopzrj8qsU=";
-       };
-       vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
-     });
-   };
- in buildNpmPackage rec {
-   pname = "kaufkauflist";
--  version = "2.0.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "annaaurora";
-     repo = "kaufkauflist";
-     rev = "v${version}";
--    hash = "sha256-oXrb6n1oD27bHt/zPWP0REQyCyZXI8BB57pdR/q42gY=";
-+    hash = "sha256-a7C4yHTHPhL5/p1/XsrMA0PnbIzer6FShDiwUMOg69Y=";
-   };
- 
--  npmDepsHash = "sha256-lSnGLK7+ac/wEpAxlpkZS/kgr9F+8WK+nRjCzkrPJt0=";
-+  npmDepsHash = "sha256-uQ4XoaR3JjvPm8EQ2pnDM+x4zjVn4PEHq7BRqVbvFyw=";
- 
-   ESBUILD_BINARY_PATH = "${lib.getExe esbuild'}";
- 
--  installPhase = ''
--    runHook preInstall
--
-+  postInstall = ''
-     mkdir -p $out/share/kaufkauflist $out/share/pocketbase
-     cp -vr build/* $out/share/kaufkauflist/
-     cp -v pb_schema.json $out/share/pocketbase/
--
--    runHook postInstall
-   '';
- 
-   # Uncomment this when nix-update-script supports Gitea.
+`nixosTests.lvm2.lvm-vdo-linux-5_15` already exists and is working fine!
