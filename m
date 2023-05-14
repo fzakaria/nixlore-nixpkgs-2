@@ -1,21 +1,19 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mangohud no longer appears when loading games
-Date: Sun, 14 May 2023 16:29:46 +0000
-Message-ID: <230978.c1546939441@nixpkgs.nixlore.dev>
-In-Reply-To: <230978@nixpkgs.nixlore.dev>
-References: <230978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] netdata: backport security patches contained in 1.37.0
+Date: Sun, 14 May 2023 16:59:17 +0000
+Message-ID: <230758.c1546946787@nixpkgs.nixlore.dev>
+In-Reply-To: <230758@nixpkgs.nixlore.dev>
+References: <230758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230978#issuecomment-1546939441
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230758#issuecomment-1546946787
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Peculiarly, obs-vkcapture seem to do this for some time already:
-```
-VK_LAYER_OBS_vkcapture_32 (OBS Linux game capture) Vulkan version 1.3.249, layer version 1:
-VK_LAYER_OBS_vkcapture_64 (OBS Linux game capture) Vulkan version 1.3.249, layer version 1:
-```
+Result of `nixpkgs-review pr 230758` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@Scrumplex `VK_LAYER_MANGOAPP_overlay` from gamescope might need this fix too.
+  1 package failed to build:
+
+- netdata
