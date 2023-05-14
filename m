@@ -1,15 +1,25 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] function-runner: 3.3.1 -> 3.4.0
-Date: Sun, 14 May 2023 14:18:15 +0000
-Message-ID: <231836.merged.1684073895@nixpkgs.nixlore.dev>
-In-Reply-To: <231836@nixpkgs.nixlore.dev>
-References: <231836@nixpkgs.nixlore.dev>
+Subject: Package request: vimPlugins.nvim-dbee
+Date: Sun, 14 May 2023 14:20:06 +0000
+Message-ID: <231856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231836
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231856
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1be3f0f60aeb03dd2c2b9787b55ffab339466bff.
+**Project description**
+
+An interactive database plugin for neovim
+
+**Metadata**
+
+* homepage URL: https://github.com/kndndrj/nvim-dbee
+* source URL: https://github.com/kndndrj/nvim-dbee
+* license: gpl3
+* platforms: all /go /neovim
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/231856
