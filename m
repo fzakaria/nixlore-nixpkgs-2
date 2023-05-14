@@ -1,17 +1,17 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js: module init, zwave-js-server: init at 1.33.0
-Date: Sun, 14 May 2023 12:30:51 +0000
-Message-ID: <230380.c1546889295@nixpkgs.nixlore.dev>
-In-Reply-To: <230380@nixpkgs.nixlore.dev>
-References: <230380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotool: init at 1.3
+Date: Sun, 14 May 2023 12:30:52 +0000
+Message-ID: <230342.c1546889298@nixpkgs.nixlore.dev>
+In-Reply-To: <230342@nixpkgs.nixlore.dev>
+References: <230342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230380#issuecomment-1546889295
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230342#issuecomment-1546889298
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Almost ready for review, I just need to work out a clean way to get a dummy serial port for testing.
+In the `postInstall` you also install https://git.sr.ht/~geb/dotool/tree/master/item/dotoold and https://git.sr.ht/~geb/dotool/tree/master/item/dotoolc . Both of there are pointing to `/bin/echo` , which does not exist on NixOS. Also at the end `dotoold` refers to `dotool` which may not exist if you run this from nix-shell. 
 
-Done (turns out zwave-js-server has a built-in `--mock-driver` option).
+Maybe we should patch the `/bin/echo` to `echo` and the `dotool` inside of `dotoold` into `$out/bin/dotool`.
