@@ -1,38 +1,58 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "gilice" <104317939+gilice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fluffychat: fix bug & bump version
-Date: Sun, 14 May 2023 15:13:19 +0000
-Message-ID: <231861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fluffychat: 1.11.0 -> 1.11.2
+Date: Sun, 14 May 2023 15:13:20 +0000
+Message-ID: <231861.patch.dd69797eae9e@nixpkgs.nixlore.dev>
+In-Reply-To: <231861@nixpkgs.nixlore.dev>
+References: <231861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231861/commits/dd69797eae9e15ac27cbc9d3fe8d6b887ae85d70
 X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Closes: #229879
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231861
-base-commit: 8ef486b60e994db9e21c58e7e15b8e90d6df5936
+ .../networking/instant-messengers/fluffychat/default.nix    | 6 +++---
+ .../networking/instant-messengers/fluffychat/deps.json      | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+index 1a8f2bebc297..e9f8eee81687 100644
+--- a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+@@ -6,18 +6,18 @@
+ }:
+ 
+ flutter37.buildFlutterApplication rec {
+-  version = "1.11.0";
++  version = "1.11.2";
+   name = "fluffychat";
+ 
+   src = fetchFromGitLab {
+     owner = "famedly";
+     repo = "fluffychat";
+     rev = "v${version}";
+-    hash = "sha256-Z7BOGsirBVQxRJY4kmskCmPeZloc41/bf4/ExoO8VBk=";
++    hash = "sha256-vHzZDkSgxcZf3y/+A645hxBverm34J5xNnNwyxnSVUA=";
+   };
+ 
+   depsListFile = ./deps.json;
+-  vendorHash = "sha256-axByNptbzGR7GQT4Gs2yaEyUCkCbI9RQNNOHN7CYd9A=";
++  vendorHash = "sha256-u8YI4UBnEfPpvjBfhbo4LGolb56w94EiUlnLlYITdXQ=";
+ 
+   desktopItem = makeDesktopItem {
+     name = "Fluffychat";
+diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/deps.json b/pkgs/applications/networking/instant-messengers/fluffychat/deps.json
+index 9d8e272ede6d..111fc2812faf 100644
+--- a/pkgs/applications/networking/instant-messengers/fluffychat/deps.json
++++ b/pkgs/applications/networking/instant-messengers/fluffychat/deps.json
+@@ -1,7 +1,7 @@
+ [
+   {
+     "name": "fluffychat",
+-    "version": "1.11.0+3254",
++    "version": "1.11.2+3360",
+     "kind": "root",
+     "source": "root",
+     "dependencies": [
