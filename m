@@ -1,42 +1,77 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.xdg-base-dirs: init at 6.0.0
-Date: Sun, 14 May 2023 15:43:07 +0000
-Message-ID: <231868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.xdg-base-dirs: init at 6.0.0
+Date: Sun, 14 May 2023 15:43:08 +0000
+Message-ID: <231868.patch.58511b124ef3@nixpkgs.nixlore.dev>
+In-Reply-To: <231868@nixpkgs.nixlore.dev>
+References: <231868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231868/commits/58511b124ef34f1a0c89aa58a7e87a8861bc5700
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This was renamed from xdg, but since updating xdg directly will most definitely break dependents, I decided to make this a new package instead
-
-https://github.com/srstevenson/xdg-base-dirs
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231868
-base-commit: 0b530a72bd17b3cb83923f3d3e1165726902a78b
+ .../python-modules/xdg-base-dirs/default.nix  | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xdg-base-dirs/default.nix
+
+diff --git a/pkgs/development/python-modules/xdg-base-dirs/default.nix b/pkgs/development/python-modules/xdg-base-dirs/default.nix
+new file mode 100644
+index 000000000000..f2ca5bf0a509
+--- /dev/null
++++ b/pkgs/development/python-modules/xdg-base-dirs/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, poetry-core
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "xdg-base-dirs";
++  version = "6.0.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "srstevenson";
++    repo = "xdg-base-dirs";
++    rev = version;
++    hash = "sha256-yVuruSKv99IZGNCpY9cKwAe6gJNAWjL+Lol2D1/0hiI=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "xdg_base_dirs" ];
++
++  meta = with lib; {
++    description = "An implementation of the XDG Base Directory Specification in Python";
++    homepage = "https://github.com/srstevenson/xdg-base-dirs";
++    changelog = "https://github.com/srstevenson/xdg-base-dirs/releases/tag/${src.rev}";
++    license = licenses.isc;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d9d8ef988b05..04baeab0ca8f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12996,6 +12996,8 @@ self: super: with self; {
+ 
+   xdg = callPackage ../development/python-modules/xdg { };
+ 
++  xdg-base-dirs = callPackage ../development/python-modules/xdg-base-dirs { };
++
+   xdis = callPackage ../development/python-modules/xdis { };
+ 
+   xdot = callPackage ../development/python-modules/xdot {
