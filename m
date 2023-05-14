@@ -1,39 +1,39 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plausible: unbreak with latest nodejs
-Date: Sun, 14 May 2023 07:21:08 +0000
-Message-ID: <231801.patch.4f7a158c3638@nixpkgs.nixlore.dev>
-In-Reply-To: <231801@nixpkgs.nixlore.dev>
-References: <231801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python311Packages.weaviate-client: relax requests constraint
+Date: Sun, 14 May 2023 07:22:32 +0000
+Message-ID: <231802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231801/commits/4f7a158c3638608d37e8d1aeaff41540ae10ee2b
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231802
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/plausible/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Description of changes
+ZHF: #230712
 
-diff --git a/pkgs/servers/web-apps/plausible/default.nix b/pkgs/servers/web-apps/plausible/default.nix
-index f9371bd916fb..d57bcfc0190a 100644
---- a/pkgs/servers/web-apps/plausible/default.nix
-+++ b/pkgs/servers/web-apps/plausible/default.nix
-@@ -61,6 +61,7 @@ beamPackages.mixRelease {
-     export HOME=$TMPDIR
-     export NODE_OPTIONS=--openssl-legacy-provider # required for webpack compatibility with OpenSSL 3 (https://github.com/webpack/webpack/issues/14532)
-     ln -sf ${yarnDeps}/node_modules assets/node_modules
-+    substituteInPlace assets/package.json --replace '$(npm bin)/' 'npx '
-     npm run deploy --prefix ./assets
- 
-     # for external task you need a workaround for the no deps check flag
-@@ -70,8 +71,6 @@ beamPackages.mixRelease {
- 
-   meta = with lib; {
-     license = licenses.agpl3Plus;
--    # broken since the deprecation of nodejs_16
--    broken = true;
-     homepage = "https://plausible.io/";
-     description = " Simple, open-source, lightweight (< 1 KB) and privacy-friendly web analytics alternative to Google Analytics.";
-     maintainers = with maintainers; [ ];
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/231802
+base-commit: 4242634035eae9139635430f9cee6dfa878e5185
