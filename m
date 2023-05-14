@@ -1,19 +1,19 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boomerang: disable -Werror
-Date: Sun, 14 May 2023 14:38:26 +0000
-Message-ID: <231757.r1425561500@nixpkgs.nixlore.dev>
-In-Reply-To: <231757@nixpkgs.nixlore.dev>
-References: <231757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soi: fix missing luabind library
+Date: Sun, 14 May 2023 14:39:53 +0000
+Message-ID: <231767.c1546915341@nixpkgs.nixlore.dev>
+In-Reply-To: <231767@nixpkgs.nixlore.dev>
+References: <231767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231757#pullrequestreview-1425561500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231767#issuecomment-1546915341
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 231767` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM; testing
+  1 package built:
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+- soi
