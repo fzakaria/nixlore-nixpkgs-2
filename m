@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etcd: Fix mapping of clientCertAuth option
-Date: Sun, 14 May 2023 14:22:45 +0000
-Message-ID: <231307.r1425559276@nixpkgs.nixlore.dev>
-In-Reply-To: <231307@nixpkgs.nixlore.dev>
-References: <231307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] espanso: 0.7.3 -> 2.1.8
+Date: Sun, 14 May 2023 14:52:20 +0000
+Message-ID: <231062.c1546917720@nixpkgs.nixlore.dev>
+In-Reply-To: <231062@nixpkgs.nixlore.dev>
+References: <231062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231307#pullrequestreview-1425559276
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231062#issuecomment-1546917720
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Is it ready for another review?
