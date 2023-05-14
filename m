@@ -1,40 +1,75 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tickrs: fix build on darwin
-Date: Sun, 14 May 2023 21:16:21 +0000
-Message-ID: <231920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tickrs: fix build on darwin
+Date: Sun, 14 May 2023 21:16:22 +0000
+Message-ID: <231920.patch.2b394ff638b7@nixpkgs.nixlore.dev>
+In-Reply-To: <231920@nixpkgs.nixlore.dev>
+References: <231920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231920/commits/2b394ff638b770eb15e9c0d0d28abed64ea144d6
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF #230712
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231920
-base-commit: e68bb9dc1eb47aa0b09e06f20b60bda8864d2d09
+ pkgs/applications/misc/tickrs/default.nix | 25 ++++++++++++++++++++---
+ pkgs/top-level/all-packages.nix           |  4 +---
+ 2 files changed, 23 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/tickrs/default.nix b/pkgs/applications/misc/tickrs/default.nix
+index b28a740501ba..dcddaab34d7b 100644
+--- a/pkgs/applications/misc/tickrs/default.nix
++++ b/pkgs/applications/misc/tickrs/default.nix
+@@ -1,4 +1,12 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub, perl, Security }:
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, openssl
++, zlib
++, stdenv
++, darwin
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tickrs";
+@@ -13,9 +21,20 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-fOYxOiVpgflwIz9Z6ePhQKDa7DX4D/ZCnPOwq9vWOSk=";
+ 
+-  nativeBuildInputs = [ perl ];
++  nativeBuildInputs = [
++    pkg-config
++  ];
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
++  buildInputs = [
++    openssl
++    zlib
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.SystemConfiguration
++  ];
++
++  env = {
++    OPENSSL_NO_VENDOR = true;
++  };
+ 
+   meta = with lib; {
+     description = "Realtime ticker data in your terminal";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90c7edefc914..da8523d8b66f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34350,9 +34350,7 @@ with pkgs;
+ 
+   ticker = callPackage ../applications/misc/ticker { };
+ 
+-  tickrs = callPackage ../applications/misc/tickrs {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
++  tickrs = callPackage ../applications/misc/tickrs { };
+ 
+   tilemaker = callPackage ../applications/misc/tilemaker { };
+ 
