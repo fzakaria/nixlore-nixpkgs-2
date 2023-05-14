@@ -1,27 +1,21 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] Add SerenityOS as target
-Date: Sun, 14 May 2023 13:12:08 +0000
-Message-ID: <186484.rc1193145194@nixpkgs.nixlore.dev>
-In-Reply-To: <186484.patch.a4f796610fce@nixpkgs.nixlore.dev>
-References: <186484@nixpkgs.nixlore.dev> <186484.patch.a4f796610fce@nixpkgs.nixlore.dev>
+Date: Sun, 14 May 2023 13:15:43 +0000
+Message-ID: <186484.r1425547919@nixpkgs.nixlore.dev>
+In-Reply-To: <186484@nixpkgs.nixlore.dev>
+References: <186484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484#discussion_r1193145194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484#pullrequestreview-1425547919
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-> @@ -229,6 +229,14 @@ let
-> [...]
->      ]
-> +    ++ lib.optionals (targetPlatform.libc == "serenity") [
-> +      "--enable-initfini-array"
-> +      "--enable-threads=posix"
-> +      "--with-linker-hash-style=gnu"
-> +      "--disable-nls"
-> +      # provided by libc
-> +      "--disable-libssp"
+Changes requested.
 
-Maybe this could be merged into the NetBSD case above? Unsure whether that would be better.
+This is looking much better.  Thanks for your continued work on it!
+
+The main concern I have now is the patches.  You're applying them all conditionally, which is good in the sense that it won't annoy people updating packages, but bad for actually using Nixpkgs with Serenity, because it means packages are likely to bitrot.  It's also not usual Nixpkgs practice to conditionally apply patches like this.
+
+The best way to avoid this tradeoff would be for the patches to go upstream.  What's the status of upstreaming them?
