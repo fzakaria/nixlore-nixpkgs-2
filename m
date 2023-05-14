@@ -1,16 +1,18 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 12.0.5 -> 12.0.6
-Date: Sun, 14 May 2023 09:53:51 +0000
-Message-ID: <231708.c1546858985@nixpkgs.nixlore.dev>
-In-Reply-To: <231708@nixpkgs.nixlore.dev>
-References: <231708@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsMusl.haskellPackages.foldl
+Date: Sun, 14 May 2023 10:17:04 +0000
+Message-ID: <231653.c1546863544@nixpkgs.nixlore.dev>
+In-Reply-To: <231653@nixpkgs.nixlore.dev>
+References: <231653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231708#issuecomment-1546858985
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231653#issuecomment-1546863544
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Roughly going through recent PRs, I found some reviews from @hax404 (#222199, #227270) but none from any other maintainer.
-Perhaps @lourkeur might also be interested in being added as a maintainer?
+Possibly not musl but kernel related:
+
+https://bbs.archlinux.org/viewtopic.php?id=282429
+https://discourse.haskell.org/t/facing-mmap-4096-bytes-at-nil-cannot-allocate-memory-youre-not-alone/6259
