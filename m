@@ -1,29 +1,17 @@
-From: "fleaz" <fleaz@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gphotos-sync: 3.04 -> 3.1.2
-Date: Sun, 14 May 2023 14:46:51 +0000
-Message-ID: <231480.rc1193160489@nixpkgs.nixlore.dev>
-In-Reply-To: <231480.rc1192901138@nixpkgs.nixlore.dev>
-References: <231480@nixpkgs.nixlore.dev> <231480.rc1192901138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zammad: 5.1.1 -> 5.4.1
+Date: Sun, 14 May 2023 14:47:01 +0000
+Message-ID: <231512.c1546916722@nixpkgs.nixlore.dev>
+In-Reply-To: <231512@nixpkgs.nixlore.dev>
+References: <231512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231480#discussion_r1193160489
-X-GitHub-Login: fleaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231512#issuecomment-1546916722
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/gphotos-sync/default.nix b/pkgs/tools/backup/gphotos-sync/default.nix
-> @@ -30,36 +16,36 @@ py.pkgs.buildPythonApplication rec {
-> [...]
->      ./skip-network-tests.patch
->    ];
->  
-> -  propagatedBuildInputs = with py.pkgs; [
-> +  postPatch = ''
-> +    sed -i 's/psutil==5.9.4/psutil/' setup.cfg
-> +    sed -i 's/exif==1.6.0/exif/' setup.cfg
-> +    '';
+> It does work, but upgrading in place might need some work (e.g. I needed to clean /var/lib/zammad before I got it working).
 
-Thanks, didn't knew about this :)
-
-Fixed.
+Could you check the upgrade instructions? Can we lock the state?
