@@ -1,43 +1,120 @@
-From: "Hugh O'Brien" <git@hughobrien.ie>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urbit: 2.1 -> 2.3
-Date: Sun, 14 May 2023 22:46:18 +0000
-Message-ID: <231947.patch.cdf661e2e5a0@nixpkgs.nixlore.dev>
-In-Reply-To: <231947@nixpkgs.nixlore.dev>
-References: <231947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sensor-state-data: 2.14.0 -> 2.15.1
+Date: Sun, 14 May 2023 22:49:22 +0000
+Message-ID: <231941.c1547018961@nixpkgs.nixlore.dev>
+In-Reply-To: <231941@nixpkgs.nixlore.dev>
+References: <231941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231947/commits/cdf661e2e5a0c233493560ddc72ac3d1a2e2c564
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231941#issuecomment-1547018961
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/urbit/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 231941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/urbit/default.nix b/pkgs/misc/urbit/default.nix
-index d0e1d3c5451c..e9f274523c45 100644
---- a/pkgs/misc/urbit/default.nix
-+++ b/pkgs/misc/urbit/default.nix
-@@ -10,15 +10,15 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "urbit";
--  version = "2.3";
-+  version = "2.5";
- 
-   src = fetchzip {
-     url = "https://github.com/urbit/vere/releases/download/vere-v${version}/${platform}.tgz";
-     sha256 = {
--      x86_64-linux = "sha256-7rPkEgJdCDkfz58VYOH2AH6s/048pySpmff0tfRkPqU=";
--      aarch64-linux = "sha256-8P0BNyaV+VxS2cl3ac2Ey7YC1b2A+DbfZZVpaI3agJw=";
--      x86_64-darwin = "sha256-EHYr3lG2WeHaFjO7CNcz5Ygv5MYzuFcCoX36hEXZVoo=";
--      aarch64-darwin = "sha256-lPuavLA73NtMC/yS/L1XwPljPnWw+9mcrw4RrqbVrnA=";
-+      x86_64-linux = "sha256-1Qd+bDrmsEQTYaJt1Na4FLWwA+lNib8M5j9c9Mr7hlU=";
-+      aarch64-linux = "sha256-kFCi5sbnlBRFsdqiqMJ3RaNg2PWEcU2D1JNbE5cNUrA=";
-+      x86_64-darwin = "sha256-Cp3q1npTSQIZyedXitNt/djFk3Nu8KDM/qzfhl+3i/o=";
-+      aarch64-darwin = "sha256-KhI0okRUEYa46z/prAIYxmj+BsjhExXm+2+rTnDQkg0=";
-     }.${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
-   };
- 
+  102 packages built:
+
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- python310Packages.atc-ble
+- python310Packages.atc-ble.dist
+- python310Packages.bluemaestro-ble
+- python310Packages.bluemaestro-ble.dist
+- python310Packages.bluetooth-sensor-state-data
+- python310Packages.bluetooth-sensor-state-data.dist
+- python310Packages.bthome-ble
+- python310Packages.bthome-ble.dist
+- python310Packages.govee-ble
+- python310Packages.govee-ble.dist
+- python310Packages.inkbird-ble
+- python310Packages.inkbird-ble.dist
+- python310Packages.kegtron-ble
+- python310Packages.kegtron-ble.dist
+- python310Packages.moat-ble
+- python310Packages.moat-ble.dist
+- python310Packages.mopeka-iot-ble
+- python310Packages.mopeka-iot-ble.dist
+- python310Packages.oralb-ble
+- python310Packages.oralb-ble.dist
+- python310Packages.pysnooz
+- python310Packages.pysnooz.dist
+- python310Packages.qingping-ble
+- python310Packages.qingping-ble.dist
+- python310Packages.rapt-ble
+- python310Packages.rapt-ble.dist
+- python310Packages.ruuvitag-ble
+- python310Packages.ruuvitag-ble.dist
+- python310Packages.sensor-state-data
+- python310Packages.sensor-state-data.dist
+- python310Packages.sensorpro-ble
+- python310Packages.sensorpro-ble.dist
+- python310Packages.sensorpush-ble
+- python310Packages.sensorpush-ble.dist
+- python310Packages.thermobeacon-ble
+- python310Packages.thermobeacon-ble.dist
+- python310Packages.thermopro-ble
+- python310Packages.thermopro-ble.dist
+- python310Packages.tilt-ble
+- python310Packages.tilt-ble.dist
+- python310Packages.xiaomi-ble
+- python310Packages.xiaomi-ble.dist
+- python311Packages.atc-ble
+- python311Packages.atc-ble.dist
+- python311Packages.bluemaestro-ble
+- python311Packages.bluemaestro-ble.dist
+- python311Packages.bluetooth-sensor-state-data
+- python311Packages.bluetooth-sensor-state-data.dist
+- python311Packages.bthome-ble
+- python311Packages.bthome-ble.dist
+- python311Packages.govee-ble
+- python311Packages.govee-ble.dist
+- python311Packages.inkbird-ble
+- python311Packages.inkbird-ble.dist
+- python311Packages.kegtron-ble
+- python311Packages.kegtron-ble.dist
+- python311Packages.moat-ble
+- python311Packages.moat-ble.dist
+- python311Packages.mopeka-iot-ble
+- python311Packages.mopeka-iot-ble.dist
+- python311Packages.oralb-ble
+- python311Packages.oralb-ble.dist
+- python311Packages.pysnooz
+- python311Packages.pysnooz.dist
+- python311Packages.qingping-ble
+- python311Packages.qingping-ble.dist
+- python311Packages.rapt-ble
+- python311Packages.rapt-ble.dist
+- python311Packages.ruuvitag-ble
+- python311Packages.ruuvitag-ble.dist
+- python311Packages.sensor-state-data
+- python311Packages.sensor-state-data.dist
+- python311Packages.sensorpro-ble
+- python311Packages.sensorpro-ble.dist
+- python311Packages.sensorpush-ble
+- python311Packages.sensorpush-ble.dist
+- python311Packages.thermobeacon-ble
+- python311Packages.thermobeacon-ble.dist
+- python311Packages.thermopro-ble
+- python311Packages.thermopro-ble.dist
+- python311Packages.tilt-ble
+- python311Packages.tilt-ble.dist
+- python311Packages.xiaomi-ble
+- python311Packages.xiaomi-ble.dist
