@@ -1,21 +1,17 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: Move artifact installation logic to the wrapper
-Date: Sun, 14 May 2023 06:26:43 +0000
-Message-ID: <231675.r1425493199@nixpkgs.nixlore.dev>
-In-Reply-To: <231675@nixpkgs.nixlore.dev>
-References: <231675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-firmware: 2.2.4 -> 2.2.5
+Date: Sun, 14 May 2023 07:05:34 +0000
+Message-ID: <231591.r1425497436@nixpkgs.nixlore.dev>
+In-Reply-To: <231591@nixpkgs.nixlore.dev>
+References: <231591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231675#pullrequestreview-1425493199
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231591#pullrequestreview-1425497436
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I like this idea. It makes sense for the wrapper to add platform artifacts if it's also doing other platform-specific things.
-
-If we ever patch the `flutter` symlink resolution to build the artifact derivation separately, this will likely be done in the wrapper too.
-
-Reviewed-by: hacker1024 <hacker1024@users.noreply.github.com>
+Reviewed-by: lblasc <lblasc@users.noreply.github.com>
