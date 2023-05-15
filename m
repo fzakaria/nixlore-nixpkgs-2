@@ -1,72 +1,22 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_tartan:_unstable-2021-12-23_=E2=86=92_unstable-2023?= =?utf-8?q?-05-15?=
-Date: Mon, 15 May 2023 21:24:03 +0000
-Message-ID: <232096.patch.b3b5c68c5526@nixpkgs.nixlore.dev>
-In-Reply-To: <232096@nixpkgs.nixlore.dev>
-References: <232096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.losant-rest: 1.17.3 -> 1.17.4
+Date: Mon, 15 May 2023 21:24:54 +0000
+Message-ID: <232087.c1548605852@nixpkgs.nixlore.dev>
+In-Reply-To: <232087@nixpkgs.nixlore.dev>
+References: <232087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232096/commits/b3b5c68c5526d131763ac6c7ed03431db32440d9
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232087#issuecomment-1548605852
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build.
+Result of `nixpkgs-review pr 232087` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://gitlab.freedesktop.org/tartan/tartan/-/compare/bd4ea95d8b3ce1258491e9fac7fcc37d2b241a16...6757cd29b5a33cf9496664cb03c6f4e61f150f19
----
- pkgs/development/tools/analysis/tartan/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+  4 packages built:
 
-diff --git a/pkgs/development/tools/analysis/tartan/default.nix b/pkgs/development/tools/analysis/tartan/default.nix
-index 1106d017cba1..3abd26925fb6 100644
---- a/pkgs/development/tools/analysis/tartan/default.nix
-+++ b/pkgs/development/tools/analysis/tartan/default.nix
-@@ -4,7 +4,7 @@
- , meson
- , ninja
- , pkg-config
--, llvmPackages
-+, llvmPackages_16
- , gobject-introspection
- , glib
- , unstableGitUpdater
-@@ -12,14 +12,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tartan";
--  version = "unstable-2021-12-23";
-+  version = "unstable-2023-05-15";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "tartan";
-     repo = "tartan";
--    rev = "bd4ea95d8b3ce1258491e9fac7fcc37d2b241a16";
--    sha256 = "l3duPt8Kh/JljzOV+Dm26XbS7gZ+mmFfYUYofWSJRyo=";
-+    rev = "6757cd29b5a33cf9496664cb03c6f4e61f150f19";
-+    sha256 = "f3I12zjkF7pfVCE+TTJMWh3Jg6fHFwjDcp2AWtmTpao=";
-   };
- 
-   nativeBuildInputs = [
-@@ -31,8 +31,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     gobject-introspection
-     glib
--    llvmPackages.libclang
--    llvmPackages.libllvm
-+    llvmPackages_16.libclang
-+    llvmPackages_16.libllvm
-   ];
- 
-   passthru = {
-@@ -40,6 +40,8 @@ stdenv.mkDerivation rec {
-       # The updater tries src.url by default, which does not exist for fetchFromGitLab (fetchurl).
-       url = "https://gitlab.freedesktop.org/tartan/tartan.git";
-     };
-+
-+    llvmPackages = llvmPackages_16;
-   };
- 
-   meta = with lib; {
+- python310Packages.losant-rest
+- python310Packages.losant-rest.dist
+- python311Packages.losant-rest
+- python311Packages.losant-rest.dist
