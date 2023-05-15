@@ -1,18 +1,18 @@
 From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] backgroundremover: init at 0.2.1
-Date: Mon, 15 May 2023 00:47:54 +0000
-Message-ID: <231950.c1547052183@nixpkgs.nixlore.dev>
+Date: Mon, 15 May 2023 00:49:34 +0000
+Message-ID: <231950.c1547052691@nixpkgs.nixlore.dev>
 In-Reply-To: <231950@nixpkgs.nixlore.dev>
 References: <231950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231950#issuecomment-1547052183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231950#issuecomment-1547052691
 X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231950` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 231950` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   12 packages built:
 
