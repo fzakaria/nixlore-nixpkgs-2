@@ -1,35 +1,53 @@
 From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] quarto: 1.2.475 -> 1.3.340
-Date: Mon, 15 May 2023 20:29:29 +0000
-Message-ID: <232090.patch.12e35e568f16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] quarto: allow overriding Python and R
+Date: Mon, 15 May 2023 20:29:30 +0000
+Message-ID: <232090.patch.c3e920b7e39c@nixpkgs.nixlore.dev>
 In-Reply-To: <232090@nixpkgs.nixlore.dev>
 References: <232090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232090/commits/12e35e568f169a78de1f3877f0badd538ea5510c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232090/commits/c3e920b7e39cb5da92922af73c9a6172fc461805
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/quarto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/quarto/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
-index dfe5e8721607..a0f7eeb06ff8 100644
+index a0f7eeb06ff8..845c73ca0942 100644
 --- a/pkgs/development/libraries/quarto/default.nix
 +++ b/pkgs/development/libraries/quarto/default.nix
-@@ -15,10 +15,10 @@
+@@ -11,6 +11,10 @@
+ , makeWrapper
+ , python3
+ , extraPythonPackages ? ps: with ps; []
++
++# Allow overriding the Python and R used by Quarto
++, QUARTO_PYTHON ? "${python3.withPackages (ps: with ps; [ jupyter ipython ] ++ (extraPythonPackages ps))}/bin/python3"
++, QUARTO_R ? "${rWrapper.override { packages = [ rPackages.rmarkdown ] ++ extraRPackages; }}/bin/R"
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "quarto";
--  version = "1.2.475";
-+  version = "1.3.340";
-   src = fetchurl {
-     url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${version}/quarto-${version}-linux-amd64.tar.gz";
--    sha256 = "sha256-oyKjDlTKt2fIzirOqgNRrpuM7buNCG5mmgIztPa28rY=";
-+    sha256 = "sha256-zGzn0nXTBghgVPP2zX7hN0vteTGjIj6JziRODOd4N/U";
-   };
+@@ -44,8 +48,8 @@ stdenv.mkDerivation rec {
+       --prefix QUARTO_PANDOC : ${pandoc}/bin/pandoc \
+       --prefix QUARTO_ESBUILD : ${esbuild}/bin/esbuild \
+       --prefix QUARTO_DART_SASS : ${nodePackages.sass}/bin/sass \
+-      --prefix QUARTO_R : ${rWrapper.override { packages = [ rPackages.rmarkdown ] ++ extraRPackages; }}/bin/R \
+-      --prefix QUARTO_PYTHON : ${python3.withPackages (ps: with ps; [ jupyter ipython ] ++ (extraPythonPackages ps))}/bin/python3
++      --prefix QUARTO_R : ${lib.escapeShellArg QUARTO_R} \
++      --prefix QUARTO_PYTHON : ${lib.escapeShellArg QUARTO_PYTHON}
+   '';
  
-   nativeBuildInputs = [
+   installPhase = ''
+@@ -58,7 +62,7 @@ stdenv.mkDerivation rec {
+       mv bin/* $out/bin
+       mv share/* $out/share
+ 
+-      runHook preInstall
++      runHook postInstall
+   '';
+ 
+   meta = with lib; {
