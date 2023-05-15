@@ -1,38 +1,44 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages_8_17.dpdgraph: init at 1.0+8.17
-Date: Mon, 15 May 2023 08:18:06 +0000
-Message-ID: <232003.patch.3418c22a365b@nixpkgs.nixlore.dev>
-In-Reply-To: <232003@nixpkgs.nixlore.dev>
-References: <232003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] muso: avoid build failure using an updated lockfile
+Date: Mon, 15 May 2023 08:18:18 +0000
+Message-ID: <232004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232003/commits/3418c22a365b98b039fb1640e568ecab1f65a1b7
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232004
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/dpdgraph/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/coq-modules/dpdgraph/default.nix b/pkgs/development/coq-modules/dpdgraph/default.nix
-index da26b0774d41..49333b416971 100644
---- a/pkgs/development/coq-modules/dpdgraph/default.nix
-+++ b/pkgs/development/coq-modules/dpdgraph/default.nix
-@@ -8,6 +8,7 @@ mkCoqDerivation {
-   repo = "coq-dpdgraph";
-   inherit version;
-   defaultVersion = lib.switch coq.coq-version [
-+    { case = "8.17"; out = "1.0+8.17"; }
-     { case = "8.16"; out = "1.0+8.16"; }
-     { case = "8.15"; out = "1.0+8.15"; }
-     { case = "8.14"; out = "1.0+8.14"; }
-@@ -22,6 +23,7 @@ mkCoqDerivation {
-     { case = "8.5";  out = "0.6"; }
-   ] null;
- 
-+  release."1.0+8.17".sha256 = "sha256-gcvL3vseLKEF9xinT0579jXBBaA5E3rJ5KaU8RfKtm4=";
-   release."1.0+8.16".sha256 = "sha256-xy4xcVHaD1OHBdGUzUy3SeZnHtOf1+UIh6YjUYFINm0=";
-   release."1.0+8.15".sha256 = "sha256:1pxr0gakcz297y8hhrnssv5j07ccd58pv7rh7qv5g7855pfqrkg7";
-   release."1.0+8.14".sha256 = "sha256:01pmi7jcc77431jii6x6nd4m8jg4vycachiyi1h6dx9rp3a2508s";
+Muso 2.0.0 has an outdated lock file that doesn't build with newer Rust versions anymore.
+
+This was fixed by quebin31/muso#14. To avoid increasing the complexity of this derivation (as we need to swap the lock file here), I went ahead and changed the source revision to the latest `main` commit.
+
+Looking at the diff (https://github.com/quebin31/muso/compare/68cc90869bcc0f202830a318fbfd6bb9bdb75a39...6dd1c6d3a82b21d4fb2606accf2f26179eb6eaf9) shows that the only significant change was this updated lock file, so this is effectively a backport.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232004
+base-commit: 746a5fc2e0bd4df5a9a6f809c5c3233e89a984f8
