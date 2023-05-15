@@ -1,15 +1,15 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minizinc: enable gecode and cbc solvers by default
-Date: Mon, 15 May 2023 08:01:31 +0000
-Message-ID: <228752.c1547375484@nixpkgs.nixlore.dev>
-In-Reply-To: <228752@nixpkgs.nixlore.dev>
-References: <228752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pam: enable unlocking ZFS home dataset
+Date: Mon, 15 May 2023 08:13:36 +0000
+Message-ID: <228956.c1547395042@nixpkgs.nixlore.dev>
+In-Reply-To: <228956@nixpkgs.nixlore.dev>
+References: <228956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228752#issuecomment-1547375484
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228956#issuecomment-1547395042
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Dekker1 Got it.  Thanks for checking.  When nixpkgs updates to gecode 6.3, then we can use the generated msc.  I'll go back to poking the nixpkgs matrix room for a reviewer/merger.
+Done.
