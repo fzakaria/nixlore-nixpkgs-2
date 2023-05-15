@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bodyclose: init at 2023-04-21
-Date: Mon, 15 May 2023 14:50:19 +0000
-Message-ID: <231990.merged.1684162219@nixpkgs.nixlore.dev>
-In-Reply-To: <231990@nixpkgs.nixlore.dev>
-References: <231990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sfwbar: init at `v1.0_beta11`
+Date: Mon, 15 May 2023 14:51:50 +0000
+Message-ID: <232048.c1548018718@nixpkgs.nixlore.dev>
+In-Reply-To: <232048@nixpkgs.nixlore.dev>
+References: <232048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231990
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232048#issuecomment-1548018718
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7780f8c3ccb7361dc5379ad6f0757bc787f2261b.
+@ofborg build sfwbar
