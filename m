@@ -1,40 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-notes: note ability to build powerpc64le-linux NixOS ISOs
-Date: Mon, 15 May 2023 07:30:22 +0000
-Message-ID: <231996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-notes: note ability to build powerpc64le-linux NixOS ISOs
+Date: Mon, 15 May 2023 07:30:23 +0000
+Message-ID: <231996.patch.2983698c4b4d@nixpkgs.nixlore.dev>
+In-Reply-To: <231996@nixpkgs.nixlore.dev>
+References: <231996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231996/commits/2983698c4b4d8c46c524f1e0c705163dda645786
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This commit adds a mention to the release notes of the fact that NixOS 23.05 can build installer ISOs for a new platform.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit adds a mention to the release notes of the fact that
+NixOS 23.05 can build installer ISOs for a new platform.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231996
-base-commit: fa06a3b646bd874366761de2f0e51ec81b01b33d
+ nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index e0f18cca17a1..0a35d3dbf05c 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -374,6 +374,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - The minimal ISO image now uses the `nixos/modules/profiles/minimal.nix` profile.
+ 
++- NixOS installer ISOs can now be built for `powerpc64le-linux`; see `nixos/modules/installer/sd-card/sd-image-powerpc64le.nix` and [PR 192672](https://github.com/NixOS/nixpkgs/pull/192672).  Hydra does not support this platform, so you must build the binaries yourself.
++
+ - The `ghcWithPackages` and `ghcWithHoogle` wrappers will now also symlink GHC's
+   and all included libraries' documentation to `$out/share/doc` for convenience.
+   If undesired, the old behavior can be restored by overriding the builders with
