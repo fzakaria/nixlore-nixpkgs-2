@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiosqlite: 0.18.0 -> 0.19.0
-Date: Mon, 15 May 2023 09:10:12 +0000
-Message-ID: <228605.merged.1684141812@nixpkgs.nixlore.dev>
-In-Reply-To: <228605@nixpkgs.nixlore.dev>
-References: <228605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] victoriametrics: 1.89.1 -> 1.91.0
+Date: Mon, 15 May 2023 09:17:14 +0000
+Message-ID: <228961.r1426125447@nixpkgs.nixlore.dev>
+In-Reply-To: <228961@nixpkgs.nixlore.dev>
+References: <228961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228605
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228961#pullrequestreview-1426125447
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d66db2b0f7175822b64c0a43e499260aae6a0c4.
+Approved.
+
+Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
