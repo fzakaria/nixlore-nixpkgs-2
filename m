@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gpib-ctypes: init at 0.3.0
-Date: Mon, 15 May 2023 07:46:00 +0000
-Message-ID: <231989.c1547350323@nixpkgs.nixlore.dev>
-In-Reply-To: <231989@nixpkgs.nixlore.dev>
-References: <231989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-notes: note ability to build powerpc64le-linux NixOS ISOs
+Date: Mon, 15 May 2023 07:46:28 +0000
+Message-ID: <231996.r1425956498@nixpkgs.nixlore.dev>
+In-Reply-To: <231996@nixpkgs.nixlore.dev>
+References: <231996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231989#issuecomment-1547350323
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231996#pullrequestreview-1425956498
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also missing training new line at the end of the file,
+Approved.
 
-https://github.com/NixOS/nixpkgs/actions/runs/4977647605/jobs/8906943716?pr=231989
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
