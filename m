@@ -1,60 +1,64 @@
 From: "Jay Rovacsek" <jay@rovacsek.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/46] dfdatetime: init at 20230225
-Date: Mon, 15 May 2023 13:30:58 +0000
-Message-ID: <232046.patch.1e6a67d8ce2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/46] dtfabric: init at 20221218
+Date: Mon, 15 May 2023 13:30:59 +0000
+Message-ID: <232046.patch.af7b46854440@nixpkgs.nixlore.dev>
 In-Reply-To: <232046@nixpkgs.nixlore.dev>
 References: <232046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046/commits/1e6a67d8ce2ac2bedbe9607bfc9b0e782749747e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046/commits/af7b468544409871283d7cc731f2f1c7e0d924a2
 X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dfdatetime/default.nix     | 21 +++++++++++++++++++
+ .../python-modules/dtfabric/default.nix       | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/dfdatetime/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dtfabric/default.nix
 
-diff --git a/pkgs/development/python-modules/dfdatetime/default.nix b/pkgs/development/python-modules/dfdatetime/default.nix
+diff --git a/pkgs/development/python-modules/dtfabric/default.nix b/pkgs/development/python-modules/dtfabric/default.nix
 new file mode 100644
-index 000000000000..769a1a70ccf3
+index 000000000000..485fd85ddb0b
 --- /dev/null
-+++ b/pkgs/development/python-modules/dfdatetime/default.nix
-@@ -0,0 +1,21 @@
-+{ buildPythonPackage, fetchPypi, lib }:
++++ b/pkgs/development/python-modules/dtfabric/default.nix
+@@ -0,0 +1,25 @@
++{ buildPythonPackage, fetchPypi, lib, pyyaml, mock }:
 +
 +buildPythonPackage rec {
-+  pname = "dfdatetime";
++  pname = "dtfabric";
 +
-+  version = "20230225";
++  version = "20221218";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-k7Wbxeyca1r9jrNzK+q5K/EGQhG/Zgbqy/VAEYoWB+U=";
++    sha256 = "sha256-E4HOdIBj0Mcy/PNDStwXmsjwW3WpZJYmFDDWvRaTPlU=";
 +  };
 +
++  nativeCheckInputs = [ mock ];
++
++  propagatedBuildInputs = [ pyyaml ];
++
 +  meta = with lib; {
-+    description = "dfDateTime, or Digital Forensics date and time, provides date and time objects to preserve accuracy and precision";
-+    downloadPage = "https://github.com/log2timeline/dfdatetime/releases";
-+    homepage = "https://github.com/log2timeline/dfdatetime";
++    description = "dtFabric, or data type fabric, is a project to manage data types and structures, as used in the libyal projects";
++    downloadPage = "https://github.com/libyal/dtfabric/releases";
++    homepage = "https://github.com/libyal/dtfabric/";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.jayrovacsek ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 375fce6e8eb4..fcff38b98cd5 100644
+index fcff38b98cd5..a2250b002350 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2478,6 +2478,8 @@ self: super: with self; {
+@@ -3001,6 +3001,8 @@ self: super: with self; {
  
-   devtools = callPackage ../development/python-modules/devtools { };
+   dtlssocket = callPackage ../development/python-modules/dtlssocket { };
  
-+  dfdatetime = callPackage ../development/python-modules/dfdatetime { };
++  dtfabric = callPackage ../development/python-modules/dtfabric { };
 +
-   diagrams = callPackage ../development/python-modules/diagrams { };
+   dtschema = callPackage ../development/python-modules/dtschema { };
  
-   diceware = callPackage ../development/python-modules/diceware { };
+   ducc0 = callPackage ../development/python-modules/ducc0 { };
