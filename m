@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlang: update to latest
-Date: Mon, 15 May 2023 23:29:19 +0000
-Message-ID: <231959.c1548750934@nixpkgs.nixlore.dev>
-In-Reply-To: <231959@nixpkgs.nixlore.dev>
-References: <231959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cheetah3: 3.2.6.post2 -> 3.3.1
+Date: Mon, 15 May 2023 23:31:00 +0000
+Message-ID: <232005.merged.1684193460@nixpkgs.nixlore.dev>
+In-Reply-To: <232005@nixpkgs.nixlore.dev>
+References: <232005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231959#issuecomment-1548750934
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232005
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @AndersonTorres I needed to disable checks for tinycc static, let me know if that is not ok.
-
-Fell free to do as needed.
+Merged into master as eb585b2872fb5a14e556d2216e3fa8c18ab49a61.
