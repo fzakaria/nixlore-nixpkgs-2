@@ -1,59 +1,59 @@
 From: "Jay Rovacsek" <jay@rovacsek.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/46] libmsiecf-python: init at 20221024
-Date: Mon, 15 May 2023 13:31:19 +0000
-Message-ID: <232046.patch.afbb79218d1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/46] libolecf-python: init at 20221024
+Date: Mon, 15 May 2023 13:31:20 +0000
+Message-ID: <232046.patch.4db40ca58447@nixpkgs.nixlore.dev>
 In-Reply-To: <232046@nixpkgs.nixlore.dev>
 References: <232046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046/commits/afbb79218d1d6b91f5d42b3a3cc0c35ea44d0bf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046/commits/4db40ca5844791e437cf085972218d9b11e70ba8
 X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libmsiecf-python/default.nix              | 21 +++++++++++++++++++
+ .../libolecf-python/default.nix               | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/libmsiecf-python/default.nix
+ create mode 100644 pkgs/development/python-modules/libolecf-python/default.nix
 
-diff --git a/pkgs/development/python-modules/libmsiecf-python/default.nix b/pkgs/development/python-modules/libmsiecf-python/default.nix
+diff --git a/pkgs/development/python-modules/libolecf-python/default.nix b/pkgs/development/python-modules/libolecf-python/default.nix
 new file mode 100644
-index 000000000000..a5ed494dd4fb
+index 000000000000..fa24141082b2
 --- /dev/null
-+++ b/pkgs/development/python-modules/libmsiecf-python/default.nix
++++ b/pkgs/development/python-modules/libolecf-python/default.nix
 @@ -0,0 +1,21 @@
 +{ buildPythonPackage, fetchPypi, lib }:
 +
 +buildPythonPackage rec {
-+  pname = "libmsiecf-python";
++  pname = "libolecf-python";
 +
 +  version = "20221024";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-8Ch7mVkgUFEFWquOq/oamOTFd63/vQ1QOuxTdVSoiLg=";
++    sha256 = "sha256-Wtj5f5NRxzc4x49Gh6gqIJ4UZvcEPuGp6NiAqry23qQ=";
 +  };
 +
 +  meta = with lib; {
-+    description = "Python bindings module for libmsiecf";
-+    downloadPage = "https://github.com/libyal/libmsiecf/releases";
-+    homepage = "https://github.com/libyal/libmsiecf/";
++    description = "Python bindings module for libolecf";
++    downloadPage = "https://github.com/libyal/libolecf/releases";
++    homepage = "https://github.com/libyal/libolecf/";
 +    license = licenses.lgpl3Plus;
 +    maintainers = [ maintainers.jayrovacsek ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2bf3533edb4d..2244290015c6 100644
+index 2244290015c6..0843b8f799db 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5700,6 +5700,8 @@ self: super: with self; {
+@@ -5702,6 +5702,8 @@ self: super: with self; {
  
-   libsavitar = callPackage ../development/python-modules/libsavitar { };
+   libmsiecf-python = callPackage ../development/python-modules/libmsiecf-python { };
  
-+  libmsiecf-python = callPackage ../development/python-modules/libmsiecf-python { };
++  libolecf-python = callPackage ../development/python-modules/libolecf-python { };
 +
  
    libsixel = callPackage ../development/python-modules/libsixel {
