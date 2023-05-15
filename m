@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] termbook: fix build, install shell completions
-Date: Mon, 15 May 2023 10:45:42 +0000
-Message-ID: <231933.c1547622741@nixpkgs.nixlore.dev>
-In-Reply-To: <231933@nixpkgs.nixlore.dev>
-References: <231933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.numpyro: add missing input for tests
+Date: Mon, 15 May 2023 10:46:53 +0000
+Message-ID: <231808.c1547624609@nixpkgs.nixlore.dev>
+In-Reply-To: <231808@nixpkgs.nixlore.dev>
+References: <231808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231933#issuecomment-1547622741
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231808#issuecomment-1547624609
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Saw this on zh.fail fail on Friday when filtering for packages I'm maintaining; put down a note to fix it on Monday and woke up this, thanks a lot! :rocket:
+`sunpy`, `pymc` and `bambi` are already broken.
