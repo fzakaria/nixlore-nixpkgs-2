@@ -1,13 +1,13 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mlxbf-bootctl: init at 1.1-6
-Date: Mon, 15 May 2023 14:49:13 +0000
-Message-ID: <232051.rc1193955292@nixpkgs.nixlore.dev>
+Date: Mon, 15 May 2023 14:49:27 +0000
+Message-ID: <232051.rc1193955600@nixpkgs.nixlore.dev>
 In-Reply-To: <232051.rc1193933168@nixpkgs.nixlore.dev>
 References: <232051@nixpkgs.nixlore.dev> <232051.rc1193933168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232051#discussion_r1193955292
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232051#discussion_r1193955600
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p "$out"/bin
 > +    cp -a mlxbf-bootctl "$out"/bin/
 
-`install -D mlxbf-bootctl $out/bin/mlxbf-bootctl` This is what you wanted, right?
+yes sir
