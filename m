@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nnn: include desktop icon, build with emoji, unbreak nerdfonts icons
-Date: Sun, 14 May 2023 21:10:42 +0000
-Message-ID: <230466.closed.1684098642@nixpkgs.nixlore.dev>
-In-Reply-To: <230466@nixpkgs.nixlore.dev>
-References: <230466@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: futhark
+Date: Mon, 15 May 2023 05:32:11 +0000
+Message-ID: <230127.c1547217448@nixpkgs.nixlore.dev>
+In-Reply-To: <230127@nixpkgs.nixlore.dev>
+References: <230127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230466
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230127#issuecomment-1547217448
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This builds fine now.  If the issue was indeed a corrupted cache, then it was fixed when the hashes changed.
