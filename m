@@ -1,15 +1,15 @@
-From: "benwbooth" <benwbooth@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insync-v3: 3.3.5.40925 -> 3.8.5.50499
-Date: Mon, 15 May 2023 16:06:37 +0000
-Message-ID: <230932.c1548145575@nixpkgs.nixlore.dev>
-In-Reply-To: <230932@nixpkgs.nixlore.dev>
-References: <230932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuplot: fix cross-compilation by disabling docs and demos
+Date: Mon, 15 May 2023 21:16:21 +0000
+Message-ID: <230734.c1548593228@nixpkgs.nixlore.dev>
+In-Reply-To: <230734@nixpkgs.nixlore.dev>
+References: <230734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230932#issuecomment-1548145575
-X-GitHub-Login: benwbooth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230734#issuecomment-1548593228
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, can you please add the .desktop files and icons to the insync package? Thanks!
+@ofborg eval
