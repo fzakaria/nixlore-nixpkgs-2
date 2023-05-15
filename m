@@ -1,15 +1,37 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mangohud: add bitness suffix to layer name
-Date: Mon, 15 May 2023 11:42:28 +0000
-Message-ID: <231874.merged.1684150948@nixpkgs.nixlore.dev>
-In-Reply-To: <231874@nixpkgs.nixlore.dev>
-References: <231874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.numpyro: add missing input for tests
+Date: Mon, 15 May 2023 11:43:21 +0000
+Message-ID: <231808.c1547698965@nixpkgs.nixlore.dev>
+In-Reply-To: <231808@nixpkgs.nixlore.dev>
+References: <231808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231874
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231808#issuecomment-1547698965
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 746a5fc2e0bd4df5a9a6f809c5c3233e89a984f8.
+Result of `nixpkgs-review pr 231808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages failed to build:
+
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.sunpy
+- python310Packages.sunpy.dist
+- python311Packages.sunpy
+- python311Packages.sunpy.dist
+
+  8 packages built:
+
+- python310Packages.arviz
+- python310Packages.arviz.dist
+- python310Packages.h5netcdf
+- python310Packages.h5netcdf.dist
+- python310Packages.numpyro
+- python310Packages.numpyro.dist
+- python311Packages.h5netcdf
+- python311Packages.h5netcdf.dist
