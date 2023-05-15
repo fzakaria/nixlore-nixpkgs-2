@@ -1,38 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.extractcode: add missing input six
-Date: Mon, 15 May 2023 10:14:39 +0000
-Message-ID: <232016.patch.e232bbd926aa@nixpkgs.nixlore.dev>
-In-Reply-To: <232016@nixpkgs.nixlore.dev>
-References: <232016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pgadmin4: 7.0 -> 7.1
+Date: Mon, 15 May 2023 10:19:07 +0000
+Message-ID: <232012.c1547586729@nixpkgs.nixlore.dev>
+In-Reply-To: <232012@nixpkgs.nixlore.dev>
+References: <232012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232016/commits/e232bbd926aa692cbbc1ddfeb4635714a0a7549d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232012#issuecomment-1547586729
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/extractcode/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/development/python-modules/extractcode/default.nix b/pkgs/development/python-modules/extractcode/default.nix
-index c2193539814a..612ee8b84375 100644
---- a/pkgs/development/python-modules/extractcode/default.nix
-+++ b/pkgs/development/python-modules/extractcode/default.nix
-@@ -8,6 +8,7 @@
- , pytestCheckHook
- , pythonOlder
- , setuptools-scm
-+, six
- , typecode
- }:
- 
-@@ -40,6 +41,7 @@ buildPythonPackage rec {
-     patch
-     extractcode-libarchive
-     extractcode-7z
-+    six
-   ];
- 
-   nativeCheckInputs = [
+Result of `nixpkgs-review pr 232012` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
