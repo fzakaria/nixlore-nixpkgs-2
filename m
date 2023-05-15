@@ -1,13 +1,13 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] restic: add persistent default for timer unit
-Date: Mon, 15 May 2023 13:07:47 +0000
-Message-ID: <232007.rc1193812362@nixpkgs.nixlore.dev>
+Date: Mon, 15 May 2023 13:10:38 +0000
+Message-ID: <232007.rc1193816091@nixpkgs.nixlore.dev>
 In-Reply-To: <232007.rc1193806936@nixpkgs.nixlore.dev>
 References: <232007@nixpkgs.nixlore.dev> <232007.rc1193806936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232007#discussion_r1193812362
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232007#discussion_r1193816091
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >              RandomizedDelaySec = "5h";
 > +            Persistent = true;
 
-Would make sense. Do you want me todo that?
+That's a great suggestion, as `daily` means `*-*-* 00:00:00`, so the current default simply means the backup never runs for many people.
