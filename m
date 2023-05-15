@@ -1,12 +1,12 @@
 From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] openslp: update broken patch URLs
-Date: Mon, 15 May 2023 14:25:49 +0000
-Message-ID: <232053.patch.7b17416a3cbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] SDL_classic: update broken patch URL
+Date: Mon, 15 May 2023 14:25:50 +0000
+Message-ID: <232053.patch.247fce9fe8c4@nixpkgs.nixlore.dev>
 In-Reply-To: <232053@nixpkgs.nixlore.dev>
 References: <232053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232053/commits/7b17416a3cbef61847841d96b6b4b66f2b875df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232053/commits/247fce9fe8c489b6e97fd3cb4210cc8e41288804
 X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,25 +15,19 @@ Content-Transfer-Encoding: 8bit
 https://src.fedoraproject.org/cgit/ does not exist anymore, and the
 automatic redirects are not 100% accurate.
 ---
- pkgs/development/libraries/openslp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/SDL/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/openslp/default.nix b/pkgs/development/libraries/openslp/default.nix
-index 7ebbd9ad5ce4..6e03138adfae 100644
---- a/pkgs/development/libraries/openslp/default.nix
-+++ b/pkgs/development/libraries/openslp/default.nix
-@@ -12,12 +12,12 @@ stdenv.mkDerivation rec {
-   patches = [
+diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
+index 5299135e9fe4..e82220b2398e 100644
+--- a/pkgs/development/libraries/SDL/default.nix
++++ b/pkgs/development/libraries/SDL/default.nix
+@@ -89,7 +89,7 @@ stdenv.mkDerivation rec {
+     # Ticket: https://bugs.freedesktop.org/show_bug.cgi?id=27222
      (fetchpatch {
-       name = "openslp-2.0.0-null-pointer-deref.patch";
--      url = "https://src.fedoraproject.org/cgit/rpms/openslp.git/plain/openslp-2.0.0-null-pointer-deref.patch";
-+      url = "https://src.fedoraproject.org/rpms/openslp/raw/696fd55ae4fcea7beda0a25131dca8bfb14bbdf9/f/openslp-2.0.0-null-pointer-deref.patch";
-       sha256 = "186f3rj3z2lf5h1lpbhqk0szj2a9far1p3mjqg6422f29yjfnz6a";
+       name = "SDL_SetGamma.patch";
+-      url = "https://src.fedoraproject.org/cgit/rpms/SDL.git/plain/SDL-1.2.15-x11-Bypass-SetGammaRamp-when-changing-gamma.patch?id=04a3a7b1bd88c2d5502292fad27e0e02d084698d";
++      url = "https://src.fedoraproject.org/rpms/SDL/raw/7a07323e5cec08bea6f390526f86a1ce5341596d/f/SDL-1.2.15-x11-Bypass-SetGammaRamp-when-changing-gamma.patch";
+       sha256 = "0x52s4328kilyq43i7psqkqg7chsfwh0aawr50j566nzd7j51dlv";
      })
-     (fetchpatch {
-       name = "openslp-2.0.0-CVE-2016-7567.patch";
--      url = "https://src.fedoraproject.org/cgit/rpms/openslp.git/plain/openslp-2.0.0-cve-2016-7567.patch";
-+      url = "https://src.fedoraproject.org/rpms/openslp/raw/696fd55ae4fcea7beda0a25131dca8bfb14bbdf9/f/openslp-2.0.0-cve-2016-7567.patch";
-       sha256 = "0zp61axx93b7nrbsyhn2x4dnw7n9y6g4rys21hyqxk4khrnc2yr9";
-     })
-     ./CVE-2016-4912.patch
+     # Fix a build failure on OS X Mavericks
