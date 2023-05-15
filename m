@@ -1,60 +1,82 @@
-From: "Jay Rovacsek" <jay@rovacsek.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/46] libvslvm-python: init at 20221025
+Subject: [PATCH 1/2] frogmouth: init at 0.5.0
 Date: Mon, 15 May 2023 13:31:32 +0000
-Message-ID: <232046.patch.d87850255419@nixpkgs.nixlore.dev>
-In-Reply-To: <232046@nixpkgs.nixlore.dev>
-References: <232046@nixpkgs.nixlore.dev>
+Message-ID: <232047.patch.2632233a8a0c@nixpkgs.nixlore.dev>
+In-Reply-To: <232047@nixpkgs.nixlore.dev>
+References: <232047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046/commits/d87850255419d5fde0e1078402ac5199f2fc2a0d
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232047/commits/2632233a8a0c21f6cc53ae77a9419539883e9524
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libvslvm-python/default.nix               | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/libvslvm-python/default.nix
+ pkgs/tools/text/frogmouth/default.nix | 43 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/tools/text/frogmouth/default.nix
 
-diff --git a/pkgs/development/python-modules/libvslvm-python/default.nix b/pkgs/development/python-modules/libvslvm-python/default.nix
+diff --git a/pkgs/tools/text/frogmouth/default.nix b/pkgs/tools/text/frogmouth/default.nix
 new file mode 100644
-index 000000000000..5fef421d21b9
+index 000000000000..3ce784b5aa2d
 --- /dev/null
-+++ b/pkgs/development/python-modules/libvslvm-python/default.nix
-@@ -0,0 +1,21 @@
-+{ buildPythonPackage, fetchPypi, lib }:
++++ b/pkgs/tools/text/frogmouth/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
 +
-+buildPythonPackage rec {
-+  pname = "libvslvm-python";
++python3.pkgs.buildPythonApplication rec {
++  pname = "frogmouth";
++  version = "0.5.0";
++  format = "pyproject";
 +
-+  version = "20221025";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-IUqSzlsTqZcqYBBXjY4MyRnOL6/Ks4FgBVN3fi70uA8=";
++  src = fetchFromGitHub {
++    owner = "Textualize";
++    repo = "frogmouth";
++    rev = "v${version}";
++    hash = "sha256-5MNQ78zwjtenHDjy2g1rjiq4HvFie7uUSlMwZu6RmXg=";
 +  };
++
++  nativeBuildInputs = [
++    python3.pkgs.poetry-core
++    python3.pkgs.pythonRelaxDepsHook
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    httpx
++    textual
++    typing-extensions
++    xdg
++  ];
++
++  pythonRelaxDeps = [
++    "xdg"
++  ];
++
++  pythonImportsCheck = [ "frogmouth" ];
 +
 +  meta = with lib; {
-+    description = "Python bindings module for libvslvm";
-+    downloadPage = "https://github.com/libyal/libvslvm/releases";
-+    homepage = "https://github.com/libyal/libvslvm/";
-+    license = licenses.lgpl3Plus;
-+    maintainers = [ maintainers.jayrovacsek ];
-+    platforms = platforms.unix;
++    description = "A Markdown browser for your terminal";
++    homepage = "https://github.com/Textualize/frogmouth";
++    changelog = "https://github.com/Textualize/frogmouth/blob/${src.rev}/ChangeLog.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 23167ef369df..c7580a6f2a23 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5771,6 +5771,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a14e5983d1e6..2d28953f237e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4833,6 +4833,8 @@ with pkgs;
  
-   libvshadow-python = callPackage ../development/python-modules/libvshadow-python { };
+   frei = callPackage ../tools/misc/frei { };
  
-+  libvslvm-python = callPackage ../development/python-modules/libvslvm-python { };
++  frogmouth = callPackage ../tools/text/frogmouth { };
 +
-   libxml2 = (toPythonModule (pkgs.libxml2.override {
-     pythonSupport = true;
-     inherit python;
+   fselect = callPackage ../tools/misc/fselect { };
+ 
+   fsmon = callPackage ../tools/misc/fsmon { };
