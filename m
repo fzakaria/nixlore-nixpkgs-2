@@ -1,77 +1,102 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vlang: update to latest
-Date: Mon, 15 May 2023 02:01:56 +0000
-Message-ID: <231959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vlang: weekly.2022.20 -> weekly.2023.19
+Date: Mon, 15 May 2023 02:01:57 +0000
+Message-ID: <231959.patch.0c1c7b751294@nixpkgs.nixlore.dev>
+In-Reply-To: <231959@nixpkgs.nixlore.dev>
+References: <231959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231959/commits/0c1c7b751294f6eac3fe0d6b1b8bc88c14b236a0
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I had a go at an update of vlang.
-here is where I am at.
-On darwin, I've got a failure almost immediately with
-```
-vlang> cc  -std=gnu99 -w -o v1.exe /nix/store/2pn7pylgi3lhjjkp64456j5afdlv93r0-source/v.c -lm -lpthread
-vlang> In file included from /nix/store/2pn7pylgi3lhjjkp64456j5afdlv93r0-source/v.c:1986:
-vlang> /nix/store/c834w8pg8ypl9lcaxqgj2bpsxbv518rn-Libsystem-1238.60.2/include/sys/ptrace.h:99:38: error:
-unknown type name 'caddr_t'
-vlang> int     ptrace(int _request, pid_t _pid, caddr_t _addr, int _data);
-vlang>                                          ^
-vlang> 1 error generated.
-vlang> make: *** [GNUmakefile:113: all] Error 1
-```
-on linux, I get the thing to compilation to finish, but upon the ldd step I get a
-```
-> cc  -std=gnu99 -w -o v1.exe /nix/store/2pn7pylgi3lhjjkp64456j5afdlv93r0-source/v.c -lm -lpthread
-vlang> ./v1.exe -no-parallel -o v2.exe  cmd/v
-vlang> ./v2.exe -nocache -o ./v  cmd/v
-vlang> rm -rf v1.exe v2.exe
-vlang> ==================
-vlang> tcc: error: file '/build/source/thirdparty/tcc/lib/libgc.a' not found
-vlang> ...
-vlang> ==================
-vlang> (Use `v -cg` to print the entire error message)
-vlang>
-vlang> builder error:
-vlang> ==================
-vlang>
-vlang> This is a compiler bug, please report it using `v bug file.v`.
-vlang>
-vlang> https://github.com/vlang/v/issues/new/choose
-vlang>
-vlang> You can also use #help on Discord: https://discord.gg/vlang
-vlang>
-vlang> make: *** [GNUmakefile:117: all] Error 1
-```
-@Madouura I know you've worked on this before, you might have a better idea than me.
-I originally thought it was a missing libgc library, so I pulled that repo and built it, but it doesn't provide libgc.a file, not in the normal derivation nor in the dev version. So not sure how to continue ther.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231959
-base-commit: 8c00e98e42c4a9b6a3b01f634af745ea606be82e
+ pkgs/development/compilers/vlang/default.nix | 50 ++++++++++++--------
+ 1 file changed, 31 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
+index 64ccb2fc16e6..81c9f414d8e8 100644
+--- a/pkgs/development/compilers/vlang/default.nix
++++ b/pkgs/development/compilers/vlang/default.nix
+@@ -1,30 +1,31 @@
+-{ lib, stdenv, fetchFromGitHub, glfw, freetype, openssl, makeWrapper, upx }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "vlang";
+-  version = "weekly.2022.20";
+-
+-  src = fetchFromGitHub {
+-    owner = "vlang";
+-    repo = "v";
+-    rev = version;
+-    sha256 = "1isbyfs98bdbm2qjf7q4bqbpsmdiqlavn3gznwr12bkvhnsf4j3x";
+-  };
++{ lib, stdenv, fetchFromGitHub, glfw, freetype, openssl, makeWrapper, upx, pkgsStatic, xorg, binaryen }:
+ 
++let
++  version = "weekly.2023.19";
+   # Required for bootstrap.
+   vc = fetchFromGitHub {
+     owner = "vlang";
+     repo = "vc";
+-    rev = "167f262866090493650f58832d62d910999dd5a4";
+-    sha256 = "1xax8355qkrccjcmx24gcab88xnrqj15mhqy0bgp3v2rb1hw1n3a";
++    rev = "f7c2b5f2a0738d0d236161c9de9f31dd0280ac86";
++    sha256 = "sha256-xU3TvyNgc0o4RCsHtoC6cZTNaue2yuAiolEOvP37TKA=";
+   };
+-
+   # Required for vdoc.
+   markdown = fetchFromGitHub {
+     owner = "vlang";
+     repo = "markdown";
+-    rev = "bbbd324a361e404ce0682fc00666df3a7877b398";
+-    sha256 = "0cawzizr3rjz81blpvxvxrcvcdai1adj66885ss390444qq1fnv7";
++    rev = "6e970bd0a7459ad7798588f1ace4aa46c5e789a2";
++    hash = "sha256-hFf7c8ZNMU1j7fgmDakuO7tBVr12Wq0dgQddJnkMajE=";
++  };
++in
++stdenv.mkDerivation {
++  pname = "vlang";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "vlang";
++    repo = "v";
++    rev = version;
++    sha256 = "sha256-fHn1z2q3LmSycCOa1ii4DoHvbEW4uJt3Psq3/VuZNVQ=";
+   };
+ 
+   propagatedBuildInputs = [ glfw freetype openssl ]
+@@ -34,17 +35,28 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "local=1"
+-    "VC=${vc}"
+   ];
+ 
++  env.VC = vc;
++  # libX11.dev and xorg.xorgproto are needed because of
++  # builder error: Header file <X11/Xlib.h>, needed for module `clipboard.x11` was not found. Please install a package with the X11 development headers, for example: `apt-get install libx11-dev`.
++  # libXau, libxcb, libXdmcp need to be static if you use static gcc otherwise
++  # /nix/store/xnk2z26fqy86xahiz3q797dzqx96sidk-glibc-2.37-8/lib/libc.so.6: undefined reference to `_rtld_glob al_ro@GLIBC_PRIVATE'
++  env.VFLAGS = "-cc ${pkgsStatic.gcc}/bin/gcc -no-retry-compilation -cflags -I${xorg.libX11.dev}/include -cflags -I${xorg.xorgproto}/include -ldflags -L${binaryen}/lib -ldflags -L${pkgsStatic.xorg.libX11}/lib -ldflags -L${pkgsStatic.xorg.libxcb}/lib -ldflags -lxcb -ldflags -L${pkgsStatic.xorg.libXau}/lib -ldflags -lXau -ldflags -L${pkgsStatic.xorg.libXdmcp}/lib -ldflags -lXdmcp";
++
+   preBuild = ''
+     export HOME=$(mktemp -d)
++    mkdir -p ./thirdparty/tcc/lib
++    # this step is not needed it's just to silence a warning
++    # we don't use tcc at all since it fails on a missing libatomic
++    ln -s ${pkgsStatic.tinycc}/bin/tcc ./thirdparty/tcc/tcc.exe
++    cp -r ${pkgsStatic.boehmgc}/lib/* ./thirdparty/tcc/lib
+   '';
+ 
+   # vcreate_test.v requires git, so we must remove it when building the tools.
+   # vtest.v fails on Darwin, so let's just disable it for now.
+   preInstall = ''
+-    mv cmd/tools/vcreate_test.v $HOME/vcreate_test.v
++    mv cmd/tools/vcreate/vcreate_test.v $HOME/vcreate_test.v
+   '' + lib.optionalString stdenv.isDarwin ''
+     mv cmd/tools/vtest.v $HOME/vtest.v
+   '';
