@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] muso: avoid build failure using an updated lockfile
-Date: Mon, 15 May 2023 08:57:45 +0000
-Message-ID: <232004.r1426090153@nixpkgs.nixlore.dev>
-In-Reply-To: <232004@nixpkgs.nixlore.dev>
-References: <232004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcpuid: Fix NetBSD cross build
+Date: Mon, 15 May 2023 08:57:53 +0000
+Message-ID: <231973.c1547455991@nixpkgs.nixlore.dev>
+In-Reply-To: <231973@nixpkgs.nixlore.dev>
+References: <231973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232004#pullrequestreview-1426090153
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231973#issuecomment-1547455991
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+The right way is probably to do this in libcpuid/Makefile.am, for the platforms that use `pthread_*` functions in cpuid_main.c (looks like Dragonfly and NetBSD).  Upstream is responsive to BSD fixes, so best thing to do is probably submit a fix there and let them guide us.
