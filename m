@@ -1,40 +1,71 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "Miao, ZhiCheng" <zhicheng.miao@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] owncloud: 3.2.1 -> 4.0.0
-Date: Mon, 15 May 2023 14:49:05 +0000
-Message-ID: <232056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] owncloud: 3.2.1 -> 4.0.0
+Date: Mon, 15 May 2023 14:49:06 +0000
+Message-ID: <232056.patch.696596a8a0c9@nixpkgs.nixlore.dev>
+In-Reply-To: <232056@nixpkgs.nixlore.dev>
+References: <232056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232056/commits/696596a8a0c9b0c00764051c399569a1583765df
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade owncloud 3.2.1 -> 4.0.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [-] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232056
-base-commit: e4d36f60ce6338ff59dc0c165fcca7e73bff81f9
+ pkgs/applications/networking/owncloud-client/default.nix   | 7 ++-----
+ .../owncloud-client/libre-graph-api-cpp-qt-client.nix      | 4 ++--
+ 2 files changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/owncloud-client/default.nix b/pkgs/applications/networking/owncloud-client/default.nix
+index 36b1b88696ff..007ec063e04b 100644
+--- a/pkgs/applications/networking/owncloud-client/default.nix
++++ b/pkgs/applications/networking/owncloud-client/default.nix
+@@ -14,7 +14,7 @@
+ 
+ mkDerivation rec {
+   pname = "owncloud-client";
+-  version = "3.2.1";
++  version = "4.0.0";
+ 
+   libregraph = callPackage ./libre-graph-api-cpp-qt-client.nix { };
+ 
+@@ -22,7 +22,7 @@ mkDerivation rec {
+     owner = "owncloud";
+     repo = "client";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-39tpvzlTy3KRxg8DzCQW2VnsaLqJ+dNQRur2TqRZytE=";
++    hash = "sha256-KZ/e8ISQ4FNgT/mtKSlOCa3WQ0lRSaqNIhQn6al6NSM=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config cmake extra-cmake-modules ];
+@@ -35,9 +35,6 @@ mkDerivation rec {
+   cmakeFlags = [
+     "-UCMAKE_INSTALL_LIBDIR"
+     "-DNO_SHIBBOLETH=1"
+-    # https://github.com/owncloud/client/issues/10537#issuecomment-1447965096
+-    # NB! From 4.0 it may be turned off by default
+-    "-DWITH_AUTO_UPDATER=OFF"
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/applications/networking/owncloud-client/libre-graph-api-cpp-qt-client.nix b/pkgs/applications/networking/owncloud-client/libre-graph-api-cpp-qt-client.nix
+index fb089cf09970..d94ff02b6f0d 100644
+--- a/pkgs/applications/networking/owncloud-client/libre-graph-api-cpp-qt-client.nix
++++ b/pkgs/applications/networking/owncloud-client/libre-graph-api-cpp-qt-client.nix
+@@ -7,13 +7,13 @@
+ 
+ mkDerivation rec {
+   pname = "libre-graph-api-cpp-qt-client";
+-  version = "0.13.2";
++  version = "1.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "owncloud";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-gbrA8P+ukQAiF2czC2szw3fJv1qoPJyMQ72t7PqB5/s=";
++    hash = "sha256-wbdamPi2XSLWeprrYZtBUDH1A2gdp6/5geFZv+ZqSWk=";
+   };
+ 
+   sourceRoot = "source/client";
