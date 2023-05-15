@@ -1,28 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/river: init module
-Date: Mon, 15 May 2023 09:45:42 +0000
-Message-ID: <232011.rc1193596785@nixpkgs.nixlore.dev>
-In-Reply-To: <232011.rc1193589521@nixpkgs.nixlore.dev>
-References: <232011@nixpkgs.nixlore.dev> <232011.rc1193589521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Add Nixpkgs invocation helper modules
+Date: Mon, 15 May 2023 09:47:21 +0000
+Message-ID: <231940.rc1193598606@nixpkgs.nixlore.dev>
+In-Reply-To: <231940.patch.4f51d81b0aa4@nixpkgs.nixlore.dev>
+References: <231940@nixpkgs.nixlore.dev> <231940.patch.4f51d81b0aa4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232011#discussion_r1193596785
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231940#discussion_r1193598606
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/river.nix b/nixos/modules/programs/river.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    };
+> diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
+> @@ -189,6 +189,13 @@ The following attributes can be passed in [`config`](#chap-packageconfig).
+>  <include xmlns="http://www.w3.org/2001/XInclude" href="../doc-support/result/config-options.docbook.xml"/>
+>  ```
+>  
+> +## Calling Nixpkgs from the Module System {#sec-invoke-nixpkgs-by-module}
 > +
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = optional (cfg.package != null) cfg.package ++ cfg.extraPackages;
-> +
-> +    security = {
+> +For [module system](#module-system) application authors, Nixpkgs provides a reusable module for the purpose of invoking Nixpkgs. Most users should not have to be aware of this. The documentation for its options is meant to be re-exposed in the application's documentation and is therefore not repeated here.
 
-Indeed it is. What would be a good way to factor it out ?
-Add some kind of `wayland-window-manager.nix` file that would get imported by both `sway` and `river` ?
+By "module system application" you mean things like Home Manager? I'm not sure what you mean here.
