@@ -1,66 +1,97 @@
 From: "michaelBelsanti" <quasigod-io@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3.pkgs.inputs: init at 0.5
-Date: Mon, 15 May 2023 17:01:07 +0000
-Message-ID: <232065.patch.62701987a613@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3.pkgs.steam: init at 1.4.3
+Date: Mon, 15 May 2023 17:01:08 +0000
+Message-ID: <232065.patch.3940bac37cbd@nixpkgs.nixlore.dev>
 In-Reply-To: <232065@nixpkgs.nixlore.dev>
 References: <232065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232065/commits/62701987a613e085643db394eaa63654d39c2997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232065/commits/3940bac37cbd33e8bb31a33a6f4bc93b82fdafdd
 X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/inputs/default.nix         | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/inputs/default.nix
+ .../python-modules/steam/default.nix          | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/steam/default.nix
 
-diff --git a/pkgs/development/python-modules/inputs/default.nix b/pkgs/development/python-modules/inputs/default.nix
+diff --git a/pkgs/development/python-modules/steam/default.nix b/pkgs/development/python-modules/steam/default.nix
 new file mode 100644
-index 000000000000..53421b0b9614
+index 000000000000..443366a59810
 --- /dev/null
-+++ b/pkgs/development/python-modules/inputs/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/steam/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, six
++, pycryptodomex
++, requests
++, urllib3
++, vdf
++, gevent
++, gevent-eventemitter
++, protobuf
++, cachetools
++, types-enum34
++, cryptography
++, mock
++, pytest-vcr
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "inputs";
-+  version = "0.5";
-+  format = "setuptools";
++  pname = "steam";
++  version = "1.4.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "zeth";
-+    repo = "inputs";
++    owner = "ValvePython";
++    repo = "steam";
 +    rev = "v${version}";
-+    hash = "sha256-tU1R6lhSMZj3Y6XdrT/Yfbte/BdLDvo6TzvLbnr+1vo=";
++    hash = "sha256-yXujem6lpkyOAeuTGgRcRN0G8rADp+xjvP+B9dZT0bg=";
 +  };
 +
-+  pythonImportsCheck = [ "inputs" ];
++  propagatedBuildInputs = [
++    six
++    pycryptodomex
++    requests
++    urllib3
++    vdf
++    gevent
++    gevent-eventemitter
++    protobuf
++    cachetools
++    types-enum34
++    cryptography
++  ];
++
++  nativeCheckInputs = [
++    pytest-vcr
++    mock
++  ];
++
++  pythonImportsCheck = [ "steam" ];
++  # doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Cross-platform Python support for keyboards, mice and gamepads";
-+    homepage = "https://github.com/zeth/inputs";
-+    changelog = "https://github.com/zeth/inputs/blob/${src.rev}/CHANGELOG.rst";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
++    description = "Python package for interacting with Steam";
++    homepage = "https://github.com/ValvePython/steam";
++    license = licenses.mit;
++    # maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 771e8cf60c57..d026b1180c58 100644
+index d026b1180c58..e8ba91f9df77 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5270,6 +5270,8 @@ self: super: with self; {
+@@ -12489,6 +12489,8 @@ self: super: with self; {
  
-   inotifyrecursive = callPackage ../development/python-modules/inotifyrecursive { };
+   stdlibs = callPackage ../development/python-modules/stdlibs { };
  
-+  inputs = callPackage ../development/python-modules/inputs { };
++  steam = callPackage ../development/python-modules/steam { };
 +
-   inquirer = callPackage ../development/python-modules/inquirer { };
+   steamodd = callPackage ../development/python-modules/steamodd { };
  
-   inquirerpy = callPackage ../development/python-modules/inquirerpy { };
+   steamship = callPackage ../development/python-modules/steamship { };
