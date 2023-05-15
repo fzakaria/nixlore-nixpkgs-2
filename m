@@ -1,201 +1,255 @@
 From: "jhr" <jhr@aformatik.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] temurin-bin: init 20.0.1
-Date: Mon, 15 May 2023 11:05:35 +0000
-Message-ID: <232022.patch.43754baeac43@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] OpenJDK: init 20.0.1 this is mostly copy-pasted from 19. Only linux and without openjfx.
+Date: Mon, 15 May 2023 11:05:36 +0000
+Message-ID: <232022.patch.3b782b58d7ee@nixpkgs.nixlore.dev>
 In-Reply-To: <232022@nixpkgs.nixlore.dev>
 References: <232022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232022/commits/43754baeac43b94430dc7c434a2b145d3d247674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232022/commits/3b782b58d7eedefa8a951b32e19cf29d0bf56349
 X-GitHub-Login: htngr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/temurin-bin/jdk-darwin.nix      |  3 +
- .../compilers/temurin-bin/jdk-linux.nix       |  3 +
- .../compilers/temurin-bin/sources.json        | 96 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 +
- 4 files changed, 105 insertions(+)
+ pkgs/development/compilers/openjdk/20.nix | 194 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |   5 +
+ pkgs/top-level/java-packages.nix          |   7 +
+ 3 files changed, 206 insertions(+)
+ create mode 100644 pkgs/development/compilers/openjdk/20.nix
 
-diff --git a/pkgs/development/compilers/temurin-bin/jdk-darwin.nix b/pkgs/development/compilers/temurin-bin/jdk-darwin.nix
-index 7774b7f2b1ae..fe0c5792a53d 100644
---- a/pkgs/development/compilers/temurin-bin/jdk-darwin.nix
-+++ b/pkgs/development/compilers/temurin-bin/jdk-darwin.nix
-@@ -19,4 +19,7 @@ in
- 
-   jdk-19 = common { sourcePerArch = sources.jdk.openjdk19; };
-   jre-19 = common { sourcePerArch = sources.jre.openjdk19; };
+diff --git a/pkgs/development/compilers/openjdk/20.nix b/pkgs/development/compilers/openjdk/20.nix
+new file mode 100644
+index 000000000000..9f4b1235311d
+--- /dev/null
++++ b/pkgs/development/compilers/openjdk/20.nix
+@@ -0,0 +1,194 @@
++{ stdenv, lib, fetchurl, fetchpatch, fetchFromGitHub, pkg-config, autoconf, cpio
++, file, which, unzip, zip, perl, cups, freetype, alsa-lib, libjpeg, giflib
++, libpng, zlib, lcms2, libX11, libICE, libXrender, libXext, libXt, libXtst
++, libXi, libXinerama, libXcursor, libXrandr, fontconfig, openjdk20-bootstrap
++, ensureNewerSourcesForZipFilesHook
++, setJavaClassPath
++# TODO(@sternenseemann): gtk3 fails to evaluate in pkgsCross.ghcjs.buildPackages
++# which should be fixable, this is a no-rebuild workaround for GHC.
++, headless ? stdenv.targetPlatform.isGhcjs
++, enableJavaFX ? false, openjfx
++, enableGnome2 ? true, gtk3, gnome_vfs, glib, GConf
++}:
 +
-+  jdk-20 = common { sourcePerArch = sources.jdk.openjdk20; };
-+  jre-20 = common { sourcePerArch = sources.jre.openjdk20; };
- }
-diff --git a/pkgs/development/compilers/temurin-bin/jdk-linux.nix b/pkgs/development/compilers/temurin-bin/jdk-linux.nix
-index 9033413431fe..af9202aa4078 100644
---- a/pkgs/development/compilers/temurin-bin/jdk-linux.nix
-+++ b/pkgs/development/compilers/temurin-bin/jdk-linux.nix
-@@ -20,4 +20,7 @@ in
- 
-   jdk-19 = common { sourcePerArch = sources.jdk.openjdk19; };
-   jre-19 = common { sourcePerArch = sources.jre.openjdk19; };
++let
++  version = {
++    feature = "20";
++    interim = ".0.1";
++    build = "ga";
++  };
 +
-+  jdk-20 = common { sourcePerArch = sources.jdk.openjdk20; };
-+  jre-20 = common { sourcePerArch = sources.jre.openjdk20; };
- }
-diff --git a/pkgs/development/compilers/temurin-bin/sources.json b/pkgs/development/compilers/temurin-bin/sources.json
-index 171180492a13..4e7bad8ed735 100644
---- a/pkgs/development/compilers/temurin-bin/sources.json
-+++ b/pkgs/development/compilers/temurin-bin/sources.json
-@@ -52,6 +52,16 @@
-             "version": "19.0.1"
-           }
-         },
-+        "openjdk20": {
-+          "packageType": "jdk",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "9",
-+            "sha256": "68d0f0c468064e944e304cab64fc162335d4d9bc0ddab7e6ff7a395a0bceda74",
-+            "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.1%2B9/OpenJDK20U-jdk_x64_alpine-linux_hotspot_20.0.1_9.tar.gz",
-+            "version": "20.0.1"
-+          }
-+        },
-         "openjdk8": {
-           "packageType": "jdk",
-           "vmType": "hotspot",
-@@ -104,6 +114,16 @@
-             "version": "19.0.1"
-           }
-         },
-+        "openjdk20": {
-+          "packageType": "jre",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "9",
-+            "sha256": "0e95fa3719f7989908dfcc77ef701c6fe1111c4195ee3c6858faab5fd37525c5",
-+            "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.1%2B9/OpenJDK20U-jre_x64_alpine-linux_hotspot_20.0.1_9.tar.gz",
-+            "version": "20.0.1"
-+          }
-+        },
-         "openjdk8": {
-           "packageType": "jre",
-           "vmType": "hotspot",
-@@ -288,6 +308,28 @@
-             "version": "19.0.1"
-           }
-         },
-+        "openjdk20": {
-+          "aarch64": {
-+            "build": "9",
-+            "sha256": "b16c0271899de1f0e277dc0398bfff11b54511765f104fa938929ac484dc926d",
-+            "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.1%2B9/OpenJDK20U-jdk_aarch64_linux_hotspot_20.0.1_9.tar.gz",
-+            "version": "20.0.1"
-+          },
-+          "packageType": "jdk",
-+          "powerpc64le": {
-+            "build": "36",
-+            "sha256": "45dde71faf8cbb78fab3c976894259655c8d3de827347f23e0ebe5710921dded",
-+            "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20%2B36/OpenJDK20U-jdk_ppc64le_linux_hotspot_20_36.tar.gz",
-+            "version": "20.0.0"
-+          },
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "9",
-+            "sha256": "43ad054f135a7894dc87ad5d10ad45d8e82846186515892acdbc17c2c5cd27e4",
-+            "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.1%2B9/OpenJDK20U-jdk_x64_linux_hotspot_20.0.1_9.tar.gz",
-+            "version": "20.0.1"
-+          }
-+        },
-         "openjdk8": {
-           "aarch64": {
-             "build": "8",
-@@ -460,6 +502,28 @@
-             "version": "19.0.1"
-           }
-         },
-+        "openjdk20": {
-+          "aarch64": {
-+            "build": "9",
-+            "sha256": "4b04fcfabf833403cc74dd19105a387563f9ff0fef975c4101f3d74c53eb7745",
-+            "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.1%2B9/OpenJDK20U-jre_aarch64_linux_hotspot_20.0.1_9.tar.gz",
-+            "version": "20.0.1"
-+          },
-+          "packageType": "jre",
-+          "powerpc64le": {
-+            "build": "36",
-+            "sha256": "a1c5a16d5a438ce7da4563cd51ff6778cdf62331c00a3096ab2388a916e076d2",
-+            "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20%2B36/OpenJDK20U-jre_ppc64le_linux_hotspot_20_36.tar.gz",
-+            "version": "20.0.0"
-+          },
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "9",
-+            "sha256": "daacf24c15bf7f38a957a98a312911a36ba7f7d97004920a7875791f20e8e1ed",
-+            "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.1%2B9/OpenJDK20U-jre_x64_linux_hotspot_20.0.1_9.tar.gz",
-+            "version": "20.0.1"
-+          }
-+        },
-         "openjdk8": {
-           "aarch64": {
-             "build": "8",
-@@ -572,6 +636,22 @@
-             "version": "19.0.1"
-           }
-         },
-+        "openjdk20": {
-+          "aarch64": {
-+            "build": "9",
-+            "sha256": "e743f7a4aebb46bfb02e164c7aa009a29bcce1d7dd0c4926541893ea6ed21d82",
-+            "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.1%2B9/OpenJDK20U-jdk_aarch64_mac_hotspot_20.0.1_9.tar.gz",
-+            "version": "20.0.1"
-+          },
-+          "packageType": "jdk",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "9",
-+            "sha256": "7cccfc4fb9f63410b7fdc315fd1c7739cf61888930d7f88f3eee6589d14e861f",
-+            "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.1%2B9/OpenJDK20U-jdk_x64_mac_hotspot_20.0.1_9.tar.gz",
-+            "version": "20.0.1"
-+          }
-+        },
-         "openjdk8": {
-           "packageType": "jdk",
-           "vmType": "hotspot",
-@@ -648,6 +728,22 @@
-             "version": "19.0.1"
-           }
-         },
-+        "openjdk20": {
-+          "aarch64": {
-+            "build": "9",
-+            "sha256": "ee8be9190324285ebc7e9bd47b948eec349221845fa48f1e673e5a1489708750",
-+            "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.1%2B9/OpenJDK20U-jre_aarch64_mac_hotspot_20.0.1_9.tar.gz",
-+            "version": "20.0.1"
-+          },
-+          "packageType": "jre",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "9",
-+            "sha256": "b59a5f8b7f8fd1502df274e8ba58215b06934c8261413cb40e344f6ad81e7f1f",
-+            "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.1%2B9/OpenJDK20U-jre_x64_mac_hotspot_20.0.1_9.tar.gz",
-+            "version": "20.0.1"
-+          }
-+        },
-         "openjdk8": {
-           "packageType": "jre",
-           "vmType": "hotspot",
++  # when building a headless jdk, also bootstrap it with a headless jdk
++  openjdk-bootstrap = openjdk20-bootstrap.override { gtkSupport = !headless; };
++
++  openjdk = stdenv.mkDerivation {
++    pname = "openjdk" + lib.optionalString headless "-headless";
++    version = "${version.feature}${version.interim}-${version.build}";
++
++    src = fetchFromGitHub {
++      owner = "openjdk";
++      repo = "jdk${version.feature}u";
++      rev = "jdk-${version.feature}${version.interim}-${version.build}";
++      hash = "sha256-215/C5n0Ej+8cTlpZPi3gbeg0dU/J07a0aW/YVus3FI=";
++    };
++
++    nativeBuildInputs = [ pkg-config autoconf unzip ensureNewerSourcesForZipFilesHook ];
++    buildInputs = [
++      cpio file which zip perl zlib cups freetype alsa-lib libjpeg giflib
++      libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
++      libXi libXinerama libXcursor libXrandr fontconfig openjdk-bootstrap
++    ] ++ lib.optionals (!headless && enableGnome2) [
++      gtk3 gnome_vfs GConf glib
++    ];
++
++    patches = [
++      ./fix-java-home-jdk10.patch
++      ./read-truststore-from-env-jdk10.patch
++      ./currency-date-range-jdk10.patch
++      ./increase-javadoc-heap-jdk13.patch
++      ./ignore-LegalNoticeFilePlugin-jdk18.patch
++
++      # -Wformat etc. are stricter in newer gccs, per
++      # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79677
++      # so grab the work-around from
++      # https://src.fedoraproject.org/rpms/java-openjdk/pull-request/24
++      (fetchurl {
++        url = "https://src.fedoraproject.org/rpms/java-openjdk/raw/06c001c7d87f2e9fe4fedeef2d993bcd5d7afa2a/f/rh1673833-remove_removal_of_wformat_during_test_compilation.patch";
++        sha256 = "082lmc30x64x583vqq00c8y0wqih3y4r0mp1c4bqq36l22qv6b6r";
++      })
++
++      # Patch borrowed from Alpine to fix build errors with musl libc and recent gcc.
++      # This is applied anywhere to prevent patchrot.
++      (fetchpatch {
++        url = "https://git.alpinelinux.org/aports/plain/testing/openjdk19/FixNullPtrCast.patch?id=93dc07f97ff716b647c5f57c6224901ea06da560";
++        hash = "sha256-H4X3Yip5bCpXMH7MSu9BgXIOYRVUBMZPZW8EvZSWI5k=";
++      })
++
++      # Fix build for gnumake-4.4.1:
++      #   https://github.com/openjdk/jdk/pull/12992
++      (fetchpatch {
++        name = "gnumake-4.4.1";
++        url = "https://github.com/openjdk/jdk/commit/9341d135b855cc208d48e47d30cd90aafa354c36.patch";
++        hash = "sha256-Qcm3ZmGCOYLZcskNjj7DYR85R4v07vYvvavrVOYL8vg=";
++      })
++    ] ++ lib.optionals (!headless && enableGnome2) [
++      ./swing-use-gtk-jdk13.patch
++    ];
++
++    postPatch = ''
++      chmod +x configure
++      patchShebangs --build configure
++    '';
++
++    # JDK's build system attempts to specifically detect
++    # and special-case WSL, and we don't want it to do that,
++    # so pass the correct platform names explicitly
++    configurePlatforms = ["build" "host"];
++
++    configureFlags = [
++      "--with-boot-jdk=${openjdk-bootstrap.home}"
++      "--with-version-opt=nixos"
++      "--with-version-pre="
++      "--enable-unlimited-crypto"
++      "--with-native-debug-symbols=internal"
++      "--with-libjpeg=system"
++      "--with-giflib=system"
++      "--with-libpng=system"
++      "--with-zlib=system"
++      "--with-lcms=system"
++      "--with-stdc++lib=dynamic"
++    ] ++ lib.optional stdenv.isx86_64 "--with-jvm-features=zgc"
++      ++ lib.optional headless "--enable-headless-only"
++      ++ lib.optional (!headless && enableJavaFX) "--with-import-modules=${openjfx}";
++
++    separateDebugInfo = true;
++
++    env.NIX_CFLAGS_COMPILE = "-Wno-error";
++
++    NIX_LDFLAGS = toString (lib.optionals (!headless) [
++      "-lfontconfig" "-lcups" "-lXinerama" "-lXrandr" "-lmagic"
++    ] ++ lib.optionals (!headless && enableGnome2) [
++      "-lgtk-3" "-lgio-2.0" "-lgnomevfs-2" "-lgconf-2"
++    ]);
++
++    # -j flag is explicitly rejected by the build system:
++    #     Error: 'make -jN' is not supported, use 'make JOBS=N'
++    # Note: it does not make build sequential. Build system
++    # still runs in parallel.
++    enableParallelBuilding = false;
++
++    buildFlags = [ "images" ];
++
++    installPhase = ''
++      mkdir -p $out/lib
++
++      mv build/*/images/jdk $out/lib/openjdk
++
++      # Remove some broken manpages.
++      rm -rf $out/lib/openjdk/man/ja*
++
++      # Mirror some stuff in top-level.
++      mkdir -p $out/share
++      ln -s $out/lib/openjdk/include $out/include
++      ln -s $out/lib/openjdk/man $out/share/man
++
++      # IDEs use the provided src.zip to navigate the Java codebase (https://github.com/NixOS/nixpkgs/pull/95081)
++      ln -s $out/lib/openjdk/lib/src.zip $out/lib/src.zip
++
++      # jni.h expects jni_md.h to be in the header search path.
++      ln -s $out/include/linux/*_md.h $out/include/
++
++      # Remove crap from the installation.
++      rm -rf $out/lib/openjdk/demo
++      ${lib.optionalString headless ''
++        rm $out/lib/openjdk/lib/{libjsound,libfontmanager}.so
++      ''}
++
++      ln -s $out/lib/openjdk/bin $out/bin
++    '';
++
++    preFixup = ''
++      # Propagate the setJavaClassPath setup hook so that any package
++      # that depends on the JDK has $CLASSPATH set up properly.
++      mkdir -p $out/nix-support
++      #TODO or printWords?  cf https://github.com/NixOS/nixpkgs/pull/27427#issuecomment-317293040
++      echo -n "${setJavaClassPath}" > $out/nix-support/propagated-build-inputs
++
++      # Set JAVA_HOME automatically.
++      mkdir -p $out/nix-support
++      cat <<EOF > $out/nix-support/setup-hook
++      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out/lib/openjdk; fi
++      EOF
++    '';
++
++    postFixup = ''
++      # Build the set of output library directories to rpath against
++      LIBDIRS=""
++      for output in $(getAllOutputNames); do
++        if [ "$output" = debug ]; then continue; fi
++        LIBDIRS="$(find $(eval echo \$$output) -name \*.so\* -exec dirname {} \+ | sort -u | tr '\n' ':'):$LIBDIRS"
++      done
++      # Add the local library paths to remove dependencies on the bootstrap
++      for output in $(getAllOutputNames); do
++        if [ "$output" = debug ]; then continue; fi
++        OUTPUTDIR=$(eval echo \$$output)
++        BINLIBS=$(find $OUTPUTDIR/bin/ -type f; find $OUTPUTDIR -name \*.so\*)
++        echo "$BINLIBS" | while read i; do
++          patchelf --set-rpath "$LIBDIRS:$(patchelf --print-rpath "$i")" "$i" || true
++          patchelf --shrink-rpath "$i" || true
++        done
++      done
++    '';
++
++    disallowedReferences = [ openjdk-bootstrap ];
++
++    pos = builtins.unsafeGetAttrPos "feature" version;
++    meta = import ./meta.nix lib version.feature;
++
++    passthru = {
++      architecture = "";
++      home = "${openjdk}/lib/openjdk";
++      inherit gtk3;
++    };
++  };
++in openjdk
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 83816ea12149..69188a14403f 100644
+index 69188a14403f..032a43c89870 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14391,6 +14391,9 @@ with pkgs;
+@@ -15503,6 +15503,11 @@ with pkgs;
+   jdk19 = openjdk19;
+   jdk19_headless = openjdk19_headless;
  
-   _4th = callPackage ../development/compilers/4th { };
- 
-+  temurin-bin-20 = javaPackages.compiler.temurin-bin.jdk-20;
-+  temurin-jre-bin-20 = javaPackages.compiler.temurin-bin.jre-20;
++  openjdk20 = javaPackages.compiler.openjdk20;
++  openjdk20_headless = javaPackages.compiler.openjdk20.headless;
++  jdk20 = openjdk20;
++  jdk20_headless = openjdk20_headless;
 +
-   temurin-bin-19 = javaPackages.compiler.temurin-bin.jdk-19;
-   temurin-jre-bin-19 = javaPackages.compiler.temurin-bin.jre-19;
+   /* default JDK */
+   jdk = jdk19;
+   jdk_headless = jdk19_headless;
+diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
+index abdfafa7d052..ee3207af9d8b 100644
+--- a/pkgs/top-level/java-packages.nix
++++ b/pkgs/top-level/java-packages.nix
+@@ -204,6 +204,13 @@ in {
+         openjfx = openjfx19;
+       };
  
++    openjdk20 = mkOpenjdkLinuxOnly
++      ../development/compilers/openjdk/20.nix
++      {
++        openjdk20-bootstrap = temurin-bin.jdk-20;
++        # openjfx = openjfx20;
++      };
++
+     temurin-bin = recurseIntoAttrs (callPackage (
+       if stdenv.isLinux
+       then ../development/compilers/temurin-bin/jdk-linux.nix
