@@ -1,16 +1,15 @@
-From: "aveltras" <aveltras@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssl_1_1 mark as insecure/remove before 23.05 branchoff
-Date: Sat, 13 May 2023 05:21:07 +0000
-Message-ID: <210452.c1546531798@nixpkgs.nixlore.dev>
-In-Reply-To: <210452@nixpkgs.nixlore.dev>
-References: <210452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] JXplorer: init at 3.3.1.2
+Date: Mon, 15 May 2023 13:37:50 +0000
+Message-ID: <210461.c1547876432@nixpkgs.nixlore.dev>
+In-Reply-To: <210461@nixpkgs.nixlore.dev>
+References: <210461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210452#issuecomment-1546531798
-X-GitHub-Login: aveltras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210461#issuecomment-1547876432
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding cinny-desktop, I don't think I can do anything on my side.
-It seems this issue will be met by all Tauri based apps according to https://github.com/tauri-apps/tauri/issues/4470
+@ofborg build jxplorer
