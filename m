@@ -1,51 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ansible_2_12: drop
-Date: Mon, 15 May 2023 23:33:09 +0000
-Message-ID: <232117.patch.442fee475fd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ansible: 2.14.5 -> 2.15.0
+Date: Mon, 15 May 2023 23:33:10 +0000
+Message-ID: <232117.patch.04821cd0d4ef@nixpkgs.nixlore.dev>
 In-Reply-To: <232117@nixpkgs.nixlore.dev>
 References: <232117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232117/commits/442fee475fd23703a35d36d3f80f1ac6533f5def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232117/commits/04821cd0d4ef9df0c202c7b85cee9f175c1051de
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-End of life on 2023/05/31.
+https://github.com/ansible/ansible/blob/v2.15.0/changelogs/CHANGELOG-v2.15.rst
 ---
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 8 --------
- 2 files changed, 1 insertion(+), 8 deletions(-)
+ pkgs/development/python-modules/ansible/core.nix |  4 ++--
+ pkgs/top-level/all-packages.nix                  | 11 +++++++++--
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 19f9ced8fc8c..10a24928b78b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -80,6 +80,7 @@ mapAliases ({
-   amuleGui = throw "amuleGui was renamed to amule-gui"; # Added 2022-02-11
-   amsn = throw "amsn has been removed due to being unmaintained"; # Added 2020-12-09
-   angelfish = libsForQt5.kdeGear.angelfish; # Added 2021-10-06
-+  ansible_2_12 = throw "Ansible 2.12 goes end of life in 2023/05 and can't be supported throughout the 23.05 release cycle"; # Added 2023-05-16
-   ansible_2_11 = throw "Ansible 2.11 goes end of life in 2022/11 and can't be supported throughout the 22.05 release cycle"; # Added 2022-03-30
-   ansible_2_10 = throw "Ansible 2.10 went end of life in 2022/05 and has subsequently been dropped"; # Added 2022-03-30
-   ansible_2_9 = throw "Ansible 2.9 went end of life in 2022/05 and has subsequently been dropped"; # Added 2022-03-30
+diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
+index dc189f9a871d..6b960b8c6b92 100644
+--- a/pkgs/development/python-modules/ansible/core.nix
++++ b/pkgs/development/python-modules/ansible/core.nix
+@@ -24,11 +24,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "ansible-core";
+-  version = "2.14.5";
++  version = "2.15.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-jE7tds5Fi0o3M0oIAt8pSI7Pn4rzjDERBpyWsXsgVTA=";
++    hash = "sha256-z2kP1Ou0BZDgDFrNwGJHWMpMWNHksrAuwCagNAcOv00=";
+   };
+ 
+   # ansible_connection is already wrapped, so don't pass it through
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 04bc154dbb3f..6a1a126081bd 100644
+index 6a1a126081bd..11f4977d5236 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17500,14 +17500,6 @@ with pkgs;
-       hash = "sha256-nDGeygqcU83m8XSBLd1xFO2x5dDrXh30e9DY/v7ax2w=";
-     };
-   }));
--  ansible_2_12 = python3Packages.toPythonApplication (python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
--    version = "2.12.10";
--    src = oldAttrs.src.override {
--      inherit version;
--      hash = "sha256-/rHfYXOM/B9eiTtCouwafeMpd9Z+hnB7Retj0MXDwjY=";
--    };
--    meta.changelog = "https://github.com/ansible/ansible/blob/v${version}/changelogs/CHANGELOG-v${lib.versions.majorMinor version}.rst";
--  }));
+@@ -17491,8 +17491,15 @@ with pkgs;
  
-   ansible-doctor = with python3.pkgs; toPythonApplication ansible-doctor;
+   autoadb = callPackage ../misc/autoadb { };
  
+-  ansible = ansible_2_14;
+-  ansible_2_14 = python3Packages.toPythonApplication python3Packages.ansible-core;
++  ansible = ansible_2_15;
++  ansible_2_15 = python3Packages.toPythonApplication python3Packages.ansible-core;
++  ansible_2_14 = python3Packages.toPythonApplication (python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
++    version = "2.14.5";
++    src = oldAttrs.src.override {
++      inherit version;
++      hash = "sha256-jE7tds5Fi0o3M0oIAt8pSI7Pn4rzjDERBpyWsXsgVTA=";
++    };
++  }));
+   ansible_2_13 = python3Packages.toPythonApplication (python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
+     version = "2.13.9";
+     src = oldAttrs.src.override {
