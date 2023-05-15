@@ -1,34 +1,29 @@
-From: "B1-Rabjerg" <B1-Rabjerg@users.noreply.github.com>
+From: "Adam Rabjerg" <rabjerg@b1-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fritzing: added meta.mainProgram
-Date: Mon, 15 May 2023 15:31:29 +0000
-Message-ID: <232059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fritzing: added meta.Program
+Date: Mon, 15 May 2023 15:31:30 +0000
+Message-ID: <232059.patch.06e2ae9cda40@nixpkgs.nixlore.dev>
+In-Reply-To: <232059@nixpkgs.nixlore.dev>
+References: <232059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232059/commits/06e2ae9cda40ecf87db0c8ffdf2082fdc6ca035e
 X-GitHub-Login: B1-Rabjerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added meta.mainProgram as package name is `fritzing` but binary name is `Fritzing`.
-
-###### Description of changes
-
-Added `meta.mainProgram` as package name is `fritzing` but binary name is `Fritzing` (Capital "F"!).
-Otherwise fritzing does not launch with `nix run nixpkgs#fritzing`
-
-Everything else left as-is, as it works.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-
+Added meta.Program as package name is "fritzing" but binary name is "Fritzing".
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232059
-base-commit: 872c89e5a754a04058b4531e54897db5ca734100
+ pkgs/applications/science/electronics/fritzing/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/science/electronics/fritzing/default.nix b/pkgs/applications/science/electronics/fritzing/default.nix
+index fdda4b2b0af2..19ff89a4a0ca 100644
+--- a/pkgs/applications/science/electronics/fritzing/default.nix
++++ b/pkgs/applications/science/electronics/fritzing/default.nix
+@@ -82,4 +82,5 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ robberer muscaln ];
+     platforms = platforms.linux;
+   };
++  Program = "Fritzing";
+ }
