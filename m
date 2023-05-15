@@ -1,39 +1,23 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "stepech" <stepech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gpib-ctypes: init at 0.3.0
-Date: Mon, 15 May 2023 21:18:52 +0000
-Message-ID: <231989.rc1194372699@nixpkgs.nixlore.dev>
-In-Reply-To: <231989.patch.866601c98bf3@nixpkgs.nixlore.dev>
-References: <231989@nixpkgs.nixlore.dev> <231989.patch.866601c98bf3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2023.3.5 -> 2023.4.3
+Date: Mon, 15 May 2023 21:31:57 +0000
+Message-ID: <232054.c1548616531@nixpkgs.nixlore.dev>
+In-Reply-To: <232054@nixpkgs.nixlore.dev>
+References: <232054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231989#discussion_r1194372699
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232054#issuecomment-1548616531
+X-GitHub-Login: stepech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gpib-ctypes/default.nix b/pkgs/development/python-modules/gpib-ctypes/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  checkInputs = [ pytest ];
-> +
-> +  nativeBuildInputs = [ pip bumpversion wheel watchdog ];
-> +
-> +  meta = with lib; {
-> +    description = "Cross-platform Python bindings for the NI GPIB and linux-gpib C interfaces";
-> +    homepage = https://github.com/tivek/gpib_ctypes/;
+@bennofs
 
-this needs to be a string, when trying to build this derivation
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
- error: URL literals are disabled
+  1 package built:
 
-       at /home/kirillvr/.cache/nixpkgs-review/pr-231989-3/nixpkgs/pkgs/development/python-modules/gpib-ctypes/default.nix:30:16:
+- burpsuite
 
-           29|     description = "Cross-platform Python bindings for the NI GPIB and linux-gpib C interfaces";
-           30|     homepage = https://github.com/tivek/gpib_ctypes/;
-             |                ^
-           31|     license = licenses.gpl2Only;
-
-```
+Tried browsing some windows and using it for a while, without any issue.
