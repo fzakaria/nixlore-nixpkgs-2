@@ -1,28 +1,17 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 5.3.0 -> 5.5.1
-Date: Sat, 13 May 2023 19:12:10 +0000
-Message-ID: <218508.c1546733168@nixpkgs.nixlore.dev>
-In-Reply-To: <218508@nixpkgs.nixlore.dev>
-References: <218508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: fix pythonImportsCheck usage
+Date: Mon, 15 May 2023 03:56:07 +0000
+Message-ID: <218388.r1425731935@nixpkgs.nixlore.dev>
+In-Reply-To: <218388@nixpkgs.nixlore.dev>
+References: <218388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218508#issuecomment-1546733168
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218388#pullrequestreview-1425731935
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 5.5.1 with rebase on master
+Approved.
 
-Changelogs: <https://github.com/streamlink/streamlink/releases/tag/5.5.0>, <https://github.com/streamlink/streamlink/releases/tag/5.5.1>
-
-----
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- streamlink
-- streamlink-twitch-gui-bin
-- streamlink.dist
-- wtwitch
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>
