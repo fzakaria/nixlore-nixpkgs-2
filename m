@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: 20230407 -> 20230512
-Date: Mon, 15 May 2023 20:00:25 +0000
-Message-ID: <231638.c1548492927@nixpkgs.nixlore.dev>
-In-Reply-To: <231638@nixpkgs.nixlore.dev>
-References: <231638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cmarkit: init at 0.1.0
+Date: Mon, 15 May 2023 21:29:47 +0000
+Message-ID: <231756.rc1194381330@nixpkgs.nixlore.dev>
+In-Reply-To: <231756.patch.7df635418706@nixpkgs.nixlore.dev>
+References: <231756@nixpkgs.nixlore.dev> <231756.patch.7df635418706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231638#issuecomment-1548492927
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231756#discussion_r1194381330
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/ocaml-modules/cmarkit/default.nix b/pkgs/development/ocaml-modules/cmarkit/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  buildInputs = [
+> +    topkg
+> +    cmdliner
+> +  ];
+> +
+> +  strictDeps = true;
+> +
+> +  inherit (topkg) buildPhase installPhase;
 
-https://discourse.nixos.org/t/can-we-make-ofborg-show-broken-tests-as-red/10717/2
+why not enable the `cmdliner` build too? https://github.com/dbuenzli/cmarkit/blob/b20bdae5dbf3a4b50e150562eb8194a626d05271/opam#L50-L51
