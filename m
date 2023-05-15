@@ -1,22 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_0: make it use OpenSSL 3
-Date: Mon, 15 May 2023 12:16:03 +0000
-Message-ID: <231899.rc1193752405@nixpkgs.nixlore.dev>
-In-Reply-To: <231899.rc1193290581@nixpkgs.nixlore.dev>
-References: <231899@nixpkgs.nixlore.dev> <231899.rc1193290581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_testing: 6.4-rc1 -> 6.4-rc2
+Date: Mon, 15 May 2023 12:16:43 +0000
+Message-ID: <232021.c1547748307@nixpkgs.nixlore.dev>
+In-Reply-To: <232021@nixpkgs.nixlore.dev>
+References: <232021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231899#discussion_r1193752405
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232021#issuecomment-1547748307
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-> @@ -84,8 +91,7 @@ let
->            ++ (op fiddleSupport libffi)
->            ++ (ops cursesSupport [ ncurses readline ])
->            ++ (op zlibSupport zlib)
-> -          ++ (op (!atLeast31 && opensslSupport) openssl_1_1)
+> Result of `nixpkgs-review pr 232021` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-yup. `ruby_2_7` isn't even marked EOL or anything (yet). see #230868
+Where's the result
