@@ -1,29 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sfwbar: init at `v1.0_beta11`
-Date: Mon, 15 May 2023 14:13:57 +0000
-Message-ID: <232048.rc1193906262@nixpkgs.nixlore.dev>
-In-Reply-To: <232048.patch.0ad179706e86@nixpkgs.nixlore.dev>
-References: <232048@nixpkgs.nixlore.dev> <232048.patch.0ad179706e86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Add Nixpkgs invocation helper modules
+Date: Mon, 15 May 2023 14:15:14 +0000
+Message-ID: <231940.rc1193908000@nixpkgs.nixlore.dev>
+In-Reply-To: <231940.rc1193598606@nixpkgs.nixlore.dev>
+References: <231940@nixpkgs.nixlore.dev> <231940.rc1193598606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232048#discussion_r1193906262
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231940#discussion_r1193908000
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/sfwbar/default.nix b/pkgs/applications/misc/sfwbar/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "sfwbar";
-> +  version = "v1.0_beta11";
+> diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
+> @@ -189,6 +189,13 @@ The following attributes can be passed in [`config`](#chap-packageconfig).
+>  <include xmlns="http://www.w3.org/2001/XInclude" href="../doc-support/result/config-options.docbook.xml"/>
+>  ```
+>  
+> +## Calling Nixpkgs from the Module System {#sec-invoke-nixpkgs-by-module}
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "LBCrion";
-> +    repo = pname;
-> +    rev = version;
+> +For [module system](#module-system) application authors, Nixpkgs provides a reusable module for the purpose of invoking Nixpkgs. Most users should not have to be aware of this. The documentation for its options is meant to be re-exposed in the application's documentation and is therefore not repeated here.
 
-```suggestion
-    rev = "v${version}";
-```
+That's what I meant.
+I don't know how to say this without going on a tangent. I think going on a tangent to explain this would distract from the content. Most users will know to skip the clause or skip the paragraph.
