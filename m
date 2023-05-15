@@ -1,53 +1,59 @@
-From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] quarto: allow overriding Python and R
-Date: Mon, 15 May 2023 20:29:30 +0000
-Message-ID: <232090.patch.c3e920b7e39c@nixpkgs.nixlore.dev>
-In-Reply-To: <232090@nixpkgs.nixlore.dev>
-References: <232090@nixpkgs.nixlore.dev>
+Subject: Android upstream files corrupted/changed
+Date: Mon, 15 May 2023 20:32:13 +0000
+Message-ID: <232091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232090/commits/c3e920b7e39cb5da92922af73c9a6172fc461805
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232091
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/quarto/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
-index a0f7eeb06ff8..845c73ca0942 100644
---- a/pkgs/development/libraries/quarto/default.nix
-+++ b/pkgs/development/libraries/quarto/default.nix
-@@ -11,6 +11,10 @@
- , makeWrapper
- , python3
- , extraPythonPackages ? ps: with ps; []
-+
-+# Allow overriding the Python and R used by Quarto
-+, QUARTO_PYTHON ? "${python3.withPackages (ps: with ps; [ jupyter ipython ] ++ (extraPythonPackages ps))}/bin/python3"
-+, QUARTO_R ? "${rWrapper.override { packages = [ rPackages.rmarkdown ] ++ extraRPackages; }}/bin/R"
- }:
- 
- stdenv.mkDerivation rec {
-@@ -44,8 +48,8 @@ stdenv.mkDerivation rec {
-       --prefix QUARTO_PANDOC : ${pandoc}/bin/pandoc \
-       --prefix QUARTO_ESBUILD : ${esbuild}/bin/esbuild \
-       --prefix QUARTO_DART_SASS : ${nodePackages.sass}/bin/sass \
--      --prefix QUARTO_R : ${rWrapper.override { packages = [ rPackages.rmarkdown ] ++ extraRPackages; }}/bin/R \
--      --prefix QUARTO_PYTHON : ${python3.withPackages (ps: with ps; [ jupyter ipython ] ++ (extraPythonPackages ps))}/bin/python3
-+      --prefix QUARTO_R : ${lib.escapeShellArg QUARTO_R} \
-+      --prefix QUARTO_PYTHON : ${lib.escapeShellArg QUARTO_PYTHON}
-   '';
- 
-   installPhase = ''
-@@ -58,7 +62,7 @@ stdenv.mkDerivation rec {
-       mv bin/* $out/bin
-       mv share/* $out/share
- 
--      runHook preInstall
-+      runHook postInstall
-   '';
- 
-   meta = with lib; {
+If I'm reading it correctly the checksums of the Android platform-tools changed (upstream)?
+
+```
+         specified: sha1-eERGsWJumn55r/CBiazQTiTIvXc=
+            got:    sha1-fo8gWgz+V0/+y27EHmSW9TKCEf0=
+error: 1 dependencies of derivation '/nix/store/61w16vaw5jq3hxq0z6cxsffv7d951rx0-platform-tools-34.0.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/jkfkz26kddc5zsgzvs3mp7xsfm7kd7nx-android-sdk-env.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/34h0d3sf6x899by4p77xmiwvi293ln9k-nix-shell-env.drv' failed to build
+```
+
+**Edit**: but when I check manually:
+
+```
+> curl -s https://dl.google.com/android/repository/platform-tools_r34.0.1-linux.zip | sha1sum
+7e8f205a0cfe574ffecb6ec41e6496f5328211fd  -
+```
+
+seems to match: https://github.com/NixOS/nixpkgs/blob/331097278592500c55e9c67fc505b42457cdfd75/pkgs/development/mobile/androidenv/repo.json#L15893
+
+so I'm confused.
+
+### Steps To Reproduce
+
+Not sure how to do it from the CLI, but in our flake we're using:
+
+```nix
+  androidSdk =
+    android-nixpkgs.sdk."${system}" (sdkPkgs: with sdkPkgs; [
+      cmdline-tools-latest
+      build-tools-30-0-3
+      platform-tools
+      platforms-android-31
+      emulator
+      ndk-bundle
+      patcher-v4
+      tools
+    ]);
+```
+
+### Notify maintainers
+
+@primeos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232091
