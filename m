@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.opcua-widgets: init, opcua-client-gui: init
-Date: Mon, 15 May 2023 05:47:22 +0000
-Message-ID: <227460.c1547226282@nixpkgs.nixlore.dev>
-In-Reply-To: <227460@nixpkgs.nixlore.dev>
-References: <227460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Osmocom: network in the box
+Date: Mon, 15 May 2023 12:28:50 +0000
+Message-ID: <227131.r1426449905@nixpkgs.nixlore.dev>
+In-Reply-To: <227131@nixpkgs.nixlore.dev>
+References: <227131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227460#issuecomment-1547226282
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131#pullrequestreview-1426449905
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2216
+although nix-review fails for some reason (maybe @Mic92 knows why), all packages build successfully.
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
