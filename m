@@ -1,30 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Add Nixpkgs invocation helper modules
-Date: Mon, 15 May 2023 13:35:41 +0000
-Message-ID: <231940.rc1193848693@nixpkgs.nixlore.dev>
-In-Reply-To: <231940.patch.740953402c9a@nixpkgs.nixlore.dev>
-References: <231940@nixpkgs.nixlore.dev> <231940.patch.740953402c9a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: add persistent default for timer unit
+Date: Mon, 15 May 2023 13:37:43 +0000
+Message-ID: <232007.r1426589494@nixpkgs.nixlore.dev>
+In-Reply-To: <232007@nixpkgs.nixlore.dev>
+References: <232007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231940#discussion_r1193848693
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232007#pullrequestreview-1426589494
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/module/tests.nix b/pkgs/top-level/module/tests.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +{ pkgs }:
-> +let pkgs_ = pkgs;
-> +in
-> +let pkgs = throw "You probably didn't mean to use pkgs, but rather use a more specific pkgs variable in this test.";
-> +
-> +    inherit (pkgs_) lib emptyFile;
-> +    inherit (lib) evalModules;
-> +in
+Approved.
 
-Now that the code is written, we know what is needed :)
-```suggestion
-{ lib, emptyFile }:
-```
+nixos manual builds fine locally, dunno why ofborg is unhappy.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
