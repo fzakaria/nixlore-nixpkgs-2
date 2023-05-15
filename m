@@ -1,15 +1,27 @@
-From: "greaka" <greaka@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: buildRustPackage
-Date: Mon, 15 May 2023 14:45:22 +0000
-Message-ID: <232052.c1548008275@nixpkgs.nixlore.dev>
-In-Reply-To: <232052@nixpkgs.nixlore.dev>
-References: <232052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlxbf-bootctl: init at 1.1-6
+Date: Mon, 15 May 2023 14:45:33 +0000
+Message-ID: <232051.rc1193950297@nixpkgs.nixlore.dev>
+In-Reply-To: <232051.rc1193933168@nixpkgs.nixlore.dev>
+References: <232051@nixpkgs.nixlore.dev> <232051.rc1193933168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232052#issuecomment-1548008275
-X-GitHub-Login: greaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232051#discussion_r1193950297
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I didn't find that PR while searching for it.
+> diff --git a/pkgs/tools/misc/mlxbf-bootctl/default.nix b/pkgs/tools/misc/mlxbf-bootctl/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    repo = pname;
+> +    rev = "${pname}-${version}";
+> +    hash = "sha256-F49ZZtty+NARXA/doAFLhsQn4XkPW6GWLXGy4waIaM0=";
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir -p "$out"/bin
+> +    cp -a mlxbf-bootctl "$out"/bin/
+
+*do the job*
