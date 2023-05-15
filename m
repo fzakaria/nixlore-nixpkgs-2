@@ -1,82 +1,64 @@
 From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] bintools-wrapper.tests: init
-Date: Mon, 15 May 2023 02:20:16 +0000
-Message-ID: <231960.patch.4e24b8309831@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] bintools-wrapper.tests: check that `-flavor` is moved when appropriate
+Date: Mon, 15 May 2023 02:20:17 +0000
+Message-ID: <231960.patch.b35c63bfcca1@nixpkgs.nixlore.dev>
 In-Reply-To: <231960@nixpkgs.nixlore.dev>
 References: <231960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231960/commits/4e24b830983152050f87c94392f996168cae88b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231960/commits/b35c63bfcca15354a6476f209759168233833584
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 10 ++++++++--
- pkgs/build-support/bintools-wrapper/tests.nix   | 17 +++++++++++++++++
- 2 files changed, 25 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/build-support/bintools-wrapper/tests.nix
+ pkgs/build-support/bintools-wrapper/tests.nix | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index acc433496b0e..f3017dd5bfb7 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -8,6 +8,7 @@
- { name ? ""
- , lib
- , stdenvNoCC
-+, testers ? {}
- , bintools ? null, libc ? null, coreutils ? null, shell ? stdenvNoCC.shell, gnugrep ? null
- , netbsd ? null, netbsdCross ? null
- , sharedLibraryLoader ?
-@@ -100,7 +101,7 @@ let
- 
- in
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = targetPrefix
-     + (if name != "" then name else "${bintoolsName}-wrapper");
-   version = if bintools == null then "" else bintoolsVersion;
-@@ -113,6 +114,11 @@ stdenv.mkDerivation {
-     inherit targetPrefix suffixSalt;
-     inherit bintools libc nativeTools nativeLibc nativePrefix isGNU isLLVM;
- 
-+    tests = import ./tests.nix {
-+      inherit lib stdenvNoCC testers;
-+      inherit (finalAttrs) finalPackage;
-+    };
-+
-     emacsBufferSetup = pkgs: ''
-       ; We should handle propagation here too
-       (mapc
-@@ -397,4 +403,4 @@ stdenv.mkDerivation {
-   } // optionalAttrs useMacosReexportHack {
-     platforms = lib.platforms.darwin;
-   };
--}
-+})
 diff --git a/pkgs/build-support/bintools-wrapper/tests.nix b/pkgs/build-support/bintools-wrapper/tests.nix
-new file mode 100644
-index 000000000000..24e621a849b4
---- /dev/null
+index 24e621a849b4..d4dc808bab03 100644
+--- a/pkgs/build-support/bintools-wrapper/tests.nix
 +++ b/pkgs/build-support/bintools-wrapper/tests.nix
-@@ -0,0 +1,17 @@
-+{ stdenvNoCC
-+, lib
-+, finalPackage
-+, testers
-+}: let
-+  testVersion = { binaryName }: testers.testVersion {
-+    package = finalPackage;
-+    command = "${binaryName} --version";
+@@ -8,6 +8,41 @@
+     command = "${binaryName} --version";
+   };
+ in lib.optionalAttrs finalPackage.isLLVM {
++  # `lld` supports specifying the linker flavor with `-flavor` but requires that
++  # this be the _first_ argument.
++  flavorArgumentParsed = stdenvNoCC.mkDerivation {
++    name = "bintools-wrapper-lld-flavor-arg-test";
++    nativeBuildInputs = [ finalPackage ];
++    buildCommand = ''
++      # We expect `-flavor` to be moved before `--help`:
++      NIX_LDFLAGS_BEFORE="--help" ld -flavor gnu \
++        | grep "supported targets: elf"
++
++      # If `-flavor` isn't the first arg the wrapper should not move it; i.e.
++      # we expect the below to fail with an error about `-flavor`:
++      { ld --gc-sections -flavor gnu || :; } \
++        |& grep "unknown argument '-flavor'"
++
++      # Note that we allow non-zero exit codes for the other linker flavors;
++      # `ld-wrapper` still injects flags that don't account for the linker
++      # flavor and so arg parsing fails on some hostPlatforms.
++
++      # We should be able to specify the `link` flavor:
++      { NIX_LDFLAGS_BEFORE="/help" ld -flavor link || :; } \
++        | grep "Create a DLL"
++
++      # `ld64`:
++      { NIX_LDFLAGS_BEFORE="--help" ld -flavor ld64 || :; } \
++        | grep "macos, ios"
++    '' + lib.optionalString (lib.versionAtLeast "6.0.0" finalPackage.version) ''
++      # wasm support was added to lld in v6.0:
++      # https://github.com/llvm/llvm-project/commit/c94d393ad52b6698b15400ee7a33a68b4bda274b
++      { NIX_LDFLAGS_BEFORE="--help" ld -flavor wasm || :; } \
++        | grep "OVERVIEW: LLVM Linker"
++    '' + ''
++    '';
 +  };
-+in lib.optionalAttrs finalPackage.isLLVM {
-+  # The `lld` package exposes several linker symlinks for its various flavors
-+  # (`wasm-ld`, `ld64.lld`, `ld.lld`, `lld-link`) as well as an `lld` binary but
-+  # at the moment we only expose `ld.lld` (and `ld`, a symlink) so that's all
-+  # we test for here:
-+  ldVersion = testVersion { binaryName = "ld"; };
-+  ldLldVersion = testVersion { binaryName = "ld.lld"; };
-+}
++
+   # The `lld` package exposes several linker symlinks for its various flavors
+   # (`wasm-ld`, `ld64.lld`, `ld.lld`, `lld-link`) as well as an `lld` binary but
+   # at the moment we only expose `ld.lld` (and `ld`, a symlink) so that's all
