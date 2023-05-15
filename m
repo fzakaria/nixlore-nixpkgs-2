@@ -1,43 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.oslo-log: disable failing test
-Date: Mon, 15 May 2023 12:29:14 +0000
-Message-ID: <232034.patch.233696e8ebca@nixpkgs.nixlore.dev>
-In-Reply-To: <232034@nixpkgs.nixlore.dev>
-References: <232034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] backgroundremover: init at 0.2.1
+Date: Mon, 15 May 2023 12:31:52 +0000
+Message-ID: <231950.c1547777103@nixpkgs.nixlore.dev>
+In-Reply-To: <231950@nixpkgs.nixlore.dev>
+References: <231950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232034/commits/233696e8ebca2d1bcddd330d8998682d9cb6134e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231950#issuecomment-1547777103
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oslo-log/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 231950` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/oslo-log/default.nix b/pkgs/development/python-modules/oslo-log/default.nix
-index 71dec1282d27..09b76eb27cb6 100644
---- a/pkgs/development/python-modules/oslo-log/default.nix
-+++ b/pkgs/development/python-modules/oslo-log/default.nix
-@@ -48,6 +48,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # not compatible with sandbox
-     "test_logging_handle_error"
-+    # File which is used doesn't seem not to be present
-+    "test_log_config_append_invalid"
-   ];
- 
-   pythonImportsCheck = [
-@@ -55,10 +57,10 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    broken = stdenv.isDarwin;
-     description = "oslo.log library";
-     homepage = "https://github.com/openstack/oslo.log";
-     license = licenses.asl20;
-     maintainers = teams.openstack.members;
-+    broken = stdenv.isDarwin;
-   };
- }
+  12 packages built:
+
+- python310Packages.backgroundremover
+- python310Packages.backgroundremover.dist
+- python310Packages.commandlines
+- python310Packages.commandlines.dist
+- python310Packages.hsh
+- python310Packages.hsh.dist
+- python310Packages.pymatting
+- python310Packages.pymatting.dist
+- python311Packages.commandlines
+- python311Packages.commandlines.dist
+- python311Packages.hsh
+- python311Packages.hsh.dist
