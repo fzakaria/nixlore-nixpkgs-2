@@ -1,41 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.py-zabbix: add patch to remove getargspec
-Date: Mon, 15 May 2023 07:59:32 +0000
-Message-ID: <231998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.py-zabbix: add patch to remove getargspec
+Date: Mon, 15 May 2023 07:59:33 +0000
+Message-ID: <231998.patch.b2cc7fb23db7@nixpkgs.nixlore.dev>
+In-Reply-To: <231998@nixpkgs.nixlore.dev>
+References: <231998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231998/commits/b2cc7fb23db7a104f223649932fdb128278159eb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/219143267)
-
-ZHF: #230712
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/231998
-base-commit: c6ef6dbc89f414e7e5e34320b27472b31a04bb8f
+ .../python-modules/py-zabbix/default.nix           | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/py-zabbix/default.nix b/pkgs/development/python-modules/py-zabbix/default.nix
+index e706da6064ca..b39a706c6538 100644
+--- a/pkgs/development/python-modules/py-zabbix/default.nix
++++ b/pkgs/development/python-modules/py-zabbix/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pytestCheckHook
+ , pythonOlder
+ }:
+@@ -15,10 +16,19 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "adubkov";
+     repo = "py-zabbix";
+-    rev = version;
+-    sha256 = "aPQc188pszfDQvNtsGYlRLHS5CG5VyqptSoe4/GJVvE=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-aPQc188pszfDQvNtsGYlRLHS5CG5VyqptSoe4/GJVvE=";
+   };
+ 
++  patches = [
++    # Remove Python2 comp, https://github.com/adubkov/py-zabbix/pull/154
++    (fetchpatch {
++      name = "no-more-py2.patch";
++      url = "https://github.com/adubkov/py-zabbix/commit/8deedb860f52870fbeacc54a40341520702341e2.patch";
++      hash = "sha256-Af7pnCZIObC0ZQLaamBK1pTAVAFs/Mh7+og5jAKqk4s=";
++    })
++  ];
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
