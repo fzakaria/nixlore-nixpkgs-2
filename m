@@ -1,15 +1,30 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Osmocom: network in the box
-Date: Mon, 15 May 2023 13:04:10 +0000
-Message-ID: <227131.c1547823580@nixpkgs.nixlore.dev>
-In-Reply-To: <227131@nixpkgs.nixlore.dev>
-References: <227131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.opcua-widgets: init, opcua-client-gui: init
+Date: Mon, 15 May 2023 13:22:15 +0000
+Message-ID: <227460.rc1193830395@nixpkgs.nixlore.dev>
+In-Reply-To: <227460.patch.ca4e408aadd2@nixpkgs.nixlore.dev>
+References: <227460@nixpkgs.nixlore.dev> <227460.patch.ca4e408aadd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131#issuecomment-1547823580
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227460#discussion_r1193830395
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will revert the other PR and add him to maintainers on the new ones
+> diff --git a/pkgs/development/python-modules/opcua-widgets/default.nix b/pkgs/development/python-modules/opcua-widgets/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +, pythonOlder
+> +, fetchFromGitHub
+> +, python3Packages
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  version = "0.6.1";
+> +  pname = "opcua-widgets";
+
+```suggestion
+  pname = "opcua-widgets";
+  version = "0.6.1";
+```
