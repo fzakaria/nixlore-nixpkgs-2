@@ -1,17 +1,15 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ruff-lsp: 0.0.24 -> 0.0.27
-Date: Mon, 15 May 2023 10:50:49 +0000
-Message-ID: <231968.rc1193666350@nixpkgs.nixlore.dev>
-In-Reply-To: <231968.rc1193657845@nixpkgs.nixlore.dev>
-References: <231968@nixpkgs.nixlore.dev> <231968.rc1193657845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.numpyro: add missing input for tests
+Date: Mon, 15 May 2023 10:51:18 +0000
+Message-ID: <231808.merged.1684147878@nixpkgs.nixlore.dev>
+In-Reply-To: <231808@nixpkgs.nixlore.dev>
+References: <231808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231968#discussion_r1193666350
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231808
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ruff-lsp/default.nix b/pkgs/development/python-modules/ruff-lsp/default.nix
-
-For some reason they are failing on linux, see init pr discussion https://github.com/NixOS/nixpkgs/pull/214720
+Merged into master as e28384a49f689bc7fb98306d39d3408433e9140e.
