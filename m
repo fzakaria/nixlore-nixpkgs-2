@@ -1,35 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "jneem" <jneem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mirrors/gcc: push 'bigsearch' lower
-Date: Mon, 15 May 2023 18:52:06 +0000
-Message-ID: <232075.patch.5d119a26aaca@nixpkgs.nixlore.dev>
-In-Reply-To: <232075@nixpkgs.nixlore.dev>
-References: <232075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-bindgen-cli: 0.2.84 -> 0.2.87
+Date: Mon, 15 May 2023 19:01:43 +0000
+Message-ID: <232070.c1548404268@nixpkgs.nixlore.dev>
+In-Reply-To: <232070@nixpkgs.nixlore.dev>
+References: <232070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232075/commits/5d119a26aaca516c276040dd2aa799e82289d5df
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232070#issuecomment-1548404268
+X-GitHub-Login: jneem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason 'bigsearch' only partially mirrored 'gcc-12.3.0' and
-still lacks the tarballs after a few weeks. Let's use next available
-mirror.
----
- pkgs/build-support/fetchurl/mirrors.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Ok, there's a problem here that I don't know how to best resolve: since the last wasm-bindgen bump, lldap was added with a dependency on wasm-bindgen 0.2.84 in its Cargo.lock. Since the wasm-bindgen cli version needs to exactly match the crate version, this PR breaks the lldap build.
 
-diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
-index bd338473508a..3c8cc48ec7da 100644
---- a/pkgs/build-support/fetchurl/mirrors.nix
-+++ b/pkgs/build-support/fetchurl/mirrors.nix
-@@ -57,8 +57,8 @@
- 
-   # GCC
-   gcc = [
--    "https://bigsearcher.com/mirrors/gcc/"
-     "https://mirror.koddos.net/gcc/"
-+    "https://bigsearcher.com/mirrors/gcc/"
-     "ftp://ftp.nluug.nl/mirror/languages/gcc/"
-     "ftp://ftp.fu-berlin.de/unix/languages/gcc/"
-     "ftp://ftp.irisa.fr/pub/mirrors/gcc.gnu.org/gcc/"
+How can this be fixed? The only thing I can think of is to just package multiple versions of wasm-bindgen-cli.
