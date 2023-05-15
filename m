@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dvc-data: 0.49.1 -> 0.50.0
-Date: Mon, 15 May 2023 07:06:59 +0000
-Message-ID: <231935.merged.1684134419@nixpkgs.nixlore.dev>
-In-Reply-To: <231935@nixpkgs.nixlore.dev>
-References: <231935@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xone
+Date: Mon, 15 May 2023 07:07:41 +0000
+Message-ID: <231958.c1547303088@nixpkgs.nixlore.dev>
+In-Reply-To: <231958@nixpkgs.nixlore.dev>
+References: <231958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231935
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231958#issuecomment-1547303088
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd2a1fad0b29f8e38feb23b928ba491c99c28d38.
+Don’t have time to look properly tonight, but as far as I’m aware the upstream dev vanished a while ago. So probably not
