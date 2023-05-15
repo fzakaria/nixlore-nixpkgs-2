@@ -1,22 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mjolnir: 1.5.0 -> 1.6.4
-Date: Mon, 15 May 2023 09:55:51 +0000
-Message-ID: <231880.c1547543235@nixpkgs.nixlore.dev>
-In-Reply-To: <231880@nixpkgs.nixlore.dev>
-References: <231880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/river: init module
+Date: Mon, 15 May 2023 10:01:15 +0000
+Message-ID: <232011.rc1193614865@nixpkgs.nixlore.dev>
+In-Reply-To: <232011.rc1193589521@nixpkgs.nixlore.dev>
+References: <232011@nixpkgs.nixlore.dev> <232011.rc1193589521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231880#issuecomment-1547543235
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232011#discussion_r1193614865
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And it fails to launch:
-```
-/nix/store/m8nh9z6xg6ny7pcl9z1g0v6ayf2szpwc-node-dependencies-mjolnir-1.6.3/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs/index.js:250
-    throw loadError
-    ^
+> diff --git a/nixos/modules/programs/river.nix b/nixos/modules/programs/river.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    };
+> +
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = optional (cfg.package != null) cfg.package ++ cfg.extraPackages;
+> +
+> +    security = {
 
-Error: Cannot find module '@matrix-org/matrix-sdk-crypto-nodejs-linux-x64-gnu'
-```
+`wayland-session.nix` ?
