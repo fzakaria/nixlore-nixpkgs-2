@@ -1,22 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc12: 12.2.0 -> 12.3.0
-Date: Mon, 15 May 2023 20:51:48 +0000
-Message-ID: <232075.c1548557323@nixpkgs.nixlore.dev>
-In-Reply-To: <232075@nixpkgs.nixlore.dev>
-References: <232075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hahomematic: 2023.5.1 -> 2023.5.2
+Date: Mon, 15 May 2023 20:53:55 +0000
+Message-ID: <232085.c1548560042@nixpkgs.nixlore.dev>
+In-Reply-To: <232085@nixpkgs.nixlore.dev>
+References: <232085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232075#issuecomment-1548557323
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232085#issuecomment-1548560042
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Causes at least `ccache` ICE:
-```
-ccache> /build/source/src/Logging.hpp:33:7: internal compiler error: Segmentation fault
-ccache>    33 |       Logging::log(std::string_view(message_));                                \
-ccache>       |       ^~~~~~~
-```
+Result of `nixpkgs-review pr 232085` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tracked by https://gcc.gnu.org/PR109241
+  2 packages built:
+
+- python310Packages.hahomematic
+- python311Packages.hahomematic
