@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_0: make it use OpenSSL 3
-Date: Mon, 15 May 2023 18:26:28 +0000
-Message-ID: <231899.merged.1684175188@nixpkgs.nixlore.dev>
-In-Reply-To: <231899@nixpkgs.nixlore.dev>
-References: <231899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlxbf-bootctl: init at 1.1-6
+Date: Mon, 15 May 2023 18:36:19 +0000
+Message-ID: <232051.merged.1684175779@nixpkgs.nixlore.dev>
+In-Reply-To: <232051@nixpkgs.nixlore.dev>
+References: <232051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231899
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232051
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 54fba9982e9f012520da359274345f8d29bf1df2.
+Merged into master as d71bd30341fcb5deb0ee9f124b2237a32ddda4ef.
