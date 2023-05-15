@@ -1,43 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aioecowitt: 2023.01.0 -> 2023.5.0
-Date: Mon, 15 May 2023 12:15:10 +0000
-Message-ID: <232032.patch.75951ec554c3@nixpkgs.nixlore.dev>
-In-Reply-To: <232032@nixpkgs.nixlore.dev>
-References: <232032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_0: make it use OpenSSL 3
+Date: Mon, 15 May 2023 12:16:03 +0000
+Message-ID: <231899.rc1193752405@nixpkgs.nixlore.dev>
+In-Reply-To: <231899.rc1193290581@nixpkgs.nixlore.dev>
+References: <231899@nixpkgs.nixlore.dev> <231899.rc1193290581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232032/commits/75951ec554c37f56bf1c1aebd15582baf8005eb0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231899#discussion_r1193752405
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/aioecowitt/compare/refs/tags/2023.01.0...2023.5.0
+> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+> @@ -84,8 +91,7 @@ let
+>            ++ (op fiddleSupport libffi)
+>            ++ (ops cursesSupport [ ncurses readline ])
+>            ++ (op zlibSupport zlib)
+> -          ++ (op (!atLeast31 && opensslSupport) openssl_1_1)
 
-Changelog: https://github.com/home-assistant-libs/aioecowitt/releases/tag/2023.5.0
----
- pkgs/development/python-modules/aioecowitt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aioecowitt/default.nix b/pkgs/development/python-modules/aioecowitt/default.nix
-index 4a5abb7fe94e..6d7600a1c7b6 100644
---- a/pkgs/development/python-modules/aioecowitt/default.nix
-+++ b/pkgs/development/python-modules/aioecowitt/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioecowitt";
--  version = "2023.01.0";
-+  version = "2023.5.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-xOoKrGBkMEdpeiU1r27xlZp5s5sGJzvD7Ats+w6KR/o=";
-+    hash = "sha256-uEA3OA/QOQ/h6ZMnb5hGQXHyqNO+KLmDSZMQBvmRwtE=";
-   };
- 
-   propagatedBuildInputs = [
+yup. `ruby_2_7` isn't even marked EOL or anything (yet). see #230868
