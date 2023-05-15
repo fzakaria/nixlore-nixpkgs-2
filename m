@@ -1,19 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add coqPackages.mathcomp 2.0.0
-Date: Mon, 15 May 2023 08:56:09 +0000
-Message-ID: <232002.r1426087193@nixpkgs.nixlore.dev>
-In-Reply-To: <232002@nixpkgs.nixlore.dev>
-References: <232002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] muso: avoid build failure using an updated lockfile
+Date: Mon, 15 May 2023 08:57:45 +0000
+Message-ID: <232004.r1426090153@nixpkgs.nixlore.dev>
+In-Reply-To: <232004@nixpkgs.nixlore.dev>
+References: <232004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232002#pullrequestreview-1426087193
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232004#pullrequestreview-1426090153
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good.
-
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
