@@ -1,23 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xp-pen-deco-01-v2-driver: 3.3.9 -> 3.2.4
-Date: Mon, 15 May 2023 13:25:35 +0000
-Message-ID: <230892.rc1193834713@nixpkgs.nixlore.dev>
-In-Reply-To: <230892.patch.6ad253649458@nixpkgs.nixlore.dev>
-References: <230892@nixpkgs.nixlore.dev> <230892.patch.6ad253649458@nixpkgs.nixlore.dev>
+Subject: Re: ryujinx: SDL motion input doesn't work
+Date: Mon, 15 May 2023 13:30:44 +0000
+Message-ID: <230927.c1547865665@nixpkgs.nixlore.dev>
+In-Reply-To: <230927@nixpkgs.nixlore.dev>
+References: <230927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230892#discussion_r1193834713
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230927#issuecomment-1547865665
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix b/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix
-> @@ -20,17 +21,18 @@ let
->  in
->  stdenv.mkDerivation rec {
->    pname = "xp-pen-deco-01-v2-driver";
-> -  version = "3.3.9.230222-1";
-> +  version = "3.2.3.230215-1";
+So, here are the logs:
+[logs-ryujinx-nixpkgs.txt](https://github.com/NixOS/nixpkgs/files/11478228/logs-ryujinx-nixpkgs.txt)
+[logs-ryujinx-source.txt](https://github.com/NixOS/nixpkgs/files/11478230/logs-ryujinx-source.txt)
 
--1 is probably an artifact of the debian file generator and not actually part of the version.
+Unfortunately, I can't notice any significant difference.
+
+What I did notice, though:
+If I launch Ryujinx from one place, set the gamepad I want to use, then launch the other Ryujinx, it forgets the gamepad I want to use and I have to set it again (the mapping is remembered, only "which controller" is forgotten). Which is weird, since they have the same ID.
+That's why in both logs you can see `GUI.WindowThread Hid Remap: No matching controllers found`, because after I launched the game, I went to Ryujinx's settings to set the gamepad.
