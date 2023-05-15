@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnote: new package
-Date: Thu, 11 May 2023 06:00:44 +0000
-Message-ID: <174827.closed.1683784844@nixpkgs.nixlore.dev>
-In-Reply-To: <174827@nixpkgs.nixlore.dev>
-References: <174827@nixpkgs.nixlore.dev>
+Subject: Re: Test errors when building git from source on armv7l-linux
+Date: Mon, 15 May 2023 23:49:27 +0000
+Message-ID: <174934.closed.1684194567@nixpkgs.nixlore.dev>
+In-Reply-To: <174934@nixpkgs.nixlore.dev>
+References: <174934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174827
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174934
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
