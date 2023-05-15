@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.atlassian-python-api: 3.34.0 -> 3.36.0
-Date: Mon, 15 May 2023 09:55:04 +0000
-Message-ID: <231997.merged.1684144504@nixpkgs.nixlore.dev>
-In-Reply-To: <231997@nixpkgs.nixlore.dev>
-References: <231997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mjolnir: 1.5.0 -> 1.6.4
+Date: Mon, 15 May 2023 09:55:51 +0000
+Message-ID: <231880.c1547543235@nixpkgs.nixlore.dev>
+In-Reply-To: <231880@nixpkgs.nixlore.dev>
+References: <231880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231997
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231880#issuecomment-1547543235
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cff89b3bffd420f1b9ca47c9c74a79953f0abeca.
+And it fails to launch:
+```
+/nix/store/m8nh9z6xg6ny7pcl9z1g0v6ayf2szpwc-node-dependencies-mjolnir-1.6.3/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs/index.js:250
+    throw loadError
+    ^
+
+Error: Cannot find module '@matrix-org/matrix-sdk-crypto-nodejs-linux-x64-gnu'
+```
