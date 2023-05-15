@@ -1,21 +1,35 @@
 From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/46] plaso: init at 20230311
-Date: Mon, 15 May 2023 15:12:39 +0000
-Message-ID: <232046.c1548055681@nixpkgs.nixlore.dev>
+Date: Mon, 15 May 2023 15:18:13 +0000
+Message-ID: <232046.c1548065028@nixpkgs.nixlore.dev>
 In-Reply-To: <232046@nixpkgs.nixlore.dev>
 References: <232046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046#issuecomment-1548055681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046#issuecomment-1548065028
 X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232046` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 232046` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  168 packages built:
+  189 packages built:
 
+- bup
+- datalad
+- datalad.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- git-annex
+- git-annex-metadata-gui
+- git-annex-metadata-gui.dist
+- git-annex.doc
+- glusterfs
 - python310Packages.acstore
 - python310Packages.acstore.dist
 - python310Packages.artifacts
@@ -30,6 +44,8 @@ Result of `nixpkgs-review pr 232046` run on aarch64-darwin [1](https://github.co
 - python310Packages.dtfabric.dist
 - python310Packages.flor
 - python310Packages.flor.dist
+- python310Packages.git-annex-adapter
+- python310Packages.git-annex-adapter.dist
 - python310Packages.libbde-python
 - python310Packages.libbde-python.dist
 - python310Packages.libcreg-python
@@ -114,6 +130,8 @@ Result of `nixpkgs-review pr 232046` run on aarch64-darwin [1](https://github.co
 - python311Packages.dtfabric.dist
 - python311Packages.flor
 - python311Packages.flor.dist
+- python311Packages.git-annex-adapter
+- python311Packages.git-annex-adapter.dist
 - python311Packages.libbde-python
 - python311Packages.libbde-python.dist
 - python311Packages.libcreg-python
@@ -184,3 +202,6 @@ Result of `nixpkgs-review pr 232046` run on aarch64-darwin [1](https://github.co
 - python311Packages.pytsk3.dist
 - python311Packages.pyxattr
 - python311Packages.pyxattr.dist
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
