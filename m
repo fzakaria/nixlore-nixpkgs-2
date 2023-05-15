@@ -1,24 +1,17 @@
-From: "clemencyworld1" <clemencyworld1@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: sfwbar
-Date: Mon, 15 May 2023 07:13:12 +0000
-Message-ID: <231995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libphonenumber: patch code generation tool for build reproducibility
+Date: Mon, 15 May 2023 07:18:29 +0000
+Message-ID: <231893.r1425908470@nixpkgs.nixlore.dev>
+In-Reply-To: <231893@nixpkgs.nixlore.dev>
+References: <231893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231995
-X-GitHub-Login: clemencyworld1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231893#pullrequestreview-1425908470
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-SFWBar (S* Floating Window Bar) is a flexible taskbar application for wayland compositors, designed with a stacking layout in mind.
+Approved.
 
-**Metadata**
-
-* homepage URL:https://github.com/LBCrion/sfwbar
-* source URL:https://github.com/LBCrion/sfwbar/archive/refs/tags/v1.0_beta11.tar.gz
-* license: GPL-3.0
-* platforms: unix, linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/231995
+Reviewed-by: raboof <raboof@users.noreply.github.com>
