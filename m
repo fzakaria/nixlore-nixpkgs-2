@@ -1,42 +1,47 @@
 From: "Ivan Petkov" <ivanppetkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wasm-pack: 0.11.0 -> 0.11.1
-Date: Mon, 15 May 2023 23:21:07 +0000
-Message-ID: <232114.patch.fa2aea6c5a76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lldap: use upstream wasm-pack
+Date: Mon, 15 May 2023 23:21:08 +0000
+Message-ID: <232114.patch.5c6f7afda143@nixpkgs.nixlore.dev>
 In-Reply-To: <232114@nixpkgs.nixlore.dev>
 References: <232114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232114/commits/fa2aea6c5a76ad8f45c1b78924812224cc5ac471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232114/commits/5c6f7afda1433d0df6f564f9f89f9aab76aac1fc
 X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/wasm-pack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/ldap/lldap/default.nix | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/wasm-pack/default.nix b/pkgs/development/tools/wasm-pack/default.nix
-index f3fab78b98d0..060b75ed2914 100644
---- a/pkgs/development/tools/wasm-pack/default.nix
-+++ b/pkgs/development/tools/wasm-pack/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
+index 1eb885be7854..011a38f8c53f 100644
+--- a/pkgs/servers/ldap/lldap/default.nix
++++ b/pkgs/servers/ldap/lldap/default.nix
+@@ -15,15 +15,6 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-pack";
--  version = "0.11.0";
-+  version = "0.11.1";
+ let
  
-   src = fetchFromGitHub {
-     owner = "rustwasm";
-     repo = "wasm-pack";
-     rev = "v${version}";
--    sha256 = "sha256-3iwXoYnmrZsbwFUR41uI/4jnCF0OjeRO7UqVDaGJJbQ=";
-+    sha256 = "sha256-oIMS0kln+HCW9kFfLU+Vi0/4EYKYzzlA1BQHZNQkJMI=";
-   };
+-  # version of wasm-opt, with https://github.com/rustwasm/wasm-pack/pull/1257 backported
+-  wasm-pack-git = wasm-pack.overrideAttrs (oldAttrs: {
+-    version = oldAttrs.version + "-git";
+-    patches = [(fetchpatch {
+-      url = "https://patch-diff.githubusercontent.com/raw/rustwasm/wasm-pack/pull/1257.patch";
+-      sha256 = "sha256-npi9ewh0NaD67crTcje9AYxaLLOJOMzqjqEJXZF2LbQ=";
+-    })];
+-  });
+-
+   # replace with upstream wasm rustc, after resolution of
+   # https://github.com/NixOS/nixpkgs/issues/89426
+   rustc-wasm = (rustc.override {
+@@ -74,7 +65,7 @@ let
+     pname = commonDerivationAttrs.pname + "-frontend";
  
--  cargoHash = "sha256-Z0hmJ4/o9DNYz3JVXGgaDfw1JNcvvTCLngmhIDiVR6E=";
-+  cargoHash = "sha256-l6zn714DMQ+frU9Mppz4LuGY6Zf9qmxZ9MuwIvYvQMU=";
+     nativeBuildInputs = [
+-      wasm-pack-git wasm-bindgen-cli binaryen which rustc-wasm rustc-wasm.llvmPackages.lld
++      wasm-pack wasm-bindgen-cli binaryen which rustc-wasm rustc-wasm.llvmPackages.lld
+     ];
  
-   nativeBuildInputs = [ pkg-config ];
- 
+     buildPhase = ''
