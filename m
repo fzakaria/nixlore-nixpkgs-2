@@ -1,24 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "clemencyworld1" <clemencyworld1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.textual: 0.23.0 -> 0.24.1
-Date: Mon, 15 May 2023 07:12:36 +0000
-Message-ID: <231865.c1547309714@nixpkgs.nixlore.dev>
-In-Reply-To: <231865@nixpkgs.nixlore.dev>
-References: <231865@nixpkgs.nixlore.dev>
+Subject: Package request: sfwbar
+Date: Mon, 15 May 2023 07:13:12 +0000
+Message-ID: <231995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231865#issuecomment-1547309714
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231995
+X-GitHub-Login: clemencyworld1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+SFWBar (S* Floating Window Bar) is a flexible taskbar application for wayland compositors, designed with a stacking layout in mind.
 
-  6 packages built:
+**Metadata**
 
-- dooit
-- dooit.dist
-- python310Packages.textual
-- python310Packages.textual.dist
-- python311Packages.textual
-- python311Packages.textual.dist
+* homepage URL:https://github.com/LBCrion/sfwbar
+* source URL:https://github.com/LBCrion/sfwbar/archive/refs/tags/v1.0_beta11.tar.gz
+* license: GPL-3.0
+* platforms: unix, linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/231995
