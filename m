@@ -1,60 +1,60 @@
 From: "Jay Rovacsek" <jay@rovacsek.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/46] libsmraw-python: init at 20221028
-Date: Mon, 15 May 2023 13:31:27 +0000
-Message-ID: <232046.patch.2d6b9dc0cc31@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/46] libvhdi-python: init at 20221124
+Date: Mon, 15 May 2023 13:31:28 +0000
+Message-ID: <232046.patch.2cbdbda72f40@nixpkgs.nixlore.dev>
 In-Reply-To: <232046@nixpkgs.nixlore.dev>
 References: <232046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046/commits/2d6b9dc0cc3114c69f364cf53662bb9d0f91f5ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046/commits/2cbdbda72f4010e6c6751ba6b0c4fa8c298cc54c
 X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libsmraw-python/default.nix               | 21 +++++++++++++++++++
+ .../python-modules/libvhdi-python/default.nix | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/libsmraw-python/default.nix
+ create mode 100644 pkgs/development/python-modules/libvhdi-python/default.nix
 
-diff --git a/pkgs/development/python-modules/libsmraw-python/default.nix b/pkgs/development/python-modules/libsmraw-python/default.nix
+diff --git a/pkgs/development/python-modules/libvhdi-python/default.nix b/pkgs/development/python-modules/libvhdi-python/default.nix
 new file mode 100644
-index 000000000000..2ca85f08e6b7
+index 000000000000..9fcb5b05a4e2
 --- /dev/null
-+++ b/pkgs/development/python-modules/libsmraw-python/default.nix
++++ b/pkgs/development/python-modules/libvhdi-python/default.nix
 @@ -0,0 +1,21 @@
 +{ buildPythonPackage, fetchPypi, lib }:
 +
 +buildPythonPackage rec {
-+  pname = "libsmraw-python";
++  pname = "libvhdi-python";
 +
-+  version = "20221028";
++  version = "20221124";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-g9Rfwie7+Q1aUmWnhc0ysscfh3ZCXpV0g0Gv1AM4cek=";
++    sha256 = "sha256-IxDeXPBD8axii/2NF5ugG88GbzE64G56W1BLKgjdWQM=";
 +  };
 +
 +  meta = with lib; {
-+    description = "Python bindings module for libsmraw";
-+    downloadPage = "https://github.com/libyal/libsmraw/releases";
-+    homepage = "https://github.com/libyal/libsmraw/";
++    description = "Python bindings module for libvhdi";
++    downloadPage = "https://github.com/libyal/libvhdi/releases";
++    homepage = "https://github.com/libyal/libvhdi/";
 +    license = licenses.lgpl3Plus;
 +    maintainers = [ maintainers.jayrovacsek ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1e43a82281de..7991bea99fea 100644
+index 7991bea99fea..51f5fc9fe615 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5737,6 +5737,8 @@ self: super: with self; {
+@@ -5759,6 +5759,8 @@ self: super: with self; {
+     inherit (pkgs) libversion;
+   };
  
-   libsmdev-python = callPackage ../development/python-modules/libsmdev-python { };
- 
-+  libsmraw-python = callPackage ../development/python-modules/libsmraw-python { };
++  libvhdi-python = callPackage ../development/python-modules/libvhdi-python { };
 +
-   libsoundtouch = callPackage ../development/python-modules/libsoundtouch { };
- 
-   libthumbor = callPackage ../development/python-modules/libthumbor { };
+   libvirt = callPackage ../development/python-modules/libvirt {
+     inherit (pkgs) libvirt;
+   };
