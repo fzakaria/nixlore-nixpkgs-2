@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Add Nixpkgs invocation helper modules
-Date: Mon, 15 May 2023 09:54:44 +0000
-Message-ID: <231940.r1426180449@nixpkgs.nixlore.dev>
-In-Reply-To: <231940@nixpkgs.nixlore.dev>
-References: <231940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.atlassian-python-api: 3.34.0 -> 3.36.0
+Date: Mon, 15 May 2023 09:55:04 +0000
+Message-ID: <231997.merged.1684144504@nixpkgs.nixlore.dev>
+In-Reply-To: <231997@nixpkgs.nixlore.dev>
+References: <231997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231940#pullrequestreview-1426180449
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231997
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a superficial review. TBH the documentation doesn't explain to me who and what this thing is for exactly, and how it's supposed to be used. I could go into option documentation if you like, once the big picture is clear.
+Merged into master as cff89b3bffd420f1b9ca47c9c74a79953f0abeca.
