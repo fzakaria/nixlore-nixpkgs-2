@@ -1,27 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlxbf-bootctl: init at 1.1-6
-Date: Mon, 15 May 2023 14:49:50 +0000
-Message-ID: <232051.rc1193956115@nixpkgs.nixlore.dev>
-In-Reply-To: <232051.rc1193933814@nixpkgs.nixlore.dev>
-References: <232051@nixpkgs.nixlore.dev> <232051.rc1193933814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bodyclose: init at 2023-04-21
+Date: Mon, 15 May 2023 14:50:18 +0000
+Message-ID: <231990.r1426745642@nixpkgs.nixlore.dev>
+In-Reply-To: <231990@nixpkgs.nixlore.dev>
+References: <231990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232051#discussion_r1193956115
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231990#pullrequestreview-1426745642
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/mlxbf-bootctl/default.nix b/pkgs/tools/misc/mlxbf-bootctl/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    owner = "Mellanox";
-> +    repo = pname;
-> +    rev = "${pname}-${version}";
-> +    hash = "sha256-F49ZZtty+NARXA/doAFLhsQn4XkPW6GWLXGy4waIaM0=";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p "$out"/bin
+Approved.
 
-Shellcheck would hate this rhethoric
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
