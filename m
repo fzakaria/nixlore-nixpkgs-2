@@ -1,15 +1,18 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "Wraul" <Wraul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] handlr-regex: init at 0.8.5
-Date: Mon, 15 May 2023 17:37:22 +0000
-Message-ID: <229400.c1548273429@nixpkgs.nixlore.dev>
-In-Reply-To: <229400@nixpkgs.nixlore.dev>
-References: <229400@nixpkgs.nixlore.dev>
+Subject: Re: Gdk-ERROR when starting bottles
+Date: Mon, 15 May 2023 17:41:04 +0000
+Message-ID: <229535.c1548277840@nixpkgs.nixlore.dev>
+In-Reply-To: <229535@nixpkgs.nixlore.dev>
+References: <229535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229400#issuecomment-1548273429
-X-GitHub-Login: Anomalocaridid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229535#issuecomment-1548277840
+X-GitHub-Login: Wraul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about that. How's this?
+It appears that this was caused by `services.xserver.displayManager.autoLogin.enable=true`.
+Once I disabled that and manually logged in instead, Bottles starts as expected.
+
+Though I don't know why the auto login would break an application like this?
