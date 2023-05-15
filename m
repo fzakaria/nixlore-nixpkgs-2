@@ -1,64 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cheetah3: 3.2.6.post2 -> 3.3.1
-Date: Mon, 15 May 2023 08:32:04 +0000
-Message-ID: <232005.patch.a951a512236c@nixpkgs.nixlore.dev>
-In-Reply-To: <232005@nixpkgs.nixlore.dev>
-References: <232005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.ciscoconfparse: 1.7.18 -> 1.7.24
+Date: Mon, 15 May 2023 08:32:47 +0000
+Message-ID: <232006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232005/commits/a951a512236c7122f8822441ed16d4eb08823763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232006
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/CheetahTemplate3/cheetah3/releases/tag/3.3.1
----
- .../python-modules/cheetah3/default.nix       | 28 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 7 deletions(-)
+Diff: https://github.com/mpenning/ciscoconfparse/compare/refs/tags/1.7.18...1.7.24
 
-diff --git a/pkgs/development/python-modules/cheetah3/default.nix b/pkgs/development/python-modules/cheetah3/default.nix
-index 01a6948e3cac..c01b42c64b83 100644
---- a/pkgs/development/python-modules/cheetah3/default.nix
-+++ b/pkgs/development/python-modules/cheetah3/default.nix
-@@ -1,19 +1,33 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+}:
- 
- buildPythonPackage rec {
--  pname = "Cheetah3";
--  version = "3.2.6.post2";
-+  pname = "cheetah3";
-+  version = "3.3.1";
-+  format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "63157d7a00a273b59676b5be5aa817c75c37efc88478231f1a160f4cfb7f7878";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "CheetahTemplate3";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-op8CwYISD2Gfsh0Olr8H07yvaT1maKyizb/IN9ZHwmQ=";
-   };
- 
-   doCheck = false; # Circular dependency
- 
-+  pythonImportsCheck = [
-+    "Cheetah"
-+  ];
-+
-   meta = with lib; {
--    homepage = "http://www.cheetahtemplate.org/";
-     description = "A template engine and code generation tool";
-+    homepage = "http://www.cheetahtemplate.org/";
-+    changelog = "https://github.com/CheetahTemplate3/cheetah3/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ pjjw ];
-   };
+Changelog: https://github.com/mpenning/ciscoconfparse/blob/1.7.24/CHANGES.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232006
+base-commit: cff89b3bffd420f1b9ca47c9c74a79953f0abeca
