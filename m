@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ov: 0.15.0 -> 0.22.0
-Date: Mon, 15 May 2023 12:49:23 +0000
-Message-ID: <232037.patch.969c48ead61b@nixpkgs.nixlore.dev>
-In-Reply-To: <232037@nixpkgs.nixlore.dev>
-References: <232037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] backgroundremover: init at 0.2.1
+Date: Mon, 15 May 2023 12:49:34 +0000
+Message-ID: <231950.c1547800137@nixpkgs.nixlore.dev>
+In-Reply-To: <231950@nixpkgs.nixlore.dev>
+References: <231950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232037/commits/969c48ead61b86c445baf14f608522eeadac55f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231950#issuecomment-1547800137
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/ov/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+working nice
 
-diff --git a/pkgs/tools/text/ov/default.nix b/pkgs/tools/text/ov/default.nix
-index ab8db6fbea45..bbe9dea8b7b3 100644
---- a/pkgs/tools/text/ov/default.nix
-+++ b/pkgs/tools/text/ov/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "ov";
--  version = "0.15.0";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "noborus";
-     repo = "ov";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-gL2Gz7ziy6YfAiGuvyg7P9wUBST/Hy6/vmpQN9tdv3g=";
-+    hash = "sha256-+yxWvh9UjbGdMl8jyEi/ZqsnDWuIci/ZZ+RNFS/yxoo=";
-   };
- 
--  vendorHash = "sha256-BM9XnjAiX3qAukqwbl3Aij1scKU2+txx4SHC8aHaS/Q=";
-+  vendorHash = "sha256-bQREazHu0SQrMKyNPtUvzeKR/zb0FJOLpHBwHml43Hs=";
- 
-   ldflags = [
-     "-X main.Version=v${version}"
+good work
+
+tested it with a random car image
+
+video transcoding works but it's too slow for the hardware I have access right now
+
+![imagem](https://github.com/NixOS/nixpkgs/assets/15693688/78f9232e-89df-4cfc-af4a-81b1aa5f839b)
