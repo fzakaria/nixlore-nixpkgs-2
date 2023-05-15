@@ -1,19 +1,24 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] espanso: 0.7.3 -> 2.1.8
-Date: Mon, 15 May 2023 12:31:36 +0000
-Message-ID: <231062.c1547776753@nixpkgs.nixlore.dev>
-In-Reply-To: <231062@nixpkgs.nixlore.dev>
-References: <231062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lxc-container: ensure /sbin/init is updated on nixos-rebuild boot
+Date: Mon, 15 May 2023 12:45:43 +0000
+Message-ID: <231097.rc1193785437@nixpkgs.nixlore.dev>
+In-Reply-To: <231097.rc1190083826@nixpkgs.nixlore.dev>
+References: <231097@nixpkgs.nixlore.dev> <231097.rc1190083826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231062#issuecomment-1547776753
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231097#discussion_r1193785437
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bobvanderlinden I can help with darwin builds.
-> 
-> This patch makes it buildable on darwin: [knl@4dfe7e3](https://github.com/knl/nixpkgs/commit/4dfe7e345183a356875fcd85fc796b75a709a89e) -- `espanso-modulo/build.rs` is insidious and it fetches wxgtk to build on macos. I had to patch it to use nixpkgs provided wxgtk.
+> diff --git a/nixos/modules/virtualisation/lxc-container.nix b/nixos/modules/virtualisation/lxc-container.nix
+> @@ -161,6 +161,11 @@ in
+>        extraCommands = "mkdir -p proc sys dev";
+>      };
+>  
+> +    system.build.installBootLoader = pkgs.writeScript "install-lxd-sbin-init.sh" ''
+> +      #!${pkgs.runtimeShell}
+> +      ln -fs "$1/init" /sbin/init
 
-I spoke a bit too soon. This gives an executable on darwin, but the Application crashes when ran from Finder. I'm looking at to how to fix the crash.
+Thanks @mkg20001! Just wanted to make sure I wasn't missing anything.
