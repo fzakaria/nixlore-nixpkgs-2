@@ -1,40 +1,70 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <itsashelf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sfwbar: init at v1.0_beta11
-Date: Mon, 15 May 2023 13:15:43 +0000
-Message-ID: <232043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sfwbar: init at `v1.0_beta11`
+Date: Mon, 15 May 2023 13:15:44 +0000
+Message-ID: <232043.patch.c972761e4dd7@nixpkgs.nixlore.dev>
+In-Reply-To: <232043@nixpkgs.nixlore.dev>
+References: <232043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232043/commits/c972761e4dd7b1e3d640a91935a5974a418f7940
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds [sfwbar](https://github.com/LBCrion/sfwbar)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232043
-base-commit: 783ebc768256f0b26f03381c524bf13ff4fb2235
+ pkgs/applications/misc/sfwbar/default.nix | 45 +++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/misc/sfwbar/default.nix
+
+diff --git a/pkgs/applications/misc/sfwbar/default.nix b/pkgs/applications/misc/sfwbar/default.nix
+new file mode 100644
+index 000000000000..d08d8fdf48d9
+--- /dev/null
++++ b/pkgs/applications/misc/sfwbar/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  gtk3,
++  meson,
++  ninja,
++  json_c,
++  pkg-config,
++  gtk-layer-shell,
++  libpulseaudio,
++  libmpdclient,
++  libxkbcommon,
++}:
++stdenv.mkDerivation rec {
++  pname = "sfwbar";
++  version = "v1.0_beta11";
++
++  src = fetchFromGitHub {
++    owner = "LBCrion";
++    repo = pname;
++    rev = version;
++    sha256 = "PmpiO5gvurpaFpoq8bQdZ53FYSVDnyjN8MxDpelMnAU=";
++  };
++
++  nativeBuildInputs = [
++    gtk3
++    meson
++    ninja
++    pkg-config
++    json_c
++    gtk-layer-shell
++    libpulseaudio
++    libmpdclient
++    libxkbcommon
++  ];
++
++  meta = with lib; {
++    inherit (src.meta) homepage;
++    description = "A flexible taskbar application for wayland compositors, designed with a stacking layout in mind";
++    platforms = ["x86_64-linux"];
++    maintainers = with maintainers; [NotAShelf];
++    license = licenses.gpl3;
++  };
++}
