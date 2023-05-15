@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "DGSZink" <DGSZink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncloud: 3.2.1 -> 4.0.0
-Date: Mon, 15 May 2023 14:55:27 +0000
-Message-ID: <232056.c1548024367@nixpkgs.nixlore.dev>
-In-Reply-To: <232056@nixpkgs.nixlore.dev>
-References: <232056@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_power-profiles-daemon_0.12_=E2=86=92_0.13?=
+Date: Mon, 15 May 2023 15:05:52 +0000
+Message-ID: <232057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232056#issuecomment-1548024367
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232057
+X-GitHub-Login: DGSZink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+- Package name: power-profiles-daemon
+- Latest released version: 0.13
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2218
+- Current version on the unstable channel: 0.12
+- Current version on the stable/release channel: 0.12
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@jtojnar @mvnetbiz
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232057
