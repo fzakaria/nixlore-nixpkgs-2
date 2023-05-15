@@ -1,15 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: git-mit
-Date: Mon, 15 May 2023 01:04:16 +0000
-Message-ID: <231710.closed.1684112656@nixpkgs.nixlore.dev>
-In-Reply-To: <231710@nixpkgs.nixlore.dev>
-References: <231710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] truvari: disable some tests on darwin
+Date: Mon, 15 May 2023 01:42:08 +0000
+Message-ID: <231598.c1547077006@nixpkgs.nixlore.dev>
+In-Reply-To: <231598@nixpkgs.nixlore.dev>
+References: <231598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231710
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231598#issuecomment-1547077006
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@RaitoBezarius san, the `nixpkgs-review` results are correct because the "bwa" on which it depends only supports x86_64.
+I submitted a PR for aarch64 support in #231635, but it is out of the scope of the ZHF.
