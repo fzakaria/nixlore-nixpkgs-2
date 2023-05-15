@@ -1,59 +1,56 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "ElnuDev" <ElnuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Android upstream files corrupted/changed
-Date: Mon, 15 May 2023 20:32:13 +0000
-Message-ID: <232091@nixpkgs.nixlore.dev>
+Subject: Build failure: yubioath-flutter
+Date: Mon, 15 May 2023 20:33:31 +0000
+Message-ID: <232092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232091
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232092
+X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-If I'm reading it correctly the checksums of the Android platform-tools changed (upstream)?
-
-```
-         specified: sha1-eERGsWJumn55r/CBiazQTiTIvXc=
-            got:    sha1-fo8gWgz+V0/+y27EHmSW9TKCEf0=
-error: 1 dependencies of derivation '/nix/store/61w16vaw5jq3hxq0z6cxsffv7d951rx0-platform-tools-34.0.1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/jkfkz26kddc5zsgzvs3mp7xsfm7kd7nx-android-sdk-env.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/34h0d3sf6x899by4p77xmiwvi293ln9k-nix-shell-env.drv' failed to build
-```
-
-**Edit**: but when I check manually:
-
-```
-> curl -s https://dl.google.com/android/repository/platform-tools_r34.0.1-linux.zip | sha1sum
-7e8f205a0cfe574ffecb6ec41e6496f5328211fd  -
-```
-
-seems to match: https://github.com/NixOS/nixpkgs/blob/331097278592500c55e9c67fc505b42457cdfd75/pkgs/development/mobile/androidenv/repo.json#L15893
-
-so I'm confused.
-
 ### Steps To Reproduce
 
-Not sure how to do it from the CLI, but in our flake we're using:
+Steps to reproduce the behavior:
+1. build `yubioath-flutter`
 
-```nix
-  androidSdk =
-    android-nixpkgs.sdk."${system}" (sdkPkgs: with sdkPkgs; [
-      cmdline-tools-latest
-      build-tools-30-0-3
-      platform-tools
-      platforms-android-31
-      emulator
-      ndk-bundle
-      patcher-v4
-      tools
-    ]);
+### Build log
 ```
+error: builder for '/nix/store/jalgglf19k4zfh6c5yv18kmkxw6xlw6q-yubioath-flutter-helper-6.1.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > installing
+       > Executing pipInstallPhase
+       > /build/source/helper/dist /build/source/helper
+       > Processing ./authenticator_helper-0.1.0-py3-none-any.whl
+       > Requirement already satisfied: zxing-cpp in /nix/store/dxnln5rmjs87qw1sd34vgjj8b5iqc7mg-python3.10-zxing_cpp-1.4.0/lib/python3.10/site-packages (from authenticator-helper==0.1.0) (1.4.0)
+       > Requirement already satisfied: Pillow<10.0.0,>=9.1.1 in /nix/store/49y0gryvz22pfjhwq6x0gbawp2h7vsaa-python3.10-pillow-9.4.0/lib/python3.10/site-packages (from authenticator-helper==0.1.0) (9.4.0)
+       > Requirement already satisfied: mss in /nix/store/xq1nygacq8mc5rg53qp6ccs0pcgm8pid-python3.10-mss-7.0.1/lib/python3.10/site-packages (from authenticator-helper==0.1.0) (7.0.1)
+       > ERROR: Could not find a version that satisfies the requirement yubikey-manager==5.0.1 (from authenticator-helper) (from versions: none)
+       > ERROR: No matching distribution found for yubikey-manager==5.0.1
+       > 
+       For full logs, run 'nix log /nix/store/jalgglf19k4zfh6c5yv18kmkxw6xlw6q-yubioath-flutter-helper-6.1.0.drv'.
+```
+### Additional context
+
+I got this issue after upgrading my system from 897876e4c484f1e8f92009fd11b7d988a121a4e7 to 0470f36b02ef01d4f43c641bbf07020bcab71bf1, it seems ff9c88829755b38c3d44cd3b7446e389ce669697 broke yubioath-flutter somehow.
 
 ### Notify maintainers
 
-@primeos
+@lukegb @hacker1024
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[elnu@elnu:~/nix-config]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.3.1, NixOS, 23.05 (Stoat), 23.05.20230506.897876e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/232091
+GitHub: https://github.com/NixOS/nixpkgs/issues/232092
