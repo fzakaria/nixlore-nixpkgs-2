@@ -1,41 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.losant-rest: 1.17.3 -> 1.17.4
-Date: Mon, 15 May 2023 20:21:54 +0000
-Message-ID: <232087.patch.776686132f33@nixpkgs.nixlore.dev>
-In-Reply-To: <232087@nixpkgs.nixlore.dev>
-References: <232087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tideways-daemon: init at 1.8.28
+Date: Mon, 15 May 2023 20:24:34 +0000
+Message-ID: <232079.rc1194328040@nixpkgs.nixlore.dev>
+In-Reply-To: <232079.rc1194310605@nixpkgs.nixlore.dev>
+References: <232079@nixpkgs.nixlore.dev> <232079.rc1194310605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232087/commits/776686132f33ea8e0c9549c2e8cffc2bb503ccf7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232079#discussion_r1194328040
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Losant/losant-rest-python/compare/v1.17.3...v1.17.4
----
- pkgs/development/python-modules/losant-rest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/misc/tideways/php-probe.nix b/pkgs/development/tools/misc/tideways/php-probe.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    runHook preInstall
+> +
+> +    install -D ${soFile} $out/lib/php/extensions/tideways.so
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru = {
 
-diff --git a/pkgs/development/python-modules/losant-rest/default.nix b/pkgs/development/python-modules/losant-rest/default.nix
-index b36221f15813..3ac79c8341c3 100644
---- a/pkgs/development/python-modules/losant-rest/default.nix
-+++ b/pkgs/development/python-modules/losant-rest/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "losant-rest";
--  version = "1.17.3";
-+  version = "1.17.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "Losant";
-     repo = "losant-rest-python";
-     rev = "v${version}";
--    hash = "sha256-S4ypZ4yTncoyKi4INpXg0UtcD+CmKRwr3c/FuSoXVKs=";
-+    hash = "sha256-/7k2IYoP4z9ub89wNzDfzyA520CNzn3L68yMWgApz34=";
-   };
- 
-   propagatedBuildInputs = [
+`passthru` makes it convenient to build when updating in an update script, see e.g. https://github.com/NixOS/nixpkgs/blob/9f9fcc1483fb041f4d8708a78d025614d7a03430/pkgs/development/web/bun/default.nix and 
+https://github.com/NixOS/nixpkgs/blob/9f9fcc1483fb041f4d8708a78d025614d7a03430/pkgs/applications/version-management/sublime-merge/common.nix#L124-L129
