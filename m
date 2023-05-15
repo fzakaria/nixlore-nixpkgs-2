@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/modules/installer/sd-card/sd-image-mips64el.nix: init
-Date: Mon, 15 May 2023 06:23:03 +0000
-Message-ID: <194153.c1547255476@nixpkgs.nixlore.dev>
-In-Reply-To: <194153@nixpkgs.nixlore.dev>
-References: <194153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs.meta.platforms: restrict to upstream-supported $TARGET_CPUs
+Date: Mon, 15 May 2023 07:58:53 +0000
+Message-ID: <194148.rc1193469171@nixpkgs.nixlore.dev>
+In-Reply-To: <194148.patch.53c8cd6af820@nixpkgs.nixlore.dev>
+References: <194148@nixpkgs.nixlore.dev> <194148.patch.53c8cd6af820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194153#issuecomment-1547255476
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194148#discussion_r1193469171
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mips64 uboot appears to be under some kind of evil initrd-hating curse; all the examples I can find either don't use an initrd (like my systems) or else compile it into the kernel using `CONFIG_INITRAMFS_SOURCE`, which nixpkgs appears to not support.
+> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+> @@ -212,7 +212,18 @@ stdenv'.mkDerivation {
+> [...]
+> +    # `boot.zfs.enabled` property is `readOnly`, excluding platforms where ZFS
+> +    # does not build is the only way to produce a NixOS installer on such
+> +    # platforms.
+> +    # https://github.com/openzfs/zfs/blob/6a6bd493988c75331deab06e5352a9bed035a87d/config/always-arch.m4#L16
+> +    platforms =
+> +      with lib.systems.inspect.patterns;
+> +      map (p: p // isLinux) [ isx86_32 isx86_64 isPower isAarch64 isSparc ];
+> +    badPlatforms = with lib.systems.inspect.patterns; [ isMips64 ];
 
-I'll deal with this later.
+Apologies if we went over this already and I forgot, but I looked through the discussion on this PR and didn't see it — Isn't this line redundant with the line above?
