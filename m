@@ -1,17 +1,17 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "vamega" <vamega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: fix pythonImportsCheck usage
-Date: Mon, 15 May 2023 03:56:07 +0000
-Message-ID: <218388.r1425731935@nixpkgs.nixlore.dev>
-In-Reply-To: <218388@nixpkgs.nixlore.dev>
-References: <218388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtx: init at 1.30.5
+Date: Mon, 15 May 2023 12:03:10 +0000
+Message-ID: <218450.r1426405060@nixpkgs.nixlore.dev>
+In-Reply-To: <218450@nixpkgs.nixlore.dev>
+References: <218450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218388#pullrequestreview-1425731935
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218450#pullrequestreview-1426405060
+X-GitHub-Login: vamega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>
+Reviewed-by: vamega <vamega@users.noreply.github.com>
