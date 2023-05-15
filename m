@@ -1,24 +1,29 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pgadmin4: 7.0 -> 7.1
-Date: Mon, 15 May 2023 10:19:07 +0000
-Message-ID: <232012.c1547586729@nixpkgs.nixlore.dev>
-In-Reply-To: <232012@nixpkgs.nixlore.dev>
-References: <232012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.extractcode: add missing input six
+Date: Mon, 15 May 2023 10:21:03 +0000
+Message-ID: <232016.c1547589524@nixpkgs.nixlore.dev>
+In-Reply-To: <232016@nixpkgs.nixlore.dev>
+References: <232016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232012#issuecomment-1547586729
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232016#issuecomment-1547589524
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+Result of `nixpkgs-review pr 232016` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 232012` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  4 packages failed to build:
 
-4 packages built:
+- python310Packages.scancode-toolkit
+- python310Packages.scancode-toolkit.dist
+- python311Packages.scancode-toolkit
+- python311Packages.scancode-toolkit.dist
 
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
+  4 packages built:
+
+- python310Packages.extractcode
+- python310Packages.extractcode.dist
+- python311Packages.extractcode
+- python311Packages.extractcode.dist
