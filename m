@@ -1,38 +1,40 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/release.nix: remove warning about missing state version for images
-Date: Mon, 15 May 2023 08:52:31 +0000
-Message-ID: <232010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/release.nix: remove warning about missing state version for images
+Date: Mon, 15 May 2023 08:52:32 +0000
+Message-ID: <232010.patch.b02a14b4004d@nixpkgs.nixlore.dev>
+In-Reply-To: <232010@nixpkgs.nixlore.dev>
+References: <232010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232010/commits/b02a14b4004d79637b73452b3c42b5fa359ba453
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232010
-base-commit: 40541b1a63e3e5ac08024a7d41c32f8aa09d6e26
+ nixos/release.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 93ebe000fc00..2832570b0958 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -44,10 +44,13 @@ let
+   pkgs = import ./.. { system = "x86_64-linux"; };
+ 
+ 
+-  versionModule =
+-    { system.nixos.versionSuffix = versionSuffix;
+-      system.nixos.revision = nixpkgs.rev or nixpkgs.shortRev;
+-    };
++  versionModule = { config, ... }: {
++    system.nixos.versionSuffix = versionSuffix;
++    system.nixos.revision = nixpkgs.rev or nixpkgs.shortRev;
++
++    # At creation time we do not have state yet, so just default to latest.
++    system.stateVersion = config.system.nixos.version;
++  };
+ 
+   makeModules = module: rest: [ configuration versionModule module rest ];
+ 
