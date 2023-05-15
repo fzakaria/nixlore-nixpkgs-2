@@ -1,67 +1,40 @@
-From: "yakrobat" <yakrobat@protonmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blender: enable wayland
-Date: Mon, 15 May 2023 17:41:34 +0000
-Message-ID: <232067.patch.01a31b8c2dd5@nixpkgs.nixlore.dev>
-In-Reply-To: <232067@nixpkgs.nixlore.dev>
-References: <232067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-shuttle: init at 0.16.0
+Date: Mon, 15 May 2023 17:57:41 +0000
+Message-ID: <232068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232067/commits/01a31b8c2dd573caf2cbfedbbaabd8c2fae2812e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232068
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/blender/default.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+https://github.com/shuttle-hq/shuttle
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index a8cadffcf631..28e0ac94b347 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -11,6 +11,7 @@
- , spaceNavSupport ? stdenv.isLinux, libspnav
- , makeWrapper
- , pugixml, llvmPackages, SDL, Cocoa, CoreGraphics, ForceFeedback, OpenAL, OpenGL
-+, waylandSupport ? stdenv.isLinux, pkg-config, wayland, wayland-protocols, libffi, libdecor, libxkbcommon, dbus
- , potrace
- , openxr-loader
- , embree, gmp, libharu
-@@ -36,8 +37,11 @@ stdenv.mkDerivation rec {
- 
-   patches = lib.optional stdenv.isDarwin ./darwin.patch;
- 
--  nativeBuildInputs = [ cmake makeWrapper python310Packages.wrapPython llvmPackages.llvm.dev ]
--    ++ lib.optionals cudaSupport [ addOpenGLRunpath ];
-+  nativeBuildInputs =
-+    [ cmake makeWrapper python310Packages.wrapPython llvmPackages.llvm.dev
-+    ]
-+    ++ lib.optionals cudaSupport [ addOpenGLRunpath ]
-+    ++ lib.optionals waylandSupport [ pkg-config ];
-   buildInputs =
-     [ boost ffmpeg gettext glew ilmbase
-       freetype libjpeg libpng libsamplerate libsndfile libtiff libwebp
-@@ -51,6 +55,9 @@ stdenv.mkDerivation rec {
-       libharu
-       libepoxy
-     ]
-+    ++ lib.optionals waylandSupport [
-+      wayland wayland-protocols libffi libdecor libxkbcommon dbus
-+    ]
-     ++ lib.optionals (!stdenv.isAarch64) [
-       openimagedenoise
-       embree
-@@ -124,6 +131,12 @@ stdenv.mkDerivation rec {
-       "-DWITH_IMAGE_OPENJPEG=ON"
-       "-DWITH_OPENCOLLADA=${if colladaSupport then "ON" else "OFF"}"
-     ]
-+    ++ lib.optionals waylandSupport [
-+      "-DWITH_GHOST_WAYLAND=ON"
-+      "-DWITH_GHOST_WAYLAND_DBUS=ON"
-+      "-DWITH_GHOST_WAYLAND_DYNLOAD=OFF"
-+      "-DWITH_GHOST_WAYLAND_LIBDECOR=ON"
-+    ]
-     ++ lib.optionals stdenv.hostPlatform.isAarch64 [
-       "-DWITH_CYCLES_EMBREE=OFF"
-     ]
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232068
+base-commit: 10092e14180fdff037aea3a14ad3faeaf6950ac1
