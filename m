@@ -1,23 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/systems: strip kernel to avoid reference cycles
-Date: Mon, 15 May 2023 08:51:05 +0000
-Message-ID: <228018.rc1193532574@nixpkgs.nixlore.dev>
-In-Reply-To: <228018.patch.2458c94c9e17@nixpkgs.nixlore.dev>
-References: <228018@nixpkgs.nixlore.dev> <228018.patch.2458c94c9e17@nixpkgs.nixlore.dev>
+Date: Mon, 15 May 2023 09:09:51 +0000
+Message-ID: <228018.rc1193554802@nixpkgs.nixlore.dev>
+In-Reply-To: <228018@nixpkgs.nixlore.dev>
+References: <228018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228018#discussion_r1193532574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228018#discussion_r1193554802
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -230,6 +230,8 @@ stdenv.mkDerivation ({
->      # replicated here to apply to older versions.
->      # Makes __FILE__ relative to the build directory.
->      "KCPPFLAGS=-fmacro-prefix-map=$(sourceRoot)/="
-> +  ] ++ lib.optionals (kernelConf?target) [
-> +    "KBUILD_IMAGE=${kernelConf.target}"
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -119,7 +119,14 @@ rec {
+> [...]
+> +          # The following per-cpu defaults `target` ensure that the
+> +          # image is stripped, which is now necessary in order to
+> +          # avoid circular dependencies.
+> +          linux-kernel = lib.optionalAttrs final.isMips {
+> +            target = "vmlinux.bin";
+> +          } // lib.optionalAttrs final.isPower {
+> +            target = "vmlinux.strip.gz";
+> +          } // (args.linux-kernel or {});
 
-Ah yes, great.  I've been wanting to do this for a while, but haven't had a reason because (at least for aarch64) it doesn't work for the really old kernels.  For POWER/MIPS, maybe that's fine.
+Can you explain why this change is necessary? Doesn't platforms.nix already take care of it?  (Although I realise we're missing a big-endian POWER definition in platforms.nix.)
