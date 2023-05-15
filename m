@@ -1,66 +1,17 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onnxruntime: 1.13.1 -> 1.15.1 and build on Darwin
-Date: Sun, 14 May 2023 19:33:57 +0000
-Message-ID: <226734.c1546983948@nixpkgs.nixlore.dev>
-In-Reply-To: <226734@nixpkgs.nixlore.dev>
-References: <226734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] birdwatcher: init at 2.2.4, alice-lg: init at 6.0.0, nixos/birdwatcher: init, nixos/alice-lg: init
+Date: Mon, 15 May 2023 00:55:15 +0000
+Message-ID: <226830.c1547054432@nixpkgs.nixlore.dev>
+In-Reply-To: <226830@nixpkgs.nixlore.dev>
+References: <226830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226734#issuecomment-1546983948
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226830#issuecomment-1547054432
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I think it's ready to get merged now, writing tests was quite a good idea since I discovered a small mistake I made in the alice-lg module which is now fixed :)
 
-  16 packages failed to build:
-
-- aitrack
-- larynx
-- larynx-train (python310Packages.larynx-train)
-- larynx-train.dist (python310Packages.larynx-train.dist)
-- obs-studio-plugins.obs-backgroundremoval
-- onnxruntime
-- onnxruntime.dev
-- onnxruntime.dist
-- python310Packages.invisible-watermark
-- python310Packages.invisible-watermark.dist
-- python310Packages.mmcv
-- python310Packages.mmcv.dist
-- python310Packages.onnxruntime
-- python310Packages.onnxruntime.dist
-- python311Packages.onnxruntime
-- python311Packages.onnxruntime.dist
-
-[onnxruntime logs gist](https://gist.github.com/nekowinston/41b72a95202bb2e1c2993ab8bcee09d5)
-
----
-
-Result of `nixpkgs-review pr 226734` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages marked as broken and skipped:
-
-- larynx-train
-- larynx-train.dist
-- python310Packages.larynx-train
-- python310Packages.larynx-train.dist
-
-  2 packages failed to build:
-
-- python310Packages.mmcv
-- python310Packages.mmcv.dist
-
-  9 packages built:
-
-- onnxruntime
-- onnxruntime.dev
-- onnxruntime.dist
-- python310Packages.invisible-watermark
-- python310Packages.invisible-watermark.dist
-- python310Packages.onnxruntime
-- python310Packages.onnxruntime.dist
-- python311Packages.onnxruntime
-- python311Packages.onnxruntime.dist
-
-[python310Packages.mmcv gist](https://gist.github.com/nekowinston/5cfc275619be31a1f31c23056a49d351)
+I know the tests are quite basic but should be enough to ensure both services start properly.
