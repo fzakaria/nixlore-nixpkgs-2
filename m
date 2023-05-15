@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-gvm: 23.4.2 -> 23.5.0
-Date: Mon, 15 May 2023 18:55:45 +0000
-Message-ID: <232035.merged.1684176945@nixpkgs.nixlore.dev>
-In-Reply-To: <232035@nixpkgs.nixlore.dev>
-References: <232035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlang: update to latest
+Date: Mon, 15 May 2023 18:56:06 +0000
+Message-ID: <231959.c1548390844@nixpkgs.nixlore.dev>
+In-Reply-To: <231959@nixpkgs.nixlore.dev>
+References: <231959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232035
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231959#issuecomment-1548390844
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2296718ac0b80b447818ae776119d75276809e15.
+@AndersonTorres I needed to disable checks for tinycc static, let me know if that is not ok.
