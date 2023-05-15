@@ -1,38 +1,61 @@
-From: "woojiq" <woojiq@users.noreply.github.com>
+From: "woojiq" <yurii.shymon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keyd: run systemd service as root user
-Date: Mon, 15 May 2023 11:54:39 +0000
-Message-ID: <232029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keyd: run systemd service as root user
+Date: Mon, 15 May 2023 11:54:40 +0000
+Message-ID: <232029.patch.9bd9b39cd1d3@nixpkgs.nixlore.dev>
+In-Reply-To: <232029@nixpkgs.nixlore.dev>
+References: <232029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232029/commits/9bd9b39cd1d306169481345bdfddbea28c5612f2
 X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232029
-base-commit: 363465f8f9d3b335f9ddb86a895023974d678a9d
+ nixos/modules/services/hardware/keyd.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
+index 64c769405fab..d17b0e4303ef 100644
+--- a/nixos/modules/services/hardware/keyd.nix
++++ b/nixos/modules/services/hardware/keyd.nix
+@@ -76,7 +76,9 @@ in
+         ExecStart = "${pkgs.keyd}/bin/keyd";
+         Restart = "always";
+ 
+-        DynamicUser = true;
++        # TODO investigate why it doesn't work propeprly with DynamicUser
++        # See issue: https://github.com/NixOS/nixpkgs/issues/226346
++        # DynamicUser = true;
+         SupplementaryGroups = [
+           config.users.groups.input.name
+           config.users.groups.uinput.name
+@@ -96,6 +98,7 @@ in
+         ProtectHostname = true;
+         PrivateUsers = true;
+         PrivateMounts = true;
++        PrivateTmp = true;
+         RestrictNamespaces = true;
+         ProtectKernelLogs = true;
+         ProtectKernelModules = true;
+@@ -104,7 +107,18 @@ in
+         MemoryDenyWriteExecute = true;
+         RestrictRealtime = true;
+         LockPersonality = true;
+-        ProtectProc = "noaccess";
++        ProtectProc = "invisible";
++        SystemCallFilter = [
++          "@system-service"
++          "~@privileged"
++          "~@resources"
++        ];
++        RestrictAddressFamilies = [ "AF_UNIX" ];
++        RestrictSUIDSGID = true;
++        IPAddressDeny = [ "any" ];
++        NoNewPrivileges = true;
++        ProtectSystem = "strict";
++        ProcSubset = "pid";
+         UMask = "0077";
+       };
+     };
