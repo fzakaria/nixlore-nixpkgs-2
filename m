@@ -1,17 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colmena: 0.3.2 -> 0.4.0
-Date: Mon, 15 May 2023 06:11:14 +0000
-Message-ID: <231980.r1425822861@nixpkgs.nixlore.dev>
-In-Reply-To: <231980@nixpkgs.nixlore.dev>
-References: <231980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] craftos-pc: fix broken hashes
+Date: Mon, 15 May 2023 06:11:22 +0000
+Message-ID: <231974.c1547246202@nixpkgs.nixlore.dev>
+In-Reply-To: <231974@nixpkgs.nixlore.dev>
+References: <231974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231980#pullrequestreview-1425822861
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231974#issuecomment-1547246202
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 231974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+  1 package built:
+
+- craftos-pc
