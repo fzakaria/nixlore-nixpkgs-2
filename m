@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ruff-lsp: 0.0.24 -> 0.0.27
-Date: Mon, 15 May 2023 16:48:50 +0000
-Message-ID: <231968.merged.1684169330@nixpkgs.nixlore.dev>
-In-Reply-To: <231968@nixpkgs.nixlore.dev>
-References: <231968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sfwbar: init at `v1.0_beta11`
+Date: Mon, 15 May 2023 16:50:26 +0000
+Message-ID: <232048.c1548206894@nixpkgs.nixlore.dev>
+In-Reply-To: <232048@nixpkgs.nixlore.dev>
+References: <232048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231968
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232048#issuecomment-1548206894
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 836bbadab561d5a08ebd1e48baea2c9eba337778.
+did a little stupid
+ack
