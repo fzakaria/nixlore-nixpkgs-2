@@ -1,44 +1,78 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.wikipedia: init at 1.4.0; python3Packages.langchain: enable wikipedia
-Date: Mon, 15 May 2023 13:03:44 +0000
-Message-ID: <232039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.wikipedia: init at 1.4.0
+Date: Mon, 15 May 2023 13:03:45 +0000
+Message-ID: <232039.patch.967d1405ac56@nixpkgs.nixlore.dev>
+In-Reply-To: <232039@nixpkgs.nixlore.dev>
+References: <232039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232039/commits/967d1405ac5695c180ea157bd80f8122660df627
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- add python3Packages.wikipedia
-A Pythonic wrapper for the Wikipedia API
-https://github.com/goldsmith/Wikipedia
-
-- add wikipedia to the dependencies of python3Packages.langchain
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232039
-base-commit: 5ff59e34f93324297e18009bb27e81e8cd46f0d2
+ .../python-modules/wikipedia/default.nix      | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wikipedia/default.nix
+
+diff --git a/pkgs/development/python-modules/wikipedia/default.nix b/pkgs/development/python-modules/wikipedia/default.nix
+new file mode 100644
+index 000000000000..dce8160e7ff8
+--- /dev/null
++++ b/pkgs/development/python-modules/wikipedia/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, beautifulsoup4
++, requests
++, unittestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "wikipedia";
++  version = "1.4.0";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-2w+tGCn91EGxhSMG6YVjmCBNwHhtKZbdLgyLuOJhM7I=";
++  };
++
++  propagatedBuildInputs = [
++    beautifulsoup4
++    requests
++  ];
++
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
++
++  unittestFlagsArray = [
++    "tests/ '*test.py'"
++  ];
++
++  meta = with lib; {
++    description = "A Pythonic wrapper for the Wikipedia API";
++    homepage = "https://github.com/goldsmith/Wikipedia";
++    changelog = "https://github.com/goldsmith/Wikipedia/blob/master/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ natsukium ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8d39f1c0558a..d6a623bf06ef 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12900,6 +12900,8 @@ self: super: with self; {
+ 
+   wifi = callPackage ../development/python-modules/wifi { };
+ 
++  wikipedia = callPackage ../development/python-modules/wikipedia { };
++
+   willow = callPackage ../development/python-modules/willow { };
+ 
+   winacl = callPackage ../development/python-modules/winacl { };
