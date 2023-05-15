@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 2.3.1 -> 2.3.2
-Date: Mon, 15 May 2023 18:56:40 +0000
-Message-ID: <232040.merged.1684177000@nixpkgs.nixlore.dev>
-In-Reply-To: <232040@nixpkgs.nixlore.dev>
-References: <232040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioecowitt: 2023.01.0 -> 2023.5.0
+Date: Mon, 15 May 2023 19:17:34 +0000
+Message-ID: <232032.r1427216878@nixpkgs.nixlore.dev>
+In-Reply-To: <232032@nixpkgs.nixlore.dev>
+References: <232032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232040
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232032#pullrequestreview-1427216878
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c00e98e42c4a9b6a3b01f634af745ea606be82e.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
