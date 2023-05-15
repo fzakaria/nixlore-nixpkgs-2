@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dkimpy: 1.1.3 -> 1.1.4
-Date: Mon, 15 May 2023 23:05:43 +0000
-Message-ID: <232108.patch.2c768e82f9a6@nixpkgs.nixlore.dev>
-In-Reply-To: <232108@nixpkgs.nixlore.dev>
-References: <232108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam/mixRelease: default stripDebug to false due to frequent runtime errors
+Date: Mon, 15 May 2023 23:08:21 +0000
+Message-ID: <232107.r1427480755@nixpkgs.nixlore.dev>
+In-Reply-To: <232107@nixpkgs.nixlore.dev>
+References: <232107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232108/commits/2c768e82f9a62b8271d4b819a67654e6900911a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232107#pullrequestreview-1427480755
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dkimpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/dkimpy/default.nix b/pkgs/development/python-modules/dkimpy/default.nix
-index 765f9032aaf6..26a378a0c42a 100644
---- a/pkgs/development/python-modules/dkimpy/default.nix
-+++ b/pkgs/development/python-modules/dkimpy/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "dkimpy";
--  version = "1.1.3";
-+  version = "1.1.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8zIhlR9jOBEXb9D1qGH0S8I721/cKn+jWXUxlUAbEwg=";
-+    hash = "sha256-7bbng4OzpUx3K8n/eG5+7X12pXupRiCdmVG0P1BzqwI=";
- };
- 
-   nativeCheckInputs = [ pytest ];
+LGTM, leaving it one day open, just in case other people want to have a look at it.
+
+Reviewed-by: happysalada <happysalada@users.noreply.github.com>
