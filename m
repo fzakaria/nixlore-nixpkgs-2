@@ -1,19 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Osmocom: network in the box
-Date: Mon, 15 May 2023 12:28:50 +0000
-Message-ID: <227131.r1426449905@nixpkgs.nixlore.dev>
-In-Reply-To: <227131@nixpkgs.nixlore.dev>
-References: <227131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csound: fix cross with gettext hack
+Date: Mon, 15 May 2023 12:32:17 +0000
+Message-ID: <227135.c1547777659@nixpkgs.nixlore.dev>
+In-Reply-To: <227135@nixpkgs.nixlore.dev>
+References: <227135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131#pullrequestreview-1426449905
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227135#issuecomment-1547777659
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-although nix-review fails for some reason (maybe @Mic92 knows why), all packages build successfully.
-
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+Rebased to fix merge conflict after #230329
