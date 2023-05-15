@@ -1,17 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] release-notes: add autoPatchelfHookWithLibgcc, explain libgcc changes
-Date: Mon, 15 May 2023 08:07:18 +0000
-Message-ID: <232000.c1547385426@nixpkgs.nixlore.dev>
-In-Reply-To: <232000@nixpkgs.nixlore.dev>
-References: <232000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-python-dateutil: 2.8.19.12 -> 2.8.19.13
+Date: Mon, 15 May 2023 08:11:16 +0000
+Message-ID: <231999.c1547391486@nixpkgs.nixlore.dev>
+In-Reply-To: <231999@nixpkgs.nixlore.dev>
+References: <231999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232000#issuecomment-1547385426
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231999#issuecomment-1547391486
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I will be offline from sometime in the next few hours until after the end of the month.
+Result of `nixpkgs-review pr 231999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please don't hesitate to edit this PR aggressively if necessary.  I'm unlikely to be able to respond to review comments before the release deadline.
+  12 packages built:
+
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.cirq-rigetti.dist
+- python310Packages.cirq.dist
+- python310Packages.pyquil
+- python310Packages.pyquil.dist
+- python310Packages.types-python-dateutil
+- python310Packages.types-python-dateutil.dist
+- python311Packages.pyquil
+- python311Packages.pyquil.dist
+- python311Packages.types-python-dateutil
+- python311Packages.types-python-dateutil.dist
