@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-distribution: 2.8.1 -> 2.8.2
-Date: Mon, 15 May 2023 07:01:10 +0000
-Message-ID: <231994.patch.d4a0b1e510f1@nixpkgs.nixlore.dev>
-In-Reply-To: <231994@nixpkgs.nixlore.dev>
-References: <231994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.azure-mgmt-iothub: 2.3.0 -> 2.4.0
+Date: Mon, 15 May 2023 07:02:14 +0000
+Message-ID: <231981.r1425884223@nixpkgs.nixlore.dev>
+In-Reply-To: <231981@nixpkgs.nixlore.dev>
+References: <231981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231994/commits/d4a0b1e510f1924fd6207c7ed954a7a0ff9cca0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231981#pullrequestreview-1425884223
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/distribution.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/virtualization/docker/distribution.nix b/pkgs/applications/virtualization/docker/distribution.nix
-index 8253a2304da9..89c029e5e94e 100644
---- a/pkgs/applications/virtualization/docker/distribution.nix
-+++ b/pkgs/applications/virtualization/docker/distribution.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "distribution";
--  version = "2.8.1";
-+  version = "2.8.2";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/docker/distribution";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     owner = "docker";
-     repo = "distribution";
-     inherit rev;
--    sha256 = "sha256-M8XVeIvD7LtWa9l+6ovwWu5IwFGYt0xDfcIwcU/KH/E=";
-+    sha256 = "sha256-aBAUyM+MtRZAA6Jxu4cFyRIo5OU+7IdLKdQqgm0AFPI=";
-   };
- 
-   meta = with lib; {
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
