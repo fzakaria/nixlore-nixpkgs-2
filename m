@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed assertions: `security.pam.zfs.enable` requires enabling ZFS
-Date: Mon, 15 May 2023 10:48:43 +0000
-Message-ID: <232014.c1547626625@nixpkgs.nixlore.dev>
-In-Reply-To: <232014@nixpkgs.nixlore.dev>
-References: <232014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ruff-lsp: 0.0.24 -> 0.0.27
+Date: Mon, 15 May 2023 10:50:49 +0000
+Message-ID: <231968.rc1193666350@nixpkgs.nixlore.dev>
+In-Reply-To: <231968.rc1193657845@nixpkgs.nixlore.dev>
+References: <231968@nixpkgs.nixlore.dev> <231968.rc1193657845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232014#issuecomment-1547626625
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231968#discussion_r1193666350
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius thank you for addressing this so quickly.
+> diff --git a/pkgs/development/python-modules/ruff-lsp/default.nix b/pkgs/development/python-modules/ruff-lsp/default.nix
 
-How many people run zfs on root ?
+For some reason they are failing on linux, see init pr discussion https://github.com/NixOS/nixpkgs/pull/214720
