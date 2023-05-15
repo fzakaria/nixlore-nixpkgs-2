@@ -1,42 +1,38 @@
-From: "hervyqa" <hervyqa@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Papirus-icon-theme LibreOffice Calc wrong icon
-Date: Mon, 15 May 2023 15:59:22 +0000
-Message-ID: <231862.c1548132549@nixpkgs.nixlore.dev>
-In-Reply-To: <231862@nixpkgs.nixlore.dev>
-References: <231862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Add Nixpkgs invocation helper modules
+Date: Mon, 15 May 2023 16:25:51 +0000
+Message-ID: <231940.rc1194073143@nixpkgs.nixlore.dev>
+In-Reply-To: <231940.patch.fa1a58df165b@nixpkgs.nixlore.dev>
+References: <231940@nixpkgs.nixlore.dev> <231940.patch.fa1a58df165b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231862#issuecomment-1548132549
-X-GitHub-Login: hervyqa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231940#discussion_r1194073143
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's not because of the papirus-icon issue, but because of an error in the libreoffice icon. should have used `libreoffice-calc`, not `calc`.
+> diff --git a/flake.nix b/flake.nix
+> @@ -70,6 +84,66 @@
+> [...]
+> +      };
+> +
+> +      /*
+> +        https://flake.parts
+> +        Maintainer: @roberth
+> +      */
+> +      flakeModules = {
+> +        pkgs = { flake-parts-lib, ... }: {
 
-![Screenshot_20230515_223604](https://github.com/NixOS/nixpkgs/assets/45872139/f56f902a-10fa-45b1-bb8b-823546b5e9cb)
+I'm skeptical to having third-party support code in Nixpkgs. In your [commit message](https://github.com/NixOS/nixpkgs/pull/231940/commits/0432b4e77318d820421f8cfaf55d0f237ad39e6a) you give arguments for this, but the only real reason given is:
+>  This is in Nixpkgs, because it is consistent with the flake-parts
+   architecture. Users of flake-parts are used to importing modules
+   from various projects. When the same applies to nixpkgs, there's
+   less to learn. Use something? Add an input, import the input, add
+   some config. Want to know how/which inputs are used by
+   flake-parts? Look at the imports.
 
-i dual boot with void linux.
-
-void linux `/usr/share/applications/libreoffice-writer.desktop`:
-```
-[Desktop Entry]
-Version=1.0
-Terminal=false
-Icon=libreoffice-calc
-Type=Application
-...
-```
-
-nixos `/var/run/current-system/sw/share/applications/calc.desktop`:
-```
-[Desktop Entry]
-Version=1.0
-Terminal=false
-Icon=calc
-Type=Application
-...
-```
-i don't know why the `.desktop` file name doesn't start with `libreoffice-`.
-
-cc libreoffice maintainer: @7c6f434c
+I'll give some counter-arguments here for why I don't think it should be in Nixpkgs:
+- This sets the precedent that third-parties can add support code to Nixpkgs, which could turn into an NxM problem of having N upstream repositories (Nixpkgs here) with M downstreams (flake-parts here) that need some support code in upstream. This can be turned into N+M by creating stable standards and using them instead.
+  - To fix this, I think flake-parts sould either be moved to the NixOS GitHub organization, or some standard should be RFC'd that is then used by flake-parts. Of course the latter is going to be tricky because Flakes itself isn't even stable yet.
+- This code can't easily be tested and documented without also involving flake-parts.
