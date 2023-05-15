@@ -1,59 +1,60 @@
 From: "Jay Rovacsek" <jay@rovacsek.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/46] libscca-python: init at 20221027
-Date: Mon, 15 May 2023 13:31:24 +0000
-Message-ID: <232046.patch.47b766f9e2cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/46] libsigscan-python: init at 20230109
+Date: Mon, 15 May 2023 13:31:25 +0000
+Message-ID: <232046.patch.b6d0b7cf4056@nixpkgs.nixlore.dev>
 In-Reply-To: <232046@nixpkgs.nixlore.dev>
 References: <232046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046/commits/47b766f9e2cd54cb310ebde4cfd345652920def5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046/commits/b6d0b7cf405612a6bf687bd26d23df63148a7f5c
 X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libscca-python/default.nix | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/libscca-python/default.nix
+ .../libsigscan-python/default.nix             | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libsigscan-python/default.nix
 
-diff --git a/pkgs/development/python-modules/libscca-python/default.nix b/pkgs/development/python-modules/libscca-python/default.nix
+diff --git a/pkgs/development/python-modules/libsigscan-python/default.nix b/pkgs/development/python-modules/libsigscan-python/default.nix
 new file mode 100644
-index 000000000000..e98822f13ed3
+index 000000000000..e544e2234104
 --- /dev/null
-+++ b/pkgs/development/python-modules/libscca-python/default.nix
++++ b/pkgs/development/python-modules/libsigscan-python/default.nix
 @@ -0,0 +1,21 @@
 +{ buildPythonPackage, fetchPypi, lib }:
 +
 +buildPythonPackage rec {
-+  pname = "libscca-python";
++  pname = "libsigscan-python";
 +
-+  version = "20221027";
++  version = "20230109";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-vRM70TjuAKJ9Eehi/jtsnJaIVdMh+kA/VRDgcelXgrI=";
++    sha256 = "sha256-T6Da1vG5gl+LGQmfuAP7wjnMpBCNo5hkA8bzmGvx/2M=";
 +  };
 +
 +  meta = with lib; {
-+    description = "Python bindings module for libscca";
-+    downloadPage = "https://github.com/libyal/libscca/releases";
-+    homepage = "https://github.com/libyal/libscca/";
++    description = "Python bindings module for libsigscan";
++    downloadPage = "https://github.com/libyal/libsigscan/releases";
++    homepage = "https://github.com/libyal/libsigscan/";
 +    license = licenses.lgpl3Plus;
 +    maintainers = [ maintainers.jayrovacsek ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ccbf6554214f..cfb78dc98295 100644
+index cfb78dc98295..90f1d42ec137 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5710,6 +5710,7 @@ self: super: with self; {
+@@ -5712,6 +5712,8 @@ self: super: with self; {
  
-   libregf-python = callPackage ../development/python-modules/libregf-python { };
+   libscca-python = callPackage ../development/python-modules/libscca-python { };
  
-+  libscca-python = callPackage ../development/python-modules/libscca-python { };
- 
++  libsigscan-python = callPackage ../development/python-modules/libsigscan-python { };
++
    libsixel = callPackage ../development/python-modules/libsixel {
      inherit (pkgs) libsixel;
+   };
