@@ -1,27 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dog: support cross-compilation
-Date: Mon, 15 May 2023 20:06:25 +0000
-Message-ID: <232081.rc1194310740@nixpkgs.nixlore.dev>
-In-Reply-To: <232081.patch.f1ad4e2582b9@nixpkgs.nixlore.dev>
-References: <232081@nixpkgs.nixlore.dev> <232081.patch.f1ad4e2582b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tideways-daemon: init at 1.8.28
+Date: Mon, 15 May 2023 20:06:26 +0000
+Message-ID: <232079.r1427288507@nixpkgs.nixlore.dev>
+In-Reply-To: <232079@nixpkgs.nixlore.dev>
+References: <232079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232081#discussion_r1194310740
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232079#pullrequestreview-1427288507
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/dog/default.nix b/pkgs/tools/system/dog/default.nix
-> @@ -10,15 +10,19 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    patchPhase = ''
-> +    runHook prePatch
->      substituteInPlace Makefile \
-> -      --replace "gcc" "cc"
-> +      --replace "gcc" "$CC"
-> +    runHook postPatch
->    '';
-
-this can just be moved to postPatch
+Changes requested.
