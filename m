@@ -1,63 +1,82 @@
 From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bintools-wrapper: support `lld`'s `-flavor` argument
-Date: Mon, 15 May 2023 02:20:15 +0000
-Message-ID: <231960.patch.fc42aef2bf65@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] bintools-wrapper.tests: init
+Date: Mon, 15 May 2023 02:20:16 +0000
+Message-ID: <231960.patch.4e24b8309831@nixpkgs.nixlore.dev>
 In-Reply-To: <231960@nixpkgs.nixlore.dev>
 References: <231960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231960/commits/fc42aef2bf652ec841854dac57703188b16d2a9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231960/commits/4e24b830983152050f87c94392f996168cae88b0
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bintools-wrapper/ld-wrapper.sh            | 20 +++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ pkgs/build-support/bintools-wrapper/default.nix | 10 ++++++++--
+ pkgs/build-support/bintools-wrapper/tests.nix   | 17 +++++++++++++++++
+ 2 files changed, 25 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/build-support/bintools-wrapper/tests.nix
 
-diff --git a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-index df5538d4c36a..0e03da13eec4 100644
---- a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-+++ b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-@@ -20,6 +20,8 @@ if [ -z "${NIX_BINTOOLS_WRAPPER_FLAGS_SET_@suffixSalt@:-}" ]; then
-     source @out@/nix-support/add-flags.sh
- fi
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index acc433496b0e..f3017dd5bfb7 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -8,6 +8,7 @@
+ { name ? ""
+ , lib
+ , stdenvNoCC
++, testers ? {}
+ , bintools ? null, libc ? null, coreutils ? null, shell ? stdenvNoCC.shell, gnugrep ? null
+ , netbsd ? null, netbsdCross ? null
+ , sharedLibraryLoader ?
+@@ -100,7 +101,7 @@ let
  
-+extraAfter=()
-+extraBefore=()
- expandResponseParams "$@"
+ in
  
- # NIX_LINK_TYPE is set if ld has been called through our cc wrapper. We take
-@@ -31,6 +33,21 @@ else
-     linkType=$(checkLinkType "${params[@]}")
- fi
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = targetPrefix
+     + (if name != "" then name else "${bintoolsName}-wrapper");
+   version = if bintools == null then "" else bintoolsVersion;
+@@ -113,6 +114,11 @@ stdenv.mkDerivation {
+     inherit targetPrefix suffixSalt;
+     inherit bintools libc nativeTools nativeLibc nativePrefix isGNU isLLVM;
  
-+# `lld` supports specifying the linker flavor (i.e. gnu, link, ld64, wasm, etc)
-+# via the `-flavor` argument:
-+# https://github.com/llvm/llvm-project/blob/1ba9ec0d10c8c95216d8d7fc47f028344c1640bb/lld/tools/lld/lld.cpp#L125-L142
-+#
-+# However, this must be the *first* argument to `lld`. So, if `-flavor` is the
-+# first arg in `params`, we hoist it to the front of `extraBefore`:
-+if [[ ${#params[@]} -ge 2 ]] && [[ ${params[0]} == "-flavor" ]]; then
-+    # As per the link above, only `-flavor <flavor name>` is supported. Not
-+    # `--flavor`, `-flavor=...`, `/flavor:...`, etc.
-+    linkFlavor="${params[1]}"
-+    extraBefore=(-flavor "$linkFlavor" "${extraBefore[@]}")
++    tests = import ./tests.nix {
++      inherit lib stdenvNoCC testers;
++      inherit (finalAttrs) finalPackage;
++    };
 +
-+    params=("${params[@]:2}")
-+fi
-+
- # Optionally filter out paths not refering to the store.
- if [[ "${NIX_ENFORCE_PURITY:-}" = 1 && -n "${NIX_STORE:-}"
-         && ( -z "$NIX_IGNORE_LD_THROUGH_GCC_@suffixSalt@" || -z "${NIX_LINK_TYPE_@suffixSalt@:-}" ) ]]; then
-@@ -75,8 +92,7 @@ fi
- 
- source @out@/nix-support/add-hardening.sh
- 
--extraAfter=()
--extraBefore=(${hardeningLDFlags[@]+"${hardeningLDFlags[@]}"})
-+extraBefore+=(${hardeningLDFlags[@]+"${hardeningLDFlags[@]}"})
- 
- if [ -z "${NIX_LINK_TYPE_@suffixSalt@:-}" ]; then
-     extraAfter+=($(filterRpathFlags "$linkType" $NIX_LDFLAGS_@suffixSalt@))
+     emacsBufferSetup = pkgs: ''
+       ; We should handle propagation here too
+       (mapc
+@@ -397,4 +403,4 @@ stdenv.mkDerivation {
+   } // optionalAttrs useMacosReexportHack {
+     platforms = lib.platforms.darwin;
+   };
+-}
++})
+diff --git a/pkgs/build-support/bintools-wrapper/tests.nix b/pkgs/build-support/bintools-wrapper/tests.nix
+new file mode 100644
+index 000000000000..24e621a849b4
+--- /dev/null
++++ b/pkgs/build-support/bintools-wrapper/tests.nix
+@@ -0,0 +1,17 @@
++{ stdenvNoCC
++, lib
++, finalPackage
++, testers
++}: let
++  testVersion = { binaryName }: testers.testVersion {
++    package = finalPackage;
++    command = "${binaryName} --version";
++  };
++in lib.optionalAttrs finalPackage.isLLVM {
++  # The `lld` package exposes several linker symlinks for its various flavors
++  # (`wasm-ld`, `ld64.lld`, `ld.lld`, `lld-link`) as well as an `lld` binary but
++  # at the moment we only expose `ld.lld` (and `ld`, a symlink) so that's all
++  # we test for here:
++  ldVersion = testVersion { binaryName = "ld"; };
++  ldLldVersion = testVersion { binaryName = "ld.lld"; };
++}
