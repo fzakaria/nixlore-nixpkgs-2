@@ -1,64 +1,60 @@
 From: "Jay Rovacsek" <jay@rovacsek.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/46] dtfabric: init at 20221218
-Date: Mon, 15 May 2023 13:30:59 +0000
-Message-ID: <232046.patch.af7b46854440@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/46] flor: init at 1.1.3
+Date: Mon, 15 May 2023 13:31:00 +0000
+Message-ID: <232046.patch.a10de58b4e5c@nixpkgs.nixlore.dev>
 In-Reply-To: <232046@nixpkgs.nixlore.dev>
 References: <232046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046/commits/af7b468544409871283d7cc731f2f1c7e0d924a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046/commits/a10de58b4e5c3ce86fe67b093d31e0f2925b68d6
 X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dtfabric/default.nix       | 25 +++++++++++++++++++
+ .../python-modules/flor/default.nix           | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/dtfabric/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flor/default.nix
 
-diff --git a/pkgs/development/python-modules/dtfabric/default.nix b/pkgs/development/python-modules/dtfabric/default.nix
+diff --git a/pkgs/development/python-modules/flor/default.nix b/pkgs/development/python-modules/flor/default.nix
 new file mode 100644
-index 000000000000..485fd85ddb0b
+index 000000000000..1e9b3f2bf8e0
 --- /dev/null
-+++ b/pkgs/development/python-modules/dtfabric/default.nix
-@@ -0,0 +1,25 @@
-+{ buildPythonPackage, fetchPypi, lib, pyyaml, mock }:
++++ b/pkgs/development/python-modules/flor/default.nix
+@@ -0,0 +1,21 @@
++{ buildPythonPackage, fetchPypi, lib }:
 +
 +buildPythonPackage rec {
-+  pname = "dtfabric";
++  pname = "Flor";
 +
-+  version = "20221218";
++  version = "1.1.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-E4HOdIBj0Mcy/PNDStwXmsjwW3WpZJYmFDDWvRaTPlU=";
++    sha256 = "sha256-H6wQHhYURtuy7lN51blQuwFf5tkFaDhaVJtTjKEv6UI=";
 +  };
 +
-+  nativeCheckInputs = [ mock ];
-+
-+  propagatedBuildInputs = [ pyyaml ];
-+
 +  meta = with lib; {
-+    description = "dtFabric, or data type fabric, is a project to manage data types and structures, as used in the libyal projects";
-+    downloadPage = "https://github.com/libyal/dtfabric/releases";
-+    homepage = "https://github.com/libyal/dtfabric/";
-+    license = licenses.asl20;
++    description = "An efficient Bloom filter implementation in Python";
++    downloadPage = "https://github.com/DCSO/flor/releases";
++    homepage = "https://github.com/DCSO/flor";
++    license = licenses.bsd3;
 +    maintainers = [ maintainers.jayrovacsek ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fcff38b98cd5..a2250b002350 100644
+index a2250b002350..d8bf3b8ef046 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3001,6 +3001,8 @@ self: super: with self; {
+@@ -3717,6 +3717,8 @@ self: super: with self; {
  
-   dtlssocket = callPackage ../development/python-modules/dtlssocket { };
+   flit-scm = callPackage ../development/python-modules/flit-scm { };
  
-+  dtfabric = callPackage ../development/python-modules/dtfabric { };
++  flor = callPackage ../development/python-modules/flor { };
 +
-   dtschema = callPackage ../development/python-modules/dtschema { };
+   flow-record = callPackage ../development/python-modules/flow-record { };
  
-   ducc0 = callPackage ../development/python-modules/ducc0 { };
+   flower = callPackage ../development/python-modules/flower { };
