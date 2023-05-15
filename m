@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "tebowy" <tebowy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauri-mobile: init at unstable-2023-04-25
-Date: Mon, 15 May 2023 02:14:39 +0000
-Message-ID: <228178.c1547099832@nixpkgs.nixlore.dev>
-In-Reply-To: <228178@nixpkgs.nixlore.dev>
-References: <228178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] [22.11] armcord: 3.1.4 -> 3.1.7
+Date: Mon, 15 May 2023 11:27:42 +0000
+Message-ID: <228399.c1547679543@nixpkgs.nixlore.dev>
+In-Reply-To: <228399@nixpkgs.nixlore.dev>
+References: <228399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228178#issuecomment-1547099832
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399#issuecomment-1547679543
+X-GitHub-Login: tebowy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its packaged in nixpkgs under vscode-lldb (under vscode extensions) if you ever want to test it out. Ill tag you when i make the next update of tauri mobile and you can verify it works for you.
+@wiryfuture https://github.com/ArmCord/ArmCord/commit/09fcd77803519bd376aceac20e50008f669d07bc
