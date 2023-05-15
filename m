@@ -1,37 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.types-python-dateutil: 2.8.19.12 -> 2.8.19.13
-Date: Mon, 15 May 2023 08:05:51 +0000
-Message-ID: <231999.patch.f3f6bacd0b47@nixpkgs.nixlore.dev>
-In-Reply-To: <231999@nixpkgs.nixlore.dev>
-References: <231999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] release-notes: add autoPatchelfHookWithLibgcc, explain libgcc changes
+Date: Mon, 15 May 2023 08:06:30 +0000
+Message-ID: <232000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231999/commits/f3f6bacd0b47d66fabbc48136d6d43c73ba17a4d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232000
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/types-python-dateutil/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/types-python-dateutil/default.nix b/pkgs/development/python-modules/types-python-dateutil/default.nix
-index af3258699104..1f03d20e90c7 100644
---- a/pkgs/development/python-modules/types-python-dateutil/default.nix
-+++ b/pkgs/development/python-modules/types-python-dateutil/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-python-dateutil";
--  version = "2.8.19.12";
-+  version = "2.8.19.13";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NVssuCsx5Vb9GOewdN58NQxoCrgGCPDMVbpncNmG1n0=";
-+    hash = "sha256-CaAnX5XuMc5oGWcQ7Sw9G53ELgthzEOsw2mkLLk5E08=";
-   };
- 
-   # Modules doesn't have tests
+This PR contains two commits:
+
+1. Add `autoPatchelfHookWithLibgcc`, which is the "dammit just make it work" copypasta for people who get stung by the libgcc changes.
+2. Add (quite a bit of) text to the release notes to try to help out-of-tree Nix packages which are downstream of nixpkgs and encounter breakage due to the libgcc changes.
+
+Closes #225963
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232000
+base-commit: fbe2adffdb2e5b7ba376b023d6f5b5c53f8b97ac
