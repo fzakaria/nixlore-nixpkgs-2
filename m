@@ -1,19 +1,27 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release.nix: remove warning about missing state version for images
-Date: Mon, 15 May 2023 09:38:21 +0000
-Message-ID: <232010.r1426165346@nixpkgs.nixlore.dev>
-In-Reply-To: <232010@nixpkgs.nixlore.dev>
-References: <232010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/river: init module
+Date: Mon, 15 May 2023 09:39:09 +0000
+Message-ID: <232011.rc1193589521@nixpkgs.nixlore.dev>
+In-Reply-To: <232011@nixpkgs.nixlore.dev>
+References: <232011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232010#pullrequestreview-1426165346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232011#discussion_r1193589521
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/river.nix b/nixos/modules/programs/river.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    };
+> +
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = optional (cfg.package != null) cfg.package ++ cfg.extraPackages;
+> +
+> +    security = {
 
-LGTM
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+This is a copy paste of sway module, I feel like this should be factored out
