@@ -1,43 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pymc: 5.0.2 -> 5.3.1
-Date: Mon, 15 May 2023 11:44:58 +0000
-Message-ID: <232028.patch.bf65f7c29192@nixpkgs.nixlore.dev>
-In-Reply-To: <232028@nixpkgs.nixlore.dev>
-References: <232028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlang: update to latest
+Date: Mon, 15 May 2023 11:45:52 +0000
+Message-ID: <231959.c1547702127@nixpkgs.nixlore.dev>
+In-Reply-To: <231959@nixpkgs.nixlore.dev>
+References: <231959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232028/commits/bf65f7c29192d629e772afce7b3ff7eb90c72c69
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231959#issuecomment-1547702127
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pymc-devs/pymc/compare/refs/tags/v5.0.2...v5.3.1
-
-Changelog: https://github.com/pymc-devs/pymc/releases/tag/v5.3.1
----
- pkgs/development/python-modules/pymc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
-index 1f528d9ab715..14df8ba37147 100644
---- a/pkgs/development/python-modules/pymc/default.nix
-+++ b/pkgs/development/python-modules/pymc/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "pymc";
--  version = "5.0.2";
-+  version = "5.3.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "pymc-devs";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ffNWSSzoRLFmYzN9sm5Z1j6WtEoFzGkCQxpBC0NlpRc=";
-+    hash = "sha256-TtRIYgsPlire4li4/9Ls7Rh1SIkDGi5uCSN7huSrelA=";
-   };
- 
-   propagatedBuildInputs = [
+I've now got the libgc.a error fixed, the file is in pkgsStatic.boehmgc
+I now get another error
+```
+==================
+vlang> tcc: error: undefined symbol 'sigsetjmp'
+vlang> ...
+```
+no idea what that is about.
