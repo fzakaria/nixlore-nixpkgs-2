@@ -1,82 +1,62 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Jay Rovacsek" <jay@rovacsek.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] frogmouth: init at 0.5.0
-Date: Mon, 15 May 2023 13:31:32 +0000
-Message-ID: <232047.patch.2632233a8a0c@nixpkgs.nixlore.dev>
-In-Reply-To: <232047@nixpkgs.nixlore.dev>
-References: <232047@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/46] pytsk3: init at 20230125
+Date: Mon, 15 May 2023 13:31:33 +0000
+Message-ID: <232046.patch.ab28b7ce5237@nixpkgs.nixlore.dev>
+In-Reply-To: <232046@nixpkgs.nixlore.dev>
+References: <232046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232047/commits/2632233a8a0c21f6cc53ae77a9419539883e9524
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232046/commits/ab28b7ce5237f06548a1aecd2079ef57e422d7da
+X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/frogmouth/default.nix | 43 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/tools/text/frogmouth/default.nix
+ .../python-modules/pytsk3/default.nix         | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytsk3/default.nix
 
-diff --git a/pkgs/tools/text/frogmouth/default.nix b/pkgs/tools/text/frogmouth/default.nix
+diff --git a/pkgs/development/python-modules/pytsk3/default.nix b/pkgs/development/python-modules/pytsk3/default.nix
 new file mode 100644
-index 000000000000..3ce784b5aa2d
+index 000000000000..b58f9fa9a23d
 --- /dev/null
-+++ b/pkgs/tools/text/frogmouth/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
++++ b/pkgs/development/python-modules/pytsk3/default.nix
+@@ -0,0 +1,23 @@
++{ buildPythonPackage, fetchPypi, lib }:
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "frogmouth";
-+  version = "0.5.0";
-+  format = "pyproject";
++buildPythonPackage rec {
++  pname = "pytsk3";
 +
-+  src = fetchFromGitHub {
-+    owner = "Textualize";
-+    repo = "frogmouth";
-+    rev = "v${version}";
-+    hash = "sha256-5MNQ78zwjtenHDjy2g1rjiq4HvFie7uUSlMwZu6RmXg=";
++  version = "20230125";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-RAaohJCvzGSc1Eqj6L1eiwdngiwXxQz2xomPu5YFrEI=";
 +  };
 +
-+  nativeBuildInputs = [
-+    python3.pkgs.poetry-core
-+    python3.pkgs.pythonRelaxDepsHook
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    httpx
-+    textual
-+    typing-extensions
-+    xdg
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "xdg"
-+  ];
-+
-+  pythonImportsCheck = [ "frogmouth" ];
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "A Markdown browser for your terminal";
-+    homepage = "https://github.com/Textualize/frogmouth";
-+    changelog = "https://github.com/Textualize/frogmouth/blob/${src.rev}/ChangeLog.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
++    description = "Python bindings for the sleuthkit (http://www.sleuthkit.org/)";
++    downloadPage = "https://github.com/py4n6/pytsk/releases";
++    homepage = "https://github.com/py4n6/pytsk/";
++    license = licenses.asl20;
++    maintainers = [ maintainers.jayrovacsek ];
++    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a14e5983d1e6..2d28953f237e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4833,6 +4833,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c7580a6f2a23..72f382274432 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8120,6 +8120,8 @@ self: super: with self; {
  
-   frei = callPackage ../tools/misc/frei { };
+   pxml = callPackage ../development/python-modules/pxml { };
  
-+  frogmouth = callPackage ../tools/text/frogmouth { };
++  pytsk3 = callPackage ../development/python-modules/pytsk3 { };
 +
-   fselect = callPackage ../tools/misc/fselect { };
+   py-air-control = callPackage ../development/python-modules/py-air-control { };
  
-   fsmon = callPackage ../tools/misc/fsmon { };
+   py-air-control-exporter = callPackage ../development/python-modules/py-air-control-exporter { };
