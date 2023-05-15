@@ -1,15 +1,17 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] php: bump May 2023
-Date: Mon, 15 May 2023 07:31:40 +0000
-Message-ID: <231722.merged.1684135900@nixpkgs.nixlore.dev>
-In-Reply-To: <231722@nixpkgs.nixlore.dev>
-References: <231722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-lock-converter: init at 0.0.2
+Date: Mon, 15 May 2023 07:37:57 +0000
+Message-ID: <231687.c1547340515@nixpkgs.nixlore.dev>
+In-Reply-To: <231687@nixpkgs.nixlore.dev>
+References: <231687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231722
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231687#issuecomment-1547340515
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 5240b761f23b7bdb491dbfd81348629f49e064d7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2217
