@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsce: 2.15.0 -> 2.19.0
-Date: Tue, 16 May 2023 05:34:06 +0000
-Message-ID: <230630.c1549016600@nixpkgs.nixlore.dev>
-In-Reply-To: <230630@nixpkgs.nixlore.dev>
-References: <230630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-rest-swagger: init at 2.2.0
+Date: Tue, 16 May 2023 05:54:30 +0000
+Message-ID: <230886.rc1194646764@nixpkgs.nixlore.dev>
+In-Reply-To: <230886.rc1190747749@nixpkgs.nixlore.dev>
+References: <230886@nixpkgs.nixlore.dev> <230886.rc1190747749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230630#issuecomment-1549016600
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230886#discussion_r1194646764
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7368,6 +7370,8 @@ self: super: with self; {
+>  
+>    openaiauth = callPackage ../development/python-modules/openaiauth { };
+>  
+> +  openapi-codec = callPackage ../development/python-modules/openapi-codec { };
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2221
+Fixed.
