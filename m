@@ -1,48 +1,92 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mcpelauncher: init at 0.9.0
-Date: Tue, 16 May 2023 15:47:07 +0000
-Message-ID: <232256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mcpelauncher-ui-qt: init at 0.9.0
+Date: Tue, 16 May 2023 15:47:08 +0000
+Message-ID: <232256.patch.25b55187a661@nixpkgs.nixlore.dev>
+In-Reply-To: <232256@nixpkgs.nixlore.dev>
+References: <232256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232256/commits/25b55187a661373b9b2e81c4bdf580041c65798b
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Resolves https://github.com/NixOS/nixpkgs/issues/231875
-
-Things still have to do:
-
-- [ ] Build and test on darwin.
-- [ ] ~~Add mcpelauncher-msa for xbox login support.~~
-- [ ] Add qt6 build.
-- [ ] Add optional glfw support.
-- [ ] Add a mcpelauncher-full `symlinkJoin` wrapper.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232256
-base-commit: 09bd016d6f6f3c7a2675f16ef2ad4724267a9dd6
+ pkgs/games/mcpelauncher/ui.nix  | 53 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/games/mcpelauncher/ui.nix
+
+diff --git a/pkgs/games/mcpelauncher/ui.nix b/pkgs/games/mcpelauncher/ui.nix
+new file mode 100644
+index 000000000000..d4c037789421
+--- /dev/null
++++ b/pkgs/games/mcpelauncher/ui.nix
+@@ -0,0 +1,53 @@
++{ lib
++, callPackage
++, stdenv
++, fetchFromGitHub
++, cmake
++, wrapQtAppsHook
++, zlib
++, libzip
++, curl
++, protobuf
++, qt5
++, withPlayLicenseCheck ? true
++}:
++
++let
++  common = callPackage ./common.nix { };
++in
++stdenv.mkDerivation rec {
++  pname = "mcpelauncher-ui-qt";
++  version = common.version;
++
++  src = fetchFromGitHub {
++    owner = common.owner;
++    repo = "mcpelauncher-ui-manifest";
++    rev = "v${version}";
++    fetchSubmodules = true;
++    hash = "sha256-qVMHH/joeCf3hV7KGZ2TxzzKSG+t46ZViYoCe9XVjzI=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    zlib
++    libzip
++    curl
++    protobuf
++    qt5.qtwebengine
++    qt5.qtquickcontrols2
++  ];
++
++  cmakeFlags = lib.optionals (!withPlayLicenseCheck) [
++    "-DLAUNCHER_ENABLE_GOOGLE_PLAY_LICENCE_CHECK=OFF"
++  ];
++
++  meta = with lib; {
++    inherit (common) homepage maintainers platforms;
++    description = "${common.description} - Qt UI";
++    license = licenses.gpl3Plus;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab527c5ac7f6..70efc6ad5f28 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36529,6 +36529,8 @@ with pkgs;
+ 
+   mars = callPackage ../games/mars { };
+ 
++  mcpelauncher-ui-qt = libsForQt5.callPackage ../games/mcpelauncher/ui.nix { };
++
+   megaglest = callPackage ../games/megaglest { };
+ 
+   methane = callPackage ../games/methane { };
