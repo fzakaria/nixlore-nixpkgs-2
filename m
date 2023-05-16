@@ -1,68 +1,31 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/switchTest: Also check for base unit modifications
-Date: Tue, 16 May 2023 12:47:34 +0000
-Message-ID: <232230.patch.7937c5816df1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/switch-to-configuration: Fix unit location in toplevel
+Date: Tue, 16 May 2023 12:47:35 +0000
+Message-ID: <232230.patch.d995da11d830@nixpkgs.nixlore.dev>
 In-Reply-To: <232230@nixpkgs.nixlore.dev>
 References: <232230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232230/commits/7937c5816df1d4071b24289a41f5f5731b15e288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232230/commits/d995da11d830a62862f2bd098504baf74061c261
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/switch-test.nix | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ nixos/modules/system/activation/switch-to-configuration.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
-index fe6bad1ac054..53595ae7d3e2 100644
---- a/nixos/tests/switch-test.nix
-+++ b/nixos/tests/switch-test.nix
-@@ -279,6 +279,28 @@ in {
-           systemd.services.test-service.unitConfig.RefuseManualStart = true;
-         };
- 
-+        unitWithTemplate.configuration = {
-+          systemd.services."instantiated@".serviceConfig = {
-+            Type = "oneshot";
-+            RemainAfterExit = true;
-+            ExecStart = "${pkgs.coreutils}/bin/true";
-+            ExecReload = "${pkgs.coreutils}/bin/true";
-+          };
-+          systemd.services."instantiated@one" = {
-+            wantedBy = [ "multi-user.target" ];
-+            overrideStrategy = "asDropin";
-+          };
-+          systemd.services."instantiated@two" = {
-+            wantedBy = [ "multi-user.target" ];
-+            overrideStrategy = "asDropin";
-+          };
-+        };
-+
-+        unitWithTemplateModified.configuration = {
-+          imports = [ unitWithTemplate.configuration ];
-+          systemd.services."instantiated@".serviceConfig.X-Test = "test";
-+        };
-+
-         restart-and-reload-by-activation-script.configuration = {
-           systemd.services = rec {
-             simple-service = {
-@@ -770,6 +792,16 @@ in {
-         assert_contains(out, "\nstarting the following units: required-service.service\n")
-         assert_lacks(out, "the following new units were started:")
- 
-+        # Ensure templated units are restarted when the base unit changes
-+        switch_to_specialisation("${machine}", "unitWithTemplate")
-+        out = switch_to_specialisation("${machine}", "unitWithTemplateModified")
-+        assert_contains(out, "stopping the following units: instantiated@one.service, instantiated@two.service\n")
-+        assert_lacks(out, "NOT restarting the following changed units:")
-+        assert_lacks(out, "reloading the following units:")
-+        assert_lacks(out, "\nrestarting the following units:")
-+        assert_contains(out, "\nstarting the following units: instantiated@one.service, instantiated@two.service\n")
-+        assert_lacks(out, "the following new units were started:")
-+
-     with subtest("failing units"):
-         # Let the simple service fail
-         switch_to_specialisation("${machine}", "simpleServiceModified")
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index d7f50448ed1f..04d90968c4c1 100755
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -871,7 +871,7 @@ if (scalar(keys(%units_to_reload)) > 0) {
+     for my $unit (keys(%units_to_reload)) {
+         if (!unit_is_active($unit)) {
+             # Figure out if we need to start the unit
+-            my %unit_info = parse_unit("$toplevel/etc/systemd/system/$unit", "$out/etc/systemd/system/$unit");
++            my %unit_info = parse_unit("$toplevel/etc/systemd/system/$unit", "$toplevel/etc/systemd/system/$unit");
+             if (!(parse_systemd_bool(\%unit_info, "Unit", "RefuseManualStart", 0) || parse_systemd_bool(\%unit_info, "Unit", "X-OnlyManualStart", 0))) {
+                 $units_to_start{$unit} = 1;
+                 record_unit($start_list_file, $unit);
