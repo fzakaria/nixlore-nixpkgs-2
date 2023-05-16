@@ -1,30 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sengaya" <sengaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gallia: relax argcomplete constraint
-Date: Tue, 16 May 2023 10:22:04 +0000
-Message-ID: <232205.patch.743362cdded4@nixpkgs.nixlore.dev>
-In-Reply-To: <232205@nixpkgs.nixlore.dev>
-References: <232205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ansible-lint: 6.15.0 -> 6.16.0; ansible-compat: 4.0.2 -> 4.0.4; remove ansible-lint and ansible-doctor from python-modules
+Date: Tue, 16 May 2023 10:23:12 +0000
+Message-ID: <232115.c1549398013@nixpkgs.nixlore.dev>
+In-Reply-To: <232115@nixpkgs.nixlore.dev>
+References: <232115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232205/commits/743362cdded4e92f37d65ba6b0036c7a5b048d50
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232115#issuecomment-1549398013
+X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gallia/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+sorry, 1 minute too late :/
 
-diff --git a/pkgs/tools/security/gallia/default.nix b/pkgs/tools/security/gallia/default.nix
-index 715f9fe885e0..bb62b9403cff 100644
---- a/pkgs/tools/security/gallia/default.nix
-+++ b/pkgs/tools/security/gallia/default.nix
-@@ -19,6 +19,7 @@ python3.pkgs.buildPythonApplication rec {
- 
-   pythonRelaxDeps = [
-     "aiofiles"
-+    "argcomplete"
-     "msgspec"
-   ];
- 
+I'd suggest moving to the just released version [v6.16.1](https://github.com/ansible/ansible-lint/releases/tag/v6.16.1) of ansible-lint. This version relaxes the dependency to ruamel-yaml and we could probably get rid of the `pythonRelaxDeps` part.
