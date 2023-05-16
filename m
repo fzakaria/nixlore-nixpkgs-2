@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/config/swap: resolve swapfile issue !232229
-Date: Tue, 16 May 2023 15:21:54 +0000
-Message-ID: <232243.rc1195334901@nixpkgs.nixlore.dev>
+Date: Tue, 16 May 2023 15:22:15 +0000
+Message-ID: <232243.rc1195335353@nixpkgs.nixlore.dev>
 In-Reply-To: <232243.rc1195303409@nixpkgs.nixlore.dev>
 References: <232243@nixpkgs.nixlore.dev> <232243.rc1195303409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232243#discussion_r1195334901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232243#discussion_r1195335353
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Ensure the swap file creation script ran to completion without failing when creating the swap file
 > +    machine.fail("systemctl is-failed --quiet mkswap-var-swapfile.service")
 
-We could consider asking systemd to add this thing probably
+If you want to open an issue upstream in systemd, feel free :), otherwise we can just consider it acceptable here
