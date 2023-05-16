@@ -1,40 +1,46 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grocy, limesurvey: mark as broken due to lack of PHP 8.1 compatibility
-Date: Tue, 16 May 2023 17:28:57 +0000
-Message-ID: <232276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grocy: mark as broken
+Date: Tue, 16 May 2023 17:28:58 +0000
+Message-ID: <232276.patch.314c64c40945@nixpkgs.nixlore.dev>
+In-Reply-To: <232276@nixpkgs.nixlore.dev>
+References: <232276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232276/commits/314c64c409455ee49665ab2c7262b28965d17390
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-PHP 8.0 will be end-of-life during the next release cycle (and it also needs OpenSSL 1.1 which will be marked as insecure #210452). Those packages have not yet released or started working on the compatibility so they are mark as broken.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+grocy is not yet compatible with PHP 8.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232276
-base-commit: 8b969e9e353806838d1c14ddf87f1bc1683e8715
+ nixos/modules/services/web-apps/grocy.nix | 4 +++-
+ pkgs/servers/grocy/default.nix            | 1 +
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/grocy.nix b/nixos/modules/services/web-apps/grocy.nix
+index 3bcda3caedac..688367cafaf5 100644
+--- a/nixos/modules/services/web-apps/grocy.nix
++++ b/nixos/modules/services/web-apps/grocy.nix
+@@ -117,7 +117,9 @@ in {
+ 
+       # PHP 8.0 is the only version which is supported/tested by upstream:
+       # https://github.com/grocy/grocy/blob/v3.3.0/README.md#how-to-install
+-      phpPackage = pkgs.php80;
++      # Compatibility with PHP 8.1 is available on their development branch:
++      # https://github.com/grocy/grocy/commit/38a4ad8ec480c29a1bff057b3482fd103b036848
++      phpPackage = pkgs.php81;
+ 
+       inherit (cfg.phpfpm) settings;
+ 
+diff --git a/pkgs/servers/grocy/default.nix b/pkgs/servers/grocy/default.nix
+index 360f5202e28a..bbae0f8f248f 100644
+--- a/pkgs/servers/grocy/default.nix
++++ b/pkgs/servers/grocy/default.nix
+@@ -36,5 +36,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ ma27 ];
+     description = "ERP beyond your fridge - grocy is a web-based self-hosted groceries & household management solution for your home";
+     homepage = "https://grocy.info/";
++    broken = true; # Not compatible with PHP 8.1
+   };
+ }
