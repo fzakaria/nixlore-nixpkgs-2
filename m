@@ -1,79 +1,85 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pylsp-rope: init at 0.1.11
-Date: Tue, 16 May 2023 07:08:54 +0000
-Message-ID: <232167.patch.b50c20fd67c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.memestra: init at 0.2.1
+Date: Tue, 16 May 2023 07:08:55 +0000
+Message-ID: <232167.patch.076a93efc688@nixpkgs.nixlore.dev>
 In-Reply-To: <232167@nixpkgs.nixlore.dev>
 References: <232167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232167/commits/b50c20fd67c461ec34871296d7de74b0e01df926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232167/commits/076a93efc688d9b34b77e268be6735672cd82a2f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylsp-rope/default.nix     | 40 +++++++++++++++++++
+ .../python-modules/memestra/default.nix       | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylsp-rope/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/memestra/default.nix
 
-diff --git a/pkgs/development/python-modules/pylsp-rope/default.nix b/pkgs/development/python-modules/pylsp-rope/default.nix
+diff --git a/pkgs/development/python-modules/memestra/default.nix b/pkgs/development/python-modules/memestra/default.nix
 new file mode 100644
-index 000000000000..1199f40eaeec
+index 000000000000..3bcae8336a89
 --- /dev/null
-+++ b/pkgs/development/python-modules/pylsp-rope/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/memestra/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, rope
-+, pytestCheckHook
-+, python-lsp-server
++, beniget
++, frilouz
++, gast
++, nbconvert
++, nbformat
 +, pythonOlder
++, pyyaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pylsp-rope";
-+  version = "0.1.11";
++  pname = "memestra";
++  version = "0.2.1";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-SKrfmT2vpej8oRCLSlQxMUz4C8eM/91WQA6tnEB1U74=";
++    hash = "sha256-6shwf9BoDfZMy0itP8esNP4ov6fw6LJpO3Y5ZahwDZw=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    rope
-+    python-lsp-server
++    gast
++    beniget
++    frilouz
++    nbconvert
++    nbformat
++    pyyaml
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
++  # Tests are not detected and so the checkPhase fails
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "pylsp_rope"
++    "memestra"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Extended refactoring capabilities for Python LSP Server using Rope";
-+    homepage = "https://github.com/python-rope/pylsp-rope";
-+    license = licenses.mit;
++    description = "A linter that tracks reference to deprecated functions.";
++    homepage = "https://github.com/QuantStack/memestra";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ GaetanLepage ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 348b9e913e3d..75882933ed29 100644
+index 75882933ed29..1810fc039c51 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8712,6 +8712,8 @@ self: super: with self; {
+@@ -6109,6 +6109,8 @@ self: super: with self; {
  
-   pylsp-mypy = callPackage ../development/python-modules/pylsp-mypy { };
+   meld3 = callPackage ../development/python-modules/meld3 { };
  
-+  pylsp-rope = callPackage ../development/python-modules/pylsp-rope { };
++  memestra = callPackage ../development/python-modules/memestra { };
 +
-   pylpsd = callPackage ../development/python-modules/pylpsd { };
+   memory-allocator = callPackage ../development/python-modules/memory-allocator { };
  
-   pylti = callPackage ../development/python-modules/pylti { };
+   memory_profiler = callPackage ../development/python-modules/memory_profiler { };
