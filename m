@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.python-slugify: 6.1.2 -> 8.0.1 , python310Packages.python-benedict: 0.30.0 -> 0.30.1
-Date: Tue, 16 May 2023 16:13:18 +0000
-Message-ID: <232260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.python-slugify: 6.1.2 -> 8.0.1
+Date: Tue, 16 May 2023 16:13:19 +0000
+Message-ID: <232260.patch.db26af93fe67@nixpkgs.nixlore.dev>
+In-Reply-To: <232260@nixpkgs.nixlore.dev>
+References: <232260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232260/commits/db26af93fe675189a38df1c8e308dc318081afe4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,33 +15,53 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/un33k/python-slugify/compare/refs/tags/v6.1.2...v8.0.1
 
 Changelog: https://github.com/un33k/python-slugify/blob/v8.0.1/CHANGELOG.md
-
-Diff: https://github.com/fabiocaccamo/python-benedict/compare/refs/tags/0.30.0...0.30.1
-
-Changelog: https://github.com/fabiocaccamo/python-benedict/blob/0.30.1/CHANGELOG.md
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232260
-base-commit: c99afe4b0cb64fba3d33a04adf15728b6a895d41
+ .../python-modules/python-slugify/default.nix    | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-slugify/default.nix b/pkgs/development/python-modules/python-slugify/default.nix
+index ce10278fb45c..cb525a5922be 100644
+--- a/pkgs/development/python-modules/python-slugify/default.nix
++++ b/pkgs/development/python-modules/python-slugify/default.nix
+@@ -9,23 +9,28 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-slugify";
+-  version = "6.1.2";
++  version = "8.0.1";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "un33k";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-JGjUNBEMuICsaClQGDSGX4qFRjecVKzmpPNRUTvfwho=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-MJac63XjgWdUQdyyEm8O7gAGVszmHxZzRF4frJtR0BU=";
+   };
+ 
+   propagatedBuildInputs = [
+     text-unidecode
+-    unidecode
+   ];
+ 
++  passthru.optional-dependencies = {
++    unidecode = [
++      unidecode
++    ];
++  };
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
+@@ -41,6 +46,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python Slugify application that handles Unicode";
+     homepage = "https://github.com/un33k/python-slugify";
++    changelog = "https://github.com/un33k/python-slugify/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ vrthra ];
+   };
