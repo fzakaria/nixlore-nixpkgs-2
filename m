@@ -1,19 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: strip kernel to avoid reference cycles
-Date: Tue, 16 May 2023 07:32:35 +0000
-Message-ID: <228018.c1549148259@nixpkgs.nixlore.dev>
-In-Reply-To: <228018@nixpkgs.nixlore.dev>
-References: <228018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
+Date: Tue, 16 May 2023 15:04:00 +0000
+Message-ID: <227914.c1549853581@nixpkgs.nixlore.dev>
+In-Reply-To: <227914@nixpkgs.nixlore.dev>
+References: <227914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228018#issuecomment-1549148259
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#issuecomment-1549853581
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais [wrote](https://github.com/NixOS/nixpkgs/pull/228018#pullrequestreview-1406908571)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> > This is what I was trying to avoid — I'd rather have the stripping done by the kernel build system where it supports it, because they'll do a better job of setting the right flags, I think.
-
-I know that, stylistically, you were trying to avoid doing things this way, but no other solutions for the breakage caused by https://github.com/NixOS/nixpkgs/pull/221707 have arisen.  I can't get anything else to work and I have run out of time.
+https://discourse.nixos.org/t/2023-05-16-nixpkgs-architecture-team-meeting-38/28223/1
