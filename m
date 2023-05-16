@@ -1,15 +1,20 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2023.3.5 -> 2023.4.3
-Date: Tue, 16 May 2023 06:05:06 +0000
-Message-ID: <232054.merged.1684217106@nixpkgs.nixlore.dev>
-In-Reply-To: <232054@nixpkgs.nixlore.dev>
-References: <232054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gpib-ctypes: init at 0.3.0
+Date: Tue, 16 May 2023 06:37:09 +0000
+Message-ID: <231989.c1549071915@nixpkgs.nixlore.dev>
+In-Reply-To: <231989@nixpkgs.nixlore.dev>
+References: <231989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232054
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231989#issuecomment-1549071915
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b7b37f4e2a77979a632806977540e3fd0f23dd8.
+> Actually, something else is probably missing. The package loads `['libgpib.so.0', 'gpib-32.so']` in `gpib/gpib.py`. This has to come from somewhere. If you aren't running NixOS, it might be already available in your system and work, but there is a dependency missing here. You'd need to do two things:
+> 
+> * identify and, if not packaged, package the native dependency and add it to buildInputs
+> * patch `gpib.py` to include the path to the dependency withing the nix store in place of just `libgpib`. You'd probably use something like `substituteAll` for this.
+
+Can you elaborate more on how to achieve this? (Also a newbie here) Current derivation is not building, maybe this is the cause. You can take a look at the error message on this thread.
