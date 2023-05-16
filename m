@@ -1,82 +1,73 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python310Packages.torchdiffeq: init at 0.2.3
-Date: Tue, 16 May 2023 13:50:31 +0000
-Message-ID: <232238.patch.3ba5ff8416d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python310Packages.trampoline: init at 0.1.2
+Date: Tue, 16 May 2023 13:50:32 +0000
+Message-ID: <232238.patch.b1b84b722ca8@nixpkgs.nixlore.dev>
 In-Reply-To: <232238@nixpkgs.nixlore.dev>
 References: <232238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232238/commits/3ba5ff8416d85fb934b12fd8bac3668866ea6613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232238/commits/b1b84b722ca8046bfcfde118dae5eacaed0b3834
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/torchdiffeq/default.nix    | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/torchdiffeq/default.nix
+ .../python-modules/trampoline/default.nix     | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/trampoline/default.nix
 
-diff --git a/pkgs/development/python-modules/torchdiffeq/default.nix b/pkgs/development/python-modules/torchdiffeq/default.nix
+diff --git a/pkgs/development/python-modules/trampoline/default.nix b/pkgs/development/python-modules/trampoline/default.nix
 new file mode 100644
-index 000000000000..8195d750c6f7
+index 000000000000..2be2ff6e819d
 --- /dev/null
-+++ b/pkgs/development/python-modules/torchdiffeq/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/trampoline/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+
-+# dependencies
-+, torch
-+, scipy
-+
-+# tests
++, fetchFromGitLab
 +, pytestCheckHook
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "torchdiffeq";
-+  version = "0.2.3";
++buildPythonPackage {
++  pname = "trampoline";
++  version = "0.1.2";
 +  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-/nX0NLkJCsDCdwLgK+0hRysPhwNb5lgfUe3F1AE+oxo=";
++  # only wheel on pypi, no tags on git
++  src = fetchFromGitLab {
++    owner = "ferreum";
++    repo = "trampoline";
++    rev = "1d98f39c3015594e2ac8ed48dccc2f393b4dd82b";
++    hash = "sha256-A/tuR+QW9sKh76Qjwn1uQxlVJgWrSFzXeBRDdnSi2o4=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    torch
-+    scipy
++  pythonImportsCheck = [
++    "trampoline"
 +  ];
-+
-+  pythonImportsCheck = [ "torchdiffeq" ];
-+
-+  # no tests in sdist, no tags on git
-+  doCheck = false;
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
 +  meta = with lib; {
-+    description = "Differentiable ODE solvers with full GPU support and O(1)-memory backpropagation";
-+    homepage = "https://github.com/rtqichen/torchdiffeq";
++    description = "Simple and tiny yield-based trampoline implementation for python";
++    homepage = "https://gitlab.com/ferreum/trampoline";
 +    license = licenses.mit;
 +    maintainers = teams.tts.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index abd2c52e5ed3..253818700cac 100644
+index 253818700cac..739a70269840 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12149,6 +12149,8 @@ self: super: with self; {
+@@ -12207,6 +12207,8 @@ self: super: with self; {
  
-   torchaudio-bin = callPackage ../development/python-modules/torchaudio/bin.nix { };
+   traittypes = callPackage ../development/python-modules/traittypes { };
  
-+  torchdiffeq = callPackage ../development/python-modules/torchdiffeq { };
++  trampoline = callPackage ../development/python-modules/trampoline { };
 +
-   torchgpipe = callPackage ../development/python-modules/torchgpipe { };
+   transaction = callPackage ../development/python-modules/transaction { };
  
-   torchmetrics = callPackage ../development/python-modules/torchmetrics { };
+   transformers = callPackage ../development/python-modules/transformers { };
