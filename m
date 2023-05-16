@@ -1,80 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.python_keyczar: remove
-Date: Tue, 16 May 2023 08:53:18 +0000
-Message-ID: <232185.patch.a1fe931a5163@nixpkgs.nixlore.dev>
-In-Reply-To: <232185@nixpkgs.nixlore.dev>
-References: <232185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swayrbar: 0.3.5 -> 0.3.6, fix pulseaudio
+Date: Tue, 16 May 2023 08:53:55 +0000
+Message-ID: <232186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232185/commits/a1fe931a516386ce1c6f563a488f214aea77a545
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232186
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python_keyczar has been archived by upstream
----
- .../python-modules/python_keyczar/default.nix | 27 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 29 deletions(-)
- delete mode 100644 pkgs/development/python-modules/python_keyczar/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/python_keyczar/default.nix b/pkgs/development/python-modules/python_keyczar/default.nix
-deleted file mode 100644
-index 66cf28a15dde..000000000000
---- a/pkgs/development/python-modules/python_keyczar/default.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, pyasn1
--, pycrypto
--}:
--
--buildPythonPackage rec {
--  pname = "python-keyczar";
--  version = "0.716";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "f9b614112dc8248af3d03b989da4aeca70e747d32fe7e6fce9512945365e3f83";
--  };
--
--  buildInputs = [ pyasn1 pycrypto ];
--
--  meta = with lib; {
--    description = "Toolkit for safe and simple cryptography";
--    homepage    = "https://pypi.python.org/pypi/python-keyczar";
--    license     = licenses.asl20;
--    maintainers = with maintainers; [ lovek323 ];
--    platforms   = platforms.unix;
--  };
--
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index aa22f83daf26..84f1f4c08028 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -232,6 +232,7 @@ mapAliases ({
-   pytestrunner = pytest-runner; # added 2021-01-04
-   python-forecastio = throw "python-forecastio has been removed, as the Dark Sky service was shut down."; # added 2023-04-05
-   python-igraph = igraph; # added 2021-11-11
-+  python_keyczar = throw "python_keyczar has been removed because it's been archived upstream and deprecated"; # added 2023-05-16
-   python-lz4 = lz4; # added 2018-06-01
-   python_magic = python-magic; # added 2022-05-07
-   python_mimeparse = python-mimeparse; # added 2021-10-31
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 348b9e913e3d..f490588d8e08 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9732,8 +9732,6 @@ self: super: with self; {
- 
-   python-jsonrpc-server = callPackage ../development/python-modules/python-jsonrpc-server { };
- 
--  python_keyczar = callPackage ../development/python-modules/python_keyczar { };
--
-   python-ldap = callPackage ../development/python-modules/python-ldap {
-     inherit (pkgs) openldap cyrus_sasl;
-   };
+Replaces #231983 as I don't have permissions to add commit there.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232186
+base-commit: 0e7ade7a93cd168e2f40dccef91357a7110b69de
