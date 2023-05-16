@@ -1,91 +1,40 @@
-From: "Shane Sveller" <shanesveller@gmail.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlang_26: init
-Date: Tue, 16 May 2023 18:01:02 +0000
-Message-ID: <232278.patch.648fd8bf73a7@nixpkgs.nixlore.dev>
-In-Reply-To: <232278@nixpkgs.nixlore.dev>
-References: <232278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_rocm.llvm: build on big-parallel
+Date: Tue, 16 May 2023 18:02:20 +0000
+Message-ID: <232279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232278/commits/648fd8bf73a7dfb9937fa04f9c6b157b748d40e6
-X-GitHub-Login: shanesveller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232279
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.erlang.org/blog/otp-26-highlights/
-https://www.erlang.org/patches/otp-26.0
-https://www.erlang.org/doc/apps/erts/notes.html#erts-14.0
----
- pkgs/development/interpreters/erlang/26.nix |  7 +++++++
- pkgs/top-level/aliases.nix                  |  2 +-
- pkgs/top-level/beam-packages.nix            | 16 +++++++++++++++-
- 3 files changed, 23 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/interpreters/erlang/26.nix
+###### Description of changes
 
-diff --git a/pkgs/development/interpreters/erlang/26.nix b/pkgs/development/interpreters/erlang/26.nix
-new file mode 100644
-index 000000000000..f8d72ab3314c
---- /dev/null
-+++ b/pkgs/development/interpreters/erlang/26.nix
-@@ -0,0 +1,7 @@
-+{ lib, mkDerivation }:
-+
-+mkDerivation {
-+  version = "26.0";
-+  sha256 = "sha256-7z5LkCLyjqGlo48XlcwAUiu1FkmAAewEGnP30QDDme8=";
-+}
-+
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 874d45b287d4..b4f2d7d2d21a 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -459,7 +459,7 @@ mapAliases ({
-   enyo-doom = enyo-launcher; # Added 2022-09-09
-   epoxy = libepoxy; # Added 2021-11-11
-   epsxe = throw "epsxe has been removed from nixpkgs, as it was unmaintained."; # added 2021-12-15
--  inherit (beam.interpreters) erlangR25 erlangR24 erlangR23; # added 2023-03-21
-+  inherit (beam.interpreters) erlangR26 erlangR25 erlangR24 erlangR23; # added 2023-03-21
-   erlang_21 = throw "erlangR21 has been removed in favor of newer versions."; # added 2023-03-21
-   erlangR21 = erlang_21;
-   erlang_22 = throw "erlangR22 has been removed in favor of newer versions."; # added 2023-03-21
-diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-index 9402bd668e79..3210dddfac96 100644
---- a/pkgs/top-level/beam-packages.nix
-+++ b/pkgs/top-level/beam-packages.nix
-@@ -14,7 +14,7 @@ let
-   self = beam;
- 
-   # Aliases added 2023-03-21
--  versionLoop = f: lib.lists.foldr (version: acc: (f version) // acc) { } [ "25" "24" "23" ];
-+  versionLoop = f: lib.lists.foldr (version: acc: (f version) // acc) { } [ "26" "25" "24" "23" ];
- 
-   interpretersAliases = versionLoop (version: {
-     "erlangR${version}" = self.interpreters."erlang_${version}";
-@@ -42,6 +42,19 @@ in
- 
-     # Standard Erlang versions, using the generic builder.
- 
-+    erlang_26 = self.beamLib.callErlang ../development/interpreters/erlang/26.nix {
-+      wxGTK = wxGTK32;
-+      parallelBuild = true;
-+      autoconf = buildPackages.autoconf269;
-+      inherit wxSupport systemdSupport;
-+    };
-+    erlang_26_odbc = self.interpreters.erlang_26.override { odbcSupport = true; };
-+    erlang_26_javac = self.interpreters.erlang_26.override { javacSupport = true; };
-+    erlang_26_odbc_javac = self.interpreters.erlang_26.override {
-+      javacSupport = true;
-+      odbcSupport = true;
-+    };
-+
-     erlang_25 = self.beamLib.callErlang ../development/interpreters/erlang/25.nix {
-       wxGTK = wxGTK32;
-       parallelBuild = true;
-@@ -100,6 +113,7 @@ in
-   packages = {
-     erlang = self.packages.${self.latestVersion};
- 
-+    erlang_26 = self.packagesWith self.interpreters.erlang_26;
-     erlang_25 = self.packagesWith self.interpreters.erlang_25;
-     erlang_24 = self.packagesWith self.interpreters.erlang_24;
-     erlang_23 = self.packagesWith self.interpreters.erlang_23;
+All other LLVM builds run on `big-parallel`, so I think it'd make sense to be consistent when building the ROCm fork. This should hopefully fix the issue where this build keeps breaking due to running out of disk space: #231777, #229394, #230608.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232279
+base-commit: 5d4d8111d0a66e683240770e01c4397669d1529a
