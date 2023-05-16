@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.opcua-widgets: init, opcua-client-gui: init
-Date: Tue, 16 May 2023 11:55:15 +0000
-Message-ID: <227460.rc1195050059@nixpkgs.nixlore.dev>
+Date: Tue, 16 May 2023 12:05:46 +0000
+Message-ID: <227460.rc1195061855@nixpkgs.nixlore.dev>
 In-Reply-To: <227460.rc1193831800@nixpkgs.nixlore.dev>
 References: <227460@nixpkgs.nixlore.dev> <227460.rc1193831800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227460#discussion_r1195050059
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227460#discussion_r1195061855
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-Then also please add a short comment that the tests need to be updated
+Okay added it
