@@ -1,19 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchlog: 1.197.0 -> 1.213.0
-Date: Tue, 16 May 2023 18:13:48 +0000
-Message-ID: <232270.c1550143778@nixpkgs.nixlore.dev>
-In-Reply-To: <232270@nixpkgs.nixlore.dev>
-References: <232270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_rocm.llvm: build on big-parallel
+Date: Tue, 16 May 2023 18:13:59 +0000
+Message-ID: <232279.c1550143988@nixpkgs.nixlore.dev>
+In-Reply-To: <232279@nixpkgs.nixlore.dev>
+References: <232279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232270#issuecomment-1550143778
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232279#issuecomment-1550143988
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232270` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- watchlog
+Oh, oops I just realized that this would apply to all llvm related tools. Just pushed a change that'll apply this only for `rocm-llvm-llvm`.
