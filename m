@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk_hid init at 0.1.5
-Date: Tue, 16 May 2023 00:57:59 +0000
-Message-ID: <232027.c1548814243@nixpkgs.nixlore.dev>
-In-Reply-To: <232027@nixpkgs.nixlore.dev>
-References: <232027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gpib-ctypes: init at 0.3.0
+Date: Tue, 16 May 2023 01:00:50 +0000
+Message-ID: <231989.rc1194491726@nixpkgs.nixlore.dev>
+In-Reply-To: <231989.rc1194372699@nixpkgs.nixlore.dev>
+References: <231989@nixpkgs.nixlore.dev> <231989.rc1194372699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232027#issuecomment-1548814243
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231989#discussion_r1194491726
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't forget the `:` at the commit message:
+> diff --git a/pkgs/development/python-modules/gpib-ctypes/default.nix b/pkgs/development/python-modules/gpib-ctypes/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  checkInputs = [ pytest ];
+> +
+> +  nativeBuildInputs = [ pip bumpversion wheel watchdog ];
+> +
+> +  meta = with lib; {
+> +    description = "Cross-platform Python bindings for the NI GPIB and linux-gpib C interfaces";
+> +    homepage = https://github.com/tivek/gpib_ctypes/;
 
-`qmk_hid: init at 0.1.5`
+I missed this part. Thanks for noticing. Already updated it.
