@@ -1,15 +1,17 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "reedrw" <reedrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 113.0.5672.64 -> 113.0.5672.93
-Date: Tue, 16 May 2023 18:53:09 +0000
-Message-ID: <231357.c1550193798@nixpkgs.nixlore.dev>
-In-Reply-To: <231357@nixpkgs.nixlore.dev>
-References: <231357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: Remove algorithms that do MAC-then-encrypt
+Date: Tue, 16 May 2023 22:35:05 +0000
+Message-ID: <231165.c1550445329@nixpkgs.nixlore.dev>
+In-Reply-To: <231165@nixpkgs.nixlore.dev>
+References: <231165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231357#issuecomment-1550193798
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231165#issuecomment-1550445329
+X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I've noticed that you've packaged a Windows only Chromium version. We (ungoogled-chromium) tag a patchset release for every stable version of upstream Chromium, including ones that are Windows only. It would be good if nixpkgs could stick to only package Linux releases (the update script should already take care of this)
+> does this need a changelog entry ? ie., are there some subtle implications (I can't think of any but still).
+
+It breaks the "Run script over SSH" action in the iOS Shortcuts app, which I use quite frequently. I ended up needing to add the removed algorithms back in my config. So I think there should be a changelog entry.
