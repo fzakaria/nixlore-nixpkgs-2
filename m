@@ -1,50 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fdroidserver: update meta
-Date: Tue, 16 May 2023 07:41:24 +0000
-Message-ID: <232171.patch.b59d345f0b74@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fdroidserver: 2.1.1 -> 2.2.1
+Date: Tue, 16 May 2023 07:41:25 +0000
+Message-ID: <232171.patch.b70ddf1272be@nixpkgs.nixlore.dev>
 In-Reply-To: <232171@nixpkgs.nixlore.dev>
 References: <232171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232171/commits/b59d345f0b74220ae404e6dac4d81704e7cc76f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232171/commits/b70ddf1272bed0a6173ff87dd456f5da9da60cbc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://gitlab.com/fdroid/fdroidserver/-/compare/refs/tags/2.1.1...2.2.1
+
+Changelog: https://github.com/f-droid/fdroidserver/blob/2.2.1/CHANGELOG.md
 ---
- pkgs/development/tools/fdroidserver/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../tools/fdroidserver/default.nix            | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/fdroidserver/default.nix b/pkgs/development/tools/fdroidserver/default.nix
-index fd15f24e5390..dedfb080ea2f 100644
+index dedfb080ea2f..e960e62fca05 100644
 --- a/pkgs/development/tools/fdroidserver/default.nix
 +++ b/pkgs/development/tools/fdroidserver/default.nix
-@@ -11,7 +11,7 @@ python.pkgs.buildPythonApplication rec {
+@@ -6,15 +6,21 @@
+ 
+ python.pkgs.buildPythonApplication rec {
+   pname = "fdroidserver";
+-  version = "2.1.1";
++  version = "2.2.1";
++  format = "setuptools";
+ 
    src = fetchFromGitLab {
      owner = "fdroid";
      repo = "fdroidserver";
--    rev = version;
-+    rev = "refs/tags/${version}";
-     sha256 = "0qg4vxjcgm05dqk3kyj8lry9wh5bxy0qwz70fiyxb5bi1kwai9ss";
+     rev = "refs/tags/${version}";
+-    sha256 = "0qg4vxjcgm05dqk3kyj8lry9wh5bxy0qwz70fiyxb5bi1kwai9ss";
++    sha256 = "sha256-+Y1YTgELsX834WIrhx/NX34yLMHdkKM+YUNvnHPiC/s=";
    };
  
-@@ -57,12 +57,15 @@ python.pkgs.buildPythonApplication rec {
-   # no tests
-   doCheck = false;
++  pythonRelaxDeps = [
++    "pyasn1"
++    "pyasn1-modules"
++  ];
++
+   postPatch = ''
+     substituteInPlace fdroidserver/common.py \
+       --replace "FDROID_PATH = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))" "FDROID_PATH = '$out/bin'"
+@@ -29,6 +35,10 @@ python.pkgs.buildPythonApplication rec {
+     install -m 0755 gradlew-fdroid $out/bin
+   '';
  
--  pythonImportsCheck = [ "fdroidserver" ];
-+  pythonImportsCheck = [
-+    "fdroidserver"
++  nativeBuildInputs = with python.pkgs; [
++    pythonRelaxDepsHook
++  ];
++
+   buildInputs = with python.pkgs; [
+     babel
+   ];
+@@ -52,7 +62,12 @@ python.pkgs.buildPythonApplication rec {
+     yamllint
+   ];
+ 
+-  makeWrapperArgs = [ "--prefix" "PATH" ":" "${lib.makeBinPath [ apksigner ]}" ];
++  makeWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    "${lib.makeBinPath [ apksigner ]}"
 +  ];
  
-   meta = with lib; {
--    homepage = "https://f-droid.org";
-+    homepage = "https://github.com/f-droid/fdroidserver";
-+    changelog = "https://github.com/f-droid/fdroidserver/blob/${version}/CHANGELOG.md";
-     description = "Server and tools for F-Droid, the Free Software repository system for Android";
--    license = licenses.agpl3;
-+    license = licenses.agpl3Plus;
-     maintainers = with maintainers; [ obfusk ];
-   };
- 
+   # no tests
+   doCheck = false;
