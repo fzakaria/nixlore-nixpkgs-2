@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "dnaq" <dnaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfsTools: enabled LZMA compression support
-Date: Mon, 15 May 2023 06:55:43 +0000
-Message-ID: <224413.merged.1684133743@nixpkgs.nixlore.dev>
-In-Reply-To: <224413@nixpkgs.nixlore.dev>
-References: <224413@nixpkgs.nixlore.dev>
+Subject: Re: mongodb 4.2 does not start correctly (with unifi-controller)
+Date: Tue, 16 May 2023 06:41:52 +0000
+Message-ID: <224201.c1549076192@nixpkgs.nixlore.dev>
+In-Reply-To: <224201@nixpkgs.nixlore.dev>
+References: <224201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224413
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224201#issuecomment-1549076192
+X-GitHub-Login: dnaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2376d5044b1d5dfc6630a58a8d68f523c7316569.
+I’m leaning towards the unifi controller corrupting the mongo database when loads are more write heavy (more detailed metrics). Closing this issue, the only potential nixos specific parts of it would be better failure detection, since right now the systemd unit hangs and can’t be stopped if any database corruption has happened.
