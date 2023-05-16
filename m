@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (request for new functionality) nixos-rebuild switch not found duplicated packages in /etc/nixos/configuration.nix during build.
-Date: Tue, 16 May 2023 02:28:21 +0000
-Message-ID: <229887.c1548877035@nixpkgs.nixlore.dev>
-In-Reply-To: <229887@nixpkgs.nixlore.dev>
-References: <229887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 7.8.3 -> 7.8.4
+Date: Tue, 16 May 2023 08:36:17 +0000
+Message-ID: <229989.c1549238271@nixpkgs.nixlore.dev>
+In-Reply-To: <229989@nixpkgs.nixlore.dev>
+References: <229989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229887#issuecomment-1548877035
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229989#issuecomment-1549238271
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the problem you are trying to solve here?
+The 7.8 is the ESR version and the announced end of life (almost) matches the next NixOS stable cycle so it is probably a good idea to keep it. We could also have the 7.10 version but we should probably add it in addition to the 7.8 and not in replacement.
