@@ -1,19 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: udev-worker nvidia process failing on unstable
-Date: Tue, 16 May 2023 20:37:13 +0000
-Message-ID: <232286.c1550326204@nixpkgs.nixlore.dev>
-In-Reply-To: <232286@nixpkgs.nixlore.dev>
-References: <232286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secp256k1: 0.3.1 -> 0.3.2
+Date: Tue, 16 May 2023 20:38:56 +0000
+Message-ID: <232125.merged.1684269536@nixpkgs.nixlore.dev>
+In-Reply-To: <232125@nixpkgs.nixlore.dev>
+References: <232125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232286#issuecomment-1550326204
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232125
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> found out the udev-worker process keeps failing.
-
-The udev rules have a tendency to cause errors early during startup, but then complete successfully once the gpu gets bound to the driver. So unless that error keeps happening your issue lies elsewhere.
-
-Try and see if the device file `/dev/nvidia0` exists. If it does then the udev rules worked as intended.
+Merged into master as b512da3f869247027b88d1293956adebe33d998e.
