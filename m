@@ -1,46 +1,55 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] grocy: mark as broken
-Date: Tue, 16 May 2023 17:28:58 +0000
-Message-ID: <232276.patch.314c64c40945@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] limesurvey: mark as broken
+Date: Tue, 16 May 2023 17:28:59 +0000
+Message-ID: <232276.patch.bc48fa8f5e3c@nixpkgs.nixlore.dev>
 In-Reply-To: <232276@nixpkgs.nixlore.dev>
 References: <232276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232276/commits/314c64c409455ee49665ab2c7262b28965d17390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232276/commits/bc48fa8f5e3c09b1c401b21388f2f429df1ad536
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-grocy is not yet compatible with PHP 8.1
+limesurvey is not yet compatible with PHP 8.1.
 ---
- nixos/modules/services/web-apps/grocy.nix | 4 +++-
- pkgs/servers/grocy/default.nix            | 1 +
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ nixos/modules/services/web-apps/limesurvey.nix | 6 +++---
+ pkgs/servers/limesurvey/default.nix            | 1 +
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/grocy.nix b/nixos/modules/services/web-apps/grocy.nix
-index 3bcda3caedac..688367cafaf5 100644
---- a/nixos/modules/services/web-apps/grocy.nix
-+++ b/nixos/modules/services/web-apps/grocy.nix
-@@ -117,7 +117,9 @@ in {
+diff --git a/nixos/modules/services/web-apps/limesurvey.nix b/nixos/modules/services/web-apps/limesurvey.nix
+index 8e6b39cbdebc..920e6928ef5c 100644
+--- a/nixos/modules/services/web-apps/limesurvey.nix
++++ b/nixos/modules/services/web-apps/limesurvey.nix
+@@ -226,7 +226,7 @@ in
  
-       # PHP 8.0 is the only version which is supported/tested by upstream:
-       # https://github.com/grocy/grocy/blob/v3.3.0/README.md#how-to-install
+     services.phpfpm.pools.limesurvey = {
+       inherit user group;
 -      phpPackage = pkgs.php80;
-+      # Compatibility with PHP 8.1 is available on their development branch:
-+      # https://github.com/grocy/grocy/commit/38a4ad8ec480c29a1bff057b3482fd103b036848
 +      phpPackage = pkgs.php81;
- 
-       inherit (cfg.phpfpm) settings;
- 
-diff --git a/pkgs/servers/grocy/default.nix b/pkgs/servers/grocy/default.nix
-index 360f5202e28a..bbae0f8f248f 100644
---- a/pkgs/servers/grocy/default.nix
-+++ b/pkgs/servers/grocy/default.nix
-@@ -36,5 +36,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ ma27 ];
-     description = "ERP beyond your fridge - grocy is a web-based self-hosted groceries & household management solution for your home";
-     homepage = "https://grocy.info/";
+       phpEnv.DBENGINE = "${cfg.database.dbEngine}";
+       phpEnv.LIMESURVEY_CONFIG = "${limesurveyConfig}";
+       settings = {
+@@ -288,8 +288,8 @@ in
+       environment.LIMESURVEY_CONFIG = limesurveyConfig;
+       script = ''
+         # update or install the database as required
+-        ${pkgs.php80}/bin/php ${pkg}/share/limesurvey/application/commands/console.php updatedb || \
+-        ${pkgs.php80}/bin/php ${pkg}/share/limesurvey/application/commands/console.php install admin password admin admin@example.com verbose
++        ${pkgs.php81}/bin/php ${pkg}/share/limesurvey/application/commands/console.php updatedb || \
++        ${pkgs.php81}/bin/php ${pkg}/share/limesurvey/application/commands/console.php install admin password admin admin@example.com verbose
+       '';
+       serviceConfig = {
+         User = user;
+diff --git a/pkgs/servers/limesurvey/default.nix b/pkgs/servers/limesurvey/default.nix
+index ce75e8de8b5a..b9eb173bb7d3 100644
+--- a/pkgs/servers/limesurvey/default.nix
++++ b/pkgs/servers/limesurvey/default.nix
+@@ -37,5 +37,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.limesurvey.org";
+     maintainers = with maintainers; [offline];
+     platforms = with platforms; unix;
 +    broken = true; # Not compatible with PHP 8.1
    };
  }
