@@ -1,17 +1,19 @@
-From: "carlthome" <carlthome@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mir_eval: init at 0.7, add carlthome as maintainer
-Date: Tue, 16 May 2023 21:36:44 +0000
-Message-ID: <231901.c1550385883@nixpkgs.nixlore.dev>
-In-Reply-To: <231901@nixpkgs.nixlore.dev>
-References: <231901@nixpkgs.nixlore.dev>
+Subject: Re: `rocm-llvm-llvm` build failure on x86_64-linux as of `a3fe0933`
+Date: Tue, 16 May 2023 23:08:32 +0000
+Message-ID: <231777.c1550470929@nixpkgs.nixlore.dev>
+In-Reply-To: <231777@nixpkgs.nixlore.dev>
+References: <231777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231901#issuecomment-1550385883
-X-GitHub-Login: carlthome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231777#issuecomment-1550470929
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done!
+Oh wait a second, I just realized that it wasn't running out of space on hydra: https://hydra.nixos.org/job/nixpkgs/trunk/llvmPackages_rocm.llvm.x86_64-linux/all
 
-TBH this strikes me as commit history vanity that I think will scare away community contributions, but I'll assume there's good reasons for being this strict with the history. However, noticed that maintainers.nix doesn't follow this convention, e.g. https://github.com/NixOS/nixpkgs/commit/5914055503bea117a4db49a7013ae04688804b7b
+It looks like it was just failing on whatever device you're running nixpkgs-upkeep on (because it wasn't cached yet and tried to build it from source).
+
+Well... I still think it's useful to mark the ROCm build of llvm as `big-parallel` anyway 😅
