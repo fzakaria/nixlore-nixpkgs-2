@@ -1,40 +1,40 @@
-From: "chivay" <chivay@users.noreply.github.com>
+From: "Hubert Jasudowicz" <hubert.jasudowicz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.karton-core: 5.0.1 -> 5.1.0
-Date: Tue, 16 May 2023 18:32:54 +0000
-Message-ID: <232283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.karton-core: 5.0.1 -> 5.1.0
+Date: Tue, 16 May 2023 18:32:55 +0000
+Message-ID: <232283.patch.9dc7e2fa224a@nixpkgs.nixlore.dev>
+In-Reply-To: <232283@nixpkgs.nixlore.dev>
+References: <232283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232283/commits/9dc7e2fa224a34602f1bfa313bd968a66c6d0328
 X-GitHub-Login: chivay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Version bump
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232283
-base-commit: 4de80d51aade7a45592b9802f44ed2d2233be3ea
+ pkgs/development/python-modules/karton-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/karton-core/default.nix b/pkgs/development/python-modules/karton-core/default.nix
+index 0c2a44aa3e6b..43d65c4f0f75 100644
+--- a/pkgs/development/python-modules/karton-core/default.nix
++++ b/pkgs/development/python-modules/karton-core/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "karton-core";
+-  version = "5.0.1";
++  version = "5.1.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "CERT-Polska";
+     repo = "karton";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-TKO0l0AKsC9MMB58ao/EXcJ9k/J3y3S9tc127H7vA6w=";
++    hash = "sha256-IhxMei6KkPsDnUkV4+zxSMI7rgZgOvbHQFqJAC1b5iw=";
+   };
+ 
+   propagatedBuildInputs = [
