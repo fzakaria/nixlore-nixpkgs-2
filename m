@@ -1,17 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qcow2 aarch64 image, vte-aarch64 fails to build
-Date: Tue, 16 May 2023 07:09:39 +0000
-Message-ID: <232138.c1549110663@nixpkgs.nixlore.dev>
-In-Reply-To: <232138@nixpkgs.nixlore.dev>
-References: <232138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add python packages for pylsp
+Date: Tue, 16 May 2023 07:15:12 +0000
+Message-ID: <232167.c1549121776@nixpkgs.nixlore.dev>
+In-Reply-To: <232167@nixpkgs.nixlore.dev>
+References: <232167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232138#issuecomment-1549110663
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232167#issuecomment-1549121776
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vte seems fine on non-cross: https://hydra.nixos.org/job/nixos/release-22.11/nixpkgs.vte.aarch64-linux
+Result of `nixpkgs-review pr 232167` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I suspect that unstable/23.05 might've resolved this thanks to cleanup around compiler versions and libgcc.
+  12 packages built:
+
+- python310Packages.memestra
+- python310Packages.memestra.dist
+- python310Packages.pyls-memestra
+- python310Packages.pyls-memestra.dist
+- python310Packages.pylsp-rope
+- python310Packages.pylsp-rope.dist
+- python311Packages.memestra
+- python311Packages.memestra.dist
+- python311Packages.pyls-memestra
+- python311Packages.pyls-memestra.dist
+- python311Packages.pylsp-rope
+- python311Packages.pylsp-rope.dist
