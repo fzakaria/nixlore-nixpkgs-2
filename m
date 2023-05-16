@@ -1,44 +1,118 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alex8065" <alex8065@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usql: 0.14.5 -> 0.14.6
-Date: Tue, 16 May 2023 02:07:34 +0000
-Message-ID: <232137.patch.67ea60866742@nixpkgs.nixlore.dev>
-In-Reply-To: <232137@nixpkgs.nixlore.dev>
-References: <232137@nixpkgs.nixlore.dev>
+Subject: Build failure: qcow2 aarch64 image, vte-aarch64 fails to build
+Date: Tue, 16 May 2023 02:10:02 +0000
+Message-ID: <232138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232137/commits/67ea608667422190c4069823cd194bffb2956de0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232138
+X-GitHub-Login: alex8065
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/usql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/misc/usql/default.nix b/pkgs/applications/misc/usql/default.nix
-index 3049f56657a0..8f6bbf7fd003 100644
---- a/pkgs/applications/misc/usql/default.nix
-+++ b/pkgs/applications/misc/usql/default.nix
-@@ -10,18 +10,18 @@
- 
- buildGoModule rec {
-   pname = "usql";
--  version = "0.14.5";
-+  version = "0.14.6";
- 
-   src = fetchFromGitHub {
-     owner = "xo";
-     repo = "usql";
-     rev = "v${version}";
--    hash = "sha256-WjQdRSucp9iwjUisaz4V/d4JVuFOmYwQA6f3DK5GskU=";
-+    hash = "sha256-RxnxF+KzRNPQ5w5zsk9g1tr557vGe7bi32pSiGL2rK8=";
-   };
- 
-   buildInputs = [ unixODBC icu ];
- 
--  vendorHash = "sha256-kGq+IrdhyFEoaqUeXTKRXziQnFfzG49GIMAsljnWQPA=";
-+  vendorHash = "sha256-66HQNh8GNPGYsA4PXIij2PMUnj/SxLSQ/+5junR22UE=";
-   proxyVendor = true;
- 
-   # Exclude broken impala & hive driver
+Steps to reproduce the behavior:
+1. `configuration.nix`
+```configuration.nix
+{ config, pkgs, lib, ... }:
+let inherit lib;
+in {
+  imports = [
+    <nixpkgs/nixos/modules/profiles/qemu-guest.nix>
+    <nixpkgs/nixos/modules/profiles/minimal.nix>
+    <nixpkgs/nixos/modules/profiles/headless.nix>
+  ];
+
+  config = {
+    boot.loader.grub.enable = true;
+    boot.growPartition = true;
+    boot.loader.grub.device = "/dev/vda";
+    boot.loader.timeout = 1;
+
+
+    fileSystems."/" = {
+      device = "/dev/disk/by-label/nixos";
+      fsType = "ext4";
+      autoResize = true;
+    };
+
+    boot.loader.grub.extraConfig = ''
+      serial --unit=0 --speed=115200 --word=8 --parity=no --stop=1
+      terminal_input --append serial
+      terminal_output --append serial
+    '';
+
+    boot.kernelParams = [ "console=ttyS0,115200" ];
+
+    networking.useDHCP = false;
+    networking.useNetworkd = false;
+    networking.interfaces.enp1s0.useDHCP = true;
+
+    programs.less.enable = true;
+    programs.ssh.startAgent = true;
+
+    services.openssh.enable = true;
+
+    sound.enable = false;
+    hardware.pulseaudio.enable = false;
+
+    security.polkit.enable = false;
+
+  };
+}
+```
+`build-qcow2.nix`
+```build-qcow2.nix
+{ config, lib, pkgs, ... }:
+
+{
+  imports =
+    [
+      ./configuration.nix
+    ];
+
+  system.build.qcow2 = import <nixpkgs/nixos/lib/make-disk-image.nix> {
+    inherit lib config;
+    pkgs = import <nixpkgs> {
+      inherit (pkgs);
+      crossSystem = (import <nixpkgs/lib>).systems.examples.aarch64-multiplatform;
+      localSystem = (import <nixpkgs/lib>).systems.examples.gnu64;
+    }; # ensure we use the regular qemu-kvm package
+    format = "qcow2";
+    additionalSpace = "2048M";
+    configFile = pkgs.writeText "configuration.nix"
+      ''
+        {
+          imports = [ ./configuration.nix ];
+        }
+      '';
+  };
+}
+```
+2. Run
+```bash
+nix-build '<nixpkgs/nixos>' -A config.system.build.qcow2 --arg configuration "{ imports = [ ./build-qcow2.nix ]; }" --argstr system aarch64-linux
+```
+### Build log
+
+https://gist.github.com/alex8065/d9cc81fa764f6a0899bd96b16930f21a
+
+### Notify maintainers
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.110, NixOS, 22.11 (Raccoon), 22.11.4091.a08e061a4ee`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(x): `""`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos````
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232138
