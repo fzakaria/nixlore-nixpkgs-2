@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable zram writeback
-Date: Tue, 16 May 2023 17:10:12 +0000
-Message-ID: <232274.c1550058763@nixpkgs.nixlore.dev>
-In-Reply-To: <232274@nixpkgs.nixlore.dev>
-References: <232274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubescape: 2.3.2 -> 2.3.3
+Date: Tue, 16 May 2023 17:10:28 +0000
+Message-ID: <232269.c1550059113@nixpkgs.nixlore.dev>
+In-Reply-To: <232269@nixpkgs.nixlore.dev>
+References: <232269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232274#issuecomment-1550058763
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232269#issuecomment-1550059113
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test simple
+Result of `nixpkgs-review pr 232269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kubescape
