@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Add opentelemetry packages to python3Packages
-Date: Tue, 16 May 2023 12:09:44 +0000
-Message-ID: <227333.rc1195067044@nixpkgs.nixlore.dev>
+Date: Tue, 16 May 2023 12:09:51 +0000
+Message-ID: <227333.rc1195067211@nixpkgs.nixlore.dev>
 In-Reply-To: <227333.patch.fb9fef4b11c6@nixpkgs.nixlore.dev>
 References: <227333@nixpkgs.nixlore.dev> <227333.patch.fb9fef4b11c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227333#discussion_r1195067044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227333#discussion_r1195067211
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,57 @@
 > [...]
 > +
+> +  nativeBuildInputs = [
+> +    hatchling
+> +    opentelemetry-api
+> +    opentelemetry-sdk
+> +  ];
+> +
 > +  propagatedBuildInputs = [ asgiref ];
-> +
-> +  pythonImportsCheck = [ "opentelemetry.test" ];
-> +
-> +  meta = with lib; {
-> +    homepage =
-> +      "https://github.com/open-telemetry/opentelemetry-python/tree/main/tests/opentelemetry-test-utils";
 
-```suggestion
-    homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/tests/opentelemetry-test-utils";
-```
+Are those not runtime dependencies?
