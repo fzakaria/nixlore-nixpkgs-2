@@ -1,78 +1,38 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vlang: eliminate env.VFLAGS
-Date: Tue, 16 May 2023 13:52:08 +0000
-Message-ID: <232239.patch.e8408498f79c@nixpkgs.nixlore.dev>
-In-Reply-To: <232239@nixpkgs.nixlore.dev>
-References: <232239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nextcloud-notify_push: 0.6.2 -> 0.6.3
+Date: Tue, 16 May 2023 13:55:08 +0000
+Message-ID: <232240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232239/commits/e8408498f79c71d6bc25d2b430ca015cc4bbec30
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232240
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/vlang/default.nix | 36 ++++++--------------
- 1 file changed, 10 insertions(+), 26 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
-index 865980d78661..bfc90c76fe08 100644
---- a/pkgs/development/compilers/vlang/default.nix
-+++ b/pkgs/development/compilers/vlang/default.nix
-@@ -53,30 +53,22 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
--  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Cocoa;
-+  buildInputs = [
-+    binaryen
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.Cocoa
-+  ] ++ lib.optionals stdenv.isLinux [
-+    xorg.libX11
-+    xorg.libXau
-+    xorg.libXdmcp
-+    xorg.xorgproto
-+  ];
- 
-   makeFlags = [
-     "local=1"
-   ];
- 
-   env.VC = vc;
--  env.VFLAGS = toString ([
--    "-cc ${stdenv.cc}/bin/cc"
--    "-no-retry-compilation"
--    "-ldflags -L${binaryen}/lib"
--  ]
--  # builder error: Header file <X11/Xlib.h>, needed for module `clipboard.x11` was not found.
--  ++ lib.optionals stdenv.isLinux [
--    "-cflags -I${xorg.libX11.dev}/include"
--    "-cflags -I${xorg.xorgproto}/include"
--    "-ldflags -L${xorg.libX11}/lib"
--    "-ldflags -L${xorg.libxcb}/lib"
--    "-ldflags -lxcb"
--    "-ldflags -L${xorg.libXau}/lib"
--    "-ldflags -lXau"
--    "-ldflags -L${xorg.libXdmcp}/lib"
--    "-ldflags -lXdmcp"
--  ]);
- 
-   preBuild = ''
-     export HOME=$(mktemp -d)
-@@ -87,14 +79,6 @@ stdenv.mkDerivation {
-   # vcreate_test.v requires git, so we must remove it when building the tools.
-   preInstall = ''
-     mv cmd/tools/vcreate/vcreate_test.v $HOME/vcreate_test.v
--  ''
--  # builder error: Header file <Cocoa/Cocoa.h>, needed for module `clipboard` was not found.
--  + lib.optionalString stdenv.isDarwin ''
--    for flag in $NIX_CFLAGS_COMPILE; do
--      if [[ $flag == /*/Library/Frameworks ]]; then
--        VFLAGS+=" -ldflags -F$flag"
--      fi
--    done
-   '';
- 
-   installPhase = ''
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232240
+base-commit: 1fed46780de6d76c171e9ea70aa681f0c13fc949
