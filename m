@@ -1,12 +1,12 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] kodiPackages.visualization-goom: init at 20.1.1
-Date: Tue, 16 May 2023 21:58:31 +0000
-Message-ID: <232306.patch.4c902b0f736c@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] kodiPackages.visualization-fishbmc: init at 20.2.0
+Date: Tue, 16 May 2023 21:58:32 +0000
+Message-ID: <232306.patch.bfad20cb71df@nixpkgs.nixlore.dev>
 In-Reply-To: <232306@nixpkgs.nixlore.dev>
 References: <232306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232306/commits/4c902b0f736c82a8300e0cb4834e116b76f4024e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232306/commits/bfad20cb71df320047d4dbef31bf78c46c4a0dc5
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,52 +14,52 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- .../addons/visualization-goom/default.nix     | 25 +++++++++++++++++++
+ .../addons/visualization-fishbmc/default.nix  | 25 +++++++++++++++++++
  pkgs/top-level/kodi-packages.nix              |  2 ++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/video/kodi/addons/visualization-goom/default.nix
+ create mode 100644 pkgs/applications/video/kodi/addons/visualization-fishbmc/default.nix
 
-diff --git a/pkgs/applications/video/kodi/addons/visualization-goom/default.nix b/pkgs/applications/video/kodi/addons/visualization-goom/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/visualization-fishbmc/default.nix b/pkgs/applications/video/kodi/addons/visualization-fishbmc/default.nix
 new file mode 100644
-index 000000000000..34eb4c65606a
+index 000000000000..adb37bf770f6
 --- /dev/null
-+++ b/pkgs/applications/video/kodi/addons/visualization-goom/default.nix
++++ b/pkgs/applications/video/kodi/addons/visualization-fishbmc/default.nix
 @@ -0,0 +1,25 @@
 +{ lib, rel, buildKodiBinaryAddon, fetchFromGitHub, pkg-config, glm, libGL }:
 +
 +buildKodiBinaryAddon rec {
-+  pname = "visualization-goom";
-+  namespace = "visualization.goom";
-+  version = "20.1.1";
++  pname = "visualization-fishbmc";
++  namespace = "visualization.fishbmc";
++  version = "20.2.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "xbmc";
 +    repo = namespace;
 +    rev = "${version}-${rel}";
-+    hash = "sha256-TxXqJQdPT1+3DwAJv0F2Hfksh+ZV4QjfOnp4/k53GpQ=";
++    hash = "sha256-MgeSIKAy0N2NMGsU/15tKtDb34CROjcMaKjGyySl9Z0=";
 +  };
 +
 +  extraBuildInputs = [ pkg-config libGL ];
 +
 +  propagatedBuildInputs = [ glm ];
 +  meta = with lib; {
-+    homepage = "https://github.com/xbmc/visualization.goom";
-+    description = "Goom visualization for kodi";
++    homepage = "https://github.com/xbmc/visualization.fishbmc";
++    description = "FishBMC visualization for kodi";
 +    platforms = platforms.all;
 +    license = licenses.gpl2Only;
 +    maintainers = teams.kodi.members;
 +  };
 +}
 diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-index 81e92ab5906e..13a7b02b8d47 100644
+index 13a7b02b8d47..d3d245172944 100644
 --- a/pkgs/top-level/kodi-packages.nix
 +++ b/pkgs/top-level/kodi-packages.nix
 @@ -100,6 +100,8 @@ let self = rec {
  
    vfs-libarchive = callPackage ../applications/video/kodi/addons/vfs-libarchive { };
  
-+  visualization-goom = callPackage ../applications/video/kodi/addons/visualization-goom { };
++  visualization-fishbmc = callPackage ../applications/video/kodi/addons/visualization-fishbmc { };
 +
-   visualization-matrix = callPackage ../applications/video/kodi/addons/visualization-matrix { };
+   visualization-goom = callPackage ../applications/video/kodi/addons/visualization-goom { };
  
-   visualization-pictureit = callPackage ../applications/video/kodi/addons/visualization-pictureit { };
+   visualization-matrix = callPackage ../applications/video/kodi/addons/visualization-matrix { };
