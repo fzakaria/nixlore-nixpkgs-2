@@ -1,37 +1,39 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.CoLoR:_1.8.2_=E2=86=92_1.8.3?=
-Date: Tue, 16 May 2023 11:11:53 +0000
-Message-ID: <232214.patch.2060195c2d7d@nixpkgs.nixlore.dev>
-In-Reply-To: <232214@nixpkgs.nixlore.dev>
-References: <232214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hdf5: 1.14.0 -> 1.14.1-2
+Date: Tue, 16 May 2023 11:16:55 +0000
+Message-ID: <232215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232214/commits/2060195c2d7d8c66680b53916778ea4dd8cb6df8
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232215
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/CoLoR/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
+Changelog: https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.14/hdf5-1.14.1/src/hdf5-1.14.1-2-RELEASE.txt
 
-diff --git a/pkgs/development/coq-modules/CoLoR/default.nix b/pkgs/development/coq-modules/CoLoR/default.nix
-index a926f6d8092d..a47927459e03 100644
---- a/pkgs/development/coq-modules/CoLoR/default.nix
-+++ b/pkgs/development/coq-modules/CoLoR/default.nix
-@@ -5,12 +5,14 @@ mkCoqDerivation {
-   owner = "fblanqui";
-   inherit version;
-   defaultVersion = with lib.versions; lib.switch coq.version [
-+    {case = range "8.14" "8.17"; out = "1.8.3"; }
-     {case = range "8.12" "8.16"; out = "1.8.2"; }
-     {case = range "8.10" "8.11"; out = "1.7.0"; }
-     {case = range "8.8"  "8.9";  out = "1.6.0"; }
-     {case = range "8.6"  "8.7";  out = "1.4.0"; }
-   ] null;
- 
-+  release."1.8.3".sha256 = "sha256-mMUzIorkQ6WWQBJLk1ioUNwAdDdGHJyhenIvkAjALVU=";
-   release."1.8.2".sha256 = "sha256:1gvx5cxm582793vxzrvsmhxif7px18h9xsb2jljy2gkphdmsnpqj";
-   release."1.8.1".sha256 = "0knhca9fffmyldn4q16h9265i7ih0h4jhcarq4rkn0wnn7x8w8yw";
-   release."1.7.0".rev    = "08b5481ed6ea1a5d2c4c068b62156f5be6d82b40";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232215
+base-commit: 2eb6d36aae42be3c3890fa1d1b295e75f8db64aa
