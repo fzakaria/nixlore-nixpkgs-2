@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 6.4-rc1 -> 6.4-rc2
-Date: Tue, 16 May 2023 16:05:20 +0000
-Message-ID: <232021.c1549959565@nixpkgs.nixlore.dev>
-In-Reply-To: <232021@nixpkgs.nixlore.dev>
-References: <232021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] backgroundremover: init at 0.2.1
+Date: Tue, 16 May 2023 17:01:02 +0000
+Message-ID: <231950.rc1195456156@nixpkgs.nixlore.dev>
+In-Reply-To: <231950.patch.54421b01ce69@nixpkgs.nixlore.dev>
+References: <231950@nixpkgs.nixlore.dev> <231950.patch.54421b01ce69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232021#issuecomment-1549959565
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231950#discussion_r1195456156
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/backgroundremover/default.nix b/pkgs/development/python-modules/backgroundremover/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    waitress
+> +  ];
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "BackgroundRemover is a command line tool to remove background from image and video, made by nadermx to power https://BackgroundRemoverAI.com";
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-232021-to-release-22.11 origin/release-22.11
-cd .worktree/backport-232021-to-release-22.11
-git checkout -b backport-232021-to-release-22.11
-ancref=$(git merge-base bc053c32fcee4aeda68b9168085b79fc57c126e3 7a6fb1e2e259a7dc8b7279f665b913b20c2197a7)
-git cherry-pick -x $ancref..7a6fb1e2e259a7dc8b7279f665b913b20c2197a7
-```
+Is this just a command line tool, or is it also usable as a library?  If the former, it should use `buildPythonApplication`, be exposed from all-packages.nix, and live in a different directory.  If the latter, it should be exposed at the top level with `toPythonApplication`.  Here's the [relevant part of the manual](https://nixos.org/manual/nixpkgs/stable/#building-packages-and-applications). :)
