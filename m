@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheldonneuberger-sc" <sheldonneuberger-sc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyvmomi: 8.0.0.1.2 -> 8.0.1.0
-Date: Tue, 16 May 2023 04:23:14 +0000
-Message-ID: <232150.patch.0953199148e0@nixpkgs.nixlore.dev>
-In-Reply-To: <232150@nixpkgs.nixlore.dev>
-References: <232150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscodeEnv: add parens to fix optionals invocation in vscodeEnv.nix
+Date: Tue, 16 May 2023 04:33:50 +0000
+Message-ID: <232151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232150/commits/0953199148e0fc92a4401c348f680c78d6afcb69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232151
+X-GitHub-Login: sheldonneuberger-sc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvmomi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Somehow operator precedence changed and lib.optionals is receiving the pathExists function as its first argument, unless we add these parens.
 
-diff --git a/pkgs/development/python-modules/pyvmomi/default.nix b/pkgs/development/python-modules/pyvmomi/default.nix
-index a2ce4e068688..0eede926edc9 100644
---- a/pkgs/development/python-modules/pyvmomi/default.nix
-+++ b/pkgs/development/python-modules/pyvmomi/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyvmomi";
--  version = "8.0.0.1.2";
-+  version = "8.0.1.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "vmware";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-t54FUgEXEUpb3SqayY7gCmj1egavIaoXMfuShDL9dBo=";
-+    hash = "sha256-JVs7+GTILBeuKjGadhQWF5peHPPdaAPE1sJKyP9hdlk=";
-   };
- 
-   propagatedBuildInputs = [
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232151
+base-commit: 19dba7e42b367d61e8ed8a49afeeaa5ab87f97e0
