@@ -1,96 +1,76 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python310Packages.clip-anytorch: init at 2.5.2
-Date: Tue, 16 May 2023 13:50:29 +0000
-Message-ID: <232238.patch.1b28a9b9b886@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python310Packages.resize-right: init at 0.0.2
+Date: Tue, 16 May 2023 13:50:30 +0000
+Message-ID: <232238.patch.2901b67d764e@nixpkgs.nixlore.dev>
 In-Reply-To: <232238@nixpkgs.nixlore.dev>
 References: <232238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232238/commits/1b28a9b9b886f008cae25783bf5fb6f005e6d99c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232238/commits/2901b67d764eb4e874e5274493289cd4d4d4d3a3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/clip-anytorch/default.nix  | 57 +++++++++++++++++++
+ .../python-modules/resize-right/default.nix   | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/clip-anytorch/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/resize-right/default.nix
 
-diff --git a/pkgs/development/python-modules/clip-anytorch/default.nix b/pkgs/development/python-modules/clip-anytorch/default.nix
+diff --git a/pkgs/development/python-modules/resize-right/default.nix b/pkgs/development/python-modules/resize-right/default.nix
 new file mode 100644
-index 000000000000..b689d5708d5f
+index 000000000000..6a0b9b5cd773
 --- /dev/null
-+++ b/pkgs/development/python-modules/clip-anytorch/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/resize-right/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, fetchPypi
 +
 +# dependencies
-+, ftfy
-+, regex
-+, tqdm
++, numpy
 +, torch
-+, torchvision
-+
-+# tests
-+, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "clip-anytorch";
-+  version = "2.5.2";
-+  format = "setuptools";
++  pname = "resize-right";
++  version = "0.0.2";
 +
-+  src = fetchFromGitHub {
-+    owner = "rom1504";
-+    repo = "CLIP";
-+    rev = version;
-+    hash = "sha256-EqVkpMQHawoCFHNupf49NrvLdGCq35wnYBpdP81Ztd4=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-fcNbcs5AErd/fMkEmDUWN5OrmKWKuIk2EPsRn+Wa9SA=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    ftfy
-+    regex
-+    tqdm
++    numpy
 +    torch
-+    torchvision
 +  ];
 +
 +  pythonImportsCheck = [
-+    "clip"
++    "resize_right"
 +  ];
 +
-+  # all tests require network access
++  # no tests
 +  doCheck = false;
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+  '';
-+
 +  meta = with lib; {
-+    description = "Contrastive Language-Image Pretraining";
-+    homepage = "https://github.com/rom1504/CLIP";
++    description = "The correct way to resize images or tensors. For Numpy or Pytorch (differentiable";
++    homepage = "https://github.com/assafshocher/ResizeRight";
 +    license = licenses.mit;
 +    maintainers = teams.tts.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fc37a0252fb2..315383a90ed8 100644
+index 315383a90ed8..abd2c52e5ed3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1843,6 +1843,8 @@ self: super: with self; {
+@@ -10463,6 +10463,8 @@ self: super: with self; {
  
-   clip = callPackage ../development/python-modules/clip { };
+   resampy = callPackage ../development/python-modules/resampy { };
  
-+  clip-anytorch = callPackage ../development/python-modules/clip-anytorch { };
++  resize-right = callPackage ../development/python-modules/resize-right { };
 +
-   cock = callPackage ../development/python-modules/cock { };
+   resolvelib = callPackage ../development/python-modules/resolvelib { };
  
-   click = callPackage ../development/python-modules/click { };
+   responses = callPackage ../development/python-modules/responses { };
