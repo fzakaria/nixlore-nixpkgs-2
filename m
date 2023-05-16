@@ -1,106 +1,108 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python310Packages.torchsde: init at 0.2.4
-Date: Tue, 16 May 2023 13:50:33 +0000
-Message-ID: <232238.patch.cb493f5d1284@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python310Packages.k-diffusion: ini at 0.0.14
+Date: Tue, 16 May 2023 13:50:34 +0000
+Message-ID: <232238.patch.abc7af781e36@nixpkgs.nixlore.dev>
 In-Reply-To: <232238@nixpkgs.nixlore.dev>
 References: <232238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232238/commits/cb493f5d128407f6d3d655e532ffdcc21e3c52c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232238/commits/abc7af781e36a8c0532c1d4e25087b2b4a8bea69
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/torchsde/default.nix       | 67 +++++++++++++++++++
+ .../python-modules/k-diffusion/default.nix    | 69 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/torchsde/default.nix
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/k-diffusion/default.nix
 
-diff --git a/pkgs/development/python-modules/torchsde/default.nix b/pkgs/development/python-modules/torchsde/default.nix
+diff --git a/pkgs/development/python-modules/k-diffusion/default.nix b/pkgs/development/python-modules/k-diffusion/default.nix
 new file mode 100644
-index 000000000000..30e5a1235ddd
+index 000000000000..0d1410a5ced0
 --- /dev/null
-+++ b/pkgs/development/python-modules/torchsde/default.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/development/python-modules/k-diffusion/default.nix
+@@ -0,0 +1,69 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +
-+# build-system
-+, setuptools
-+
 +# dependencies
-+, boltons
-+, numpy
++, accelerate
++, clean-fid
++, clip-anytorch
++, einops
++, jsonmerge
++, kornia
++, pillow
++, resize-right
++, scikit-image
 +, scipy
 +, torch
-+, trampoline
++, torchdiffeq
++, torchsde
++, torchvision
++, tqdm
++, wandb
 +
-+# tests
-+, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "torchsde";
-+  version = "0.2.4";
-+  format = "pyproject";
++  pname = "k-diffusion";
++  version = "0.0.14";
++  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "google-research";
-+    repo = "torchsde";
++    owner = "crowsonkb";
++    repo = "k-diffusion";
 +    rev = "v${version}";
-+    hash = "sha256-qQ7oswm0qTdq1xpQElt5cd3K0zskH+H/lgyEnxbCqsI=";
++    hash = "sha256-KKVgk+1hidDBVaRnXjoqwuSRydI10OPHK3YModAizZU=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "numpy==1.19.*" "numpy" \
-+      --replace "scipy==1.5.*" "scipy"
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
 +  propagatedBuildInputs = [
-+    boltons
-+    numpy
++   accelerate
++    clean-fid
++    clip-anytorch
++    einops
++    jsonmerge
++    kornia
++    pillow
++    resize-right
++    scikit-image
 +    scipy
 +    torch
-+    trampoline
++    torchdiffeq
++    torchsde
++    torchvision
++    tqdm
++    wandb
 +  ];
 +
-+  pythonImportsCheck = [ "torchsde" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  pythonImportsCheck = [
++    "k_diffusion"
 +  ];
 +
-+  disabledTests = [
-+    # RuntimeError: a view of a leaf Variable that requires grad is being used in an in-place operation.
-+    "test_adjoint"
-+  ];
++  # no tests
++  doCheck = false;
 +
 +  meta = with lib; {
-+    changelog = "https://github.com/google-research/torchsde/releases/tag/v${version}";
-+    description = "Differentiable SDE solvers with GPU support and efficient sensitivity analysis";
-+    homepage = "https://github.com/google-research/torchsde";
-+    license = licenses.asl20;
++    description = "Karras et al. (2022) diffusion models for PyTorch";
++    homepage = "https://github.com/crowsonkb/k-diffusion";
++    license = licenses.mit;
 +    maintainers = teams.tts.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 739a70269840..ec38b8a1d62b 100644
+index ec38b8a1d62b..e4de921690df 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12161,6 +12161,8 @@ self: super: with self; {
+@@ -5324,6 +5324,8 @@ self: super: with self; {
  
-   torchlibrosa = callPackage ../development/python-modules/torchlibrosa { };
+   jxmlease = callPackage ../development/python-modules/jxmlease { };
  
-+  torchsde = callPackage ../development/python-modules/torchsde { };
++  k-diffusion = callPackage ../development/python-modules/k-diffusion { };
 +
-   torchvision = callPackage ../development/python-modules/torchvision { };
- 
-   torchvision-bin = callPackage ../development/python-modules/torchvision/bin.nix { };
+   k5test = callPackage ../development/python-modules/k5test {
+     inherit (pkgs) krb5 findutils;
+   };
