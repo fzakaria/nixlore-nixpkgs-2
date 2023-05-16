@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.wandb: 0.15.0 -> 0.15.2
-Date: Mon, 15 May 2023 23:24:08 +0000
-Message-ID: <230619.merged.1684193048@nixpkgs.nixlore.dev>
-In-Reply-To: <230619@nixpkgs.nixlore.dev>
-References: <230619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsce: 2.15.0 -> 2.19.0
+Date: Tue, 16 May 2023 05:34:06 +0000
+Message-ID: <230630.c1549016600@nixpkgs.nixlore.dev>
+In-Reply-To: <230630@nixpkgs.nixlore.dev>
+References: <230630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230619
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230630#issuecomment-1549016600
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 165a64b617150c76a52d3513acf1ddb75bc0e6f7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2221
