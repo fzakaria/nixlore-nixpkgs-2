@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyunifiprotect: 4.8.3 -> 4.9.0
-Date: Tue, 16 May 2023 06:31:16 +0000
-Message-ID: <232110.merged.1684218676@nixpkgs.nixlore.dev>
-In-Reply-To: <232110@nixpkgs.nixlore.dev>
-References: <232110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfwbar: init at 1.0_beta11
+Date: Tue, 16 May 2023 06:40:57 +0000
+Message-ID: <232069.r1427828623@nixpkgs.nixlore.dev>
+In-Reply-To: <232069@nixpkgs.nixlore.dev>
+References: <232069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232110
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232069#pullrequestreview-1427828623
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9318364586592bb95c8b1091427a501348960971.
+Approved.
+
+Lgtm. Thanks for your contribution!
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
