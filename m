@@ -1,15 +1,15 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.iproute 1.7.12 fails to pass the tests
-Date: Tue, 16 May 2023 09:02:32 +0000
-Message-ID: <231216.c1549276834@nixpkgs.nixlore.dev>
-In-Reply-To: <231216@nixpkgs.nixlore.dev>
-References: <231216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.croniter: 1.3.8 -> 1.3.14
+Date: Tue, 16 May 2023 11:14:50 +0000
+Message-ID: <231297.merged.1684235690@nixpkgs.nixlore.dev>
+In-Reply-To: <231297@nixpkgs.nixlore.dev>
+References: <231297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231216#issuecomment-1549276834
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231297
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-discussed in https://discourse.haskell.org/t/facing-mmap-4096-bytes-at-nil-cannot-allocate-memory-youre-not-alone/6259/11
+Merged into master as 454745b3028f1036eb2186843101096f14073605.
