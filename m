@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmysqlconnectorcpp: 8.0.32 -> 8.0.33
-Date: Tue, 16 May 2023 08:16:46 +0000
-Message-ID: <231242.merged.1684225006@nixpkgs.nixlore.dev>
-In-Reply-To: <231242@nixpkgs.nixlore.dev>
-References: <231242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.croniter: 1.3.8 -> 1.3.14
+Date: Tue, 16 May 2023 08:18:26 +0000
+Message-ID: <231297.c1549212474@nixpkgs.nixlore.dev>
+In-Reply-To: <231297@nixpkgs.nixlore.dev>
+References: <231297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231297#issuecomment-1549212474
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8f6370f7daf435d51d137dcbd80c7ebad1f21f2.
+@ofborg build privacyidea
