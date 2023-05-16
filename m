@@ -1,40 +1,88 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ftxui: 3.0.0 -> 4.1.0
-Date: Tue, 16 May 2023 19:31:07 +0000
-Message-ID: <232288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ftxui: 3.0.0 -> 4.1.0
+Date: Tue, 16 May 2023 19:31:08 +0000
+Message-ID: <232288.patch.40bb45b83f32@nixpkgs.nixlore.dev>
+In-Reply-To: <232288@nixpkgs.nixlore.dev>
+References: <232288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232288/commits/40bb45b83f32232c0a4977855c061d10dc02f3e6
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update of ftxui to version already released back in February.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also, run unit tests.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232288
-base-commit: d541ef50fd924940cb635f311624d8ff9f86bed1
+ pkgs/development/libraries/ftxui/default.nix | 28 +++++++++-----------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/ftxui/default.nix b/pkgs/development/libraries/ftxui/default.nix
+index 68679d262bed..f3be2b9c272e 100644
+--- a/pkgs/development/libraries/ftxui/default.nix
++++ b/pkgs/development/libraries/ftxui/default.nix
+@@ -1,44 +1,42 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , doxygen
++, gbenchmark
+ , graphviz
++, gtest
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ftxui";
+-  version = "3.0.0";
++  version = "4.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ArthurSonzogni";
+     repo = "ftxui";
+     rev = "v${version}";
+-    sha256 = "sha256-2pCk4drYIprUKcjnrlX6WzPted7MUAp973EmAQX3RIE=";
++    sha256 = "sha256-6uPlJXuWcTUnpk+xe6EWDYvDLsfy7hGkEMO/2j3Dz0o=";
+   };
+ 
+-  patches = [
+-    # Can be removed once https://github.com/ArthurSonzogni/FTXUI/pull/403 hits a stable release
+-    (fetchpatch {
+-      name = "fix-postevent-segfault.patch";
+-      url = "https://github.com/ArthurSonzogni/FTXUI/commit/f9256fa132e9d3c50ef1e1eafe2774160b38e063.patch";
+-      sha256 = "sha256-0040/gJcCXzL92FQLhZ2dNMJhNqXXD+UHFv4Koc07K0=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     doxygen
+     graphviz
+   ];
+ 
++  nativeCheckInputs = [
++    gbenchmark
++    gtest
++  ];
++
+   cmakeFlags = [
+     "-DFTXUI_BUILD_EXAMPLES=OFF"
++    "-DFTXUI_BUILD_DOCS=ON"
++    "-DFTXUI_BUILD_TESTS=ON"
+   ];
+ 
+-  # gtest and gbenchmark don't seem to generate any binaries
+-  doCheck = false;
++  doCheck = true;
+ 
+   meta = with lib; {
+     homepage = "https://github.com/ArthurSonzogni/FTXUI";
+@@ -46,6 +44,6 @@ stdenv.mkDerivation rec {
+     description = "Functional Terminal User Interface library for C++";
+     license = licenses.mit;
+     maintainers = [ maintainers.ivar ];
+-    platforms = platforms.unix;
++    platforms = platforms.all;
+   };
+ }
