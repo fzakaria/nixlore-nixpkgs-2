@@ -1,76 +1,82 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python310Packages.resize-right: init at 0.0.2
-Date: Tue, 16 May 2023 13:50:30 +0000
-Message-ID: <232238.patch.2901b67d764e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python310Packages.torchdiffeq: init at 0.2.3
+Date: Tue, 16 May 2023 13:50:31 +0000
+Message-ID: <232238.patch.3ba5ff8416d8@nixpkgs.nixlore.dev>
 In-Reply-To: <232238@nixpkgs.nixlore.dev>
 References: <232238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232238/commits/2901b67d764eb4e874e5274493289cd4d4d4d3a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232238/commits/3ba5ff8416d85fb934b12fd8bac3668866ea6613
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/resize-right/default.nix   | 37 +++++++++++++++++++
+ .../python-modules/torchdiffeq/default.nix    | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/resize-right/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/torchdiffeq/default.nix
 
-diff --git a/pkgs/development/python-modules/resize-right/default.nix b/pkgs/development/python-modules/resize-right/default.nix
+diff --git a/pkgs/development/python-modules/torchdiffeq/default.nix b/pkgs/development/python-modules/torchdiffeq/default.nix
 new file mode 100644
-index 000000000000..6a0b9b5cd773
+index 000000000000..8195d750c6f7
 --- /dev/null
-+++ b/pkgs/development/python-modules/resize-right/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/torchdiffeq/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +
 +# dependencies
-+, numpy
 +, torch
++, scipy
++
++# tests
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "resize-right";
-+  version = "0.0.2";
++  pname = "torchdiffeq";
++  version = "0.2.3";
++  format = "setuptools";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-fcNbcs5AErd/fMkEmDUWN5OrmKWKuIk2EPsRn+Wa9SA=";
++    hash = "sha256-/nX0NLkJCsDCdwLgK+0hRysPhwNb5lgfUe3F1AE+oxo=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    numpy
 +    torch
++    scipy
 +  ];
 +
-+  pythonImportsCheck = [
-+    "resize_right"
-+  ];
++  pythonImportsCheck = [ "torchdiffeq" ];
 +
-+  # no tests
++  # no tests in sdist, no tags on git
 +  doCheck = false;
 +
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
 +  meta = with lib; {
-+    description = "The correct way to resize images or tensors. For Numpy or Pytorch (differentiable";
-+    homepage = "https://github.com/assafshocher/ResizeRight";
++    description = "Differentiable ODE solvers with full GPU support and O(1)-memory backpropagation";
++    homepage = "https://github.com/rtqichen/torchdiffeq";
 +    license = licenses.mit;
 +    maintainers = teams.tts.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 315383a90ed8..abd2c52e5ed3 100644
+index abd2c52e5ed3..253818700cac 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10463,6 +10463,8 @@ self: super: with self; {
+@@ -12149,6 +12149,8 @@ self: super: with self; {
  
-   resampy = callPackage ../development/python-modules/resampy { };
+   torchaudio-bin = callPackage ../development/python-modules/torchaudio/bin.nix { };
  
-+  resize-right = callPackage ../development/python-modules/resize-right { };
++  torchdiffeq = callPackage ../development/python-modules/torchdiffeq { };
 +
-   resolvelib = callPackage ../development/python-modules/resolvelib { };
+   torchgpipe = callPackage ../development/python-modules/torchgpipe { };
  
-   responses = callPackage ../development/python-modules/responses { };
+   torchmetrics = callPackage ../development/python-modules/torchmetrics { };
