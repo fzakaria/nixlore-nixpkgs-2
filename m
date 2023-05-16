@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] faust: replace qt4 with qt5
-Date: Tue, 16 May 2023 19:05:13 +0000
-Message-ID: <215561.rc1195583543@nixpkgs.nixlore.dev>
-In-Reply-To: <215561.patch.d2897cfde88f@nixpkgs.nixlore.dev>
-References: <215561@nixpkgs.nixlore.dev> <215561.patch.d2897cfde88f@nixpkgs.nixlore.dev>
+Date: Tue, 16 May 2023 19:06:07 +0000
+Message-ID: <215561.rc1195584462@nixpkgs.nixlore.dev>
+In-Reply-To: <215561.patch.d58c684ecfcf@nixpkgs.nixlore.dev>
+References: <215561@nixpkgs.nixlore.dev> <215561.patch.d58c684ecfcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215561#discussion_r1195583543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215561#discussion_r1195584462
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -37862,18 +37862,16 @@ with pkgs;
+> diff --git a/pkgs/applications/audio/faust/faust2jaqt.nix b/pkgs/applications/audio/faust/faust2jaqt.nix
+> @@ -17,10 +19,35 @@ faust.wrapWithBuildEnv {
 > [...]
-> -  faust2lv2 = callPackage ../applications/audio/faust/faust2lv2.nix { };
-> +  faust2lv2 = libsForQt5.callPackage ../applications/audio/faust/faust2lv2.nix { };
+>      alsa-lib
+>      which
+>    ];
 >  
->    faustlive = callPackage ../applications/audio/faust/faustlive.nix { };
->  
->    faustPhysicalModeling = callPackage ../applications/audio/faustPhysicalModeling  { };
->  
-> -  faustStk = callPackage ../applications/audio/faustStk  { };
+> +  dontWrapQtApps = true;
+> +
+> +  # Wrap the binary coming out of the the compilation script, so it knows QT_PLUGIN_PATH
+> +  wrapBinary = writeText "wrapBinary" ''
 
-This is missing an entry in aliases.nix
+```suggestion
+  wrapBinary = ''
+```
