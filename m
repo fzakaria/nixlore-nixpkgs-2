@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.lazy_import: fix test, update license & description
-Date: Tue, 16 May 2023 11:48:08 +0000
-Message-ID: <232201.c1549511280@nixpkgs.nixlore.dev>
-In-Reply-To: <232201@nixpkgs.nixlore.dev>
-References: <232201@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python39Packages.geoip2
+Date: Tue, 16 May 2023 11:49:38 +0000
+Message-ID: <232181.c1549513205@nixpkgs.nixlore.dev>
+In-Reply-To: <232181@nixpkgs.nixlore.dev>
+References: <232181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232201#issuecomment-1549511280
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232181#issuecomment-1549513205
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232201` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Can't reproduce, what version of nixpkgs are you using?
 
-  4 packages built:
-
-- python310Packages.lazy_import
-- python310Packages.lazy_import.dist
-- python311Packages.lazy_import
-- python311Packages.lazy_import.dist
+Edit: can reproduce on master, 3.9 is EOL so I am not going to change anything about this unless it is a dependency of another program and then it is the task of the maintainer of the program to fix this.
