@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lisp-modules.facts: use backup url
-Date: Tue, 16 May 2023 15:35:18 +0000
-Message-ID: <232203.merged.1684251318@nixpkgs.nixlore.dev>
-In-Reply-To: <232203@nixpkgs.nixlore.dev>
-References: <232203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] MATE updates 2023-05-16
+Date: Tue, 16 May 2023 15:41:57 +0000
+Message-ID: <232163.r1428889104@nixpkgs.nixlore.dev>
+In-Reply-To: <232163@nixpkgs.nixlore.dev>
+References: <232163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232203
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232163#pullrequestreview-1428889104
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e09eeac446f7a7d38a9df503cb3bedfee4ef7d2.
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
