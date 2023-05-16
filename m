@@ -1,89 +1,96 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python310Packages.clean-fid: init at 0.1.35
-Date: Tue, 16 May 2023 13:50:28 +0000
-Message-ID: <232238.patch.a1a072ee66f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python310Packages.clip-anytorch: init at 2.5.2
+Date: Tue, 16 May 2023 13:50:29 +0000
+Message-ID: <232238.patch.1b28a9b9b886@nixpkgs.nixlore.dev>
 In-Reply-To: <232238@nixpkgs.nixlore.dev>
 References: <232238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232238/commits/a1a072ee66f82eba4949688d5afd41b9c64f4ba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232238/commits/1b28a9b9b886f008cae25783bf5fb6f005e6d99c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/clean-fid/default.nix      | 50 +++++++++++++++++++
+ .../python-modules/clip-anytorch/default.nix  | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/clean-fid/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clip-anytorch/default.nix
 
-diff --git a/pkgs/development/python-modules/clean-fid/default.nix b/pkgs/development/python-modules/clean-fid/default.nix
+diff --git a/pkgs/development/python-modules/clip-anytorch/default.nix b/pkgs/development/python-modules/clip-anytorch/default.nix
 new file mode 100644
-index 000000000000..7a2f328185e4
+index 000000000000..b689d5708d5f
 --- /dev/null
-+++ b/pkgs/development/python-modules/clean-fid/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/clip-anytorch/default.nix
+@@ -0,0 +1,57 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +
 +# dependencies
-+, numpy
-+, pillow
-+, requests
-+, scipy
++, ftfy
++, regex
++, tqdm
 +, torch
 +, torchvision
-+, tqdm
++
++# tests
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "clean-fid";
-+  version = "0.1.35";
++  pname = "clip-anytorch";
++  version = "2.5.2";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "GaParmar";
-+    repo = "clean-fid";
-+    rev = "c8ffa420a3923e8fd87c1e75170de2cf59d2644b";
-+    hash = "sha256-fqBU/TmCXDTPU3KTP0+VYQoP+HsT2UMcZeLzQHKD9hw=";
++    owner = "rom1504";
++    repo = "CLIP";
++    rev = version;
++    hash = "sha256-EqVkpMQHawoCFHNupf49NrvLdGCq35wnYBpdP81Ztd4=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    numpy
-+    pillow
-+    requests
-+    scipy
++    ftfy
++    regex
++    tqdm
 +    torch
 +    torchvision
-+    tqdm
 +  ];
 +
 +  pythonImportsCheck = [
-+    "cleanfid"
++    "clip"
 +  ];
 +
-+  # no tests1
++  # all tests require network access
 +  doCheck = false;
 +
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    export HOME=$TMPDIR
++  '';
++
 +  meta = with lib; {
-+    description = "PyTorch - FID calculation with proper image resizing and quantization steps [CVPR 2022]";
-+    homepage = "https://github.com/GaParmar/clean-fid";
++    description = "Contrastive Language-Image Pretraining";
++    homepage = "https://github.com/rom1504/CLIP";
 +    license = licenses.mit;
 +    maintainers = teams.tts.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 06f8e307c77e..fc37a0252fb2 100644
+index fc37a0252fb2..315383a90ed8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1833,6 +1833,8 @@ self: super: with self; {
+@@ -1843,6 +1843,8 @@ self: super: with self; {
  
-   cle = callPackage ../development/python-modules/cle { };
+   clip = callPackage ../development/python-modules/clip { };
  
-+  clean-fid = callPackage ../development/python-modules/clean-fid { };
++  clip-anytorch = callPackage ../development/python-modules/clip-anytorch { };
 +
-   cleo = callPackage ../development/python-modules/cleo { };
+   cock = callPackage ../development/python-modules/cock { };
  
-   clevercsv = callPackage ../development/python-modules/clevercsv { };
+   click = callPackage ../development/python-modules/click { };
