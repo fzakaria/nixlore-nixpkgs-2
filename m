@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
-Date: Tue, 16 May 2023 15:04:00 +0000
-Message-ID: <227914.c1549853581@nixpkgs.nixlore.dev>
-In-Reply-To: <227914@nixpkgs.nixlore.dev>
-References: <227914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iodine: unstable-2019-09-27 -> 0.8.0
+Date: Tue, 16 May 2023 19:03:21 +0000
+Message-ID: <227781.c1550205946@nixpkgs.nixlore.dev>
+In-Reply-To: <227781@nixpkgs.nixlore.dev>
+References: <227781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#issuecomment-1549853581
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227781#issuecomment-1550205946
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Pretty sure `patchPhase` should be updated as well. Newer versions of iodine seem to use `ROUTEPATH` definition. https://github.com/yarrick/iodine/blob/607b9d3be12341d4b0a8e25990e2b4a6240346ae/src/tun.c#L43
 
-https://discourse.nixos.org/t/2023-05-16-nixpkgs-architecture-team-meeting-38/28223/1
+Thanks, good point, I have it included now.
