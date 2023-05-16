@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] faust: replace qt4 with qt5
-Date: Tue, 16 May 2023 19:08:18 +0000
-Message-ID: <215561.rc1195586384@nixpkgs.nixlore.dev>
+Date: Tue, 16 May 2023 19:08:37 +0000
+Message-ID: <215561.rc1195586652@nixpkgs.nixlore.dev>
 In-Reply-To: <215561.patch.d58c684ecfcf@nixpkgs.nixlore.dev>
 References: <215561@nixpkgs.nixlore.dev> <215561.patch.d58c684ecfcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215561#discussion_r1195586384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215561#discussion_r1195586652
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/faust/faust2alqt.nix b/pkgs/applications/audio/faust/faust2alqt.nix
 > @@ -1,15 +1,43 @@
 > [...]
-> +  # append the wrapping code to the compilation script (cat line)
-> +  # prevent the qmake error when running the script (sed line)
-> +  preFixup = ''
-> +    for script in "$out"/bin/*; do
-> +      echo $script
-> +      cat ${wrapBinary} >> $script
-> +      sed -i "/QMAKE=/c\ QMAKE="${qtbase.dev}/bin/qmake"" $script
-> +    done
+> -    qt4
+> +    qtbase
+>    ];
+>  
+> +  dontWrapQtApps = true;
+> +
+> +  # Wrap the binary coming out of the the compilation script, so it knows QT_PLUGIN_PATH
+> +  wrapBinary = writeText "wrapBinary" ''
 
 ```suggestion
-  preFixup = ''
-    for script in "$out"/bin/*; do
-      # append the wrapping code to the compilation script
-      echo "${wrapBinary}" >> $script
-      # prevent the qmake error when running the script
-      sed -i "/QMAKE=/c\ QMAKE="${qtbase.dev}/bin/qmake"" $script
-    done
+  wrapBinary = ''
 ```
