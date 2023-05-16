@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goawk: 1.22.0 -> 1.23.0
-Date: Tue, 16 May 2023 11:46:48 +0000
-Message-ID: <232221.patch.854a19c596bc@nixpkgs.nixlore.dev>
-In-Reply-To: <232221@nixpkgs.nixlore.dev>
-References: <232221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gdal: 3.6.4 -> 3.7.0
+Date: Tue, 16 May 2023 11:46:53 +0000
+Message-ID: <232222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232221/commits/854a19c596bccb363025d48c184ab99e2539128e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232222
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/goawk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+Diff: https://github.com/OSGeo/gdal/compare/v3.6.4...v3.7.0
 
-diff --git a/pkgs/tools/text/goawk/default.nix b/pkgs/tools/text/goawk/default.nix
-index a3ecc22b28d5..ced921fb2028 100644
---- a/pkgs/tools/text/goawk/default.nix
-+++ b/pkgs/tools/text/goawk/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "goawk";
--  version = "1.22.0";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "benhoyt";
-     repo = "goawk";
-     rev = "v${version}";
--    sha256 = "sha256-8UoYGAmYmC0hcxLfkNac3flKyPBT/xsykuy+TvVosBI=";
-+    sha256 = "sha256-uqr4edYPe29YbUm52werxPa/eo1HkR2K34FI43itzVY=";
-   };
- 
--  vendorSha256 = null;
-+  vendorHash = null;
- 
-   nativeCheckInputs = [ gawk ];
- 
+Changelog: https://github.com/OSGeo/gdal/blob/v3.7.0/NEWS.md
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+closes https://github.com/NixOS/nixpkgs/issues/231955
+cc @l0b0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232222
+base-commit: 7479ef20c0661431a51f74b215840ca4eaadabfa
