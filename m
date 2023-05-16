@@ -1,39 +1,42 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpustat: 0.02.17 -> 0.02.19
-Date: Tue, 16 May 2023 15:49:11 +0000
-Message-ID: <232257.patch.42fca750d46c@nixpkgs.nixlore.dev>
-In-Reply-To: <232257@nixpkgs.nixlore.dev>
-References: <232257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pufferpanel: fix build on i686-linux
+Date: Tue, 16 May 2023 15:49:46 +0000
+Message-ID: <232258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232257/commits/42fca750d46c36044a3eb5c04405d97132412cb4
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232258
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ColinIanKing/cpustat/compare/V0.02.17...V0.02.19
----
- pkgs/os-specific/linux/cpustat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/cpustat/default.nix b/pkgs/os-specific/linux/cpustat/default.nix
-index c37c191d8c5f..e5bbd388081e 100644
---- a/pkgs/os-specific/linux/cpustat/default.nix
-+++ b/pkgs/os-specific/linux/cpustat/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cpustat";
--  version = "0.02.17";
-+  version = "0.02.19";
- 
-   src = fetchFromGitHub {
-     owner = "ColinIanKing";
-     repo = pname;
-     rev = "V${version}";
--    hash = "sha256-4HDXRtklzQSsywCGCTKdz6AtZta9R1mx7qkT7skX6Kc=";
-+    hash = "sha256-MujdgA+rFLrRc/N9yN7udnarA1TCzX//95hoXTUHG8Q=";
-   };
- 
-   buildInputs = [ ncurses ];
+This change adds a patch to bump `github.com/pjbgf/sha1cd` Go module dependency of the `pufferpanel` package to the version that builds for `i686-linux` system.
+
+ZHF: #230712
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232258
+base-commit: 8507010b7383190b1aed253d681f0c95c4b0e8c6
