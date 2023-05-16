@@ -1,46 +1,60 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "Moritz 'e1mo' Fromm" <git@e1mo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bird-lg: 1.2.0 -> 1.3.0
-Date: Tue, 16 May 2023 06:22:03 +0000
-Message-ID: <232158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bird-lg: 1.2.0 -> 1.3.0
+Date: Tue, 16 May 2023 06:22:04 +0000
+Message-ID: <232158.patch.f27732cb2960@nixpkgs.nixlore.dev>
+In-Reply-To: <232158@nixpkgs.nixlore.dev>
+References: <232158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232158/commits/f27732cb2960a31b693cb5e56ffb1c022d4874b6
 X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-> - Fix BGPMAP showing wrong preferred protocol name (https://github.com/xddxdd/bird-lg-go/issues/75)
-> - Treat empty environment variables as valid settings (https://github.com/xddxdd/bird-lg-go/pull/77)
+> - Fix BGPMAP showing wrong preferred protocol name (#75)
+> - Treat empty environment variables as valid settings (#77)
 > - Support setting port for WHOIS server on frontend
 > - Fix lgproxy handling of very long lines from BIRD daemon
 > - Make lgproxy parse allow IP list at startup
 
 https://github.com/xddxdd/bird-lg-go/releases/tag/v1.3.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232158
-base-commit: 843476093e91a7da4e1b29e951e2aa6492494212
+ pkgs/servers/bird-lg/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/bird-lg/default.nix b/pkgs/servers/bird-lg/default.nix
+index 3bd0df7072b3..a7df747f6f66 100644
+--- a/pkgs/servers/bird-lg/default.nix
++++ b/pkgs/servers/bird-lg/default.nix
+@@ -3,13 +3,13 @@ let
+   generic = { modRoot, vendorSha256 }:
+     buildGoModule rec {
+       pname = "bird-lg-${modRoot}";
+-      version = "1.2.0";
++      version = "1.3.0";
+ 
+       src = fetchFromGitHub {
+         owner = "xddxdd";
+         repo = "bird-lg-go";
+         rev = "v${version}";
+-        sha256 = "sha256-Ldp/c1UU5EFnKjlUqQ+Hh6rVEOYEX7kaDL36edr9pNA=";
++        hash = "sha256-VQJHrC9ag697QfCEre1KvwbotfMm8f1otJ6SPg5zRYM=";
+       };
+ 
+       doDist = false;
+@@ -32,12 +32,12 @@ let
+ 
+   bird-lg-frontend = generic {
+     modRoot = "frontend";
+-    vendorSha256 = "sha256-lYOi3tfXYhsFaWgikDUoJYRm8sxFNFKiFQMlVx/8AkA=";
++    vendorSha256 = "sha256-4ajQp425SFciTi2DV3ITW4iQkq6kUJFK2BabTTb87Zo=";
+   };
+ 
+   bird-lg-proxy = generic {
+     modRoot = "proxy";
+-    vendorSha256 = "sha256-QHLq4RuQaCMjefs7Vl7zSVgjLMDXvIZcM8d6/B5ECZc=";
++    vendorSha256 = "sha256-o8F3uNGpz1fZr15HCY2PC7xRx9NakmvYrVQKe42ElOA=";
+   };
+ in
+ symlinkJoin {
