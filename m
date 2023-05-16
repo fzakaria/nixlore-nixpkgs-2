@@ -1,43 +1,25 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Verible: 0.0.3179 -> 0.0.3253
-Date: Tue, 16 May 2023 22:26:58 +0000
-Message-ID: <232310.patch.504befb5d60a@nixpkgs.nixlore.dev>
-In-Reply-To: <232310@nixpkgs.nixlore.dev>
-References: <232310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] outline: 0.68.1 -> 0.69.2
+Date: Tue, 16 May 2023 22:28:57 +0000
+Message-ID: <232235.c1550439120@nixpkgs.nixlore.dev>
+In-Reply-To: <232235@nixpkgs.nixlore.dev>
+References: <232235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232310/commits/504befb5d60aae497ff5bc1ab1b56c2b46fee574
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232235#issuecomment-1550439120
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Henner Zeller <h.zeller@acm.org>
----
- pkgs/development/tools/language-servers/verible/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Apparently, automatic migrations don't need any instructions (they are automatic)
 
-diff --git a/pkgs/development/tools/language-servers/verible/default.nix b/pkgs/development/tools/language-servers/verible/default.nix
-index 383af044a9f3..c486cf38efee 100644
---- a/pkgs/development/tools/language-servers/verible/default.nix
-+++ b/pkgs/development/tools/language-servers/verible/default.nix
-@@ -17,8 +17,8 @@ buildBazelPackage rec {
-   # These environment variables are read in bazel/build-version.py to create
-   # a build string shown in the tools --version output.
-   # If env variables not set, it would attempt to extract it from .git/.
--  GIT_DATE = "2023-04-14";
--  GIT_VERSION = "v0.0-3179-g525ffaf7";
-+  GIT_DATE = "2023-05-05";
-+  GIT_VERSION = "v0.0-3253-gf85c768c";
- 
-   # Derive nix package version from GIT_VERSION: "v1.2-345-abcde" -> "1.2.345"
-   version = builtins.concatStringsSep "." (lib.take 3 (lib.drop 1 (builtins.splitVersion GIT_VERSION)));
-@@ -27,7 +27,7 @@ buildBazelPackage rec {
-     owner = "chipsalliance";
-     repo = "verible";
-     rev = "${GIT_VERSION}";
--    sha256 = "sha256-IXS8yeyryBNpPkCpMcOUsdIlKo447d0a8aZKroFJOzM=";
-+    sha256 = "sha256-scLYQQt6spBImJEYG60ZbIsUfKqWBj2DINjZgFKESoI=";
-   };
- 
-   patches = [
+Yes, but the thing about stabilization is that automatic migrations are usually not automatic in their failure modes. :) (we had the situation with multiple other Node.js software such as Hedgedocs — deleting all data at migration time).
+
+> and a warning on 0.69.0 release points towards rolling latest users who use non-extensively tested versions
+
+Which our users will not really see because `outline` does not really make any use of `stateVersion`.
+
+As said, this PR is too close to the release window, breaking changes were restricted since a while (according to the release schedule calendar), and maybe Outline does not use 0.x versioning like this, but this is a major version bump technically.
+
+Feel free to convince me it has to be merged before we will branch-off (in 5 days) or convince to backport it after release.
