@@ -1,15 +1,26 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `mpvScripts.thumbfast`
-Date: Tue, 16 May 2023 11:52:55 +0000
-Message-ID: <231469.closed.1684237975@nixpkgs.nixlore.dev>
-In-Reply-To: <231469@nixpkgs.nixlore.dev>
-References: <231469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frida-tools: init at 12.1.2
+Date: Tue, 16 May 2023 12:12:22 +0000
+Message-ID: <231229.rc1195070606@nixpkgs.nixlore.dev>
+In-Reply-To: <231229.patch.d5994dc91c22@nixpkgs.nixlore.dev>
+References: <231229@nixpkgs.nixlore.dev> <231229.patch.d5994dc91c22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231469
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231229#discussion_r1195070606
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/frida-python/default.nix b/pkgs/development/python-modules/frida-python/default.nix
+> @@ -0,0 +1,47 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchurl,
+> +  pkgs,
+> +  typing-extensions,
+> +}: let
+> +  pname = "frida-python";
+
+why are those attrs outside?
