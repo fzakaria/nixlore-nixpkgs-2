@@ -1,44 +1,38 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nvim-treesitter grammars are not built by Hydra
-Date: Tue, 16 May 2023 08:57:54 +0000
-Message-ID: <232190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.vivisect: switch to pythonRelaxDepsHook
+Date: Tue, 16 May 2023 08:59:33 +0000
+Message-ID: <232191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232190
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232191
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Background: `nvim-treesitter` requires specific versions of tree-sitter grammars (see issue #147420), therefore `nvim-treesitter.{builtGrammars,withAllGramars}` was split from `tree-sitter-grammars`/`tree-sitter.{builtGrammars,withAllGramars}` in PR #198606.
+###### Description of changes
 
-However, while grammars in `tree-sitter-grammars` are built by Hydra, `nvim-treesitter` grammars are not. When using a lot of grammars or even `withAllGramars`, the grammars can take a while to build.
+###### Things done
 
-### Steps To Reproduce
-Check Hydra status of any `nvim-treesitter` grammar (e.g. using hydra-check):
-```console
-$ nix run nixpkgs#hydra-check -- vimPlugins.nvim-treesitter.builtGrammars.json
-Build Status for nixpkgs.vimPlugins.nvim-treesitter.builtGrammars.json.x86_64-linux on unstable
-⚠ This job is not a member of the latest evaluation of its jobset. This means it was removed or had an evaluation error.
-```
-### Expected behavior
-They should be built by Hydra, same as grammars in `tree-sitter-grammars`:
-```console
-$ nix run nixpkgs#hydra-check -- tree-sitter-grammars.tree-sitter-json
-Build Status for nixpkgs.tree-sitter-grammars.tree-sitter-json.x86_64-linux on unstable
-✔ tree-sitter-json-grammar-0.20.8 from 2023-05-14 - https://hydra.nixos.org/build/219706694
-```
-### Notify maintainers
-
-@figsoda
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.1-zen1-1-zen, Arch Linux, noversion, rolling`
- - multi-user?: `yes`
- - (`nix-info` did not actually terminate, it's stuck building some `diagnostics-multiuser` derivation, perhaps this is because I have remote builders enabled by default?)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/232190
+GitHub: https://github.com/NixOS/nixpkgs/pull/232191
+base-commit: 0e7ade7a93cd168e2f40dccef91357a7110b69de
