@@ -1,42 +1,73 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] steam: build the fhsenv on Hydra
-Date: Tue, 16 May 2023 18:34:19 +0000
-Message-ID: <232284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] steam-fhsenv: allow building without Steam
+Date: Tue, 16 May 2023 18:34:20 +0000
+Message-ID: <232284.patch.e578231cb888@nixpkgs.nixlore.dev>
+In-Reply-To: <232284@nixpkgs.nixlore.dev>
+References: <232284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232284/commits/e578231cb88890520d241f15df9f825d9bb958ab
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-People keep complaining about having to build i686 versions of stuff that's in Steam's fhsenv. This is a very hacky way to make that not happen.
-
-(it's me. hi. i'm people)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I promise this will make sense.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232284
-base-commit: 4880968eda1d09d09021b01f45a5a3ba5666e447
+ pkgs/games/steam/fhsenv.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index a64aaacb0e7e..7fe40b68ecee 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -62,7 +62,7 @@ in buildFHSEnv rec {
+   name = "steam";
+ 
+   targetPkgs = pkgs: with pkgs; [
+-    steamPackages.steam
++    steam
+     # License agreement
+     gnome.zenity
+   ] ++ commonTargetPkgs pkgs;
+@@ -207,10 +207,10 @@ in buildFHSEnv rec {
+     libpsl
+     nghttp2.lib
+     rtmpdump
+-  ] ++ steamPackages.steam-runtime-wrapped.overridePkgs
++  ] ++ steam-runtime-wrapped.overridePkgs
+   ++ extraLibraries pkgs;
+ 
+-  extraInstallCommands = ''
++  extraInstallCommands = lib.optionalString (steam != null) ''
+     mkdir -p $out/share/applications
+     ln -s ${steam}/share/icons $out/share
+     ln -s ${steam}/share/pixmaps $out/share
+@@ -262,9 +262,15 @@ in buildFHSEnv rec {
+     exec steam ${extraArgs} "$@"
+   '';
+ 
+-  meta = steam.meta // lib.optionalAttrs (!withGameSpecificLibraries) {
+-    description = steam.meta.description + " (without game specific libraries)";
+-  };
++  meta =
++    if steam != null
++    then
++      steam.meta // lib.optionalAttrs (!withGameSpecificLibraries) {
++        description = steam.meta.description + " (without game specific libraries)";
++      }
++    else {
++      description = "Steam dependencies (dummy package, do not use)";
++    };
+ 
+   # allows for some gui applications to share IPC
+   # this fixes certain issues where they don't render correctly
+@@ -298,7 +304,7 @@ in buildFHSEnv rec {
+       exec -- "$run" "$@"
+     '';
+ 
+-    meta = steam.meta // {
++    meta = (steam.meta or {}) // {
+       description = "Run commands in the same FHS environment that is used for Steam";
+       name = "steam-run";
+     };
