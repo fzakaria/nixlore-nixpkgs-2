@@ -1,27 +1,15 @@
-From: "sayanarijit" <sayanarijit@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jf: init at 0.2.2
-Date: Tue, 16 May 2023 15:02:33 +0000
-Message-ID: <231809.rc1195308362@nixpkgs.nixlore.dev>
-In-Reply-To: <231809.rc1194961580@nixpkgs.nixlore.dev>
-References: <231809@nixpkgs.nixlore.dev> <231809.rc1194961580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frogmouth: init at 0.5.0
+Date: Tue, 16 May 2023 15:47:56 +0000
+Message-ID: <232047.merged.1684252076@nixpkgs.nixlore.dev>
+In-Reply-To: <232047@nixpkgs.nixlore.dev>
+References: <232047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231809#discussion_r1195308362
-X-GitHub-Login: sayanarijit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232047
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jf/default.nix b/pkgs/development/tools/jf/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "jf";
-> +  version = "0.2.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "sayanarijit";
-> +    repo = pname;
-
-Thanks for the explanation.
+Merged into master as ec736781641d9d4ba5385e2e9a9c374548f1d36f.
