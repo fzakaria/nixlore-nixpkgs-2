@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.dune-configurator: 2.9.3 -> 3.7.1
-Date: Tue, 16 May 2023 16:48:15 +0000
-Message-ID: <223745.closed.1684255695@nixpkgs.nixlore.dev>
-In-Reply-To: <223745@nixpkgs.nixlore.dev>
-References: <223745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: don't set NIX_LIB*_IN_SELF_RPATH by default
+Date: Tue, 16 May 2023 22:52:17 +0000
+Message-ID: <223861.c1550457756@nixpkgs.nixlore.dev>
+In-Reply-To: <223861@nixpkgs.nixlore.dev>
+References: <223861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223745
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223861#issuecomment-1550457756
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can this be merged now that the branch-off date has passed?
