@@ -1,73 +1,106 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python310Packages.trampoline: init at 0.1.2
-Date: Tue, 16 May 2023 13:50:32 +0000
-Message-ID: <232238.patch.b1b84b722ca8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python310Packages.torchsde: init at 0.2.4
+Date: Tue, 16 May 2023 13:50:33 +0000
+Message-ID: <232238.patch.cb493f5d1284@nixpkgs.nixlore.dev>
 In-Reply-To: <232238@nixpkgs.nixlore.dev>
 References: <232238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232238/commits/b1b84b722ca8046bfcfde118dae5eacaed0b3834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232238/commits/cb493f5d128407f6d3d655e532ffdcc21e3c52c7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/trampoline/default.nix     | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/trampoline/default.nix
+ .../python-modules/torchsde/default.nix       | 67 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/torchsde/default.nix
 
-diff --git a/pkgs/development/python-modules/trampoline/default.nix b/pkgs/development/python-modules/trampoline/default.nix
+diff --git a/pkgs/development/python-modules/torchsde/default.nix b/pkgs/development/python-modules/torchsde/default.nix
 new file mode 100644
-index 000000000000..2be2ff6e819d
+index 000000000000..30e5a1235ddd
 --- /dev/null
-+++ b/pkgs/development/python-modules/trampoline/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/torchsde/default.nix
+@@ -0,0 +1,67 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitLab
++, fetchFromGitHub
++
++# build-system
++, setuptools
++
++# dependencies
++, boltons
++, numpy
++, scipy
++, torch
++, trampoline
++
++# tests
 +, pytestCheckHook
 +}:
 +
-+buildPythonPackage {
-+  pname = "trampoline";
-+  version = "0.1.2";
-+  format = "setuptools";
++buildPythonPackage rec {
++  pname = "torchsde";
++  version = "0.2.4";
++  format = "pyproject";
 +
-+  # only wheel on pypi, no tags on git
-+  src = fetchFromGitLab {
-+    owner = "ferreum";
-+    repo = "trampoline";
-+    rev = "1d98f39c3015594e2ac8ed48dccc2f393b4dd82b";
-+    hash = "sha256-A/tuR+QW9sKh76Qjwn1uQxlVJgWrSFzXeBRDdnSi2o4=";
++  src = fetchFromGitHub {
++    owner = "google-research";
++    repo = "torchsde";
++    rev = "v${version}";
++    hash = "sha256-qQ7oswm0qTdq1xpQElt5cd3K0zskH+H/lgyEnxbCqsI=";
 +  };
 +
-+  pythonImportsCheck = [
-+    "trampoline"
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "numpy==1.19.*" "numpy" \
++      --replace "scipy==1.5.*" "scipy"
++  '';
++
++  nativeBuildInputs = [
++    setuptools
 +  ];
++
++  propagatedBuildInputs = [
++    boltons
++    numpy
++    scipy
++    torch
++    trampoline
++  ];
++
++  pythonImportsCheck = [ "torchsde" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
++  disabledTests = [
++    # RuntimeError: a view of a leaf Variable that requires grad is being used in an in-place operation.
++    "test_adjoint"
++  ];
++
 +  meta = with lib; {
-+    description = "Simple and tiny yield-based trampoline implementation for python";
-+    homepage = "https://gitlab.com/ferreum/trampoline";
-+    license = licenses.mit;
++    changelog = "https://github.com/google-research/torchsde/releases/tag/v${version}";
++    description = "Differentiable SDE solvers with GPU support and efficient sensitivity analysis";
++    homepage = "https://github.com/google-research/torchsde";
++    license = licenses.asl20;
 +    maintainers = teams.tts.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 253818700cac..739a70269840 100644
+index 739a70269840..ec38b8a1d62b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12207,6 +12207,8 @@ self: super: with self; {
+@@ -12161,6 +12161,8 @@ self: super: with self; {
  
-   traittypes = callPackage ../development/python-modules/traittypes { };
+   torchlibrosa = callPackage ../development/python-modules/torchlibrosa { };
  
-+  trampoline = callPackage ../development/python-modules/trampoline { };
++  torchsde = callPackage ../development/python-modules/torchsde { };
 +
-   transaction = callPackage ../development/python-modules/transaction { };
+   torchvision = callPackage ../development/python-modules/torchvision { };
  
-   transformers = callPackage ../development/python-modules/transformers { };
+   torchvision-bin = callPackage ../development/python-modules/torchvision/bin.nix { };
