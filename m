@@ -1,29 +1,30 @@
-From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python3packages.rerun-sdk
-Date: Tue, 16 May 2023 09:10:08 +0000
-Message-ID: <232192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.vivisect: switch to pythonRelaxDepsHook
+Date: Tue, 16 May 2023 09:11:13 +0000
+Message-ID: <232191.c1549291190@nixpkgs.nixlore.dev>
+In-Reply-To: <232191@nixpkgs.nixlore.dev>
+References: <232191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232192
-X-GitHub-Login: JonBoyleCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232191#issuecomment-1549291190
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 232191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Rerun: Visualization infrastructure for computer vision. Use one of our logging APIs (Python or Rust) to log rich data, such as images and point clouds, to the Rerun Viewer, where it is visualized live or after the fact.
+  12 packages built:
 
-Note: I'm only interested in the Python 3 package.
-
-**Metadata**
-
-* homepage URL: https://www.rerun.io/
-* source URL: https://github.com/rerun-io/rerun
-* license: mit, apache-2.0
-* platforms: linux (should work on darwin as well)
-
-Installation libraries can be found here: https://www.rerun.io/docs/getting-started/troubleshooting. It uses WGPU and I can't seem to get it all working right on nix.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/232192
+- flare-floss
+- flare-floss.dist
+- python310Packages.viv-utils
+- python310Packages.viv-utils.dist
+- python310Packages.vivisect
+- python310Packages.vivisect.dist
+- python311Packages.viv-utils
+- python311Packages.viv-utils.dist
+- python311Packages.vivisect
+- python311Packages.vivisect.dist
+- vivisect
+- vivisect.dist
