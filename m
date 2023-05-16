@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] linuxPackages.{nvidia_x11, nvidia_x11_legacy470, nvidia_340}: add patches for future kernel support
-Date: Tue, 16 May 2023 17:22:40 +0000
-Message-ID: <231681.merged.1684257760@nixpkgs.nixlore.dev>
-In-Reply-To: <231681@nixpkgs.nixlore.dev>
-References: <231681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfonts: 3.0.0 -> 3.0.1
+Date: Tue, 16 May 2023 19:16:28 +0000
+Message-ID: <231749.merged.1684264588@nixpkgs.nixlore.dev>
+In-Reply-To: <231749@nixpkgs.nixlore.dev>
+References: <231749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231681
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231749
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56d57338fd779d7abaec59c20c7d59c39179660a.
+Merged into master as 2ecf98750ca7dd6d4ba9a176acb408244e56f72b.
