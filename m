@@ -1,40 +1,113 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <lhongxu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wpsoffice: don't need wrapGAppsHook nor wrapQtAppsHook & use autoPatchelfIgnoreMissingDeps
-Date: Tue, 16 May 2023 14:12:54 +0000
-Message-ID: <232244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wpsoffice: don't need wrapGAppsHook nor wrapQtAppsHook
+Date: Tue, 16 May 2023 14:12:55 +0000
+Message-ID: <232244.patch.ae7737333acb@nixpkgs.nixlore.dev>
+In-Reply-To: <232244@nixpkgs.nixlore.dev>
+References: <232244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232244/commits/ae7737333acbe580f01ce600f74b059e1f2f71db
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-wrapGAppsHook and wrapQtAppsHook should not be necessary for wpsoffice
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232244
-base-commit: 2981e3cb8f50161a8b020233198fdc5f2565dbb2
+ .../applications/office/wpsoffice/default.nix | 44 +++++++++++--------
+ 1 file changed, 25 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
+index 53cd8d05ea69..14affb306d43 100644
+--- a/pkgs/applications/office/wpsoffice/default.nix
++++ b/pkgs/applications/office/wpsoffice/default.nix
+@@ -2,19 +2,22 @@
+ , stdenv
+ , fetchurl
+ , dpkg
+-, wrapGAppsHook
+-, wrapQtAppsHook
+ , autoPatchelfHook
+ , alsa-lib
++, at-spi2-core
+ , libtool
++, libxkbcommon
+ , nspr
+ , mesa
+ , libtiff
+-, cups
++, libxslt
+ , udev
++, gtk3
++, gdk-pixbuf
++, qtbase
+ , xorg
++, cups
+ , pango
+-, makeWrapper
+ , useChineseVersion ? false
+ }:
+ 
+@@ -44,19 +47,34 @@ stdenv.mkDerivation rec {
+     rm -r opt/kingsoft/wps-office/office6/addons/wppencoder/libwppencoder.so
+   '';
+ 
+-  nativeBuildInputs = [ dpkg wrapGAppsHook wrapQtAppsHook makeWrapper autoPatchelfHook ];
++  nativeBuildInputs = [
++    dpkg
++    autoPatchelfHook
++  ];
+ 
+   buildInputs = [
+     alsa-lib
+-    xorg.libXdamage
+-    xorg.libXtst
++    at-spi2-core
+     libtool
++    libxkbcommon
+     nspr
+     mesa
+     libtiff
++    libxslt
+     udev
++    gtk3
++    gdk-pixbuf
++    qtbase
++    xorg.libXdamage
++    xorg.libXtst
++    xorg.libXrandr
++    xorg.libXcomposite
++    cups
++    pango
+   ];
+ 
++  dontWrapQtApps = true;
++
+   runtimeDependencies = map lib.getLib [
+     cups
+     pango
+@@ -79,9 +97,6 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  dontWrapQtApps = true;
+-  dontWrapGApps = true;
+-
+   preFixup = ''
+     # The following libraries need libtiff.so.5, but nixpkgs provides libtiff.so.6
+     patchelf --replace-needed libtiff.so.5 libtiff.so $out/opt/kingsoft/wps-office/office6/{libpdfmain.so,libqpdfpaint.so,qt/plugins/imageformats/libqtiff.so}
+@@ -89,15 +104,6 @@ stdenv.mkDerivation rec {
+     patchelf --add-needed libudev.so.1 $out/opt/kingsoft/wps-office/office6/addons/cef/libcef.so
+   '';
+ 
+-  postFixup = ''
+-    for f in "$out"/bin/*; do
+-      echo "Wrapping $f"
+-      wrapProgram "$f" \
+-        "''${gappsWrapperArgs[@]}" \
+-        "''${qtWrapperArgs[@]}"
+-    done
+-  '';
+-
+   meta = with lib; {
+     description = "Office suite, formerly Kingsoft Office";
+     homepage = "https://www.wps.com";
