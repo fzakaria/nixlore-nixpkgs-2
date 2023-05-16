@@ -1,17 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcloud crashes with SIGSEGV on recent nixpkgs unstable
-Date: Tue, 16 May 2023 06:10:45 +0000
-Message-ID: <226339.c1549049522@nixpkgs.nixlore.dev>
-In-Reply-To: <226339@nixpkgs.nixlore.dev>
-References: <226339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock-fprintd: init at unstable-20230130
+Date: Tue, 16 May 2023 07:15:09 +0000
+Message-ID: <226519.c1549121702@nixpkgs.nixlore.dev>
+In-Reply-To: <226519@nixpkgs.nixlore.dev>
+References: <226519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226339#issuecomment-1549049522
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226519#issuecomment-1549121702
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Patryk27 hey, sorry to tag you, but maybe you can help ?
-
-Thanks for tagging - I'll take a look later today or tomorrow!
+Hey @lilyinstarlight, do you have time to review or should I ask for merge as good-as-is for now? :v:
