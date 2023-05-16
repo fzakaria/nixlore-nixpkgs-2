@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: add bobby285271 to mate and xfce
-Date: Tue, 16 May 2023 11:18:19 +0000
-Message-ID: <232174.merged.1684235899@nixpkgs.nixlore.dev>
-In-Reply-To: <232174@nixpkgs.nixlore.dev>
-References: <232174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "shadowsocks-v2ray-plugin: mark as broken"
+Date: Tue, 16 May 2023 11:18:31 +0000
+Message-ID: <232189.merged.1684235911@nixpkgs.nixlore.dev>
+In-Reply-To: <232189@nixpkgs.nixlore.dev>
+References: <232189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232174
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232189
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49932b84843f33f987576b041912a9d49be46bfa.
+Merged into master as 8c56751fa3826c85b06e431074c98527e463d3ab.
