@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.publicsuffix2: restore original version number
-Date: Tue, 16 May 2023 13:15:57 +0000
-Message-ID: <231610.merged.1684242957@nixpkgs.nixlore.dev>
-In-Reply-To: <231610@nixpkgs.nixlore.dev>
-References: <231610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boto: add a patch to fix a test
+Date: Tue, 16 May 2023 15:03:34 +0000
+Message-ID: <231637.merged.1684249414@nixpkgs.nixlore.dev>
+In-Reply-To: <231637@nixpkgs.nixlore.dev>
+References: <231637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231610
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231637
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fedce78b28a7966c8a27b7fe24245e389777e94.
+Merged into master as 4c48406a3f78dfbb885f6a27a63e99870445ff12.
