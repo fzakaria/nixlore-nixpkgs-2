@@ -1,40 +1,107 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.gplaycli: enable tests
-Date: Tue, 16 May 2023 08:20:42 +0000
-Message-ID: <232177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.gplaycli: enable tests
+Date: Tue, 16 May 2023 08:20:43 +0000
+Message-ID: <232177.patch.dced9a580ced@nixpkgs.nixlore.dev>
+In-Reply-To: <232177@nixpkgs.nixlore.dev>
+References: <232177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232177/commits/dced9a580ced8a42d6163e32250102436b2814e5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - add pythonImportsCheck
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232177
-base-commit: c8f6370f7daf435d51d137dcbd80c7ebad1f21f2
+ .../python-modules/gplaycli/default.nix       | 65 +++++++++++++++++--
+ 1 file changed, 58 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gplaycli/default.nix b/pkgs/development/python-modules/gplaycli/default.nix
+index 11ff2d6fc1e6..769670edf433 100644
+--- a/pkgs/development/python-modules/gplaycli/default.nix
++++ b/pkgs/development/python-modules/gplaycli/default.nix
+@@ -1,25 +1,76 @@
+-{ buildPythonPackage, lib, libffi, isPy3k, pyasn1, clint, ndg-httpsclient
+-, protobuf, requests, args, matlink-gpapi, pyaxmlparser, setuptools, fetchFromGitHub
++{ lib
++, args
++, buildPythonPackage
++, clint
++, fetchFromGitHub
++, libffi
++, matlink-gpapi
++, ndg-httpsclient
++, protobuf
++, pyasn1
++, pyaxmlparser
++, pytestCheckHook
++, pythonOlder
++, requests
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gplaycli";
+   version = "3.29";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "matlink";
+     repo = "gplaycli";
+-    rev = version;
+-    sha256 = "10gc1wr259z5hxyk834wyyggvyh82agfq0zp711s4jf334inp45r";
++    rev = "refs/tags/${version}";
++    hash = "sha256-uZBrIxnDSaJDOPcD7J4SCPr9nvecDDR9h+WnIjIP7IE=";
+   };
+ 
+-  disabled = !isPy3k;
++  propagatedBuildInputs = [
++    libffi
++    pyasn1
++    clint
++    ndg-httpsclient
++    protobuf
++    requests
++    args
++    matlink-gpapi
++    pyaxmlparser
++    setuptools
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "gplaycli"
++  ];
+ 
+-  propagatedBuildInputs = [ libffi pyasn1 clint ndg-httpsclient protobuf requests args matlink-gpapi pyaxmlparser setuptools ];
++  preCheck = ''
++    export PATH="$PATH:$out/bin";
++  '';
++
++  disabledTests = [
++    "test_alter_token"
++    "test_another_device"
++    "test_connection_credentials"
++    "test_connection_token"
++    "test_download_additional_files"
++    "test_download_focus"
++    "test_download_version"
++    "test_download"
++    "test_search"
++    "test_update"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/matlink/gplaycli";
+     description = "Google Play Downloader via Command line";
++    homepage = "https://github.com/matlink/gplaycli";
++    changelog = "https://github.com/matlink/gplaycli/releases/tag/${version}";
+     license = licenses.agpl3Plus;
+     maintainers = with maintainers; [ ];
+   };
