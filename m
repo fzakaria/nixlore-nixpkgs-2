@@ -1,29 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki-bin: 2.1.62 -> 2.1.63
-Date: Tue, 16 May 2023 09:02:08 +0000
-Message-ID: <232064.r1428089426@nixpkgs.nixlore.dev>
-In-Reply-To: <232064@nixpkgs.nixlore.dev>
-References: <232064@nixpkgs.nixlore.dev>
+Subject: Package request: python3packages.rerun-sdk
+Date: Tue, 16 May 2023 09:10:08 +0000
+Message-ID: <232192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232064#pullrequestreview-1428089426
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232192
+X-GitHub-Login: JonBoyleCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Result of `nixpkgs-review pr 232064` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Rerun: Visualization infrastructure for computer vision. Use one of our logging APIs (Python or Rust) to log rich data, such as images and point clouds, to the Rerun Viewer, where it is visualized live or after the fact.
 
-  1 package built:
+Note: I'm only interested in the Python 3 package.
 
-- anki-bin
+**Metadata**
 
-Result of `nixpkgs-review pr 232064` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+* homepage URL: https://www.rerun.io/
+* source URL: https://github.com/rerun-io/rerun
+* license: mit, apache-2.0
+* platforms: linux (should work on darwin as well)
 
-  1 package built:
+Installation libraries can be found here: https://www.rerun.io/docs/getting-started/troubleshooting. It uses WGPU and I can't seem to get it all working right on nix.
 
-- anki-bin
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232192
