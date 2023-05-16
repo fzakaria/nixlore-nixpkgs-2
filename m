@@ -1,42 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.python-matter-server: 3.3.1 -> 3.4.1
-Date: Tue, 16 May 2023 23:34:27 +0000
-Message-ID: <232316.patch.dbf04bf5bb3c@nixpkgs.nixlore.dev>
-In-Reply-To: <232316@nixpkgs.nixlore.dev>
-References: <232316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/config/swap: resolve swapfile issue !232229
+Date: Tue, 16 May 2023 23:39:21 +0000
+Message-ID: <232243.r1429581968@nixpkgs.nixlore.dev>
+In-Reply-To: <232243@nixpkgs.nixlore.dev>
+References: <232243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232316/commits/dbf04bf5bb3c302ce1747cb1110b60761ff9ec51
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232243#pullrequestreview-1429581968
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/python-matter-server/releases/tag/3.4.0
-https://github.com/home-assistant-libs/python-matter-server/releases/tag/3.4.1
----
- .../python-modules/python-matter-server/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
-index 75b195b53edf..a20a806a19cf 100644
---- a/pkgs/development/python-modules/python-matter-server/default.nix
-+++ b/pkgs/development/python-modules/python-matter-server/default.nix
-@@ -27,7 +27,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-matter-server";
--  version = "3.3.1";
-+  version = "3.4.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.10";
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "python-matter-server";
-     rev = "refs/tags/${version}";
--    hash = "sha256-IsoqCG+xV8FKFVmOP60NBAdIJGlI/ThpOOr7PTUTHzo=";
-+    hash = "sha256-lNIWtg4+7sXWhg4V2lwMO6jyE0mMh6Fqtwjzri/Tfh8=";
-   };
- 
-   nativeBuildInputs = [
+Thanks for the fix and bonus thanks for the added check in the test.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
