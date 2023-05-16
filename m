@@ -1,15 +1,29 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk_hid init at 0.1.5
-Date: Tue, 16 May 2023 10:33:13 +0000
-Message-ID: <232027.merged.1684233193@nixpkgs.nixlore.dev>
-In-Reply-To: <232027@nixpkgs.nixlore.dev>
-References: <232027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jf: init at 0.2.2
+Date: Tue, 16 May 2023 10:34:04 +0000
+Message-ID: <231809.rc1194961580@nixpkgs.nixlore.dev>
+In-Reply-To: <231809.patch.8cc509d335b4@nixpkgs.nixlore.dev>
+References: <231809@nixpkgs.nixlore.dev> <231809.patch.8cc509d335b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231809#discussion_r1194961580
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 013bd5a87d933ab6642f89f022612fb2f2183143.
+> diff --git a/pkgs/development/tools/jf/default.nix b/pkgs/development/tools/jf/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "jf";
+> +  version = "0.2.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sayanarijit";
+> +    repo = pname;
+
+```suggestion
+    repo = "jf";
+```
