@@ -1,21 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: 2.7.4 -> 2.7.5
-Date: Tue, 16 May 2023 09:12:46 +0000
-Message-ID: <232142.c1549293574@nixpkgs.nixlore.dev>
-In-Reply-To: <232142@nixpkgs.nixlore.dev>
-References: <232142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-testmon: 2.0.2 -> 2.0.6
+Date: Tue, 16 May 2023 09:13:04 +0000
+Message-ID: <232172.r1428111102@nixpkgs.nixlore.dev>
+In-Reply-To: <232172@nixpkgs.nixlore.dev>
+References: <232172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232142#issuecomment-1549293574
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232172#pullrequestreview-1428111102
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests used to work before: https://github.com/NixOS/nixpkgs/pull/217000
+Approved.
 
-x86_64-darwin doesn't build anymore: https://github.com/NixOS/nixpkgs/pull/232142/checks?check_run_id=13505205564
-
-The aarch64-linux failure might be a flaky test, let's try again.
-
-@ofborg test keepassxc
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
