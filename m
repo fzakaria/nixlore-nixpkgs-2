@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable RCU_LAZY where supported
-Date: Tue, 16 May 2023 16:24:18 +0000
-Message-ID: <232262.r1428966470@nixpkgs.nixlore.dev>
-In-Reply-To: <232262@nixpkgs.nixlore.dev>
-References: <232262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud-notify_push: 0.6.2 -> 0.6.3
+Date: Tue, 16 May 2023 16:24:25 +0000
+Message-ID: <232240.closed.1684254265@nixpkgs.nixlore.dev>
+In-Reply-To: <232240@nixpkgs.nixlore.dev>
+References: <232240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232262#pullrequestreview-1428966470
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232240
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reduced energy bill? tyvm
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Closed without merging.
