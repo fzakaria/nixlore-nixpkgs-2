@@ -1,41 +1,71 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pyfuse3: 3.2.2 -> 3.2.3
-Date: Tue, 16 May 2023 11:30:31 +0000
-Message-ID: <232218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pyfuse3: 3.2.2 -> 3.2.3
+Date: Tue, 16 May 2023 11:30:32 +0000
+Message-ID: <232218.patch.f90b0d491664@nixpkgs.nixlore.dev>
+In-Reply-To: <232218@nixpkgs.nixlore.dev>
+References: <232218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232218/commits/f90b0d491664fe9881aae6cafec44b29fc37ed97
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Diff: https://github.com/libfuse/pyfuse3/compare/refs/tags/3.2.2...3.2.3
 
 Changelog: https://github.com/libfuse/pyfuse3/blob/refs/tags/3.2.3/Changes.rst
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232218
-base-commit: f594db6447b0e17fd5a4adec81ada8cf2dc77f45
+ pkgs/development/python-modules/pyfuse3/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyfuse3/default.nix b/pkgs/development/python-modules/pyfuse3/default.nix
+index 19e92f9d532e..ebf4212442e5 100644
+--- a/pkgs/development/python-modules/pyfuse3/default.nix
++++ b/pkgs/development/python-modules/pyfuse3/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , cython
+ , pkg-config
++, setuptools
+ , fuse3
+ , trio
+ , python
+@@ -14,17 +15,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyfuse3";
+-  version = "3.2.2";
++  version = "3.2.3";
+ 
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.6";
+ 
+-  format = "setuptools";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "libfuse";
+     repo = "pyfuse3";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Y9Haz3MMhTXkvYFOGNWJnoGNnvoK6wiQ+s3AwJhBD8Q=";
++    hash = "sha256-2YrVapCojcFRaljqNeWPMWz3hEgSutKPy2u8FXp0fME=";
+   };
+ 
+   postPatch = ''
+@@ -35,6 +36,7 @@ buildPythonPackage rec {
+   nativeBuildInputs = [
+     cython
+     pkg-config
++    setuptools
+   ];
+ 
+   buildInputs = [ fuse3 ];
+@@ -61,6 +63,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/libfuse/pyfuse3/blob/${src.rev}/Changes.rst";
+     description = "Python 3 bindings for libfuse 3 with async I/O support";
+     homepage = "https://github.com/libfuse/pyfuse3";
+     license = licenses.lgpl2Plus;
