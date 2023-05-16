@@ -1,24 +1,21 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "boxofrox" <boxofrox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex: allow use on non-x86 platforms
-Date: Wed, 26 Apr 2023 19:58:08 +0000
-Message-ID: <132963.rc1178336119@nixpkgs.nixlore.dev>
-In-Reply-To: <132963.patch.d48f6467e223@nixpkgs.nixlore.dev>
-References: <132963@nixpkgs.nixlore.dev> <132963.patch.d48f6467e223@nixpkgs.nixlore.dev>
+Subject: Re: Nextcloud 21 -> 22 upgrade fails during upgrade of files app on 21.05
+Date: Tue, 16 May 2023 17:59:40 +0000
+Message-ID: <133021.c1550123744@nixpkgs.nixlore.dev>
+In-Reply-To: <133021@nixpkgs.nixlore.dev>
+References: <133021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132963#discussion_r1178336119
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133021#issuecomment-1550123744
+X-GitHub-Login: boxofrox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9444,7 +9444,9 @@ with pkgs;
->    inherit (callPackage ../servers/plik { })
->      plik plikd;
->  
-> -  plex = callPackage ../servers/plex { };
-> +  plex = callPackage ../servers/plex {
-> +    buildFHSUserEnv = buildFHSUserEnvBubblewrap;
+Unsure if this would solve author's issue, but an FYI for documentation purposes.  I ran into the same error message...
 
-@jonringer Do you remember why you did this, instead of just updating the reference in the Plex package itself?
+> UnexpectedValueException: The files of the app "files" were not correctly replaced before running the update
+
+...while upgrading from nextcloud 24 to nextcloud 26.  24 -> 25 worked find, 25 -> 26 generated the error when I ran `nextcloud-occ upgrade`.
+
+The underlying cause in my case was the nextcloud-setup.service failed to run.  That failed when it tried to update the permissions on the nextcloud data directory after I converted that folder to a symbolic link before the v26 upgrade.  Switching from the symbolic link to a bind-mount allowed the permissions to update, the nextcloud-setup.service completed, and the upgrade finished without the need for `nextcloud-occ upgrade`.
