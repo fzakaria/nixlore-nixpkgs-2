@@ -1,17 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frida-tools: init at 12.1.2
-Date: Tue, 16 May 2023 12:14:51 +0000
-Message-ID: <231229.r1428439487@nixpkgs.nixlore.dev>
-In-Reply-To: <231229@nixpkgs.nixlore.dev>
-References: <231229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: Remove algorithms that do MAC-then-encrypt
+Date: Tue, 16 May 2023 12:20:50 +0000
+Message-ID: <231165.c1549557455@nixpkgs.nixlore.dev>
+In-Reply-To: <231165@nixpkgs.nixlore.dev>
+References: <231165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231229#pullrequestreview-1428439487
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231165#issuecomment-1549557455
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Upstream fix: https://github.com/libssh2/libssh2/pull/987
 
-Some rework has to be done
+Maybe we can backport this somehow?
