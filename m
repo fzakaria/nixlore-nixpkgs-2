@@ -1,15 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dvc-data: 0.50.0 -> 0.51.0
-Date: Tue, 16 May 2023 16:35:01 +0000
-Message-ID: <232252.merged.1684254901@nixpkgs.nixlore.dev>
-In-Reply-To: <232252@nixpkgs.nixlore.dev>
-References: <232252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libvirtd: hooks support
+Date: Tue, 16 May 2023 16:37:15 +0000
+Message-ID: <232250.rc1195428795@nixpkgs.nixlore.dev>
+In-Reply-To: <232250.patch.9617d41ab1c7@nixpkgs.nixlore.dev>
+References: <232250@nixpkgs.nixlore.dev> <232250.patch.9617d41ab1c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232252
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232250#discussion_r1195428795
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7445d27491f1b02baa3af353803c3a1abbebd066.
+> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+> @@ -129,6 +129,60 @@ let
+>        };
+>      };
+>    };
+> +
+> +  hooksModule = types.submodule {
+> +    options = {
+> +      daemon = mkOption {
+> +        type = types.attrsOf types.str;
+
+```suggestion
+        type = types.attrsOf types.path;
+```
