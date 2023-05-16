@@ -1,17 +1,19 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpuid: 20230406 -> 20230505
-Date: Tue, 16 May 2023 10:09:19 +0000
-Message-ID: <232197.r1428221398@nixpkgs.nixlore.dev>
-In-Reply-To: <232197@nixpkgs.nixlore.dev>
-References: <232197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ansible-lint: 6.15.0 -> 6.16.0; ansible-compat: 4.0.2 -> 4.0.4; remove ansible-lint and ansible-doctor from python-modules
+Date: Tue, 16 May 2023 10:14:52 +0000
+Message-ID: <232115.r1428230446@nixpkgs.nixlore.dev>
+In-Reply-To: <232115@nixpkgs.nixlore.dev>
+References: <232115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232197#pullrequestreview-1428221398
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232115#pullrequestreview-1428230446
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: blitz <blitz@users.noreply.github.com>
+Looks good! Thanks!
+
+Reviewed-by: tboerger <tboerger@users.noreply.github.com>
