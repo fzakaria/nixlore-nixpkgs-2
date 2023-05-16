@@ -1,19 +1,15 @@
-From: "FossPrime" <FossPrime@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HiDPI support in Steam
-Date: Tue, 16 May 2023 13:18:39 +0000
-Message-ID: <133715.c1549662654@nixpkgs.nixlore.dev>
-In-Reply-To: <133715@nixpkgs.nixlore.dev>
-References: <133715@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 105: graylog-3.3.14: 2 advisories [9.8]
+Date: Tue, 16 May 2023 17:08:06 +0000
+Message-ID: <133959.c1550055968@nixpkgs.nixlore.dev>
+In-Reply-To: <133959@nixpkgs.nixlore.dev>
+References: <133959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133715#issuecomment-1549662654
-X-GitHub-Login: FossPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133959#issuecomment-1550055968
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was fixed in the latest Steam Beta Client... Just go to Settings -> Account -> Client Beta Participation -> Steam Beta Client and reboot.
-
-To undo it in the new client, go to Settings -> Interface ...
-
-They brought back GDK_SCALE env variable support, so make sure to remove that if you used it as a workaround. Worth mentioning, you can now override with a cli param `steam  -forcedesktopscaling 2`
+Fixed in #197524
