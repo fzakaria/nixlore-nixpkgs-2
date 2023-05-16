@@ -1,15 +1,25 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.33.2 -> 1.33.3
-Date: Tue, 16 May 2023 00:06:50 +0000
-Message-ID: <232045.merged.1684195610@nixpkgs.nixlore.dev>
-In-Reply-To: <232045@nixpkgs.nixlore.dev>
-References: <232045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] minimal-bootstrap: Parallelize + separate compilers & libs
+Date: Tue, 16 May 2023 00:16:24 +0000
+Message-ID: <231894.rc1194471381@nixpkgs.nixlore.dev>
+In-Reply-To: <231894.patch.23f849f49d98@nixpkgs.nixlore.dev>
+References: <231894@nixpkgs.nixlore.dev> <231894.patch.23f849f49d98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232045
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231894#discussion_r1194471381
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 926624a44b0f65df835e4e122b8d463fe602cca9.
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+> @@ -20,7 +20,9 @@ lib.makeScope
+>      mes = callPackage ./mes { };
+>      mes-libc = callPackage ./mes/libc.nix { };
+>  
+> -    inherit (callPackage ./stage0-posix { }) kaem m2libc mescc-tools mescc-tools-extra;
+> +    stage0-posix = callPackage ./stage0-posix { };
+> +
+> +    inherit (self.stage0-posix) kaem m2libc mescc-tools mescc-tools-extra;
+
+`self` not needed as this scope has `with self;`
