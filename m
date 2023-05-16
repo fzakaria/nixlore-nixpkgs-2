@@ -1,12 +1,12 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] kodiPackages.visualization-spectrum: init at 20.2.0
-Date: Tue, 16 May 2023 21:58:26 +0000
-Message-ID: <232306.patch.1d607222798d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] kodiPackages.visualization-shadertoy: init at 20.3.0
+Date: Tue, 16 May 2023 21:58:27 +0000
+Message-ID: <232306.patch.cd6a772b53ad@nixpkgs.nixlore.dev>
 In-Reply-To: <232306@nixpkgs.nixlore.dev>
 References: <232306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232306/commits/1d607222798d12e891c48417131e9d69f5b5a3ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232306/commits/cd6a772b53add9ac654fc5ba8e2852930920b56b
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,52 +14,52 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- .../addons/visualization-spectrum/default.nix | 25 +++++++++++++++++++
+ .../visualization-shadertoy/default.nix       | 25 +++++++++++++++++++
  pkgs/top-level/kodi-packages.nix              |  2 ++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/video/kodi/addons/visualization-spectrum/default.nix
+ create mode 100644 pkgs/applications/video/kodi/addons/visualization-shadertoy/default.nix
 
-diff --git a/pkgs/applications/video/kodi/addons/visualization-spectrum/default.nix b/pkgs/applications/video/kodi/addons/visualization-spectrum/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/visualization-shadertoy/default.nix b/pkgs/applications/video/kodi/addons/visualization-shadertoy/default.nix
 new file mode 100644
-index 000000000000..e4d44dd12bed
+index 000000000000..2b0b1b5b6eee
 --- /dev/null
-+++ b/pkgs/applications/video/kodi/addons/visualization-spectrum/default.nix
++++ b/pkgs/applications/video/kodi/addons/visualization-shadertoy/default.nix
 @@ -0,0 +1,25 @@
-+{ lib, rel, buildKodiBinaryAddon, fetchFromGitHub, pkg-config, glm, libGL }:
++{ lib, rel, buildKodiBinaryAddon, fetchFromGitHub, pkg-config, glm, libGL, jsoncpp }:
 +
 +buildKodiBinaryAddon rec {
-+  pname = "visualization-spectrum";
-+  namespace = "visualization.spectrum";
-+  version = "20.2.0";
++  pname = "visualization-shadertoy";
++  namespace = "visualization.shadertoy";
++  version = "20.3.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "xbmc";
 +    repo = namespace;
 +    rev = "${version}-${rel}";
-+    hash = "sha256-rl6eydHv0g646H7478UQboVp/OrKExQYJOiaVDeDRhE=";
++    hash = "sha256-PaHbEcB4gCC8gUzc7T49msI8f0xa2iXqSaYW/eqD8yw=";
 +  };
 +
-+  extraBuildInputs = [ pkg-config libGL ];
++  extraBuildInputs = [ pkg-config libGL jsoncpp ];
 +
 +  propagatedBuildInputs = [ glm ];
 +  meta = with lib; {
-+    homepage = "https://github.com/xbmc/visualization.spectrum";
-+    description = "Spectrum visualization for kodi";
++    homepage = "https://github.com/xbmc/visualization.shadertoy";
++    description = "Shadertoy visualization for kodi";
 +    platforms = platforms.all;
 +    license = licenses.gpl2Only;
 +    maintainers = teams.kodi.members;
 +  };
 +}
 diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-index 70a78bf95892..7080b58d7376 100644
+index 7080b58d7376..cf50b05a9f1d 100644
 --- a/pkgs/top-level/kodi-packages.nix
 +++ b/pkgs/top-level/kodi-packages.nix
 @@ -100,6 +100,8 @@ let self = rec {
  
    vfs-libarchive = callPackage ../applications/video/kodi/addons/vfs-libarchive { };
  
-+  visualization-spectrum = callPackage ../applications/video/kodi/addons/visualization-spectrum { };
++  visualization-shadertoy = callPackage ../applications/video/kodi/addons/visualization-shadertoy { };
 +
-   visualization-starburst = callPackage ../applications/video/kodi/addons/visualization-starburst { };
+   visualization-spectrum = callPackage ../applications/video/kodi/addons/visualization-spectrum { };
  
-   visualization-waveform = callPackage ../applications/video/kodi/addons/visualization-waveform { };
+   visualization-starburst = callPackage ../applications/video/kodi/addons/visualization-starburst { };
