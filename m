@@ -1,99 +1,90 @@
 From: "Philipp Bartsch" <phil@grmr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vectorscan: init at 5.4.9
-Date: Tue, 16 May 2023 23:19:04 +0000
-Message-ID: <232314.patch.d6ca06e7e211@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pyperscan: init at 0.2.2
+Date: Tue, 16 May 2023 23:19:05 +0000
+Message-ID: <232314.patch.9da29bf60b0e@nixpkgs.nixlore.dev>
 In-Reply-To: <232314@nixpkgs.nixlore.dev>
 References: <232314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232314/commits/d6ca06e7e21134f940860966de69d57f2376789b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232314/commits/9da29bf60b0eb52764466620837eb38f90d89188
 X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/vectorscan/default.nix          | 60 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/libraries/vectorscan/default.nix
+ .../python-modules/pyperscan/default.nix      | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyperscan/default.nix
 
-diff --git a/pkgs/development/libraries/vectorscan/default.nix b/pkgs/development/libraries/vectorscan/default.nix
+diff --git a/pkgs/development/python-modules/pyperscan/default.nix b/pkgs/development/python-modules/pyperscan/default.nix
 new file mode 100644
-index 000000000000..20fe3c93b9f1
+index 000000000000..954da379d7ed
 --- /dev/null
-+++ b/pkgs/development/libraries/vectorscan/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/pyperscan/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, cmake
-+, ragel
-+, util-linux
-+, python3
-+, boost
-+, enableShared ? !stdenv.hostPlatform.isStatic
++, buildPythonPackage
++, rustPlatform
++, pytestCheckHook
++, libiconv
++, vectorscan
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "vectorscan";
-+  version = "5.4.9";
++buildPythonPackage rec {
++  pname = "pyperscan";
++  version = "0.2.2";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "VectorCamp";
-+    repo = "vectorscan";
-+    rev = "vectorscan/${version}";
-+    hash = "sha256-V5Qgr8aH1H+ZoJ0IZ52HIDRZq+yIwHjLf3gU/ZhjjlY=";
++    owner = "vlaci";
++    repo = "pyperscan";
++    rev = "v${version}";
++    hash = "sha256-ioNGEmWy+lEzazF1RzMFS06jYLNYll3QSlWAF0AoU7Y=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    ragel
-+    util-linux
-+    python3
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-2zppyxJ+XaI/JCkp7s27/jgtSbwxnI4Yil5KT8WgrVI=";
++  };
++
++  nativeBuildInputs = with rustPlatform; [
++    bindgenHook
++    cargoSetupHook
++    maturinBuildHook
 +  ];
 +
-+  buildInputs = [
-+    boost
-+  ];
++  checkInputs = [ pytestCheckHook ];
 +
-+  cmakeFlags = lib.optional enableShared "-DBUILD_STATIC_AND_SHARED=ON"
-+    ++ [ "-DFAT_RUNTIME=${if stdenv.hostPlatform.isLinux then "ON" else "OFF"}" ]
-+    ++ lib.optional stdenv.hostPlatform.avx2Support "-DBUILD_AVX2=ON"
-+    ++ lib.optional stdenv.hostPlatform.avx512Support "-DBUILD_AVX512=ON"
-+  ;
++  buildInputs = [ vectorscan ] ++ lib.optional stdenv.isDarwin libiconv;
++
++  # Disable default features to use the system vectorscan library instead of a vendored one.
++  maturinBuildFlags = [ "--no-default-features" ];
++
++  pythonImportsCheck = [ "pyperscan" ];
 +
 +  meta = with lib; {
-+    description = "A portable fork of the high-performance regular expression matching library";
-+    longDescription = ''
-+      A fork of Intel's Hyperscan, modified to run on more platforms. Currently
-+      ARM NEON/ASIMD is 100% functional, and Power VSX are in development.
-+      ARM SVE2 will be implemented when hardware becomes accessible to the
-+      developers. More platforms will follow in the future, on demand/request.
-+
-+      Vectorscan will follow Intel's API and internal algorithms where possible,
-+      but will not hesitate to make code changes where it is thought of giving
-+      better performance or better portability. In addition, the code will be
-+      gradually simplified and made more uniform and all architecture specific
-+      code will be abstracted away.
-+    '';
-+    homepage = "https://www.vectorcamp.gr/vectorscan/";
-+    changelog = "https://github.com/VectorCamp/vectorscan/blob/${src.rev}/CHANGELOG.md";
++    description = "a hyperscan binding for Python, which supports vectorscan";
++    homepage = "https://github.com/vlaci/pyperscan";
 +    platforms = platforms.unix;
-+    license = with licenses; [ bsd3 /* and */ bsd2 /* and */ licenses.boost ];
++    license = with licenses; [ asl20 /* or */ mit ];
 +    maintainers = with maintainers; [ tnias vlaci ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1fa85865a376..aa5347f06819 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13400,6 +13400,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 54e547458708..c06077e3c347 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8971,6 +8971,8 @@ self: super: with self; {
  
-   vcstool = callPackage ../development/tools/vcstool { };
+   pyperclip = callPackage ../development/python-modules/pyperclip { };
  
-+  vectorscan = callPackage ../development/libraries/vectorscan { };
++  pyperscan = callPackage ../development/python-modules/pyperscan { };
 +
-   verco = callPackage ../applications/version-management/verco { };
+   pyperf = callPackage ../development/python-modules/pyperf { };
  
-   verilator = callPackage ../applications/science/electronics/verilator { };
+   pyphen = callPackage ../development/python-modules/pyphen { };
