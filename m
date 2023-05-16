@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faust: 2.54.9 -> 2.59.6
-Date: Tue, 16 May 2023 16:51:07 +0000
-Message-ID: <231700.c1550028650@nixpkgs.nixlore.dev>
-In-Reply-To: <231700@nixpkgs.nixlore.dev>
-References: <231700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linuxPackages.{nvidia_x11, nvidia_x11_legacy470, nvidia_340}: add patches for future kernel support
+Date: Tue, 16 May 2023 17:22:35 +0000
+Message-ID: <231681.c1550074771@nixpkgs.nixlore.dev>
+In-Reply-To: <231681@nixpkgs.nixlore.dev>
+References: <231681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231700#issuecomment-1550028650
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231681#issuecomment-1550074771
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.59.5 was a pre-release, 2.59.6 is a proper release.
+Did not test
