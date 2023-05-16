@@ -1,17 +1,19 @@
-From: "rumpelsepp" <rumpelsepp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallia: relax argcomplete constraint
-Date: Tue, 16 May 2023 10:47:22 +0000
-Message-ID: <232205.r1428288026@nixpkgs.nixlore.dev>
-In-Reply-To: <232205@nixpkgs.nixlore.dev>
-References: <232205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuid: 20230406 -> 20230505
+Date: Tue, 16 May 2023 10:51:36 +0000
+Message-ID: <232197.r1428294601@nixpkgs.nixlore.dev>
+In-Reply-To: <232197@nixpkgs.nixlore.dev>
+References: <232197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232205#pullrequestreview-1428288026
-X-GitHub-Login: rumpelsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232197#pullrequestreview-1428294601
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: rumpelsepp <rumpelsepp@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
