@@ -1,15 +1,19 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] craftos-pc: add basic tests
-Date: Tue, 16 May 2023 07:35:05 +0000
-Message-ID: <232159.c1549151379@nixpkgs.nixlore.dev>
-In-Reply-To: <232159@nixpkgs.nixlore.dev>
-References: <232159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ansible-lint: 6.15.0 -> 6.16.0; ansible-compat: 4.0.2 -> 4.0.4; remove ansible-lint and ansible-doctor from python-modules
+Date: Tue, 16 May 2023 07:35:53 +0000
+Message-ID: <232115.r1427916897@nixpkgs.nixlore.dev>
+In-Reply-To: <232115@nixpkgs.nixlore.dev>
+References: <232115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232159#issuecomment-1549151379
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232115#pullrequestreview-1427916897
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232159` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Should `ansible-later` also get moved on the next release?
+
+Reviewed-by: tboerger <tboerger@users.noreply.github.com>
