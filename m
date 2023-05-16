@@ -1,39 +1,76 @@
-From: "kylehendricks" <kylehendricks@users.noreply.github.com>
+From: "Kyle Hendricks" <kyle@hendricks.nu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gasket: moved to linux-kernels.nix
-Date: Tue, 16 May 2023 02:07:15 +0000
-Message-ID: <232136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gasket: moved to linux-kernels.nix
+Date: Tue, 16 May 2023 02:07:16 +0000
+Message-ID: <232136.patch.c048cfe481a0@nixpkgs.nixlore.dev>
+In-Reply-To: <232136@nixpkgs.nixlore.dev>
+References: <232136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232136/commits/c048cfe481a0d93ce6742346fe4a6db1588b05cc
 X-GitHub-Login: kylehendricks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Since this is a kernel module, this needs to be added to linux-kernels.nix so that it can be built for specific kernel versions.  I missed this when initially adding this package (my first contribution and first time building a kernel module).
+Since this is a kernel module, this needs to be added
+to be added to linux-kernels.nix so that it can be
+built for specific kernel versions
 
-###### Things done
+Appended the kernel make flags.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Set a minimum kernel version of 5.15 since it's failing to build on
+older kernels.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232136
-base-commit: 0f10e1681d87c273a5c4a6d1b51d0b419c363793
+ pkgs/os-specific/linux/gasket/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix           | 4 ----
+ pkgs/top-level/linux-kernels.nix          | 2 ++
+ 3 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/gasket/default.nix b/pkgs/os-specific/linux/gasket/default.nix
+index b9aebacca641..c1e81dfa9b71 100644
+--- a/pkgs/os-specific/linux/gasket/default.nix
++++ b/pkgs/os-specific/linux/gasket/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "fcnqCBh04e+w8g079JyuyY2RPu34M+/X+Q8ObE+42i4=";
+   };
+ 
+-  makeFlags = [
++  makeFlags = kernel.makeFlags ++ [
+     "-C"
+     "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     "M=$(PWD)"
+@@ -31,5 +31,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     maintainers = [ lib.maintainers.kylehendricks ];
+     platforms = platforms.linux;
++    broken = versionOlder kernel.version "5.15";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 37abeeeddcfa..02166fe01dc9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27842,10 +27842,6 @@ with pkgs;
+ 
+   fwts = callPackage ../os-specific/linux/fwts { };
+ 
+-  gasket = callPackage ../os-specific/linux/gasket {
+-    inherit (linuxPackages) kernel;
+-  };
+-
+   gobi_loader = callPackage ../os-specific/linux/gobi_loader { };
+ 
+   libossp_uuid = callPackage ../development/libraries/libossp-uuid { };
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index efd25b37fa60..e83a8ce2a25c 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -345,6 +345,8 @@ in {
+ 
+     fwts-efi-runtime = callPackage ../os-specific/linux/fwts/module.nix { };
+ 
++    gasket = callPackage ../os-specific/linux/gasket { };
++
+     gcadapter-oc-kmod = callPackage ../os-specific/linux/gcadapter-oc-kmod { };
+ 
+     hyperv-daemons = callPackage ../os-specific/linux/hyperv-daemons { };
