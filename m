@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.lazy_import: fix test, update license & description
-Date: Tue, 16 May 2023 11:51:19 +0000
-Message-ID: <232201.r1428396896@nixpkgs.nixlore.dev>
-In-Reply-To: <232201@nixpkgs.nixlore.dev>
-References: <232201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: init at 2023.16.0
+Date: Tue, 16 May 2023 11:52:23 +0000
+Message-ID: <232223.c1549516783@nixpkgs.nixlore.dev>
+In-Reply-To: <232223@nixpkgs.nixlore.dev>
+References: <232223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232201#pullrequestreview-1428396896
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232223#issuecomment-1549516783
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could also think about remove the module as it's unmaintained for over 5 years and nothing depends on it in Nixpkgs.
+Result of `nixpkgs-review pr 232223` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vscode-extensions.charliermarsh.ruff
