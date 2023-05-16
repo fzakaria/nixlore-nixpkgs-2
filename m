@@ -1,25 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sanjuuni: 0.3 -> 0.4
-Date: Tue, 16 May 2023 19:11:55 +0000
-Message-ID: <218516.rc1195589666@nixpkgs.nixlore.dev>
-In-Reply-To: <218516.patch.4591fc2d38ae@nixpkgs.nixlore.dev>
-References: <218516@nixpkgs.nixlore.dev> <218516.patch.4591fc2d38ae@nixpkgs.nixlore.dev>
+Date: Tue, 16 May 2023 19:29:09 +0000
+Message-ID: <218516.rc1195606339@nixpkgs.nixlore.dev>
+In-Reply-To: <218516.rc1195589423@nixpkgs.nixlore.dev>
+References: <218516@nixpkgs.nixlore.dev> <218516.rc1195589423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218516#discussion_r1195589666
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218516#discussion_r1195606339
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/graphics/sanjuuni/default.nix b/pkgs/tools/graphics/sanjuuni/default.nix
-> @@ -4,27 +4,27 @@
->  , pkg-config
->  , ffmpeg
->  , poco
-> +, ocl-icd
-> +, opencl-clhpp
-> +  # Opts
-> +, withOpenCL ? true
+> @@ -36,7 +36,8 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with lib; {
+>      homepage = "https://github.com/MCJack123/sanjuuni";
+> -    description = "A command-line tool that converts images and videos into a format that can be displayed in ComputerCraft";
+> +    description =
+> +      "A command-line tool that converts images and videos into a format that can be displayed in ComputerCraft";
 
-Why would you want to run the program without hardware acceleration?
+This formatting was added by nixpkgs-fmt; I'm going to leave it.
