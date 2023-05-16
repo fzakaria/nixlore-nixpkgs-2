@@ -1,23 +1,19 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/systems: strip kernel to avoid reference cycles
-Date: Tue, 16 May 2023 05:49:15 +0000
-Message-ID: <228018.rc1194641743@nixpkgs.nixlore.dev>
-In-Reply-To: <228018.rc1193532574@nixpkgs.nixlore.dev>
-References: <228018@nixpkgs.nixlore.dev> <228018.rc1193532574@nixpkgs.nixlore.dev>
+Date: Tue, 16 May 2023 07:32:35 +0000
+Message-ID: <228018.c1549148259@nixpkgs.nixlore.dev>
+In-Reply-To: <228018@nixpkgs.nixlore.dev>
+References: <228018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228018#discussion_r1194641743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228018#issuecomment-1549148259
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -230,6 +230,8 @@ stdenv.mkDerivation ({
->      # replicated here to apply to older versions.
->      # Makes __FILE__ relative to the build directory.
->      "KCPPFLAGS=-fmacro-prefix-map=$(sourceRoot)/="
-> +  ] ++ lib.optionals (kernelConf?target) [
-> +    "KBUILD_IMAGE=${kernelConf.target}"
+@alyssais [wrote](https://github.com/NixOS/nixpkgs/pull/228018#pullrequestreview-1406908571)
 
-It doesn't work there either.  I can't get this to work and I've run out of time.
+> > This is what I was trying to avoid — I'd rather have the stripping done by the kernel build system where it supports it, because they'll do a better job of setting the right flags, I think.
+
+I know that, stylistically, you were trying to avoid doing things this way, but no other solutions for the breakage caused by https://github.com/NixOS/nixpkgs/pull/221707 have arisen.  I can't get anything else to work and I have run out of time.
