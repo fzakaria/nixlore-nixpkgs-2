@@ -1,15 +1,31 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] add updateScript to various packages
-Date: Wed, 17 May 2023 09:24:19 +0000
-Message-ID: <231747.c1551053846@nixpkgs.nixlore.dev>
-In-Reply-To: <231747@nixpkgs.nixlore.dev>
-References: <231747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pretalx: init at 2.3.2
+Date: Wed, 17 May 2023 13:51:51 +0000
+Message-ID: <231684.rc1196559108@nixpkgs.nixlore.dev>
+In-Reply-To: <231684.patch.eebf10f83d2c@nixpkgs.nixlore.dev>
+References: <231684@nixpkgs.nixlore.dev> <231684.patch.eebf10f83d2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231747#issuecomment-1551053846
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231684#discussion_r1196559108
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched all the `gitUpdater`s to `nix-update-script`, updated the Tor Browser update script and checked that they all still work.
+> diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
+> @@ -0,0 +1,405 @@
+> [...]
+> +              description = mdDoc ''
+> +                Path to the log directory, that pretalx logs message to.
+> +              '';
+> +            };
+> +            static = mkOption {
+> +              type = types.path;
+> +              default = "${cfg.package.static}/";
+> +              defaultText = literalExpression "\${config.${options.services.pretalx.package}}.static/";
+
+TIL this is a thing, but the brackets seem mismatched.
+
+```suggestion
+              defaultText = literalExpression "\${config.${options.services.pretalx.package}.static}/";
+```
