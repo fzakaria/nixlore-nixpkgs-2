@@ -1,20 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strictdoc: 0.0.26 -> 0.0.40
-Date: Wed, 17 May 2023 19:48:59 +0000
-Message-ID: <232477.c1551960273@nixpkgs.nixlore.dev>
-In-Reply-To: <232477@nixpkgs.nixlore.dev>
-References: <232477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-notes: Mention services.syncthing changes due to RFC 42
+Date: Wed, 17 May 2023 19:50:08 +0000
+Message-ID: <232483.r1431463215@nixpkgs.nixlore.dev>
+In-Reply-To: <232483@nixpkgs.nixlore.dev>
+References: <232483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232477#issuecomment-1551960273
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232483#pullrequestreview-1431463215
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232477` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages failed to build:
-
-- strictdoc
-- strictdoc.dist
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
