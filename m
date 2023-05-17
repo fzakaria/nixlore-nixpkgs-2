@@ -1,23 +1,25 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CUDA-Team: provide new releases faster
-Date: Wed, 17 May 2023 13:09:58 +0000
-Message-ID: <232422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/thelounge: add package option
+Date: Wed, 17 May 2023 13:13:23 +0000
+Message-ID: <232339.rc1196499714@nixpkgs.nixlore.dev>
+In-Reply-To: <232339.patch.a0b7802372dc@nixpkgs.nixlore.dev>
+References: <232339@nixpkgs.nixlore.dev> <232339.patch.a0b7802372dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232422
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232339#discussion_r1196499714
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Provide new releases faster
+> diff --git a/nixos/modules/services/networking/thelounge.nix b/nixos/modules/services/networking/thelounge.nix
+> @@ -93,11 +95,11 @@ in
+>        serviceConfig = {
+>          User = "thelounge";
+>          StateDirectory = baseNameOf dataDir;
+> -        ExecStart = "${pkgs.thelounge}/bin/thelounge start";
+> +        ExecStart = "${cfg.package}/bin/thelounge start";
 
-This issue tracks the feature-level work done to ensure users of CUDA-related packages in Nixpkgs get access to new releases faster.
-
-- [ ] https://github.com/NixOS/nixpkgs/issues/232420 to reduce errors and breakages caused by package changes.
-- [ ] https://github.com/NixOS/nixpkgs/issues/224291 to simplify packaging.
-- [ ] Find more permanent build infrastructure to replace volunteer CPU-time to better populate our current Cachix binary cache.
-- [ ] https://github.com/NixOS/nixpkgs/issues/232440.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/232422
+```suggestion
+        ExecStart = "${getExe cfg.package} start";
+```
