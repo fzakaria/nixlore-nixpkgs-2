@@ -1,27 +1,31 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose: init at 3.11.2
+Subject: [PATCH 7/7] goflow2: change maintainers to wdz team
 Date: Wed, 17 May 2023 20:04:54 +0000
-Message-ID: <232485.rc1196999166@nixpkgs.nixlore.dev>
-In-Reply-To: <232485.patch.0f1dcf110409@nixpkgs.nixlore.dev>
-References: <232485@nixpkgs.nixlore.dev> <232485.patch.0f1dcf110409@nixpkgs.nixlore.dev>
+Message-ID: <232490.patch.4807c8b27308@nixpkgs.nixlore.dev>
+In-Reply-To: <232490@nixpkgs.nixlore.dev>
+References: <232490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232485#discussion_r1196999166
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232490/commits/4807c8b27308013fb7c1c1e5c5ee746bb5c3d012
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/goose/default.nix b/pkgs/tools/misc/goose/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  checkFlags = [ "-skip=${lib.concatStringsSep "|" [
-> +    # these also require a docker daemon
-> +    "TestClickUpDown"
-> +    "TestClickHouseFirstThree"
-> +  ]}" ];
-> +
-> +  vendorHash = "sha256-n5aUV+FXjfAmzToRH/v4Rq9/sUkmVaSvo32058q/3nE=";
+---
+ pkgs/tools/networking/goflow2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-could you move this right below `src`?
+diff --git a/pkgs/tools/networking/goflow2/default.nix b/pkgs/tools/networking/goflow2/default.nix
+index 1a339267713f..fda39538014d 100644
+--- a/pkgs/tools/networking/goflow2/default.nix
++++ b/pkgs/tools/networking/goflow2/default.nix
+@@ -26,7 +26,7 @@ buildGoModule rec {
+     description = "High performance sFlow/IPFIX/NetFlow Collector";
+     homepage = "https://github.com/netsampler/goflow2";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ yuka ];
++    maintainers = teams.wdz.members;
+     mainProgram = "goflow2";
+   };
+ }
