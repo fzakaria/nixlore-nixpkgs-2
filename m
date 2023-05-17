@@ -1,15 +1,23 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "CedricFinance" <CedricFinance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.conda: disable on python 3.10+
-Date: Wed, 17 May 2023 20:23:01 +0000
-Message-ID: <232466.merged.1684354981@nixpkgs.nixlore.dev>
-In-Reply-To: <232466@nixpkgs.nixlore.dev>
-References: <232466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.snapcast: 2.3.2 -> 2.3.3
+Date: Wed, 17 May 2023 20:26:13 +0000
+Message-ID: <232481.c1552026598@nixpkgs.nixlore.dev>
+In-Reply-To: <232481@nixpkgs.nixlore.dev>
+References: <232481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232466
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232481#issuecomment-1552026598
+X-GitHub-Login: CedricFinance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fc7433df2e7d4e4e956c57a2018c712d58c402e.
+Result of `nixpkgs-review pr 232481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.snapcast
+- python310Packages.snapcast
+- python310Packages.snapcast.dist
+- python311Packages.snapcast
+- python311Packages.snapcast.dist
