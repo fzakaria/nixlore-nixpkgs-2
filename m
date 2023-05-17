@@ -1,23 +1,25 @@
-From: "YBeaugnon" <YBeaugnon@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libvirtd: hooks support
-Date: Wed, 17 May 2023 15:16:04 +0000
-Message-ID: <232250.rc1196689203@nixpkgs.nixlore.dev>
-In-Reply-To: <232250.rc1195440967@nixpkgs.nixlore.dev>
-References: <232250@nixpkgs.nixlore.dev> <232250.rc1195440967@nixpkgs.nixlore.dev>
+Subject: Package request: watt-toolkit
+Date: Wed, 17 May 2023 15:20:16 +0000
+Message-ID: <232449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232250#discussion_r1196689203
-X-GitHub-Login: YBeaugnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232449
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-> @@ -335,6 +397,24 @@ in
->            ln -s --force ${ovmfpackage}/FV/AAVMF_VARS.fd /run/${dirName}/nix-ovmf/
->            ln -s --force ${ovmfpackage}/FV/OVMF_VARS.fd /run/${dirName}/nix-ovmf/
->          '')}
-> +
-> +        # Symlink hooks to /var/lib
+**Project description**
 
-I pushed a commit with de-duplication, but i am not entirely convinced by my code.
+「Watt Toolkit」是一个开源跨平台的多功能游戏工具箱，此工具的大部分功能都是需要您下载安装 Steam 才能使用。
+
+**Metadata**
+
+* homepage URL: https://steampp.net/
+* source URL:  https://github.com/BeyondDimension/SteamTools
+* license: gpl v3
+* platforms: linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232449
