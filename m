@@ -1,15 +1,23 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pipInstallHook: avoid producing wrong direct_url.json file
-Date: Wed, 17 May 2023 12:19:45 +0000
-Message-ID: <229472.c1551291107@nixpkgs.nixlore.dev>
-In-Reply-To: <229472@nixpkgs.nixlore.dev>
-References: <229472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: disable unlock timeout with systemd
+Date: Wed, 17 May 2023 13:22:32 +0000
+Message-ID: <229318.rc1196516400@nixpkgs.nixlore.dev>
+In-Reply-To: <229318.rc1186729754@nixpkgs.nixlore.dev>
+References: <229318@nixpkgs.nixlore.dev> <229318.rc1186729754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229472#issuecomment-1551291107
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229318#discussion_r1196516400
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix in https://github.com/NixOS/nixpkgs/pull/232414.
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -159,7 +167,7 @@ let
+>                    tries=3
+>                    success=false
+>                    while [[ $success != true ]] && [[ $tries -gt 0 ]]; do
+> -                    ${systemd}/bin/systemd-ask-password "Enter key for $ds:" | ${cfgZfs.package}/sbin/zfs load-key "$ds" \
+> +                    ${systemd}/bin/systemd-ask-password --timeout=0 "Enter key for $ds:" | ${cfgZfs.package}/sbin/zfs load-key "$ds" \
+
+@ReneHollander Yea, the amount of time it will loop trying to import the pool. Probably can be a separate PR though.
