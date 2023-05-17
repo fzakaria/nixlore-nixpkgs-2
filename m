@@ -1,23 +1,30 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages.nsight_systems: `nsys-ui` binary fails to start
-Date: Wed, 17 May 2023 20:28:54 +0000
-Message-ID: <232458.c1552032596@nixpkgs.nixlore.dev>
-In-Reply-To: <232458@nixpkgs.nixlore.dev>
-References: <232458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyperscan: init at 0.2.2
+Date: Wed, 17 May 2023 20:30:32 +0000
+Message-ID: <232314.rc1197021119@nixpkgs.nixlore.dev>
+In-Reply-To: <232314.patch.d6ca06e7e211@nixpkgs.nixlore.dev>
+References: <232314@nixpkgs.nixlore.dev> <232314.patch.d6ca06e7e211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232458#issuecomment-1552032596
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232314#discussion_r1197021119
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuela Ah, sorry! I had actually been running `nix-shell ./. -p cudatoolkit --command nsys-ui` from a local nixpkgs checkout, and so I assumed I was using master. But it seems like this did not have the intended effect (https://github.com/NixOS/nix/issues/459) and I was instead using the system nixpkgs channel version (which is 897876e).
+> diff --git a/pkgs/development/libraries/vectorscan/default.nix b/pkgs/development/libraries/vectorscan/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +      but will not hesitate to make code changes where it is thought of giving
+> +      better performance or better portability. In addition, the code will be
+> +      gradually simplified and made more uniform and all architecture specific
+> +      code will be abstracted away.
+> +    '';
+> +    homepage = "https://www.vectorcamp.gr/vectorscan/";
+> +    changelog = "https://github.com/VectorCamp/vectorscan/blob/${src.rev}/CHANGELOG.md";
+> +    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
 
-Using the correct command,
-
+```suggestion
+    platforms = platforms.unix;
 ```
-NIX_PATH=nixpkgs=. nix-shell -p cudatoolkit --command nsys-ui
-```
-
-it works as expected! (with or without `--pure`). So it seems as if this has already been fixed in master. Thanks for your response, and apologies for the noise.
+more or less for our purposes
