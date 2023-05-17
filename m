@@ -1,37 +1,27 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "daniyalsuri6" <daniyalsuri6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weston: 11.0.1 -> 11.0.2
-Date: Wed, 17 May 2023 17:47:08 +0000
-Message-ID: <232470.patch.03494ecbf562@nixpkgs.nixlore.dev>
-In-Reply-To: <232470@nixpkgs.nixlore.dev>
-References: <232470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] okta-aws-cli: init at version 1.0.1
+Date: Wed, 17 May 2023 17:51:11 +0000
+Message-ID: <232097.rc1196873411@nixpkgs.nixlore.dev>
+In-Reply-To: <232097.rc1196847453@nixpkgs.nixlore.dev>
+References: <232097@nixpkgs.nixlore.dev> <232097.rc1196847453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232470/commits/03494ecbf56203b5d5fe2a17b44962d3dc1c5ad8
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232097#discussion_r1196873411
+X-GitHub-Login: daniyalsuri6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/weston/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/admin/okta-aws-cli/default.nix b/pkgs/tools/admin/okta-aws-cli/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo   = "okta-aws-cli";
+> +    rev    = "v${version}";
+> +    sha256 = "1qlc04fydcqnifbhrzdw63wq3ndzsyzp4s1bdvfhvizbhdi03mpp";
+> +  };
+> +
+> +  vendorSha256 = "1gzaadpf9zrci7yv88f434mvc7gralb7dj6wl6r4vsv3qk291680";
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
-index 21eeb3949a1b..13dd27e93865 100644
---- a/pkgs/applications/window-managers/weston/default.nix
-+++ b/pkgs/applications/window-managers/weston/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "weston";
--  version = "11.0.1";
-+  version = "11.0.2";
- 
-   src = fetchurl {
--    url = "https://gitlab.freedesktop.org/wayland/weston/uploads/f5648c818fba5432edc3ea63c4db4813/weston-${version}.tar.xz";
--    sha256 = "sha256-pBP2jCUpV/wxkcNlCCPsNWrowSTMwMtEDaXNxOLLnlc=";
-+    url = "https://gitlab.freedesktop.org/wayland/weston/-/releases/${version}/downloads/weston-${version}.tar.xz";
-+    hash = "sha256-ckB1LO8LfeYiuvi9U0jmP8axnwLvgklhsq3Rd9llKVI=";
-   };
- 
-   depsBuildBuild = [ pkg-config ];
+removed it
