@@ -1,63 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] python310Packages.pyproject-hooks: Bootstrap package
-Date: Wed, 17 May 2023 15:42:50 +0000
-Message-ID: <232451.patch.c973046ca9db@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] python310Packages.wheel: 0.38.4 -> 0.40.0
+Date: Wed, 17 May 2023 15:42:51 +0000
+Message-ID: <232451.patch.2759ff22df6b@nixpkgs.nixlore.dev>
 In-Reply-To: <232451@nixpkgs.nixlore.dev>
 References: <232451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232451/commits/c973046ca9dbc6a396c681ea74d2303c1fca22a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232451/commits/2759ff22df6b1936d69fae76e445b11bf0c665cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyproject-hooks/default.nix               | 27 ++++++++++++++++---
- 1 file changed, 24 insertions(+), 3 deletions(-)
+ .../python-modules/wheel/default.nix          | 31 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyproject-hooks/default.nix b/pkgs/development/python-modules/pyproject-hooks/default.nix
-index 76bf3902c3d2..e19bca23179c 100644
---- a/pkgs/development/python-modules/pyproject-hooks/default.nix
-+++ b/pkgs/development/python-modules/pyproject-hooks/default.nix
-@@ -1,7 +1,13 @@
+diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
+index 3be508a0ec59..40598c99f1fd 100644
+--- a/pkgs/development/python-modules/wheel/default.nix
++++ b/pkgs/development/python-modules/wheel/default.nix
+@@ -1,20 +1,25 @@
  { lib
  , buildPythonPackage
- , fetchPypi
+ , fetchFromGitHub
+-, bootstrapped-pip
+-, setuptools
 +
 +# build
- , flit-core
-+, installer
++, flit-core
 +, python
 +
-+# tests
- , pytestCheckHook
- , pythonOlder
- , setuptools
-@@ -12,11 +18,11 @@
++# install
++, installer
+ }:
+ 
  buildPythonPackage rec {
-   pname = "pyproject-hooks";
-   version = "1.0.0";
--  format = "pyproject";
-+  format = "other";
+   pname = "wheel";
+-  version = "0.38.4";
++  version = "0.40.0";
+   format = "other";
  
-   disabled = pythonOlder "3.7";
- 
--  src = fetchPypi rec {
-+  src = fetchPypi {
-     pname = "pyproject_hooks";
-     inherit version;
-     hash = "sha256-8nGymLl/WVXVP7ErcsH7GUjCLBprcLMVxUztrKAmTvU=";
-@@ -24,6 +30,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-yZLU0t/nz6kfnnoLL15bybOxN4+SJUaTJsCpGffl1QU=";
++    hash = "sha256-WZ0KUy2Y6uWoalwQ1jxipo2XvLHlxMoCqbpNWW6H4PQ=";
+     name = "${pname}-${version}-source";
+     postFetch = ''
+       cd $out
+@@ -25,10 +30,22 @@ buildPythonPackage rec {
+   };
  
    nativeBuildInputs = [
-     flit-core
+-    bootstrapped-pip
+-    setuptools
++    flit-core
 +    installer
-   ];
- 
-   propagatedBuildInputs = [
-@@ -31,6 +38,20 @@ buildPythonPackage rec {
-     tomli
    ];
  
 +  buildPhase = ''
@@ -72,16 +72,14 @@ index 76bf3902c3d2..e19bca23179c 100644
 +    runHook postInstall
 +  '';
 +
-+  doCheck = false;
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     setuptools
-@@ -52,6 +73,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/pypa/pyproject-hooks";
-     changelog = "https://github.com/pypa/pyproject-hooks/blob/v${version}/docs/changelog.rst";
-     license = licenses.mit;
--    maintainers = with maintainers; [ hexa ];
+   # No tests in archive
+   doCheck = false;
+   pythonImportsCheck = [ "wheel" ];
+@@ -52,6 +69,6 @@ buildPythonPackage rec {
+       and as such there is no stable, public API.
+     '';
+     license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ siriobalmelli ];
 +    maintainers = teams.python.members;
    };
  }
