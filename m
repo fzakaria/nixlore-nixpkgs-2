@@ -1,42 +1,38 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/35] phpunit: use `buildComposerProject` builder
-Date: Wed, 17 May 2023 15:30:03 +0000
-Message-ID: <232450.patch.29674e7c309e@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/35] phpPackages.psalm: use `buildComposerProject` builder
+Date: Wed, 17 May 2023 15:30:04 +0000
+Message-ID: <232450.patch.d6f96d26b33e@nixpkgs.nixlore.dev>
 In-Reply-To: <232450@nixpkgs.nixlore.dev>
 References: <232450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232450/commits/29674e7c309e8f7dfa36fb0146407437070482be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232450/commits/d6f96d26b33e2e58e014c0fee1a47ecfcdc6fb63
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/phpunit/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/php-packages/psalm/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/phpunit/default.nix b/pkgs/development/tools/misc/phpunit/default.nix
-index dccb1793c7da..8815c993485b 100644
---- a/pkgs/development/tools/misc/phpunit/default.nix
-+++ b/pkgs/development/tools/misc/phpunit/default.nix
-@@ -14,14 +14,14 @@ php.buildComposerProject (finalAttrs: {
+diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
+index 6edb8a89956f..34b8a0c3a44a 100644
+--- a/pkgs/development/php-packages/psalm/default.nix
++++ b/pkgs/development/php-packages/psalm/default.nix
+@@ -14,7 +14,7 @@ php.buildComposerProject (finalAttrs: {
    # TODO: Open a PR against https://github.com/sebastianbergmann/phpunit
    # Missing `composer.lock` from the repository.
    composerLock = ./composer.lock;
--  vendorHash = "sha256-AWCDfZk+BB5/0Gzs73Lcl/FztiKLbZFdRhU9aRZ1bPg=";
-+  vendorHash = "sha256-O5ZstTitA/4KNwuAeJg2tS+ua9qsflzaRVf3k1NerBE=";
+-  vendorHash = "sha256-f4hlAaEah6u9FJ6/G7pj7pHLVnP0oAGFhdZLKpNqdQ8=";
++  vendorHash = "sha256-RkNzRWYByPs8OGPDx7WbZP+LpO56Aj7zYqP4tE5VQs8=";
  
--  meta = with lib; {
-+  meta = {
-     description = "PHP Unit Testing framework";
--    license = licenses.bsd3;
-+    license = lib.licenses.bsd3;
-     homepage = "https://phpunit.de";
-     changelog = "https://github.com/sebastianbergmann/phpunit/blob/${finalAttrs.version}/ChangeLog-${lib.versions.majorMinor finalAttrs.version}.md";
--    maintainers = with maintainers; [ onny ] ++ teams.php.members;
--    platforms = platforms.all;
-+    maintainers = [ lib.maintainers.onny ] ++ lib.teams.php.members;
+   meta = {
+     changelog = "https://github.com/vimeo/psalm/releases/tag/${finalAttrs.version}";
+@@ -22,5 +22,6 @@ php.buildComposerProject (finalAttrs: {
+     license = lib.licenses.mit;
+     homepage = "https://github.com/vimeo/psalm";
+     maintainers = lib.teams.php.members;
 +    platforms = lib.platforms.all;
    };
  })
