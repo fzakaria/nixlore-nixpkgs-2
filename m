@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gst_all_1.gst-plugins-rs: init at 0.10.7, mopidy-spotify: re-init at unstable-2023-04-21
-Date: Wed, 17 May 2023 14:49:03 +0000
-Message-ID: <225143.rc1196643177@nixpkgs.nixlore.dev>
+Date: Wed, 17 May 2023 14:57:03 +0000
+Message-ID: <225143.rc1196655498@nixpkgs.nixlore.dev>
 In-Reply-To: <225143.rc1190433415@nixpkgs.nixlore.dev>
 References: <225143@nixpkgs.nixlore.dev> <225143.rc1190433415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225143#discussion_r1196643177
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225143#discussion_r1196655498
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# specify a limited set of plugins to build if not all supported plugins
 > +, plugins ? null
 
-Then we leave it like it is. Should be generally fine.
+I'll try to make a push in a few to at least make the comment clearer, just so no one else has that confusion
