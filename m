@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lldap
-Date: Sat, 29 Apr 2023 19:24:14 +0000
-Message-ID: <142275.closed.1682796254@nixpkgs.nixlore.dev>
-In-Reply-To: <142275@nixpkgs.nixlore.dev>
-References: <142275@nixpkgs.nixlore.dev>
+Subject: Re: ejabberd 21.12
+Date: Wed, 17 May 2023 06:44:09 +0000
+Message-ID: <142465.c1550834518@nixpkgs.nixlore.dev>
+In-Reply-To: <142465@nixpkgs.nixlore.dev>
+References: <142465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142275
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142465#issuecomment-1550834518
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/blob/60c84c8841fb3eef80f28e942a52b601625ed0c0/pkgs/servers/xmpp/ejabberd/default.nix#L18
