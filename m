@@ -1,48 +1,36 @@
 From: "SamLukeYes" <samlukeyes123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] clash-verge: use clash and clash-meta from nixpkgs
-Date: Wed, 17 May 2023 08:03:49 +0000
-Message-ID: <232373.patch.a709181137c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] clash-verge: 1.3.1 -> 1.3.2
+Date: Wed, 17 May 2023 08:03:50 +0000
+Message-ID: <232373.patch.b9ed6e1919bd@nixpkgs.nixlore.dev>
 In-Reply-To: <232373@nixpkgs.nixlore.dev>
 References: <232373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232373/commits/a709181137c3a88a078ccc7fff204b18e4cbf7e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232373/commits/b9ed6e1919bddb94f543c843c08b297849008fe4
 X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/clash-verge/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/applications/networking/clash-verge/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/clash-verge/default.nix b/pkgs/applications/networking/clash-verge/default.nix
-index 8aed4a068e92..435633e3ddd8 100644
+index 435633e3ddd8..2ebc2c095b70 100644
 --- a/pkgs/applications/networking/clash-verge/default.nix
 +++ b/pkgs/applications/networking/clash-verge/default.nix
-@@ -4,6 +4,8 @@
- , dpkg
- , wrapGAppsHook
- , autoPatchelfHook
-+, clash
-+, clash-meta
- , openssl
- , webkitgtk
- , udev
-@@ -41,10 +43,16 @@ stdenv.mkDerivation rec {
+@@ -14,11 +14,11 @@
  
-     mkdir -p $out/bin
-     mv usr/* $out
-+    rm $out/bin/{clash,clash-meta}
+ stdenv.mkDerivation rec {
+   pname = "clash-verge";
+-  version = "1.3.1";
++  version = "1.3.2";
  
-     runHook postInstall
-   '';
+   src = fetchurl {
+     url = "https://github.com/zzzgydi/clash-verge/releases/download/v${version}/clash-verge_${version}_amd64.deb";
+-    hash = "sha256-AEOFMKxrkPditf5ks++tII6zeuH72Fxw/TVtZeXS3v4=";
++    hash = "sha256-46+7P9WH85fC3m+5LQHpvZX2ggeH6djoO53fQxQJdYk=";
+   };
  
-+  postFixup = ''
-+    ln -s ${lib.getExe clash} $out/bin/clash
-+    ln -s ${lib.getExe clash-meta} $out/bin/clash-meta
-+  '';
-+
-   meta = with lib; {
-     description = "A Clash GUI based on tauri";
-     homepage = "https://github.com/zzzgydi/clash-verge";
+   nativeBuildInputs = [
