@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trippy: 0.7.0 -> 0.8.0
-Date: Wed, 17 May 2023 15:01:32 +0000
-Message-ID: <232044.merged.1684335692@nixpkgs.nixlore.dev>
-In-Reply-To: <232044@nixpkgs.nixlore.dev>
-References: <232044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpkgconf: 1.9.4 -> 1.9.5
+Date: Wed, 17 May 2023 23:33:28 +0000
+Message-ID: <231991.merged.1684366408@nixpkgs.nixlore.dev>
+In-Reply-To: <231991@nixpkgs.nixlore.dev>
+References: <231991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232044
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231991
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6c09dee089f83c123f76f738b9a50df83e4154e.
+Merged into master as 6af0201b5896da085a3d2d5d2abc9b695346c10e.
