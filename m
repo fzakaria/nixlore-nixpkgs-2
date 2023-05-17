@@ -1,69 +1,65 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python310Packages.tomli: boostrap package
-Date: Wed, 17 May 2023 15:42:49 +0000
-Message-ID: <232451.patch.78ee28c7c666@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python310Packages.pyproject-hooks: Bootstrap package
+Date: Wed, 17 May 2023 15:42:50 +0000
+Message-ID: <232451.patch.c973046ca9db@nixpkgs.nixlore.dev>
 In-Reply-To: <232451@nixpkgs.nixlore.dev>
 References: <232451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232451/commits/78ee28c7c666049a283d05479c133df53f0b19cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232451/commits/c973046ca9dbc6a396c681ea74d2303c1fca22a3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tomli/default.nix          | 42 +++++++++++++++----
- 1 file changed, 33 insertions(+), 9 deletions(-)
+ .../pyproject-hooks/default.nix               | 27 ++++++++++++++++---
+ 1 file changed, 24 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tomli/default.nix b/pkgs/development/python-modules/tomli/default.nix
-index 8f96a82ad6b8..5cbeec7ab621 100644
---- a/pkgs/development/python-modules/tomli/default.nix
-+++ b/pkgs/development/python-modules/tomli/default.nix
-@@ -1,13 +1,18 @@
+diff --git a/pkgs/development/python-modules/pyproject-hooks/default.nix b/pkgs/development/python-modules/pyproject-hooks/default.nix
+index 76bf3902c3d2..e19bca23179c 100644
+--- a/pkgs/development/python-modules/pyproject-hooks/default.nix
++++ b/pkgs/development/python-modules/pyproject-hooks/default.nix
+@@ -1,7 +1,13 @@
  { lib
  , buildPythonPackage
--, callPackage
- , fetchFromGitHub
+ , fetchPypi
 +
-+# bootstrap
++# build
  , flit-core
 +, installer
 +, python
 +
 +# tests
- , unittestCheckHook
- 
--  # important downstream dependencies
--, flit
-+ # important downstream dependencies
- , black
-+, flit
- , mypy
- , setuptools-scm
- }:
-@@ -15,20 +20,39 @@
+ , pytestCheckHook
+ , pythonOlder
+ , setuptools
+@@ -12,11 +18,11 @@
  buildPythonPackage rec {
-   pname = "tomli";
-   version = "2.0.1";
+   pname = "pyproject-hooks";
+   version = "1.0.0";
 -  format = "pyproject";
 +  format = "other";
  
-   src = fetchFromGitHub {
-     owner = "hukkin";
--    repo = pname;
--    rev = version;
-+    repo = "tomli";
-+    rev = "refs/tags/${version}";
-     hash = "sha256-v0ZMrHIIaGeORwD4JiBeLthmnKZODK5odZVL0SY4etA=";
-   };
+   disabled = pythonOlder "3.7";
  
--  nativeBuildInputs = [ flit-core ];
-+  nativeBuildInputs = [
-+    flit-core
+-  src = fetchPypi rec {
++  src = fetchPypi {
+     pname = "pyproject_hooks";
+     inherit version;
+     hash = "sha256-8nGymLl/WVXVP7ErcsH7GUjCLBprcLMVxUztrKAmTvU=";
+@@ -24,6 +30,7 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [
+     flit-core
 +    installer
-+  ];
-+
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -31,6 +38,20 @@ buildPythonPackage rec {
+     tomli
+   ];
+ 
 +  buildPhase = ''
 +    runHook preBuild
 +    ${python.interpreter} -m flit_core.wheel
@@ -75,16 +71,17 @@ index 8f96a82ad6b8..5cbeec7ab621 100644
 +    ${python.interpreter} -m installer --prefix "$out" dist/*.whl
 +    runHook postInstall
 +  '';
- 
--  nativeCheckInputs = [ unittestCheckHook ];
-+  pythonImportsCheck = [
-+    "tomli"
-+  ];
- 
--  pythonImportsCheck = [ "tomli" ];
-+  nativeCheckInputs = [
-+    unittestCheckHook
-+  ];
- 
-   passthru.tests = {
-     # test downstream dependencies
++
++  doCheck = false;
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     setuptools
+@@ -52,6 +73,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/pypa/pyproject-hooks";
+     changelog = "https://github.com/pypa/pyproject-hooks/blob/v${version}/docs/changelog.rst";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ hexa ];
++    maintainers = teams.python.members;
+   };
+ }
