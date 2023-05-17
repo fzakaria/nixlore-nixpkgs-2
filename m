@@ -1,44 +1,86 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <68489118+Tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] poco: 1.11.1 -> 1.12.4
-Date: Wed, 17 May 2023 03:41:54 +0000
-Message-ID: <232340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] poco: 1.11.1 -> 1.12.4
+Date: Wed, 17 May 2023 03:41:55 +0000
+Message-ID: <232340.patch.517223271d1d@nixpkgs.nixlore.dev>
+In-Reply-To: <232340@nixpkgs.nixlore.dev>
+References: <232340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232340/commits/517223271d1d29f67d3987c1bf8c317250354852
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Changelog: https://github.com/pocoproject/poco/blob/devel/CHANGELOG
 
 This commit also changes `src` to pull directly from GitHub.
-
-Related: #232337
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232340
-base-commit: 6d622046e5c67862a79cd61d6c91a6e64ab1f21a
+ pkgs/development/libraries/poco/default.nix | 40 ++++++++-------------
+ 1 file changed, 15 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/development/libraries/poco/default.nix b/pkgs/development/libraries/poco/default.nix
+index 0e42ff730c8a..7d2ee79e2b82 100644
+--- a/pkgs/development/libraries/poco/default.nix
++++ b/pkgs/development/libraries/poco/default.nix
+@@ -1,38 +1,21 @@
+-{ lib, stdenv, fetchurl, fetchpatch, cmake, pkg-config, zlib, pcre, expat, sqlite, openssl, unixODBC, libmysqlclient }:
++{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, zlib, pcre2, expat, sqlite, openssl, unixODBC, libmysqlclient }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "poco";
+ 
+-  version = "1.11.1";
++  version = "1.12.4";
+ 
+-  src = fetchurl {
+-    url = "https://pocoproject.org/releases/${pname}-${version}/${pname}-${version}-all.tar.gz";
+-    sha256 = "sha256-MczOYCAEcnAAO/tbDafirUMohMI9PNUJyG9HzzpeXSo=";
++  src = fetchFromGitHub {
++    owner = "pocoproject";
++    repo = "poco";
++    sha256 = "sha256-gQ97fkoTGI6yuMPjEsITfapH9FSQieR8rcrPR1nExxc=";
++    rev = "poco-${version}-release";
+   };
+ 
+-  patches = [
+-    # Use GNUInstallDirs (https://github.com/pocoproject/poco/pull/3503)
+-    (fetchpatch {
+-      name = "use-gnuinstalldirs.patch";
+-      url = "https://github.com/pocoproject/poco/commit/16a2a74f6c28c6e6baca2ba26b4964b51d8a1b74.patch";
+-      sha256 = "sha256-mkemG8UemJEUQxae1trKakhnJFJW0AufDYFAbmnINbY=";
+-      # Files not included in release tarball
+-      excludes = [
+-        "Encodings/Compiler/CMakeLists.txt"
+-        "PocoDoc/CMakeLists.txt"
+-        "NetSSL_Win/CMakeLists.txt"
+-        "PDF/CMakeLists.txt"
+-        "SevenZip/CMakeLists.txt"
+-        "ApacheConnector/CMakeLists.txt"
+-        "CppParser/CMakeLists.txt"
+-      ];
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+   buildInputs = [ unixODBC libmysqlclient ];
+-  propagatedBuildInputs = [ zlib pcre expat sqlite openssl ];
++  propagatedBuildInputs = [ zlib pcre2 expat sqlite openssl ];
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -43,6 +26,13 @@ stdenv.mkDerivation rec {
+     "-DPOCO_UNBUNDLED=ON"
+   ];
+ 
++  postFixup = ''
++    grep -rlF INTERFACE_INCLUDE_DIRECTORIES "$dev/lib/cmake/Poco" | while read -r f; do
++      substituteInPlace "$f" \
++        --replace "$"'{_IMPORT_PREFIX}/include' ""
++    done
++  '';
++
+   meta = with lib; {
+     homepage = "https://pocoproject.org/";
+     description = "Cross-platform C++ libraries with a network/internet focus";
