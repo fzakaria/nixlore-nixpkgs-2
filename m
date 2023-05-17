@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "kylechui" <kylechui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: only disable aligned_alloc for darwin build/host/target platforms
-Date: Tue, 16 May 2023 23:43:17 +0000
-Message-ID: <226290.merged.1684280597@nixpkgs.nixlore.dev>
-In-Reply-To: <226290@nixpkgs.nixlore.dev>
-References: <226290@nixpkgs.nixlore.dev>
+Subject: Re: `keyd` only remaps laptop keyboard
+Date: Wed, 17 May 2023 02:02:01 +0000
+Message-ID: <226346.c1550580413@nixpkgs.nixlore.dev>
+In-Reply-To: <226346@nixpkgs.nixlore.dev>
+References: <226346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226290
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226346#issuecomment-1550580413
+X-GitHub-Login: kylechui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8d2846edbba509300e44a7a27e912af835aebf4f.
+I'm still a bit new to Nix, and couldn't find out how to update the packages repository. Since I'm using Home-manager with a flake, I thought that rebuilding might do the trick but it doesn't seem to be the case, nor did `nix-channel --update`. How would I update `nixpkgs` itself?
