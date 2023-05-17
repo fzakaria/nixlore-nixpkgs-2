@@ -1,66 +1,95 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] python310Packages.bootstrapped-pip: Provide flit-core to build wheel
-Date: Wed, 17 May 2023 15:42:47 +0000
-Message-ID: <232451.patch.61836dc6e23a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] python310Packages.installer: bootstrap package
+Date: Wed, 17 May 2023 15:42:48 +0000
+Message-ID: <232451.patch.7203705c234b@nixpkgs.nixlore.dev>
 In-Reply-To: <232451@nixpkgs.nixlore.dev>
 References: <232451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232451/commits/61836dc6e23a4be2d648bc118f5a1f0f3a4098bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232451/commits/7203705c234b260fdfcf7f7f87b90fd140a330ff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and make sure that flit has a deterministic output name.
 ---
- .../python-modules/bootstrapped-pip/default.nix            | 7 ++++---
- pkgs/development/python-modules/flit/default.nix           | 1 +
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/installer/default.nix      | 44 +++++++++++++++----
+ 1 file changed, 36 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bootstrapped-pip/default.nix b/pkgs/development/python-modules/bootstrapped-pip/default.nix
-index a83cfc02849d..d2e6e830b289 100644
---- a/pkgs/development/python-modules/bootstrapped-pip/default.nix
-+++ b/pkgs/development/python-modules/bootstrapped-pip/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, python, makeWrapper, unzip
- , pipInstallHook
- , setuptoolsBuildHook
--, wheel, pip, setuptools
-+, wheel, pip, setuptools, flit
+diff --git a/pkgs/development/python-modules/installer/default.nix b/pkgs/development/python-modules/installer/default.nix
+index 9d3c8185322a..ff8d59272f80 100644
+--- a/pkgs/development/python-modules/installer/default.nix
++++ b/pkgs/development/python-modules/installer/default.nix
+@@ -1,36 +1,64 @@
+ { lib
+ , buildPythonPackage
+-, pythonOlder
+ , fetchFromGitHub
+-, pytestCheckHook
++
++# bootstrap
+ , flit-core
++, python
++
++# tests
++, installer
+ , mock
++, pytestCheckHook
  }:
  
- stdenv.mkDerivation rec {
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-   inherit (pip) version;
-   name = "${python.libPrefix}-bootstrapped-${pname}-${version}";
+ buildPythonPackage rec {
+   pname = "installer";
+   version = "0.7.0";
+-  format = "pyproject";
++  format = "other";
  
--  srcs = [ wheel.src pip.src setuptools.src ];
-+  srcs = [ wheel.src pip.src setuptools.src flit.src ];
-   sourceRoot = ".";
- 
-   dontUseSetuptoolsBuild = true;
-@@ -38,9 +38,10 @@ stdenv.mkDerivation rec {
-     mv pip* pip
-     mv setuptools* setuptools
-     mv wheel* wheel
-+    mv flit* flit
-     # Set up PYTHONPATH. The above folders need to be on PYTHONPATH
-     # $out is where we are installing to and takes precedence
--    export PYTHONPATH="$out/${python.sitePackages}:$(pwd)/pip/src:$(pwd)/setuptools:$(pwd)/setuptools/pkg_resources:$(pwd)/wheel:$PYTHONPATH"
-+    export PYTHONPATH="$out/${python.sitePackages}:$(pwd)/pip/src:$(pwd)/setuptools:$(pwd)/setuptools/pkg_resources:$(pwd)/wheel:$(pwd)/flit/flit_core:$PYTHONPATH"
- 
-     echo "Building setuptools wheel..."
-     pushd setuptools
-diff --git a/pkgs/development/python-modules/flit/default.nix b/pkgs/development/python-modules/flit/default.nix
-index 58e10e22a47c..81e070202bb2 100644
---- a/pkgs/development/python-modules/flit/default.nix
-+++ b/pkgs/development/python-modules/flit/default.nix
-@@ -25,6 +25,7 @@ buildPythonPackage rec {
-     repo = "flit";
-     rev = version;
-     hash = "sha256-iXf9K/xI4u+dDV0Zf6S08nbws4NqycrTEW0B8/qCjQc=";
-+    name = "${pname}-${version}-source";
+   src = fetchFromGitHub {
+     owner = "pradyunsg";
+-    repo = pname;
+-    rev = version;
++    repo = "installer";
++    rev = "refs/tags/${version}";
+     hash = "sha256-thHghU+1Alpay5r9Dc3v7ATRFfYKV8l9qR0nbGOOX/A=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [ flit-core ];
++  nativeBuildInputs = [
++    flit-core
++  ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    ls -lah
++    mkdir -p $out/${python.sitePackages}
++    cp -a src/installer* $out/${python.sitePackages}
++    ${python.interpreter} -m compileall $out/${python.sitePackages}
++    runHook postInstall
++  '';
++
++  pythonImportsCheck = [
++    "installer"
++  ];
++
++  doCheck = false;
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+     mock
++    pytestCheckHook
+   ];
+ 
++  passthru.tests = {
++    pytest = installer.overridePythonAttrs (oldAttrs: { doCheck = true; });
++  };
++
+   meta = with lib; {
+     changelog = "https://github.com/pypa/installer/blob/${src.rev}/docs/changelog.md";
+     homepage = "https://github.com/pradyunsg/installer";
+     description = "A low-level library for installing a Python package from a wheel distribution";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ cpcloud fridh ];
++    maintainers = teams.python.members;
+   };
+ }
