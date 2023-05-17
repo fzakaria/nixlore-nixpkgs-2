@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.nbsphinx: 0.8.12 -> 0.9.1
-Date: Wed, 17 May 2023 03:08:17 +0000
-Message-ID: <232335.patch.94ffe0e09355@nixpkgs.nixlore.dev>
-In-Reply-To: <232335@nixpkgs.nixlore.dev>
-References: <232335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swayrbar: 0.3.5 -> 0.3.6, fix pulseaudio
+Date: Wed, 17 May 2023 03:09:04 +0000
+Message-ID: <232186.r1429722745@nixpkgs.nixlore.dev>
+In-Reply-To: <232186@nixpkgs.nixlore.dev>
+References: <232186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232335/commits/94ffe0e09355194180716a286b7fe3652505d5c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232186#pullrequestreview-1429722745
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nbsphinx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/nbsphinx/default.nix b/pkgs/development/python-modules/nbsphinx/default.nix
-index 3a93825f8e0c..398303b63694 100644
---- a/pkgs/development/python-modules/nbsphinx/default.nix
-+++ b/pkgs/development/python-modules/nbsphinx/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "nbsphinx";
--  version = "0.8.12";
-+  version = "0.9.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-dlcEFs3svrIdv1w9aqIEztbB3X6+9Ad7XCG4xuzpUz8=";
-+    hash = "sha256-Wbv7e8Z2pmR4Bfs8qDSQM4rn+WwWdKnl5wfwVcJyxZ0=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
