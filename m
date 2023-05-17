@@ -1,40 +1,67 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-mit: fix build on darwin, adopt
-Date: Wed, 17 May 2023 16:46:58 +0000
-Message-ID: <232461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-mit: fix build on darwin, adopt
+Date: Wed, 17 May 2023 16:46:59 +0000
+Message-ID: <232461.patch.954fb6b75b78@nixpkgs.nixlore.dev>
+In-Reply-To: <232461@nixpkgs.nixlore.dev>
+References: <232461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232461/commits/954fb6b75b785cbd209092dce5d3bdfc534a0536
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF #230712
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232461
-base-commit: 2515b0e0dc65496ac52a6a15c6de58008f16a439
+ .../version-management/git-mit/default.nix    | 26 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-mit/default.nix b/pkgs/applications/version-management/git-mit/default.nix
+index 513045436ed9..4c96bc13b44c 100644
+--- a/pkgs/applications/version-management/git-mit/default.nix
++++ b/pkgs/applications/version-management/git-mit/default.nix
+@@ -1,12 +1,12 @@
+ { lib
+-, stdenv
+-, fetchFromGitHub
+ , rustPlatform
++, fetchFromGitHub
++, pkg-config
++, libgit2_1_5
+ , openssl
+-, libgit2
+-, libssh2
+ , zlib
+-, pkg-config
++, stdenv
++, darwin
+ }:
+ 
+ let
+@@ -25,15 +25,21 @@ rustPlatform.buildRustPackage {
+ 
+   cargoHash = "sha256-YtUuRLjmehG+5kUiCo4LK0PkKAckr28UahlrAjm9MYw=";
+ 
+-  doCheck = true;
+-
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ openssl libgit2 libssh2 zlib ];
++  buildInputs = [
++    libgit2_1_5
++    openssl
++    zlib
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.AppKit
++  ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Minimalist set of hooks to aid pairing and link commits to issues";
+     homepage = "https://github.com/PurpleBooth/git-mit";
+-    license = lib.licenses.cc0;
++    changelog = "https://github.com/PurpleBooth/git-mit/releases/tag/v${version}";
++    license = licenses.cc0;
++    maintainers = with maintainers; [ figsoda ];
+   };
+ }
