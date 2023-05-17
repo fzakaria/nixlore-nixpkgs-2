@@ -1,29 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipperscreen: repackage
-Date: Wed, 17 May 2023 12:20:09 +0000
-Message-ID: <232357.rc1196423102@nixpkgs.nixlore.dev>
-In-Reply-To: <232357.patch.1ebfd5f8cfa4@nixpkgs.nixlore.dev>
-References: <232357@nixpkgs.nixlore.dev> <232357.patch.1ebfd5f8cfa4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python.pipInstallHook: avoid producing wrong direct_url.json file
+Date: Wed, 17 May 2023 12:24:36 +0000
+Message-ID: <232414.c1551297767@nixpkgs.nixlore.dev>
+In-Reply-To: <232414@nixpkgs.nixlore.dev>
+References: <232414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232357#discussion_r1196423102
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232414#issuecomment-1551297767
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/klipperscreen/default.nix b/pkgs/applications/misc/klipperscreen/default.nix
-> @@ -1,28 +1,56 @@
-> [...]
-> -  propagatedBuildInputs = with python3Packages; [ jinja2 netifaces requests websocket-client pycairo pygobject3 mpv six dbus-python numpy pycairo ];
-> +  buildInputs = [
-> +    wrapGAppsHook
-> +  ];
->  
-> -  preBuild = ''
-> -    ln -s ${./setup.py} setup.py
-> +  pythonPath = [
-
-Is the latest recommendation to use `pythonPath` instead of `propagatedBuildInputs` for Python packaging?
-
-I haven't been following development too closely.
+hmm, yes, I am not sure whether we can really rely on pname. We need to test this and merge after branch-off. If everything is working well we can always choose to backport to stable.
