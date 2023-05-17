@@ -1,23 +1,40 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wpsoffice: don't need wrapGAppsHook nor wrapQtAppsHook & use autoPatchelfIgnoreMissingDeps
-Date: Wed, 17 May 2023 03:02:17 +0000
-Message-ID: <232244.c1550615780@nixpkgs.nixlore.dev>
-In-Reply-To: <232244@nixpkgs.nixlore.dev>
-References: <232244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite: 3.41.2 -> 3.42.0
+Date: Wed, 17 May 2023 03:04:13 +0000
+Message-ID: <232333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232244#issuecomment-1550615780
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232333
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems that the extra dependencies introduced in this PR is caused by the removed `postUnpack` hook. Is the `postUnpack` hook causing any problems? Because if `postUnpack` just works, bothering adding these dependencies might be not necessary.
+Changelog: https://www.sqlite.org/releaselog/3_42_0.html
 
-They are propagated build dependencies  introduced by  wrapGAppsHook and wrapQtAppsHook
+###### Description of changes
 
-Only  `xorg.libXv`  caused by the removed postUnpack, to fix `libpdfbatchcompressionapp.so` we previously removed
+###### Things done
 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-
-[`0293e7f` (#232244)](https://github.com/NixOS/nixpkgs/pull/232244/commits/0293e7f20dee19e0f9a694783f8adf449539d770)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232333
+base-commit: b1e6a454d3d043ef31bfbad49ec49354550c6216
