@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labgrid: 0.4.1 -> 23.0.1
-Date: Wed, 17 May 2023 07:42:11 +0000
-Message-ID: <229883.rc1196077985@nixpkgs.nixlore.dev>
-In-Reply-To: <229883.patch.333f427b0361@nixpkgs.nixlore.dev>
-References: <229883@nixpkgs.nixlore.dev> <229883.patch.333f427b0361@nixpkgs.nixlore.dev>
+Subject: Re: `jellyfin-web` 10.8.10 is unable to be used on Chrome versions lower than 80
+Date: Wed, 17 May 2023 08:59:14 +0000
+Message-ID: <229899.c1551016271@nixpkgs.nixlore.dev>
+In-Reply-To: <229899@nixpkgs.nixlore.dev>
+References: <229899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229883#discussion_r1196077985
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229899#issuecomment-1551016271
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/labgrid/default.nix b/pkgs/development/python-modules/labgrid/default.nix
-> @@ -48,6 +49,7 @@ buildPythonPackage rec {
->      packaging
->      pexpect
->      pyserial
-> +    pytest
-
-Why does this need pytest?
+Heya, I've had the same problem but with my LG TV (this issue was mentioned from the jellyfin-webos issue pinged here). I just tried to update to latest unstable nixos and it works on my TV so I expect that this issue is now resolved :slightly_smiling_face:
