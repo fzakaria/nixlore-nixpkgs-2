@@ -1,60 +1,49 @@
-From: "quentinmit" <quentinmit@users.noreply.github.com>
+From: "Quentin Smith" <quentin@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/networkd: Fix typo in BridgeVLAN options
-Date: Wed, 17 May 2023 15:59:39 +0000
-Message-ID: <232454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/networkd: Fix typo in BridgeVLAN options
+Date: Wed, 17 May 2023 15:59:40 +0000
+Message-ID: <232454.patch.ad7b199d5dd9@nixpkgs.nixlore.dev>
+In-Reply-To: <232454@nixpkgs.nixlore.dev>
+References: <232454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232454/commits/ad7b199d5dd9dbe008b926c622e4099e8eca6719
 X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The type of the `bridgeVLANs` setting (added in #218721) has a typo that makes it unusable.
-
-This fixes the type of `bridgeVLANs`, and updates a test case to test this option.
-
-Incidentally, the config syntax for this option is pretty cumbersome:
-```
-            bridgeVLANs = [
-              { bridgeVLANConfig = { PVID = 1; EgressUntagged = 1; }; }
-              { bridgeVLANConfig = { VLAN = 2; }; }
-            ];
-```
-Why are the list elements wrapped in an extra single-field attrset? (This does match the existing `bridgeFDBs` and `bridgeMDBs` options.) Since this option hasn't been usable before, would it be possible to change the format so it's only
-```
-            bridgeVLANs = [
-              { PVID = 1; EgressUntagged = 1; }
-              { VLAN = 2; }
-            ];
-```
-?
-
-(Also note that, as you can see in the test, these options don't take effect without enabling the `VLANFiltering` option on the bridge device, which currently must be done via `extraConfig`.)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232454
-base-commit: 84c6233abda34e66cd15957f7372d8f6677e5be4
+ nixos/modules/system/boot/networkd.nix | 13 +------------
+ 1 file changed, 1 insertion(+), 12 deletions(-)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 07f51f43184d..e4ba956d3b5b 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -1895,7 +1895,7 @@ let
+ 
+   bridgeVLANOptions = {
+     options = {
+-      bridgeMDBConfig = mkOption {
++      bridgeVLANConfig = mkOption {
+         default = {};
+         example = { VLAN = 20; };
+         type = types.addCheck (types.attrsOf unitOption) check.network.sectionBridgeVLAN;
+@@ -2386,17 +2386,6 @@ let
+       '';
+     };
+ 
+-    bridgeVLANConfig = mkOption {
+-      default = {};
+-      example = { VLAN = "10-20"; };
+-      type = types.addCheck (types.attrsOf unitOption) check.network.sectionBridgeVLAN;
+-      description = lib.mdDoc ''
+-        Each attribute in this set specifies an option in the
+-        `[BridgeVLAN]` section of the unit.  See
+-        {manpage}`systemd.network(5)` for details.
+-      '';
+-    };
+-
+     bridgeVLANs = mkOption {
+       default = [];
+       example = [ { bridgeVLANConfig = { VLAN = "10-20"; }; } ];
