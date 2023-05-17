@@ -1,85 +1,65 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] python310Packages.wheel: 0.38.4 -> 0.40.0
-Date: Wed, 17 May 2023 15:42:51 +0000
-Message-ID: <232451.patch.2759ff22df6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] python310Packages.setuptools: 67.4.0 -> 67.7.2
+Date: Wed, 17 May 2023 15:42:52 +0000
+Message-ID: <232451.patch.3fab6e261ab7@nixpkgs.nixlore.dev>
 In-Reply-To: <232451@nixpkgs.nixlore.dev>
 References: <232451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232451/commits/2759ff22df6b1936d69fae76e445b11bf0c665cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232451/commits/3fab6e261ab7e18fb3fdc8965cb94ed134438274
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wheel/default.nix          | 31 ++++++++++++++-----
- 1 file changed, 24 insertions(+), 7 deletions(-)
+ .../python-modules/bootstrapped-pip/default.nix        | 10 +++++-----
+ pkgs/development/python-modules/setuptools/default.nix |  4 ++--
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
-index 3be508a0ec59..40598c99f1fd 100644
---- a/pkgs/development/python-modules/wheel/default.nix
-+++ b/pkgs/development/python-modules/wheel/default.nix
-@@ -1,20 +1,25 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, bootstrapped-pip
--, setuptools
-+
-+# build
-+, flit-core
-+, python
-+
-+# install
-+, installer
- }:
+diff --git a/pkgs/development/python-modules/bootstrapped-pip/default.nix b/pkgs/development/python-modules/bootstrapped-pip/default.nix
+index d2e6e830b289..f77888e56bae 100644
+--- a/pkgs/development/python-modules/bootstrapped-pip/default.nix
++++ b/pkgs/development/python-modules/bootstrapped-pip/default.nix
+@@ -43,14 +43,14 @@ stdenv.mkDerivation rec {
+     # $out is where we are installing to and takes precedence
+     export PYTHONPATH="$out/${python.sitePackages}:$(pwd)/pip/src:$(pwd)/setuptools:$(pwd)/setuptools/pkg_resources:$(pwd)/wheel:$(pwd)/flit/flit_core:$PYTHONPATH"
  
- buildPythonPackage rec {
-   pname = "wheel";
--  version = "0.38.4";
-+  version = "0.40.0";
-   format = "other";
+-    echo "Building setuptools wheel..."
+-    pushd setuptools
+-    rm pyproject.toml
++    echo "Building wheel wheel..."
++    pushd wheel
+     ${python.pythonForBuild.interpreter} -m pip install --no-build-isolation --no-index --prefix=$out  --ignore-installed --no-dependencies --no-cache .
+     popd
  
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = pname;
-     rev = version;
--    hash = "sha256-yZLU0t/nz6kfnnoLL15bybOxN4+SJUaTJsCpGffl1QU=";
-+    hash = "sha256-WZ0KUy2Y6uWoalwQ1jxipo2XvLHlxMoCqbpNWW6H4PQ=";
-     name = "${pname}-${version}-source";
-     postFetch = ''
-       cd $out
-@@ -25,10 +30,22 @@ buildPythonPackage rec {
-   };
+-    echo "Building wheel wheel..."
+-    pushd wheel
++    echo "Building setuptools wheel..."
++    pushd setuptools
++    rm pyproject.toml
+     ${python.pythonForBuild.interpreter} -m pip install --no-build-isolation --no-index --prefix=$out  --ignore-installed --no-dependencies --no-cache .
+     popd
  
-   nativeBuildInputs = [
--    bootstrapped-pip
--    setuptools
-+    flit-core
-+    installer
-   ];
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index c851cef24b30..b2a9817b4dcb 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -10,7 +10,7 @@
  
-+  buildPhase = ''
-+    runHook preBuild
-+    ${python.interpreter} -m flit_core.wheel
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    ${python.interpreter} -m installer --prefix "$out" dist/*.whl
-+    runHook postInstall
-+  '';
-+
-   # No tests in archive
-   doCheck = false;
-   pythonImportsCheck = [ "wheel" ];
-@@ -52,6 +69,6 @@ buildPythonPackage rec {
-       and as such there is no stable, public API.
-     '';
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ siriobalmelli ];
-+    maintainers = teams.python.members;
-   };
- }
+ let
+   pname = "setuptools";
+-  version = "67.4.0";
++  version = "67.7.2";
+ 
+   # Create an sdist of setuptools
+   sdist = stdenv.mkDerivation rec {
+@@ -20,7 +20,7 @@ let
+       owner = "pypa";
+       repo = pname;
+       rev = "refs/tags/v${version}";
+-      hash = "sha256-QDHycUFA2VRUE9alan8rF0efZTNV3Jt0CskjkCc+in0=";
++      hash = "sha256-O67HK7hFp4WCqZh15xRtieEcfAcyeZhBqgI8WnZyuzs=";
+       name = "${pname}-${version}-source";
+     };
+ 
