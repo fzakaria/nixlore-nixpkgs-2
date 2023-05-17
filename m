@@ -1,204 +1,43 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-parsers: init
-Date: Wed, 17 May 2023 07:19:00 +0000
-Message-ID: <232253.c1550877960@nixpkgs.nixlore.dev>
-In-Reply-To: <232253@nixpkgs.nixlore.dev>
-References: <232253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mullvad-browser: 12.0.5 -> 12.0.6
+Date: Wed, 17 May 2023 07:19:41 +0000
+Message-ID: <232367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232253#issuecomment-1550877960
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232367
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232253` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+[Changelog](https://github.com/mullvad/mullvad-browser/releases/tag/mullvad-browser-102.11.0esr-12.0-1-build1)
 
-  186 packages built:
+Updates Firefox to 102.11esr which includes [security updates](https://www.mozilla.org/en-US/security/advisories/mfsa2023-17/).
 
-- vimPlugins.nvim-treesitter-parsers.ada
-- vimPlugins.nvim-treesitter-parsers.agda
-- vimPlugins.nvim-treesitter-parsers.arduino
-- vimPlugins.nvim-treesitter-parsers.astro
-- vimPlugins.nvim-treesitter-parsers.awk
-- vimPlugins.nvim-treesitter-parsers.bash
-- vimPlugins.nvim-treesitter-parsers.bass
-- vimPlugins.nvim-treesitter-parsers.beancount
-- vimPlugins.nvim-treesitter-parsers.bibtex
-- vimPlugins.nvim-treesitter-parsers.bicep
-- vimPlugins.nvim-treesitter-parsers.blueprint
-- vimPlugins.nvim-treesitter-parsers.c
-- vimPlugins.nvim-treesitter-parsers.c_sharp
-- vimPlugins.nvim-treesitter-parsers.capnp
-- vimPlugins.nvim-treesitter-parsers.chatito
-- vimPlugins.nvim-treesitter-parsers.clojure
-- vimPlugins.nvim-treesitter-parsers.cmake
-- vimPlugins.nvim-treesitter-parsers.comment
-- vimPlugins.nvim-treesitter-parsers.commonlisp
-- vimPlugins.nvim-treesitter-parsers.cooklang
-- vimPlugins.nvim-treesitter-parsers.cpon
-- vimPlugins.nvim-treesitter-parsers.cpp
-- vimPlugins.nvim-treesitter-parsers.css
-- vimPlugins.nvim-treesitter-parsers.cuda
-- vimPlugins.nvim-treesitter-parsers.cue
-- vimPlugins.nvim-treesitter-parsers.d
-- vimPlugins.nvim-treesitter-parsers.dart
-- vimPlugins.nvim-treesitter-parsers.devicetree
-- vimPlugins.nvim-treesitter-parsers.dhall
-- vimPlugins.nvim-treesitter-parsers.diff
-- vimPlugins.nvim-treesitter-parsers.dockerfile
-- vimPlugins.nvim-treesitter-parsers.dot
-- vimPlugins.nvim-treesitter-parsers.ebnf
-- vimPlugins.nvim-treesitter-parsers.eex
-- vimPlugins.nvim-treesitter-parsers.elixir
-- vimPlugins.nvim-treesitter-parsers.elm
-- vimPlugins.nvim-treesitter-parsers.elsa
-- vimPlugins.nvim-treesitter-parsers.elvish
-- vimPlugins.nvim-treesitter-parsers.embedded_template
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.fennel
-- vimPlugins.nvim-treesitter-parsers.firrtl
-- vimPlugins.nvim-treesitter-parsers.fish
-- vimPlugins.nvim-treesitter-parsers.foam
-- vimPlugins.nvim-treesitter-parsers.fortran
-- vimPlugins.nvim-treesitter-parsers.fsh
-- vimPlugins.nvim-treesitter-parsers.func
-- vimPlugins.nvim-treesitter-parsers.fusion
-- vimPlugins.nvim-treesitter-parsers.gdscript
-- vimPlugins.nvim-treesitter-parsers.git_config
-- vimPlugins.nvim-treesitter-parsers.git_rebase
-- vimPlugins.nvim-treesitter-parsers.gitattributes
-- vimPlugins.nvim-treesitter-parsers.gitcommit
-- vimPlugins.nvim-treesitter-parsers.gitignore
-- vimPlugins.nvim-treesitter-parsers.gleam
-- vimPlugins.nvim-treesitter-parsers.glimmer
-- vimPlugins.nvim-treesitter-parsers.glsl
-- vimPlugins.nvim-treesitter-parsers.go
-- vimPlugins.nvim-treesitter-parsers.godot_resource
-- vimPlugins.nvim-treesitter-parsers.gomod
-- vimPlugins.nvim-treesitter-parsers.gosum
-- vimPlugins.nvim-treesitter-parsers.gowork
-- vimPlugins.nvim-treesitter-parsers.graphql
-- vimPlugins.nvim-treesitter-parsers.hack
-- vimPlugins.nvim-treesitter-parsers.hare
-- vimPlugins.nvim-treesitter-parsers.haskell
-- vimPlugins.nvim-treesitter-parsers.hcl
-- vimPlugins.nvim-treesitter-parsers.heex
-- vimPlugins.nvim-treesitter-parsers.hjson
-- vimPlugins.nvim-treesitter-parsers.hlsl
-- vimPlugins.nvim-treesitter-parsers.hocon
-- vimPlugins.nvim-treesitter-parsers.html
-- vimPlugins.nvim-treesitter-parsers.htmldjango
-- vimPlugins.nvim-treesitter-parsers.http
-- vimPlugins.nvim-treesitter-parsers.ini
-- vimPlugins.nvim-treesitter-parsers.janet_simple
-- vimPlugins.nvim-treesitter-parsers.java
-- vimPlugins.nvim-treesitter-parsers.javascript
-- vimPlugins.nvim-treesitter-parsers.jq
-- vimPlugins.nvim-treesitter-parsers.jsdoc
-- vimPlugins.nvim-treesitter-parsers.json
-- vimPlugins.nvim-treesitter-parsers.json5
-- vimPlugins.nvim-treesitter-parsers.jsonc
-- vimPlugins.nvim-treesitter-parsers.jsonnet
-- vimPlugins.nvim-treesitter-parsers.julia
-- vimPlugins.nvim-treesitter-parsers.kdl
-- vimPlugins.nvim-treesitter-parsers.kotlin
-- vimPlugins.nvim-treesitter-parsers.lalrpop
-- vimPlugins.nvim-treesitter-parsers.latex
-- vimPlugins.nvim-treesitter-parsers.ledger
-- vimPlugins.nvim-treesitter-parsers.llvm
-- vimPlugins.nvim-treesitter-parsers.lua
-- vimPlugins.nvim-treesitter-parsers.luadoc
-- vimPlugins.nvim-treesitter-parsers.luap
-- vimPlugins.nvim-treesitter-parsers.luau
-- vimPlugins.nvim-treesitter-parsers.m68k
-- vimPlugins.nvim-treesitter-parsers.make
-- vimPlugins.nvim-treesitter-parsers.markdown
-- vimPlugins.nvim-treesitter-parsers.markdown_inline
-- vimPlugins.nvim-treesitter-parsers.matlab
-- vimPlugins.nvim-treesitter-parsers.menhir
-- vimPlugins.nvim-treesitter-parsers.mermaid
-- vimPlugins.nvim-treesitter-parsers.meson
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.nickel
-- vimPlugins.nvim-treesitter-parsers.ninja
-- vimPlugins.nvim-treesitter-parsers.nix
-- vimPlugins.nvim-treesitter-parsers.norg
-- vimPlugins.nvim-treesitter-parsers.ocaml
-- vimPlugins.nvim-treesitter-parsers.ocaml_interface
-- vimPlugins.nvim-treesitter-parsers.ocamllex
-- vimPlugins.nvim-treesitter-parsers.odin
-- vimPlugins.nvim-treesitter-parsers.org
-- vimPlugins.nvim-treesitter-parsers.pascal
-- vimPlugins.nvim-treesitter-parsers.passwd
-- vimPlugins.nvim-treesitter-parsers.perl
-- vimPlugins.nvim-treesitter-parsers.php
-- vimPlugins.nvim-treesitter-parsers.phpdoc
-- vimPlugins.nvim-treesitter-parsers.pioasm
-- vimPlugins.nvim-treesitter-parsers.po
-- vimPlugins.nvim-treesitter-parsers.poe_filter
-- vimPlugins.nvim-treesitter-parsers.pony
-- vimPlugins.nvim-treesitter-parsers.prisma
-- vimPlugins.nvim-treesitter-parsers.proto
-- vimPlugins.nvim-treesitter-parsers.prql
-- vimPlugins.nvim-treesitter-parsers.pug
-- vimPlugins.nvim-treesitter-parsers.puppet
-- vimPlugins.nvim-treesitter-parsers.python
-- vimPlugins.nvim-treesitter-parsers.ql
-- vimPlugins.nvim-treesitter-parsers.qmldir
-- vimPlugins.nvim-treesitter-parsers.qmljs
-- vimPlugins.nvim-treesitter-parsers.query
-- vimPlugins.nvim-treesitter-parsers.r
-- vimPlugins.nvim-treesitter-parsers.racket
-- vimPlugins.nvim-treesitter-parsers.rasi
-- vimPlugins.nvim-treesitter-parsers.regex
-- vimPlugins.nvim-treesitter-parsers.rego
-- vimPlugins.nvim-treesitter-parsers.rnoweb
-- vimPlugins.nvim-treesitter-parsers.ron
-- vimPlugins.nvim-treesitter-parsers.rst
-- vimPlugins.nvim-treesitter-parsers.ruby
-- vimPlugins.nvim-treesitter-parsers.rust
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.nvim-treesitter-parsers.scheme
-- vimPlugins.nvim-treesitter-parsers.scss
-- vimPlugins.nvim-treesitter-parsers.slint
-- vimPlugins.nvim-treesitter-parsers.smali
-- vimPlugins.nvim-treesitter-parsers.smithy
-- vimPlugins.nvim-treesitter-parsers.solidity
-- vimPlugins.nvim-treesitter-parsers.sparql
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.squirrel
-- vimPlugins.nvim-treesitter-parsers.starlark
-- vimPlugins.nvim-treesitter-parsers.supercollider
-- vimPlugins.nvim-treesitter-parsers.surface
-- vimPlugins.nvim-treesitter-parsers.svelte
-- vimPlugins.nvim-treesitter-parsers.swift
-- vimPlugins.nvim-treesitter-parsers.sxhkdrc
-- vimPlugins.nvim-treesitter-parsers.t32
-- vimPlugins.nvim-treesitter-parsers.tablegen
-- vimPlugins.nvim-treesitter-parsers.teal
-- vimPlugins.nvim-treesitter-parsers.terraform
-- vimPlugins.nvim-treesitter-parsers.thrift
-- vimPlugins.nvim-treesitter-parsers.tiger
-- vimPlugins.nvim-treesitter-parsers.tlaplus
-- vimPlugins.nvim-treesitter-parsers.todotxt
-- vimPlugins.nvim-treesitter-parsers.toml
-- vimPlugins.nvim-treesitter-parsers.tsx
-- vimPlugins.nvim-treesitter-parsers.turtle
-- vimPlugins.nvim-treesitter-parsers.twig
-- vimPlugins.nvim-treesitter-parsers.typescript
-- vimPlugins.nvim-treesitter-parsers.ungrammar
-- vimPlugins.nvim-treesitter-parsers.uxntal
-- vimPlugins.nvim-treesitter-parsers.v
-- vimPlugins.nvim-treesitter-parsers.vala
-- vimPlugins.nvim-treesitter-parsers.verilog
-- vimPlugins.nvim-treesitter-parsers.vhs
-- vimPlugins.nvim-treesitter-parsers.vim
-- vimPlugins.nvim-treesitter-parsers.vimdoc
-- vimPlugins.nvim-treesitter-parsers.vue
-- vimPlugins.nvim-treesitter-parsers.wgsl
-- vimPlugins.nvim-treesitter-parsers.wgsl_bevy
-- vimPlugins.nvim-treesitter-parsers.yaml
-- vimPlugins.nvim-treesitter-parsers.yang
-- vimPlugins.nvim-treesitter-parsers.yuck
-- vimPlugins.nvim-treesitter-parsers.zig
+I've also changed the source url so we just need to update `version` and not also `tag` which also simplifies the update script that's coming in #231747.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232367
+base-commit: 4880968eda1d09d09021b01f45a5a3ba5666e447
