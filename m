@@ -1,41 +1,37 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.types.submoduleWith: Interoperate with older version of submoduleWith
-Date: Wed, 17 May 2023 10:52:34 +0000
-Message-ID: <232400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.types.submoduleWith: Interoperate with older version of submoduleWith
+Date: Wed, 17 May 2023 10:52:35 +0000
+Message-ID: <232400.patch.2e485f258181@nixpkgs.nixlore.dev>
+In-Reply-To: <232400@nixpkgs.nixlore.dev>
+References: <232400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232400/commits/2e485f2581810ad51636cd6950bbc62eb4aaa16b
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-Should address https://github.com/NixOS/nixpkgs/issues/232396
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232400
-base-commit: 6f02279fa23f1a71cfd20543f376f192ee28d87a
+ lib/types.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/lib/types.nix b/lib/types.nix
+index 373d0ce7876f..9360d42f5850 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -775,9 +775,11 @@ rec {
+           };
+           binOp = lhs: rhs: {
+             class =
+-              if lhs.class == null then rhs.class
+-              else if rhs.class == null then lhs.class
+-              else if lhs.class == rhs.class then lhs.class
++              # `or null` was added for backwards compatibility only. `class` is
++              # always set in the current version of the module system.
++              if lhs.class or null == null then rhs.class or null
++              else if rhs.class or null == null then lhs.class or null
++              else if lhs.class or null == rhs.class then lhs.class or null
+               else throw "A submoduleWith option is declared multiple times with conflicting class values \"${toString lhs.class}\" and \"${toString rhs.class}\".";
+             modules = lhs.modules ++ rhs.modules;
+             specialArgs =
