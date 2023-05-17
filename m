@@ -1,33 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix evaluation of i686-linux
-Date: Wed, 17 May 2023 13:56:23 +0000
-Message-ID: <232259.c1551446569@nixpkgs.nixlore.dev>
-In-Reply-To: <232259@nixpkgs.nixlore.dev>
-References: <232259@nixpkgs.nixlore.dev>
+Subject: Re: `./pkgs/development/node-packages/generate.sh` never ends
+Date: Wed, 17 May 2023 13:56:28 +0000
+Message-ID: <232411.c1551446705@nixpkgs.nixlore.dev>
+In-Reply-To: <232411@nixpkgs.nixlore.dev>
+References: <232411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232259#issuecomment-1551446569
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232411#issuecomment-1551446705
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This breaks evaluation in nix-index-database... [Mic92/nix-index-database#56](https://github.com/Mic92/nix-index-database/issues/56) Where is gtkSupport defined?
-> 
-> ```
-> error: anonymous function at /home/joerg/git/nixpkgs/pkgs/development/compilers/openjdk/bootstrap.nix:1:1 called with unexpected argument 'gtkSupport'
-> 
->        at /home/joerg/git/nixpkgs/lib/customisation.nix:80:16:
-> 
->            79|     let
->            80|       result = f origArgs;
->              |                ^
->            81|
-> (use '--show-trace' to show detailed location information)
-> 
-> noglob nix shell --inputs-from .# nixpkgs#nix-index -c nix-index --db    2>&1  12.91s user 2.64s system 73% cpu 21.142 total
-> ```
+To clarify, new packages should be using `buildNpmPackage` (or similar) instead of using the older node2nix-based method, if those packages are supported by `buildNpmPackage` (e.g. see #229475)
 
-
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix#L19
+We don't really have enough bandwidth ourselves to maintain node2nix and it has a lot of rather problematic issues (the massive size of the `nodePackages` set, which must fetch the metadata and files of ~10k packages, included -- but also it does a lot of things wrong and is based on a rather old model of how npm works)
