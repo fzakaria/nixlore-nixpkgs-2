@@ -1,15 +1,45 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-context-decorator: 1.5.0 -> 1.6.0
-Date: Wed, 17 May 2023 23:46:02 +0000
-Message-ID: <232399.merged.1684367162@nixpkgs.nixlore.dev>
-In-Reply-To: <232399@nixpkgs.nixlore.dev>
-References: <232399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squeezelite: add darwin support
+Date: Wed, 17 May 2023 23:49:22 +0000
+Message-ID: <232452.c1552222543@nixpkgs.nixlore.dev>
+In-Reply-To: <232452@nixpkgs.nixlore.dev>
+References: <232452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232399
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232452#issuecomment-1552222543
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fcd9a317391dffeb4475f2f8810fd2b7c217ba4.
+esult of `nixpkgs-review pr 232452` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- squeezelite
+- squeezelite-pulse
+
+-----
+
+Result of `nixpkgs-review pr 232452` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- squeezelite
+- squeezelite-pulse
+
+-----
+
+Result of `nixpkgs-review pr 232452` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- squeezelite
+
+-----
+
+Result of `nixpkgs-review pr 232452` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- squeezelite
