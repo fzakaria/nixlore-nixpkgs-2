@@ -1,27 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add minimal-bootstrap team
-Date: Wed, 17 May 2023 14:37:33 +0000
-Message-ID: <232320.rc1196626113@nixpkgs.nixlore.dev>
-In-Reply-To: <232320.patch.b405a6f7c7a0@nixpkgs.nixlore.dev>
-References: <232320@nixpkgs.nixlore.dev> <232320.patch.b405a6f7c7a0@nixpkgs.nixlore.dev>
+Subject: Package request: openvisualtraceroute
+Date: Wed, 17 May 2023 14:38:11 +0000
+Message-ID: <232442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232320#discussion_r1196626113
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232442
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -546,6 +546,16 @@ with lib.maintainers; {
->      shortName = "Matrix";
->    };
->  
-> +  minimal-bootstrap = {
-> +    members = [
-> +      emilytrau
+**Project description**
 
-```suggestion
-      artturin
-      emilytrau
-```
+Open source cross-platform visual networking tool
+
+**Metadata**
+
+* homepage URL: http://visualtraceroute.net/
+* source URL: https://github.com/leolewis/openvisualtraceroute
+* license: lgpl
+* platforms: unix, linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232442
