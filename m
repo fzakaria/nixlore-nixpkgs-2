@@ -1,20 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport 22.11] linux: patch to fix MAP_32BIT crashes, e.g. Haskell
-Date: Wed, 17 May 2023 12:06:24 +0000
-Message-ID: <232410.c1551273574@nixpkgs.nixlore.dev>
-In-Reply-To: <232410@nixpkgs.nixlore.dev>
-References: <232410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qq: 3.1.1-11223 -> 3.1.2-12912
+Date: Wed, 17 May 2023 12:07:30 +0000
+Message-ID: <232409.c1551275122@nixpkgs.nixlore.dev>
+In-Reply-To: <232409@nixpkgs.nixlore.dev>
+References: <232409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232410#issuecomment-1551273574
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232409#issuecomment-1551275122
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I was a bit hesitant to backport initially, but it's been running on a number of systems now, and the patch has been queued for the upcoming releases. I think it's good to go now for NixOS stable too.
+I'm thinking of using `libayatana-appindicator` in this package according to https://github.com/NixOS/nixpkgs/issues/96420. But if I simply replace `libappindicator` with `libayatana-appindicator`, QQ will fall back to legacy tray icon. Any ideas about this?
 
-@ofborg build linux_6_1
-@ofborg build linux_6_2
-@ofborg build linux_6_3
-@ofborg build linux_testing
+Update: Finally managed to make it work, inspired by https://github.com/microcai/gentoo-zh/commit/06ad5e702327adfe5604c276635ae8a373f7d29e
