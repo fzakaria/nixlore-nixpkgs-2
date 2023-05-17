@@ -1,42 +1,63 @@
-From: "jensbin" <jensbin@users.noreply.github.com>
+From: "Jens Binkert" <ce2ca564-cdcd-41b1-b015-6d19edf15a71@8shield.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] displaylink: 5.6.1-59.184 -> 5.7.0-61.129
-Date: Wed, 17 May 2023 12:30:35 +0000
-Message-ID: <232415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] displaylink: 5.6.1-59.184 -> 5.7.0-61.129
+Date: Wed, 17 May 2023 12:30:36 +0000
+Message-ID: <232415.patch.46336e7a53e6@nixpkgs.nixlore.dev>
+In-Reply-To: <232415@nixpkgs.nixlore.dev>
+References: <232415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232415/commits/46336e7a53e6da594c246eabe8924a204f9a1257
 X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* Pull request to update evdi to 1.13.1 and displaymanager to 5.7.
-* Needed to use with Linux kernel >= 6.2
-* Added TearFree to X config to improve stability
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232415
-base-commit: a04b45f10eddb02352574d95c7d0a76bfbfc11dc
+ nixos/modules/hardware/video/displaylink.nix   |  1 +
+ pkgs/os-specific/linux/displaylink/default.nix | 10 +++++-----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/hardware/video/displaylink.nix b/nixos/modules/hardware/video/displaylink.nix
+index 912f53da836a..ce5fbeeae536 100644
+--- a/nixos/modules/hardware/video/displaylink.nix
++++ b/nixos/modules/hardware/video/displaylink.nix
+@@ -26,6 +26,7 @@ in
+         Identifier  "DisplayLink"
+         MatchDriver "evdi"
+         Driver      "modesetting"
++        Option      "TearFree" "true"
+         Option      "AccelMethod" "none"
+       EndSection
+     '';
+diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
+index e8d1ff829e90..388b396b64f3 100644
+--- a/pkgs/os-specific/linux/displaylink/default.nix
++++ b/pkgs/os-specific/linux/displaylink/default.nix
+@@ -20,22 +20,22 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "displaylink";
+-  version = "5.6.1-59.184";
++  version = "5.7.0-61.129";
+ 
+   src = requireFile rec {
+-    name = "displaylink-561.zip";
+-    sha256 = "1hihsz35ccydzx04r8r9kz0hvqwj5fgr8zpzvwyhfxp2m549f9w9";
++    name = "displaylink-570.zip";
++    sha256 = "807f1c203ac1e71c6f1f826493b9bb32e277f07cb2cf48537bf8cfdc68dd1515";
+     message = ''
+       In order to install the DisplayLink drivers, you must first
+       comply with DisplayLink's EULA and download the binaries and
+       sources from here:
+ 
+-      https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu-5.6.1
++      https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu-5.7
+ 
+       Once you have downloaded the file, please use the following
+       commands and re-run the installation:
+ 
+-      mv \$PWD/"DisplayLink USB Graphics Software for Ubuntu5.6.1-EXE.zip" \$PWD/${name}
++      mv \$PWD/"DisplayLink USB Graphics Software for Ubuntu5.7-EXE.zip" \$PWD/${name}
+       nix-prefetch-url file://\$PWD/${name}
+     '';
+   };
