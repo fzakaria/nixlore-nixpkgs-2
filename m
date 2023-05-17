@@ -1,15 +1,15 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wpsoffice: don't need wrapGAppsHook nor wrapQtAppsHook & use autoPatchelfIgnoreMissingDeps
-Date: Wed, 17 May 2023 07:52:19 +0000
-Message-ID: <232244.c1550924312@nixpkgs.nixlore.dev>
-In-Reply-To: <232244@nixpkgs.nixlore.dev>
-References: <232244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 9.17.0 -> 9.18.0
+Date: Wed, 17 May 2023 07:53:18 +0000
+Message-ID: <232328.merged.1684309998@nixpkgs.nixlore.dev>
+In-Reply-To: <232328@nixpkgs.nixlore.dev>
+References: <232328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232244#issuecomment-1550924312
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232328
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my opinionated perspective, the clean way is either listing all dependencies regardless of the propagated ones, or listing the minimal set of dependencies needed. The former approach is hard to verify so I would prefer the later approach. Anyway this is not a strict requirement so if you are satisfied with it, I will approve later.
+Merged into master as dee41aac79941200056717c64ef7e42401e23694.
