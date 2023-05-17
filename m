@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs_20: 20.1.0 -> 20.2.0, nodejs_19: drop
-Date: Wed, 17 May 2023 19:20:16 +0000
-Message-ID: <232382.merged.1684351216@nixpkgs.nixlore.dev>
-In-Reply-To: <232382@nixpkgs.nixlore.dev>
-References: <232382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.finalfusion: fix build
+Date: Wed, 17 May 2023 19:20:51 +0000
+Message-ID: <232474.c1551931198@nixpkgs.nixlore.dev>
+In-Reply-To: <232474@nixpkgs.nixlore.dev>
+References: <232474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232382
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232474#issuecomment-1551931198
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5deeadb248ea00f13dd1a3d93fd5e5b9011e42f6.
+Result of `nixpkgs-review pr 232474` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.finalfusion
+- python310Packages.finalfusion.dist
+- python311Packages.finalfusion
+- python311Packages.finalfusion.dist
