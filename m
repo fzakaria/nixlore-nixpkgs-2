@@ -1,17 +1,15 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow IPv6LinkLocalAddressGenerationMode in networkConfig
-Date: Fri, 12 May 2023 13:22:32 +0000
-Message-ID: <207717.r1424505790@nixpkgs.nixlore.dev>
-In-Reply-To: <207717@nixpkgs.nixlore.dev>
-References: <207717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsndfile: 1.1.0 -> 1.2.0
+Date: Wed, 17 May 2023 07:23:33 +0000
+Message-ID: <207762.c1550885266@nixpkgs.nixlore.dev>
+In-Reply-To: <207762@nixpkgs.nixlore.dev>
+References: <207762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207717#pullrequestreview-1424505790
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207762#issuecomment-1550885266
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 9ary <9ary@users.noreply.github.com>
+Replaced by #221184.
