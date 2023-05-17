@@ -1,272 +1,73 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/netmeta: init
-Date: Wed, 17 May 2023 20:04:50 +0000
-Message-ID: <232490.patch.c08fa67940eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] goflow2-1_x: init at 1.3.7
+Date: Wed, 17 May 2023 20:04:51 +0000
+Message-ID: <232490.patch.238db9c66b05@nixpkgs.nixlore.dev>
 In-Reply-To: <232490@nixpkgs.nixlore.dev>
 References: <232490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232490/commits/c08fa67940eb61cbab1e198786528fac452561ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232490/commits/238db9c66b05a612ade09101cf6b84d9bfde37d6
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/networking/netmeta.nix | 234 ++++++++++++++++++
- 2 files changed, 235 insertions(+)
- create mode 100644 nixos/modules/services/networking/netmeta.nix
+ pkgs/tools/networking/goflow2/1.x.nix | 32 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  4 +++-
+ 2 files changed, 35 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/networking/goflow2/1.x.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 52c6fe5028f1..978a23ceea92 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1021,6 +1021,7 @@
-   ./services/networking/nebula.nix
-   ./services/networking/netbird.nix
-   ./services/networking/netclient.nix
-+  ./services/networking/netmeta.nix
-   ./services/networking/networkd-dispatcher.nix
-   ./services/networking/networkmanager.nix
-   ./services/networking/nextdns.nix
-diff --git a/nixos/modules/services/networking/netmeta.nix b/nixos/modules/services/networking/netmeta.nix
+diff --git a/pkgs/tools/networking/goflow2/1.x.nix b/pkgs/tools/networking/goflow2/1.x.nix
 new file mode 100644
-index 000000000000..22bbe15e18f9
+index 000000000000..b1e2ccfc123e
 --- /dev/null
-+++ b/nixos/modules/services/networking/netmeta.nix
-@@ -0,0 +1,234 @@
-+{ config, pkgs, lib, ... }:
++++ b/pkgs/tools/networking/goflow2/1.x.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
 +
-+let
-+  cfg = config.services.netmeta;
++buildGoModule rec {
++  pname = "goflow2";
++  version = "1.3.7";
 +
-+  mkCue = package: value: pkgs.runCommand "out.cue" {
-+    nativeBuildInputs = [ pkgs.cue ];
-+    value = builtins.toJSON value;
-+    passAsFile = [ "value" ];
-+  } ''
-+    mv $valuePath input.json
-+    cue import -o $out -p ${package} input.json
-+  '';
-+
-+  images_local = mkCue "k8s" {
-+    netmeta.images = {
-+      helloworld = { image = ""; digest = ""; };
-+      risinfo = { image = ""; digest = ""; };
-+      goflow = { image = ""; digest = ""; };
-+      portmirror = { image = ""; digest = ""; };
-+      reconciler = { image = ""; digest = ""; };
-+      grafana = { image = ""; digest = ""; };
-+    };
++  src = fetchFromGitHub {
++    owner = "netsampler";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-ORLmo+AYIXVtoacbpuHQkTG+GaI1kjaCE52opMD905M=";
 +  };
 +
-+  config_local = mkCue "k8s" {
-+    netmeta.config = {
-+      grafanaInitialAdminPassword = "<generate and paste secret here>";
-+      clickhouseAdminPassword =  "";
-+      clickhouseReadonlyPassword =  "";
-+      sessionSecret = "<generate and paste secret here>";
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.version=${version}"
++  ];
 +
-+      publicHostname = "flowmon.example.com";
++  vendorHash = "sha256-jWm/061alLKTzn53uKun1qj2TM77pjltQlZl1/dTd80=";
 +
-+      letsencryptMode = "staging"; # change to "production" later
-+      letsencryptAccountMail = "letsencrypt@example.com";
-+    } // cfg.settings;
-+  };
-+
-+  cue-dump-dashboards = pkgs.runCommand "dashboards" {
-+    nativeBuildInputs = [ pkgs.cue pkgs.yq-go ];
-+  } ''
-+    cp --no-preserve=mode -r ${pkgs.netmeta.src}/* .
-+    pushd deploy/single-node
-+
-+    cp ${config_local} ./config_local.cue
-+    cp ${images_local} ./images_local.cue
-+
-+    cue dump_dashboards
-+    cp -r out/dashboards $out
-+  '';
-+
-+  cue-dump-json = pkgs.runCommand "cue-dump.json" {
-+    nativeBuildInputs = [ pkgs.cue pkgs.yq-go ];
-+  } ''
-+    cp --no-preserve=mode -r ${pkgs.netmeta.src}/* .
-+    pushd deploy/single-node
-+
-+    cp ${config_local} ./config_local.cue
-+    cp ${images_local} ./images_local.cue
-+
-+    cue dump | yq -o json . > $out
-+  '';
-+
-+  reconcilerConfig = pkgs.runCommand "reconciler_config" {
-+    nativeBuildInputs = [ pkgs.jq ];
-+  } ''
-+    mkdir -p $out
-+    for i in $(jq -r 'select( .metadata.name == "reconciler-config") | .data | to_entries | .[] | @base64' ${cue-dump-json})
-+    do
-+      row=$(echo $i | base64 -d)
-+      echo "$row" | jq -r .value | sed "s/netmeta-kafka-bootstrap/localhost/g" > "$out/$(echo "$row" | jq -r .key)"
-+    done
-+  '';
-+
-+  clickhouseConfig = pkgs.runCommand "clickhouse_config" {
-+    nativeBuildInputs = [ pkgs.jq ];
-+  } ''
-+    mkdir -p $out
-+    for i in $(jq -r 'select( .kind == "ClickHouseInstallation") | .spec.configuration.files | to_entries | .[] | @base64' ${cue-dump-json})
-+    do
-+      row=$(echo $i | base64 -d)
-+      echo "$row" | jq -r .value | sed "s;http://risinfo;http://localhost:14680;g" | sed "s;/etc/clickhouse-server/config.d;$out;g" > "$out/$(echo "$row" | jq -r .key)"
-+    done
-+  '';
-+
-+in {
-+
-+  options = with lib; {
-+    services.netmeta = {
-+      enable = mkEnableOption (lib.mdDoc "netmeta");
-+
-+      settings = mkOption {
-+        type = types.attrs;
-+        default = {};
-+        description = lib.mdDoc ''
-+          Additional settings for NetMeta.
-+          Note that only the options related to the Grafana dashboards and the ClickHouse database are used. The options for reverse proxy, Let's Encrypt and port mirrors are not supported in the NixOS module!
-+          Check [config.cue](https://github.com/monogon-dev/NetMeta/blob/8c5f861d89903d858b7266187e703f3d20ea4c07/deploy/single-node/config.cue) for all available settings.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = cfg.settings.sampler or {} != {};
-+        message = "You must specify a sampler config for netmeta to work correctly";
-+      }
-+    ];
-+
-+    systemd.services.goflow2 = {
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "apache-kafka.service" ];
-+      serviceConfig = {
-+        DynamicUser = true;
-+        ExecStart = "${lib.getExe pkgs.netmeta.goflow2} -metrics.addr :3507 -transport kafka -format pb -format.protobuf.fixedlen true";
-+        Restart = "always";
-+        RestartSec = 2;
-+      };
-+    };
-+
-+    systemd.services.clickhouse.path = [ config.services.clickhouse.package ];
-+
-+    systemd.services.netmeta-reconciler = {
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "clickhouse.service" ];
-+      serviceConfig = {
-+        DynamicUser = true;
-+        ExecStart = "${pkgs.netmeta}/bin/reconciler";
-+        WorkingDirectory = reconcilerConfig;
-+        Restart = "always";
-+        RestartSec = 2;
-+      };
-+
-+      environment = {
-+        DB_HOST = "localhost:9000";
-+        DB_USER = "";
-+        DB_PASS = "";
-+      };
-+    };
-+
-+    systemd.services.netmeta-risinfo = {
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        DynamicUser = true;
-+        ExecStart = "${pkgs.netmeta}/bin/risinfo -addr :14680";
-+        Restart = "always";
-+        RestartSec = 2;
-+      };
-+    };
-+
-+    systemd.services.netmeta-migrations = {
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "clickhouse.service" ];
-+      serviceConfig = {
-+        Type = "oneshot";
-+        RemainAfterExit = true;
-+        DynamicUser = true;
-+        ExecStart = "${lib.getExe pkgs.netmeta.goose} up";
-+        Restart = "on-failure";
-+        RestartSec = 2;
-+      };
-+      environment = {
-+        GOOSE_DRIVER = "clickhouse";
-+        GOOSE_DBSTRING="tcp://localhost:9000/default";
-+        GOOSE_MIGRATION_DIR = "${pkgs.netmeta.src}/deploy/single-node/schema";
-+      };
-+    };
-+
-+    services.zookeeper.enable = true;
-+    services.apache-kafka = {
-+      enable = true;
-+      settings = {
-+        "zookeeper.connect" = "127.0.0.1:2181";
-+        "log.dirs" = ["/var/lib/apache-kafka/logs"];
-+        "offsets.topic.replication.factor" = 1;
-+        "log.retention.bytes" = 1000000000;
-+        "log.cleaner.enable" = true;
-+        "log.cleanup.policy" = "delete";
-+      };
-+    };
-+    systemd.services.apache-kafka.serviceConfig.StateDirectory = "apache-kafka";
-+
-+    services.clickhouse = {
-+      enable = true;
-+      package = pkgs.netmeta.clickhouse;
-+    };
-+    environment.etc."clickhouse-server/config.d/netmeta.xml".text = ''
-+      <?xml version="1.0"?>
-+      <clickhouse>
-+        <format_schema_path>${clickhouseConfig}/</format_schema_path>
-+        <dictionaries_config>${clickhouseConfig}/*.conf</dictionaries_config>
-+        <user_defined_executable_functions_config>${clickhouseConfig}/*_function.xml</user_defined_executable_functions_config>
-+      </clickhouse>
-+    '';
-+
-+    systemd.services.clickhouse = {
-+      restartTriggers = [ config.environment.etc."clickhouse-server/config.d/netmeta.xml".source ];
-+    };
-+
-+    services.grafana = {
-+      enable = lib.mkDefault true;
-+
-+      settings = { };
-+
-+      declarativePlugins = with pkgs.grafanaPlugins; [
-+        grafana-clickhouse-datasource
-+        netsage-sankey-panel
-+      ];
-+
-+      provision = {
-+        enable = true;
-+        datasources.settings.datasources = [
-+          {
-+            type = "grafana-clickhouse-datasource";
-+            name = "ClickHouse";
-+            isDefault = true;
-+            jsonData = {
-+              server = "localhost";
-+              port = "9000";
-+            };
-+          }
-+        ];
-+        dashboards.settings.providers = [
-+          {
-+            options.path = cue-dump-dashboards;
-+          }
-+        ];
-+      };
-+    };
++  meta = with lib; {
++    description = "High performance sFlow/IPFIX/NetFlow Collector";
++    homepage = "https://github.com/netsampler/goflow2";
++    license = licenses.bsd3;
++    maintainers = teams.wdz.members;
++    mainProgram = "goflow2";
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d07d60bdb20..3f3d277a7bcb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1880,7 +1880,9 @@ with pkgs;
+ 
+   goflow = callPackage ../tools/networking/goflow { };
+ 
+-  goflow2 = callPackage ../tools/networking/goflow2 { };
++  goflow2-1_x = callPackage ../tools/networking/goflow2/1.x.nix { };
++  goflow2-2_x = callPackage ../tools/networking/goflow2 { };
++  goflow2 = goflow2-1_x;
+ 
+   gofu = callPackage ../applications/misc/gofu { };
+ 
