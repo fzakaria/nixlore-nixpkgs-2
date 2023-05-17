@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "star-szr" <star-szr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password: 2.17.0 -> 2.18.0
-Date: Wed, 17 May 2023 13:14:15 +0000
-Message-ID: <232390.merged.1684329255@nixpkgs.nixlore.dev>
-In-Reply-To: <232390@nixpkgs.nixlore.dev>
-References: <232390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerc: 0.14.0 -> 0.15.2
+Date: Wed, 17 May 2023 13:15:24 +0000
+Message-ID: <232312.c1551374411@nixpkgs.nixlore.dev>
+In-Reply-To: <232312@nixpkgs.nixlore.dev>
+References: <232312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232390
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232312#issuecomment-1551374411
+X-GitHub-Login: star-szr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4376e41af070274454bd510556a8de33a77ea6ed.
+Tested on x86_64-linux and all was working well and the package built without any errors, warnings, etc.
+
+Thank you, @chivay!
