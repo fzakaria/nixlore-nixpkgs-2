@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-datastore: 2.15.1 -> 2.15.2
-Date: Wed, 17 May 2023 07:54:08 +0000
-Message-ID: <232371.patch.601dfdb82e15@nixpkgs.nixlore.dev>
-In-Reply-To: <232371@nixpkgs.nixlore.dev>
-References: <232371@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_jetbrains:_2023.1.1_=E2=86=92_2023.1.2?=
+Date: Wed, 17 May 2023 07:54:42 +0000
+Message-ID: <232308.c1550927718@nixpkgs.nixlore.dev>
+In-Reply-To: <232308@nixpkgs.nixlore.dev>
+References: <232308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232371/commits/601dfdb82e15f2265bf8c31ddb7ac13b1699ca15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232308#issuecomment-1550927718
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-datastore/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 232308` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-datastore/default.nix b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-index fc2029af3c17..90d838434493 100644
---- a/pkgs/development/python-modules/google-cloud-datastore/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-datastore";
--  version = "2.15.1";
-+  version = "2.15.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-TC8OiCVIKomYyMW2cshiBqbZiORJ8lG7m/F9rpoFbC4=";
-+    hash = "sha256-PnPP7FRrxKyuYTcFuSZdwUs+Ff06yPyJ8Omk6Zaufv0=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package failed to build:
+
+- jetbrains.gateway
+
+  16 packages built:
+
+- bluej
+- greenfoot
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.goland
+- jetbrains.idea-community
+- jetbrains.idea-ultimate
+- jetbrains.jdk
+- jetbrains.jdk.debug
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.webstorm
