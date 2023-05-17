@@ -1,43 +1,66 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bluej: 5.0.3 -> 5.1.0
-Date: Wed, 17 May 2023 09:47:57 +0000
-Message-ID: <232391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openjfx17: fix building with webkit
+Date: Wed, 17 May 2023 09:47:58 +0000
+Message-ID: <232391.patch.cf69135539e3@nixpkgs.nixlore.dev>
+In-Reply-To: <232391@nixpkgs.nixlore.dev>
+References: <232391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232391/commits/cf69135539e3388badf036dc30952a1f82bac2d5
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-https://bluej.org/versions.html
-
-Closes #192713
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232391
-base-commit: 4645ea3569ab7cc4fdc617503f7e54655512a54c
+ .../compilers/openjdk/openjfx/17.nix            | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/openjfx/17.nix b/pkgs/development/compilers/openjdk/openjfx/17.nix
+index febbff49537b..a6300c385812 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/17.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/17.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchFromGitHub, writeText, openjdk17_headless, gradle_7
+ , pkg-config, perl, cmake, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib
+-, ffmpeg_4-headless, python3, ruby, icu68
++, ffmpeg_4-headless, python3, ruby, icu71, fetchurl, runCommand
+ , withMedia ? true
+ , withWebKit ? false
+ }:
+@@ -14,6 +14,18 @@ let
+     java = openjdk17_headless;
+   });
+ 
++  dashed-icu-version = lib.concatStringsSep "-" (lib.splitString "." (lib.getVersion icu71));
++  underscored-icu-version = lib.concatStringsSep "_" (lib.splitString "." (lib.getVersion icu71));
++  icu-data = fetchurl {
++    url = "https://github.com/unicode-org/icu/releases/download/release-${dashed-icu-version}/icu4c-${underscored-icu-version}-data-bin-l.zip";
++    hash = "sha256-pVWIy0BkICsthA5mxhR9SJQHleMNnaEcGl/AaLi5qZM=";
++  };
++
++  fakeRepository = runCommand "icu-data-repository" {} ''
++    mkdir -p $out/download/release-${dashed-icu-version}
++    cp ${icu-data} $out/download/release-${dashed-icu-version}/icu4c-${underscored-icu-version}-data-bin-l.zip
++  '';
++
+   makePackage = args: stdenv.mkDerivation ({
+     version = "${major}${update}${build}";
+ 
+@@ -24,7 +36,7 @@ let
+       sha256 = "sha256-9VfXk2EfMebMyVKPohPRP2QXRFf8XemUtfY0JtBCHyw=";
+     };
+ 
+-    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
++    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu71 ];
+     nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python3 ruby ];
+ 
+     dontUseCmakeConfigure = true;
+@@ -71,6 +83,7 @@ in makePackage {
+   gradleProperties = ''
+     COMPILE_MEDIA = ${lib.boolToString withMedia}
+     COMPILE_WEBKIT = ${lib.boolToString withWebKit}
++    ${lib.optionalString withWebKit "icuRepositoryURL = file://${fakeRepository}"}
+   '';
+ 
+   preBuild = ''
