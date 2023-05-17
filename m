@@ -1,65 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] python310Packages.setuptools: 67.4.0 -> 67.7.2
-Date: Wed, 17 May 2023 15:42:52 +0000
-Message-ID: <232451.patch.3fab6e261ab7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] python310Packages.pip: 23.0.1 -> 23.1.2
+Date: Wed, 17 May 2023 15:42:53 +0000
+Message-ID: <232451.patch.0cac949af89d@nixpkgs.nixlore.dev>
 In-Reply-To: <232451@nixpkgs.nixlore.dev>
 References: <232451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232451/commits/3fab6e261ab7e18fb3fdc8965cb94ed134438274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232451/commits/0cac949af89da170f1d3a6bd9835387f8f573e85
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://pip.pypa.io/en/stable/news/#v23-1-2
 ---
- .../python-modules/bootstrapped-pip/default.nix        | 10 +++++-----
- pkgs/development/python-modules/setuptools/default.nix |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pip/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bootstrapped-pip/default.nix b/pkgs/development/python-modules/bootstrapped-pip/default.nix
-index d2e6e830b289..f77888e56bae 100644
---- a/pkgs/development/python-modules/bootstrapped-pip/default.nix
-+++ b/pkgs/development/python-modules/bootstrapped-pip/default.nix
-@@ -43,14 +43,14 @@ stdenv.mkDerivation rec {
-     # $out is where we are installing to and takes precedence
-     export PYTHONPATH="$out/${python.sitePackages}:$(pwd)/pip/src:$(pwd)/setuptools:$(pwd)/setuptools/pkg_resources:$(pwd)/wheel:$(pwd)/flit/flit_core:$PYTHONPATH"
+diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
+index ebac5724d66f..3626f9ac3dc5 100644
+--- a/pkgs/development/python-modules/pip/default.nix
++++ b/pkgs/development/python-modules/pip/default.nix
+@@ -14,14 +14,14 @@
  
--    echo "Building setuptools wheel..."
--    pushd setuptools
--    rm pyproject.toml
-+    echo "Building wheel wheel..."
-+    pushd wheel
-     ${python.pythonForBuild.interpreter} -m pip install --no-build-isolation --no-index --prefix=$out  --ignore-installed --no-dependencies --no-cache .
-     popd
+ buildPythonPackage rec {
+   pname = "pip";
+-  version = "23.0.1";
++  version = "23.1.2";
+   format = "other";
  
--    echo "Building wheel wheel..."
--    pushd wheel
-+    echo "Building setuptools wheel..."
-+    pushd setuptools
-+    rm pyproject.toml
-     ${python.pythonForBuild.interpreter} -m pip install --no-build-isolation --no-index --prefix=$out  --ignore-installed --no-dependencies --no-cache .
-     popd
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-BSonlwKmegrlrQTTIL0avPi61/TY2M0f7kOZpSzPRQk=";
++    hash = "sha256-bnvpSV6KSY+c3w7FSgTTgBXjBp2/RYbpCBC8DvzYPwY=";
+     name = "${pname}-${version}-source";
+   };
  
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index c851cef24b30..b2a9817b4dcb 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -10,7 +10,7 @@
- 
- let
-   pname = "setuptools";
--  version = "67.4.0";
-+  version = "67.7.2";
- 
-   # Create an sdist of setuptools
-   sdist = stdenv.mkDerivation rec {
-@@ -20,7 +20,7 @@ let
-       owner = "pypa";
-       repo = pname;
-       rev = "refs/tags/v${version}";
--      hash = "sha256-QDHycUFA2VRUE9alan8rF0efZTNV3Jt0CskjkCc+in0=";
-+      hash = "sha256-O67HK7hFp4WCqZh15xRtieEcfAcyeZhBqgI8WnZyuzs=";
-       name = "${pname}-${version}-source";
-     };
- 
+@@ -49,5 +49,6 @@ buildPythonPackage rec {
+     homepage = "https://pip.pypa.io/";
+     changelog = "https://pip.pypa.io/en/stable/news/#v${lib.replaceStrings [ "." ] [ "-" ] version}";
+     priority = 10;
++    maintainers = lib.teams.python.members;
+   };
+ }
