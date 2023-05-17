@@ -1,65 +1,17 @@
-From: "Mark Karpov" <markkarpov92@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushellPlugins.gstat: init
-Date: Wed, 17 May 2023 10:06:13 +0000
-Message-ID: <232393.patch.f56cdd0e2b84@nixpkgs.nixlore.dev>
-In-Reply-To: <232393@nixpkgs.nixlore.dev>
-References: <232393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.typing-booster-unwrapped: 2.22.4 -> 2.22.5
+Date: Wed, 17 May 2023 10:13:27 +0000
+Message-ID: <232372.r1430302834@nixpkgs.nixlore.dev>
+In-Reply-To: <232372@nixpkgs.nixlore.dev>
+References: <232372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232393/commits/f56cdd0e2b840a983457ac63f798ec4bdd196a9d
-X-GitHub-Login: mrkkrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232372#pullrequestreview-1430302834
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/plugins/default.nix |  1 +
- pkgs/shells/nushell/plugins/gstat.nix   | 28 +++++++++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/shells/nushell/plugins/gstat.nix
+Approved.
 
-diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
-index ad0e0f996a50..e79373da156e 100644
---- a/pkgs/shells/nushell/plugins/default.nix
-+++ b/pkgs/shells/nushell/plugins/default.nix
-@@ -1,5 +1,6 @@
- { lib, newScope, IOKit, CoreFoundation }:
- 
- lib.makeScope newScope (self: with self; {
-+  gstat = callPackage ./gstat.nix { };
-   query = callPackage ./query.nix { inherit IOKit CoreFoundation; };
- })
-diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
-new file mode 100644
-index 000000000000..abddd8525459
---- /dev/null
-+++ b/pkgs/shells/nushell/plugins/gstat.nix
-@@ -0,0 +1,28 @@
-+{ stdenv
-+, lib
-+, rustPlatform
-+, openssl
-+, nushell
-+, pkg-config
-+}:
-+
-+let
-+  pname = "nushell_plugin_gstat";
-+in
-+rustPlatform.buildRustPackage {
-+  inherit pname;
-+  version = nushell.version;
-+  src = nushell.src;
-+  cargoHash = "sha256-+RFCkM++6DgrwFjTr3JlCgh9FqDBUOQsOucbZAi+V/k=";
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ openssl ];
-+  cargoBuildFlags = [ "--package nu_plugin_gstat" ];
-+  doCheck = false; # some tests fail
-+  meta = with lib; {
-+    description = "A git status plugin for Nushell";
-+    homepage = "https://github.com/nushell/nushell/tree/main/crates/nu_plugin_gstat";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ mrkkrp ];
-+    platforms = with platforms; all;
-+  };
-+}
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
