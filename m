@@ -1,26 +1,15 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: dev-sidecar
-Date: Wed, 17 May 2023 15:07:54 +0000
-Message-ID: <232448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openpyxl: 3.1.1 -> 3.1.2
+Date: Wed, 17 May 2023 15:09:16 +0000
+Message-ID: <232385.r1430949749@nixpkgs.nixlore.dev>
+In-Reply-To: <232385@nixpkgs.nixlore.dev>
+References: <232385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232448
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232385#pullrequestreview-1430949749
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-开发者边车，命名取自service-mesh的service-sidecar，意为为开发者打辅助的边车工具（以下简称ds）
-通过本地代理的方式将https请求代理到一些国内的加速通道上
-
-**Metadata**
-
-* homepage URL: https://github.com/docmirror/dev-sidecar
-* source URL: https://github.com/docmirror/dev-sidecar
-* license: Mozilla Public License Version 2.0
-* platforms: linux, darwin, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/232448
+Duplicate of #223644
