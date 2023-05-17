@@ -1,40 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.aac-tactics: init at 8.17.0
-Date: Wed, 17 May 2023 09:17:39 +0000
-Message-ID: <232388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.aac-tactics: init at 8.17.0
+Date: Wed, 17 May 2023 09:17:40 +0000
+Message-ID: <232388.patch.a749e7283024@nixpkgs.nixlore.dev>
+In-Reply-To: <232388@nixpkgs.nixlore.dev>
+References: <232388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232388/commits/a749e72830248ad9a749a0848712223be3e60274
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Support for Coq 8.17
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232388
-base-commit: 2b046918906f63555ec5e400e7d09f59163d2ba6
+ pkgs/development/coq-modules/aac-tactics/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/coq-modules/aac-tactics/default.nix b/pkgs/development/coq-modules/aac-tactics/default.nix
+index 180b7b88fced..731d68487382 100644
+--- a/pkgs/development/coq-modules/aac-tactics/default.nix
++++ b/pkgs/development/coq-modules/aac-tactics/default.nix
+@@ -5,6 +5,7 @@ mkCoqDerivation {
+ 
+   releaseRev = v: "v${v}";
+ 
++  release."8.17.0".sha256 = "sha256-c8DtD21QFDZEVyCQc7ScPZEMTmolxlT3+Db3gStofF8=";
+   release."8.16.0".sha256 = "sha256-sE1w8q/60adNF9yMJQO70CEk3D8QUopvgiszdHt5Wsw=";
+   release."8.15.1".sha256 = "sha256:0k2sl3ns897a5ll11bazgpv4ppgi1vmx4n89v2dnxabm5dglyglp";
+   release."8.14.1".sha256 = "sha256:1w99jgm7mxwdxnalxhralmhmpwwbd52pbbifq0mx13ixkv6iqm1a";
+@@ -21,6 +22,7 @@ mkCoqDerivation {
+ 
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
++    { case = "8.17"; out = "8.17.0"; }
+     { case = "8.16"; out = "8.16.0"; }
+     { case = "8.15"; out = "8.15.1"; }
+     { case = "8.14"; out = "8.14.1"; }
