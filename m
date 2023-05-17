@@ -1,22 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.conda: disable on python 3.10+
-Date: Wed, 17 May 2023 19:09:20 +0000
-Message-ID: <232466.rc1196952657@nixpkgs.nixlore.dev>
-In-Reply-To: <232466.patch.1d2e6b872cfa@nixpkgs.nixlore.dev>
-References: <232466@nixpkgs.nixlore.dev> <232466.patch.1d2e6b872cfa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin: fix build on darwin
+Date: Wed, 17 May 2023 19:09:37 +0000
+Message-ID: <232463.c1551918966@nixpkgs.nixlore.dev>
+In-Reply-To: <232463@nixpkgs.nixlore.dev>
+References: <232463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232466#discussion_r1196952657
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232463#issuecomment-1551918966
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/conda/default.nix b/pkgs/development/python-modules/conda/default.nix
-> @@ -15,6 +16,8 @@ buildPythonPackage rec {
->    pname = "conda";
->    version = "4.3.16";
->  
-> +  disabled = pythonAtLeast "3.10";
+Result of `nixpkgs-review pr 232463` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Can you link to upstream on why?
+  1 package built:
+
+- joplin
