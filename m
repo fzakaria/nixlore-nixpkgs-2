@@ -1,40 +1,38 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.torch: 2.0.0 -> 2.0.1
-Date: Wed, 17 May 2023 12:07:46 +0000
-Message-ID: <232412.patch.41f73b7fc70c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.torchaudio: 2.0.1 -> 2.0.2
+Date: Wed, 17 May 2023 12:07:47 +0000
+Message-ID: <232412.patch.ce1398cad8b5@nixpkgs.nixlore.dev>
 In-Reply-To: <232412@nixpkgs.nixlore.dev>
 References: <232412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232412/commits/41f73b7fc70cbd421ce213c03df6b6570eba275c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232412/commits/ce1398cad8b5813117b36f085a2bea371d57d35a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/torch/default.nix | 4 ++--
+ pkgs/development/python-modules/torchaudio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-index 576e6b1bfac9..c71c036b2e1c 100644
---- a/pkgs/development/python-modules/torch/default.nix
-+++ b/pkgs/development/python-modules/torch/default.nix
-@@ -133,7 +133,7 @@ let
- in buildPythonPackage rec {
-   pname = "torch";
-   # Don't forget to update torch-bin to the same version.
--  version = "2.0.0";
-+  version = "2.0.1";
-   format = "setuptools";
+diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
+index 7bfd684b1e4a..3bd8003890d7 100644
+--- a/pkgs/development/python-modules/torchaudio/default.nix
++++ b/pkgs/development/python-modules/torchaudio/default.nix
+@@ -12,13 +12,13 @@
  
-   disabled = pythonOlder "3.8.0";
-@@ -149,7 +149,7 @@ in buildPythonPackage rec {
-     repo = "pytorch";
-     rev = "refs/tags/v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-cSw7+AYBUcZLz3UyK/+JWWjQxKwVBXcFvBq0XAcL3tE=";
-+    hash = "sha256-xUj77yKz3IQ3gd/G32pI4OhL3LoN1zS7eFg0/0nZp5I=";
+ buildPythonPackage rec {
+   pname = "torchaudio";
+-  version = "2.0.1";
++  version = "2.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "pytorch";
+     repo = "audio";
+     rev = "v${version}";
+-    hash = "sha256-qrDWFY+6eVV9prUzUzb5yzyFYtEvaSyEW0zeKqAg2Vk=";
++    hash = "sha256-9lB4gLXq0nXHT1+DNOlbJQqNndt2I6kVoNwhMO/2qlE=";
    };
  
-   patches = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+   postPatch = ''
