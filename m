@@ -1,47 +1,34 @@
 From: "Jairo Llopis" <yajo.sk8@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python.pipInstallHook: avoid producing wrong direct_url.json file
-Date: Wed, 17 May 2023 12:19:33 +0000
-Message-ID: <232414.patch.cbc06ff6c55f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.lz4: fix build
+Date: Wed, 17 May 2023 12:19:34 +0000
+Message-ID: <232414.patch.9bd662560179@nixpkgs.nixlore.dev>
 In-Reply-To: <232414@nixpkgs.nixlore.dev>
 References: <232414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232414/commits/cbc06ff6c55fed675b189bd15bed55cd041583c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232414/commits/9bd66256017986301bfc41bb5a420014c05e3136
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When installing many python packages, a `direct_url.json` file appeared in the lib directory. Example:
+Fix problem detected in https://github.com/NixOS/nixpkgs/pull/229472#issuecomment-1544410416.
 
-```sh
-➤ nix build nixpkgs/29755fec55e58a315b517d431b2be261772f2b80#python3Packages.flask
-
-➤ cat result/lib/python3.10/site-packages/Flask-2.2.3.dist-info/direct_url.json
-{"archive_info": {}, "url": "file:///build/Flask-2.2.3/dist/Flask-2.2.3-py3-none-any.whl"}⏎
-```
-
-As you can see, that file contains a wrong reference to `/build`.
-
-In https://discuss.python.org/t/pep-610-usage-guidelines-for-linux-distributions/4012/4 there's an explanation on how to avoid this. Here, I'm implementing that change for nixpkgs.
-
-@moduon MT-1075
+Since bff6c67911ed74cf560bd2b00fb1da32bd2fed63, now pname is expected to match the name of the package that is built by Python standard tools.
 ---
- .../development/interpreters/python/hooks/pip-install-hook.sh | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/lz4/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/pip-install-hook.sh b/pkgs/development/interpreters/python/hooks/pip-install-hook.sh
-index a4f08b8b14cb..f6fae14aa8d3 100644
---- a/pkgs/development/interpreters/python/hooks/pip-install-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/pip-install-hook.sh
-@@ -10,9 +10,7 @@ pipInstallPhase() {
-     mkdir -p "$out/@pythonSitePackages@"
-     export PYTHONPATH="$out/@pythonSitePackages@:$PYTHONPATH"
+diff --git a/pkgs/development/python-modules/lz4/default.nix b/pkgs/development/python-modules/lz4/default.nix
+index ed06dca7c4c5..2bf7e79c8385 100644
+--- a/pkgs/development/python-modules/lz4/default.nix
++++ b/pkgs/development/python-modules/lz4/default.nix
+@@ -10,7 +10,7 @@
+ }:
  
--    pushd dist || return 1
--    @pythonInterpreter@ -m pip install ./*.whl --no-index --no-warn-script-location --prefix="$out" --no-cache $pipInstallFlags
--    popd || return 1
-+    @pythonInterpreter@ -m pip install $pname --find-links dist --no-index --no-warn-script-location --prefix="$out" --no-cache $pipInstallFlags
+ buildPythonPackage rec {
+-  pname = "python-lz4";
++  pname = "lz4";
+   version = "4.3.2";
+   format = "setuptools";
  
-     runHook postInstall
-     echo "Finished executing pipInstallPhase"
