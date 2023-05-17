@@ -1,95 +1,90 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python310Packages.installer: bootstrap package
-Date: Wed, 17 May 2023 15:42:48 +0000
-Message-ID: <232451.patch.7203705c234b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] python310Packages.tomli: boostrap package
+Date: Wed, 17 May 2023 15:42:49 +0000
+Message-ID: <232451.patch.78ee28c7c666@nixpkgs.nixlore.dev>
 In-Reply-To: <232451@nixpkgs.nixlore.dev>
 References: <232451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232451/commits/7203705c234b260fdfcf7f7f87b90fd140a330ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232451/commits/78ee28c7c666049a283d05479c133df53f0b19cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/installer/default.nix      | 44 +++++++++++++++----
- 1 file changed, 36 insertions(+), 8 deletions(-)
+ .../python-modules/tomli/default.nix          | 42 +++++++++++++++----
+ 1 file changed, 33 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/installer/default.nix b/pkgs/development/python-modules/installer/default.nix
-index 9d3c8185322a..ff8d59272f80 100644
---- a/pkgs/development/python-modules/installer/default.nix
-+++ b/pkgs/development/python-modules/installer/default.nix
-@@ -1,36 +1,64 @@
+diff --git a/pkgs/development/python-modules/tomli/default.nix b/pkgs/development/python-modules/tomli/default.nix
+index 8f96a82ad6b8..5cbeec7ab621 100644
+--- a/pkgs/development/python-modules/tomli/default.nix
++++ b/pkgs/development/python-modules/tomli/default.nix
+@@ -1,13 +1,18 @@
  { lib
  , buildPythonPackage
--, pythonOlder
+-, callPackage
  , fetchFromGitHub
--, pytestCheckHook
 +
 +# bootstrap
  , flit-core
++, installer
 +, python
 +
 +# tests
-+, installer
- , mock
-+, pytestCheckHook
- }:
+ , unittestCheckHook
  
+-  # important downstream dependencies
+-, flit
++ # important downstream dependencies
+ , black
++, flit
+ , mypy
+ , setuptools-scm
+ }:
+@@ -15,20 +20,39 @@
  buildPythonPackage rec {
-   pname = "installer";
-   version = "0.7.0";
+   pname = "tomli";
+   version = "2.0.1";
 -  format = "pyproject";
 +  format = "other";
  
    src = fetchFromGitHub {
-     owner = "pradyunsg";
+     owner = "hukkin";
 -    repo = pname;
 -    rev = version;
-+    repo = "installer";
++    repo = "tomli";
 +    rev = "refs/tags/${version}";
-     hash = "sha256-thHghU+1Alpay5r9Dc3v7ATRFfYKV8l9qR0nbGOOX/A=";
+     hash = "sha256-v0ZMrHIIaGeORwD4JiBeLthmnKZODK5odZVL0SY4etA=";
    };
  
 -  nativeBuildInputs = [ flit-core ];
 +  nativeBuildInputs = [
 +    flit-core
++    installer
 +  ];
 +
-+  dontBuild = true;
++  buildPhase = ''
++    runHook preBuild
++    ${python.interpreter} -m flit_core.wheel
++    runHook postBuild
++  '';
 +
 +  installPhase = ''
 +    runHook preInstall
-+    ls -lah
-+    mkdir -p $out/${python.sitePackages}
-+    cp -a src/installer* $out/${python.sitePackages}
-+    ${python.interpreter} -m compileall $out/${python.sitePackages}
++    ${python.interpreter} -m installer --prefix "$out" dist/*.whl
 +    runHook postInstall
 +  '';
-+
+ 
+-  nativeCheckInputs = [ unittestCheckHook ];
 +  pythonImportsCheck = [
-+    "installer"
++    "tomli"
 +  ];
-+
-+  doCheck = false;
  
-   nativeCheckInputs = [
--    pytestCheckHook
-     mock
-+    pytestCheckHook
-   ];
+-  pythonImportsCheck = [ "tomli" ];
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
  
-+  passthru.tests = {
-+    pytest = installer.overridePythonAttrs (oldAttrs: { doCheck = true; });
-+  };
-+
-   meta = with lib; {
-     changelog = "https://github.com/pypa/installer/blob/${src.rev}/docs/changelog.md";
-     homepage = "https://github.com/pradyunsg/installer";
-     description = "A low-level library for installing a Python package from a wheel distribution";
-     license = licenses.mit;
--    maintainers = with maintainers; [ cpcloud fridh ];
-+    maintainers = teams.python.members;
-   };
- }
+   passthru.tests = {
+     # test downstream dependencies
