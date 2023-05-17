@@ -1,17 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] okta-aws-cli: init at version 1.0.1
-Date: Wed, 17 May 2023 20:55:11 +0000
-Message-ID: <232097.r1431618918@nixpkgs.nixlore.dev>
-In-Reply-To: <232097@nixpkgs.nixlore.dev>
-References: <232097@nixpkgs.nixlore.dev>
+Subject: Re: Weird evaluation behavior with nvidia driver and broken kernels
+Date: Wed, 17 May 2023 20:58:14 +0000
+Message-ID: <232303.c1552075655@nixpkgs.nixlore.dev>
+In-Reply-To: <232303@nixpkgs.nixlore.dev>
+References: <232303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232097#pullrequestreview-1431618918
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232303#issuecomment-1552075655
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
+What is the error message you are getting?
