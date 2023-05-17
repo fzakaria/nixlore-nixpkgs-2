@@ -1,32 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strictdoc: 0.0.26 -> 0.0.40
-Date: Wed, 17 May 2023 19:50:29 +0000
-Message-ID: <232477.c1551961771@nixpkgs.nixlore.dev>
-In-Reply-To: <232477@nixpkgs.nixlore.dev>
-References: <232477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli: 0.30.1 -> 0.31.0
+Date: Wed, 17 May 2023 19:50:32 +0000
+Message-ID: <232341.merged.1684353032@nixpkgs.nixlore.dev>
+In-Reply-To: <232341@nixpkgs.nixlore.dev>
+References: <232341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232477#issuecomment-1551961771
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232341
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-watchfiles-aarch64-darwin> =========================== short test summary info ============================
-watchfiles-aarch64-darwin> FAILED tests/test_rust_notify.py::test_add - assert 'timeout' == {(1, '/private/tmp/nix-build-python3.10-watchfiles-0.19...
-watchfiles-aarch64-darwin> FAILED tests/test_rust_notify.py::test_add_non_recursive - assert 'timeout' == {(1, '/private/tmp/nix-build-python3.10-watchfiles-0.19...
-watchfiles-aarch64-darwin> FAILED tests/test_rust_notify.py::test_modify_write - assert 'timeout' == {(2, '/private/tmp/nix-build-python3.10-watchfiles-0.19...
-watchfiles-aarch64-darwin> FAILED tests/test_rust_notify.py::test_modify_write_non_recursive - assert 'timeout' == {(2, '/private/tmp/nix-build-python3.10-watchfiles-0.19...
-watchfiles-aarch64-darwin> FAILED tests/test_rust_notify.py::test_modify_chmod - assert 'timeout' == {(2, '/private/tmp/nix-build-python3.10-watchfiles-0.19...
-watchfiles-aarch64-darwin> FAILED tests/test_rust_notify.py::test_delete - assert 'timeout' == {(3, '/private/tmp/nix-build-python3.10-watchfiles-0.19...
-watchfiles-aarch64-darwin> FAILED tests/test_rust_notify.py::test_delete_non_recursive - assert 'timeout' == {(3, '/private/tmp/nix-build-python3.10-watchfiles-0.19...
-watchfiles-aarch64-darwin> FAILED tests/test_rust_notify.py::test_move_in - assert 'timeout' == {(1, '/private/tmp/nix-build-python3.10-watchfiles-0.19...
-watchfiles-aarch64-darwin> FAILED tests/test_rust_notify.py::test_move_out - assert 'timeout' == {(3, '/private/tmp/nix-build-python3.10-watchfiles-0.19...
-watchfiles-aarch64-darwin> FAILED tests/test_rust_notify.py::test_move_internal - assert 'timeout' == {(1, '/private/tmp/nix-build-python3.10-watchfiles-0.19...
-watchfiles-aarch64-darwin> FAILED tests/test_rust_notify.py::test_rename - assert 'timeout' == {(1, '/private/tmp/nix-build-python3.10-watchfiles-0.19...
-watchfiles-aarch64-darwin> FAILED tests/test_rust_notify.py::test_watch_multiple - TypeError: 'in <string>' requires string as left operand, not tuple
-watchfiles-aarch64-darwin> !!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-watchfiles-aarch64-darwin> /nix/store/bxgglw0jd9rbhza0pakh73hhr1xx9z47-python3.10-watchfiles-0.19.0/lib/python3.10/site-packages/watchfiles/main.py:124: KeyboardInterrupt
-```
-for aarch64-darwin
+Merged into master as bd5c418214aeb54ff3e19087faf5d559cbb210d1.
