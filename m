@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sfwbar: init at 1.0_beta11
-Date: Wed, 17 May 2023 06:46:44 +0000
-Message-ID: <232069.c1550839984@nixpkgs.nixlore.dev>
-In-Reply-To: <232069@nixpkgs.nixlore.dev>
-References: <232069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.14.1 -> 0.14.2
+Date: Wed, 17 May 2023 06:48:05 +0000
+Message-ID: <232325.r1429930830@nixpkgs.nixlore.dev>
+In-Reply-To: <232325@nixpkgs.nixlore.dev>
+References: <232325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232069#issuecomment-1550839984
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232325#pullrequestreview-1429930830
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/946
+Diff and ofborg LGTM.
+
+Thanks!
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
