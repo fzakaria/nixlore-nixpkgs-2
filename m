@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yai: init at 0.6.0
-Date: Wed, 17 May 2023 07:41:12 +0000
-Message-ID: <228289.rc1196076842@nixpkgs.nixlore.dev>
-In-Reply-To: <228289.patch.efd36a73241f@nixpkgs.nixlore.dev>
-References: <228289@nixpkgs.nixlore.dev> <228289.patch.efd36a73241f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: use multiple outputs
+Date: Wed, 17 May 2023 12:17:19 +0000
+Message-ID: <228138.c1551288224@nixpkgs.nixlore.dev>
+In-Reply-To: <228138@nixpkgs.nixlore.dev>
+References: <228138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228289#discussion_r1196076842
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228138#issuecomment-1551288224
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/yai/default.nix b/pkgs/tools/misc/yai/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    homepage = "https://github.com/ekkinox/yai";
-> +    description = "Your AI powered terminal assistant";
-> +    longDescription = ''
-> +      Yai (your AI) is an assistant for your terminal, using OpenAI ChatGPT to build and run commands for you.
-> +      You just need to describe them in your everyday language, it will take care or the rest.
-> +    '';
-> +    license = licenses.mit;
-> +    platforms = platforms.unix;
+Sorry about the delay! I have, since creating the PR, successfully been using this multi-output mosquitto for some work software that only use the library output. That software runs in a docker container so I wanted to keep the size down.
 
-```suggestion
-```
-That's the default for buildGoModule
+Building `nixosTests.mosquitto` with this change also succeeds. I don't know of any other test that exercises mosquitto.
+
+Edit: That said, I don't need this merged urgently. I think it would be best to wait until after the 23.05 branch-off.
