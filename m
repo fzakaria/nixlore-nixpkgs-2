@@ -1,31 +1,30 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcap_ng: extract dev, man outputs
-Date: Wed, 17 May 2023 21:01:55 +0000
-Message-ID: <232497.patch.8b0cc0984332@nixpkgs.nixlore.dev>
-In-Reply-To: <232497@nixpkgs.nixlore.dev>
-References: <232497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose: init at 3.11.2
+Date: Wed, 17 May 2023 21:03:37 +0000
+Message-ID: <232485.rc1197051986@nixpkgs.nixlore.dev>
+In-Reply-To: <232485.patch.0f1dcf110409@nixpkgs.nixlore.dev>
+References: <232485@nixpkgs.nixlore.dev> <232485.patch.0f1dcf110409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232497/commits/8b0cc098433231837c24e94149e8da24af9be7c8
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232485#discussion_r1197051986
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libcap-ng/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/tools/misc/goose/default.nix b/pkgs/tools/misc/goose/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "pressly";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-D/mWzDsGNftl0ldNpWt/98b2o5fWk4Jxb5zEIAqTPs0=";
+> +  };
+> +
+> +  vendorHash = "sha256-n5aUV+FXjfAmzToRH/v4Rq9/sUkmVaSvo32058q/3nE=";
 
-diff --git a/pkgs/os-specific/linux/libcap-ng/default.nix b/pkgs/os-specific/linux/libcap-ng/default.nix
-index 1ba14c5f4714..0f60a8655ced 100644
---- a/pkgs/os-specific/linux/libcap-ng/default.nix
-+++ b/pkgs/os-specific/linux/libcap-ng/default.nix
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-vtb2hI4iuy+Dtfdksq7w7TkwVOgDqOOocRyyo55rSS0=";
-   };
- 
-+  outputs = [ "out" "dev" "man" ];
-+
-   configureFlags = [
-     "--without-python"
-   ];
+```suggestion
+  proxyVendor = true;
+  vendorHash = "sha256-6KqYafXtTLmiYrKabuPaszzkN5P3uZDl4LWo1tat/Bk=";
+```
