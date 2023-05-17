@@ -1,38 +1,21 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.aac-tactics: init at 8.17.0
-Date: Wed, 17 May 2023 09:17:40 +0000
-Message-ID: <232388.patch.a749e7283024@nixpkgs.nixlore.dev>
-In-Reply-To: <232388@nixpkgs.nixlore.dev>
-References: <232388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossfire-server: Use python39 instead of python3
+Date: Wed, 17 May 2023 09:18:41 +0000
+Message-ID: <232282.rc1196200019@nixpkgs.nixlore.dev>
+In-Reply-To: <232282.patch.a0a80ae06ed3@nixpkgs.nixlore.dev>
+References: <232282@nixpkgs.nixlore.dev> <232282.patch.a0a80ae06ed3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232388/commits/a749e72830248ad9a749a0848712223be3e60274
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232282#discussion_r1196200019
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/aac-tactics/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/games/crossfire/crossfire-server.nix b/pkgs/games/crossfire/crossfire-server.nix
+> @@ -1,5 +1,5 @@
+>  { stdenv, lib, fetchsvn, autoreconfHook,
+> -  autoconf, automake, libtool, flex, perl, check, pkg-config, python3,
+> +  autoconf, automake, libtool, flex, perl, check, pkg-config, python39,
 
-diff --git a/pkgs/development/coq-modules/aac-tactics/default.nix b/pkgs/development/coq-modules/aac-tactics/default.nix
-index 180b7b88fced..731d68487382 100644
---- a/pkgs/development/coq-modules/aac-tactics/default.nix
-+++ b/pkgs/development/coq-modules/aac-tactics/default.nix
-@@ -5,6 +5,7 @@ mkCoqDerivation {
- 
-   releaseRev = v: "v${v}";
- 
-+  release."8.17.0".sha256 = "sha256-c8DtD21QFDZEVyCQc7ScPZEMTmolxlT3+Db3gStofF8=";
-   release."8.16.0".sha256 = "sha256-sE1w8q/60adNF9yMJQO70CEk3D8QUopvgiszdHt5Wsw=";
-   release."8.15.1".sha256 = "sha256:0k2sl3ns897a5ll11bazgpv4ppgi1vmx4n89v2dnxabm5dglyglp";
-   release."8.14.1".sha256 = "sha256:1w99jgm7mxwdxnalxhralmhmpwwbd52pbbifq0mx13ixkv6iqm1a";
-@@ -21,6 +22,7 @@ mkCoqDerivation {
- 
-   inherit version;
-   defaultVersion = with lib.versions; lib.switch coq.coq-version [
-+    { case = "8.17"; out = "8.17.0"; }
-     { case = "8.16"; out = "8.16.0"; }
-     { case = "8.15"; out = "8.15.1"; }
-     { case = "8.14"; out = "8.14.1"; }
+Add a comment on why this is needed
