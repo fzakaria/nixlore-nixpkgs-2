@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pdm-backend: 2.0.6 -> 2.0.7
-Date: Wed, 17 May 2023 11:53:09 +0000
-Message-ID: <232362.merged.1684324389@nixpkgs.nixlore.dev>
-In-Reply-To: <232362@nixpkgs.nixlore.dev>
-References: <232362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qq: 3.1.1-11223 -> 3.1.2-12912
+Date: Wed, 17 May 2023 11:54:41 +0000
+Message-ID: <232409.c1551256845@nixpkgs.nixlore.dev>
+In-Reply-To: <232409@nixpkgs.nixlore.dev>
+References: <232409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232362
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232409#issuecomment-1551256845
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1323df1ade9902f59f25568edcdea8e3f530148b.
+That's fast, even https://im.qq.com/linuxqq/index.shtml is at 3.1.1. How did you get these links?
