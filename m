@@ -1,15 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oelint-adv: init at 3.21.4
-Date: Wed, 17 May 2023 15:17:42 +0000
-Message-ID: <230566.c1551593252@nixpkgs.nixlore.dev>
-In-Reply-To: <230566@nixpkgs.nixlore.dev>
-References: <230566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Mathcomp 1.16.0 -> 1.17.0
+Date: Wed, 17 May 2023 15:49:38 +0000
+Message-ID: <230891.c1551644952@nixpkgs.nixlore.dev>
+In-Reply-To: <230891@nixpkgs.nixlore.dev>
+References: <230891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230566#issuecomment-1551593252
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230891#issuecomment-1551644952
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing! Got around to have another look at it, solved the issue with the tests now!
+@CohenCyril successfully tested on https://github.com/coq-community/coq-nix-toolbox/pull/146
