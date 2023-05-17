@@ -1,174 +1,38 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autodock-vina: init at 1.2.3
-Date: Wed, 17 May 2023 17:46:52 +0000
-Message-ID: <232469.patch.d5151915776a@nixpkgs.nixlore.dev>
-In-Reply-To: <232469@nixpkgs.nixlore.dev>
-References: <232469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weston: 11.0.1 -> 11.0.2
+Date: Wed, 17 May 2023 17:47:07 +0000
+Message-ID: <232470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232469/commits/d5151915776a4980c09f483769899d282f23b382
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232470
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../chemistry/autodock-vina/default.nix       | 57 +++++++++++++++++++
- .../autodock-vina/python-bindings.nix         | 56 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 4 files changed, 117 insertions(+)
- create mode 100644 pkgs/applications/science/chemistry/autodock-vina/default.nix
- create mode 100644 pkgs/applications/science/chemistry/autodock-vina/python-bindings.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/science/chemistry/autodock-vina/default.nix b/pkgs/applications/science/chemistry/autodock-vina/default.nix
-new file mode 100644
-index 000000000000..415c2e32973f
---- /dev/null
-+++ b/pkgs/applications/science/chemistry/autodock-vina/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, boost
-+, glibc
-+}:
-+let
-+  boost' = boost.override {
-+    enableShared = false;
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "autodock-vina";
-+  version = "1.2.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "ccsb-scripps";
-+    repo = "autodock-vina";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-oOpwhRmpS5WfnuqxkjxGsGtrofPxUt8bH9ggzm5rrR8=";
-+  };
-+
-+  sourceRoot =
-+    if stdenv.isDarwin
-+    then "source/build/mac/release"
-+    else "source/build/linux/release";
-+
-+  buildInputs = [
-+    boost'
-+  ] ++ lib.optionals stdenv.isLinux [
-+    glibc.static
-+  ];
-+
-+  makeFlags = [
-+    "GPP=${stdenv.cc.targetPrefix}c++"
-+    "BASE=${boost'}"
-+    "BOOST_INCLUDE=${lib.getDev boost'}/include"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 vina vina_split -t $out/bin/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "One of the fastest and most widely used open-source docking engines";
-+    homepage = "https://vina.scripps.edu/";
-+    changelog = "https://github.com/ccsb-scripps/AutoDock-Vina/releases/tag/v${finalAttrs.version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ natsukium ];
-+    platforms = platforms.unix;
-+    mainProgram = "vina";
-+  };
-+})
-diff --git a/pkgs/applications/science/chemistry/autodock-vina/python-bindings.nix b/pkgs/applications/science/chemistry/autodock-vina/python-bindings.nix
-new file mode 100644
-index 000000000000..99d132912e2f
---- /dev/null
-+++ b/pkgs/applications/science/chemistry/autodock-vina/python-bindings.nix
-@@ -0,0 +1,56 @@
-+{ lib
-+, buildPythonPackage
-+, autodock-vina
-+, boost
-+, swig
-+, setuptools
-+, numpy
-+}:
-+
-+buildPythonPackage {
-+  inherit (autodock-vina) pname version src meta;
-+
-+  format = "pyproject";
-+
-+  sourceRoot = "source/build/python";
-+
-+  postPatch = ''
-+    # wildcards are not allowed
-+    # https://github.com/ccsb-scripps/AutoDock-Vina/issues/176
-+    substituteInPlace setup.py \
-+      --replace "python_requires='>=3.5.*'" "python_requires='>=3.5'"
-+
-+    # setupPyBuildFlags are not applied with `format = "pyproject"`
-+    substituteInPlace setup.py \
-+      --replace "= locate_boost()" "= '${lib.getDev boost}/include', '${boost}/lib'"
-+
-+    # this line attempts to delete the source code
-+    substituteInPlace setup.py \
-+      --replace "shutil.rmtree('src')" "..."
-+
-+    # np.int is deprecated
-+    # https://github.com/ccsb-scripps/AutoDock-Vina/pull/167 and so on
-+    substituteInPlace vina/vina.py \
-+      --replace "np.int" "int"
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    swig
-+  ];
-+
-+  buildInputs = [
-+    boost
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+  ];
-+
-+  # upstrem has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "vina"
-+  ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 78db7fe2748e..6fe3f026adc4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37332,6 +37332,8 @@ with pkgs;
-     gstreamerSupport = true;
-   };
- 
-+  autodock-vina = callPackage ../applications/science/chemistry/autodock-vina { };
-+
-   dkh = callPackage ../applications/science/chemistry/dkh { };
- 
-   openmolcas = callPackage ../applications/science/chemistry/openmolcas { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 54e547458708..b1b876b184b3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12673,6 +12673,8 @@ self: super: with self; {
- 
-   vilfo-api-client = callPackage ../development/python-modules/vilfo-api-client { };
- 
-+  vina = callPackage ../applications/science/chemistry/autodock-vina/python-bindings.nix { };
-+
-   vincenty = callPackage ../development/python-modules/vincenty { };
- 
-   vine = callPackage ../development/python-modules/vine { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232470
+base-commit: 2515b0e0dc65496ac52a6a15c6de58008f16a439
