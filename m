@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird evaluation behavior with nvidia driver and broken kernels
-Date: Wed, 17 May 2023 20:58:14 +0000
-Message-ID: <232303.c1552075655@nixpkgs.nixlore.dev>
-In-Reply-To: <232303@nixpkgs.nixlore.dev>
-References: <232303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl: disable tests on powerpc
+Date: Wed, 17 May 2023 21:00:28 +0000
+Message-ID: <232156.merged.1684357228@nixpkgs.nixlore.dev>
+In-Reply-To: <232156@nixpkgs.nixlore.dev>
+References: <232156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232303#issuecomment-1552075655
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232156
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the error message you are getting?
+Merged into master as 31be1604f5b7fbbaa10e3c1b6348393308b414ce.
