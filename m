@@ -1,41 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [release-22.11] python3Packages.reportlab: 3.6.11 -> 3.6.13
-Date: Wed, 17 May 2023 11:01:32 +0000
-Message-ID: <232401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.reportlab: 3.6.11 -> 3.6.12
+Date: Wed, 17 May 2023 11:01:33 +0000
+Message-ID: <232401.patch.a6bbed924393@nixpkgs.nixlore.dev>
+In-Reply-To: <232401@nixpkgs.nixlore.dev>
+References: <232401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232401/commits/a6bbed924393d4083d728e71bb499ec2317d2cc7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport #232292
-
-https://docs.reportlab.com/releases/notes/whats-new-3613/
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 640a0469e86cdbd98fc99f14fad036c174d7d26d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232401
-base-commit: 6c591e7adc514090a77209f56c9d0c551ab8530d
+ pkgs/development/python-modules/reportlab/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/reportlab/default.nix b/pkgs/development/python-modules/reportlab/default.nix
+index 66f6e972bceb..870e5da52a19 100644
+--- a/pkgs/development/python-modules/reportlab/default.nix
++++ b/pkgs/development/python-modules/reportlab/default.nix
+@@ -12,11 +12,11 @@ let
+   ft = freetype.overrideAttrs (oldArgs: { dontDisableStatic = true; });
+ in buildPythonPackage rec {
+   pname = "reportlab";
+-  version = "3.6.11";
++  version = "3.6.12";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-BPxEIPBUiBXQYj4DHIah9/PzAD5pnZr3FIdC4tcrAko=";
++    sha256 = "sha256-sTzr9OOXu6FFQrzQIzOLb/LBUaOhKqvKie7L+XLLNho=";
+   };
+ 
+   patches = [
