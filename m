@@ -1,59 +1,40 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite: 3.41.2 -> 3.42.0
-Date: Wed, 17 May 2023 03:04:14 +0000
-Message-ID: <232333.patch.229f587131cf@nixpkgs.nixlore.dev>
-In-Reply-To: <232333@nixpkgs.nixlore.dev>
-References: <232333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.mkdocs-material: 9.1.8 -> 9.1.13
+Date: Wed, 17 May 2023 03:04:19 +0000
+Message-ID: <232334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232333/commits/229f587131cf091005fd836776587e6f4c22b85b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232334
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.sqlite.org/releaselog/3_42_0.html
----
- pkgs/development/libraries/sqlite/default.nix | 4 ++--
- pkgs/development/libraries/sqlite/tools.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/squidfunk/mkdocs-material/compare/refs/tags/9.1.8...9.1.13
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 961a0c9e3195..a3006e1236a6 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -15,13 +15,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "sqlite${lib.optionalString interactive "-interactive"}";
--  version = "3.41.2";
-+  version = "3.42.0";
- 
-   # nixpkgs-update: no auto update
-   # NB! Make sure to update ./tools.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2023/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    hash = "sha256-6YwQDdHaTjD6Rgdh2rfAuRpQt4XhZ/jFesxGUU+ulJk=";
-+    hash = "sha256-erz9FhxuJ0LKXGwIldH4U8lA8gMwSgtJ2k4eyl0IjKY=";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
-diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
-index 9943184bd1f3..c30ce8d45d9a 100644
---- a/pkgs/development/libraries/sqlite/tools.nix
-+++ b/pkgs/development/libraries/sqlite/tools.nix
-@@ -4,12 +4,12 @@ let
-   archiveVersion = import ./archive-version.nix lib;
-   mkTool = { pname, makeTarget, description, homepage, mainProgram }: stdenv.mkDerivation rec {
-     inherit pname;
--    version = "3.41.2";
-+    version = "3.42.0";
- 
-     # nixpkgs-update: no auto update
-     src = assert version == sqlite.version; fetchurl {
-       url = "https://sqlite.org/2023/sqlite-src-${archiveVersion version}.zip";
--      hash = "sha256-hxkfzsuLcH2aEO2xNgdoYxfXFpwIC5vcXTnQY1g3bMw=";
-+      hash = "sha256-OMpWoxe+N/sAvZK8KA2bkgm9QAiyl9SDxB7B9geb+20=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232334
+base-commit: b1e6a454d3d043ef31bfbad49ec49354550c6216
