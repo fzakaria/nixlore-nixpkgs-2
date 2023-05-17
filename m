@@ -1,17 +1,15 @@
-From: "dritter" <dritter@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_jetbrains:_2023.1.1_=E2=86=92_2023.1.2?=
-Date: Wed, 17 May 2023 21:54:14 +0000
-Message-ID: <232308.r1431722658@nixpkgs.nixlore.dev>
-In-Reply-To: <232308@nixpkgs.nixlore.dev>
-References: <232308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose: init at 3.11.2
+Date: Wed, 17 May 2023 21:55:08 +0000
+Message-ID: <232485.c1552140267@nixpkgs.nixlore.dev>
+In-Reply-To: <232485@nixpkgs.nixlore.dev>
+References: <232485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232308#pullrequestreview-1431722658
-X-GitHub-Login: dritter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232485#issuecomment-1552140267
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dritter <dritter@users.noreply.github.com>
+oops stdenv needs to be added to the inputs
