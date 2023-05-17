@@ -1,107 +1,40 @@
-From: "Quentin Smith" <quentin@mit.edu>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] systemd-networkd: add bridge VLANs to DHCP server test
-Date: Wed, 17 May 2023 15:59:41 +0000
-Message-ID: <232454.patch.5ac6839d72e6@nixpkgs.nixlore.dev>
-In-Reply-To: <232454@nixpkgs.nixlore.dev>
-References: <232454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxKernel.kernels: remove CVE-2023-32233 patch from up-to-date kernels
+Date: Wed, 17 May 2023 16:00:34 +0000
+Message-ID: <232455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232454/commits/5ac6839d72e66016dd74611022348ea3476b3739
-X-GitHub-Login: quentinmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232455
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/systemd-networkd-dhcpserver.nix | 55 ++++++++++++++++++++-
- 1 file changed, 53 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/tests/systemd-networkd-dhcpserver.nix b/nixos/tests/systemd-networkd-dhcpserver.nix
-index b52c1499718b..a016f059456e 100644
---- a/nixos/tests/systemd-networkd-dhcpserver.nix
-+++ b/nixos/tests/systemd-networkd-dhcpserver.nix
-@@ -1,6 +1,12 @@
- # This test predominantly tests systemd-networkd DHCP server, by
- # setting up a DHCP server and client, and ensuring they are mutually
- # reachable via the DHCP allocated address.
-+# Two DHCP servers are set up on bridge VLANs, testing to make sure that
-+# bridge VLAN settings are correctly applied.
-+#
-+# br0 ----untagged---v
-+#                    +---PVID 1+VLAN 2---[bridge]---PVID 2---eth1
-+# vlan2 ---VLAN 2----^
- import ./make-test-python.nix ({pkgs, ...}: {
-   name = "systemd-networkd-dhcpserver";
-   meta = with pkgs.lib.maintainers; {
-@@ -16,6 +22,28 @@ import ./make-test-python.nix ({pkgs, ...}: {
-         firewall.enable = false;
-       };
-       systemd.network = {
-+        netdevs = {
-+          br0 = {
-+            enable = true;
-+            netdevConfig = {
-+              Name = "br0";
-+              Kind = "bridge";
-+            };
-+            extraConfig = ''
-+              [Bridge]
-+              VLANFiltering=yes
-+              DefaultPVID=none
-+            '';
-+          };
-+          vlan2 = {
-+            enable = true;
-+            netdevConfig = {
-+              Name = "vlan2";
-+              Kind = "vlan";
-+            };
-+            vlanConfig.Id = 2;
-+          };
-+        };
-         networks = {
-           # systemd-networkd will load the first network unit file
-           # that matches, ordered lexiographically by filename.
-@@ -24,9 +52,32 @@ import ./make-test-python.nix ({pkgs, ...}: {
-           # however, hence why this network is named such.
-           "01-eth1" = {
-             name = "eth1";
-+            networkConfig.Bridge = "br0";
-+            bridgeVLANs = [
-+              { bridgeVLANConfig = { PVID = 2; EgressUntagged = 2; }; }
-+            ];
-+          };
-+          "02-br0" = {
-+            name = "br0";
-             networkConfig = {
-               DHCPServer = true;
-               Address = "10.0.0.1/24";
-+              VLAN = ["vlan2"];
-+            };
-+            dhcpServerConfig = {
-+              PoolOffset = 100;
-+              PoolSize = 1;
-+            };
-+            bridgeVLANs = [
-+              { bridgeVLANConfig = { PVID = 1; EgressUntagged = 1; }; }
-+              { bridgeVLANConfig = { VLAN = 2; }; }
-+            ];
-+          };
-+          "02-vlan2" = {
-+            name = "vlan2";
-+            networkConfig = {
-+              DHCPServer = true;
-+              Address = "10.0.2.1/24";
-             };
-             dhcpServerConfig = {
-               PoolOffset = 100;
-@@ -52,7 +103,7 @@ import ./make-test-python.nix ({pkgs, ...}: {
-     start_all()
-     router.wait_for_unit("systemd-networkd-wait-online.service")
-     client.wait_for_unit("systemd-networkd-wait-online.service")
--    client.wait_until_succeeds("ping -c 5 10.0.0.1")
--    router.wait_until_succeeds("ping -c 5 10.0.0.100")
-+    client.wait_until_succeeds("ping -c 5 10.0.2.1")
-+    router.wait_until_succeeds("ping -c 5 10.0.2.100")
-   '';
- })
+Fixes https://github.com/NixOS/nixpkgs/pull/232438
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232455
+base-commit: 84c6233abda34e66cd15957f7372d8f6677e5be4
