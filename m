@@ -1,13 +1,13 @@
-From: "fbewivpjsbsby" <fbewivpjsbsby@users.noreply.github.com>
+From: "pschyska" <pschyska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Make fetchFromGitHub & friends overridable
-Date: Wed, 17 May 2023 03:41:58 +0000
-Message-ID: <158968.c1550650281@nixpkgs.nixlore.dev>
+Date: Wed, 17 May 2023 08:55:45 +0000
+Message-ID: <158968.c1551011243@nixpkgs.nixlore.dev>
 In-Reply-To: <158968@nixpkgs.nixlore.dev>
 References: <158968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158968#issuecomment-1550650281
-X-GitHub-Login: fbewivpjsbsby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158968#issuecomment-1551011243
+X-GitHub-Login: pschyska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > 
 > What prevents you? https://github.com/nix-community/nurl#supported-fetchers
 
-nurl not support fetchurl now.
+As I wrote, I'm a nvfetcher user, not a direct nix-prefetch user. It's up to @berberman to make a decision to migrate. I think they are investigating it though.
