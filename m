@@ -1,21 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CUDA-Team: increase Nixpkgs adoption within the scientific computing community
-Date: Wed, 17 May 2023 13:51:40 +0000
-Message-ID: <232433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mullvad-browser: 12.0.5 -> 12.0.6
+Date: Wed, 17 May 2023 13:52:06 +0000
+Message-ID: <232367.merged.1684331526@nixpkgs.nixlore.dev>
+In-Reply-To: <232367@nixpkgs.nixlore.dev>
+References: <232367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232433
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232367
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Increase Nixpkgs adoption within the scientific computing community
-
-This issue tracks the feature-level work to increase adoption of CUDA-related Nixpkgs packages within the scientific computing community.
-
-- [ ] Speak at conferences and meetups to increase awareness of Nixpkgs' scientific computing capabilities.
-- [ ] Work with the NixOS marketing team to reach out to industry partners and better communicate the value of Nixpkgs to the scientific computing community.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/232433
+Merged into master as 149cdf413ca82e26e8ea14a62edd926ca85a977e.
