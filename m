@@ -1,38 +1,69 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordpress: update languages and plugins
-Date: Wed, 17 May 2023 15:49:16 +0000
-Message-ID: <232453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordpress: update languages and plugins
+Date: Wed, 17 May 2023 15:49:17 +0000
+Message-ID: <232453.patch.092f89bc39fb@nixpkgs.nixlore.dev>
+In-Reply-To: <232453@nixpkgs.nixlore.dev>
+References: <232453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232453/commits/092f89bc39fb2d704facbfbc82e31529ce0a0c17
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232453
-base-commit: 84c6233abda34e66cd15957f7372d8f6677e5be4
+ .../web-apps/wordpress/packages/languages.json       | 12 ++++++------
+ .../servers/web-apps/wordpress/packages/plugins.json |  8 ++++----
+ 2 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/wordpress/packages/languages.json b/pkgs/servers/web-apps/wordpress/packages/languages.json
+index bcd9e0e43431..d48681583b5e 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/languages.json
++++ b/pkgs/servers/web-apps/wordpress/packages/languages.json
+@@ -1,20 +1,20 @@
+ {
+   "de_DE": {
+     "path": "de_DE",
+-    "rev": "1119825",
+-    "sha256": "061shaaidc97h03nq8kd0q36xx6y7h7zr3jnd3p5zdniy6ja6vbm",
++    "rev": "1125866",
++    "sha256": "1igf7zlws3l1vw8pvmdfzpqaarc4yjdcgz2qkzi14wnf3sna66p9",
+     "version": "6.2"
+   },
+   "fr_FR": {
+     "path": "fr_FR",
+-    "rev": "1120221",
+-    "sha256": "13g0p3l9jrmwqrrync4ga73mfywycas2gk4nxqkmiin7ny9bpb30",
++    "rev": "1124123",
++    "sha256": "1830p1fyjij31ilvdaqyjvbgjkaavkqq18ckmmg7mswl6ij9zigs",
+     "version": "6.2"
+   },
+   "ro_RO": {
+     "path": "ro_RO",
+-    "rev": "1123381",
+-    "sha256": "02x9y7qy0v7wgvwxclx5i67la720vdqnib3wkwk0yg7r1jj6wp7c",
++    "rev": "1124117",
++    "sha256": "0cgpwm8wrmj68b2q3g4nq5dnvmx4g7qh11nq0yq5hgnlwrb8dx5g",
+     "version": "6.2"
+   }
+ }
+diff --git a/pkgs/servers/web-apps/wordpress/packages/plugins.json b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+index 97186d879a19..384e8acf10de 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+@@ -96,10 +96,10 @@
+     "version": "2.06"
+   },
+   "mailpoet": {
+-    "path": "mailpoet/tags/4.15.0",
+-    "rev": "2910098",
+-    "sha256": "1qqm784ikq5jdvnas1a67xzrj6hq8aa54bi1xh20fq9b9jwpv5na",
+-    "version": "4.15.0"
++    "path": "mailpoet/tags/4.16.0",
++    "rev": "2912930",
++    "sha256": "0ij8g9bnni0ki4ks5sdq83pd8nqqfj3yf6by1v44splq2a5ix81g",
++    "version": "4.16.0"
+   },
+   "merge-minify-refresh": {
+     "path": "merge-minify-refresh/trunk",
