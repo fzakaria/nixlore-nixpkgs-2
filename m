@@ -1,15 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "CedricFinance" <CedricFinance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.conda: disable on python 3.10+
-Date: Wed, 17 May 2023 20:21:14 +0000
-Message-ID: <232466.c1552015568@nixpkgs.nixlore.dev>
-In-Reply-To: <232466@nixpkgs.nixlore.dev>
-References: <232466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] difftastic: 0.46.0 -> 0.47.0
+Date: Wed, 17 May 2023 20:22:02 +0000
+Message-ID: <232431.c1552017398@nixpkgs.nixlore.dev>
+In-Reply-To: <232431@nixpkgs.nixlore.dev>
+References: <232431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232466#issuecomment-1552015568
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232431#issuecomment-1552017398
+X-GitHub-Login: CedricFinance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+It looks good to me.
+`Cargo.lock` matches with https://raw.githubusercontent.com/Wilfred/difftastic/0.47.0/Cargo.lock
+`GIT_EXTERNAL_DIFF=difft git diff` works.
