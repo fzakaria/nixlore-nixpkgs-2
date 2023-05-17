@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pulumi: 3.60.1 -> 3.67.1
-Date: Tue, 16 May 2023 02:53:18 +0000
-Message-ID: <225678.c1548893661@nixpkgs.nixlore.dev>
+Date: Wed, 17 May 2023 00:30:38 +0000
+Message-ID: <225678.c1550522457@nixpkgs.nixlore.dev>
 In-Reply-To: <225678@nixpkgs.nixlore.dev>
 References: <225678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225678#issuecomment-1548893661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225678#issuecomment-1550522457
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for pulumi is: https://pulumi.io/
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/pulumi/pulumi/releases/tag/v3.67.0)
+- [Release on GitHub](https://github.com/pulumi/pulumi/releases/tag/v3.67.1)
 
-- [Compare changes on GitHub](https://github.com/pulumi/pulumi/compare/v3.60.1...v3.67.0)
+- [Compare changes on GitHub](https://github.com/pulumi/pulumi/compare/v3.60.1...v3.67.1)
 
 ###### Impact
 
@@ -34,8 +34,8 @@ meta.homepage for pulumi is: https://pulumi.io/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.67.0 with grep in /nix/store/5j0py2j199h48idiizr33dnj808gmghf-pulumi-3.67.0
-- found 3.67.0 in filename of file in /nix/store/5j0py2j199h48idiizr33dnj808gmghf-pulumi-3.67.0
+- found 3.67.1 with grep in /nix/store/1zdb2q8d604w8zsr65hh8s1k297wv1lg-pulumi-3.67.1
+- found 3.67.1 in filename of file in /nix/store/1zdb2q8d604w8zsr65hh8s1k297wv1lg-pulumi-3.67.1
 
 ---
 
@@ -64,7 +64,7 @@ python311Packages.pulumi-aws
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/5j0py2j199h48idiizr33dnj808gmghf-pulumi-3.67.0 \
+nix-store -r /nix/store/1zdb2q8d604w8zsr65hh8s1k297wv1lg-pulumi-3.67.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -76,12 +76,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A pulumi https://github.com/r-ryantm/nixpkgs/archive/a3acf018b4169a523c4f4cca9efb4e5332a0ed18.tar.gz
+nix-build -A pulumi https://github.com/r-ryantm/nixpkgs/archive/e2f1fb1cde0079ad88cf89c6d33311bafc2902da.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/5j0py2j199h48idiizr33dnj808gmghf-pulumi-3.67.0
-ls -la /nix/store/5j0py2j199h48idiizr33dnj808gmghf-pulumi-3.67.0/bin
+ls -la /nix/store/1zdb2q8d604w8zsr65hh8s1k297wv1lg-pulumi-3.67.1
+ls -la /nix/store/1zdb2q8d604w8zsr65hh8s1k297wv1lg-pulumi-3.67.1/bin
 ```
 ---
 
