@@ -1,49 +1,37 @@
 From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mullvad-browser: switch source url
-Date: Wed, 17 May 2023 07:19:42 +0000
-Message-ID: <232367.patch.5e8f036e607f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mullvad-browser: 12.0.5 -> 12.0.6
+Date: Wed, 17 May 2023 07:19:43 +0000
+Message-ID: <232367.patch.6025ccf74750@nixpkgs.nixlore.dev>
 In-Reply-To: <232367@nixpkgs.nixlore.dev>
 References: <232367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232367/commits/5e8f036e607f953e048ccf08e6913e6e3fd3c68c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232367/commits/6025ccf74750799ecc943f7cdde82d0f4638c358
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GitHub releases use tag names that don't include the normal version
-number. This complicates update scripts & automatic updates.
 ---
- .../networking/browsers/mullvad-browser/default.nix        | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ .../networking/browsers/mullvad-browser/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-index 5992d8dfdc10..eb42ea26cc97 100644
+index eb42ea26cc97..f0c5f88815cf 100644
 --- a/pkgs/applications/networking/browsers/mullvad-browser/default.nix
 +++ b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-@@ -76,13 +76,11 @@ let
+@@ -76,12 +76,12 @@ let
        ++ lib.optionals mediaSupport [ ffmpeg ]
    );
  
--  tag = "mullvad-browser-102.10.0esr-12.0-2-build2";
-   version = "12.0.5";
--  lang = "ALL";
+-  version = "12.0.5";
++  version = "12.0.6";
  
    srcs = {
      x86_64-linux = fetchurl {
--      url = "https://github.com/mullvad/mullvad-browser/releases/download/${tag}/mullvad-browser-linux64-${version}_${lang}.tar.xz";
-+      url = "https://cdn.mullvad.net/browser/${version}/mullvad-browser-linux64-${version}_ALL.tar.xz";
-       hash = "sha256-Ezs2pjJNGOinMIskBDwpj70eKSkfcV6ZCKb60I5J23w=";
+       url = "https://cdn.mullvad.net/browser/${version}/mullvad-browser-linux64-${version}_ALL.tar.xz";
+-      hash = "sha256-Ezs2pjJNGOinMIskBDwpj70eKSkfcV6ZCKb60I5J23w=";
++      hash = "sha256-XE6HFU38FhnikxGHRHxIGS3Z3Y2JNWH0yq2NejqbROI=";
      };
    };
-@@ -222,8 +220,7 @@ stdenv.mkDerivation rec {
  
-   meta = with lib; {
-     description = "Privacy-focused browser made in a collaboration between The Tor Project and Mullvad";
--    homepage = "https://www.mullvad.net/en/browser";
--    changelog = "https://github.com/mullvad/mullvad-browser/releases/tag/${tag}";
-+    homepage = "https://mullvad.net/en/browser";
-     platforms = attrNames srcs;
-     maintainers = with maintainers; [ felschr ];
-     # MPL2.0+, GPL+, &c.  While it's not entirely clear whether
