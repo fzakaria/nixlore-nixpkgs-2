@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 15.4.2 -> 16.4.2
-Date: Wed, 17 May 2023 14:14:38 +0000
-Message-ID: <232419.merged.1684332878@nixpkgs.nixlore.dev>
-In-Reply-To: <232419@nixpkgs.nixlore.dev>
-References: <232419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] linuxKernel.kernels: update
+Date: Wed, 17 May 2023 14:14:42 +0000
+Message-ID: <232407.closed.1684332882@nixpkgs.nixlore.dev>
+In-Reply-To: <232407@nixpkgs.nixlore.dev>
+References: <232407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232419
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232407
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67f8b9eb2d0578ca6ad9d83f65ff87dd638f19f3.
+Closed without merging.
