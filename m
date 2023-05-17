@@ -1,19 +1,17 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-mit: fix build on darwin, adopt
-Date: Wed, 17 May 2023 19:11:56 +0000
-Message-ID: <232461.c1551921526@nixpkgs.nixlore.dev>
+Date: Wed, 17 May 2023 19:12:33 +0000
+Message-ID: <232461.r1431383260@nixpkgs.nixlore.dev>
 In-Reply-To: <232461@nixpkgs.nixlore.dev>
 References: <232461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232461#issuecomment-1551921526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232461#pullrequestreview-1431383260
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232461` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- git-mit
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
