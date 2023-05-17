@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: don't set NIX_LIB*_IN_SELF_RPATH by default
-Date: Wed, 17 May 2023 06:08:58 +0000
-Message-ID: <223861.merged.1684303738@nixpkgs.nixlore.dev>
-In-Reply-To: <223861@nixpkgs.nixlore.dev>
-References: <223861@nixpkgs.nixlore.dev>
+Subject: Re: linuxKernel.packages.linux_6_1.zfs: unreproducible kernel modules
+Date: Wed, 17 May 2023 08:53:23 +0000
+Message-ID: <223584.closed.1684313603@nixpkgs.nixlore.dev>
+In-Reply-To: <223584@nixpkgs.nixlore.dev>
+References: <223584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223861
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223584
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c3bdae6ce5aea707fe17abef8f351ca07d394eff.
+Closed.
