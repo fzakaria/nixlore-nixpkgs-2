@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alkalami: 2.000 -> 3.000
-Date: Wed, 17 May 2023 20:28:09 +0000
-Message-ID: <232492.patch.40964357ee35@nixpkgs.nixlore.dev>
-In-Reply-To: <232492@nixpkgs.nixlore.dev>
-References: <232492@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages.nsight_systems: `nsys-ui` binary fails to start
+Date: Wed, 17 May 2023 20:28:54 +0000
+Message-ID: <232458.c1552032596@nixpkgs.nixlore.dev>
+In-Reply-To: <232458@nixpkgs.nixlore.dev>
+References: <232458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232492/commits/40964357ee35862626dd8cf43caf2d0b159dfc6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232458#issuecomment-1552032596
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/alkalami/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@samuela Ah, sorry! I had actually been running `nix-shell ./. -p cudatoolkit --command nsys-ui` from a local nixpkgs checkout, and so I assumed I was using master. But it seems like this did not have the intended effect (https://github.com/NixOS/nix/issues/459) and I was instead using the system nixpkgs channel version (which is 897876e).
 
-diff --git a/pkgs/data/fonts/alkalami/default.nix b/pkgs/data/fonts/alkalami/default.nix
-index 60e31e88c2df..eb0c3ed79262 100644
---- a/pkgs/data/fonts/alkalami/default.nix
-+++ b/pkgs/data/fonts/alkalami/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "alkalami";
--  version = "2.000";
-+  version = "3.000";
- 
-   src = fetchzip {
-     url = "https://software.sil.org/downloads/r/alkalami/Alkalami-${version}.zip";
--    hash = "sha256-rT0HzTFbooHr+l5BQ9GVYKxxNk7TESdkOQfWBeVpwYI=";
-+    hash = "sha256-ra664VbUKc8XpULCWhLMVnc1mW4pqZvbvwuBvRQRhcY=";
-   };
- 
-   installPhase = ''
+Using the correct command,
+
+```
+NIX_PATH=nixpkgs=. nix-shell -p cudatoolkit --command nsys-ui
+```
+
+it works as expected! (with or without `--pure`). So it seems as if this has already been fixed in master. Thanks for your response, and apologies for the noise.
