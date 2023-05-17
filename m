@@ -1,42 +1,236 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add minimal-bootstrap team
-Date: Wed, 17 May 2023 00:27:53 +0000
-Message-ID: <232320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add minimal-bootstrap team
+Date: Wed, 17 May 2023 00:27:54 +0000
+Message-ID: <232320.patch.b405a6f7c7a0@nixpkgs.nixlore.dev>
+In-Reply-To: <232320@nixpkgs.nixlore.dev>
+References: <232320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232320/commits/b405a6f7c7a015c5d499a6e93032b9544212a35c
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add team for `minimal-bootstrap` toolchain and related packages. Open invitation to add yourself if interested in contributing or reviewing PRs :)
-
-Related #227914
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232320
-base-commit: 3c41d044393239c3574268a60062a6c3ca74d3c7
+ maintainers/team-list.nix                             | 11 +++++++++++
+ .../linux/minimal-bootstrap/gnumake/default.nix       |  2 +-
+ .../linux/minimal-bootstrap/gnupatch/default.nix      |  2 +-
+ .../linux/minimal-bootstrap/ln-boot/default.nix       |  2 +-
+ .../linux/minimal-bootstrap/mes/default.nix           |  2 +-
+ pkgs/os-specific/linux/minimal-bootstrap/mes/libc.nix |  2 +-
+ .../os-specific/linux/minimal-bootstrap/mes/nyacc.nix |  2 +-
+ .../linux/minimal-bootstrap/stage0-posix/hex0.nix     |  2 +-
+ .../minimal-bootstrap/stage0-posix/kaem/default.nix   |  2 +-
+ .../minimal-bootstrap/stage0-posix/kaem/minimal.nix   |  2 +-
+ .../stage0-posix/mescc-tools-extra/default.nix        |  2 +-
+ .../stage0-posix/mescc-tools/default.nix              |  2 +-
+ .../stage0-posix/stage0-posix-x86.nix                 |  2 +-
+ .../linux/minimal-bootstrap/tinycc/bootstrappable.nix |  2 +-
+ .../linux/minimal-bootstrap/tinycc/mes.nix            |  2 +-
+ 15 files changed, 25 insertions(+), 14 deletions(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 2de1dd207b53..cbf4b0dc480d 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -546,6 +546,17 @@ with lib.maintainers; {
+     shortName = "Matrix";
+   };
+ 
++  minimal-bootstrap = {
++    members = [
++      artturin
++      emilytrau
++      ericson2314
++      jk
++    ];
++    scope = "Maintain the minimal-bootstrap toolchain and related packages.";
++    shortName = "Minimal Bootstrap";
++  };
++
+   mobile = {
+     members = [
+       samueldr
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/default.nix
+index 7a467ce4487b..862c3cb12714 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/default.nix
+@@ -154,7 +154,7 @@ kaem.runCommand "${pname}-${version}" {
+     description = "A tool to control the generation of non-source files from sources";
+     homepage = "https://www.gnu.org/software/make";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = teams.minimal-bootstrap.members;
+     mainProgram = "make";
+     platforms = platforms.unix;
+   };
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix
+index 6cb9d23cafab..e698d170b90e 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix
+@@ -76,7 +76,7 @@ kaem.runCommand "${pname}-${version}" {
+     description = "GNU Patch, a program to apply differences to files";
+     homepage = "https://www.gnu.org/software/patch";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = teams.minimal-bootstrap.members;
+     mainProgram = "patch";
+     platforms = platforms.unix;
+   };
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/ln-boot/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/ln-boot/default.nix
+index 46cd06e53b28..85f998198aa7 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/ln-boot/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/ln-boot/default.nix
+@@ -14,7 +14,7 @@ kaem.runCommand "${pname}-${version}" {
+   meta = with lib; {
+     description = "Basic tool for creating symbolic links";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = teams.minimal-bootstrap.members;
+     mainProgram = "ln";
+     platforms = platforms.unix;
+   };
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
+index 9d28de471893..5886e153bbef 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
+@@ -38,7 +38,7 @@ let
+     description = "Scheme interpreter and C compiler for bootstrapping";
+     homepage = "https://www.gnu.org/software/mes";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = teams.minimal-bootstrap.members;
+     platforms = [ "i686-linux" ];
+   };
+ 
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/libc.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/libc.nix
+index b21bd744e5fe..807d043fa9e3 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/mes/libc.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/mes/libc.nix
+@@ -31,7 +31,7 @@ kaem.runCommand "${pname}-${version}" {
+     description = "The Mes C Library";
+     homepage = "https://www.gnu.org/software/mes";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = teams.minimal-bootstrap.members;
+     platforms = [ "i686-linux" ];
+   };
+ } ''
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix
+index 220b9b667302..ed402cbaacf3 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix
+@@ -28,7 +28,7 @@ kaem.runCommand "${pname}-${version}" {
+     '';
+     homepage = "https://savannah.nongnu.org/projects/nyacc";
+     license = licenses.lgpl3Plus;
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = teams.minimal-bootstrap.members;
+     platforms = platforms.all;
+   };
+ } ''
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/hex0.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/hex0.nix
+index 0d8c3b18b0b9..43859b966add 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/hex0.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/hex0.nix
+@@ -17,7 +17,7 @@ derivationWithMeta {
+     description = "Minimal assembler for bootstrapping";
+     homepage = "https://github.com/oriansj/stage0-posix";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = teams.minimal-bootstrap.members;
+     platforms = [ "i686-linux" ];
+   };
+ 
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem/default.nix
+index 969dd35845ef..77e9a8e8d63f 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem/default.nix
+@@ -45,7 +45,7 @@ derivationWithMeta {
+     description = "Minimal build tool for running scripts on systems that lack any shell";
+     homepage = "https://github.com/oriansj/mescc-tools";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = teams.minimal-bootstrap.members;
+     platforms = [ "i686-linux" ];
+   };
+ }
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem/minimal.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem/minimal.nix
+index 2fa1cefd7227..e85efbbb0243 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem/minimal.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem/minimal.nix
+@@ -17,7 +17,7 @@ derivationWithMeta {
+     description = "First stage minimal scriptable build tool for bootstrapping";
+     homepage = "https://github.com/oriansj/stage0-posix";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = teams.minimal-bootstrap.members;
+     platforms = [ "i686-linux" ];
+   };
+ }
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools-extra/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools-extra/default.nix
+index 2d8c2a5334d6..425a10cfb35a 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools-extra/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools-extra/default.nix
+@@ -23,7 +23,7 @@ derivationWithMeta {
+     description = "Collection of tools written for use in bootstrapping";
+     homepage = "https://github.com/oriansj/mescc-tools-extra";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = teams.minimal-bootstrap.members;
+     platforms = [ "i686-linux" ];
+   };
+ }
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools/default.nix
+index a41e6bdeab41..c4aca823203d 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools/default.nix
+@@ -82,7 +82,7 @@ derivationWithMeta {
+     description = "Collection of tools written for use in bootstrapping";
+     homepage = "https://github.com/oriansj/mescc-tools";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = teams.minimal-bootstrap.members;
+     platforms = [ "i686-linux" ];
+   };
+ }
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/stage0-posix-x86.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/stage0-posix-x86.nix
+index ae697a1caa92..bcb02537b916 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/stage0-posix-x86.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/stage0-posix-x86.nix
+@@ -45,7 +45,7 @@ rec {
+         description = "Collection of tools written for use in bootstrapping";
+         homepage = "https://github.com/oriansj/stage0-posix";
+         license = licenses.gpl3Plus;
+-        maintainers = with maintainers; [ emilytrau ];
++        maintainers = teams.minimal-bootstrap.members;
+         platforms = [ "i686-linux" ];
+       };
+     };
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
+index 1f30b63cbd0e..6d366776a66b 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
+@@ -35,7 +35,7 @@ let
+     description = "Tiny C Compiler's bootstrappable fork";
+     homepage = "https://gitlab.com/janneke/tinycc";
+     license = licenses.lgpl21Only;
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = teams.minimal-bootstrap.members;
+     platforms = [ "i686-linux" ];
+   };
+ 
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix
+index 229d794cf357..980e7d2fa71c 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix
+@@ -31,7 +31,7 @@ let
+     description = "Small, fast, and embeddable C compiler and interpreter";
+     homepage = "https://repo.or.cz/w/tinycc.git";
+     license = licenses.lgpl21Only;
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = teams.minimal-bootstrap.members;
+     platforms = [ "i686-linux" ];
+   };
+ 
