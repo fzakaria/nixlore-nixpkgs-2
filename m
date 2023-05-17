@@ -1,43 +1,23 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xlsxwriter: 3.0.3 -> 3.1.0
-Date: Wed, 17 May 2023 09:06:16 +0000
-Message-ID: <232387.patch.610272f55aea@nixpkgs.nixlore.dev>
-In-Reply-To: <232387@nixpkgs.nixlore.dev>
-References: <232387@nixpkgs.nixlore.dev>
+Subject: Re: udev-worker nvidia process failing on unstable
+Date: Wed, 17 May 2023 09:07:45 +0000
+Message-ID: <232286.c1551029365@nixpkgs.nixlore.dev>
+In-Reply-To: <232286@nixpkgs.nixlore.dev>
+References: <232286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232387/commits/610272f55aeac21d7ab4092cf14a037da47f3329
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232286#issuecomment-1551029365
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jmcnamara/XlsxWriter/compare/RELEASE_3.0.3...RELEASE_3.1.0
----
- pkgs/development/python-modules/xlsxwriter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Ah, my bad, `/dev/nvidia0` does exist. I've found out that when I open any hardware accelerated program, it fails to load a bunch of mesa drivers.
 
-diff --git a/pkgs/development/python-modules/xlsxwriter/default.nix b/pkgs/development/python-modules/xlsxwriter/default.nix
-index 4cf7842464ab..d1dda119078a 100644
---- a/pkgs/development/python-modules/xlsxwriter/default.nix
-+++ b/pkgs/development/python-modules/xlsxwriter/default.nix
-@@ -7,16 +7,16 @@
- 
- buildPythonPackage rec {
-   pname = "xlsxwriter";
--  version = "3.0.3";
-+  version = "3.1.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "jmcnamara";
-     repo = "XlsxWriter";
-     rev = "RELEASE_${version}";
--    hash = "sha256-9fIxNkOdM+Bz1F9AWq02H3LLQnefxGSAtp9kM2OtJ9M=";
-+    hash = "sha256-wlNtJQPX7oHUzscZP6TKoJz0aCPreyDLl51XI1i4IsY=";
-   };
- 
-   nativeCheckInputs = [
+``` 
+MESA-LOADER: failed to retrieve device information
+MESA-LOADER: failed to open nvidia-drm: /run/opengl-driver/lib/dri/nvidia-drm_dri.so: cannot open shared object file: Permission denied (search paths /run/opengl-driver/lib/dri, suffix _dri)
+MESA-LOADER: failed to open zink: /run/opengl-driver/lib/dri/zink_dri.so: cannot open shared object file: Permission denied (search paths /run/opengl-driver/lib/dri, suffix _dri)
+MESA-LOADER: failed to open kms_swrast: /run/opengl-driver/lib/dri/kms_swrast_dri.so: cannot open shared object file: Permission denied (search paths /run/opengl-driver/lib/dri, suffix _dri)
+MESA-LOADER: failed to open swrast: /run/opengl-driver/lib/dri/swrast_dri.so: cannot open shared object file: Permission denied (search paths /run/opengl-driver/lib/dri, suffix _dri)
+```
