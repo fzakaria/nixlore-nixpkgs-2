@@ -1,42 +1,86 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goose: init at 3.11.2
-Date: Wed, 17 May 2023 19:44:03 +0000
-Message-ID: <232485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goose: init at 3.11.2
+Date: Wed, 17 May 2023 19:44:04 +0000
+Message-ID: <232485.patch.0f1dcf110409@nixpkgs.nixlore.dev>
+In-Reply-To: <232485@nixpkgs.nixlore.dev>
+References: <232485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232485/commits/0f1dcf110409419389e737accb47122539eab098
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tested functionality
-
-<del>Can not figure out how to make `goose -version` output the correct thing</del>
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232485
-base-commit: da4f6ef48690d0ad4023c5507d7a5b3ae56460d8
+ pkgs/tools/misc/goose/default.nix | 47 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/tools/misc/goose/default.nix
+
+diff --git a/pkgs/tools/misc/goose/default.nix b/pkgs/tools/misc/goose/default.nix
+new file mode 100644
+index 000000000000..46fa2f2d2ccf
+--- /dev/null
++++ b/pkgs/tools/misc/goose/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, stdenv
++}:
++
++buildGoModule rec {
++  pname = "goose";
++  version = "3.11.2";
++
++  src = fetchFromGitHub {
++    owner = "pressly";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-D/mWzDsGNftl0ldNpWt/98b2o5fWk4Jxb5zEIAqTPs0=";
++  };
++
++  proxyVendor = true;
++  vendorHash = "sha256-6KqYafXtTLmiYrKabuPaszzkN5P3uZDl4LWo1tat/Bk=";
++
++  # end-to-end tests require a docker daemon
++  postPatch = ''
++    rm -r tests/e2e
++    rm -r tests/gomigrations
++    rm -r tests/vertica
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.gooseVersion=${version}"
++  ];
++
++  checkFlags = [
++    # these also require a docker daemon
++    "-skip=TestClickUpDown|TestClickHouseFirstThree"
++  ];
++
++  doCheck = !stdenv.isDarwin;
++
++  meta = with lib; {
++    description = "Database migration tool which supports SQL migrations and Go functions";
++    homepage = "https://pressly.github.io/goose/";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ yuka ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 165af1d1b129..79ead2b95648 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1575,6 +1575,8 @@ with pkgs;
+ 
+   godspeed = callPackage ../tools/networking/godspeed { };
+ 
++  goose = callPackage ../tools/misc/goose { };
++
+   gp-saml-gui = python3Packages.callPackage ../tools/networking/gp-saml-gui { };
+ 
+   guestfs-tools = callPackage ../tools/virtualization/guestfs-tools { };
