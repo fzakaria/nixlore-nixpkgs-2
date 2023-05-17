@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mautrix: 0.19.13 -> 0.19.14
-Date: Wed, 17 May 2023 14:21:45 +0000
-Message-ID: <232353.merged.1684333305@nixpkgs.nixlore.dev>
-In-Reply-To: <232353@nixpkgs.nixlore.dev>
-References: <232353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Verible: 0.0.3179 -> 0.0.3253
+Date: Wed, 17 May 2023 14:25:00 +0000
+Message-ID: <232310.r1430836635@nixpkgs.nixlore.dev>
+In-Reply-To: <232310@nixpkgs.nixlore.dev>
+References: <232310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232353
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232310#pullrequestreview-1430836635
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 904f1e3235d78269b5365f2166179596cbdedd66.
+Approved.
+
+Builds and runs on x86_64-linux.
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
