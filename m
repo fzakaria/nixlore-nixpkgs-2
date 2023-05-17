@@ -1,21 +1,23 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CUDA-Team: offer more, systematic customization options
-Date: Wed, 17 May 2023 13:28:46 +0000
-Message-ID: <232428@nixpkgs.nixlore.dev>
+Subject: CUDA-Team: improve user experience
+Date: Wed, 17 May 2023 13:29:27 +0000
+Message-ID: <232429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232429
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Offer more, systematic customization options
+### Improve user experience
 
-This issue tracks the feature-level work done to offer more, systematic customization options for CUDA-enabled packages in Nixpkgs.
+This issue tracks the epic-level work to improve the user experience of interacting with CUDA-related software in Nixpkgs.
 
-- [ ] Standardization of `cudaCapabilities`.
-- [ ] Introduction of package-specific, CUDA-related configuration options.
+- [ ] https://github.com/NixOS/nixpkgs/issues/232422
+- [ ] https://github.com/NixOS/nixpkgs/issues/232426
+- [ ] https://github.com/NixOS/nixpkgs/issues/232427
+- [ ] https://github.com/NixOS/nixpkgs/issues/232428
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/232428
+GitHub: https://github.com/NixOS/nixpkgs/issues/232429
