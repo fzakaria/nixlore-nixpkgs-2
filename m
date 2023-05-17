@@ -1,26 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.aioairzone: 0.5.5 -> 0.6.3
-Date: Wed, 17 May 2023 20:48:36 +0000
-Message-ID: <232482.c1552065585@nixpkgs.nixlore.dev>
-In-Reply-To: <232482@nixpkgs.nixlore.dev>
-References: <232482@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_jetbrains:_2023.1.1_=E2=86=92_2023.1.2?=
+Date: Wed, 17 May 2023 20:52:02 +0000
+Message-ID: <232308.c1552069354@nixpkgs.nixlore.dev>
+In-Reply-To: <232308@nixpkgs.nixlore.dev>
+References: <232308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232482#issuecomment-1552065585
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232308#issuecomment-1552069354
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232482` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 232308` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  17 packages built:
 
-- home-assistant-component-tests.airzone
-
-  4 packages built:
-
-- python310Packages.aioairzone
-- python310Packages.aioairzone.dist
-- python311Packages.aioairzone
-- python311Packages.aioairzone.dist
+- bluej
+- greenfoot
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea-community
+- jetbrains.idea-ultimate
+- jetbrains.jdk
+- jetbrains.jdk.debug
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.webstorm
