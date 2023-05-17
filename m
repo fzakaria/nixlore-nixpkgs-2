@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.0.1544 -> 9.0.1562
-Date: Wed, 17 May 2023 08:22:24 +0000
-Message-ID: <232377.c1550965277@nixpkgs.nixlore.dev>
-In-Reply-To: <232377@nixpkgs.nixlore.dev>
-References: <232377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcpr: 1.10.2 -> 1.10.3
+Date: Wed, 17 May 2023 08:24:56 +0000
+Message-ID: <232354.merged.1684311896@nixpkgs.nixlore.dev>
+In-Reply-To: <232354@nixpkgs.nixlore.dev>
+References: <232354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232377#issuecomment-1550965277
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232354
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase on the staging branch, thanks.
+Merged into master as 2b046918906f63555ec5e400e7d09f59163d2ba6.
