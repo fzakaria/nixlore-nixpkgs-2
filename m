@@ -1,12 +1,12 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Update pkgs/tools/networking/goflow2/default.nix
-Date: Wed, 17 May 2023 13:32:56 +0000
-Message-ID: <232430.patch.2c9cee29214e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Update pkgs/tools/networking/goflow2/default.nix
+Date: Wed, 17 May 2023 13:32:57 +0000
+Message-ID: <232430.patch.f4924a07589f@nixpkgs.nixlore.dev>
 In-Reply-To: <232430@nixpkgs.nixlore.dev>
 References: <232430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232430/commits/2c9cee29214e28413e1d7b62e4733ff71f4588ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232430/commits/f4924a07589fdd432958e7af3919275d17ba1dcf
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: figsoda <figsoda@pm.me>
 ---
- pkgs/tools/networking/goflow2/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/networking/goflow2/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/goflow2/default.nix b/pkgs/tools/networking/goflow2/default.nix
-index e20f3d8afff7..ecffb46b54ee 100644
+index ecffb46b54ee..f77ca9e7981e 100644
 --- a/pkgs/tools/networking/goflow2/default.nix
 +++ b/pkgs/tools/networking/goflow2/default.nix
-@@ -14,6 +14,12 @@ buildGoModule rec {
-     hash = "sha256-YZuF3O1/Ycn2gFK9i1D/W8F16B6NEift5PYbv8yqUHk=";
+@@ -27,6 +27,5 @@ buildGoModule rec {
+     homepage = "https://github.com/netsampler/goflow2";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ yuka ];
+-    platforms = platforms.all;
    };
- 
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${version}"
-+  ];
-+
-   vendorHash = "sha256-c40N6SAym9dpCuGb5I7t9sJBde2r552obot3drYCjB4=";
- 
-   meta = with lib; {
+ }
