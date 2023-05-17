@@ -1,83 +1,47 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/35] drush: removed, standalone installation are no more supported
-Date: Wed, 17 May 2023 15:29:57 +0000
-Message-ID: <232450.patch.5a4c982f9930@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/35] drush-launcher: init at 0.10.2
+Date: Wed, 17 May 2023 15:29:58 +0000
+Message-ID: <232450.patch.2ecba18e27ac@nixpkgs.nixlore.dev>
 In-Reply-To: <232450@nixpkgs.nixlore.dev>
 References: <232450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232450/commits/5a4c982f993019a4a86dd53e7acd6132de58249c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232450/commits/2ecba18e27acf6f2f21e797bd3721a76637ca40f
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/drush/default.nix | 31 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 2 insertions(+), 32 deletions(-)
- delete mode 100644 pkgs/development/tools/misc/drush/default.nix
+ .../tools/misc/drush-launcher/default.nix     | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/drush-launcher/default.nix
 
-diff --git a/pkgs/development/tools/misc/drush/default.nix b/pkgs/development/tools/misc/drush/default.nix
-deleted file mode 100644
-index bd1c71109963..000000000000
---- a/pkgs/development/tools/misc/drush/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib, stdenv, fetchurl, fetchFromGitHub, php, which, makeWrapper, bash, coreutils, ncurses }:
--
--stdenv.mkDerivation rec {
--  pname = "drush";
--  version = "8.4.12";
--
--  src = fetchurl {
--    url = "https://github.com/drush-ops/drush/releases/download/${version}/drush.phar";
--    sha256 = "sha256-YtD9lD621LJJAM/ieL4KWvY4o4Uqo3+FWgjGYGdQQaw=";
--  };
--
--  dontUnpack = true;
--
--  nativeBuildInputs = [ makeWrapper ];
--
--  installPhase = ''
--    mkdir -p $out/bin
--    install -D $src $out/libexec/drush/drush.phar
--    makeWrapper ${php}/bin/php $out/bin/drush \
--      --add-flags "$out/libexec/drush/drush.phar" \
--      --prefix PATH : "${lib.makeBinPath [ which php bash coreutils ncurses ]}"
--  '';
--
--  meta = with lib; {
--    description = "Command-line shell and Unix scripting interface for Drupal";
--    homepage = "https://github.com/drush-ops/drush";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ lovek323 ];
--    platforms = platforms.all;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 89f5f2edc4cc..40ae46ae22d4 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -403,6 +403,7 @@ mapAliases ({
-   double_conversion = throw "'double_conversion' has been renamed to/replaced by 'double-conversion'"; # Converted to throw 2022-02-22
-   draftsight = throw "draftsight has been removed, no longer available as freeware"; # Added 2020-08-14
-   dragon-drop = throw "'dragon-drop' has been removed in favor of 'xdragon'"; # Added 2022-04-10;
-+  drush = throw "drush as a standalone package has been removed because it's no longer maintained as such and has been replaced by `drush-launcher`.";
-   dtv-scan-tables_linuxtv = dtv-scan-tables;  # Added 2023-03-03
-   dtv-scan-tables_tvheadend = dtv-scan-tables;  # Added 2023-03-03
-   dust = throw "dust has been removed: abandoned by upstream"; # Added 2022-04-21
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 83816ea12149..8fd68405276e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18191,7 +18191,7 @@ with pkgs;
- 
-   drm_info = callPackage ../development/tools/drm_info { };
- 
--  drush = callPackage ../development/tools/misc/drush { };
-+  drush-launcher = callPackage ../development/tools/misc/drush-launcher { };
- 
-   dura = callPackage ../development/tools/misc/dura {
-     inherit (darwin.apple_sdk.frameworks) Security;
+diff --git a/pkgs/development/tools/misc/drush-launcher/default.nix b/pkgs/development/tools/misc/drush-launcher/default.nix
+new file mode 100644
+index 000000000000..ed0a158a5357
+--- /dev/null
++++ b/pkgs/development/tools/misc/drush-launcher/default.nix
+@@ -0,0 +1,22 @@
++{ lib, fetchFromGitHub, php }:
++
++php.buildComposerProject (finalAttrs: {
++  pname = "drush-launcher";
++  version = "0.10.2";
++
++  src = fetchFromGitHub {
++    owner = "drush-ops";
++    repo = "drush-launcher";
++    rev = finalAttrs.version;
++    sha256 = "sha256-bJaKDu5iNSI+QOCY2cZEVSsV0lSOkLB1eQ9Y9CRU7Pc=";
++  };
++
++  vendorHash = "sha256-Y6eQNiC4QawrbyHq4w7BMloIAhKAxABv7HNyEIZa9Nk=";
++
++  meta = with lib; {
++    description = "Command-line shell and Unix scripting interface for Drupal";
++    homepage = "https://github.com/drush-ops/drush";
++    license = licenses.gpl2;
++    maintainers = teams.php.members;
++  };
++})
