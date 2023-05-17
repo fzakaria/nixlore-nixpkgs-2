@@ -1,116 +1,41 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "gray-heron" <gray-heron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bluej: 5.0.3 -> 5.1.0
-Date: Wed, 17 May 2023 09:47:59 +0000
-Message-ID: <232391.patch.ef8929e62cba@nixpkgs.nixlore.dev>
-In-Reply-To: <232391@nixpkgs.nixlore.dev>
-References: <232391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.cantools: init at 38.0.2
+Date: Wed, 17 May 2023 09:53:14 +0000
+Message-ID: <232392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232391/commits/ef8929e62cba1a7289161f23a8a1e4cd0651623b
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232392
+X-GitHub-Login: gray-heron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://bluej.org/versions.html
----
- pkgs/applications/editors/bluej/default.nix | 37 ++++++++-------------
- pkgs/top-level/all-packages.nix             |  5 ++-
- 2 files changed, 18 insertions(+), 24 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/bluej/default.nix b/pkgs/applications/editors/bluej/default.nix
-index a78cc65aa210..511928d14353 100644
---- a/pkgs/applications/editors/bluej/default.nix
-+++ b/pkgs/applications/editors/bluej/default.nix
-@@ -1,21 +1,22 @@
--{ lib, stdenv, fetchurl, jdk, glib, wrapGAppsHook }:
-+{ lib, stdenv, fetchurl, openjdk, glib, wrapGAppsHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "bluej";
--  version = "5.0.3";
-+  version = "5.1.0";
- 
-   src = fetchurl {
-     # We use the deb here. First instinct might be to go for the "generic" JAR
-     # download, but that is actually a graphical installer that is much harder
-     # to unpack than the deb.
-     url = "https://www.bluej.org/download/files/BlueJ-linux-${builtins.replaceStrings ["."] [""] version}.deb";
--    sha256 = "sha256-OarqmptxZc7xEEYeoCVqHXkAvfzfSYx5nUp/iWPyoqw=";
-+    sha256 = "sha256-tOb15wU9OjUt0D8l/JkaGYj84L7HV4FUnQQB5cRAxG0=";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook ];
-   buildInputs = [ glib ];
- 
-   sourceRoot = ".";
-+
-   preUnpack = ''
-     unpackCmdHooks+=(_tryDebData)
-     _tryDebData() {
-@@ -26,39 +27,29 @@ stdenv.mkDerivation rec {
-     }
-   '';
- 
-+  dontWrapGApps = true;
-+
-   installPhase = ''
-     runHook preInstall
- 
--    if [ -n "$prefix" ]; then
--        mkdir -p "$prefix"
--    fi
-+    mkdir -p $out
-+    cp -r usr/* $out
- 
--    mkdir -p "$out"
--
--    if shopt -q dotglob; then dotglobOpt=$?; else dotglobOpt=$?; fi
--    shopt -s dotglob
--    for file in usr/*; do
--      cp -R "$file" "$out"
--    done
--    if (( !dotglobOpt )); then shopt -u dotglob; fi
-+    makeWrapper ${openjdk}/bin/java $out/bin/bluej \
-+      "''${gappsWrapperArgs[@]}" \
-+      --add-flags "-Dawt.useSystemAAFontSettings=on -Xmx512M \
-+                   --add-opens javafx.graphics/com.sun.glass.ui=ALL-UNNAMED \
-+                   -jar $out/share/bluej/bluej.jar"
- 
-     runHook postInstall
-   '';
- 
--  dontWrapGApps = true;
--
--  preFixup = ''
--    makeWrapper ${jdk}/bin/java $out/bin/bluej \
--      "''${gappsWrapperArgs[@]}" \
--      --add-flags "-Djavafx.embed.singleThread=true -Dawt.useSystemAAFontSettings=on -Xmx512M -cp $out/share/bluej/bluej.jar bluej.Boot"
--  '';
--
-   meta = with lib; {
-     description = "A simple integrated development environment for Java";
-     homepage = "https://www.bluej.org/";
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-     license = licenses.gpl2ClasspathPlus;
-     maintainers = with maintainers; [ chvp ];
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 76195c002c9d..2323b6e99f7a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29434,7 +29434,10 @@ with pkgs;
-   };
- 
-   bluej = callPackage ../applications/editors/bluej {
--    jdk = jetbrains.jdk;
-+    openjdk = openjdk17.override {
-+      enableJavaFX = true;
-+      openjfx = openjfx17.override { withWebKit = true; };
-+    };
-   };
- 
-   bluejeans-gui = callPackage ../applications/networking/instant-messengers/bluejeans { };
+ - Added python-based utilities for the CAN bus: https://github.com/cantools/cantools
+ - Added textparser python packge (https://github.com/eerimoq/textparser), as `cantools`  depends on it.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232392
+base-commit: 225886d81ae1b0195b5c2f6a249535da779b9681
