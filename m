@@ -1,27 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gst_all_1.gst-plugins-rs: init at 0.10.7, mopidy-spotify: re-init at unstable-2023-04-21
-Date: Mon, 15 May 2023 16:23:29 +0000
-Message-ID: <225143.rc1194070578@nixpkgs.nixlore.dev>
-In-Reply-To: <225143.rc1190433415@nixpkgs.nixlore.dev>
-References: <225143@nixpkgs.nixlore.dev> <225143.rc1190433415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gex: 0.3.3 -> 0.3.8
+Date: Wed, 17 May 2023 03:19:21 +0000
+Message-ID: <225549.rc1195884286@nixpkgs.nixlore.dev>
+In-Reply-To: <225549.patch.5333f7757478@nixpkgs.nixlore.dev>
+References: <225549@nixpkgs.nixlore.dev> <225549.patch.5333f7757478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225143#discussion_r1194070578
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225549#discussion_r1195884286
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
-> @@ -0,0 +1,244 @@
-> [...]
-> +, Security
-> +, gst-plugins-good
-> +, nix-update-script
-> +# TODO: required for case-insensitivity hack below
-> +, yq
-> +, moreutils
-> +# specify a limited set of plugins to build if not all supported plugins
-> +, plugins ? null
+> diff --git a/pkgs/applications/version-management/gex/default.nix b/pkgs/applications/version-management/gex/default.nix
+> @@ -2,25 +2,32 @@
+>  , stdenv
+>  , rustPlatform
+>  , fetchFromGitHub
+> +, pkg-config
+> +, openssl
+> +# libgit2-sys doesn't support libgit2 1.6 yet
 
-There is precedent for using `null` for all (e.g. `gimp-with-plugins`)
+Maybe change this to something like
+
+```
+# waiting on gex to update to libgit2-sys >= 0.15
+```
+
+(https://github.com/rust-lang/git2-rs/blob/41526ca62894cd68399148e3ec79c3e68c568f1e/libgit2-sys/CHANGELOG.md?plain=1#L31)
