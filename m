@@ -1,47 +1,36 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.cmarkit: 0.1.0 -> 0.2.0
-Date: Wed, 17 May 2023 13:24:25 +0000
-Message-ID: <232425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.cmarkit: 0.1.0 -> 0.2.0
+Date: Wed, 17 May 2023 13:24:26 +0000
+Message-ID: <232425.patch.bf6f3970c04e@nixpkgs.nixlore.dev>
+In-Reply-To: <232425@nixpkgs.nixlore.dev>
+References: <232425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232425/commits/bf6f3970c04e58bcf32304ca785295220e1b7e23
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-cmarkit v0.2.0 2023-05-10 La Forclaz (VS)
-- Fix bug in Block_lines.list_of_string. Thanks to Rafał Gwoździński
-  for the report and the fix.
-- Cmarkit.Mapper. Fix non-sensical default map for Image nodes: do
-  not delete Image nodes whose alt text maps to None, replace the
-  alt text by Inline.empty. Thanks to Nicolás Ojeda Bär for the
-  report and the fix.
-
-https://github.com/ocaml/opam-repository/pull/23781
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232425
-base-commit: 4376e41af070274454bd510556a8de33a77ea6ed
+ pkgs/development/ocaml-modules/cmarkit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/cmarkit/default.nix b/pkgs/development/ocaml-modules/cmarkit/default.nix
+index 5015807361f2..ce6d98064a6b 100644
+--- a/pkgs/development/ocaml-modules/cmarkit/default.nix
++++ b/pkgs/development/ocaml-modules/cmarkit/default.nix
+@@ -14,11 +14,11 @@ else
+ 
+ stdenv.mkDerivation rec {
+   pname = "cmarkit";
+-  version = "0.1.0";
++  version = "0.2.0";
+ 
+   src = fetchurl {
+     url = "https://erratique.ch/software/cmarkit/releases/cmarkit-${version}.tbz";
+-    hash = "sha256-pLPCLlwJt5W5R92HPY8gGpisyjlbSaaEe0HLuJlkjuY=";
++    hash = "sha256-86RuGB5pLbw/ThPGz9+qLaZRH7xvxbYrZWFLLIkc5Mk=";
+   };
+ 
+   nativeBuildInputs = [
