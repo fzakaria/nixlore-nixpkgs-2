@@ -1,19 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] craftos-pc: add basic tests
-Date: Wed, 17 May 2023 19:10:11 +0000
-Message-ID: <232159.c1551919544@nixpkgs.nixlore.dev>
-In-Reply-To: <232159@nixpkgs.nixlore.dev>
-References: <232159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin: fix build on darwin
+Date: Wed, 17 May 2023 19:10:27 +0000
+Message-ID: <232463.merged.1684350627@nixpkgs.nixlore.dev>
+In-Reply-To: <232463@nixpkgs.nixlore.dev>
+References: <232463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232159#issuecomment-1551919544
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232463
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232159` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- craftos-pc
+Merged into master as 3848bec25c7384848c7f375f19ff4bc25fb03a01.
