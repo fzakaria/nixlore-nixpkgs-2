@@ -1,25 +1,15 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: rustdesk-server
-Date: Wed, 17 May 2023 15:01:44 +0000
-Message-ID: <232445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: fixup #226088
+Date: Wed, 17 May 2023 15:03:14 +0000
+Message-ID: <232439.merged.1684335794@nixpkgs.nixlore.dev>
+In-Reply-To: <232439@nixpkgs.nixlore.dev>
+References: <232439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232445
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232439
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Self-host your own RustDesk server, it is free and open source.
-
-**Metadata**
-
-* homepage URL: https://rustdesk.com/server/
-* source URL: https://github.com/rustdesk/rustdesk-server
-* license: agplv3
-* platforms: linux, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/232445
+Merged into master as 10aa44f1d70d623fa92e5daf4d05524e53e5afff.
