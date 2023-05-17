@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: 3.20.0 -> 3.21.0
-Date: Wed, 17 May 2023 06:29:27 +0000
-Message-ID: <229269.merged.1684304967@nixpkgs.nixlore.dev>
-In-Reply-To: <229269@nixpkgs.nixlore.dev>
-References: <229269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pipInstallHook: avoid producing wrong direct_url.json file
+Date: Wed, 17 May 2023 08:52:07 +0000
+Message-ID: <229472.c1551006090@nixpkgs.nixlore.dev>
+In-Reply-To: <229472@nixpkgs.nixlore.dev>
+References: <229472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229269
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229472#issuecomment-1551006090
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9358ee354aabebedd6e4da2525ce2fc15ab87991.
+If noone gets to understand the regressions within a couple days, I'll simply revert this (for now).  We were in stabilization phase for 23.05 release and no "breaking changes" were allowed.
+
+/cc PR #232237
