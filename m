@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.reportlab: 3.6.12 -> 3.6.13
-Date: Wed, 17 May 2023 10:56:14 +0000
-Message-ID: <232292.merged.1684320974@nixpkgs.nixlore.dev>
-In-Reply-To: <232292@nixpkgs.nixlore.dev>
-References: <232292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.submoduleWith: Interoperate with older version of submoduleWith
+Date: Wed, 17 May 2023 10:56:40 +0000
+Message-ID: <232400.merged.1684321000@nixpkgs.nixlore.dev>
+In-Reply-To: <232400@nixpkgs.nixlore.dev>
+References: <232400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232292
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232400
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1177df246b15afd044054ae4895c60c2d4269f0d.
+Merged into master as 222bf96f1c483d11b01926f5f1e57788248fb3ed.
