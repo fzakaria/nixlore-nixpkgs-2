@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add python packages for pylsp
-Date: Wed, 17 May 2023 20:19:35 +0000
-Message-ID: <232167.c1552011795@nixpkgs.nixlore.dev>
-In-Reply-To: <232167@nixpkgs.nixlore.dev>
-References: <232167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.conda: disable on python 3.10+
+Date: Wed, 17 May 2023 20:21:14 +0000
+Message-ID: <232466.c1552015568@nixpkgs.nixlore.dev>
+In-Reply-To: <232466@nixpkgs.nixlore.dev>
+References: <232466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232167#issuecomment-1552011795
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232466#issuecomment-1552015568
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.memestra python310Packages.pyls-memestra python310Packages.pylsp-rope
+Result of `nixpkgs-review pr 232466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
