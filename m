@@ -1,15 +1,19 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] outline: 0.68.1 -> 0.69.2
-Date: Wed, 17 May 2023 12:00:54 +0000
-Message-ID: <232235.c1551265914@nixpkgs.nixlore.dev>
-In-Reply-To: <232235@nixpkgs.nixlore.dev>
-References: <232235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.anthropic: 0.2.7 -> 0.2.9
+Date: Wed, 17 May 2023 12:01:20 +0000
+Message-ID: <232402.r1430505465@nixpkgs.nixlore.dev>
+In-Reply-To: <232402@nixpkgs.nixlore.dev>
+References: <232402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232235#issuecomment-1551265914
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232402#pullrequestreview-1430505465
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a bit unfortunate the nixos test in `passthru.tests` is executed by ofborg, as outline is under a unfree license. Is there any way around this?
+Approved.
+
+LGTM
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
