@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.lazy_import: fix test, update license & description
-Date: Wed, 17 May 2023 09:20:39 +0000
-Message-ID: <232201.merged.1684315239@nixpkgs.nixlore.dev>
-In-Reply-To: <232201@nixpkgs.nixlore.dev>
-References: <232201@nixpkgs.nixlore.dev>
+Subject: Re: udev-worker nvidia process failing on unstable
+Date: Wed, 17 May 2023 09:20:58 +0000
+Message-ID: <232286.c1551048357@nixpkgs.nixlore.dev>
+In-Reply-To: <232286@nixpkgs.nixlore.dev>
+References: <232286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232201
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232286#issuecomment-1551048357
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9e26a2cf3f272657372235dc84f94c752020363.
+Seems like this issue is a duplicate of #224332 now, so I'm closing it.
