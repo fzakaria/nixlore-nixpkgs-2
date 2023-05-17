@@ -1,26 +1,15 @@
-From: "mcdent" <mcdent@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: antidote
-Date: Wed, 17 May 2023 10:49:07 +0000
-Message-ID: <232397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-{,bin-}unwrapped: 113.0 -> 113.0.1
+Date: Wed, 17 May 2023 10:50:31 +0000
+Message-ID: <232313.merged.1684320631@nixpkgs.nixlore.dev>
+In-Reply-To: <232313@nixpkgs.nixlore.dev>
+References: <232313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232397
-X-GitHub-Login: mcdent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232313
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-This is a drop in replacement for the deprecated Antibody, zsh plugin manager.
-It allows you to install zsh plugins.
-
-**Metadata**
-
-[* homepage URL:](https://github.com/mattmc3/antidote)
-[* source URL:](https://getantidote.github.io)
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/232397
+Merged into master as 6f02279fa23f1a71cfd20543f376f192ee28d87a.
