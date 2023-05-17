@@ -1,35 +1,20 @@
-From: "figsoda" <figsoda@pm.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joplin: fix build on darwin
-Date: Wed, 17 May 2023 17:00:40 +0000
-Message-ID: <232463.patch.af4a1982edb5@nixpkgs.nixlore.dev>
-In-Reply-To: <232463@nixpkgs.nixlore.dev>
-References: <232463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] schildichat-desktop: use electron 24.x
+Date: Wed, 17 May 2023 17:00:52 +0000
+Message-ID: <232464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232463/commits/af4a1982edb5bf8792b9e64fcc642106403a56fa
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232464
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/overrides.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #232441.
 
-diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
-index 41aea0550ec1..daba46db9e43 100644
---- a/pkgs/development/node-packages/overrides.nix
-+++ b/pkgs/development/node-packages/overrides.nix
-@@ -229,7 +229,11 @@ final: prev: {
-   });
- 
-   joplin = prev.joplin.override {
--    nativeBuildInputs = [ pkgs.pkg-config ];
-+    nativeBuildInputs = [
-+      pkgs.pkg-config
-+    ] ++ lib.optionals stdenv.isDarwin [
-+      pkgs.xcbuild
-+    ];
-     buildInputs = with pkgs; [
-       # required by sharp
-       # https://sharp.pixelplumbing.com/install
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232464
+base-commit: 206cdcd79e68caf8f4b7e894957ed64b11fe3dfc
