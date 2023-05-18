@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmdstan: 2.32.1 -> 2.32.2
-Date: Thu, 18 May 2023 08:25:39 +0000
-Message-ID: <232551.merged.1684398339@nixpkgs.nixlore.dev>
-In-Reply-To: <232551@nixpkgs.nixlore.dev>
-References: <232551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudPackages: update
+Date: Thu, 18 May 2023 08:29:50 +0000
+Message-ID: <232232.merged.1684398590@nixpkgs.nixlore.dev>
+In-Reply-To: <232232@nixpkgs.nixlore.dev>
+References: <232232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232551
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232232
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4105d3b66358485f1693c5650458bb8819efa8e7.
+Merged into master as 3caff70464e9c6900620f4a8c0f6dbeb019f8ce3.
