@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dav1d: 1.1.0 -> 1.2.0
-Date: Thu, 18 May 2023 22:24:42 +0000
-Message-ID: <232586.merged.1684448682@nixpkgs.nixlore.dev>
-In-Reply-To: <232586@nixpkgs.nixlore.dev>
-References: <232586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reindeer: init at unstable-2023-05-18
+Date: Thu, 18 May 2023 22:25:20 +0000
+Message-ID: <232699.rc1198361015@nixpkgs.nixlore.dev>
+In-Reply-To: <232699.rc1198246907@nixpkgs.nixlore.dev>
+References: <232699@nixpkgs.nixlore.dev> <232699.rc1198246907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232586
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232699#discussion_r1198361015
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9d87fe8cc96b9a118cbfc0604fb2379a865a3b80.
+> diff --git a/pkgs/development/tools/reindeer/default.nix b/pkgs/development/tools/reindeer/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    {
+> +      description = "Reindeer is a tool which takes Rust Cargo dependencies and generates Buck build rules";
+> +      homepage = "https://github.com/facebookincubator/reindeer";
+> +      license = with licenses; [ mit ];
+> +      maintainers = with maintainers; [ nickgerace ];
+> +    };
+> +
+> +  passthru.updateScript = nix-update-script { };
+
+Thanks!
