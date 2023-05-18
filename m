@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixops_unstable has insecure dependency
-Date: Wed, 17 May 2023 16:49:09 +0000
-Message-ID: <214229.reopened.1684342149@nixpkgs.nixlore.dev>
-In-Reply-To: <214229@nixpkgs.nixlore.dev>
-References: <214229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make-squashfs,make-iso9660-image: use `__structuredAttrs`
+Date: Thu, 18 May 2023 15:45:01 +0000
+Message-ID: <214373.c1553254538@nixpkgs.nixlore.dev>
+In-Reply-To: <214373@nixpkgs.nixlore.dev>
+References: <214373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214229
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214373#issuecomment-1553254538
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@ofborg eval
