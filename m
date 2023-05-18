@@ -1,15 +1,33 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 22.8.5.29 -> 23.3.1.2823, clean up
-Date: Thu, 18 May 2023 12:49:49 +0000
-Message-ID: <232612.c1553002916@nixpkgs.nixlore.dev>
-In-Reply-To: <232612@nixpkgs.nixlore.dev>
-References: <232612@nixpkgs.nixlore.dev>
+Subject: Update request: helix 23.03 -> 23.05
+Date: Thu, 18 May 2023 12:51:31 +0000
+Message-ID: <232614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232612#issuecomment-1553002916
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232614
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build clickhouse
+- Package name: helix
+- Latest released version: 23.05
+- Current version on the unstable channel: 23.03
+- Current version on the stable/release channel: 22.08.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@danth @yusdacra
+
+but also @leona-ya @happysalada who did previous upgrades
+
+Ideally in time for NixOS 23.05  :)
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232614
