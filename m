@@ -1,17 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mcpelauncher: init at 0.9.0
-Date: Thu, 18 May 2023 15:12:11 +0000
-Message-ID: <232256.c1553212589@nixpkgs.nixlore.dev>
-In-Reply-To: <232256@nixpkgs.nixlore.dev>
-References: <232256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: manual-config: use a non-random path for $buildRoot
+Date: Thu, 18 May 2023 15:24:09 +0000
+Message-ID: <232508.c1553228119@nixpkgs.nixlore.dev>
+In-Reply-To: <232508@nixpkgs.nixlore.dev>
+References: <232508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232256#issuecomment-1553212589
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232508#issuecomment-1553228119
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compile without webview looks like:
-
-![image](https://github.com/NixOS/nixpkgs/assets/25173827/34becd2c-af29-4b86-8433-9b0b0de3f8e1)
+Correct: this patch, when applied, makes the build reproducible. See the linked bug for the current status and a screenshot of the current repro issue with the build IDs.
