@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
-Date: Thu, 18 May 2023 08:22:40 +0000
-Message-ID: <226218.c1552713431@nixpkgs.nixlore.dev>
-In-Reply-To: <226218@nixpkgs.nixlore.dev>
-References: <226218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qtstyleplugin-kvantum: init at 1.0.9
+Date: Thu, 18 May 2023 10:41:32 +0000
+Message-ID: <226293.c1552867595@nixpkgs.nixlore.dev>
+In-Reply-To: <226293@nixpkgs.nixlore.dev>
+References: <226293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#issuecomment-1552713431
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226293#issuecomment-1552867595
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will note here that something went wrong with the compilation of the `libexec/mlterm/mlconfig` tool - no matter what is the value of `--with-tools` it doesn't get compiled... Seems like an upstream issue to me. Will have a look at it later.
+I already worked on this in #223380
+
+I used the qmake build though and from my testing it works fine :thinking:
