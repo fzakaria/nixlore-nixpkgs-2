@@ -1,37 +1,38 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.scikit-fmm: 2022.8.15 -> 2023.4.2
-Date: Thu, 18 May 2023 15:43:49 +0000
-Message-ID: <232641.patch.3bfd604d163b@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] ecs-agent: 1.71.0 -> 1.71.1
+Date: Thu, 18 May 2023 15:43:50 +0000
+Message-ID: <232641.patch.46607b063715@nixpkgs.nixlore.dev>
 In-Reply-To: <232641@nixpkgs.nixlore.dev>
 References: <232641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232641/commits/3bfd604d163b5017cdc8b9af1fc5d0c1863b463f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232641/commits/46607b063715c478354b0a7d5523e7b42f966cd5
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-fmm/scikit-fmm/compare/2022.08.15...2023.04.02
 ---
- pkgs/development/python-modules/scikit-fmm/default.nix | 4 ++--
+ pkgs/applications/virtualization/ecs-agent/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-fmm/default.nix b/pkgs/development/python-modules/scikit-fmm/default.nix
-index ba507803fa84..2915e68767e9 100644
---- a/pkgs/development/python-modules/scikit-fmm/default.nix
-+++ b/pkgs/development/python-modules/scikit-fmm/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/applications/virtualization/ecs-agent/default.nix b/pkgs/applications/virtualization/ecs-agent/default.nix
+index d6417df8b937..f6717ddb576b 100644
+--- a/pkgs/applications/virtualization/ecs-agent/default.nix
++++ b/pkgs/applications/virtualization/ecs-agent/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "scikit-fmm";
--  version = "2022.8.15";
-+  version = "2023.4.2";
+ buildGoModule rec {
+   pname = "amazon-ecs-agent";
+-  version = "1.71.0";
++  version = "1.71.1";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-BgDmxoB1QzZ/DlqIB0m66Km+fbAo5RcpjmX0BZ9985w=";
-+    hash = "sha256-14ccR/ggdyq6kvJWUe8U5NJ96M45PArjwCqzxuJCPAs=";
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "aws";
+     repo = pname;
+-    hash = "sha256-+/aeLI1+VE80NdeAqc7ctZsS6i0Ymj/GXssduP8X//c=";
++    hash = "sha256-v3sICXijHStJDPYJq0VHd3CY1G1dlPwSdyPzpEHpc90=";
    };
  
-   propagatedBuildInputs = [
+   vendorHash = null;
