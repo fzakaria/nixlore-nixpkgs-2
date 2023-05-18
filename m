@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signalbackup-tools: 20230510 -> 20230518
-Date: Thu, 18 May 2023 06:59:48 +0000
-Message-ID: <232570.patch.a08884b3c5f0@nixpkgs.nixlore.dev>
-In-Reply-To: <232570@nixpkgs.nixlore.dev>
-References: <232570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kicad: fix darwin build
+Date: Thu, 18 May 2023 07:00:55 +0000
+Message-ID: <232569.c1552587237@nixpkgs.nixlore.dev>
+In-Reply-To: <232569@nixpkgs.nixlore.dev>
+References: <232569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232570/commits/a08884b3c5f0d699affbd186c5013c674f1d929f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232569#issuecomment-1552587237
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index 95a57a701924..b7fb864918ba 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-@@ -2,13 +2,13 @@
- 
- (if stdenv.isDarwin then darwin.apple_sdk_11_0.clang14Stdenv else stdenv).mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20230510";
-+  version = "20230518";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = pname;
-     rev = version;
--    hash = "sha256-EsFF9fPpHfVmbLm2hRpcJBmwfovfK4CV3LukrG9nP3U=";
-+    hash = "sha256-wtCCQtYYYR+aFpNLS/pABEyYrTEW0W0Fh4kDClJn0dg=";
-   };
- 
-   postPatch = ''
+Ok, closing in favor of https://github.com/NixOS/nixpkgs/pull/229468.
