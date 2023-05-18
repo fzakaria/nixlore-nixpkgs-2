@@ -1,33 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poco: 1.11.1 -> 1.12.4
-Date: Thu, 18 May 2023 16:12:05 +0000
-Message-ID: <232340.rc1198012946@nixpkgs.nixlore.dev>
-In-Reply-To: <232340.patch.f730c41470d8@nixpkgs.nixlore.dev>
-References: <232340@nixpkgs.nixlore.dev> <232340.patch.f730c41470d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nickel: 0.3.1 -> 1.0.0, nls: init at 1.0.0
+Date: Thu, 18 May 2023 16:26:43 +0000
+Message-ID: <232413.c1553310204@nixpkgs.nixlore.dev>
+In-Reply-To: <232413@nixpkgs.nixlore.dev>
+References: <232413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232340#discussion_r1198012946
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232413#issuecomment-1553310204
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/poco/default.nix b/pkgs/development/libraries/poco/default.nix
-> @@ -1,38 +1,21 @@
-> [...]
-> -    })
-> -  ];
-> +  src = fetchFromGitHub {
-> +      owner = "pocoproject";
-> +      repo = "poco";
-> +      sha256 = "sha256-gQ97fkoTGI6yuMPjEsITfapH9FSQieR8rcrPR1nExxc=";
-> +      rev = "poco-${version}-release";
-> +    };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    owner = "pocoproject";
-    repo = "poco";
-    rev = "poco-${version}-release";
-    hash = "sha256-gQ97fkoTGI6yuMPjEsITfapH9FSQieR8rcrPR1nExxc=";
-  };
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/953
