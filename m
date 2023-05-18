@@ -1,29 +1,32 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "hab25" <hab25@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mods: add updateScript and tests.version
-Date: Thu, 18 May 2023 00:53:18 +0000
-Message-ID: <232530.rc1197224241@nixpkgs.nixlore.dev>
-In-Reply-To: <232530.patch.72590183f0a1@nixpkgs.nixlore.dev>
-References: <232530@nixpkgs.nixlore.dev> <232530.patch.72590183f0a1@nixpkgs.nixlore.dev>
+Subject: Package request: Attic
+Date: Thu, 18 May 2023 00:57:31 +0000
+Message-ID: <232532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232530#discussion_r1197224241
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232532
+X-GitHub-Login: hab25
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/mods/default.nix b/pkgs/tools/misc/mods/default.nix
-> @@ -18,6 +21,19 @@ buildGoModule rec {
-> [...]
-> +      rev-prefix = "v";
-> +      ignoredVersions = ".(rc|beta).*";
-> +    };
-> +
-> +    tests.version = testers.testVersion {
-> +      package = mods;
-> +      command = "mods --version";
-> +      version = "${version}";
+**Project description**
 
-these are the defaults 
-```suggestion
-```
+>Attic is a self-hostable Nix Binary Cache server backed by an S3-compatible storage provider. It has support for global deduplication and garbage collection.
+
+**Metadata**
+
+* homepage URL: https://docs.attic.rs/
+* source URL: https://github.com/zhaofengli/attic
+* license: Apache License, Version 2.0
+* platforms: linux, darwin
+
+**Note**
+
+Attic's author, @zhaofengli, has stated [here](https://discourse.nixos.org/t/introducing-attic-a-self-hostable-nix-binary-cache-server/24343/5):
+> I will submit it [to nixpkgs] when the client APIs are stabilized. The attic client is designed to work with multiple servers (similar to git remotes), and it would suck to have to carry support for some early APIs because of old clients/servers shipped in nixpkgs. That’s why I would love to have people try it out now and point out issues :slight_smile:
+
+I have created this issue for visibility and/or for people who want something to subscribe to so they can be informed when attic lands in nixpkgs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232532
