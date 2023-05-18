@@ -1,32 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flare-floss: add mainProgram
-Date: Thu, 18 May 2023 16:38:41 +0000
-Message-ID: <232652.patch.e19cfdde967f@nixpkgs.nixlore.dev>
-In-Reply-To: <232652@nixpkgs.nixlore.dev>
-References: <232652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] win-spice: fix build
+Date: Thu, 18 May 2023 16:48:59 +0000
+Message-ID: <232653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232652/commits/e19cfdde967f05eeb23294f6e8f419907d6c75e9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232653
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add myself as maintainer
----
- pkgs/tools/security/flare-floss/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Description of changes
+broken by https://github.com/NixOS/nixpkgs/pull/211107
 
-diff --git a/pkgs/tools/security/flare-floss/default.nix b/pkgs/tools/security/flare-floss/default.nix
-index 79671e2d79a2..283c761680b1 100644
---- a/pkgs/tools/security/flare-floss/default.nix
-+++ b/pkgs/tools/security/flare-floss/default.nix
-@@ -72,6 +72,7 @@ py.pkgs.buildPythonPackage rec {
-     homepage = "https://github.com/mandiant/flare-floss";
-     changelog = "https://github.com/mandiant/flare-floss/releases/tag/v${version}";
-     license = licenses.asl20;
--    maintainers = [ ];
-+    mainProgram = "floss";
-+    maintainers = with maintainers; [ fab ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232653
+base-commit: edcd3d30564ca6d4c1f2442c4149fa908228243e
