@@ -1,15 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: manual-config: use a non-random path for $buildRoot
-Date: Thu, 18 May 2023 15:29:12 +0000
-Message-ID: <232508.merged.1684423752@nixpkgs.nixlore.dev>
-In-Reply-To: <232508@nixpkgs.nixlore.dev>
-References: <232508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zarf: 0.26.3 -> 0.26.4
+Date: Thu, 18 May 2023 16:00:25 +0000
+Message-ID: <232417.r1432984601@nixpkgs.nixlore.dev>
+In-Reply-To: <232417@nixpkgs.nixlore.dev>
+References: <232417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232508
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232417#pullrequestreview-1432984601
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a695425e46a89a879fbe290a4ffa162c2b4a20c9.
+Approved.
+
+Work as expected.
+
+Result of `nixpkgs-review pr 232417` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zarf
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
