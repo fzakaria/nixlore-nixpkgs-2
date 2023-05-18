@@ -1,19 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyReaderWriterLock: init at 1.0.9
-Date: Thu, 18 May 2023 10:27:30 +0000
-Message-ID: <229432.r1432445460@nixpkgs.nixlore.dev>
-In-Reply-To: <229432@nixpkgs.nixlore.dev>
-References: <229432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] discord: add option to install Vencord
+Date: Thu, 18 May 2023 10:57:50 +0000
+Message-ID: <229173.c1552884992@nixpkgs.nixlore.dev>
+In-Reply-To: <229173@nixpkgs.nixlore.dev>
+References: <229173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229432#pullrequestreview-1432445460
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229173#issuecomment-1552884992
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2231
