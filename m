@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-partiql-parser: init at 0.3.3
-Date: Thu, 18 May 2023 22:56:15 +0000
-Message-ID: <229956.c1553757208@nixpkgs.nixlore.dev>
-In-Reply-To: <229956@nixpkgs.nixlore.dev>
-References: <229956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] darwin.stdenv: Update to LLVM 15 and clang to 15.0.7
+Date: Thu, 18 May 2023 23:23:37 +0000
+Message-ID: <229786.c1553775577@nixpkgs.nixlore.dev>
+In-Reply-To: <229786@nixpkgs.nixlore.dev>
+References: <229786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229956#issuecomment-1553757208
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229786#issuecomment-1553775577
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Moving the environment variables to CF sounds like what #230870 does. I mention it in case you need similar hacks to disable the hook during stdenv building.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2235
+The original issue indicated it was done to avoid unwanted references between stages. I dropped `allowedRequisites` in favor of assertions in the reworked bootstrap. `allowedRequisites` and `disallowedRequisites` are now used only in the final stdenv, so that shouldn’t be an issue. This approach follows how the Linux stdenv is built.
