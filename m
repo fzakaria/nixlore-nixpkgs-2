@@ -1,32 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.cnvkit: Change to use pytest and build on current master
-Date: Thu, 18 May 2023 20:23:28 +0000
-Message-ID: <231118.rc1198269433@nixpkgs.nixlore.dev>
-In-Reply-To: <231118.patch.6d9ef6b7c1a1@nixpkgs.nixlore.dev>
-References: <231118@nixpkgs.nixlore.dev> <231118.patch.6d9ef6b7c1a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helm-dashboard: init at 1.3.1
+Date: Thu, 18 May 2023 21:48:04 +0000
+Message-ID: <231299.rc1198337367@nixpkgs.nixlore.dev>
+In-Reply-To: <231299.patch.742def18cf9a@nixpkgs.nixlore.dev>
+References: <231299@nixpkgs.nixlore.dev> <231299.patch.742def18cf9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231118#discussion_r1198269433
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231299#discussion_r1198337367
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apricot-select/default.nix b/pkgs/development/python-modules/apricot-select/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/applications/networking/cluster/helm-dashboard/default.nix b/pkgs/applications/networking/cluster/helm-dashboard/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +, torch
-> +, unittestCheckHook
-> +}:
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-D9da40+DbU1EMdR/a4ahLtqlzwPdcHOiAJtPjKZ2Ehc=";
+> +  };
 > +
+> +  vendorHash = "sha256-LJVL20CsDxaAJ/qS+2P7Pv/jhyRO6WAmhGLCR9CmQKE=";
 > +
-> +buildPythonPackage rec {
-> +  pname = "apricot-select";
-> +  version = "0.6.1";
+> +  # # disable tests that require internet access
 
 ```suggestion
-  version = "0.6.1";
-  format = "setuptools";
+  # tests require internet access
 ```
-
-Please set an explicit format.
