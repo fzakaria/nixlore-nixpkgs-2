@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: Update to electron 24
-Date: Wed, 17 May 2023 22:48:36 +0000
-Message-ID: <230412.c1552183261@nixpkgs.nixlore.dev>
-In-Reply-To: <230412@nixpkgs.nixlore.dev>
-References: <230412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexfiend: init at 2.16.0
+Date: Thu, 18 May 2023 10:06:37 +0000
+Message-ID: <230168.r1432418088@nixpkgs.nixlore.dev>
+In-Reply-To: <230168@nixpkgs.nixlore.dev>
+References: <230168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230412#issuecomment-1552183261
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230168#pullrequestreview-1432418088
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #232517
+Code looks good, but I don't have a darwin machine so I can't test if it builds and works.
