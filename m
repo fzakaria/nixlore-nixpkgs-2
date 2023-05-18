@@ -1,15 +1,19 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osc-lib: unstable-2022-03-09 -> 2.8.0
-Date: Thu, 18 May 2023 13:34:50 +0000
-Message-ID: <232619.c1553064514@nixpkgs.nixlore.dev>
-In-Reply-To: <232619@nixpkgs.nixlore.dev>
-References: <232619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.regenmaschine: 2023.05.0 -> 2023.05.1
+Date: Thu, 18 May 2023 13:36:25 +0000
+Message-ID: <232559.r1432725913@nixpkgs.nixlore.dev>
+In-Reply-To: <232559@nixpkgs.nixlore.dev>
+References: <232559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232619#issuecomment-1553064514
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232559#pullrequestreview-1432725913
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I initially pushed some unrelated commits by accident, sorry for the noise!
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
