@@ -1,19 +1,40 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buck2: init at unstable-2023-05-17
-Date: Thu, 18 May 2023 00:03:44 +0000
-Message-ID: <232471.c1552232721@nixpkgs.nixlore.dev>
-In-Reply-To: <232471@nixpkgs.nixlore.dev>
-References: <232471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-client: 3.8.1 -> 3.8.2
+Date: Thu, 18 May 2023 00:13:16 +0000
+Message-ID: <232526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232471#issuecomment-1552232721
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The use of `RUSTC_BOOTSTRAP` has always made me uneasy frankly. I don't like using it. Also, buck2 has surfaced some ICEs in various nightly versions, so the version chosen in the `rust-toolchain` file is not for no reason, I think. That's not a hard rejection out of hand, but we should also open an issue upstream about the possibility of targeting a stable compiler release first. If things start breaking because it's fragile or a new stable release introduces some change that causes a failure, that would be unfortunate.
+Diff: https://github.com/nextcloud/desktop/compare/v3.8.1...v3.8.2
 
-What might be better in the very short term is to instead just contribute a package to the upstream `flake.nix` file. Right now, it only provides a `devShell` so you can compile a buck2 binary. But it should also provide a buck2 package itself. Then, users of flakes can simply add it as a dependency for their own projects.
+###### Description of changes
 
-Eventually we'll have to bite the bullet on this package though, because if something else that we want to package starts requiring `buck2` itself, there's no way around it.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232526
+base-commit: 8fcd9a317391dffeb4475f2f8810fd2b7c217ba4
