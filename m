@@ -1,27 +1,27 @@
 From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python310Packages.cnvkit: Change to use pytest and build on current master
-Date: Thu, 18 May 2023 17:25:24 +0000
-Message-ID: <231118.rc1198085765@nixpkgs.nixlore.dev>
-In-Reply-To: <231118.rc1197702803@nixpkgs.nixlore.dev>
-References: <231118@nixpkgs.nixlore.dev> <231118.rc1197702803@nixpkgs.nixlore.dev>
+Date: Thu, 18 May 2023 17:28:23 +0000
+Message-ID: <231118.rc1198089040@nixpkgs.nixlore.dev>
+In-Reply-To: <231118.rc1197703947@nixpkgs.nixlore.dev>
+References: <231118@nixpkgs.nixlore.dev> <231118.rc1197703947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231118#discussion_r1198085765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231118#discussion_r1198089040
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apricot-select/default.nix b/pkgs/development/python-modules/apricot-select/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/development/python-modules/pomegranate/default.nix b/pkgs/development/python-modules/pomegranate/default.nix
+> @@ -5,34 +5,54 @@
 > [...]
-> +
-> +  pythonImportsCheck = [ "apricot" ];
-> +
-> +  nativeCheckInputs = [ python ];
-> +
-> +  checkPhase = ''
-> +    ${python.interpreter} setup.py test
-> +  '';
+> -    rev = "0652e955c400bc56df5661db3298a06854c7cce8";
+> -    sha256 = "16g49nl2bgnh6nh7bd21s393zbksdvgp9l13ww2diwhplj6hlly3";
+> +    rev = "v${version}";
+> +    hash = "sha256-EnxKlRRfsOIDLAhYOq7bUSbI/NvPoSyYCZ9D5VCXFGQ=";
+>    };
+>  
+> -  propagatedBuildInputs = [ numpy scipy cython networkx joblib pyyaml ];
+> +  propagatedBuildInputs = [ numpy scipy torch networkx scikit-learn apricot-select ];
 
-`unittestCheckHook` works for this.
+Done!
