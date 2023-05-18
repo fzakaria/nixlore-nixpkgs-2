@@ -1,15 +1,15 @@
-From: "nickgerace" <nickgerace@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reindeer: init at unstable-2023-05-18
-Date: Thu, 18 May 2023 22:35:31 +0000
-Message-ID: <232699.c1553744054@nixpkgs.nixlore.dev>
-In-Reply-To: <232699@nixpkgs.nixlore.dev>
-References: <232699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.bitstring: 4.0.1 -> 4.0.2
+Date: Thu, 18 May 2023 22:40:08 +0000
+Message-ID: <232672.merged.1684449608@nixpkgs.nixlore.dev>
+In-Reply-To: <232672@nixpkgs.nixlore.dev>
+References: <232672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232699#issuecomment-1553744054
-X-GitHub-Login: nickgerace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232672
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since your approval (thank you by the way), I added the `--depth=1` flag to the `git clone` in the update script. Everything else is the same.
+Merged into master as 8cac8760e34585409d88158d64e3b165f99bc666.
