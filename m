@@ -1,40 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.gremlinpython: 3.6.3 -> 3.6.4
-Date: Thu, 18 May 2023 19:18:50 +0000
-Message-ID: <232690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.gremlinpython: 3.6.3 -> 3.6.4
+Date: Thu, 18 May 2023 19:18:51 +0000
+Message-ID: <232690.patch.05679bf6b5d8@nixpkgs.nixlore.dev>
+In-Reply-To: <232690@nixpkgs.nixlore.dev>
+References: <232690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232690/commits/05679bf6b5d8a3741ba4e7d2c39685284498f76d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/apache/tinkerpop/compare/refs/tags/3.6.3...3.6.4
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232690
-base-commit: 3e014434a75d3d50770be68789713c86f6dbd27f
+ pkgs/development/python-modules/gremlinpython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gremlinpython/default.nix b/pkgs/development/python-modules/gremlinpython/default.nix
+index f4835aa47e4f..2d84cd87e08e 100644
+--- a/pkgs/development/python-modules/gremlinpython/default.nix
++++ b/pkgs/development/python-modules/gremlinpython/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "gremlinpython";
+-  version = "3.6.3";
++  version = "3.6.4";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "apache";
+     repo = "tinkerpop";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-CmVWaRebJaZHJGzhaBdYXPF3BZ8+Cvc5P/KOpsG+dX4=";
++    hash = "sha256-SQ+LcHeHDB1Hd5wXGDJBZmBG4KEZ3NsV4+4X9WgPb9E=";
+   };
+ 
+   sourceRoot = "source/gremlin-python/src/main/python";
