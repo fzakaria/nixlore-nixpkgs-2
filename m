@@ -1,17 +1,19 @@
-From: "olafklingt" <olafklingt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faust: 2.54.9 -> 2.59.6
-Date: Thu, 18 May 2023 14:36:20 +0000
-Message-ID: <231700.r1432836421@nixpkgs.nixlore.dev>
-In-Reply-To: <231700@nixpkgs.nixlore.dev>
-References: <231700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] frr: add patches for CVE-2022-43681, CVE-2022-40302 & CVE-2022-40318
+Date: Thu, 18 May 2023 16:02:51 +0000
+Message-ID: <231745.r1432988592@nixpkgs.nixlore.dev>
+In-Reply-To: <231745@nixpkgs.nixlore.dev>
+References: <231745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231700#pullrequestreview-1432836421
-X-GitHub-Login: olafklingt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231745#pullrequestreview-1432988592
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: olafklingt <olafklingt@users.noreply.github.com>
+Changes looks good, nixpkgs-review happy on x86_64 and tests succeed.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
