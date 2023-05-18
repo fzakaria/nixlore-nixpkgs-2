@@ -1,65 +1,48 @@
 From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] shogun: fix compiler warnings
-Date: Thu, 18 May 2023 15:43:38 +0000
-Message-ID: <232641.patch.5873454b5289@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] shogun: disable tests that take too long
+Date: Thu, 18 May 2023 15:43:39 +0000
+Message-ID: <232641.patch.61fc2d2c898a@nixpkgs.nixlore.dev>
 In-Reply-To: <232641@nixpkgs.nixlore.dev>
 References: <232641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232641/commits/5873454b52893f451903362fbb15a2ac27b7f918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232641/commits/61fc2d2c898a7d84936f53058239aa5af24c5f16
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix warnings related to virtual destruction. Kinda important to fix.
+The checkPhase may take from 30 minutes up to 2 hours and 30 minutes on
+Hydra due to these tests:
+
+    [...]
+    311/375 Test #311: libshogun-evaluation_cross_validation_classification ............   Passed  247.33 sec
+    312/375 Test #313: libshogun-evaluation_cross_validation_mkl_weight_storage ........   Passed  428.31 sec
+    315/375 Test #312: libshogun-evaluation_cross_validation_locked_comparison .........   Passed  880.44 sec
+    341/375 Test #316: libshogun-evaluation_cross_validation_regression ................   Passed  380.48 sec
+    342/375 Test #343: libshogun-modelselection_grid_search_kernel .....................   Passed 4866.85 sec
+    343/375 Test #344: libshogun-modelselection_grid_search_linear .....................   Passed  574.78 sec
+    345/375 Test #342: libshogun-modelselection_combined_kernel_sub_parameters .........   Passed 5929.90 sec
+    375/375 Test #346: libshogun-modelselection_grid_search_multiclass_svm .............   Passed 1826.27 sec
+    [...]
+    Total Test time (real) = 9046.65 sec
+    checkPhase completed in 2 hours 30 minutes 47 seconds
 ---
- .../machine-learning/shogun/default.nix       |  7 +++++++
- .../shogun/fix-virtual-destruction.patch      | 20 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/science/machine-learning/shogun/fix-virtual-destruction.patch
+ pkgs/applications/science/machine-learning/shogun/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/science/machine-learning/shogun/default.nix b/pkgs/applications/science/machine-learning/shogun/default.nix
-index 60b5a4948d37..13eedbd54c2a 100644
+index 13eedbd54c2a..fdaec82490db 100644
 --- a/pkgs/applications/science/machine-learning/shogun/default.nix
 +++ b/pkgs/applications/science/machine-learning/shogun/default.nix
-@@ -88,6 +88,13 @@ stdenv.mkDerivation rec {
-       sha256 = "sha256-AgJJKQA8vc5oKaTQDqMdwBR4hT4sn9+uW0jLe7GteJw=";
-     })
- 
-+    # Fix virtual destruction
-+    (fetchpatch {
-+      url = "https://github.com/shogun-toolbox/shogun/commit/ef0e4dc1cc4a33c9e6b17a108fa38a436de2d7ee.patch";
-+      sha256 = "sha256-a9Rm0ytqkSAgC3dguv8m3SwOSipb+VByBHHdmV0d63w=";
-+    })
-+    ./fix-virtual-destruction.patch
-+
-     # Fix compile errors with json-c
-     # https://github.com/shogun-toolbox/shogun/pull/4104
-     (fetchpatch {
-diff --git a/pkgs/applications/science/machine-learning/shogun/fix-virtual-destruction.patch b/pkgs/applications/science/machine-learning/shogun/fix-virtual-destruction.patch
-new file mode 100644
-index 000000000000..16a6041748fa
---- /dev/null
-+++ b/pkgs/applications/science/machine-learning/shogun/fix-virtual-destruction.patch
-@@ -0,0 +1,20 @@
-+From: Sebastián Mancilla <smancill@smancill.dev>
-+Subject: Fix virtual destruction
-+
-+---
-+ src/shogun/solver/LDASolver.h | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/shogun/solver/LDASolver.h b/src/shogun/solver/LDASolver.h
-+index 9300a85c5..d500eca5d 100644
-+--- a/src/shogun/solver/LDASolver.h
-++++ b/src/shogun/solver/LDASolver.h
-+@@ -87,7 +87,7 @@ namespace shogun
-+ 			compute_within_cov();
-+ 		}
-+ 
-+-		~LDASolver()
-++		virtual ~LDASolver()
-+ 		{
-+ 			SG_UNREF(m_features)
-+ 			SG_UNREF(m_labels)
+@@ -136,6 +136,10 @@ stdenv.mkDerivation rec {
+     excludeTestsRegex = lib.concatStringsSep "|" [
+       # sporadic segfault
+       "TrainedModelSerialization"
++      # these take too long on CI
++      "evaluation_cross_validation"
++      "modelselection_combined_kernel"
++      "modelselection_grid_search"
+     ];
+   in [
+     "-DBUILD_META_EXAMPLES=ON"
