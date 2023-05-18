@@ -1,45 +1,88 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.prolog-mode: use trivialBuild
-Date: Thu, 18 May 2023 21:27:15 +0000
-Message-ID: <232710.patch.f5f2c185df3f@nixpkgs.nixlore.dev>
-In-Reply-To: <232710@nixpkgs.nixlore.dev>
-References: <232710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pysam: 0.20.0 -> 0.21.0
+Date: Thu, 18 May 2023 21:33:54 +0000
+Message-ID: <232583.c1553675734@nixpkgs.nixlore.dev>
+In-Reply-To: <232583@nixpkgs.nixlore.dev>
+References: <232583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232710/commits/f5f2c185df3f22252cd4028c7334ab20dbc975fc
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232583#issuecomment-1553675734
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/manual-packages/prolog/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/prolog/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/prolog/default.nix
-index 590906d6acdb..3e804551666c 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/prolog/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/prolog/default.nix
-@@ -1,19 +1,14 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, trivialBuild, fetchurl }:
- 
--stdenv.mkDerivation {
-+trivialBuild {
-   pname = "prolog-mode";
-   version = "1.28";
- 
-   src = fetchurl {
--    url = "http://bruda.ca/_media/emacs/prolog.el";
-+    url = "https://bruda.ca/_media/emacs/prolog.el";
-     sha256 = "ZzIDFQWPq1vI9z3btgsHgn0axN6uRQn9Tt8TnqGybOk=";
-   };
- 
--  buildCommand = ''
--    mkdir -p $out/share/emacs/site-lisp/
--    cp $src $out/share/emacs/site-lisp/prolog.el
--  '';
--
-   meta = {
-     homepage = "https://bruda.ca/emacs/prolog_mode_for_emacs/";
-     description = "Prolog mode for Emacs";
+Result of `nixpkgs-review pr 232583` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build and already failed to build on hydra master:
+
+- python310Packages.cnvkit: log was empty
+- python311Packages.cnvkit: log was empty
+
+  6 packages failed to build and are new build failures:
+
+- deeptools: plain log <https://termbin.com/zho8>
+- deeptools.dist: plain log <https://termbin.com/hbcx9>
+- python310Packages.cnvkit.dist: log was empty
+- python311Packages.cnvkit.dist: log was empty
+- truvari: plain log <https://termbin.com/g74d>
+- truvari.dist: plain log <https://termbin.com/hrjy>
+
+10 packages built:
+
+- python310Packages.htseq
+- python310Packages.htseq.dist
+- python310Packages.pysam
+- python310Packages.pysam.dist
+- python311Packages.htseq
+- python311Packages.htseq.dist
+- python311Packages.pysam
+- python311Packages.pysam.dist
+- tebreak
+- tebreak.dist
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python310Packages.cnvkit.dist:
+
+warning: unused-argument
+Unused argument: `fetchpatch`.
+Near pkgs/development/python-modules/cnvkit/default.nix:3:3:
+```
+  |
+3 | , fetchpatch
+  |   ^
+```
+python310Packages.cnvkit:
+
+warning: unused-argument
+Unused argument: `fetchpatch`.
+Near pkgs/development/python-modules/cnvkit/default.nix:3:3:
+```
+  |
+3 | , fetchpatch
+  |   ^
+```
+python311Packages.cnvkit.dist:
+
+warning: unused-argument
+Unused argument: `fetchpatch`.
+Near pkgs/development/python-modules/cnvkit/default.nix:3:3:
+```
+  |
+3 | , fetchpatch
+  |   ^
+```
+python311Packages.cnvkit:
+
+warning: unused-argument
+Unused argument: `fetchpatch`.
+Near pkgs/development/python-modules/cnvkit/default.nix:3:3:
+```
+  |
+3 | , fetchpatch
+  |   ^
+```
