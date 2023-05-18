@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `syncthing-init` broke suddenly because failure to connect to 127.0.0.1:8483
-Date: Thu, 18 May 2023 20:56:45 +0000
-Message-ID: <232679.c1553633678@nixpkgs.nixlore.dev>
-In-Reply-To: <232679@nixpkgs.nixlore.dev>
-References: <232679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.flax: mark as broken
+Date: Thu, 18 May 2023 20:56:57 +0000
+Message-ID: <232696.c1553633876@nixpkgs.nixlore.dev>
+In-Reply-To: <232696@nixpkgs.nixlore.dev>
+References: <232696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232679#issuecomment-1553633678
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232696#issuecomment-1553633876
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also wonder: how come @RaitoBezarius' configuration hasn't failed before? @RaitoBezarius did you rely upon `syncthing-init.service` in any way? Is this merely an issue of a systemd service you don't need that now is enabled and fails?
+Result of `nixpkgs-review pr 232696` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
