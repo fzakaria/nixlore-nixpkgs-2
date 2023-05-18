@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jupblb" <jupblb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook: 0.4.28 -> 0.4.29
-Date: Thu, 18 May 2023 07:39:05 +0000
-Message-ID: <232573.patch.f59effcbbfe9@nixpkgs.nixlore.dev>
-In-Reply-To: <232573@nixpkgs.nixlore.dev>
-References: <232573@nixpkgs.nixlore.dev>
+Subject: All syncthing folders are always enabled
+Date: Thu, 18 May 2023 07:43:11 +0000
+Message-ID: <232574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232573/commits/f59effcbbfe9a1eb8e1dec2ca2b13b4cad22f4c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232574
+X-GitHub-Login: jupblb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdbook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+`services.syncthing.settings.folders.<name>.enable` option has no effect after merging PR https://github.com/NixOS/nixpkgs/pull/226088. `enable` is not a setting of [folder element](https://docs.syncthing.net/users/config.html#folder-element). This causes all of the folders to be enabled which is a major UX regression (see option comment: "This option is useful when you want to define all folders in one place, but not every machine should share all folders.").
 
-diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
-index 39926cded4bc..0ec4a9746258 100644
---- a/pkgs/tools/text/mdbook/default.nix
-+++ b/pkgs/tools/text/mdbook/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook";
--  version = "0.4.28";
-+  version = "0.4.29";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "mdBook";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-9Otjl3JLEQo+WojUOu0XE1GH2P4LjKhaxSd1xoekXdk=";
-+    sha256 = "sha256-81QU1FJ5f23OdS+bzMnHEMbwwzywU38Xoq3DEN0Kgpg=";
-   };
- 
--  cargoHash = "sha256-TViBclvCJeoOInTt13B7297JDtRkwvOjIf6AVAbpanU=";
-+  cargoHash = "sha256-SyDLC2x1hEyjt+GG50CblTGahJAkEZWkXSPyPvUJNgw=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Define and enable syncthing service, something like:
+``` nix
+services.syncthing = {
+  enable = true;
+  settings.folders = {
+    "/aaa/bbb".enable = false;
+  };
+};
+```
+### Expected behavior
+Syncthing service runs without defining `/aaa/bbb` share.
+
+### Screenshots
+N/A
+
+### Additional context
+N/A
+
+### Notify maintainers
+@Xyz00777 @doronbehar
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.28, NixOS, 23.05 (Stoat), 23.05pre485269.e6e389917a8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos, nixpkgs-unstable"`
+ - channels(jupblb): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232574
