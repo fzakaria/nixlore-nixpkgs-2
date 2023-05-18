@@ -1,42 +1,82 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "Lucas Savva" <lucas@m1cr0man.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microsoft-edge: 111.0.1661.44 -> 113.0.1774.42
-Date: Thu, 18 May 2023 00:02:30 +0000
-Message-ID: <232525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microsoft-edge: 111.0.1661.44 -> 113.0.1774.42
+Date: Thu, 18 May 2023 00:02:31 +0000
+Message-ID: <232525.patch.bb74c0982b3a@nixpkgs.nixlore.dev>
+In-Reply-To: <232525@nixpkgs.nixlore.dev>
+References: <232525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232525/commits/bb74c0982b3a41d0d4db277dbdb44ee4087df39b
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the `$out/bin/microsoft-edge-stable` symlink which is part of the source archive to point to the correct binary. Resolves execution problems via `nix run nixpkgs#microsoft-edge`.
+Fixed the $out/bin/microsoft-edge-stable symlink which is
+part of the source archive to point to the correct binary.
+Resolves execution problems via `nix run nixpkgs#microsoft-edge`.
 
-Also added trailing newline to update.py output.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also added trailing newline to update.py.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232525
-base-commit: 8fcd9a317391dffeb4475f2f8810fd2b7c217ba4
+ .../networking/browsers/microsoft-edge/browser.nix   |  2 +-
+ .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
+ .../networking/browsers/microsoft-edge/update.py     |  2 +-
+ 3 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
+index a2eda0dc3c17..2af28bb8dd06 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
+@@ -142,7 +142,7 @@ stdenv.mkDerivation rec {
+     cp -R opt usr/bin usr/share $out
+ 
+     ${if channel == "stable"
+-      then ""
++      then "ln -sf $out/bin/${longName} $out/bin/${baseName}-${channel}"
+       else "ln -sf $out/opt/microsoft/${shortName}/${baseName}-${channel} $out/opt/microsoft/${shortName}/${baseName}"}
+ 
+     ln -sf $out/opt/microsoft/${shortName}/${longName} $out/bin/${longName}
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+index c60a867055ca..8bf2c2eab60d 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+@@ -1,20 +1,20 @@
+ {
+   stable = import ./browser.nix {
+     channel = "stable";
+-    version = "111.0.1661.44";
++    version = "113.0.1774.42";
+     revision = "1";
+-    sha256 = "sha256-ePViYQZUteMBkV7AkvsoQwPVxibMB68LDWgg7d82iIE=";
++    sha256 = "sha256-gd9ub3WppnYuK7Ul57r66+ioYHCopz8MoDdxqWb3Ukg=";
+   };
+   beta = import ./browser.nix {
+     channel = "beta";
+-    version = "112.0.1722.15";
++    version = "114.0.1823.18";
+     revision = "1";
+-    sha256 = "sha256-Ba6f5MOBTtY8bUxCcMySQCWqDvOiI1hLnuwcIspReq8=";
++    sha256 = "sha256-58oe/82jad0v+cqR1l5NZjdAI0EJDyICMR1l6z2DLsE=";
+   };
+   dev = import ./browser.nix {
+     channel = "dev";
+-    version = "113.0.1741.1";
++    version = "115.0.1851.0";
+     revision = "1";
+-    sha256 = "sha256-1d92bQAoiTkqWgiWdUBn3VKBYCRP1KCvPiu7cQTFVio=";
++    sha256 = "sha256-PmfMe+B/JtvPhBGhQBUgoWjhKokTwCdG9y+GYl0VCMk=";
+   };
+ }
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/update.py b/pkgs/applications/networking/browsers/microsoft-edge/update.py
+index c5a80d7e608e..4d068862fe31 100755
+--- a/pkgs/applications/networking/browsers/microsoft-edge/update.py
++++ b/pkgs/applications/networking/browsers/microsoft-edge/update.py
+@@ -60,7 +60,7 @@ def nix_expressions(latest: dict[str, Packages]):
+ def write_expression():
+     latest = latest_packages(packages())
+     channel_strs = nix_expressions(latest)
+-    nix_expr = '{\n' + textwrap.indent('\n'.join(channel_strs), '  ') + '\n}'
++    nix_expr = '{\n' + textwrap.indent('\n'.join(channel_strs), '  ') + '\n}\n'
+     with open('default.nix', 'w') as f:
+         f.write(nix_expr)
+ 
