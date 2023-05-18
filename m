@@ -1,15 +1,15 @@
-From: "bakhtiyarneyman" <bakhtiyarneyman@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.zfs.requestEncryptionCredentials is not honored
-Date: Thu, 18 May 2023 00:48:12 +0000
-Message-ID: <231789.c1552258614@nixpkgs.nixlore.dev>
-In-Reply-To: <231789@nixpkgs.nixlore.dev>
-References: <231789@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xone
+Date: Thu, 18 May 2023 02:21:06 +0000
+Message-ID: <231958.c1552316378@nixpkgs.nixlore.dev>
+In-Reply-To: <231958@nixpkgs.nixlore.dev>
+References: <231958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231789#issuecomment-1552258614
-X-GitHub-Login: bakhtiyarneyman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231958#issuecomment-1552316378
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks Will! Oh yeah, look like it. In such case, let me wait until 23.05 lands, and I'll close the bug once I have confirmed it went away.
+I obviously cannot speak on behalf of @rhysmdnz, but *normally* PRs are very well received!
