@@ -1,19 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] outline: 0.68.1 -> 0.69.2
-Date: Thu, 18 May 2023 12:56:03 +0000
-Message-ID: <232235.c1553010900@nixpkgs.nixlore.dev>
-In-Reply-To: <232235@nixpkgs.nixlore.dev>
-References: <232235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add capstone support
+Date: Thu, 18 May 2023 13:03:23 +0000
+Message-ID: <232503.merged.1684415003@nixpkgs.nixlore.dev>
+In-Reply-To: <232503@nixpkgs.nixlore.dev>
+References: <232503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232235#issuecomment-1553010900
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232503
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's a bit unfortunate the nixos test in `passthru.tests` is executed by ofborg, as outline is under a unfree license. Is there any way around this?
-
-Actually building and redistributing it surely falls under a fair use by the license terms, but we don't really have distinction between «unfree as in nvidia drivers» and «unfree as don't sell it»
-
-Should probably make a nice talking point for nixpkgs committee
+Merged into master as 27e3c0da4437131f3c01d2b82ecb98d9046b0997.
