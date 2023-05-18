@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] iqtree: 2.2.0.4 -> 2.2.2.4
-Date: Thu, 18 May 2023 15:43:55 +0000
-Message-ID: <232641.patch.b36979ec7448@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.rdkit: use boost182 instead of default
+Date: Thu, 18 May 2023 15:43:56 +0000
+Message-ID: <232641.patch.7033262fa9ab@nixpkgs.nixlore.dev>
 In-Reply-To: <232641@nixpkgs.nixlore.dev>
 References: <232641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232641/commits/b36979ec74488ce153d936eb630e71010c251193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232641/commits/7033262fa9abfeb0b8ccb6b77dc4e39f79682099
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/biology/iqtree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/biology/iqtree/default.nix b/pkgs/applications/science/biology/iqtree/default.nix
-index 0d567733f923..ffdddf6f3a65 100644
---- a/pkgs/applications/science/biology/iqtree/default.nix
-+++ b/pkgs/applications/science/biology/iqtree/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ea9b6119e744..958e3a3cf9b1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10346,7 +10346,12 @@ self: super: with self; {
  
- stdenv.mkDerivation rec {
-   pname = "iqtree";
--  version = "2.2.0.4";
-+  version = "2.2.2.4";
+   rdflib = callPackage ../development/python-modules/rdflib { };
  
-   src = fetchFromGitHub {
-     owner = "iqtree";
-     repo = "iqtree2";
-     rev = "v${version}";
--    sha256 = "sha256:0ickw1ldpvv2m66yzbvqfhn8k07qdkhbjrlqjs6vcf3s42j5c6pq";
-+    sha256 = "sha256-5NF0Ej3M19Vd08xfmOHRhZkM1YGQ/ZlFj0HsSw1sw1w=";
-     fetchSubmodules = true;
-   };
+-  rdkit = callPackage ../development/python-modules/rdkit { };
++  rdkit = callPackage ../development/python-modules/rdkit {
++    boost = pkgs.boost182.override {
++      enablePython = true;
++      inherit python;
++    };
++  };
+ 
+   re-assert = callPackage ../development/python-modules/re-assert { };
  
