@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] klassy: init at 4.3.breeze5.27.5
-Date: Thu, 18 May 2023 14:11:03 +0000
-Message-ID: <230625.closed.1684419063@nixpkgs.nixlore.dev>
+Date: Thu, 18 May 2023 14:18:11 +0000
+Message-ID: <230625.reopened.1684419491@nixpkgs.nixlore.dev>
 In-Reply-To: <230625@nixpkgs.nixlore.dev>
 References: <230625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
