@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gpu-tools: 1.26 -> 1.27.1
-Date: Thu, 18 May 2023 23:17:50 +0000
-Message-ID: <232207.merged.1684451870@nixpkgs.nixlore.dev>
-In-Reply-To: <232207@nixpkgs.nixlore.dev>
-References: <232207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nickel: 0.3.1 -> 1.0.0, nls: init at 1.0.0
+Date: Thu, 18 May 2023 23:30:27 +0000
+Message-ID: <232413.merged.1684452627@nixpkgs.nixlore.dev>
+In-Reply-To: <232413@nixpkgs.nixlore.dev>
+References: <232413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232207
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232413
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f2b2e4dbcc4f5316ad3c6c05cd228a421c60067.
+Merged into master as 745a1425f6721e1aa5d4ecc102c1fc4939672f76.
