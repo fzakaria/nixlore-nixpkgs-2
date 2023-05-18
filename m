@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wapp: init at 1.0
-Date: Thu, 18 May 2023 15:06:32 +0000
-Message-ID: <231178.c1553204409@nixpkgs.nixlore.dev>
-In-Reply-To: <231178@nixpkgs.nixlore.dev>
-References: <231178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pdb2pqr: init at 3.6.1
+Date: Thu, 18 May 2023 15:06:34 +0000
+Message-ID: <231095.c1553204470@nixpkgs.nixlore.dev>
+In-Reply-To: <231095@nixpkgs.nixlore.dev>
+References: <231095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231178#issuecomment-1553204409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231095#issuecomment-1553204470
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
