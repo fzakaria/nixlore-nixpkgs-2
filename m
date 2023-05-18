@@ -1,17 +1,17 @@
-From: "bd-g" <bd-g@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: noto-fonts-emoji: promises inexistent black-and-white version
-Date: Mon, 15 May 2023 00:37:45 +0000
-Message-ID: <221181.c1547049219@nixpkgs.nixlore.dev>
-In-Reply-To: <221181@nixpkgs.nixlore.dev>
-References: <221181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] @prettier/plugin-xml: init at 2.2.0
+Date: Thu, 18 May 2023 08:39:38 +0000
+Message-ID: <221164.c1552730762@nixpkgs.nixlore.dev>
+In-Reply-To: <221164@nixpkgs.nixlore.dev>
+References: <221164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221181#issuecomment-1547049219
-X-GitHub-Login: bd-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221164#issuecomment-1552730762
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does anyone know how often the black and white ttf (that is hosted on fonts.google.com, but source is not released on GitHub) has been updated? 
+Closing. Updating the lock file takes too long. And using other build tools such as explained here https://github.com/NixOS/nixpkgs/issues/232411#issuecomment-1551446705 is too hard. I can't understand where to put the package appropriately.
 
-I would like this font, and would submit a PR that fetches from font.google.com. However, you can't pin a version since it's just a download without source, and I have no idea how often it is updated and therefore a hash update would be required.
+I think I'll just keep this build downstream. 😵
