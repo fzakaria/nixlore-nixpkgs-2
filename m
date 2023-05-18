@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.11.15 -> 2.11.20
-Date: Thu, 18 May 2023 07:33:47 +0000
-Message-ID: <231780.merged.1684395227@nixpkgs.nixlore.dev>
-In-Reply-To: <231780@nixpkgs.nixlore.dev>
-References: <231780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pgadmin4: 7.0 -> 7.1
+Date: Thu, 18 May 2023 08:02:23 +0000
+Message-ID: <232012.c1552690653@nixpkgs.nixlore.dev>
+In-Reply-To: <232012@nixpkgs.nixlore.dev>
+References: <232012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231780
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232012#issuecomment-1552690653
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 476d837ca7dde6f810ed2db13ed6482da9d57f43.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2229
