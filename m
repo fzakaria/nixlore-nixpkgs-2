@@ -1,18 +1,25 @@
-From: "simoneruffini" <simoneruffini@users.noreply.github.com>
+From: "nickgerace" <nickgerace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-one-mono: init at 1.2.0
-Date: Thu, 18 May 2023 18:02:47 +0000
-Message-ID: <232467.c1553424548@nixpkgs.nixlore.dev>
-In-Reply-To: <232467@nixpkgs.nixlore.dev>
-References: <232467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buck2: init at unstable-2023-05-17
+Date: Thu, 18 May 2023 18:44:33 +0000
+Message-ID: <232471.c1553481540@nixpkgs.nixlore.dev>
+In-Reply-To: <232471@nixpkgs.nixlore.dev>
+References: <232471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232467#issuecomment-1553424548
-X-GitHub-Login: simoneruffini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232471#issuecomment-1553481540
+X-GitHub-Login: nickgerace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the configuration by downloading both trutype and opentype.
-But two problems arise:
-- `fc-cache` can't seem to find the opentype font, I did a `fc-cache -f -v && fc-list | grep opentype | grep intel` and nothing was found 
-- I don't like that the `unpackPhase` unpacks the contents of `$srcs` two times. It seems that it launches the unpack phase function for all the values contained in the variable `$srcs` hence two times. I would like to do everything in one go (less noise and machine utilization)
+Thank you @figsoda. I appreciate the replies and agree @thoughtpolice that using the toolchain that buck2 authors require is a requirement. I'll look into what you've shared.
+
+Speaking of which, hello @thoughtpolice! Thanks again for the work you've done with [buck2-nix](https://github.com/thoughtpolice/buck2-nix). I don't want to stray too far off topic because this is nixpkgs PR, so I may follow up in your repository or the [facebook/buck2](https://github.com/facebook/buck2) repository as needed.
+
+Agreed on the use of `RUSTC_BOOTSTRAP` and (I'll reiterate) the requirement of the toolchain. I think shifting to contributing to the upstream flake is a good idea. The nightly hack is not only undesired, but also untenable. I think we are all aligned here.
+
+I'll follow your tracking issue and can also help with the flake too. Thanks for posting that! 
+
+_As an aside, [reindeer](https://github.com/facebookincubator/reindeer) is built on stable Rust, so I will likely post a similar PR to this one here. I believe we will not run into the same issue there._
+
+As a result of all of this discussion, I am going to close this PR. I think a draft would drift quickly due to both buck2 and nix/nixpkgs itself moving quickly, and since closed PRs are indexable, we should be good should/once the opportunity arises to add buck2. Thank you both!
