@@ -1,20 +1,61 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lkl: mark it as broken on i686-linux
-Date: Thu, 18 May 2023 23:03:59 +0000
-Message-ID: <232702.rc1198380020@nixpkgs.nixlore.dev>
-In-Reply-To: <232702.patch.2197e0cbd6d7@nixpkgs.nixlore.dev>
-References: <232702@nixpkgs.nixlore.dev> <232702.patch.2197e0cbd6d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-sitter: Update grammars
+Date: Thu, 18 May 2023 23:05:20 +0000
+Message-ID: <232633.c1553763824@nixpkgs.nixlore.dev>
+In-Reply-To: <232633@nixpkgs.nixlore.dev>
+References: <232633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232702#discussion_r1198380020
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232633#issuecomment-1553763824
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -341,6 +341,8 @@ In addition to numerous new and upgraded packages, this release has the followin
-> 
-> +- `i686-linux` NixOS tests requiring a system image (i.e. boot-related, etc.) are broken until [LKL](https://lkl.github.io/) is fixed on i686-linux or someone introduces a slowpath in `make-disk-image` for creating images without `cptofs` (fully in VM for example) which would only depend on QEMU then.
+Result of `nixpkgs-review pr 232633` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not sure breakages warrant release notes entries.
+  2 packages failed to build:
+
+- diffsitter
+- tree-sitter-grammars.tree-sitter-sql
+
+  38 packages built:
+
+- emacsPackages.pygn-mode
+- emacsPackages.tree-sitter-ess-r
+- emacsPackages.tree-sitter-langs
+- tree-sitter-grammars.tree-sitter-c
+- tree-sitter-grammars.tree-sitter-clojure
+- tree-sitter-grammars.tree-sitter-comment
+- tree-sitter-grammars.tree-sitter-cpp
+- tree-sitter-grammars.tree-sitter-cuda
+- tree-sitter-grammars.tree-sitter-dart
+- tree-sitter-grammars.tree-sitter-devicetree
+- tree-sitter-grammars.tree-sitter-elisp
+- tree-sitter-grammars.tree-sitter-elixir
+- tree-sitter-grammars.tree-sitter-elm
+- tree-sitter-grammars.tree-sitter-glsl
+- tree-sitter-grammars.tree-sitter-haskell
+- tree-sitter-grammars.tree-sitter-html
+- tree-sitter-grammars.tree-sitter-http
+- tree-sitter-grammars.tree-sitter-janet-simple
+- tree-sitter-grammars.tree-sitter-json
+- tree-sitter-grammars.tree-sitter-ledger
+- tree-sitter-grammars.tree-sitter-llvm
+- tree-sitter-grammars.tree-sitter-lua
+- tree-sitter-grammars.tree-sitter-markdown
+- tree-sitter-grammars.tree-sitter-markdown-inline
+- tree-sitter-grammars.tree-sitter-nickel
+- tree-sitter-grammars.tree-sitter-nix
+- tree-sitter-grammars.tree-sitter-perl
+- tree-sitter-grammars.tree-sitter-php
+- tree-sitter-grammars.tree-sitter-query
+- tree-sitter-grammars.tree-sitter-rust
+- tree-sitter-grammars.tree-sitter-scheme
+- tree-sitter-grammars.tree-sitter-svelte
+- tree-sitter-grammars.tree-sitter-tiger
+- tree-sitter-grammars.tree-sitter-tlaplus
+- tree-sitter-grammars.tree-sitter-tsx
+- tree-sitter-grammars.tree-sitter-typescript
+- tree-sitter-grammars.tree-sitter-vim
+- tree-sitter-grammars.tree-sitter-zig
