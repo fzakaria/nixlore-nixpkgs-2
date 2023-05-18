@@ -1,40 +1,42 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextpnr: 0.5 -> 0.6
-Date: Thu, 18 May 2023 14:02:40 +0000
-Message-ID: <232624.patch.f7f38d9eb5c9@nixpkgs.nixlore.dev>
-In-Reply-To: <232624@nixpkgs.nixlore.dev>
-References: <232624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.accuweather: 0.5.1 -> 0.5.2
+Date: Thu, 18 May 2023 14:04:58 +0000
+Message-ID: <232625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232624/commits/f7f38d9eb5c921dfa1fb41e7cf1e2cf1d49ac5d8
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232625
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/YosysHQ/nextpnr/releases/tag/nextpnr-0.6
----
- pkgs/development/compilers/nextpnr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/bieniu/accuweather/compare/refs/tags/0.5.1...0.5.2
 
-diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
-index 260c3fb9a4c1..2f6e4c86ac9e 100644
---- a/pkgs/development/compilers/nextpnr/default.nix
-+++ b/pkgs/development/compilers/nextpnr/default.nix
-@@ -14,14 +14,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nextpnr";
--  version = "0.5";
-+  version = "0.6";
- 
-   srcs = [
-     (fetchFromGitHub {
-       owner = "YosysHQ";
-       repo  = "nextpnr";
-       rev   = "${pname}-${version}";
--      hash  = "sha256-3/a6nVr2v9kK/FFmxZq9LQLAoE/yNRcTGojiFPGRkHU=";
-+      hash  = "sha256-S6qvTzvkS2tBMvuTpmuCx6h0OcKP5NBbmgRgOpAVtnA=";
-       name  = "nextpnr";
-     })
-     (fetchFromGitHub {
+Changelog: https://github.com/bieniu/accuweather/releases/tag/0.5.2
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232625
+base-commit: c680c3136de0d7e6495972587eca8877021a571d
