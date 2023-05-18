@@ -1,19 +1,20 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moon: v1.5.1
-Date: Thu, 18 May 2023 09:26:25 +0000
-Message-ID: <229867.r1432360945@nixpkgs.nixlore.dev>
-In-Reply-To: <229867@nixpkgs.nixlore.dev>
-References: <229867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awsume: init at 4.5.3
+Date: Thu, 18 May 2023 10:07:44 +0000
+Message-ID: <229944.c1552831543@nixpkgs.nixlore.dev>
+In-Reply-To: <229944@nixpkgs.nixlore.dev>
+References: <229944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229867#pullrequestreview-1432360945
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229944#issuecomment-1552831543
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 229944` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM.
+  2 packages built:
 
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+- awsume
+- awsume.dist
