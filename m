@@ -1,98 +1,65 @@
 From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] shogun: refactor derivation
-Date: Thu, 18 May 2023 15:43:37 +0000
-Message-ID: <232641.patch.c812170c74f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] shogun: fix compiler warnings
+Date: Thu, 18 May 2023 15:43:38 +0000
+Message-ID: <232641.patch.5873454b5289@nixpkgs.nixlore.dev>
 In-Reply-To: <232641@nixpkgs.nixlore.dev>
 References: <232641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232641/commits/c812170c74f4cb21a5794eead6205edd0058b8db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232641/commits/5873454b52893f451903362fbb15a2ac27b7f918
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fix warnings related to virtual destruction. Kinda important to fix.
 ---
- .../machine-learning/shogun/default.nix       | 32 +++++++++++--------
- 1 file changed, 18 insertions(+), 14 deletions(-)
+ .../machine-learning/shogun/default.nix       |  7 +++++++
+ .../shogun/fix-virtual-destruction.patch      | 20 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/science/machine-learning/shogun/fix-virtual-destruction.patch
 
 diff --git a/pkgs/applications/science/machine-learning/shogun/default.nix b/pkgs/applications/science/machine-learning/shogun/default.nix
-index c7209d00af51..60b5a4948d37 100644
+index 60b5a4948d37..13eedbd54c2a 100644
 --- a/pkgs/applications/science/machine-learning/shogun/default.nix
 +++ b/pkgs/applications/science/machine-learning/shogun/default.nix
-@@ -50,21 +50,21 @@ let
- 
-   srcs = {
-     toolbox = fetchFromGitHub {
--      owner = pname + "-toolbox";
--      repo = pname;
--      rev = pname + "_" + version;
--      sha256 = "05s9dclmk7x5d7wnnj4qr6r6c827m72a44gizcv09lxr28pr9inz";
-+      owner = "shogun-toolbox";
-+      repo = "shogun";
-+      rev =  "shogun_${version}";
-+      sha256 = "sha256-38aULxK50wQ2+/ERosSpRyBmssmYSGv5aaWfWSlrSRc=";
-       fetchSubmodules = true;
-     };
- 
-     # The CMake external projects expect the packed archives
-     rxcpp = fetchurl {
-       url = "https://github.com/Reactive-Extensions/RxCpp/archive/v${rxcppVersion}.tar.gz";
--      sha256 = "0y2isr8dy2n1yjr9c5570kpc9lvdlch6jv0jvw000amwn5d3krsh";
-+      sha256 = "sha256-UOc5WrG8KgAA3xJsaSCjbdPE7gSnFJay9MEK31DWUXg=";
-     };
-     gtest = fetchurl {
-       url = "https://github.com/google/googletest/archive/release-${gtestVersion}.tar.gz";
--      sha256 = "1n5p1m2m3fjrjdj752lf92f9wq3pl5cbsfrb49jqbg52ghkz99jq";
-+      sha256 = "sha256-WKb0J3yivIVlIis7vVihd2CenEiOinJkk1m6UUUNt9g=";
-     };
-   };
- in
-@@ -77,13 +77,6 @@ stdenv.mkDerivation rec {
-   src = srcs.toolbox;
- 
-   patches = [
--    # Fix compile errors with json-c
--    # https://github.com/shogun-toolbox/shogun/pull/4104
--    (fetchpatch {
--      url = "https://github.com/shogun-toolbox/shogun/commit/365ce4c4c700736d2eec8ba6c975327a5ac2cd9b.patch";
--      sha256 = "158hqv4xzw648pmjbwrhxjp7qcppqa7kvriif87gn3zdn711c49s";
--    })
--
-     # Fix compile errors with GCC 9+
-     # https://github.com/shogun-toolbox/shogun/pull/4811
-     (fetchpatch {
-@@ -95,6 +88,13 @@ stdenv.mkDerivation rec {
+@@ -88,6 +88,13 @@ stdenv.mkDerivation rec {
        sha256 = "sha256-AgJJKQA8vc5oKaTQDqMdwBR4hT4sn9+uW0jLe7GteJw=";
      })
  
-+    # Fix compile errors with json-c
-+    # https://github.com/shogun-toolbox/shogun/pull/4104
++    # Fix virtual destruction
 +    (fetchpatch {
-+      url = "https://github.com/shogun-toolbox/shogun/commit/365ce4c4c700736d2eec8ba6c975327a5ac2cd9b.patch";
-+      sha256 = "sha256-OhEWwrHtD/sOcjHmPY/C9zJ8ruww8yXrRcTw38nGEJU=";
++      url = "https://github.com/shogun-toolbox/shogun/commit/ef0e4dc1cc4a33c9e6b17a108fa38a436de2d7ee.patch";
++      sha256 = "sha256-a9Rm0ytqkSAgC3dguv8m3SwOSipb+VByBHHdmV0d63w=";
 +    })
++    ./fix-virtual-destruction.patch
 +
-     # Fix compile errors with Eigen 3.4
-     ./eigen-3.4.patch
- 
-@@ -126,6 +126,10 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = let
-     enableIf = cond: if cond then "ON" else "OFF";
-+    excludeTestsRegex = lib.concatStringsSep "|" [
-+      # sporadic segfault
-+      "TrainedModelSerialization"
-+    ];
-   in [
-     "-DBUILD_META_EXAMPLES=ON"
-     "-DCMAKE_DISABLE_FIND_PACKAGE_ARPACK=ON"
-@@ -134,7 +138,7 @@ stdenv.mkDerivation rec {
-     "-DCMAKE_DISABLE_FIND_PACKAGE_Mosek=ON"
-     "-DCMAKE_DISABLE_FIND_PACKAGE_TFLogger=ON"
-     "-DCMAKE_DISABLE_FIND_PACKAGE_ViennaCL=ON"
--    "-DCMAKE_CTEST_ARGUMENTS='--exclude-regex;TrainedModelSerialization'"  # Sporadic segfault
-+    "-DCMAKE_CTEST_ARGUMENTS=--exclude-regex;'${excludeTestsRegex}'"
-     "-DENABLE_TESTING=${enableIf doCheck}"
-     "-DDISABLE_META_INTEGRATION_TESTS=ON"
-     "-DTRAVIS_DISABLE_META_CPP=ON"
+     # Fix compile errors with json-c
+     # https://github.com/shogun-toolbox/shogun/pull/4104
+     (fetchpatch {
+diff --git a/pkgs/applications/science/machine-learning/shogun/fix-virtual-destruction.patch b/pkgs/applications/science/machine-learning/shogun/fix-virtual-destruction.patch
+new file mode 100644
+index 000000000000..16a6041748fa
+--- /dev/null
++++ b/pkgs/applications/science/machine-learning/shogun/fix-virtual-destruction.patch
+@@ -0,0 +1,20 @@
++From: Sebastián Mancilla <smancill@smancill.dev>
++Subject: Fix virtual destruction
++
++---
++ src/shogun/solver/LDASolver.h | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/src/shogun/solver/LDASolver.h b/src/shogun/solver/LDASolver.h
++index 9300a85c5..d500eca5d 100644
++--- a/src/shogun/solver/LDASolver.h
+++++ b/src/shogun/solver/LDASolver.h
++@@ -87,7 +87,7 @@ namespace shogun
++ 			compute_within_cov();
++ 		}
++ 
++-		~LDASolver()
+++		virtual ~LDASolver()
++ 		{
++ 			SG_UNREF(m_features)
++ 			SG_UNREF(m_labels)
