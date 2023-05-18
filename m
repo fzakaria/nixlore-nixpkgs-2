@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.openpyxl: 3.1.1 -> 3.1.2
-Date: Thu, 18 May 2023 13:58:33 +0000
-Message-ID: <223644.merged.1684418313@nixpkgs.nixlore.dev>
-In-Reply-To: <223644@nixpkgs.nixlore.dev>
-References: <223644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv/Dependencies: fix inference rule var name
+Date: Thu, 18 May 2023 16:10:10 +0000
+Message-ID: <224021.merged.1684426210@nixpkgs.nixlore.dev>
+In-Reply-To: <224021@nixpkgs.nixlore.dev>
+References: <224021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223644
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224021
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c680c3136de0d7e6495972587eca8877021a571d.
+Merged into master as 8bf196796456cc9e7b6685d74741bf2cf305234c.
