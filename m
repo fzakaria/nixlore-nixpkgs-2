@@ -1,42 +1,78 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] kicad-unstable: 2023-04-14 -> 2023-06-24
-Date: Thu, 18 May 2023 11:06:40 +0000
-Message-ID: <232600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python310Packages.image-diff: init at 0.2.2
+Date: Thu, 18 May 2023 11:06:41 +0000
+Message-ID: <232600.patch.37ace213dbc5@nixpkgs.nixlore.dev>
+In-Reply-To: <232600@nixpkgs.nixlore.dev>
+References: <232600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232600/commits/37ace213dbc58714b6c61cf8fd906f8275efa2ff
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-bump to latest master commit
-which now has `qa_cli` tests, which require `pytest-image-diff`, which requires `imgdiff` and `diffimg`
-(i initially packaged `image-diff` instead which is not needed, but it's packaged now...)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232600
-base-commit: e426af54ff8e59a89ca34436eb245b0fd32348b4
+ .../python-modules/image-diff/default.nix     | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/image-diff/default.nix
+
+diff --git a/pkgs/development/python-modules/image-diff/default.nix b/pkgs/development/python-modules/image-diff/default.nix
+new file mode 100644
+index 000000000000..d120737c3ffc
+--- /dev/null
++++ b/pkgs/development/python-modules/image-diff/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, python
++, buildPythonPackage
++, fetchFromGitHub
++, pillow
++, click
++, click-default-group
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "image-diff";
++  version = "0.2.2";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "simonw";
++    repo = "image-diff";
++    rev = version;
++    hash = "sha256-AQykJNvBgVjmPVTwJOX17eKWelqvZZieq/giid8GYAY=";
++  };
++
++  propagatedBuildInputs = [
++    pillow
++    click
++    click-default-group
++  ];
++
++  pythonImportsCheck = [ "image_diff" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = with lib; {
++    description = "CLI tool for comparing images";
++    homepage = "https://github.com/simonw/image-diff";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ evils ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f6ae01f8bea8..d84df0f3c795 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4865,6 +4865,8 @@ self: super: with self; {
+ 
+   imageio-ffmpeg = callPackage ../development/python-modules/imageio-ffmpeg { };
+ 
++  image-diff = callPackage ../development/python-modules/image-diff { };
++
+   image-go-nord = callPackage ../development/python-modules/image-go-nord { };
+ 
+   imagesize = callPackage ../development/python-modules/imagesize { };
