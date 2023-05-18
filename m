@@ -1,32 +1,40 @@
-From: "hab25" <hab25@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Attic
-Date: Thu, 18 May 2023 00:57:31 +0000
-Message-ID: <232532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-repart: enable creating root partition
+Date: Thu, 18 May 2023 01:24:51 +0000
+Message-ID: <232533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232532
-X-GitHub-Login: hab25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232533
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Description of changes
 
->Attic is a self-hostable Nix Binary Cache server backed by an S3-compatible storage provider. It has support for global deduplication and garbage collection.
+Add the ability to create the root partition while in the initrd. This enables to build system image with only a Nix store where the root partition is dynamically created.
 
-**Metadata**
+###### Things done
 
-* homepage URL: https://docs.attic.rs/
-* source URL: https://github.com/zhaofengli/attic
-* license: Apache License, Version 2.0
-* platforms: linux, darwin
-
-**Note**
-
-Attic's author, @zhaofengli, has stated [here](https://discourse.nixos.org/t/introducing-attic-a-self-hostable-nix-binary-cache-server/24343/5):
-> I will submit it [to nixpkgs] when the client APIs are stabilized. The attic client is designed to work with multiple servers (similar to git remotes), and it would suck to have to carry support for some early APIs because of old clients/servers shipped in nixpkgs. That’s why I would love to have people try it out now and point out issues :slight_smile:
-
-I have created this issue for visibility and/or for people who want something to subscribe to so they can be informed when attic lands in nixpkgs.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/232532
+GitHub: https://github.com/NixOS/nixpkgs/pull/232533
+base-commit: 76836deefd06ee4e9427617fa7a1de0ad895aa87
