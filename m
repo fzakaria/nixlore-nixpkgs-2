@@ -1,19 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs installed on popos can't solve mdns domains
-Date: Thu, 18 May 2023 20:51:59 +0000
-Message-ID: <232893.c1555241085@nixpkgs.nixlore.dev>
-In-Reply-To: <232893@nixpkgs.nixlore.dev>
-References: <232893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reindeer: init at unstable-2023-05-18
+Date: Thu, 18 May 2023 20:52:24 +0000
+Message-ID: <232699.rc1198292155@nixpkgs.nixlore.dev>
+In-Reply-To: <232699.patch.faf9b69f8dd4@nixpkgs.nixlore.dev>
+References: <232699@nixpkgs.nixlore.dev> <232699.patch.faf9b69f8dd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232893#issuecomment-1555241085
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232699#discussion_r1198292155
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fricklerhandwerk please move to nixpkgs
+> diff --git a/pkgs/development/tools/reindeer/default.nix b/pkgs/development/tools/reindeer/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  meta = with lib;
+> +    {
+> +      description = "Reindeer is a tool which takes Rust Cargo dependencies and generates Buck build rules";
+> +      homepage = "https://github.com/facebookincubator/reindeer";
+> +      license = with licenses; [ mit ];
+> +      maintainers = with maintainers; [ nickgerace ];
+> +    };
 
----
-
-Probably related to /etc/nssswitch.conf and nscd but not my area of experience.
+```suggestion
+  meta = with lib; {
+    description = "Reindeer is a tool which takes Rust Cargo dependencies and generates Buck build rules";
+    homepage = "https://github.com/facebookincubator/reindeer";
+    license = with licenses; [ mit ];
+    maintainers = with maintainers; [ nickgerace ];
+  };
+```
