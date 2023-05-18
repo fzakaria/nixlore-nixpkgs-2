@@ -1,19 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.79.0 -> 0.80.0
-Date: Thu, 18 May 2023 15:59:43 +0000
-Message-ID: <232643.c1553272837@nixpkgs.nixlore.dev>
-In-Reply-To: <232643@nixpkgs.nixlore.dev>
-References: <232643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] linux_xanmod: 6.1.27 -> 6.1.28, 6.3.1 -> 6.3.2
+Date: Thu, 18 May 2023 16:05:47 +0000
+Message-ID: <232645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232643#issuecomment-1553272837
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232645
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #231895.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- nushell
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232645
+base-commit: 8dc174d8b768893172eb3e52008f10f48dfbd5cf
