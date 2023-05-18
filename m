@@ -1,78 +1,43 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poco: 1.11.1 -> 1.12.4
-Date: Thu, 18 May 2023 00:32:49 +0000
-Message-ID: <232340.c1552250128@nixpkgs.nixlore.dev>
-In-Reply-To: <232340@nixpkgs.nixlore.dev>
-References: <232340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcap: 2.68 -> 2.69
+Date: Thu, 18 May 2023 00:35:41 +0000
+Message-ID: <232529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232340#issuecomment-1552250128
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232529
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @\\ofborg build mumble @\\ofborg build pothos
->
-> Appear broken by this, nixos x86_64.
+https://sites.google.com/site/fullycapable/release-notes-for-libcap#h.iuvg7sbjg8pe
+https://www.openwall.com/lists/oss-security/2023/05/16/2
 
-Odd; I can reproduce on non-NixOS Linux. Here's the `tail` of the build logs of `mumble` and `pathos`, ~~it looks like the library headers aren't being added to the Store~~.
+Fixes: CVE-2023-2602, CVE-2023-2603
 
-(Edit: Turns out, `mumble` and `pathos` behave oddly with multi-output derivations.)
+###### Description of changes
 
-Build logs
+###### Things done
 
-## `mumble`
-```
-CMake Error in src/mumble/CMakeLists.txt:
-  Imported target "Poco::XML" includes non-existent path
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-    "/nix/store/7qrk9wmdfmm129p9y4fydr70rd59bmpk-poco-1.12.4/include"
-
-  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
-
-  * The path was deleted, renamed, or moved to another location.
-
-  * An install or uninstall procedure did not complete successfully.
-
-  * The installation package was faulty and references files it does not
-  provide.
-
-
-
-CMake Error in src/mumble/CMakeLists.txt:
-  Imported target "Poco::XML" includes non-existent path
-
-    "/nix/store/7qrk9wmdfmm129p9y4fydr70rd59bmpk-poco-1.12.4/include"
-
-  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
-
-  * The path was deleted, renamed, or moved to another location.
-
-  * An install or uninstall procedure did not complete successfully.
-
-  * The installation package was faulty and references files it does not
-  provide.
-```
-## `pathos`
-```
-CMake Error in lib/CMakeLists.txt:
-  Imported target "Poco::Foundation" includes non-existent path
-
-    "/nix/store/7qrk9wmdfmm129p9y4fydr70rd59bmpk-poco-1.12.4/include"
-
-  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
-
-  * The path was deleted, renamed, or moved to another location.
-
-  * An install or uninstall procedure did not complete successfully.
-
-  * The installation package was faulty and references files it does not
-  provide.
-
-```
-Result of `ls /nix/store/7qrk9wmdfmm129p9y4fydr70rd59bmpk-poco-1.12.4`
-```sh
-$ ls /nix/store/7qrk9wmdfmm129p9y4fydr70rd59bmpk-poco-1.12.4
-bin  lib
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232529
+base-commit: ca5b4cb4c361fcd77cf7cfae8eb4f4ba46576dc3
