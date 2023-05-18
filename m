@@ -1,51 +1,23 @@
-From: "figsoda" <figsoda@pm.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytfzf: unbreak on darwin
-Date: Thu, 18 May 2023 18:45:29 +0000
-Message-ID: <232682.patch.9a530ff00fe3@nixpkgs.nixlore.dev>
-In-Reply-To: <232682@nixpkgs.nixlore.dev>
-References: <232682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bimmer-connected: 0.13.3 -> 0.13.5
+Date: Thu, 18 May 2023 18:50:15 +0000
+Message-ID: <232677.c1553487359@nixpkgs.nixlore.dev>
+In-Reply-To: <232677@nixpkgs.nixlore.dev>
+References: <232677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232682/commits/9a530ff00fe313b8cce111d8e1b29c974b8b2602
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232677#issuecomment-1553487359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ytfzf/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 232677` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/ytfzf/default.nix b/pkgs/tools/misc/ytfzf/default.nix
-index af0c01cd318a..060508cd2c1f 100644
---- a/pkgs/tools/misc/ytfzf/default.nix
-+++ b/pkgs/tools/misc/ytfzf/default.nix
-@@ -9,10 +9,19 @@
- , gnused
- , jq
- , mpv
-+, ueberzug
- , ueberzugpp
- , yt-dlp
- }:
- 
-+let
-+  ueberzug' =
-+    if ueberzugpp.meta.broken then
-+      ueberzug
-+    else
-+      ueberzugpp;
-+in
-+
- stdenv.mkDerivation rec {
-   pname = "ytfzf";
-   version = "2.6.0";
-@@ -38,7 +47,7 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     wrapProgram "$out/bin/ytfzf" \
-       --prefix PATH : ${lib.makeBinPath [
--        coreutils curl dmenu fzf gnused jq mpv ueberzugpp yt-dlp
-+        coreutils curl dmenu fzf gnused jq mpv ueberzug' yt-dlp
-       ]} \
-       --set YTFZF_SYSTEM_ADDON_DIR "$out/share/ytfzf/addons"
-   '';
+  5 packages built:
+
+- home-assistant-component-tests.bmw_connected_drive
+- python310Packages.bimmer-connected
+- python310Packages.bimmer-connected.dist
+- python311Packages.bimmer-connected
+- python311Packages.bimmer-connected.dist
