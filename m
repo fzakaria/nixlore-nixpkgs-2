@@ -1,15 +1,15 @@
-From: "dnaq" <dnaq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mongodb 4.2 does not start correctly (with unifi-controller)
-Date: Tue, 16 May 2023 06:41:53 +0000
-Message-ID: <224201.closed.1684219313@nixpkgs.nixlore.dev>
-In-Reply-To: <224201@nixpkgs.nixlore.dev>
-References: <224201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxcrypt: Add check for enabledCryptSchemeIds
+Date: Thu, 18 May 2023 12:58:36 +0000
+Message-ID: <224407.merged.1684414716@nixpkgs.nixlore.dev>
+In-Reply-To: <224407@nixpkgs.nixlore.dev>
+References: <224407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224201
-X-GitHub-Login: dnaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224407
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 435384a9897357ea2c91f1da6f1b18e3ec78ed34.
