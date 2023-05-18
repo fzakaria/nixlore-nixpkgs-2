@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bakhtiyarneyman" <bakhtiyarneyman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpkgconf: 1.9.4 -> 1.9.5
-Date: Wed, 17 May 2023 23:33:28 +0000
-Message-ID: <231991.merged.1684366408@nixpkgs.nixlore.dev>
-In-Reply-To: <231991@nixpkgs.nixlore.dev>
-References: <231991@nixpkgs.nixlore.dev>
+Subject: Re: boot.zfs.requestEncryptionCredentials is not honored
+Date: Thu, 18 May 2023 00:48:12 +0000
+Message-ID: <231789.c1552258614@nixpkgs.nixlore.dev>
+In-Reply-To: <231789@nixpkgs.nixlore.dev>
+References: <231789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231991
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231789#issuecomment-1552258614
+X-GitHub-Login: bakhtiyarneyman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6af0201b5896da085a3d2d5d2abc9b695346c10e.
+Thanks Will! Oh yeah, look like it. In such case, let me wait until 23.05 lands, and I'll close the bug once I have confirmed it went away.
