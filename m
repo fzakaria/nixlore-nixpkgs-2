@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_2_7: mark eol
-Date: Thu, 18 May 2023 14:27:25 +0000
-Message-ID: <230868.merged.1684420045@nixpkgs.nixlore.dev>
-In-Reply-To: <230868@nixpkgs.nixlore.dev>
-References: <230868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apbs: init at 3.4.1
+Date: Thu, 18 May 2023 15:06:33 +0000
+Message-ID: <230644.c1553204442@nixpkgs.nixlore.dev>
+In-Reply-To: <230644@nixpkgs.nixlore.dev>
+References: <230644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230868
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230644#issuecomment-1553204442
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c5f59b5982cc53ebc104a44d666cbd85cf56184.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2233
