@@ -1,38 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.cloup: 2.0.0.post1 -> 2.1.0
-Date: Thu, 18 May 2023 18:23:04 +0000
-Message-ID: <232680.patch.37c2ebcda6ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.cloup: add changelog to meta
+Date: Thu, 18 May 2023 18:23:05 +0000
+Message-ID: <232680.patch.f32672f968f3@nixpkgs.nixlore.dev>
 In-Reply-To: <232680@nixpkgs.nixlore.dev>
 References: <232680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232680/commits/37c2ebcda6ec2e19c833b23df531be2ea21af46b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232680/commits/f32672f968f35166fd3f704915ab9929bdc395a8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cloup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cloup/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/cloup/default.nix b/pkgs/development/python-modules/cloup/default.nix
-index 2f5fd8b49fa7..f424ed8b0679 100644
+index f424ed8b0679..1ee2e652a5ce 100644
 --- a/pkgs/development/python-modules/cloup/default.nix
 +++ b/pkgs/development/python-modules/cloup/default.nix
-@@ -9,13 +9,13 @@
- 
+@@ -10,6 +10,7 @@
  buildPythonPackage rec {
    pname = "cloup";
--  version = "2.0.0.post1";
-+  version = "2.1.0";
+   version = "2.1.0";
++  format = "setuptools";
  
    disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-FDDJB1Bi4Jy2TNhKt6/l1azSit9WHWqzEJ6xl1u9e2s=";
-+    hash = "sha256-3ULHyc1JP63FOkI2+WF4o/EYu72UWn+K2vzVA02CaXE=";
-   };
+@@ -30,11 +31,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-   nativeBuildInputs = [
+-  pythonImportsCheck = [ "cloup" ];
++  pythonImportsCheck = [
++    "cloup"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/janLuke/cloup";
+     description = "Click extended with option groups, constraints, aliases, help themes";
++    changelog = "https://github.com/janluke/cloup/releases/tag/v${version}";
+     longDescription = ''
+       Enriches Click with option groups, constraints, command aliases, help sections for subcommands, themes for --help and other stuff.
+     '';
