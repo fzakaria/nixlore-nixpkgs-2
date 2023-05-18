@@ -1,40 +1,89 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libremidi: init at unstable-2023-05-05
-Date: Thu, 18 May 2023 09:01:29 +0000
-Message-ID: <232578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libremidi: init at unstable-2023-05-05
+Date: Thu, 18 May 2023 09:01:30 +0000
+Message-ID: <232578.patch.abc55e615af2@nixpkgs.nixlore.dev>
+In-Reply-To: <232578@nixpkgs.nixlore.dev>
+References: <232578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232578/commits/abc55e615af2a60391131196dbe95dffc101b39a
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/jcelerier/libremidi
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232578
-base-commit: 09bd016d6f6f3c7a2675f16ef2ad4724267a9dd6
+ .../libraries/libremidi/default.nix           | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  8 ++++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/libraries/libremidi/default.nix
+
+diff --git a/pkgs/development/libraries/libremidi/default.nix b/pkgs/development/libraries/libremidi/default.nix
+new file mode 100644
+index 000000000000..63a7f0ce5287
+--- /dev/null
++++ b/pkgs/development/libraries/libremidi/default.nix
+@@ -0,0 +1,44 @@
++{ alsa-lib
++, cmake
++, CoreAudio
++, CoreFoundation
++, CoreMIDI
++, CoreServices
++, fetchFromGitHub
++, lib
++, stdenv
++}:
++
++stdenv.mkDerivation {
++  pname = "libremidi";
++  version = "unstable-2023-05-05";
++
++  src = fetchFromGitHub {
++    owner = "jcelerier";
++    repo = "libremidi";
++    rev = "cd2e52d59c8ecc97d751619072c4f4271fa82455";
++    hash = "sha256-CydoCprxqDl5FXjtgT+AckaRTqQAlCDwwrnPDK17A6o=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = lib.optional stdenv.isLinux alsa-lib
++    ++ lib.optionals stdenv.isDarwin [
++    CoreAudio
++    CoreFoundation
++    CoreMIDI
++    CoreServices
++  ];
++
++  postInstall = ''
++    cp -r $src/include $out
++  '';
++
++  meta = {
++    description = "A modern C++ MIDI real-time & file I/O library";
++    homepage = "https://github.com/jcelerier/libremidi";
++    maintainers = [ lib.maintainers.paveloom ];
++    license = lib.licenses.bsd2;
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 68bed0c68649..35d4f2d0bebf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22000,6 +22000,14 @@ with pkgs;
+ 
+   librem = callPackage ../development/libraries/librem { };
+ 
++  libremidi = callPackage ../development/libraries/libremidi {
++      inherit (darwin.apple_sdk.frameworks)
++        CoreAudio
++        CoreFoundation
++        CoreMIDI
++        CoreServices;
++  };
++
+   librelp = callPackage ../development/libraries/librelp { };
+ 
+   librepo = callPackage ../tools/package-management/librepo {
