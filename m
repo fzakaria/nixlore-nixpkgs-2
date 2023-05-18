@@ -1,54 +1,38 @@
-From: "jupblb" <jupblb@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: All syncthing folders are always enabled
-Date: Thu, 18 May 2023 07:43:11 +0000
-Message-ID: <232574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amdgpu_top: 0.1.7-stable -> 0.1.8
+Date: Thu, 18 May 2023 08:22:35 +0000
+Message-ID: <232575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232574
-X-GitHub-Login: jupblb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232575
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`services.syncthing.settings.folders.<name>.enable` option has no effect after merging PR https://github.com/NixOS/nixpkgs/pull/226088. `enable` is not a setting of [folder element](https://docs.syncthing.net/users/config.html#folder-element). This causes all of the folders to be enabled which is a major UX regression (see option comment: "This option is useful when you want to define all folders in one place, but not every machine should share all folders.").
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Define and enable syncthing service, something like:
-``` nix
-services.syncthing = {
-  enable = true;
-  settings.folders = {
-    "/aaa/bbb".enable = false;
-  };
-};
-```
-### Expected behavior
-Syncthing service runs without defining `/aaa/bbb` share.
+###### Things done
 
-### Screenshots
-N/A
-
-### Additional context
-N/A
-
-### Notify maintainers
-@Xyz00777 @doronbehar
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.28, NixOS, 23.05 (Stoat), 23.05pre485269.e6e389917a8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos, nixpkgs-unstable"`
- - channels(jupblb): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/232574
+GitHub: https://github.com/NixOS/nixpkgs/pull/232575
+base-commit: 26be00fcbc342bb6dc6dc59027004b5499476ce9
