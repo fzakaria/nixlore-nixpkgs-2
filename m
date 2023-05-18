@@ -1,33 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update request: helix 23.03 -> 23.05
-Date: Thu, 18 May 2023 12:51:31 +0000
-Message-ID: <232614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pysam: 0.20.0 -> 0.21.0
+Date: Thu, 18 May 2023 12:53:41 +0000
+Message-ID: <232583.r1432650263@nixpkgs.nixlore.dev>
+In-Reply-To: <232583@nixpkgs.nixlore.dev>
+References: <232583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232614
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232583#pullrequestreview-1432650263
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: helix
-- Latest released version: 23.05
-- Current version on the unstable channel: 23.03
-- Current version on the stable/release channel: 22.08.1
+Approved.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Past issues test failures look fixed. LGTM
 
-**Notify maintainers**
-
-@danth @yusdacra
-
-but also @leona-ya @happysalada who did previous upgrades
-
-Ideally in time for NixOS 23.05  :)
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/232614
+Reviewed-by: unode <unode@users.noreply.github.com>
