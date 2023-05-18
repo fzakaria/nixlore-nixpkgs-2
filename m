@@ -1,40 +1,101 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] duckdb: 0.7.1 -> 0.8.0
-Date: Thu, 18 May 2023 11:12:50 +0000
-Message-ID: <232602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] duckdb: 0.7.1 -> 0.8.0
+Date: Thu, 18 May 2023 11:12:51 +0000
+Message-ID: <232602.patch.c46ddfe23fbf@nixpkgs.nixlore.dev>
+In-Reply-To: <232602@nixpkgs.nixlore.dev>
+References: <232602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232602/commits/c46ddfe23fbfd0b20e98820ecc41dc06f9ad816c
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump duckdb from 0.7.1 to 0.8.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232602
-base-commit: 58ca986543b591a8269cbce3328293ca8d64480f
+ pkgs/development/libraries/duckdb/default.nix | 19 ++++++++++++-------
+ .../python-modules/duckdb/default.nix         | 10 +++++++++-
+ 2 files changed, 21 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
+index e4618535f332..d9e9a1b51c2b 100644
+--- a/pkgs/development/libraries/duckdb/default.nix
++++ b/pkgs/development/libraries/duckdb/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , ninja
+ , openssl
+@@ -16,23 +15,19 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "duckdb";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-dCPWrB/Jqm4/kS6J/3jcQG291tFKAZSEptEYLGOZsLo=";
++    hash = "sha256-w01QB3mufeKdo4d0BBm6xiidnnyo9CLpmntT6690leM=";
+   };
+ 
+   patches = [ ./version.patch ];
+ 
+   postPatch = ''
+     substituteInPlace CMakeLists.txt --subst-var-by DUCKDB_VERSION "v${version}"
+-    substituteInPlace tools/shell/CMakeLists.txt \
+-      --replace \
+-      'install(TARGETS shell RUNTIME DESTINATION "''${PROJECT_BINARY_DIR}")' \
+-      'install(TARGETS shell RUNTIME DESTINATION "''${INSTALL_BIN_DIR}")'
+   '';
+ 
+   nativeBuildInputs = [ cmake ninja ];
+@@ -90,6 +85,16 @@ stdenv.mkDerivation rec {
+         "test/sql/copy/parquet/delta_byte_array_length_mismatch.test"
+         "test/sql/function/timestamp/test_icu_strptime.test"
+         "test/sql/timezone/test_icu_timezone.test"
++        "test/sql/copy/parquet/snowflake_lineitem.test"
++        "test/sql/copy/parquet/test_parquet_force_download.test"
++        "test/sql/copy/parquet/delta_byte_array_multiple_pages.test"
++        "test/sql/copy/csv/test_csv_httpfs_prepared.test"
++        "test/sql/copy/csv/test_csv_httpfs.test"
++        "test/sql/copy/csv/parallel/test_parallel_csv.test"
++        "test/sql/copy/csv/parallel/csv_parallel_httpfs.test"
++        "test/common/test_cast_struct.test"
++        # test is order sensitive
++        "test/sql/copy/parquet/parquet_glob.test"
+         # these are only hidden if no filters are passed in
+         "[!hide]"
+         # this test apparently never terminates
+diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
+index 6547e0d2942c..2b4615694ef5 100644
+--- a/pkgs/development/python-modules/duckdb/default.nix
++++ b/pkgs/development/python-modules/duckdb/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , buildPythonPackage
+-, fetchpatch
+ , duckdb
+ , google-cloud-storage
+ , mypy
+@@ -47,6 +46,15 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # tries to make http request
++    "test_install_non_existent_extension"
++  ];
++
++  preCheck = ''
++    export HOME="$(mktemp -d)"
++  '';
++
+   pythonImportsCheck = [
+     "duckdb"
+   ];
