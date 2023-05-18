@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/clickhouse: Notify systemd about successful startup
-Date: Thu, 18 May 2023 22:24:21 +0000
-Message-ID: <232443.merged.1684448661@nixpkgs.nixlore.dev>
-In-Reply-To: <232443@nixpkgs.nixlore.dev>
-References: <232443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-repart: enable creating root partition
+Date: Thu, 18 May 2023 22:28:46 +0000
+Message-ID: <232533.rc1198362714@nixpkgs.nixlore.dev>
+In-Reply-To: <232533.rc1197738883@nixpkgs.nixlore.dev>
+References: <232533@nixpkgs.nixlore.dev> <232533.rc1197738883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232443
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232533#discussion_r1198362714
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97c8817371d1251a3353651c4c1152d683f4d6d9.
+> diff --git a/nixos/modules/system/boot/systemd/repart.nix b/nixos/modules/system/boot/systemd/repart.nix
+> @@ -98,16 +113,31 @@ in
+> [...]
+> +        # without /sysroot (i.e. to create the root partition), you have to
+> +        # explicitly tell it which device to operate on. The service then needs
+> +        # to be ordered to run after this device is available.
+> +        unitConfig =
+> +          let
+> +            # Imitates `systemd-escape --path` but will not work correctly for
+> +            # corner cases.
+> +            escapePath = path: lib.replaceStrings [ "/" ] [ "-" ] (lib.removePrefix "/" path);
+
+Awesome, I just looked in the wrong places.
