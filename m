@@ -1,19 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asyncinotify: init at 4.0.1
-Date: Thu, 18 May 2023 10:30:08 +0000
-Message-ID: <228295.r1432449070@nixpkgs.nixlore.dev>
-In-Reply-To: <228295@nixpkgs.nixlore.dev>
-References: <228295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livecaptions: init at 0.4.0
+Date: Thu, 18 May 2023 10:49:44 +0000
+Message-ID: <228483.c1552875891@nixpkgs.nixlore.dev>
+In-Reply-To: <228483@nixpkgs.nixlore.dev>
+References: <228483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228295#pullrequestreview-1432449070
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228483#issuecomment-1552875891
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/951
