@@ -1,31 +1,32 @@
-From: "lassulus" <git@lassul.us>
+From: "nickgerace" <nickgerace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/syncthing: configure init service only if systemService is enabled
-Date: Thu, 18 May 2023 20:40:24 +0000
-Message-ID: <232705.patch.ef94fa6958e0@nixpkgs.nixlore.dev>
-In-Reply-To: <232705@nixpkgs.nixlore.dev>
-References: <232705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reindeer: init at unstable-2023-05-18
+Date: Thu, 18 May 2023 20:41:19 +0000
+Message-ID: <232699.rc1198283688@nixpkgs.nixlore.dev>
+In-Reply-To: <232699.rc1198246907@nixpkgs.nixlore.dev>
+References: <232699@nixpkgs.nixlore.dev> <232699.rc1198246907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232705/commits/ef94fa6958e042fb30ff01796e3e3d82cc3dd95a
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232699#discussion_r1198283688
+X-GitHub-Login: nickgerace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/syncthing.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/reindeer/default.nix b/pkgs/development/tools/reindeer/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    {
+> +      description = "Reindeer is a tool which takes Rust Cargo dependencies and generates Buck build rules";
+> +      homepage = "https://github.com/facebookincubator/reindeer";
+> +      license = with licenses; [ mit ];
+> +      maintainers = with maintainers; [ nickgerace ];
+> +    };
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 688f46c4492a..d5448504d073 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -615,7 +615,7 @@ in {
-           ];
-         };
-       };
--      syncthing-init = mkIf (cfg.settings != {}) {
-+      syncthing-init = mkIf (cfg.settings != {} && cfg.systemService) {
-         description = "Syncthing configuration updater";
-         requisite = [ "syncthing.service" ];
-         after = [ "syncthing.service" ];
+Huh that is super cool! I can't believe I don't have to do anything else here. Will have to dive deep and learn more about how it works.
+
+These might be naive, but I have a few more questions:
+
+- Will the @r-ryantm bot pick this up for automatic updates? Automatic updates would be ideal.
+- Should running `nix-update reindeer` work locally despite the package not being added to nixpkgs yet?
