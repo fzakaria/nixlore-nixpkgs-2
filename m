@@ -1,22 +1,19 @@
-From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: default createLocally to false
-Date: Thu, 18 May 2023 17:40:03 +0000
-Message-ID: <230888.c1553398462@nixpkgs.nixlore.dev>
-In-Reply-To: <230888@nixpkgs.nixlore.dev>
-References: <230888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] npmHooks.npmConfigHook: add npmRoot option
+Date: Thu, 18 May 2023 18:50:48 +0000
+Message-ID: <230991.r1433274544@nixpkgs.nixlore.dev>
+In-Reply-To: <230991@nixpkgs.nixlore.dev>
+References: <230991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230888#issuecomment-1553398462
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230991#pullrequestreview-1433274544
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This just broke my deployment: The systemd unit fails to start, because it misses the database configuration.
+Do the other hooks need `pushd`/`popd` too?
 
-Is this expected? Some time ago, I got the message, that I need to remove
-`dbhost` and `dbpassFile`. It would have been great if there were a similar message in this case, because it wasn't very intuitive to figure it out.
+> 1. Do we want `src = "${src}/foo"` or `sourceRoot` to be the only way to integrate `fetchNpmDeps` into this (which either only supports directory sources, or has bad UX.), or should we add support for something else?
 
-What is the expected way of getting to know what to do in this case? I figured it out by checking the git history of [nixos/modules/services/web-apps/nextcloud.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/nextcloud.nix)
-
-Sorry for asking here, but I'm very new to Nix and try to find my way into it :)
+I think we should allow `fetchNpmDeps` to accept an `npmRoot` as well so that people can just `inherit npmRoot;` in their fetcher. I suppose it doesn't need `pushd`/`popd` for that and can just specify an absolute path to the `package-lock.json`
