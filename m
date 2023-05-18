@@ -1,78 +1,82 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python310Packages.imgdiff: init at 1.7.1
-Date: Thu, 18 May 2023 11:06:43 +0000
-Message-ID: <232600.patch.fb88230473dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python310Packages.pytest-image-diff: init at 0.0.11
+Date: Thu, 18 May 2023 11:06:44 +0000
+Message-ID: <232600.patch.694ff068f7ba@nixpkgs.nixlore.dev>
 In-Reply-To: <232600@nixpkgs.nixlore.dev>
 References: <232600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232600/commits/fb88230473dd5f950a3315fb0b05d4abfbf110d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232600/commits/694ff068f7ba9953414ccec9c2cb0976414a720b
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/imgdiff/default.nix        | 39 +++++++++++++++++++
+ .../pytest-image-diff/default.nix             | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/imgdiff/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-image-diff/default.nix
 
-diff --git a/pkgs/development/python-modules/imgdiff/default.nix b/pkgs/development/python-modules/imgdiff/default.nix
+diff --git a/pkgs/development/python-modules/pytest-image-diff/default.nix b/pkgs/development/python-modules/pytest-image-diff/default.nix
 new file mode 100644
-index 000000000000..586ed19b2572
+index 000000000000..cbe607d0648e
 --- /dev/null
-+++ b/pkgs/development/python-modules/imgdiff/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/pytest-image-diff/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
++, python3
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pillow
-+, mock
-+, unittestCheckHook
++, typing-extensions
++, diffimg
++, imgdiff
++, pytestCheckHook
++, recommonmark
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "imgdiff";
-+  version = "1.7.1";
++  pname = "pytest-image-diff";
++  version = "0.0.11";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "mgedmin";
-+    repo = "imgdiff";
-+    rev = version;
-+    hash = "sha256-Y5nUnjihRpVVehhP1LUgfuJN5nCxEJu6P1w99Igpxjs=";
++    owner = "Apkawa";
++    repo = "pytest-image-diff";
++    rev = "v${version}";
++    hash = "sha256-7GBwxm0YQNN/Gq1yyBIxCEYbM7hmOFa9kUsfbBKQtBQ=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pillow
++    typing-extensions
++    diffimg
++    imgdiff
 +  ];
 +
-+  pythonImportsCheck = [ "imgdiff" ];
++  pythonImportsCheck = [ "pytest_image_diff" ];
 +
 +  nativeCheckInputs = [
-+    mock
-+    unittestCheckHook
++    pytestCheckHook
++    recommonmark
 +  ];
 +
 +  meta = with lib; {
-+    description = "Compare two images side-by-side";
-+    homepage = "https://github.com/mgedmin/imgdiff";
-+    changelog = "https://github.com/mgedmin/imgdiff/blob/${src.rev}/CHANGES.rst";
++    description = "Pytest helps for compare images and regression";
++    homepage = "https://github.com/Apkawa/pytest-image-diff";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ evils ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index af2f5703b3bf..d1648bf7475c 100644
+index d1648bf7475c..5424e58339eb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4887,6 +4887,8 @@ self: super: with self; {
+@@ -9669,6 +9669,8 @@ self: super: with self; {
  
-   imgaug = callPackage ../development/python-modules/imgaug { };
+   pytest-httpx = callPackage ../development/python-modules/pytest-httpx { };
  
-+  imgdiff = callPackage ../development/python-modules/imgdiff { };
++  pytest-image-diff = callPackage ../development/python-modules/pytest-image-diff { };
 +
-   imgsize = callPackage ../development/python-modules/imgsize { };
+   pytest-instafail = callPackage ../development/python-modules/pytest-instafail { };
  
-   iminuit = callPackage ../development/python-modules/iminuit { };
+   pytest-isort = callPackage ../development/python-modules/pytest-isort { };
