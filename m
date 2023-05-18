@@ -1,50 +1,196 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] log4cxx: 0.10.0 -> 1.1.0
-Date: Thu, 18 May 2023 14:52:35 +0000
-Message-ID: <232632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] log4cxx: 0.10.0 -> 1.1.0
+Date: Thu, 18 May 2023 14:52:36 +0000
+Message-ID: <232632.patch.f550c12a25e2@nixpkgs.nixlore.dev>
+In-Reply-To: <232632@nixpkgs.nixlore.dev>
+References: <232632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232632/commits/f550c12a25e210d65d195355ff827eaf52b866a0
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Fixes CVE-2023-31038.
 https://lists.apache.org/thread/vgjlpdf353vv91gryspwxrzj6p0fbjd9
 
 https://github.com/apache/logging-log4cxx/compare/v0_10_0...rel/v1.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- log4cxx
-- zkfuse
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232632
-base-commit: 4c5f59b5982cc53ebc104a44d666cbd85cf56184
+ .../development/libraries/log4cxx/default.nix |  27 +---
+ .../libraries/log4cxx/narrowing-fixes.patch   | 117 ------------------
+ 2 files changed, 6 insertions(+), 138 deletions(-)
+ delete mode 100644 pkgs/development/libraries/log4cxx/narrowing-fixes.patch
+
+diff --git a/pkgs/development/libraries/log4cxx/default.nix b/pkgs/development/libraries/log4cxx/default.nix
+index aaf7ea5ee9c9..898d2a5d9ea4 100644
+--- a/pkgs/development/libraries/log4cxx/default.nix
++++ b/pkgs/development/libraries/log4cxx/default.nix
+@@ -1,37 +1,22 @@
+-{ lib, stdenv, fetchurl, libtool, libxml2, cppunit, boost
++{ lib, stdenv, fetchurl, libtool, cmake, libxml2, cppunit, boost
+ , apr, aprutil, db, expat
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "log4cxx";
+-  version = "0.10.0";
++  version = "1.1.0";
+ 
+   src = fetchurl {
+-    url = "http://apache.mirrors.hoobly.com/logging/log4cxx/${version}/apache-${pname}-${version}.tar.gz";
+-    sha256 = "130cjafck1jlqv92mxbn47yhxd2ccwwnprk605c6lmm941i3kq0d";
++    url = "mirror://apache/logging/log4cxx/${version}/apache-${pname}-${version}.tar.gz";
++    hash = "sha256-H8fYJpdTQYS8D3VzSNlp0khSuUj2PWsXKD/R7inCwoo=";
+   };
+ 
+-  patches = [
+-    # adapted from upstream commit; will be fixed in next version
+-    ./narrowing-fixes.patch
+-  ];
+-
+   postPatch = ''
+-    sed -i -e '1,/^#include/ {
+-      /^#include/i \
+-        #include <cstdio> \
+-        #include <cstdlib> \
+-        #include <cstring>
+-    }' src/examples/cpp/console.cpp \
+-       src/main/cpp/inputstreamreader.cpp \
+-       src/main/cpp/socketoutputstream.cpp
+-  '' + lib.optionalString stdenv.isDarwin ''
+-    sed -i 's/namespace std { class locale; }/#include <locale>/' src/main/include/log4cxx/helpers/simpledateformat.h
+-    sed -i 's/\(#include <cctype>\)/\1\n#include <cstdlib>/' src/main/cpp/stringhelper.cpp
++    substituteInPlace CMakeLists.txt --replace "\\\''${prefix}/" ""
+   '';
+ 
+   buildInputs = [ libxml2 cppunit boost apr aprutil db expat ];
+-  nativeBuildInputs = [ libtool ];
++  nativeBuildInputs = [ libtool cmake ];
+ 
+   meta = {
+     homepage = "https://logging.apache.org/log4cxx/index.html";
+diff --git a/pkgs/development/libraries/log4cxx/narrowing-fixes.patch b/pkgs/development/libraries/log4cxx/narrowing-fixes.patch
+deleted file mode 100644
+index e583e7661d1d..000000000000
+--- a/pkgs/development/libraries/log4cxx/narrowing-fixes.patch
++++ /dev/null
+@@ -1,117 +0,0 @@
+-diff --git a/src/main/cpp/locationinfo.cpp b/src/main/cpp/locationinfo.cpp
+-index e76ea29..bd22a1d 100644
+---- a/src/main/cpp/locationinfo.cpp
+-+++ b/src/main/cpp/locationinfo.cpp
+-@@ -149,18 +149,21 @@ void LocationInfo::write(ObjectOutputStream& os, Pool& p) const {
+-          os.writeNull(p);
+-     } else {
+-         char prolog[] = {
+--         0x72, 0x00, 0x21, 0x6F, 0x72, 0x67, 0x2E, 
+--         0x61, 0x70, 0x61, 0x63, 0x68, 0x65, 0x2E, 0x6C, 
+--         0x6F, 0x67, 0x34, 0x6A, 0x2E, 0x73, 0x70, 0x69, 
+--         0x2E, 0x4C, 0x6F, 0x63, 0x61, 0x74, 0x69, 0x6F, 
+--         0x6E, 0x49, 0x6E, 0x66, 0x6F, 0xED, 0x99, 0xBB, 
+--         0xE1, 0x4A, 0x91, 0xA5, 0x7C, 0x02, 0x00, 0x01, 
+--         0x4C, 0x00, 0x08, 0x66, 0x75, 0x6C, 0x6C, 0x49, 
+--         0x6E, 0x66, 0x6F, 
+--            0x74, 0x00, 0x12, 0x4C, 0x6A, 
+--                0x61, 0x76, 0x61, 0x2F, 0x6C, 0x61, 0x6E, 0x67, 
+--                0x2F, 0x53, 0x74, 0x72, 0x69, 0x6E, 0x67, 0x3B,
+--         0x78, 0x70 };
+-+         0x72,
+-+         0x00,
+-+         0x21, 0x6F, 0x72, 0x67, 0x2E, 0x61, 0x70, 0x61, 0x63, 0x68, 0x65, 0x2E,
+-+         0x6C, 0x6F, 0x67, 0x34, 0x6A, 0x2E, 0x73, 0x70, 0x69, 0x2E, 0x4C, 0x6F,
+-+         0x63, 0x61, 0x74, 0x69, 0x6F, 0x6E, 0x49, 0x6E, 0x66, 0x6F, static_cast<char>(0xED),
+-+         static_cast<char>(0x99), static_cast<char>(0xBB), static_cast<char>(0xE1),
+-+         0x4A, static_cast<char>(0x91), static_cast<char>(0xA5), 0x7C, 0x02,
+-+         0x00,
+-+         0x01, 0x4C,
+-+         0x00,
+-+         0x08, 0x66, 0x75, 0x6C, 0x6C, 0x49, 0x6E, 0x66, 0x6F, 0x74,
+-+         0x00,
+-+         0x12, 0x4C, 0x6A, 0x61, 0x76, 0x61, 0x2F, 0x6C, 0x61, 0x6E, 0x67, 0x2F,
+-+         0x53, 0x74, 0x72, 0x69, 0x6E, 0x67, 0x3B, 0x78, 0x70
+-+        };
+-       os.writeProlog("org.apache.log4j.spi.LocationInfo", 2, prolog, sizeof(prolog), p);
+-         char* line = p.itoa(lineNumber);
+-         //
+-diff --git a/src/main/cpp/loggingevent.cpp b/src/main/cpp/loggingevent.cpp
+-index 1c0d4be..edbf40b 100644
+---- a/src/main/cpp/loggingevent.cpp
+-+++ b/src/main/cpp/loggingevent.cpp
+-@@ -242,7 +242,7 @@ void LoggingEvent::writeProlog(ObjectOutputStream& os, Pool& p)  {
+-         0x68, 0x65, 0x2E, 0x6C, 0x6F, 0x67, 0x34, 0x6A, 
+-         0x2E, 0x73, 0x70, 0x69, 0x2E, 0x4C, 0x6F, 0x67, 
+-         0x67, 0x69, 0x6E, 0x67, 0x45, 0x76, 0x65, 0x6E, 
+--        0x74, 0xF3, 0xF2, 0xB9, 0x23, 0x74, 0x0B, 0xB5, 
+-+        0x74, static_cast<char>(0xF3), static_cast<char>(0xF2), static_cast<char>(0xB9), 0x23, 0x74, 0x0B, static_cast<char>(0xB5), 
+-         0x3F, 0x03, 0x00, 0x0A, 0x5A, 0x00, 0x15, 0x6D, 
+-         0x64, 0x63, 0x43, 0x6F, 0x70, 0x79, 0x4C, 0x6F, 
+-         0x6F, 0x6B, 0x75, 0x70, 0x52, 0x65, 0x71, 0x75, 
+-diff --git a/src/main/cpp/objectoutputstream.cpp b/src/main/cpp/objectoutputstream.cpp
+-index 7cd696b..5442420 100644
+---- a/src/main/cpp/objectoutputstream.cpp
+-+++ b/src/main/cpp/objectoutputstream.cpp
+-@@ -36,7 +36,7 @@ ObjectOutputStream::ObjectOutputStream(OutputStreamPtr outputStream, Pool& p)
+-        objectHandle(0x7E0000),
+-        classDescriptions(new ClassDescriptionMap())
+- {
+--   char start[] = { 0xAC, 0xED, 0x00, 0x05 };
+-+   char start[] = { static_cast<char>(0xAC), static_cast<char>(0xED), 0x00, 0x05 };
+-    ByteBuffer buf(start, sizeof(start));
+-    os->write(buf, p);
+- }
+-@@ -81,15 +81,15 @@ void ObjectOutputStream::writeObject(const MDC::Map& val, Pool& p) {
+-     //
+-     //  TC_OBJECT and the classDesc for java.util.Hashtable
+-     //
+--    char prolog[] = {
+--        0x72, 0x00, 0x13, 0x6A, 0x61, 0x76, 0x61, 
+--        0x2E, 0x75, 0x74, 0x69, 0x6C, 0x2E, 0x48, 0x61, 
+--        0x73, 0x68, 0x74, 0x61, 0x62, 0x6C, 0x65, 0x13, 
+--        0xBB, 0x0F, 0x25, 0x21, 0x4A, 0xE4, 0xB8, 0x03, 
+--        0x00, 0x02, 0x46, 0x00, 0x0A, 0x6C, 0x6F, 0x61, 
+--        0x64, 0x46, 0x61, 0x63, 0x74, 0x6F, 0x72, 0x49, 
+--        0x00, 0x09, 0x74, 0x68, 0x72, 0x65, 0x73, 0x68, 
+--        0x6F, 0x6C, 0x64, 0x78, 0x70  };
+-+	char prolog[] = {
+-+		0x72, 0x00, 0x13, 0x6A, 0x61, 0x76, 0x61,
+-+		0x2E, 0x75, 0x74, 0x69, 0x6C, 0x2E, 0x48, 0x61,
+-+		0x73, 0x68, 0x74, 0x61, 0x62, 0x6C, 0x65, 0x13,
+-+		static_cast<char>(0xBB), 0x0F, 0x25, 0x21, 0x4A, static_cast<char>(0xE4), static_cast<char>(0xB8), 0x03,
+-+		0x00, 0x02, 0x46, 0x00, 0x0A, 0x6C, 0x6F, 0x61,
+-+		0x64, 0x46, 0x61, 0x63, 0x74, 0x6F, 0x72, 0x49,
+-+		0x00, 0x09, 0x74, 0x68, 0x72, 0x65, 0x73, 0x68,
+-+		0x6F, 0x6C, 0x64, 0x78, 0x70  };
+-     writeProlog("java.util.Hashtable", 1, prolog, sizeof(prolog), p);
+-     //
+-     //   loadFactor = 0.75, threshold = 5, blockdata start, buckets.size = 7
+-diff --git a/src/test/cpp/xml/domtestcase.cpp b/src/test/cpp/xml/domtestcase.cpp
+-index a500628..29d67dd 100644
+---- a/src/test/cpp/xml/domtestcase.cpp
+-+++ b/src/test/cpp/xml/domtestcase.cpp
+-@@ -190,9 +190,9 @@ public:
+-                 DOMConfigurator::configure(LOG4CXX_TEST_STR("input/xml/DOMTestCase3.xml"));
+-                 LOG4CXX_INFO(logger, "File name is expected to end with a superscript 3");
+- #if LOG4CXX_LOGCHAR_IS_UTF8
+--                const logchar fname[] = { 0x6F, 0x75, 0x74, 0x70, 0x75, 0x74, 0x2F, 0x64, 0x6F, 0x6D, 0xC2, 0xB3, 0 };
+-+                const logchar fname[] = { 0x6F, 0x75, 0x74, 0x70, 0x75, 0x74, 0x2F, 0x64, 0x6F, 0x6D, static_cast<logchar>(0xC2), static_cast<logchar>(0xB3), 0 };
+- #else
+--                const logchar fname[] = { 0x6F, 0x75, 0x74, 0x70, 0x75, 0x74, 0x2F, 0x64, 0x6F, 0x6D, 0xB3, 0 };
+-+                const logchar fname[] = { 0x6F, 0x75, 0x74, 0x70, 0x75, 0x74, 0x2F, 0x64, 0x6F, 0x6D, static_cast<logchar>(0xB3), 0 };
+- #endif
+-                 File file;
+-                 file.setPath(fname);
+-@@ -209,9 +209,9 @@ public:
+-                 DOMConfigurator::configure(LOG4CXX_TEST_STR("input/xml/DOMTestCase4.xml"));
+-                 LOG4CXX_INFO(logger, "File name is expected to end with an ideographic 4");
+- #if LOG4CXX_LOGCHAR_IS_UTF8
+--                const logchar fname[] = { 0x6F, 0x75, 0x74, 0x70, 0x75, 0x74, 0x2F, 0x64, 0x6F, 0x6D, 0xE3, 0x86, 0x95, 0 };
+-+                const logchar fname[] = { 0x6F, 0x75, 0x74, 0x70, 0x75, 0x74, 0x2F, 0x64, 0x6F, 0x6D, static_cast<logchar>(0xE3), static_cast<logchar>(0x86), static_cast<logchar>(0x95), 0 };
+- #else
+--                const logchar fname[] = { 0x6F, 0x75, 0x74, 0x70, 0x75, 0x74, 0x2F, 0x64, 0x6F, 0x6D, 0x3195, 0 };
+-+                const logchar fname[] = { 0x6F, 0x75, 0x74, 0x70, 0x75, 0x74, 0x2F, 0x64, 0x6F, 0x6D, static_cast<logchar>(0x3195), 0 };
+- #endif
+-                 File file;
+-                 file.setPath(fname);
+\ No newline at end of file
