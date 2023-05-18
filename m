@@ -1,40 +1,57 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flare-floss: 2.0.0 -> 2.2.0
-Date: Thu, 18 May 2023 16:38:39 +0000
-Message-ID: <232652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flare-floss: 2.0.0 -> 2.2.0
+Date: Thu, 18 May 2023 16:38:40 +0000
+Message-ID: <232652.patch.7a62e75e6caf@nixpkgs.nixlore.dev>
+In-Reply-To: <232652@nixpkgs.nixlore.dev>
+References: <232652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232652/commits/7a62e75e6caf9c8d6b0922140385613f370bace8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mandiant/flare-floss/releases/tag/v2.2.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/mandiant/flare-floss/compare/refs/tags/v2.0.0...v2.2.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232652
-base-commit: 203c6beae76a48fe9d643166379d05e534678b4e
+ pkgs/tools/security/flare-floss/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/flare-floss/default.nix b/pkgs/tools/security/flare-floss/default.nix
+index e8fc5aeff24c..79671e2d79a2 100644
+--- a/pkgs/tools/security/flare-floss/default.nix
++++ b/pkgs/tools/security/flare-floss/default.nix
+@@ -27,14 +27,15 @@ let
+ in
+ py.pkgs.buildPythonPackage rec {
+   pname = "flare-floss";
+-  version = "2.0.0";
++  version = "2.2.0";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "mandiant";
+     repo = "flare-floss";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     fetchSubmodules = true; # for tests
+-    hash = "sha256-V4OWYcISyRdjf8x93B6h2hJwRgmRmk32hr8TrgRDu8Q=";
++    hash = "sha256-Oa0DMl7RKNfA00shcc4y1sNd2OiKCf0sA0EUC5gByBI=";
+   };
+ 
+   postPatch = ''
+@@ -63,12 +64,13 @@ py.pkgs.buildPythonPackage rec {
+ 
+   postInstall = ''
+     mkdir -p $out/share/flare-floss/
+-    cp -r sigs $out/share/flare-floss/
++    cp -r floss/sigs $out/share/flare-floss/
+   '';
+ 
+   meta = with lib; {
+     description = "Automatically extract obfuscated strings from malware";
+     homepage = "https://github.com/mandiant/flare-floss";
++    changelog = "https://github.com/mandiant/flare-floss/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = [ ];
+   };
