@@ -1,22 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pydeps: 1.12.4 -> 1.12.5
-Date: Thu, 18 May 2023 10:45:00 +0000
-Message-ID: <232514.c1552871125@nixpkgs.nixlore.dev>
-In-Reply-To: <232514@nixpkgs.nixlore.dev>
-References: <232514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libei: init at 1.0.0rc1
+Date: Thu, 18 May 2023 10:57:30 +0000
+Message-ID: <232421.rc1197682769@nixpkgs.nixlore.dev>
+In-Reply-To: <232421.patch.82c4820ee7a9@nixpkgs.nixlore.dev>
+References: <232421@nixpkgs.nixlore.dev> <232421.patch.82c4820ee7a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232514#issuecomment-1552871125
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232421#discussion_r1197682769
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232514` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libei/default.nix b/pkgs/development/libraries/libei/default.nix
+> @@ -0,0 +1,53 @@
+> +{ attr
 
-  4 packages built:
+This is merely stylistical and therefore optional (_pero no mucho_):
 
-- pydeps (python310Packages.pydeps)
-- pydeps.dist (python310Packages.pydeps.dist)
-- python311Packages.pydeps
-- python311Packages.pydeps.dist
+The most typical order is
+lib, stdenv, fetchers, and the others in asciibetical order (yea, uppercase SDL goes first.)
