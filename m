@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod: 6.1.27 -> 6.1.28, 6.3.1 -> 6.3.2
-Date: Thu, 18 May 2023 16:05:48 +0000
-Message-ID: <231895.c1553281314@nixpkgs.nixlore.dev>
-In-Reply-To: <231895@nixpkgs.nixlore.dev>
-References: <231895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-one-mono: init at 1.0.0
+Date: Thu, 18 May 2023 16:42:27 +0000
+Message-ID: <231784.rc1198044690@nixpkgs.nixlore.dev>
+In-Reply-To: <231784.patch.00a845e3ac40@nixpkgs.nixlore.dev>
+References: <231784@nixpkgs.nixlore.dev> <231784.patch.00a845e3ac40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231895#issuecomment-1553281314
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231784#discussion_r1198044690
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #232645
+> diff --git a/pkgs/data/fonts/intel-one-mono/default.nix b/pkgs/data/fonts/intel-one-mono/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm644 -t $out/share/fonts/truetype/ ttf/*.ttf
+> +    install -Dm644 -t $out/share/fonts/opentype/ otf/*.otf
+> +    runHook postInstall
+> +  '';
+> +
+> +
+
+```suggestion
+
+```
