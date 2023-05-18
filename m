@@ -1,83 +1,40 @@
-From: "Meghea Iulian" <iulian.meghea@gmail.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] redmine: add webrick gem dep
-Date: Thu, 18 May 2023 12:03:58 +0000
-Message-ID: <232607.patch.739e17c30668@nixpkgs.nixlore.dev>
-In-Reply-To: <232607@nixpkgs.nixlore.dev>
-References: <232607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minimal-bootstrap.bash_2_05: init at 2.05b
+Date: Thu, 18 May 2023 12:05:18 +0000
+Message-ID: <232608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232607/commits/739e17c306686cfd3a82ba901c5a0c19a1c97bfe
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232608
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/redmine/Gemfile   |  2 ++
- .../version-management/redmine/Gemfile.lock            |  4 ++++
- .../applications/version-management/redmine/gemset.nix | 10 ++++++++++
- 3 files changed, 16 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/version-management/redmine/Gemfile b/pkgs/applications/version-management/redmine/Gemfile
-index 1b4ef45cbe12..7837acedcf3c 100644
---- a/pkgs/applications/version-management/redmine/Gemfile
-+++ b/pkgs/applications/version-management/redmine/Gemfile
-@@ -55,6 +55,8 @@ group :common_mark do
-   gem 'deckar01-task_list', '2.3.2'
- end
- 
-+# webrick
-+gem 'webrick'
- 
- # Include database gems for the database adapters NixOS supports
- require 'erb'
-diff --git a/pkgs/applications/version-management/redmine/Gemfile.lock b/pkgs/applications/version-management/redmine/Gemfile.lock
-index 7697f8c58da9..46b22b9436db 100644
---- a/pkgs/applications/version-management/redmine/Gemfile.lock
-+++ b/pkgs/applications/version-management/redmine/Gemfile.lock
-@@ -134,6 +134,8 @@ GEM
-     nokogiri (1.14.4)
-       mini_portile2 (~> 2.8.0)
-       racc (~> 1.4)
-+    nokogiri (1.14.4-x86_64-linux)
-+      racc (~> 1.4)
-     parallel (1.23.0)
-     parser (3.2.2.1)
-       ast (~> 2.4.1)
-@@ -247,6 +249,7 @@ GEM
-       nokogiri (~> 1.6)
-       rubyzip (>= 1.3.0)
-       selenium-webdriver (>= 3.0, < 4.0)
-+    webrick (1.8.1)
-     websocket-driver (0.7.5)
-       websocket-extensions (>= 0.1.0)
-     websocket-extensions (0.1.5)
-@@ -300,6 +303,7 @@ DEPENDENCIES
-   simplecov (~> 0.22.0)
-   tzinfo-data
-   webdrivers (= 4.6.1)
-+  webrick
-   yard
- 
- RUBY VERSION
-diff --git a/pkgs/applications/version-management/redmine/gemset.nix b/pkgs/applications/version-management/redmine/gemset.nix
-index fda883bed112..ea19f1ef35c2 100644
---- a/pkgs/applications/version-management/redmine/gemset.nix
-+++ b/pkgs/applications/version-management/redmine/gemset.nix
-@@ -1067,6 +1067,16 @@
-     };
-     version = "4.6.1";
-   };
-+  webrick = {
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "13qm7s0gr2pmfcl7dxrmq38asaza4w0i2n9my4yzs499j731wh8r";
-+      type = "gem";
-+    };
-+    version = "1.8.1";
-+  };
-   websocket-driver = {
-     dependencies = ["websocket-extensions"];
-     groups = ["default"];
+Related #227914
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232608
+base-commit: 6ee60f0bec473da453f149664b431d9aa3216604
