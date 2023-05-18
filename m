@@ -1,19 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-partiql-parser: init at 0.3.3
-Date: Thu, 18 May 2023 10:23:08 +0000
-Message-ID: <229956.r1432439818@nixpkgs.nixlore.dev>
-In-Reply-To: <229956@nixpkgs.nixlore.dev>
-References: <229956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] prismlauncher: add unwrapped packages
+Date: Thu, 18 May 2023 10:49:43 +0000
+Message-ID: <229918.c1552875877@nixpkgs.nixlore.dev>
+In-Reply-To: <229918@nixpkgs.nixlore.dev>
+References: <229918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229956#pullrequestreview-1432439818
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229918#issuecomment-1552875877
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/951
