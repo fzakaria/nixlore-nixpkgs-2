@@ -1,38 +1,36 @@
-From: "Dilip" <igoldlip@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bemenu: 0.6.14 -> 0.6.15
-Date: Thu, 18 May 2023 09:06:10 +0000
-Message-ID: <232579.patch.4d4d5e4c6718@nixpkgs.nixlore.dev>
-In-Reply-To: <232579@nixpkgs.nixlore.dev>
-References: <232579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] libreswan: add patch for CVE-2023-30570
+Date: Thu, 18 May 2023 09:06:19 +0000
+Message-ID: <232580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232579/commits/4d4d5e4c671875dc878c7ab0bd75e146f4308dbb
-X-GitHub-Login: idlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232580
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/bemenu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/bemenu/default.nix b/pkgs/applications/misc/bemenu/default.nix
-index abd2962e1387..d9fe7a52bbf0 100644
---- a/pkgs/applications/misc/bemenu/default.nix
-+++ b/pkgs/applications/misc/bemenu/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bemenu";
--  version = "0.6.14";
-+  version = "0.6.15";
- 
-   src = fetchFromGitHub {
-     owner = "Cloudef";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-bMnnuT+LNNKphmvVcD1aaNZxasSGOEcAveC4stCieG8=";
-+    sha256 = "sha256-gdeNaqtxqxBtG9bkxozPE/DLQgLqCt1vh2A2WmgNn7w=";
-   };
- 
-   strictDeps = true;
+Fix for [CVE-2023-30570](https://libreswan.org/security/CVE-2023-30570/CVE-2023-30570.txt).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested via `libreswan.tests`
+- [x] Tested compilation of all packages that depend on this change
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232580
+base-commit: 628d4bb6e9f4f0c30cfd9b23d3c1cdcec9d3cb5c
