@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Verible: 0.0.3179 -> 0.0.3253
-Date: Thu, 18 May 2023 02:06:28 +0000
-Message-ID: <232310.merged.1684375588@nixpkgs.nixlore.dev>
-In-Reply-To: <232310@nixpkgs.nixlore.dev>
-References: <232310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mods: add updateScript and tests.version
+Date: Thu, 18 May 2023 02:10:41 +0000
+Message-ID: <232530.merged.1684375841@nixpkgs.nixlore.dev>
+In-Reply-To: <232530@nixpkgs.nixlore.dev>
+References: <232530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232310
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232530
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaa1483bc7f07cb4a2ec842216f0e7d1c38bb0da.
+Merged into master as 53c7e1590b97703b1da5f9ff291b7c7ff796da6d.
