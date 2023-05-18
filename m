@@ -1,17 +1,19 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluej: 5.0.3 -> 5.1.0
-Date: Thu, 18 May 2023 12:35:52 +0000
-Message-ID: <232391.c1552987836@nixpkgs.nixlore.dev>
-In-Reply-To: <232391@nixpkgs.nixlore.dev>
-References: <232391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] outline: 0.68.1 -> 0.69.2
+Date: Thu, 18 May 2023 12:56:03 +0000
+Message-ID: <232235.c1553010900@nixpkgs.nixlore.dev>
+In-Reply-To: <232235@nixpkgs.nixlore.dev>
+References: <232235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232391#issuecomment-1552987836
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232235#issuecomment-1553010900
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> That's a bit unfortunate the nixos test in `passthru.tests` is executed by ofborg, as outline is under a unfree license. Is there any way around this?
 
-(I'm unable to reproduce the aarch64 error locally.)
+Actually building and redistributing it surely falls under a fair use by the license terms, but we don't really have distinction between «unfree as in nvidia drivers» and «unfree as don't sell it»
+
+Should probably make a nice talking point for nixpkgs committee
