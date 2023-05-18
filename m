@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable RCU_LAZY where supported
-Date: Thu, 18 May 2023 13:18:10 +0000
-Message-ID: <232262.c1553043537@nixpkgs.nixlore.dev>
-In-Reply-To: <232262@nixpkgs.nixlore.dev>
-References: <232262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] imagemagick: 7.1.1-8 -> 7.1.1-9
+Date: Thu, 18 May 2023 13:26:35 +0000
+Message-ID: <232520.merged.1684416395@nixpkgs.nixlore.dev>
+In-Reply-To: <232520@nixpkgs.nixlore.dev>
+References: <232520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232262#issuecomment-1553043537
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232520
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure about i686?
-https://hydra.nixos.org/build/220522000
+Merged into release-22.11 as a6ebdd4eb037c32787b131ba855926373ec3556d.
