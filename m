@@ -1,17 +1,17 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] buildFlutterApplication: Wrap buildDartApplication
-Date: Thu, 18 May 2023 15:03:37 +0000
-Message-ID: <231483.c1553199880@nixpkgs.nixlore.dev>
+Date: Thu, 18 May 2023 15:25:24 +0000
+Message-ID: <231483.r1432924277@nixpkgs.nixlore.dev>
 In-Reply-To: <231483@nixpkgs.nixlore.dev>
 References: <231483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231483#issuecomment-1553199880
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231483#pullrequestreview-1432924277
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could we maybe derive the contents of deps.json from pubspec.lock if it's present? Not that it would be too much of an inconvenience to update both files.
+Approved.
 
-The JSON dependency list is used purely during evaluation, so this is not possible without import-from-derivation. When IFD acceptable, it can be enabled by setting `autoDepsList` to `true`.
+Reviewed-by: lelgenio <lelgenio@users.noreply.github.com>
