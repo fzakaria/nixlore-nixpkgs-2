@@ -1,15 +1,25 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix: 23.03 -> 23.05
-Date: Thu, 18 May 2023 15:23:49 +0000
-Message-ID: <232621.c1553227644@nixpkgs.nixlore.dev>
-In-Reply-To: <232621@nixpkgs.nixlore.dev>
-References: <232621@nixpkgs.nixlore.dev>
+Subject: Package request: bstone
+Date: Thu, 18 May 2023 15:24:17 +0000
+Message-ID: <232638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232621#issuecomment-1553227644
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232638
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess passing down `src` to `grammars.nix` instead of `helix` should fix it.
+**Project description**
+
+Unofficial source port for Blake Stone series (Aliens Of Gold and Planet Strike).
+
+**Metadata**
+
+* homepage URL:
+* source URL: https://github.com/bibendovsky/bstone
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232638
