@@ -1,40 +1,70 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/chromium: add enablePlasmaBrowserIntegration option
-Date: Thu, 18 May 2023 00:31:09 +0000
-Message-ID: <232528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/chromium: cleanup formatting a bit to
+Date: Thu, 18 May 2023 00:31:10 +0000
+Message-ID: <232528.patch.5538de972dc2@nixpkgs.nixlore.dev>
+In-Reply-To: <232528@nixpkgs.nixlore.dev>
+References: <232528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232528/commits/5538de972dc2aaf8ce8cfc9c3384f892a1fdd0b5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #85342
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+this also reduces the diff in the next commits
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232528
-base-commit: 14843874031de882a0522d9909608ec04d5e1afc
+ nixos/modules/programs/chromium.nix | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/modules/programs/chromium.nix b/nixos/modules/programs/chromium.nix
+index 4024f337dfcd..89dd38177d33 100644
+--- a/nixos/modules/programs/chromium.nix
++++ b/nixos/modules/programs/chromium.nix
+@@ -62,16 +62,14 @@ in
+         type = types.nullOr types.str;
+         description = lib.mdDoc "Chromium default search provider url.";
+         default = null;
+-        example =
+-          "https://encrypted.google.com/search?q={searchTerms}&{google:RLZ}{google:originalQueryForSuggestion}{google:assistedQueryStats}{google:searchFieldtrialParameter}{google:searchClient}{google:sourceId}{google:instantExtendedEnabledParameter}ie={inputEncoding}";
++        example = "https://encrypted.google.com/search?q={searchTerms}&{google:RLZ}{google:originalQueryForSuggestion}{google:assistedQueryStats}{google:searchFieldtrialParameter}{google:searchClient}{google:sourceId}{google:instantExtendedEnabledParameter}ie={inputEncoding}";
+       };
+ 
+       defaultSearchProviderSuggestURL = mkOption {
+         type = types.nullOr types.str;
+         description = lib.mdDoc "Chromium default search provider url for suggestions.";
+         default = null;
+-        example =
+-          "https://encrypted.google.com/complete/search?output=chrome&q={searchTerms}";
++        example = "https://encrypted.google.com/complete/search?output=chrome&q={searchTerms}";
+       };
+ 
+       extraOpts = mkOption {
+@@ -101,15 +99,17 @@ in
+ 
+   ###### implementation
+ 
+-  config = lib.mkIf cfg.enable {
+-    # for chromium
+-    environment.etc."chromium/policies/managed/default.json".text = builtins.toJSON defaultProfile;
+-    environment.etc."chromium/policies/managed/extra.json".text = builtins.toJSON cfg.extraOpts;
+-    # for google-chrome https://www.chromium.org/administrators/linux-quick-start
+-    environment.etc."opt/chrome/policies/managed/default.json".text = builtins.toJSON defaultProfile;
+-    environment.etc."opt/chrome/policies/managed/extra.json".text = builtins.toJSON cfg.extraOpts;
+-    # for brave
+-    environment.etc."brave/policies/managed/default.json".text = builtins.toJSON defaultProfile;
+-    environment.etc."brave/policies/managed/extra.json".text = builtins.toJSON cfg.extraOpts;
++  config = {
++    environment.etc = lib.mkIf cfg.enable {
++      # for chromium
++      "chromium/policies/managed/default.json" = { text = builtins.toJSON defaultProfile; };
++      "chromium/policies/managed/extra.json" = { text = builtins.toJSON cfg.extraOpts; };
++      # for google-chrome https://www.chromium.org/administrators/linux-quick-start
++      "opt/chrome/policies/managed/default.json" = { text = builtins.toJSON defaultProfile; };
++      "opt/chrome/policies/managed/extra.json" = { text = builtins.toJSON cfg.extraOpts; };
++      # for brave
++      "brave/policies/managed/default.json" = { text = builtins.toJSON defaultProfile; };
++      "brave/policies/managed/extra.json" = { text = builtins.toJSON cfg.extraOpts; };
++    };
+   };
+ }
