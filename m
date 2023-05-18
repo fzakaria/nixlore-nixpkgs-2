@@ -1,24 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap: point bootstrap sources to tarballs.nixos.org
-Date: Thu, 18 May 2023 09:15:54 +0000
-Message-ID: <232576.rc1197593956@nixpkgs.nixlore.dev>
-In-Reply-To: <232576.rc1197577227@nixpkgs.nixlore.dev>
-References: <232576@nixpkgs.nixlore.dev> <232576.rc1197577227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: fix disabled folders
+Date: Thu, 18 May 2023 09:42:05 +0000
+Message-ID: <232582.r1432383768@nixpkgs.nixlore.dev>
+In-Reply-To: <232582@nixpkgs.nixlore.dev>
+References: <232582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232576#discussion_r1197593956
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232582#pullrequestreview-1432383768
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix
-> @@ -27,8 +26,8 @@ rec {
->    # To build see `make-bootstrap-sources.nix`
->    src = import <nix/fetchurl.nix> {
->      inherit name;
-> -    url = "https://github.com/emilytrau/bootstrap-tools-nar-mirror/releases/download/2023-05-02/${name}.nar.xz";
-> -    hash = "sha256-ZRG0k49MxL1UTZhuMTvPoEprdSpJRNVy8QhLE6k+etg=";
-> +    url = "https://github.com/emilytrau/bootstrap-tools-nar-mirror/releases/download/2023-05-18/${name}.nar.xz";
+Approved.
 
-It's a placeholder to be replaced before this PR is merged :>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
