@@ -1,202 +1,62 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mohnishkodnani" <mohnishkodnani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.geventhttpclient: 2.0.8 -> 2.0.9
-Date: Thu, 18 May 2023 19:17:33 +0000
-Message-ID: <232662.c1553525026@nixpkgs.nixlore.dev>
-In-Reply-To: <232662@nixpkgs.nixlore.dev>
-References: <232662@nixpkgs.nixlore.dev>
+Subject: lldb_16 errors with ModuleNotFoundError: No module named 'lldb'
+Date: Thu, 18 May 2023 19:18:02 +0000
+Message-ID: <232689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232662#issuecomment-1553525026
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232689
+X-GitHub-Login: mohnishkodnani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+I am using a nix flake to install some build tools and lldb_16 is one of them. When I try to run the installed program I get the error.
+```
+ModuleNotFoundError: No module named 'lldb'
+```
+Full output
+```
+❯ lldb -version
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'lldb'
+lldb version 16.0.1
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. ❯ nix-shell -p lldb_16 --run "lldb -version"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'lldb'
+lldb version 16.0.1
 
-  22 packages failed to build:
+### Expected behavior
+No error for ModuleNotFoundError and just print the version info.
 
-- devpi-client
-- devpi-client.dist
-- jenkins-job-builder (python310Packages.jenkins-job-builder)
-- jenkins-job-builder.dist (python310Packages.jenkins-job-builder.dist)
-- python310Packages.hg-git
-- python310Packages.hg-git.dist
-- python310Packages.optuna
-- python310Packages.optuna.dist
-- python310Packages.oslo-db
-- python310Packages.oslo-db.dist
-- python310Packages.python-jenkins
-- python310Packages.python-jenkins.dist
-- python310Packages.subunit2sql
-- python310Packages.subunit2sql.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.hg-git
-- python311Packages.hg-git.dist
-- python311Packages.jenkins-job-builder
-- python311Packages.jenkins-job-builder.dist
-- python311Packages.python-jenkins
-- python311Packages.python-jenkins.dist
+### Screenshots
 
-  159 packages built:
+### Additional context
 
-- breezy (python310Packages.breezy)
-- breezy.dist (python310Packages.breezy.dist)
-- cabal2nix
-- dep2nix
-- dvc
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist
-- errbot
-- errbot.dist
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- glanceclient (python310Packages.python-glanceclient)
-- glanceclient.dist (python310Packages.python-glanceclient.dist)
-- heatclient (python310Packages.python-heatclient)
-- heatclient.dist (python310Packages.python-heatclient.dist)
-- hydra_unstable
-- ironicclient (python310Packages.python-ironicclient)
-- ironicclient.dist (python310Packages.python-ironicclient.dist)
-- klaus (python310Packages.klaus)
-- klaus.dist (python310Packages.klaus.dist)
-- manilaclient (python310Packages.python-manilaclient)
-- manilaclient.dist (python310Packages.python-manilaclient.dist)
-- netbox
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- nix-update-source.dist
-- openstackclient (python310Packages.python-openstackclient)
-- openstackclient.dist (python310Packages.python-openstackclient.dist)
-- poetry
-- poetry.dist
-- poetryPlugins.poetry-audit-plugin
-- poetryPlugins.poetry-audit-plugin.dist
-- poetryPlugins.poetry-plugin-up
-- poetryPlugins.poetry-plugin-up.dist
-- python310Packages.check-manifest
-- python310Packages.check-manifest.dist
-- python310Packages.cliff
-- python310Packages.cliff.dist
-- python310Packages.dulwich
-- python310Packages.dulwich.dist
-- python310Packages.dvc-studio-client
-- python310Packages.dvc-studio-client.dist
-- python310Packages.dvclive
-- python310Packages.dvclive.dist
-- python310Packages.geventhttpclient
-- python310Packages.geventhttpclient.dist
-- python310Packages.hacking
-- python310Packages.hacking.dist
-- python310Packages.keystoneauth1
-- python310Packages.keystoneauth1.dist
-- python310Packages.openstackdocstheme
-- python310Packages.openstackdocstheme.dist
-- python310Packages.openstacksdk
-- python310Packages.openstacksdk.dist
-- python310Packages.osc-lib
-- python310Packages.osc-lib.dist
-- python310Packages.oslo-concurrency
-- python310Packages.oslo-concurrency.dist
-- python310Packages.oslo-config
-- python310Packages.oslo-config.dist
-- python310Packages.oslo-context
-- python310Packages.oslo-context.dist
-- python310Packages.oslo-i18n
-- python310Packages.oslo-i18n.dist
-- python310Packages.oslo-log
-- python310Packages.oslo-log.dist
-- python310Packages.oslo-serialization
-- python310Packages.oslo-serialization.dist
-- python310Packages.oslo-utils
-- python310Packages.oslo-utils.dist
-- python310Packages.python-cinderclient
-- python310Packages.python-cinderclient.dist
-- python310Packages.python-keystoneclient
-- python310Packages.python-keystoneclient.dist
-- python310Packages.python-novaclient
-- python310Packages.python-novaclient.dist
-- swiftclient (python310Packages.python-swiftclient)
-- swiftclient.dist (python310Packages.python-swiftclient.dist)
-- python310Packages.scmrepo
-- python310Packages.scmrepo.dist
-- python310Packages.stestr
-- python310Packages.stestr.dist
-- python310Packages.tempest
-- python310Packages.tempest.dist
-- python311Packages.breezy
-- python311Packages.breezy.dist
-- python311Packages.check-manifest
-- python311Packages.check-manifest.dist
-- python311Packages.cliff
-- python311Packages.cliff.dist
-- python311Packages.dulwich
-- python311Packages.dulwich.dist
-- python311Packages.dvc-studio-client
-- python311Packages.dvc-studio-client.dist
-- python311Packages.geventhttpclient
-- python311Packages.geventhttpclient.dist
-- python311Packages.hacking
-- python311Packages.hacking.dist
-- python311Packages.keystoneauth1
-- python311Packages.keystoneauth1.dist
-- python311Packages.klaus
-- python311Packages.klaus.dist
-- python311Packages.openstackdocstheme
-- python311Packages.openstackdocstheme.dist
-- python311Packages.openstacksdk
-- python311Packages.openstacksdk.dist
-- python311Packages.osc-lib
-- python311Packages.osc-lib.dist
-- python311Packages.oslo-concurrency
-- python311Packages.oslo-concurrency.dist
-- python311Packages.oslo-config
-- python311Packages.oslo-config.dist
-- python311Packages.oslo-context
-- python311Packages.oslo-context.dist
-- python311Packages.oslo-i18n
-- python311Packages.oslo-i18n.dist
-- python311Packages.oslo-log
-- python311Packages.oslo-log.dist
-- python311Packages.oslo-serialization
-- python311Packages.oslo-serialization.dist
-- python311Packages.oslo-utils
-- python311Packages.oslo-utils.dist
-- python311Packages.python-cinderclient
-- python311Packages.python-cinderclient.dist
-- python311Packages.python-glanceclient
-- python311Packages.python-glanceclient.dist
-- python311Packages.python-heatclient
-- python311Packages.python-heatclient.dist
-- python311Packages.python-ironicclient
-- python311Packages.python-ironicclient.dist
-- python311Packages.python-keystoneclient
-- python311Packages.python-keystoneclient.dist
-- python311Packages.python-manilaclient
-- python311Packages.python-manilaclient.dist
-- python311Packages.python-novaclient
-- python311Packages.python-novaclient.dist
-- python311Packages.python-openstackclient
-- python311Packages.python-openstackclient.dist
-- python311Packages.python-swiftclient
-- python311Packages.python-swiftclient.dist
-- python311Packages.scmrepo
-- python311Packages.scmrepo.dist
-- python311Packages.stestr
-- python311Packages.stestr.dist
-- python311Packages.tempest
-- python311Packages.tempest.dist
-- rabbitvcs
-- rabbitvcs.cli
-- rabbitvcs.dist
-- reno
-- reno.dist
-- vcstool
-- vcstool.dist
-- xandikos
-- xandikos.dist
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+these 2 paths will be fetched (0.01 MiB download, 0.11 MiB unpacked):
+  /nix/store/l35qi8ycgi26b62wzxzpfgm1i7a6za0s-nix-info
+  /nix/store/xrphcgmpj5kvh8gp2ni6vqlq07fpvl8j-DarwinTools-1
+copying path '/nix/store/xrphcgmpj5kvh8gp2ni6vqlq07fpvl8j-DarwinTools-1' from 'https://cache.nixos.org'...
+copying path '/nix/store/l35qi8ycgi26b62wzxzpfgm1i7a6za0s-nix-info' from 'https://cache.nixos.org'...
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.4.0, macOS 13.3.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/5v36rw1pmah970dyb7xgh7xd9pvxln05-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232689
