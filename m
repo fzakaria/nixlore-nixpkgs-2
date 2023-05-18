@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: volatility
-Date: Thu, 18 May 2023 14:22:56 +0000
-Message-ID: <232584.c1553140520@nixpkgs.nixlore.dev>
-In-Reply-To: <232584@nixpkgs.nixlore.dev>
-References: <232584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] base16384: 2.2.2 -> 2.2.3
+Date: Thu, 18 May 2023 14:26:12 +0000
+Message-ID: <232616.r1432817439@nixpkgs.nixlore.dev>
+In-Reply-To: <232616@nixpkgs.nixlore.dev>
+References: <232616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232584#issuecomment-1553140520
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232616#pullrequestreview-1432817439
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-volatility 3 is already packaged. We probably want to either fix volatility or mark it as broken.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
