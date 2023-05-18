@@ -1,78 +1,82 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python310Packages.image-diff: init at 0.2.2
-Date: Thu, 18 May 2023 11:06:41 +0000
-Message-ID: <232600.patch.37ace213dbc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python310Packages.diffimg: init at 0.3.0
+Date: Thu, 18 May 2023 11:06:42 +0000
+Message-ID: <232600.patch.c77696250bad@nixpkgs.nixlore.dev>
 In-Reply-To: <232600@nixpkgs.nixlore.dev>
 References: <232600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232600/commits/37ace213dbc58714b6c61cf8fd906f8275efa2ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232600/commits/c77696250badfb62efb8a7fbf527a3338c6bb887
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/image-diff/default.nix     | 39 +++++++++++++++++++
+ .../python-modules/diffimg/default.nix        | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/image-diff/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/diffimg/default.nix
 
-diff --git a/pkgs/development/python-modules/image-diff/default.nix b/pkgs/development/python-modules/image-diff/default.nix
+diff --git a/pkgs/development/python-modules/diffimg/default.nix b/pkgs/development/python-modules/diffimg/default.nix
 new file mode 100644
-index 000000000000..d120737c3ffc
+index 000000000000..e5afcdf8cdf1
 --- /dev/null
-+++ b/pkgs/development/python-modules/image-diff/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/diffimg/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
-+, python
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pillow
-+, click
-+, click-default-group
-+, pytestCheckHook
++, unittestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "image-diff";
-+  version = "0.2.2";
++  pname = "diffimg";
++  version = "0.3.0"; # github recognized 0.1.3, there's a v0.1.5 tag and setup.py says 0.3.0
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "simonw";
-+    repo = "image-diff";
-+    rev = version;
-+    hash = "sha256-AQykJNvBgVjmPVTwJOX17eKWelqvZZieq/giid8GYAY=";
++    owner = "nicolashahn";
++    repo = "diffimg";
++    rev = "b82f0bb416f100f9105ccccf1995872b29302461";
++    hash = "sha256-H/UQsqyfdnlESBe7yRu6nK/0dakQkAfeFaZNwjCMvdM=";
 +  };
++
++  # it imports the wrong diff,
++  # fix offered to upstream https://github.com/nicolashahn/diffimg/pull/6
++  postPatch = ''
++    substituteInPlace diffimg/test.py \
++      --replace "from diff import diff" "from diffimg.diff import diff"
++  '';
 +
 +  propagatedBuildInputs = [
 +    pillow
-+    click
-+    click-default-group
 +  ];
 +
-+  pythonImportsCheck = [ "image_diff" ];
++  pythonImportsCheck = [ "diffimg" ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
 +
 +  meta = with lib; {
-+    description = "CLI tool for comparing images";
-+    homepage = "https://github.com/simonw/image-diff";
-+    license = licenses.asl20;
++    description = "Differentiate images in python - get a ratio or percentage difference, and generate a diff image";
++    homepage = "https://github.com/nicolashahn/diffimg";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ evils ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f6ae01f8bea8..d84df0f3c795 100644
+index d84df0f3c795..af2f5703b3bf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4865,6 +4865,8 @@ self: super: with self; {
+@@ -2549,6 +2549,8 @@ self: super: with self; {
  
-   imageio-ffmpeg = callPackage ../development/python-modules/imageio-ffmpeg { };
+   diff-match-patch = callPackage ../development/python-modules/diff-match-patch { };
  
-+  image-diff = callPackage ../development/python-modules/image-diff { };
++  diffimg = callPackage ../development/python-modules/diffimg { };
 +
-   image-go-nord = callPackage ../development/python-modules/image-go-nord { };
+   digital-ocean = callPackage ../development/python-modules/digitalocean { };
  
-   imagesize = callPackage ../development/python-modules/imagesize { };
+   digi-xbee = callPackage ../development/python-modules/digi-xbee { };
