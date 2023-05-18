@@ -1,40 +1,41 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] faust: replace qt4 with qt5
-Date: Wed, 17 May 2023 15:11:23 +0000
-Message-ID: <215561.rc1196680405@nixpkgs.nixlore.dev>
-In-Reply-To: <215561.rc1195585412@nixpkgs.nixlore.dev>
-References: <215561@nixpkgs.nixlore.dev> <215561.rc1195585412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] input-leap: init at unstable-2023-05-24
+Date: Thu, 18 May 2023 10:07:28 +0000
+Message-ID: <216003.rc1197640737@nixpkgs.nixlore.dev>
+In-Reply-To: <216003.patch.22c78c53de3e@nixpkgs.nixlore.dev>
+References: <216003@nixpkgs.nixlore.dev> <216003.patch.22c78c53de3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215561#discussion_r1196680405
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216003#discussion_r1197640737
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/faust/faust2jaqt.nix b/pkgs/applications/audio/faust/faust2jaqt.nix
-> @@ -17,10 +19,35 @@ faust.wrapWithBuildEnv {
+> diff --git a/pkgs/applications/misc/input-leap/default.nix b/pkgs/applications/misc/input-leap/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +  # append the wrapping code to the compilation script (cat line)
-> +  # prevent the qmake error when running the script (sed line)
-> +  preFixup = ''
-> +    for script in "$out"/bin/*; do
-> +      echo $script
-> +      cat ${wrapBinary} >> $script
-> +      sed -i "/QMAKE=/c\ QMAKE="${qtbase.dev}/bin/qmake"" $script
-> +    done
+> +  ]);
+> +  nativeBuildInputs = [ pkgconfig cmake wrapGAppsHook qttools ];
+> +
+> +  postFixup = ''
+> +    substituteInPlace "$out/share/applications/input-leap.desktop" --replace "Exec=barrier" "Exec=$out/bin/input-leap"
+> +  '';
+> +
+> +  qtWrapperArgs = [ ''--prefix PATH : ${lib.makeBinPath [ openssl ]}'' ];
 
-That leaves me with:
-```bash
-source /nix/store/l84drzijhk1ilnn3yvv2r42wh2lj43ni-make-shell-wrapper-hook/nix-support/setup-hook
-for p in $FILES; do
-  workpath=$PWD
-  cd -- "$(dirname "$p")"
-  binary=$(basename --suffix=.dsp "$p")
-  mv $binary ."$binary"-wrapped
-  makeWrapper "./.$binary-wrapped" ".$binary-temp" --set QT_PLUGIN_PATH "/nix/store/rzp9gihz7rfg9l59gjpzavy2wrg7vjdj-qtbase-5.15.9-bin/lib/qt-5.15.9/plugins"
-  mv ".$binary-temp" "$binary"
-  sed -i $binary -e s@exec@cd /nix/store/smcpmkfc7bx90ry7wmr6nckg83anjj0k-stdenv-linux && exec@g
-  cd $workpath
-done
+This ends up double wrapping, maybe something like
+
 ```
+  dontWrapGApps = true;
+
+  # Arguments to be passed to `makeWrapper`, only used by qt5’s mkDerivation
+  preFixup = ''
+    qtWrapperArgs+=(
+      "''${gappsWrapperArgs[@]}"
+        --prefix PATH : "${lib.makeBinPath [ openssl ]}"
+    )
+  '';
+```
+
+See https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-common-issues-double-wrapped
