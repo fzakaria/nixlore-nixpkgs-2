@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcaddy: 0.3.3 -> 0.3.4
-Date: Thu, 18 May 2023 11:34:08 +0000
-Message-ID: <232587.merged.1684409648@nixpkgs.nixlore.dev>
-In-Reply-To: <232587@nixpkgs.nixlore.dev>
-References: <232587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraria-server: add dependency
+Date: Thu, 18 May 2023 11:34:09 +0000
+Message-ID: <232591.c1552925826@nixpkgs.nixlore.dev>
+In-Reply-To: <232591@nixpkgs.nixlore.dev>
+References: <232591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232587
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232591#issuecomment-1552925826
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1fe0aedb70a2016f2cd18c566c1a0296674fc80.
+@ncfavier does that mean I shouldn't patch it for now and wait for `autoPatchelfHookWithLibgcc`?
