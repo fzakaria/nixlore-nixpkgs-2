@@ -1,15 +1,36 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: All syncthing folders are always enabled
-Date: Thu, 18 May 2023 20:19:38 +0000
-Message-ID: <232574.closed.1684441178@nixpkgs.nixlore.dev>
-In-Reply-To: <232574@nixpkgs.nixlore.dev>
-References: <232574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reindeer: init at unstable-2023-05-18
+Date: Thu, 18 May 2023 20:21:07 +0000
+Message-ID: <232699.rc1198267455@nixpkgs.nixlore.dev>
+In-Reply-To: <232699.patch.faf9b69f8dd4@nixpkgs.nixlore.dev>
+References: <232699@nixpkgs.nixlore.dev> <232699.patch.faf9b69f8dd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232574
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232699#discussion_r1198267455
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/tools/reindeer/default.nix b/pkgs/development/tools/reindeer/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    {
+> +      description = "Reindeer is a tool which takes Rust Cargo dependencies and generates Buck build rules";
+> +      homepage = "https://github.com/facebookincubator/reindeer";
+> +      license = with licenses; [ mit ];
+> +      maintainers = with maintainers; [ nickgerace ];
+> +    };
+> +
+> +  passthru.updateScript = nix-update-script { };
+
+```suggestion
+  passthru.updateScript = nix-update-script { };
+
+  meta = with lib; {
+    description = "Reindeer is a tool which takes Rust Cargo dependencies and generates Buck build rules";
+    homepage = "https://github.com/facebookincubator/reindeer";
+    license = with licenses; [ mit ];
+    maintainers = with maintainers; [ nickgerace ];
+  };
+```
