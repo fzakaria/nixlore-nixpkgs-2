@@ -1,17 +1,27 @@
-From: "1sixth" <1sixth@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird crashes on startup if hardware acceleration is enabled
-Date: Thu, 18 May 2023 16:47:32 +0000
-Message-ID: <231347.c1553332729@nixpkgs.nixlore.dev>
-In-Reply-To: <231347@nixpkgs.nixlore.dev>
-References: <231347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.cnvkit: Change to use pytest and build on current master
+Date: Thu, 18 May 2023 17:22:39 +0000
+Message-ID: <231118.rc1198083238@nixpkgs.nixlore.dev>
+In-Reply-To: <231118.rc1197703757@nixpkgs.nixlore.dev>
+References: <231118@nixpkgs.nixlore.dev> <231118.rc1197703757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231347#issuecomment-1553332729
-X-GitHub-Login: 1sixth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231118#discussion_r1198083238
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My guess is Nvidia. I have the exact same issue on a hybrid device, where thunderbird and firefox esr will crash upon being launched with nvidia-offload.
+> diff --git a/pkgs/development/python-modules/apricot-select/default.nix b/pkgs/development/python-modules/apricot-select/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  nativeCheckInputs = [ python ];
+> +
+> +  checkPhase = ''
+> +    ${python.interpreter} setup.py test
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "apricot implements submodular optimization for the purpose of selecting subsets of massive data sets to train machine learning models quickly.";
 
-I'm also using a hybrid device. `firefox-esr` and `thunderbird` start working again after ditching NVIDIA driver.
+There is no changelog for the current version that I can find. The only one available on github is 0.5.0. Pypi also seems to show no changelog.
