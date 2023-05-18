@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-22.11] libcap: backport 2.69 security fixes
-Date: Thu, 18 May 2023 01:53:03 +0000
-Message-ID: <232537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcap: backport 2.69 security fixes
+Date: Thu, 18 May 2023 01:53:04 +0000
+Message-ID: <232537.patch.bcec00b485e3@nixpkgs.nixlore.dev>
+In-Reply-To: <232537@nixpkgs.nixlore.dev>
+References: <232537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232537/commits/bcec00b485e31b6ee67b1ee701f35d4fb6090a14
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,38 @@ Content-Transfer-Encoding: 8bit
 https://www.x41-dsec.de/static/reports/X41-libcap-Code-Review-2023-OSTIF-Final-Report.pdf
 
 Fixes: CVE-2023-2602, CVE-2023-2603
-Related: #232529
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232537
-base-commit: 1db4bf941247b0e5b29364f426d63eea699407ae
+ pkgs/os-specific/linux/libcap/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/libcap/default.nix b/pkgs/os-specific/linux/libcap/default.nix
+index 75ba8710449d..24543e6d694c 100644
+--- a/pkgs/os-specific/linux/libcap/default.nix
++++ b/pkgs/os-specific/linux/libcap/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, buildPackages, fetchurl, attr, runtimeShell
++{ stdenv, lib, buildPackages, fetchurl, fetchpatch, attr, runtimeShell
+ , usePam ? !isStatic, pam ? null
+ , isStatic ? stdenv.hostPlatform.isStatic
+ }:
+@@ -14,6 +14,20 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-FcQO3tswA9cKKD/lh6NrfRnIs7VU4z+GEpwFmku0ZrI=";
+   };
+ 
++  patches = [
++    # https://www.x41-dsec.de/static/reports/X41-libcap-Code-Review-2023-OSTIF-Final-Report.pdf
++    (fetchpatch {
++      name = "CVE-2023-2602.patch";
++      url = "https://git.kernel.org/pub/scm/libs/libcap/libcap.git/patch/?id=bc6b36682f188020ee4770fae1d41bde5b2c97bb";
++      hash = "sha256-wV2rTzuwrPhl2Q9ytEB/VV2LXXz2urJC1YCDAm9LPcs=";
++    })
++    (fetchpatch {
++      name = "CVE-2023-2603.patch";
++      url = "https://git.kernel.org/pub/scm/libs/libcap/libcap.git/patch/?id=422bec25ae4a1ab03fd4d6f728695ed279173b18";
++      hash = "sha256-3n5ubap+FtxNwmXc8I7+ceq2gz2sb9zoMTHeL5MP1zw=";
++    })
++  ];
++
+   outputs = [ "out" "dev" "lib" "man" "doc" ]
+     ++ lib.optional usePam "pam";
+ 
