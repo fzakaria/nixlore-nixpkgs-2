@@ -1,16 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_26: init at 26.0
-Date: Thu, 18 May 2023 12:14:11 +0000
-Message-ID: <232278.c1552966463@nixpkgs.nixlore.dev>
-In-Reply-To: <232278@nixpkgs.nixlore.dev>
-References: <232278@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.CoLoR:_1.8.2_=E2=86=92_1.8.3?=
+Date: Thu, 18 May 2023 12:19:00 +0000
+Message-ID: <232214.c1552971313@nixpkgs.nixlore.dev>
+In-Reply-To: <232214@nixpkgs.nixlore.dev>
+References: <232214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232278#issuecomment-1552966463
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232214#issuecomment-1552971313
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-correct next to line 103, if you don't add the erlang_26 there, it doesn't get picked up as a new package.
-By default beam interpreters aren't build IIRC.
+Result of `nixpkgs-review pr 232214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- coqPackages.CoLoR
