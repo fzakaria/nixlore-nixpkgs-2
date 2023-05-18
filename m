@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: manual-config: use a non-random path for $buildRoot
-Date: Thu, 18 May 2023 15:00:24 +0000
-Message-ID: <232508.c1553194700@nixpkgs.nixlore.dev>
-In-Reply-To: <232508@nixpkgs.nixlore.dev>
-References: <232508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mcpelauncher: init at 0.9.0
+Date: Thu, 18 May 2023 15:08:52 +0000
+Message-ID: <232256.c1553208036@nixpkgs.nixlore.dev>
+In-Reply-To: <232256@nixpkgs.nixlore.dev>
+References: <232256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232508#issuecomment-1553194700
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232256#issuecomment-1553208036
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, did I misunderstand?  You're saying that keeping the build dir deterministic makes the build reproducible?
+Okay, it seems that msa is deprecated. https://github.com/minecraft-linux/msa-manifest/issues/3#issuecomment-1165362299
