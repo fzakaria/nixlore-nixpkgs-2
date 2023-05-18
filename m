@@ -1,26 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.invocations: 3.1.0 -> 3.3.0
-Date: Thu, 18 May 2023 19:30:23 +0000
-Message-ID: <232692.c1553541164@nixpkgs.nixlore.dev>
-In-Reply-To: <232692@nixpkgs.nixlore.dev>
-References: <232692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netlify-cli: Upgrade to nodejs_18
+Date: Thu, 18 May 2023 19:30:29 +0000
+Message-ID: <232617.r1433330953@nixpkgs.nixlore.dev>
+In-Reply-To: <232617@nixpkgs.nixlore.dev>
+References: <232617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232692#issuecomment-1553541164
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232617#pullrequestreview-1433330953
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+I manually tested on aarch64-darwin and x86_64-darwin since ofborg still hasn't gotten around to it. It builds fine, but that test is broken on darwin, both from this PR and from master (so it's not a regression)
 
-- python310Packages.invocations
-- python310Packages.invocations.dist
-- python310Packages.pytest-relaxed
-- python310Packages.pytest-relaxed.dist
-- python311Packages.invocations
-- python311Packages.invocations.dist
-- python311Packages.pytest-relaxed
-- python311Packages.pytest-relaxed.dist
+Thanks for handling this!
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
