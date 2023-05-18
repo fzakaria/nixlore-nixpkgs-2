@@ -1,15 +1,17 @@
-From: "Xyz00777" <Xyz00777@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: All syncthing folders are always enabled
-Date: Thu, 18 May 2023 08:28:31 +0000
-Message-ID: <232574.c1552719243@nixpkgs.nixlore.dev>
-In-Reply-To: <232574@nixpkgs.nixlore.dev>
-References: <232574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: Drop
+Date: Thu, 18 May 2023 08:32:28 +0000
+Message-ID: <232571.r1432283307@nixpkgs.nixlore.dev>
+In-Reply-To: <232571@nixpkgs.nixlore.dev>
+References: <232571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232574#issuecomment-1552719243
-X-GitHub-Login: Xyz00777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232571#pullrequestreview-1432283307
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry Im not deep enough in nixos to help but I contacted @Lassulus who helped me by my pr, I hope he or @doronbehar can help 🙈
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
