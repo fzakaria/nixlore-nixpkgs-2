@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.dash: 2.9.1 -> 2.9.3
-Date: Thu, 18 May 2023 02:01:56 +0000
-Message-ID: <232538.patch.777e203fb0fb@nixpkgs.nixlore.dev>
-In-Reply-To: <232538@nixpkgs.nixlore.dev>
-References: <232538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.edk2-pytool-library: init at 0.14.1
+Date: Thu, 18 May 2023 02:02:45 +0000
+Message-ID: <232383.merged.1684375365@nixpkgs.nixlore.dev>
+In-Reply-To: <232383@nixpkgs.nixlore.dev>
+References: <232383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232538/commits/777e203fb0fb45c9ac96bfee85a0e583a8adbc5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232383
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-index 613b825beba8..593ee26ff859 100644
---- a/pkgs/development/python-modules/dash/default.nix
-+++ b/pkgs/development/python-modules/dash/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "dash";
--  version = "2.9.1";
-+  version = "2.9.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "plotly";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-bxWSYDKKnsWs/bTRkIsNJ2hOIoHS2xhl4IIW+uEnbMU=";
-+    hash = "sha256-3Q9rp2V8TawT5yT3TBtdUgnMFqFGRNQCDhtgMb2dS6U=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 5c92b3ab83e1c1d688108f86895ca2f4d269b018.
