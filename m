@@ -1,28 +1,23 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] faust: replace qt4 with qt5
-Date: Thu, 18 May 2023 13:24:57 +0000
-Message-ID: <215561.rc1197823436@nixpkgs.nixlore.dev>
-In-Reply-To: <215561.rc1195587718@nixpkgs.nixlore.dev>
-References: <215561@nixpkgs.nixlore.dev> <215561.rc1195587718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] input-leap: init at unstable-2023-05-24
+Date: Thu, 18 May 2023 14:30:13 +0000
+Message-ID: <216003.c1553152994@nixpkgs.nixlore.dev>
+In-Reply-To: <216003@nixpkgs.nixlore.dev>
+References: <216003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215561#discussion_r1197823436
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216003#issuecomment-1553152994
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/faust/faust2alqt.nix b/pkgs/applications/audio/faust/faust2alqt.nix
-> @@ -1,15 +1,43 @@
-> [...]
-> +  # Wrap the binary coming out of the the compilation script, so it knows QT_PLUGIN_PATH
-> +  wrapBinary = writeText "wrapBinary" ''
-> +    source ${makeWrapper}/nix-support/setup-hook
-> +    for p in $FILES; do
-> +      workpath=$(pwd)
-> +      cd -- "$(dirname "$p")"
-> +      binary=$(basename --suffix=.dsp "$p")
-> +      mv $binary ."$binary"-wrapped
+Hey, one of the maintainers of Input Leap here.
 
-I cleaned up this part too now.
-When you use ``wrapProgram``, the double ``mv`` is not needed anymore.
+This PR looks like it does the job of what I was trying to accomplish with @KoviRobi on [this branch](https://github.com/shymega/nixpkgs/tree/add/input-leap).
+
+I have some feedback on this PR, which I'll review shortly. I have also raised this with @KoviRobi, who I think is going to look at this PR soon as well.
+
+With regards to Input Leap's next 'stable release', I can't say when that'll happen. There's quite a backlog, and we're also waiting for a PR to be rebased that adds Qt 6 support. Maybe we should come back to this PR when Qt 6 is merged? We'll be doing compiler flags for Qt 5/6 so that distros aren't left behind.
+
+Additionally, we recently merged `libei` support, and having support for that in the Nix package would be great - I see #232421 has already been opened.
