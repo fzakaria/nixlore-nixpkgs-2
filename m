@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] godns: 2.9.7 -> 2.9.8
-Date: Thu, 18 May 2023 03:14:00 +0000
-Message-ID: <232548.patch.5cc6776fe11d@nixpkgs.nixlore.dev>
-In-Reply-To: <232548@nixpkgs.nixlore.dev>
-References: <232548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] terraform-providers: update 2023-05-18
+Date: Thu, 18 May 2023 03:18:06 +0000
+Message-ID: <232549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232548/commits/5cc6776fe11dcce86105e4992b76f7000289ee62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232549
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/godns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/tools/networking/godns/default.nix b/pkgs/tools/networking/godns/default.nix
-index 6f9ae3253332..4f58c1db016d 100644
---- a/pkgs/tools/networking/godns/default.nix
-+++ b/pkgs/tools/networking/godns/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "godns";
--  version = "2.9.7";
-+  version = "2.9.8";
- 
-   src = fetchFromGitHub {
-     owner = "TimothyYe";
-     repo = "godns";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-In0v3WLxUofVaJ78HNDYWKJCjxk9q1GhDg6X2aGg91I=";
-+    hash = "sha256-Nfw3pDqdCeaUKi+MzNIuRTwJHSoUbkJfWRJTAGvkBOQ=";
-   };
- 
-   vendorHash = "sha256-iAU62/0MjzxwuMvIobhIZEqDJUpRqwEabnazH7jBRTE=";
+https://github.com/NixOS/nixpkgs/actions/runs/5010067301
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232549
+base-commit: ca2a9aba6b86d4fe2a97e017af2bd99ecab9ee66
