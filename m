@@ -1,23 +1,42 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraria-server: add dependency
-Date: Thu, 18 May 2023 11:02:29 +0000
-Message-ID: <232591.rc1197686769@nixpkgs.nixlore.dev>
-In-Reply-To: <232591.patch.52038c0d019c@nixpkgs.nixlore.dev>
-References: <232591@nixpkgs.nixlore.dev> <232591.patch.52038c0d019c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] kicad-unstable: 2023-04-14 -> 2023-06-24
+Date: Thu, 18 May 2023 11:06:40 +0000
+Message-ID: <232600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232591#discussion_r1197686769
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232600
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/terraria-server/default.nix b/pkgs/games/terraria-server/default.nix
-> @@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
->    };
->  
->    buildInputs = [ file ];
-> -  nativeBuildInputs = [ autoPatchelfHook unzip ];
-> +  nativeBuildInputs = [ autoPatchelfHook stdenv.cc.cc.libgcc unzip ];
+###### Description of changes
 
-This is a runtime dependency, so it should go in `buildInputs`.
+bump to latest master commit
+which now has `qa_cli` tests, which require `pytest-image-diff`, which requires `imgdiff` and `diffimg`
+(i initially packaged `image-diff` instead which is not needed, but it's packaged now...)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232600
+base-commit: e426af54ff8e59a89ca34436eb245b0fd32348b4
