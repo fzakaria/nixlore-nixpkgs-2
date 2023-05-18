@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/x11/hardware/libinput: enable by default
-Date: Thu, 18 May 2023 06:22:11 +0000
-Message-ID: <231293.c1552507443@nixpkgs.nixlore.dev>
-In-Reply-To: <231293@nixpkgs.nixlore.dev>
-References: <231293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.cnvkit: Change to use pytest and build on current master
+Date: Thu, 18 May 2023 09:50:07 +0000
+Message-ID: <231118.c1552811677@nixpkgs.nixlore.dev>
+In-Reply-To: <231118@nixpkgs.nixlore.dev>
+References: <231118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231293#issuecomment-1552507443
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231118#issuecomment-1552811677
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default build of what?
+> The `pysam` update fixes this build error. https://hydra.nixos.org/build/219869060 This commit is independent of the breaking change and should be split as a separate PR.
+
+Done!
