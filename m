@@ -1,47 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastly: 9.0.3 -> 10.0.1
-Date: Fri, 19 May 2023 06:49:52 +0000
-Message-ID: <232769.patch.2fc5317d9068@nixpkgs.nixlore.dev>
-In-Reply-To: <232769@nixpkgs.nixlore.dev>
-References: <232769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: 7.0.6 -> 7.0.8; fix kernel 6.3 module
+Date: Fri, 19 May 2023 06:52:08 +0000
+Message-ID: <232770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232769/commits/2fc5317d90680437f5563830f1e4ea5903e9858d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232770
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/fastly/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-index 48e5fa54de7c..e06777c13251 100644
---- a/pkgs/misc/fastly/default.nix
-+++ b/pkgs/misc/fastly/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "fastly";
--  version = "9.0.3";
-+  version = "10.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cR0XtTzdz400p/9b8NmFxWqsSMqLf3KJRekfkWbx/Zs=";
-+    hash = "sha256-khGg6TcbyJMn+hiBANhHA6IU6aODTA94AV7yCaELqrs=";
-     # The git commit is part of the `fastly version` original output;
-     # leave that output the same in nixpkgs. Use the `.git` directory
-     # to retrieve the commit SHA, and remove the directory afterwards,
-@@ -33,7 +33,7 @@ buildGoModule rec {
-     "cmd/fastly"
-   ];
- 
--  vendorHash = "sha256-Ch9TT5gPC8NpwuqkwHP+3HEFocWHrCZPC0T7+3VweVc=";
-+  vendorHash = "sha256-WF66oSkH46mA+WLazJ/qgfNSTXBbeWhbeBYIcP2Q3aQ=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Update virtualbox to 7.0.8.
+
+Fixes compatibility with kernel 6.3.
+
+Virtualbox now requires SDL2, but there is some issues with `configure` that still searchs for SDL1 (hence `fix-sdl.patch`).
+
+ZHF: https://github.com/NixOS/nixpkgs/issues/230712
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232770
+base-commit: b08b78b772a07f03fb338aa0bd3bfd27c6fe020c
