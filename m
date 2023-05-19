@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jdt-language-server crashes on startup
+Subject: Re: [PATCH 0/1] vimPlugins.sniprun: 1.3.1 -> 1.3.3
 Date: Fri, 19 May 2023 13:42:21 +0000
-Message-ID: <232822.c1554595129@nixpkgs.nixlore.dev>
-In-Reply-To: <232822@nixpkgs.nixlore.dev>
-References: <232822@nixpkgs.nixlore.dev>
+Message-ID: <232835.c1554595127@nixpkgs.nixlore.dev>
+In-Reply-To: <232835@nixpkgs.nixlore.dev>
+References: <232835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232822#issuecomment-1554595129
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232835#issuecomment-1554595127
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jdt-language-server is supposed to be used with a language server client, could you test this with your editor (with the required lsp plugins) and see if it still crashes?
+Result of `nixpkgs-review pr 232835` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vimPlugins.sniprun
