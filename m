@@ -1,42 +1,36 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "Tomas Antonio Lopez" <entropy.overseer@entropic.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mip: mark as broken on AArch64
-Date: Fri, 19 May 2023 11:17:33 +0000
-Message-ID: <232817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mip: mark as broken on aarch64
+Date: Fri, 19 May 2023 11:17:34 +0000
+Message-ID: <232817.patch.458800e9416b@nixpkgs.nixlore.dev>
+In-Reply-To: <232817@nixpkgs.nixlore.dev>
+References: <232817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232817/commits/458800e9416b8ad7d45d28372810acf2358f2a33
 X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Due to upstream issues (coin-or/python-mip#35, coin-or/python-mip#239), it is currently impractical to support this package on AArch64 machines.
-
-ZHF: #230712
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232817
-base-commit: b83961d3f0fadcd6d06b0130240c73ba8292d1d3
+ pkgs/development/python-modules/mip/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/mip/default.nix b/pkgs/development/python-modules/mip/default.nix
+index 00be8547c73d..e7ba8740cbbf 100644
+--- a/pkgs/development/python-modules/mip/default.nix
++++ b/pkgs/development/python-modules/mip/default.nix
+@@ -1,4 +1,4 @@
+-{ lib
++{ lib, stdenv
+ , buildPythonPackage
+ , cffi
+ , dos2unix
+@@ -73,6 +73,7 @@ buildPythonPackage rec {
+     downloadPage = "https://github.com/coin-or/python-mip/releases";
+     changelog = "https://github.com/coin-or/python-mip/releases/tag/${version}";
+     license = licenses.epl20;
++    broken = stdenv.isAarch64;
+     maintainers = with maintainers; [ nessdoor ];
+   };
+ }
