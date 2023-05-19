@@ -1,27 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pgadmin4: 7.0 -> 7.1
-Date: Fri, 19 May 2023 18:20:27 +0000
-Message-ID: <232012.rc1199249623@nixpkgs.nixlore.dev>
-In-Reply-To: <232012.rc1199218526@nixpkgs.nixlore.dev>
-References: <232012@nixpkgs.nixlore.dev> <232012.rc1199218526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.monokai-pro-nvim: init at 2023-05-13
+Date: Fri, 19 May 2023 21:07:59 +0000
+Message-ID: <231988.r1435139569@nixpkgs.nixlore.dev>
+In-Reply-To: <231988@nixpkgs.nixlore.dev>
+References: <231988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232012#discussion_r1199249623
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231988#pullrequestreview-1435139569
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/pgadmin/update.sh b/pkgs/tools/admin/pgadmin/update.sh
-> @@ -0,0 +1,130 @@
-> [...]
-> +printf "${GREEN}Done${NC}\n"
-> +
-> +##########################################
-> +# add the v1 `yarn.lock` file to nixpkgs #
-> +##########################################
-> +
-> +printf "${YELLOW}Copy files to nixpkgs${NC}\n"
-> +cp yarn.lock "$nixpkgs/pkgs/tools/admin/pgadmin/"
+Approved.
 
-why move? It gets deleted anyway later on
+Due to #232078, the update script fails to update `generated.nix` to actually add this plugin. I will merge this and open a follow-up PR to add this
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
