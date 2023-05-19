@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyvcd: 0.3.0 -> 0.4.0
-Date: Fri, 19 May 2023 06:00:47 +0000
-Message-ID: <232764.patch.0488b1a64f16@nixpkgs.nixlore.dev>
-In-Reply-To: <232764@nixpkgs.nixlore.dev>
-References: <232764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-auth: 2.17.3 -> 2.18.1
+Date: Fri, 19 May 2023 06:03:23 +0000
+Message-ID: <232663.c1554053765@nixpkgs.nixlore.dev>
+In-Reply-To: <232663@nixpkgs.nixlore.dev>
+References: <232663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232764/commits/0488b1a64f16059b0180a03e29ee243651f67f84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232663#issuecomment-1554053765
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvcd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The impact certainly seems like a few hundred broken builds.  (transitive ones, summed over Hydra's platforms)
 
-diff --git a/pkgs/development/python-modules/pyvcd/default.nix b/pkgs/development/python-modules/pyvcd/default.nix
-index f16a530530cf..ad79a35d5e04 100644
---- a/pkgs/development/python-modules/pyvcd/default.nix
-+++ b/pkgs/development/python-modules/pyvcd/default.nix
-@@ -8,13 +8,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.3.0";
-+  version = "0.4.0";
-   pname = "pyvcd";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ec4d9198bd20f9e07d78f6558ff8bcd45b172ee332e7e8a4588727eeb6a362bc";
-+    sha256 = "sha256-Mb4/UBRBqbjF3HJmD/e5z++bQ7ISGiPZb1htKGMnApA=";
-   };
- 
-   buildInputs = [ setuptools-scm ];
+/cc ZHF #230712
