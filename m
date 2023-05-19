@@ -1,38 +1,85 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "Benno Bielmeier" <nix@bbenno.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] whatsapp-chat-exporter: init at 0.9.1
-Date: Fri, 19 May 2023 00:31:29 +0000
-Message-ID: <232720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] whatsapp-chat-exporter: init at 0.9.1
+Date: Fri, 19 May 2023 00:31:30 +0000
+Message-ID: <232720.patch.ec5067be4d5a@nixpkgs.nixlore.dev>
+In-Reply-To: <232720@nixpkgs.nixlore.dev>
+References: <232720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232720/commits/ec5067be4d5ae53c164c9aac15905c192b60bdee
 X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232720
-base-commit: b37538b1c8a57bd555e8219f8a4f3d96daa530ae
+ .../misc/whatsapp-chat-exporter/default.nix   | 46 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/tools/misc/whatsapp-chat-exporter/default.nix
+
+diff --git a/pkgs/tools/misc/whatsapp-chat-exporter/default.nix b/pkgs/tools/misc/whatsapp-chat-exporter/default.nix
+new file mode 100644
+index 000000000000..a46273a99341
+--- /dev/null
++++ b/pkgs/tools/misc/whatsapp-chat-exporter/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, python3Packages
++, fetchFromGitHub
++
++, withEncryptedAndroid ? false
++, withCrypt12 ? false
++, withCrypt14 ? false
++, withCrypt15 ? false
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "whatsapp-chat-exporter";
++  version = "0.9.1";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "KnugiHK";
++    repo = "Whatsapp-Chat-Exporter";
++    rev = "refs/tags/${version}";
++    hash = "sha256-DvCYMfR9GgdP9rVpcoIR5nG9b4ToOBMG1a9OTvjfIiU=";
++  };
++
++  propagatedBuildInputs = with python3Packages; [
++    bleach
++    jinja2
++  ] ++ lib.optionals (withEncryptedAndroid || withCrypt15) [
++    pycryptodome
++    javaobj-py3
++  ] ++ lib.optionals (withCrypt12 || withCrypt14) [
++    pycryptodome
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/KnugiHK/Whatsapp-Chat-Exporter";
++    description = "WhatsApp database parser";
++    changelog = "https://github.com/KnugiHK/Whatsapp-Chat-Exporter/releases/tag/${version}";
++    longDescription = ''
++      A customizable Android and iPhone WhatsApp database parser that will give
++      you the history of your WhatsApp conversations inHTML and JSON. Android
++      Backup Crypt12, Crypt14 and Crypt15 supported.
++    '';
++    license = licenses.mit;
++    mainProgram = "wtsexporter";
++    maintainers = with maintainers; [ bbenno ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9c5c95f677b7..4d3a315d9533 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13571,6 +13571,8 @@ with pkgs;
+ 
+   whatip = callPackage ../tools/networking/whatip { };
+ 
++  whatsapp-chat-exporter = callPackage ../tools/misc/whatsapp-chat-exporter { };
++
+   whatweb = callPackage ../tools/security/whatweb { };
+ 
+   whipper = callPackage ../applications/audio/whipper { };
