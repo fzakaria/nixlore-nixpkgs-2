@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bcachefs-tools: unstable-2023-01-31 -> unstable-2023-05-13
-Date: Fri, 19 May 2023 14:35:14 +0000
-Message-ID: <231609.c1554688080@nixpkgs.nixlore.dev>
-In-Reply-To: <231609@nixpkgs.nixlore.dev>
-References: <231609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pretalx: init at 2.3.2
+Date: Fri, 19 May 2023 14:45:26 +0000
+Message-ID: <231684.rc1199049781@nixpkgs.nixlore.dev>
+In-Reply-To: <231684.patch.eebf10f83d2c@nixpkgs.nixlore.dev>
+References: <231684@nixpkgs.nixlore.dev> <231684.patch.eebf10f83d2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231609#issuecomment-1554688080
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231684#discussion_r1199049781
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seem to be issues with upgrading the filesystem at the moment, cf upstream bug: https://github.com/koverstreet/bcachefs-tools/issues/144, and this kernel error message: https://thermalpaste.technogothic.net/p/0UP17I.txt
+> diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
+> @@ -0,0 +1,406 @@
+> [...]
+> +        ] ++ lib.optionals (cfg.settings.database.backend == "mysql") [
+> +          "mysql.service"
+> +        ];
+> +        wantedBy = [
+> +          "multi-user.target"
+> +        ];
+> +        preStart = ''
+> +          mkdir -p $STATE_DIRECTORY/media
+
+`StateDirectory = [ "pretalx" "pretalx/media" ];` should work now I believe (it was a systemd bug which is fixed since a while)
