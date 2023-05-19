@@ -1,46 +1,92 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages311.pysha3: replace with safe-pysha3
-Date: Fri, 19 May 2023 14:19:36 +0000
-Message-ID: <232845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pysha3: replace with safe-pysha3
+Date: Fri, 19 May 2023 14:19:37 +0000
+Message-ID: <232845.patch.07f20d650872@nixpkgs.nixlore.dev>
+In-Reply-To: <232845@nixpkgs.nixlore.dev>
+References: <232845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232845/commits/07f20d6508726b8ec03ba8f8f98873316baa0db9
 X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Package is abandoned and vulnerable: tiran/pysha3#29
-- It also [breaks builds](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python311Packages.pysha3.x86_64-linux) due to tiran/pysha3#30
-- `safe-pysha3` is a drop-in replacement
-  - But the package name is different and may break builds, not sure if I should delete the alias?
-  - Also, `safe-pysha3` no longer supports Python < 3.9.
-
-ZHF: #230712
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232845
-base-commit: 486995ccc1c38df71c94bf96d82be59ea172dc6f
+ .../python-modules/eth-hash/default.nix        |  3 +--
+ .../python-modules/pysha3/default.nix          | 18 ------------------
+ pkgs/top-level/python-aliases.nix              |  1 +
+ pkgs/top-level/python-packages.nix             |  2 --
+ 4 files changed, 2 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pysha3/default.nix
+
+diff --git a/pkgs/development/python-modules/eth-hash/default.nix b/pkgs/development/python-modules/eth-hash/default.nix
+index 070fe454bdaf..f1b22597f2c3 100644
+--- a/pkgs/development/python-modules/eth-hash/default.nix
++++ b/pkgs/development/python-modules/eth-hash/default.nix
+@@ -3,7 +3,6 @@
+ , buildPythonPackage
+ , pythonOlder
+ , pytest
+-, pysha3
+ , safe-pysha3
+ , pycryptodome
+ }:
+@@ -32,7 +31,7 @@ buildPythonPackage rec {
+ 
+   passthru.optional-dependencies = {
+     pycryptodome = [ pycryptodome ];
+-    pysha3 = if pythonOlder "3.9" then [ pysha3 ] else [ safe-pysha3 ];
++    pysha3 = [ safe-pysha3 ];
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/python-modules/pysha3/default.nix b/pkgs/development/python-modules/pysha3/default.nix
+deleted file mode 100644
+index 8bdbb8601954..000000000000
+--- a/pkgs/development/python-modules/pysha3/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-{ lib, buildPythonPackage, fetchPypi, pythonOlder }:
+-
+-buildPythonPackage rec {
+-  pname = "pysha3";
+-  version = "1.0.2";
+-  disabled = pythonOlder "2.7";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "17kkjapv6sr906ib0r5wpldmzw7scza08kv241r98vffy9rqx67y";
+-  };
+-
+-  meta = {
+-    description = "Backport of hashlib.sha3 for 2.7 to 3.5";
+-    homepage = "https://github.com/tiran/pysha3";
+-    license = lib.licenses.psfl;
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 69ca3146cda7..1e84bbb2563c 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -225,6 +225,7 @@ mapAliases ({
+   Pyro4 = pyro4; # added 2023-02-19
+   Pyro5 = pyro5; # added 2023-02-19
+   PyRSS2Gen = pyrss2gen; # added 2023-02-19
++  pysha3 = throw "pysha3 has been removed, use safe-pysha3 instead"; # added 2023-05-20
+   pysmart-smartx = pysmart; # added 2021-10-22
+   pysparse = throw "pysparse has been abandoned upstream."; # added 2023-02-28
+   pyspotify = throw "pyspotify has been removed because Spotify stopped supporting libspotify"; # added 2022-05-29
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 903001e5e757..205d95ec4100 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9215,8 +9215,6 @@ self: super: with self; {
+ 
+   pysftp = callPackage ../development/python-modules/pysftp { };
+ 
+-  pysha3 = callPackage ../development/python-modules/pysha3 { };
+-
+   pyshp = callPackage ../development/python-modules/pyshp { };
+ 
+   pyside2-tools = toPythonModule (callPackage ../development/python-modules/pyside2-tools {
