@@ -1,26 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-repart: enable creating root partition
-Date: Fri, 19 May 2023 13:55:28 +0000
-Message-ID: <232533.rc1198988021@nixpkgs.nixlore.dev>
-In-Reply-To: <232533.rc1198961895@nixpkgs.nixlore.dev>
-References: <232533@nixpkgs.nixlore.dev> <232533.rc1198961895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/code-server: add tests and more command line options
+Date: Fri, 19 May 2023 14:28:24 +0000
+Message-ID: <232360.rc1199030014@nixpkgs.nixlore.dev>
+In-Reply-To: <232360.rc1196634377@nixpkgs.nixlore.dev>
+References: <232360@nixpkgs.nixlore.dev> <232360.rc1196634377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232533#discussion_r1198988021
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232360#discussion_r1199030014
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/repart.nix b/nixos/modules/system/boot/systemd/repart.nix
-> @@ -119,6 +145,11 @@ in
->        additionalUpstreamSystemUnits = [
->          "systemd-repart.service"
->        ];
-> +
-> +      services.systemd-repart = {
-> +        requires = [ "nixos-activation.service" ];
-> +        after = [ "nixos-activation.service" ];
+> diff --git a/nixos/modules/services/web-apps/code-server.nix b/nixos/modules/services/web-apps/code-server.nix
+> @@ -1,126 +1,237 @@
+> [...]
+> +        example = true;
+> +        description = lib.mdDoc ''
+> +          Disable update check.
+> +          Without this flag, code-server checks every 6 hours against the latest github release and
+> +          then notifies you once every week that a new release is available.
+> +        '';
+> +        type = lib.types.bool;
 > +      };
 
-Removed it.
+I've set the `--disable-update-check` flag enabled by default.
