@@ -1,46 +1,52 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isl_0_24: pull CC_FOR_BUILD
-Date: Fri, 19 May 2023 07:38:27 +0000
-Message-ID: <232776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isl_0_24: pull CC_FOR_BUILD
+Date: Fri, 19 May 2023 07:38:28 +0000
+Message-ID: <232776.patch.037e2285227e@nixpkgs.nixlore.dev>
+In-Reply-To: <232776@nixpkgs.nixlore.dev>
+References: <232776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232776/commits/037e2285227e4b48c318d3711964e0648eaf4955
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `isl_0_24` build on aarch64-linux fails due to missing $target-gcc wrapper: https://hydra.nixos.org/build/220002237
+Without the change `isl_0_24` build on aarch64-linux fails due to missing
+$target-gcc wrapper: https://hydra.nixos.org/build/220002237
 
     configure: error: in `/build/isl-0.24':
     configure: error: C compiler cannot create executables
     See `config.log' for more details
 
 ZHF #230712
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232776
-base-commit: 5b1bc788f578cd83d54b48bb057d6f6703ae7725
+ pkgs/development/libraries/isl/generic.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/isl/generic.nix b/pkgs/development/libraries/isl/generic.nix
+index fb71a3640663..31bd990645b5 100644
+--- a/pkgs/development/libraries/isl/generic.nix
++++ b/pkgs/development/libraries/isl/generic.nix
+@@ -5,7 +5,12 @@
+ , patches ? []
+ }:
+ 
+-{ lib, stdenv, fetchurl, gmp, autoreconfHook
++{ lib
++, stdenv
++, fetchurl
++, gmp
++, autoreconfHook
++, buildPackages
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -19,6 +24,7 @@ stdenv.mkDerivation {
+   inherit patches;
+ 
+   strictDeps = true;
++  depsBuildBuild = lib.optionals (lib.versionAtLeast version "0.24") [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = lib.optionals (stdenv.hostPlatform.isRiscV && lib.versionOlder version "0.24") [ autoreconfHook ];
+   buildInputs = [ gmp ];
+ 
