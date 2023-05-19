@@ -1,15 +1,46 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-hypervisor: 31.1 -> 32.0
-Date: Fri, 19 May 2023 14:19:31 +0000
-Message-ID: <232815.merged.1684505971@nixpkgs.nixlore.dev>
-In-Reply-To: <232815@nixpkgs.nixlore.dev>
-References: <232815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages311.pysha3: replace with safe-pysha3
+Date: Fri, 19 May 2023 14:19:36 +0000
+Message-ID: <232845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232815
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232845
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14cb2d574b8dcaeae1207bf83a3d231ff2b0ab60.
+###### Description of changes
+
+- Package is abandoned and vulnerable: tiran/pysha3#29
+- It also [breaks builds](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python311Packages.pysha3.x86_64-linux) due to tiran/pysha3#30
+- `safe-pysha3` is a drop-in replacement
+  - But the package name is different and may break builds, not sure if I should delete the alias?
+  - Also, `safe-pysha3` no longer supports Python < 3.9.
+
+ZHF: #230712
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232845
+base-commit: 486995ccc1c38df71c94bf96d82be59ea172dc6f
