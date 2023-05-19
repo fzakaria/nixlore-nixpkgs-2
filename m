@@ -1,45 +1,84 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.acebinf: remove; python3Packages.pyvcf: remove
-Date: Fri, 19 May 2023 11:11:03 +0000
-Message-ID: <232816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.acebinf: remove
+Date: Fri, 19 May 2023 11:11:04 +0000
+Message-ID: <232816.patch.5e97a1075620@nixpkgs.nixlore.dev>
+In-Reply-To: <232816@nixpkgs.nixlore.dev>
+References: <232816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232816/commits/5e97a1075620dfd2445d8cf037ec216cb86812ee
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-These libraries were introduced as dependencies of `truvari` but are no longer used.
-pyvcf depends on `use_2to3` and has been broken for over a year, so I removed them.
-
-related #155516
-
-cc @risicle, @scalavision
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This library was introduced as a dependency of "truvari" but is no
+longer used.
+Also, "pyvcf" on which it depends, cannot be built due to the removal of
+"use_2to3".
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232816
-base-commit: b83961d3f0fadcd6d06b0130240c73ba8292d1d3
+ .../python-modules/acebinf/default.nix        | 28 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 30 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/acebinf/default.nix
+
+diff --git a/pkgs/development/python-modules/acebinf/default.nix b/pkgs/development/python-modules/acebinf/default.nix
+deleted file mode 100644
+index 7889e007d83e..000000000000
+--- a/pkgs/development/python-modules/acebinf/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, pyvcf
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "ACEBinf";
+-  version = "1.0.2";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1168pny671l6zfm2vv1pwspnflmzi7f4v8yldjl7zlz0b9cm5zlz";
+-  };
+-
+-  buildInputs = [ pyvcf ];
+-
+-  # no tests
+-  doCheck = false;
+-  pythonImportsCheck = [ "acebinf" ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/ACEnglish/acebinf";
+-    description = "Collection of simple utilities used when building bioinformatics tools";
+-    license = licenses.unlicense;
+-    maintainers = with maintainers; [ ris ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 882c75b9aed8..bc530590cb13 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -34,6 +34,7 @@ in
+ 
+ mapAliases ({
+   abodepy = jaraco-abode; # added 2023-02-01
++  acebinf = throw "acebinf has been removed because it is abandoned and broken."; # Added 2023-05-19
+   aioh2 = throw "aioh2 has been removed because it is abandoned and broken."; # Added 2022-03-30
+   ansible-base = throw "ansible-base has been removed, because it is end of life"; # added 2022-03-30
+   ansible-doctor = throw "ansible-doctor has been promoted to a top-level attribute"; # Added 2023-05-16
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9f2309f864cf..68153a8f7647 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -28,8 +28,6 @@ self: super: with self; {
+ 
+   accupy = callPackage ../development/python-modules/accupy { };
+ 
+-  acebinf = callPackage ../development/python-modules/acebinf { };
+-
+   acme = callPackage ../development/python-modules/acme { };
+ 
+   acme-tiny = callPackage ../development/python-modules/acme-tiny { };
