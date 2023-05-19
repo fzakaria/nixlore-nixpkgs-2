@@ -1,27 +1,21 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixelfed: 0.11.5 -> 0.11.6
-Date: Fri, 19 May 2023 14:50:52 +0000
-Message-ID: <231911.rc1199055616@nixpkgs.nixlore.dev>
-In-Reply-To: <231911.rc1198298810@nixpkgs.nixlore.dev>
-References: <231911@nixpkgs.nixlore.dev> <231911.rc1198298810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/river: init module
+Date: Fri, 19 May 2023 14:53:34 +0000
+Message-ID: <232011.rc1199058648@nixpkgs.nixlore.dev>
+In-Reply-To: <232011.patch.8f421acbc591@nixpkgs.nixlore.dev>
+References: <232011@nixpkgs.nixlore.dev> <232011.patch.8f421acbc591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231911#discussion_r1199055616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232011#discussion_r1199058648
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/pixelfed/composer-env.nix b/pkgs/servers/web-apps/pixelfed/composer-env.nix
-> @@ -4,16 +4,11 @@
-> [...]
-> -
-> -  filterSrc = src:
-> -    builtins.filterSource (path: type: type != "directory" || (baseNameOf path != ".git" && baseNameOf path != ".git" && baseNameOf path != ".svn")) src;
-> -
->    buildZipPackage = { name, src }:
->      stdenv.mkDerivation {
->        inherit name src;
-> -      nativeBuildInputs = [ unzip ];
+> diff --git a/nixos/modules/programs/wayland/wayland-session.nix b/nixos/modules/programs/wayland/wayland-session.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, ... }: with lib; {
+> +
 
-I think I used a master with some fixes but that's not impossible
+```suggestion
+```
