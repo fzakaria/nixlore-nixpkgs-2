@@ -1,15 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.query: 0.79.0 -> 0.80.0
-Date: Fri, 19 May 2023 13:04:53 +0000
-Message-ID: <232831.merged.1684501493@nixpkgs.nixlore.dev>
-In-Reply-To: <232831@nixpkgs.nixlore.dev>
-References: <232831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ueberzugpp: 2.8.1 -> 2.8.3
+Date: Fri, 19 May 2023 13:08:25 +0000
+Message-ID: <232795.c1554547442@nixpkgs.nixlore.dev>
+In-Reply-To: <232795@nixpkgs.nixlore.dev>
+References: <232795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232831
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232795#issuecomment-1554547442
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5c8528b1cd03fb8a7b97143ed0a30c6cbe196f7.
+Result of `nixpkgs-review pr 232795` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- ueberzugpp
+- ytfzf
