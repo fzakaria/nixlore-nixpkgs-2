@@ -1,35 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loganalyzer: init at 23.5.1
-Date: Fri, 19 May 2023 06:07:14 +0000
-Message-ID: <232631.rc1198580127@nixpkgs.nixlore.dev>
-In-Reply-To: <232631.patch.97c45e2f5b2f@nixpkgs.nixlore.dev>
-References: <232631@nixpkgs.nixlore.dev> <232631.patch.97c45e2f5b2f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hikari: init at 2.0.0.dev124
+Date: Fri, 19 May 2023 06:12:39 +0000
+Message-ID: <232557.rc1198583348@nixpkgs.nixlore.dev>
+In-Reply-To: <232557.rc1197562558@nixpkgs.nixlore.dev>
+References: <232557@nixpkgs.nixlore.dev> <232557.rc1197562558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232631#discussion_r1198580127
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232557#discussion_r1198583348
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/loganalyzer/default.nix b/pkgs/development/tools/loganalyzer/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/development/python-modules/hikari-python/default.nix b/pkgs/development/python-modules/hikari-python/default.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +  buildPhase = ''
-> +    qmake ${appname}.pro CONFIG+=release
-> +    make
-> +  '';
+> +, pytest-asyncio
+> +, mock
+> +  # Opts
+> +, enableRestServer ? false
+> +}:
 > +
-> +  installPhase = ''
-> +    install -vD ${appname} $out/bin/${pname}
-> +  '';
+> +buildPythonPackage rec {
+> +  pname = "hikari-python";
 
-```suggestion
-  installPhase = ''
-    runHook preInstall
-    
-    install -vD ${appname} $out/bin/${pname}
-    
-    runHook postInstall
-  '';
-```
+I've changed the name to plain `hikari` and it doesn't look like anything else broke... my bad!
