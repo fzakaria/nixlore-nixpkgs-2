@@ -1,15 +1,31 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages311.pysha3: replace with safe-pysha3
-Date: Fri, 19 May 2023 14:28:53 +0000
-Message-ID: <232845.c1554675390@nixpkgs.nixlore.dev>
-In-Reply-To: <232845@nixpkgs.nixlore.dev>
-References: <232845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pims: ignore also PendingDeprecationWarning
+Date: Fri, 19 May 2023 14:30:24 +0000
+Message-ID: <232840.c1554679133@nixpkgs.nixlore.dev>
+In-Reply-To: <232840@nixpkgs.nixlore.dev>
+References: <232840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232845#issuecomment-1554675390
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232840#issuecomment-1554679133
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, assuming the packages would have otherwise been built successfully, this breaks builds for python < 3.9. This only affects eth-hash as far as I can tell.
+Result of `nixpkgs-review pr 232840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages failed to build:
+
+- python310Packages.dask-image
+- python310Packages.dask-image.dist
+- python310Packages.stytra
+- python310Packages.stytra.dist
+- python311Packages.dask-image
+- python311Packages.dask-image.dist
+
+  4 packages built:
+
+- python310Packages.pims
+- python310Packages.pims.dist
+- python311Packages.pims
+- python311Packages.pims.dist
