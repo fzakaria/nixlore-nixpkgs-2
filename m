@@ -1,36 +1,37 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/57] haskellPackages.hls-test-utils: remove unneeded patch
-Date: Fri, 19 May 2023 23:47:18 +0000
-Message-ID: <232914.patch.7dd51c298d7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/57] haskell.packages.ghc94.cborg: remove unneeded patch
+Date: Fri, 19 May 2023 23:47:19 +0000
+Message-ID: <232914.patch.1388b98f13f3@nixpkgs.nixlore.dev>
 In-Reply-To: <232914@nixpkgs.nixlore.dev>
 References: <232914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232914/commits/7dd51c298d7c1cefe8cc10c0f8e5e93916c6c43a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232914/commits/1388b98f13f3a1e1ffd1e0dfb4398780205d6da1
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ .../haskell-modules/configuration-ghc-9.4.x.nix           | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index f9337c496169..35ec2f6d297c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -130,13 +130,6 @@ self: super: {
-     apply-refact = self.apply-refact_0_11_0_0;
-   };
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+index b2d32bf32c00..2d02849c4caa 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+@@ -190,14 +190,6 @@ in {
+   # https://github.com/kowainik/relude/issues/436
+   relude = dontCheck (doJailbreak super.relude);
  
--  hls-test-utils = appendPatch (fetchpatch {
--    name = "hls-test-utils-ghcide-1.10-compat.patch";
--    url = "https://github.com/haskell/haskell-language-server/commit/014c8f90249f11a8dfa1286e67d452ccfb42b2d0.patch";
--    relative = "hls-test-utils";
--    hash = "sha256-sBuqSmgCQSgbXV6KPEZcIP09wbx81q5xjSg7/slH2HQ=";
--  }) super.hls-test-utils;
+-  # Fixes compilation failure with GHC >= 9.4 on aarch64-* due to an API change
+-  cborg = appendPatch (pkgs.fetchpatch {
+-    name = "cborg-support-ghc-9.4.patch";
+-    url = "https://github.com/well-typed/cborg/pull/304.diff";
+-    sha256 = "sha256-W4HldlESKOVkTPhz9nkFrvbj9akCOtF1SbIt5eJqtj8=";
+-    relative = "cborg";
+-  }) super.cborg;
 -
-   hls-rename-plugin = if lib.versionAtLeast super.ghc.version "9.4" then overrideCabal
-     (drv: {
-       prePatch = drv.prePatch or "" + ''
+   ormolu = doDistribute self.ormolu_0_5_3_0;
+   # https://github.com/tweag/ormolu/issues/941
+   fourmolu = overrideCabal (drv: {
