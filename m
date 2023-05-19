@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [22.11] kernel updates
-Date: Fri, 19 May 2023 11:18:12 +0000
-Message-ID: <232635.merged.1684495092@nixpkgs.nixlore.dev>
-In-Reply-To: <232635@nixpkgs.nixlore.dev>
-References: <232635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bfscripts: init at unstable-2023-05-15
+Date: Fri, 19 May 2023 11:28:50 +0000
+Message-ID: <232791.r1434261559@nixpkgs.nixlore.dev>
+In-Reply-To: <232791@nixpkgs.nixlore.dev>
+References: <232791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232635
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232791#pullrequestreview-1434261559
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 30cfbf6e7fe902d5a4757f4d94955e08d30ba500.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
