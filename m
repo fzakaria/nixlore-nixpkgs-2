@@ -1,55 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alpine: pull CC_FOR_BUILD
-Date: Fri, 19 May 2023 07:00:36 +0000
-Message-ID: <232772.patch.38ed4d99adb2@nixpkgs.nixlore.dev>
-In-Reply-To: <232772@nixpkgs.nixlore.dev>
-References: <232772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loganalyzer: init at 23.5.1
+Date: Fri, 19 May 2023 07:02:38 +0000
+Message-ID: <232631.rc1198617147@nixpkgs.nixlore.dev>
+In-Reply-To: <232631.rc1198573535@nixpkgs.nixlore.dev>
+References: <232631@nixpkgs.nixlore.dev> <232631.rc1198573535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232772/commits/38ed4d99adb22bb5b20d44cdea4b687240223dd3
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232631#discussion_r1198617147
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change alpine build on aarch64-linux fails due to missing
-$target-gcc wrapper: https://hydra.nixos.org/build/219995705
+> diff --git a/pkgs/development/tools/loganalyzer/default.nix b/pkgs/development/tools/loganalyzer/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  pname = "loganalyzer";
+> +  appname = "LogAnalyzer";
+> +  version = "23.5.0";
+> +in
+> +stdenv.mkDerivation {
+> +  inherit pname appname version;
+> +
+> +  src = fetchurl {
 
-    checking whether the C compiler works... no
-    configure: error: in `/build/alpine':
-    configure: error: C compiler cannot create executables
----
- .../networking/mailreaders/alpine/default.nix    | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/alpine/default.nix b/pkgs/applications/networking/mailreaders/alpine/default.nix
-index 99304cfef08d..82239761190e 100644
---- a/pkgs/applications/networking/mailreaders/alpine/default.nix
-+++ b/pkgs/applications/networking/mailreaders/alpine/default.nix
-@@ -1,5 +1,15 @@
--{ lib, stdenv, fetchgit, ncurses, tcl, openssl, pam, libkrb5
--, openldap, libxcrypt, gitUpdater
-+{ lib
-+, stdenv
-+, fetchgit
-+, buildPackages
-+, ncurses
-+, tcl
-+, openssl
-+, pam
-+, libkrb5
-+, openldap
-+, libxcrypt
-+, gitUpdater
- }:
- 
- stdenv.mkDerivation rec {
-@@ -12,6 +22,8 @@ stdenv.mkDerivation rec {
-     hash = "sha256-cJyUBatQBjD6RG+jesJ0JRhWghPRBACc/HQl+2aCTd0=";
-   };
- 
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+
-   buildInputs = [
-     ncurses tcl openssl pam libkrb5 openldap libxcrypt
-   ];
+Ah, `fetchSubmodules` does it, I found `fetchSubmodule` yesterday, and it didn't work. 😉
