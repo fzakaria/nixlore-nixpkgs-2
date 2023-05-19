@@ -1,44 +1,54 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Add vimPlugins.{base46,nvterm,nvchad-extensions,nvchad-ui,nvchad}
-Date: Fri, 19 May 2023 16:34:07 +0000
-Message-ID: <232855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] vimPlugins.base46: init at unstable-2023-05-06
+Date: Fri, 19 May 2023 16:34:08 +0000
+Message-ID: <232855.patch.a8c242fce0f2@nixpkgs.nixlore.dev>
+In-Reply-To: <232855@nixpkgs.nixlore.dev>
+References: <232855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232855/commits/a8c242fce0f2c623e9f4e89c9a1d06c18cee2761
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-base46: https://github.com/nvchad/base46/
-nvterm: https://github.com/nvchad/nvterm/
-nvchad-extensions: https://github.com/nvchad/extensions/
-nvchad-ui: https://github.com/nvchad/ui/
-nvchad: https://github.com/nvchad/nvchad/
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232855
-base-commit: b08b78b772a07f03fb338aa0bd3bfd27c6fe020c
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index b4c320f3b284..b07c646f014d 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -953,6 +953,18 @@ final: prev:
+     meta.homepage = "https://github.com/chriskempson/base16-vim/";
+   };
+ 
++  base46 = buildVimPluginFrom2Nix {
++    pname = "base46";
++    version = "unstable-2023-05-06";
++    src = fetchFromGitHub {
++      owner = "nvchad";
++      repo = "base46";
++      rev = "bad87b034430b0241d03868c3802c2f1a4e0b4be";
++      sha256 = "1nplnd4f5wzwkbbfw9nnpm3jdy0il4wbqh5gdnbh9xmldb3lf376";
++    };
++    meta.homepage = "https://github.com/nvchad/base46/";
++  };
++
+   bat-vim = buildVimPluginFrom2Nix {
+     pname = "bat.vim";
+     version = "2022-11-14";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 60dd01d9244d..34f068f7300d 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -78,6 +78,7 @@ https://github.com/taybart/b64.nvim/,HEAD,
+ https://github.com/romgrk/barbar.nvim/,,
+ https://github.com/utilyre/barbecue.nvim/,,
+ https://github.com/chriskempson/base16-vim/,,
++https://github.com/nvchad/base46/,HEAD,
+ https://github.com/jamespwilliams/bat.vim/,HEAD,
+ https://github.com/vim-scripts/bats.vim/,,
+ https://github.com/rbgrouleff/bclose.vim/,,
