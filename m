@@ -1,26 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager-openconnect: 1.2.8 -> 1.2.10
-Date: Fri, 19 May 2023 02:25:28 +0000
-Message-ID: <232649.rc1198483812@nixpkgs.nixlore.dev>
-In-Reply-To: <232649.patch.7798b4b06e6f@nixpkgs.nixlore.dev>
-References: <232649@nixpkgs.nixlore.dev> <232649.patch.7798b4b06e6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rapt-ble: 0.1.0 -> 0.1.1
+Date: Fri, 19 May 2023 02:29:09 +0000
+Message-ID: <232733.c1553918250@nixpkgs.nixlore.dev>
+In-Reply-To: <232733@nixpkgs.nixlore.dev>
+References: <232733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232649#discussion_r1198483812
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232733#issuecomment-1553918250
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/networkmanager/openconnect/default.nix b/pkgs/tools/networking/networkmanager/openconnect/default.nix
-> @@ -42,8 +42,9 @@ stdenv.mkDerivation rec {
->      libxml2
->      openconnect
->      networkmanager
-> -  ] ++ lib.optionals withGnome [
->      gtk3
-> +    webkitgtk # non-optional, requires gtk3
+Result of `nixpkgs-review pr 232733` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hmm, looks like it is needed for SSO: https://gitlab.gnome.org/GNOME/NetworkManager-openconnect/-/commit/1e86b388f190e556aa9b934517b3a26cc64959d3
+  3 packages built:
 
-Also `webkitgtk_4_1` should probably be used.
+- home-assistant-component-tests.rapt_ble
+- python310Packages.rapt-ble
+- python311Packages.rapt-ble
