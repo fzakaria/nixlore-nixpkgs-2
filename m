@@ -1,25 +1,16 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] writeArgbashShellApplication
-Date: Fri, 19 May 2023 15:52:36 +0000
-Message-ID: <223144.rc1199118853@nixpkgs.nixlore.dev>
-In-Reply-To: <223144@nixpkgs.nixlore.dev>
-References: <223144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_16: init
+Date: Fri, 19 May 2023 17:18:03 +0000
+Message-ID: <223282.c1554995438@nixpkgs.nixlore.dev>
+In-Reply-To: <223282@nixpkgs.nixlore.dev>
+References: <223282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223144#discussion_r1199118853
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223282#issuecomment-1554995438
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -350,6 +350,62 @@ rec {
->  
->        meta.mainProgram = name;
->      };
-> +  /*
-
-```suggestion
-
-  /*
-```
+@nedwill
+The problem for me was the use of the llvm `release_version` -- the derivation was trying to include a directory at `/16.0.1` while the actual location built by llvm 16 is just `/16`.
