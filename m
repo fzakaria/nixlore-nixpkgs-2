@@ -1,12 +1,12 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pgadmin4: 7.0 -> 7.1
-Date: Fri, 19 May 2023 18:17:13 +0000
-Message-ID: <232012.rc1199247296@nixpkgs.nixlore.dev>
-In-Reply-To: <232012.rc1199216471@nixpkgs.nixlore.dev>
-References: <232012@nixpkgs.nixlore.dev> <232012.rc1199216471@nixpkgs.nixlore.dev>
+Date: Fri, 19 May 2023 18:20:27 +0000
+Message-ID: <232012.rc1199249623@nixpkgs.nixlore.dev>
+In-Reply-To: <232012.rc1199218526@nixpkgs.nixlore.dev>
+References: <232012@nixpkgs.nixlore.dev> <232012.rc1199218526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232012#discussion_r1199247296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232012#discussion_r1199249623
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/admin/pgadmin/update.sh b/pkgs/tools/admin/pgadmin/update.sh
 > @@ -0,0 +1,130 @@
 > [...]
-> +cd "pgadmin4-$newest_version/web"
+> +printf "${GREEN}Done${NC}\n"
 > +
+> +##########################################
+> +# add the v1 `yarn.lock` file to nixpkgs #
+> +##########################################
 > +
-> +######################################
-> +# Convert the `yarn.lock` file to v1 #
-> +######################################
-> +
-> +printf "${YELLOW}Will now convert the v2 lockfile. This will download the npm packages to get the metadata.\n"
+> +printf "${YELLOW}Copy files to nixpkgs${NC}\n"
+> +cp yarn.lock "$nixpkgs/pkgs/tools/admin/pgadmin/"
 
-ok
+why move? It gets deleted anyway later on
