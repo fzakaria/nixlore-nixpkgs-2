@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pgadmin4: 7.0 -> 7.1
-Date: Fri, 19 May 2023 17:41:40 +0000
-Message-ID: <232012.rc1199217651@nixpkgs.nixlore.dev>
+Date: Fri, 19 May 2023 17:42:11 +0000
+Message-ID: <232012.rc1199218247@nixpkgs.nixlore.dev>
 In-Reply-To: <232012.patch.c3c2b4769e54@nixpkgs.nixlore.dev>
 References: <232012@nixpkgs.nixlore.dev> <232012.patch.c3c2b4769e54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232012#discussion_r1199217651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232012#discussion_r1199218247
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,130 @@
 > [...]
 > +printf "${GREEN}Done${NC}\n"
+> +popd
+> +rm -rf /tmp/pgadmin-update-script
 > +
-> +###########
-> +# cleanup #
-> +###########
+> +#############################################
+> +# Update the hashes in the default.nix file #
+> +#############################################
 > +
-> +rm yarn.lock adendum.lock
-> +mv yarn_v1.lock yarn.lock
 
-This should be done in a trap to also clean things up in case of an error
+```suggestion
+```
+that comment describes what is written in the line below and can be removed
