@@ -1,15 +1,19 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam-Run should not depend on Steam
-Date: Fri, 19 May 2023 15:41:34 +0000
-Message-ID: <232640.c1554770195@nixpkgs.nixlore.dev>
-In-Reply-To: <232640@nixpkgs.nixlore.dev>
-References: <232640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cz-cli: 4.2.4 -> 4.3.0
+Date: Fri, 19 May 2023 15:48:53 +0000
+Message-ID: <232846.c1554777844@nixpkgs.nixlore.dev>
+In-Reply-To: <232846@nixpkgs.nixlore.dev>
+References: <232846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232640#issuecomment-1554770195
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232846#issuecomment-1554777844
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #232284 we have a free steam-run again, but it's not well exposed yet (it's available as `steamPackages.steam-fhsenv-without-steam.run`).
+Result of `nixpkgs-review pr 232846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cz-cli
