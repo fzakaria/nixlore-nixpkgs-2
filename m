@@ -1,15 +1,18 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "gautaz" <gautaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: run tests depending on the platform features
-Date: Fri, 19 May 2023 13:53:43 +0000
-Message-ID: <230923.merged.1684504423@nixpkgs.nixlore.dev>
-In-Reply-To: <230923@nixpkgs.nixlore.dev>
-References: <230923@nixpkgs.nixlore.dev>
+Subject: Re: Neovim module: Filetype seems detected by filetype.lua but is not applied
+Date: Fri, 19 May 2023 15:31:27 +0000
+Message-ID: <230649.c1554758672@nixpkgs.nixlore.dev>
+In-Reply-To: <230649@nixpkgs.nixlore.dev>
+References: <230649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230923
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230649#issuecomment-1554758672
+X-GitHub-Login: gautaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76836deefd06ee4e9427617fa7a1de0ad895aa87.
+It seems the issue can be reproduced without using NixOS.
+So this might not be NixOS specific after all, see https://github.com/neovim/neovim/issues/23522#issuecomment-1554414133.
+
+I was unable to reproduce the issue in a more "debugger friendly" environment but the issue is still occurring with `home-manager`.
