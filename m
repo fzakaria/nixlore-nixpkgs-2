@@ -1,40 +1,105 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arrayfire: fix build on darwin
-Date: Fri, 19 May 2023 15:30:18 +0000
-Message-ID: <232852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arrayfire: fix build on darwin
+Date: Fri, 19 May 2023 15:30:19 +0000
+Message-ID: <232852.patch.f7c59ea08cbd@nixpkgs.nixlore.dev>
+In-Reply-To: <232852@nixpkgs.nixlore.dev>
+References: <232852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232852/commits/f7c59ea08cbda5bad1c3222db7c1662f2596cf6f
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF: #230712
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232852
-base-commit: fa727acb6833d10de38b51f8275debf3b6cb7056
+ .../libraries/arrayfire/default.nix           | 58 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 45 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/arrayfire/default.nix b/pkgs/development/libraries/arrayfire/default.nix
+index bc0da2ddea20..8692aa3017f7 100644
+--- a/pkgs/development/libraries/arrayfire/default.nix
++++ b/pkgs/development/libraries/arrayfire/default.nix
+@@ -1,9 +1,27 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
+-, opencl-clhpp, ocl-icd, fftw, fftwFloat
+-, blas, lapack, boost, mesa, libGLU, libGL
+-, freeimage, python3, clfft, clblas
+-, doxygen, buildDocs ? false
+-, cudaSupport ? false, cudatoolkit
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, pkg-config
++, opencl-clhpp
++, ocl-icd
++, fftw
++, fftwFloat
++, blas
++, lapack
++, boost
++, mesa
++, libGLU
++, libGL
++, freeimage
++, python3
++, clfft
++, clblas
++, doxygen
++, buildDocs ? false
++, cudaSupport ? false
++, cudatoolkit
++, darwin
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -48,14 +66,26 @@ stdenv.mkDerivation rec {
+   strictDeps = true;
+ 
+   buildInputs = [
+-    opencl-clhpp fftw fftwFloat
+-    blas lapack
+-    libGLU libGL
+-    mesa freeimage
+-    boost.out boost.dev
+-  ] ++ (lib.optional stdenv.isLinux ocl-icd)
+-    ++ (lib.optional cudaSupport cudatoolkit)
+-    ++ (lib.optional buildDocs doxygen);
++    opencl-clhpp
++    fftw
++    fftwFloat
++    blas
++    lapack
++    libGLU
++    libGL
++    mesa
++    freeimage
++    boost.out
++    boost.dev
++  ] ++ lib.optionals stdenv.isLinux [
++    ocl-icd
++  ] ++ lib.optionals cudaSupport [
++    cudatoolkit
++  ] ++ lib.optionals buildDocs [
++    doxygen
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk_11_0.frameworks.Accelerate
++  ];
+ 
+   meta = with lib; {
+     description = "A general-purpose library for parallel and massively-parallel computations";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b03392cf33e..e1bf4acd6f13 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19577,7 +19577,7 @@ with pkgs;
+ 
+   armadillo = callPackage ../development/libraries/armadillo { };
+ 
+-  arrayfire = callPackage ../development/libraries/arrayfire { };
++  arrayfire = darwin.apple_sdk_11_0.callPackage ../development/libraries/arrayfire { };
+ 
+   arrow-cpp = callPackage ../development/libraries/arrow-cpp { };
+ 
