@@ -1,46 +1,55 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alpine: pull CC_FOR_BUILD
-Date: Fri, 19 May 2023 07:00:35 +0000
-Message-ID: <232772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alpine: pull CC_FOR_BUILD
+Date: Fri, 19 May 2023 07:00:36 +0000
+Message-ID: <232772.patch.38ed4d99adb2@nixpkgs.nixlore.dev>
+In-Reply-To: <232772@nixpkgs.nixlore.dev>
+References: <232772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232772/commits/38ed4d99adb22bb5b20d44cdea4b687240223dd3
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change alpine build on aarch64-linux fails due to missing $target-gcc wrapper: https://hydra.nixos.org/build/219995705
+Without the change alpine build on aarch64-linux fails due to missing
+$target-gcc wrapper: https://hydra.nixos.org/build/219995705
 
     checking whether the C compiler works... no
     configure: error: in `/build/alpine':
     configure: error: C compiler cannot create executables
-
-ZHF #230712
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232772
-base-commit: d5c600d316c828fd0b42a7e340b736fde9d860c4
+ .../networking/mailreaders/alpine/default.nix    | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/alpine/default.nix b/pkgs/applications/networking/mailreaders/alpine/default.nix
+index 99304cfef08d..82239761190e 100644
+--- a/pkgs/applications/networking/mailreaders/alpine/default.nix
++++ b/pkgs/applications/networking/mailreaders/alpine/default.nix
+@@ -1,5 +1,15 @@
+-{ lib, stdenv, fetchgit, ncurses, tcl, openssl, pam, libkrb5
+-, openldap, libxcrypt, gitUpdater
++{ lib
++, stdenv
++, fetchgit
++, buildPackages
++, ncurses
++, tcl
++, openssl
++, pam
++, libkrb5
++, openldap
++, libxcrypt
++, gitUpdater
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -12,6 +22,8 @@ stdenv.mkDerivation rec {
+     hash = "sha256-cJyUBatQBjD6RG+jesJ0JRhWghPRBACc/HQl+2aCTd0=";
+   };
+ 
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++
+   buildInputs = [
+     ncurses tcl openssl pam libkrb5 openldap libxcrypt
+   ];
