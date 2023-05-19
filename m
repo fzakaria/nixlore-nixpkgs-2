@@ -1,12 +1,12 @@
 From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] vimPlugins.base46: init at unstable-2023-05-06
-Date: Fri, 19 May 2023 16:34:08 +0000
-Message-ID: <232855.patch.a8c242fce0f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] vimPlugins.nvterm: init at unstable-2023-05-05
+Date: Fri, 19 May 2023 16:34:09 +0000
+Message-ID: <232855.patch.9a6c4bc66fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <232855@nixpkgs.nixlore.dev>
 References: <232855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232855/commits/a8c242fce0f2c623e9f4e89c9a1d06c18cee2761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232855/commits/9a6c4bc66fdc2935ec3635c43f59ac2777df339c
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index b4c320f3b284..b07c646f014d 100644
+index b07c646f014d..c9c6a5d99dfb 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -953,6 +953,18 @@ final: prev:
-     meta.homepage = "https://github.com/chriskempson/base16-vim/";
+@@ -7160,6 +7160,18 @@ final: prev:
+     meta.homepage = "https://github.com/neovim/nvimdev.nvim/";
    };
  
-+  base46 = buildVimPluginFrom2Nix {
-+    pname = "base46";
-+    version = "unstable-2023-05-06";
++  nvterm = buildVimPluginFrom2Nix {
++    pname = "nvterm";
++    version = "unstable-2023-05-05";
 +    src = fetchFromGitHub {
 +      owner = "nvchad";
-+      repo = "base46";
-+      rev = "bad87b034430b0241d03868c3802c2f1a4e0b4be";
-+      sha256 = "1nplnd4f5wzwkbbfw9nnpm3jdy0il4wbqh5gdnbh9xmldb3lf376";
++      repo = "nvterm";
++      rev = "5ae78fb332e92447121d2af58a6313189a7799fb";
++      sha256 = "0rcj5njhkh1pwaa8d8d15nqqacx1h8j4ijygwhplvszi64kqb9r5";
 +    };
-+    meta.homepage = "https://github.com/nvchad/base46/";
++    meta.homepage = "https://github.com/nvchad/nvterm/";
 +  };
 +
-   bat-vim = buildVimPluginFrom2Nix {
-     pname = "bat.vim";
-     version = "2022-11-14";
+   oceanic-material = buildVimPluginFrom2Nix {
+     pname = "oceanic-material";
+     version = "2022-08-17";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 60dd01d9244d..34f068f7300d 100644
+index 34f068f7300d..be11795e1e51 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -78,6 +78,7 @@ https://github.com/taybart/b64.nvim/,HEAD,
- https://github.com/romgrk/barbar.nvim/,,
- https://github.com/utilyre/barbecue.nvim/,,
- https://github.com/chriskempson/base16-vim/,,
-+https://github.com/nvchad/base46/,HEAD,
- https://github.com/jamespwilliams/bat.vim/,HEAD,
- https://github.com/vim-scripts/bats.vim/,,
- https://github.com/rbgrouleff/bclose.vim/,,
+@@ -602,6 +602,7 @@ https://github.com/AckslD/nvim-whichkey-setup.lua/,,
+ https://github.com/roxma/nvim-yarp/,,
+ https://github.com/haringsrob/nvim_context_vt/,,
+ https://github.com/neovim/nvimdev.nvim/,,
++https://github.com/nvchad/nvterm/,HEAD,
+ https://github.com/glepnir/oceanic-material/,,
+ https://github.com/mhartington/oceanic-next/,,
+ https://github.com/pwntester/octo.nvim/,,
