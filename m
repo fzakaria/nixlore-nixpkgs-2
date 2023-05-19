@@ -1,42 +1,77 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.systems.doubles: add missing MIPS linux doubles
-Date: Fri, 19 May 2023 19:56:55 +0000
-Message-ID: <232885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.systems: remove mipsisa(32|64)r6 triples
+Date: Fri, 19 May 2023 19:56:56 +0000
+Message-ID: <232885.patch.6bd2d24367ce@nixpkgs.nixlore.dev>
+In-Reply-To: <232885@nixpkgs.nixlore.dev>
+References: <232885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232885/commits/6bd2d24367cebd7347dfaf565a09b7d19e225e5d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-We already have examples for all of these, but since we didn't
-actually recognise the doubles, it wasn't possible to build any
-packages for them without setting allowUnsupportedSystem.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+These arc the same as the normal triples apart for a difference in
+-march, so there's no need for them to be separate triples.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232885
-base-commit: 760c0801849fa29d480177fb96b96b11259f464e
+ lib/systems/examples.nix | 18 ++++++------------
+ lib/systems/parse.nix    | 12 ++++--------
+ 2 files changed, 10 insertions(+), 20 deletions(-)
+
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 4edbf4df4b61..45b95c150fce 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -91,22 +91,16 @@ rec {
+   } // platforms.fuloong2f_n32;
+ 
+   # can execute on 32bit chip
+-  mips-linux-gnu                = { config = "mips-unknown-linux-gnu";                } // platforms.gcc_mips32r2_o32;
+-  mipsel-linux-gnu              = { config = "mipsel-unknown-linux-gnu";              } // platforms.gcc_mips32r2_o32;
+-  mipsisa32r6-linux-gnu         = { config = "mipsisa32r6-unknown-linux-gnu";         } // platforms.gcc_mips32r6_o32;
+-  mipsisa32r6el-linux-gnu       = { config = "mipsisa32r6el-unknown-linux-gnu";       } // platforms.gcc_mips32r6_o32;
++  mips-linux-gnu           = { config = "mips-unknown-linux-gnu";           } // platforms.gcc_mips32r2_o32;
++  mipsel-linux-gnu         = { config = "mipsel-unknown-linux-gnu";         } // platforms.gcc_mips32r2_o32;
+ 
+   # require 64bit chip (for more registers, 64-bit floating point, 64-bit "long long") but use 32bit pointers
+-  mips64-linux-gnuabin32        = { config = "mips64-unknown-linux-gnuabin32";        } // platforms.gcc_mips64r2_n32;
+-  mips64el-linux-gnuabin32      = { config = "mips64el-unknown-linux-gnuabin32";      } // platforms.gcc_mips64r2_n32;
+-  mipsisa64r6-linux-gnuabin32   = { config = "mipsisa64r6-unknown-linux-gnuabin32";   } // platforms.gcc_mips64r6_n32;
+-  mipsisa64r6el-linux-gnuabin32 = { config = "mipsisa64r6el-unknown-linux-gnuabin32"; } // platforms.gcc_mips64r6_n32;
++  mips64-linux-gnuabin32   = { config = "mips64-unknown-linux-gnuabin32";   } // platforms.gcc_mips64r2_n32;
++  mips64el-linux-gnuabin32 = { config = "mips64el-unknown-linux-gnuabin32"; } // platforms.gcc_mips64r2_n32;
+ 
+   # 64bit pointers
+-  mips64-linux-gnuabi64         = { config = "mips64-unknown-linux-gnuabi64";         } // platforms.gcc_mips64r2_64;
+-  mips64el-linux-gnuabi64       = { config = "mips64el-unknown-linux-gnuabi64";       } // platforms.gcc_mips64r2_64;
+-  mipsisa64r6-linux-gnuabi64    = { config = "mipsisa64r6-unknown-linux-gnuabi64";    } // platforms.gcc_mips64r6_64;
+-  mipsisa64r6el-linux-gnuabi64  = { config = "mipsisa64r6el-unknown-linux-gnuabi64";  } // platforms.gcc_mips64r6_64;
++  mips64-linux-gnuabi64    = { config = "mips64-unknown-linux-gnuabi64";    } // platforms.gcc_mips64r2_64;
++  mips64el-linux-gnuabi64  = { config = "mips64el-unknown-linux-gnuabi64";  } // platforms.gcc_mips64r2_64;
+ 
+   muslpi = raspberryPi // {
+     config = "armv6l-unknown-linux-musleabihf";
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index ea8e1ff8fcf0..6eb4f27cc519 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -91,14 +91,10 @@ rec {
+     microblaze   = { bits = 32; significantByte = bigEndian;    family = "microblaze"; };
+     microblazeel = { bits = 32; significantByte = littleEndian; family = "microblaze"; };
+ 
+-    mips          = { bits = 32; significantByte = bigEndian;    family = "mips"; };
+-    mipsel        = { bits = 32; significantByte = littleEndian; family = "mips"; };
+-    mipsisa32r6   = { bits = 32; significantByte = bigEndian;    family = "mips"; };
+-    mipsisa32r6el = { bits = 32; significantByte = littleEndian; family = "mips"; };
+-    mips64        = { bits = 64; significantByte = bigEndian;    family = "mips"; };
+-    mips64el      = { bits = 64; significantByte = littleEndian; family = "mips"; };
+-    mipsisa64r6   = { bits = 64; significantByte = bigEndian;    family = "mips"; };
+-    mipsisa64r6el = { bits = 64; significantByte = littleEndian; family = "mips"; };
++    mips     = { bits = 32; significantByte = bigEndian;    family = "mips"; };
++    mipsel   = { bits = 32; significantByte = littleEndian; family = "mips"; };
++    mips64   = { bits = 64; significantByte = bigEndian;    family = "mips"; };
++    mips64el = { bits = 64; significantByte = littleEndian; family = "mips"; };
+ 
+     mmix     = { bits = 64; significantByte = bigEndian;    family = "mmix"; };
+ 
