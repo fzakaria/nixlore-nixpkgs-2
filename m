@@ -1,28 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa-demos: fix cross compilation, set strictDeps
-Date: Fri, 19 May 2023 12:35:06 +0000
-Message-ID: <231603.rc1198909549@nixpkgs.nixlore.dev>
-In-Reply-To: <231603.patch.de91fb29211e@nixpkgs.nixlore.dev>
-References: <231603@nixpkgs.nixlore.dev> <231603.patch.de91fb29211e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pretalx: init at 2.3.2
+Date: Fri, 19 May 2023 13:24:34 +0000
+Message-ID: <231684.rc1198955505@nixpkgs.nixlore.dev>
+In-Reply-To: <231684.patch.828cf48d2ce0@nixpkgs.nixlore.dev>
+References: <231684@nixpkgs.nixlore.dev> <231684.patch.828cf48d2ce0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231603#discussion_r1198909549
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231684#discussion_r1198955505
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/mesa-demos/default.nix b/pkgs/tools/graphics/mesa-demos/default.nix
-> @@ -1,7 +1,24 @@
+> diff --git a/pkgs/servers/web-apps/pretalx/default.nix b/pkgs/servers/web-apps/pretalx/default.nix
+> @@ -0,0 +1,140 @@
 > [...]
-> -, freeglut, glew, libGL, libGLU, libX11, libXext, mesa
-> -, meson, ninja, pkg-config, wayland, wayland-protocols
-> -, vulkan-loader, libxkbcommon, libdecor, glslang }:
-> +{ lib
-> +, stdenv
-> +, fetchurl
-> +, freeglut
-> +, glew
+> +
+> +  outputs = [
+> +    "out"
+> +    "static"
+> +  ];
+> +
+> +  postPatch = ''
+> +    cd src
 
-```suggestion
-```
+Use `sourceRoot` instead.
