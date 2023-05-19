@@ -1,42 +1,39 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cryptodev: fix build on kernel 6.3
-Date: Fri, 19 May 2023 17:44:11 +0000
-Message-ID: <232863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cryptodev: 1.12 -> 1.13
+Date: Fri, 19 May 2023 17:44:12 +0000
+Message-ID: <232863.patch.6d4b6edc1334@nixpkgs.nixlore.dev>
+In-Reply-To: <232863@nixpkgs.nixlore.dev>
+References: <232863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232863/commits/6d4b6edc133412ee0155944c7a82ddf9ec0a29bb
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As stated in https://github.com/cryptodev-linux/cryptodev-linux/blob/master/NEWS: "Fix compilation issues against Linux kernel 6.3"
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/230712
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232863
-base-commit: 91d1e40cf04f3b5ee03048577bc8b0a475b95e18
+ pkgs/os-specific/linux/cryptodev/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/cryptodev/default.nix b/pkgs/os-specific/linux/cryptodev/default.nix
+index 2fe98f8b801d..296e4b79b3e0 100644
+--- a/pkgs/os-specific/linux/cryptodev/default.nix
++++ b/pkgs/os-specific/linux/cryptodev/default.nix
+@@ -1,14 +1,14 @@
+ { fetchFromGitHub, lib, stdenv, kernel ? false }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "cryptodev-linux-1.12";
++  pname = "cryptodev-linux-1.13";
+   name = "${pname}-${kernel.version}";
+ 
+   src = fetchFromGitHub {
+     owner = "cryptodev-linux";
+     repo = "cryptodev-linux";
+     rev = pname;
+-    sha256 = "sha256-vJQ10rG5FGbeEOqCUmH/pZ0P77kAW/MtUarywbtIyHw=";
++    hash = "sha256-EzTPoKYa+XWOAa/Dk7ru02JmlymHeXVX7RMmEoJ1OT0=";
+   };
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
