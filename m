@@ -1,55 +1,42 @@
-From: "Elian Doran" <contact@eliandoran.me>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doomretro: fix build on darwin
-Date: Fri, 19 May 2023 17:05:43 +0000
-Message-ID: <232858.patch.b23eb059cca3@nixpkgs.nixlore.dev>
-In-Reply-To: <232858@nixpkgs.nixlore.dev>
-References: <232858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: keep kernel config after build
+Date: Fri, 19 May 2023 17:07:09 +0000
+Message-ID: <232859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232858/commits/b23eb059cca34e280382bb224e072727c5d6143a
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232859
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/doom-ports/doomretro/default.nix | 3 +++
- pkgs/top-level/all-packages.nix             | 4 +++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/games/doom-ports/doomretro/default.nix b/pkgs/games/doom-ports/doomretro/default.nix
-index dd274c1bfeaa..c584f64b5d3e 100644
---- a/pkgs/games/doom-ports/doomretro/default.nix
-+++ b/pkgs/games/doom-ports/doomretro/default.nix
-@@ -6,6 +6,7 @@
- , SDL2
- , SDL2_image
- , SDL2_mixer
-+, Cocoa
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -28,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
-     SDL2
-     SDL2_image
-     SDL2_mixer
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    Cocoa
-   ];
- 
-   meta = {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index feac7c4a2d94..fa32f91b99a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35942,7 +35942,9 @@ with pkgs;
- 
-   doomseeker = qt5.callPackage ../games/doom-ports/doomseeker { };
- 
--  doomretro = callPackage ../games/doom-ports/doomretro { };
-+  doomretro = callPackage ../games/doom-ports/doomretro {
-+    inherit (darwin.apple_sdk.frameworks) Cocoa;
-+  };
- 
-   chocolate-doom = callPackage ../games/doom-ports/chocolate-doom { };
- 
+The Linux kernel build process is tricky as it sometimes changes the configuration file on the fly, if it detects that for example a relevant binary in PATH is missing. This is very hard to debug, especially if Nix omits the config file. I often faced situations where it would be VERY useful to have that config file after `pkgs.linuxKernel.manualConfig` build a kernel.
+
+In many cases, `result/.config` can differ from the file that was passed via the `configfile` property to `pkgs.linuxKernel.manualConfig`. Having the **actual** config file that the kernel uses in the environment set up by Nix is very useful for debugging what's happening inside the Nix environment and why the kernel silently (de)activates certain features.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232859
+base-commit: eccbdf36f372383bd985dd72dde053d874d67bfb
