@@ -1,77 +1,30 @@
-From: "figsoda" <figsoda@pm.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] worldengine-cli: fix build
-Date: Fri, 19 May 2023 03:03:29 +0000
-Message-ID: <232739.patch.76cc5d83dcda@nixpkgs.nixlore.dev>
-In-Reply-To: <232739@nixpkgs.nixlore.dev>
-References: <232739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] terraform-providers: update 2023-05-19
+Date: Fri, 19 May 2023 03:11:39 +0000
+Message-ID: <232740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232739/commits/76cc5d83dcda9d4226292be8bae71646555356b5
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232740
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/worldengine/default.nix    | 25 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 6 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/development/python-modules/worldengine/default.nix b/pkgs/development/python-modules/worldengine/default.nix
-index 837b619e7702..cda6fdb6ebdd 100644
---- a/pkgs/development/python-modules/worldengine/default.nix
-+++ b/pkgs/development/python-modules/worldengine/default.nix
-@@ -1,14 +1,15 @@
- { lib
- , buildPythonPackage
--, isPy27
- , fetchFromGitHub
-+, gdal
-+, h5py
- , noise
- , numpy
--, pyplatec
- , protobuf
- , purepng
--, h5py
--, gdal
-+, pyplatec
-+, six
-+, isPy27
- , pytestCheckHook
- }:
- 
-@@ -34,7 +35,16 @@ buildPythonPackage rec {
-     ln -s ${src-data} worldengine-data
-   '';
- 
--  propagatedBuildInputs = [ noise numpy pyplatec protobuf purepng h5py gdal ];
-+  propagatedBuildInputs = [
-+    gdal
-+    h5py
-+    noise
-+    numpy
-+    protobuf
-+    purepng
-+    pyplatec
-+    six
-+  ];
- 
-   prePatch = ''
-     substituteInPlace setup.py \
-@@ -44,6 +54,10 @@ buildPythonPackage rec {
-       --replace 'protobuf==3.0.0a3' 'protobuf' \
-       --replace 'noise==1.2.2' 'noise' \
-       --replace 'PyPlatec==1.4.0' 'PyPlatec' \
-+
-+    substituteInPlace \
-+      worldengine/{draw.py,hdf5_serialization.py} \
-+      --replace numpy.float float
-   '';
- 
-   doCheck = !isPy27; # google namespace clash
-@@ -59,5 +73,4 @@ buildPythonPackage rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ rardiol ];
-   };
--
- }
+https://github.com/NixOS/nixpkgs/actions/runs/5020385894
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232740
+base-commit: b969a89c3e84a121c9b3af2e4ef277cd822b988a
