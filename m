@@ -1,27 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wasmtime: run tests depending on the platform features
-Date: Fri, 19 May 2023 11:48:19 +0000
-Message-ID: <230923.rc1198871704@nixpkgs.nixlore.dev>
-In-Reply-To: <230923.rc1198868548@nixpkgs.nixlore.dev>
-References: <230923@nixpkgs.nixlore.dev> <230923.rc1198868548@nixpkgs.nixlore.dev>
+Date: Fri, 19 May 2023 13:53:43 +0000
+Message-ID: <230923.merged.1684504423@nixpkgs.nixlore.dev>
+In-Reply-To: <230923@nixpkgs.nixlore.dev>
+References: <230923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230923#discussion_r1198871704
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230923
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-> @@ -14,23 +14,18 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -  cargoTestFlags = [
-> -    "--package wasmtime-runtime"
-> -  ];
-> +  # SIMD tests are only executed on platforms that support all
-> +  # required processor features (SSE3, SSSE3, SSE4.1 and SSE4.2):
-> +  # https://github.com/bytecodealliance/wasmtime/blob/207cd1ce15ecc504dafaec490c5eae801cac4691/cranelift/codegen/src/isa/x64/mod.rs#L228
-> +  doCheck = with stdenv;
-> +    ((buildPlatform == hostPlatform) && (with buildPlatform;
-
-I can get rid of that, it was just to be on the extra safe side of things, but probably not necessary. Let me update the PR.
+Merged into master as 76836deefd06ee4e9427617fa7a1de0ad895aa87.
