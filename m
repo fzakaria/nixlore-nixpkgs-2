@@ -1,27 +1,81 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "alecandido" <alecandido@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppfront: init at unstable-2023-05-15
-Date: Fri, 19 May 2023 08:30:57 +0000
-Message-ID: <232736.rc1198694351@nixpkgs.nixlore.dev>
-In-Reply-To: <232736.rc1198678776@nixpkgs.nixlore.dev>
-References: <232736@nixpkgs.nixlore.dev> <232736.rc1198678776@nixpkgs.nixlore.dev>
+Subject: Infinite recursion while attempting to load
+Date: Fri, 19 May 2023 08:31:17 +0000
+Message-ID: <232785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232736#discussion_r1198694351
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232785
+X-GitHub-Login: alecandido
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cppfront/default.nix b/pkgs/development/compilers/cppfront/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  pname = "cppfront";
-> +  version = "unstable-2023-05-15";
-> +
-> +  src = fetchFromGitHub {
-> +    repo = "cppfront";
-> +    owner = "hsutter";
-> +    rev = "ebe5ebc11303b11d29d6d40d498372c2bea07abd";
-> +    sha256 = "sha256-PtRmN2HsDC6byXWR2iFepvEg1KBNeIsYm/LKqlFlZ7Y=";
+### Describe the bug
+When trying to load in the REPL, an infinite recursion is triggered (I used the REPL just as the easiest way I know to load).
 
-I find the ergonomics of using sha256 better than hash.
+### Steps To Reproduce
+On a fresh new installation of Nix on MacOS:
+```
+nix repl '<nixpkgs>'
+```
+### Expected behavior
+Load `nixpkgs`, as described in https://nixos.wiki/wiki/Nix_command/repl
+
+### Additional context
+```console
+~ % nix repl '<nixpkgs>'
+warning: future versions of Nix will require using `--file` to load a file
+Welcome to Nix 2.15.0. Type :? for help.
+
+error:
+       … in the left operand of the update (//) operator
+
+         at /nix/store/sq0gp79s1kjhf6ilxfkxsqxasi5znh1c-nixpkgs/nixpkgs/lib/fixed-points.nix:69:64:
+
+           68|   #
+           69|   extends = f: rattrs: self: let super = rattrs self; in super // f self super;
+             |                                                                ^
+           70|
+
+       … in the left operand of the update (//) operator
+
+         at /nix/store/sq0gp79s1kjhf6ilxfkxsqxasi5znh1c-nixpkgs/nixpkgs/lib/fixed-points.nix:69:64:
+
+           68|   #
+           69|   extends = f: rattrs: self: let super = rattrs self; in super // f self super;
+             |                                                                ^
+           70|
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: infinite recursion encountered
+
+       at «none»:0: (source not available)
+```
+### Metadata
+```console
+~ % nix-shell -p nix-info --run "nix-info -m"
+error:
+       … <borked>
+
+         at «none»:0: (source not available)
+
+       … in the left operand of the update (//) operator
+
+         at /nix/store/sq0gp79s1kjhf6ilxfkxsqxasi5znh1c-nixpkgs/nixpkgs/lib/fixed-points.nix:69:64:
+
+           68|   #
+           69|   extends = f: rattrs: self: let super = rattrs self; in super // f self super;
+             |                                                                ^
+           70|
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: infinite recursion encountered
+
+       at «none»:0: (source not available)
+```
+Maybe this is the wrong repo, since in this command `nixpkgs` is not even involved...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232785
