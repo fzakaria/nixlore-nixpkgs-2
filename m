@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python311Packages.google-auth: 2.17.3 -> 2.18.1"
-Date: Fri, 19 May 2023 15:38:59 +0000
-Message-ID: <232850.r1434659128@nixpkgs.nixlore.dev>
-In-Reply-To: <232850@nixpkgs.nixlore.dev>
-References: <232850@nixpkgs.nixlore.dev>
+Subject: Re: Steam-Run should not depend on Steam
+Date: Fri, 19 May 2023 15:41:34 +0000
+Message-ID: <232640.c1554770195@nixpkgs.nixlore.dev>
+In-Reply-To: <232640@nixpkgs.nixlore.dev>
+References: <232640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232850#pullrequestreview-1434659128
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232640#issuecomment-1554770195
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Since #232284 we have a free steam-run again, but it's not well exposed yet (it's available as `steamPackages.steam-fhsenv-without-steam.run`).
