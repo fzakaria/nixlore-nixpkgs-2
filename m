@@ -1,77 +1,61 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.systems: remove mipsisa(32|64)r6 triples
-Date: Fri, 19 May 2023 19:56:56 +0000
-Message-ID: <232885.patch.6bd2d24367ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib.systems.doubles: add big-endian MIPS linux doubles
+Date: Fri, 19 May 2023 19:56:57 +0000
+Message-ID: <232885.patch.0028e60688c7@nixpkgs.nixlore.dev>
 In-Reply-To: <232885@nixpkgs.nixlore.dev>
 References: <232885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232885/commits/6bd2d24367cebd7347dfaf565a09b7d19e225e5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232885/commits/0028e60688c756d7c809818517efe5355fa628a1
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These arc the same as the normal triples apart for a difference in
--march, so there's no need for them to be separate triples.
+We already have examples for these, but since we didn't actually
+recognise the doubles, it wasn't possible to build any packages for
+them without setting allowUnsupportedSystem.
 ---
- lib/systems/examples.nix | 18 ++++++------------
- lib/systems/parse.nix    | 12 ++++--------
- 2 files changed, 10 insertions(+), 20 deletions(-)
+ lib/systems/doubles.nix | 6 +++---
+ lib/tests/systems.nix   | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 4edbf4df4b61..45b95c150fce 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -91,22 +91,16 @@ rec {
-   } // platforms.fuloong2f_n32;
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index 6d2f015674e0..66bf3d872bee 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -27,9 +27,9 @@ let
+     # Linux
+     "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux"
+     "armv7l-linux" "i686-linux" "loongarch64-linux" "m68k-linux" "microblaze-linux"
+-    "microblazeel-linux" "mipsel-linux" "mips64el-linux" "powerpc64-linux"
+-    "powerpc64le-linux" "riscv32-linux" "riscv64-linux" "s390-linux"
+-    "s390x-linux" "x86_64-linux"
++    "microblazeel-linux" "mips-linux" "mips64-linux" "mips64el-linux"
++    "mipsel-linux" "powerpc64-linux" "powerpc64le-linux" "riscv32-linux"
++    "riscv64-linux" "s390-linux" "s390x-linux" "x86_64-linux"
  
-   # can execute on 32bit chip
--  mips-linux-gnu                = { config = "mips-unknown-linux-gnu";                } // platforms.gcc_mips32r2_o32;
--  mipsel-linux-gnu              = { config = "mipsel-unknown-linux-gnu";              } // platforms.gcc_mips32r2_o32;
--  mipsisa32r6-linux-gnu         = { config = "mipsisa32r6-unknown-linux-gnu";         } // platforms.gcc_mips32r6_o32;
--  mipsisa32r6el-linux-gnu       = { config = "mipsisa32r6el-unknown-linux-gnu";       } // platforms.gcc_mips32r6_o32;
-+  mips-linux-gnu           = { config = "mips-unknown-linux-gnu";           } // platforms.gcc_mips32r2_o32;
-+  mipsel-linux-gnu         = { config = "mipsel-unknown-linux-gnu";         } // platforms.gcc_mips32r2_o32;
- 
-   # require 64bit chip (for more registers, 64-bit floating point, 64-bit "long long") but use 32bit pointers
--  mips64-linux-gnuabin32        = { config = "mips64-unknown-linux-gnuabin32";        } // platforms.gcc_mips64r2_n32;
--  mips64el-linux-gnuabin32      = { config = "mips64el-unknown-linux-gnuabin32";      } // platforms.gcc_mips64r2_n32;
--  mipsisa64r6-linux-gnuabin32   = { config = "mipsisa64r6-unknown-linux-gnuabin32";   } // platforms.gcc_mips64r6_n32;
--  mipsisa64r6el-linux-gnuabin32 = { config = "mipsisa64r6el-unknown-linux-gnuabin32"; } // platforms.gcc_mips64r6_n32;
-+  mips64-linux-gnuabin32   = { config = "mips64-unknown-linux-gnuabin32";   } // platforms.gcc_mips64r2_n32;
-+  mips64el-linux-gnuabin32 = { config = "mips64el-unknown-linux-gnuabin32"; } // platforms.gcc_mips64r2_n32;
- 
-   # 64bit pointers
--  mips64-linux-gnuabi64         = { config = "mips64-unknown-linux-gnuabi64";         } // platforms.gcc_mips64r2_64;
--  mips64el-linux-gnuabi64       = { config = "mips64el-unknown-linux-gnuabi64";       } // platforms.gcc_mips64r2_64;
--  mipsisa64r6-linux-gnuabi64    = { config = "mipsisa64r6-unknown-linux-gnuabi64";    } // platforms.gcc_mips64r6_64;
--  mipsisa64r6el-linux-gnuabi64  = { config = "mipsisa64r6el-unknown-linux-gnuabi64";  } // platforms.gcc_mips64r6_64;
-+  mips64-linux-gnuabi64    = { config = "mips64-unknown-linux-gnuabi64";    } // platforms.gcc_mips64r2_64;
-+  mips64el-linux-gnuabi64  = { config = "mips64el-unknown-linux-gnuabi64";  } // platforms.gcc_mips64r2_64;
- 
-   muslpi = raspberryPi // {
-     config = "armv6l-unknown-linux-musleabihf";
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index ea8e1ff8fcf0..6eb4f27cc519 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -91,14 +91,10 @@ rec {
-     microblaze   = { bits = 32; significantByte = bigEndian;    family = "microblaze"; };
-     microblazeel = { bits = 32; significantByte = littleEndian; family = "microblaze"; };
- 
--    mips          = { bits = 32; significantByte = bigEndian;    family = "mips"; };
--    mipsel        = { bits = 32; significantByte = littleEndian; family = "mips"; };
--    mipsisa32r6   = { bits = 32; significantByte = bigEndian;    family = "mips"; };
--    mipsisa32r6el = { bits = 32; significantByte = littleEndian; family = "mips"; };
--    mips64        = { bits = 64; significantByte = bigEndian;    family = "mips"; };
--    mips64el      = { bits = 64; significantByte = littleEndian; family = "mips"; };
--    mipsisa64r6   = { bits = 64; significantByte = bigEndian;    family = "mips"; };
--    mipsisa64r6el = { bits = 64; significantByte = littleEndian; family = "mips"; };
-+    mips     = { bits = 32; significantByte = bigEndian;    family = "mips"; };
-+    mipsel   = { bits = 32; significantByte = littleEndian; family = "mips"; };
-+    mips64   = { bits = 64; significantByte = bigEndian;    family = "mips"; };
-+    mips64el = { bits = 64; significantByte = littleEndian; family = "mips"; };
- 
-     mmix     = { bits = 64; significantByte = bigEndian;    family = "mmix"; };
- 
+     # MMIXware
+     "mmix-mmixware"
+diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+index 792aa94f3356..2afe128c4208 100644
+--- a/lib/tests/systems.nix
++++ b/lib/tests/systems.nix
+@@ -18,7 +18,7 @@ with lib.systems.doubles; lib.runTests {
+   testarm = mseteq arm [ "armv5tel-linux" "armv6l-linux" "armv6l-netbsd" "armv6l-none" "armv7a-linux" "armv7a-netbsd" "armv7l-linux" "armv7l-netbsd" "arm-none" "armv7a-darwin" ];
+   testarmv7 = mseteq armv7 [ "armv7a-darwin" "armv7a-linux" "armv7l-linux" "armv7a-netbsd" "armv7l-netbsd" ];
+   testi686 = mseteq i686 [ "i686-linux" "i686-freebsd13" "i686-genode" "i686-netbsd" "i686-openbsd" "i686-cygwin" "i686-windows" "i686-none" "i686-darwin" ];
+-  testmips = mseteq mips [ "mips64el-linux" "mipsel-linux" "mipsel-netbsd" ];
++  testmips = mseteq mips [ "mips-linux" "mips64-linux" "mips64el-linux" "mipsel-linux" "mipsel-netbsd" ];
+   testmmix = mseteq mmix [ "mmix-mmixware" ];
+   testpower = mseteq power [ "powerpc-netbsd" "powerpc-none" "powerpc64-linux" "powerpc64le-linux" "powerpcle-none" ];
+   testriscv = mseteq riscv [ "riscv32-linux" "riscv64-linux" "riscv32-netbsd" "riscv64-netbsd" "riscv32-none" "riscv64-none" ];
+@@ -34,7 +34,7 @@ with lib.systems.doubles; lib.runTests {
+   testredox = mseteq redox [ "x86_64-redox" ];
+   testgnu = mseteq gnu (linux /* ++ kfreebsd ++ ... */);
+   testillumos = mseteq illumos [ "x86_64-solaris" ];
+-  testlinux = mseteq linux [ "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "i686-linux" "mips64el-linux" "mipsel-linux" "riscv32-linux" "riscv64-linux" "x86_64-linux" "powerpc64-linux" "powerpc64le-linux" "m68k-linux" "s390-linux" "s390x-linux" "microblaze-linux" "microblazeel-linux" "loongarch64-linux" ];
++  testlinux = mseteq linux [ "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "i686-linux" "loongarch64-linux" "m68k-linux" "microblaze-linux" "microblazeel-linux" "mips-linux" "mips64-linux" "mips64el-linux" "mipsel-linux" "powerpc64-linux" "powerpc64le-linux" "riscv32-linux" "riscv64-linux" "s390-linux" "s390x-linux" "x86_64-linux" ];
+   testnetbsd = mseteq netbsd [ "aarch64-netbsd" "armv6l-netbsd" "armv7a-netbsd" "armv7l-netbsd" "i686-netbsd" "m68k-netbsd" "mipsel-netbsd" "powerpc-netbsd" "riscv32-netbsd" "riscv64-netbsd" "x86_64-netbsd" ];
+   testopenbsd = mseteq openbsd [ "i686-openbsd" "x86_64-openbsd" ];
+   testwindows = mseteq windows [ "i686-cygwin" "x86_64-cygwin" "i686-windows" "x86_64-windows" ];
