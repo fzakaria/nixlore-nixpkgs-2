@@ -1,48 +1,61 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "IndeedNotJames" <git@indeednotjames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/synapse: allow omitting `trusted_key_servers[].verify_keys`
-Date: Fri, 19 May 2023 13:41:08 +0000
-Message-ID: <232837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/synapse: allow omitting `trusted_key_servers[].verify_keys`
+Date: Fri, 19 May 2023 13:41:09 +0000
+Message-ID: <232837.patch.d212ec13b890@nixpkgs.nixlore.dev>
+In-Reply-To: <232837@nixpkgs.nixlore.dev>
+References: <232837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232837/commits/d212ec13b8907f631606f0130f6cd73e10b95285
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Synapse does not require the `verify_keys` attr/object to be set. It made sense back in the day, when federation traffic used to use self-signed certificates. But this is no longer the case.
+Synapse does not require the `verify_keys` attr/object to be set.
+It made sense back in the day, when federation traffic used to use self-signed certificates. But this is no longer the case.
 
 The previous `types.nullOr` didn't actually allow omitting `verify_keys` because Synapse's config parser is unable to parse that.
 
 Not a breaking change.
 
 Upstream docs: https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html?highlight=verify_keys#trusted_key_servers
-
-cc @mweinelt 
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232837
-base-commit: 561f03ae3ade9531a773f98310aafbd1041b06d0
+ nixos/modules/services/matrix/synapse.nix | 17 +----------------
+ 1 file changed, 1 insertion(+), 16 deletions(-)
+
+diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+index 2a4104a4ec2b..3dca3ff94f21 100644
+--- a/nixos/modules/services/matrix/synapse.nix
++++ b/nixos/modules/services/matrix/synapse.nix
+@@ -636,6 +636,7 @@ in {
+ 
+             trusted_key_servers = mkOption {
+               type = types.listOf (types.submodule {
++                freeformType = format.type;
+                 options = {
+                   server_name = mkOption {
+                     type = types.str;
+@@ -644,22 +645,6 @@ in {
+                       Hostname of the trusted server.
+                     '';
+                   };
+-
+-                  verify_keys = mkOption {
+-                    type = types.nullOr (types.attrsOf types.str);
+-                    default = null;
+-                    example = literalExpression ''
+-                      {
+-                        "ed25519:auto" = "Noi6WqcDj0QmPxCNQqgezwTlBKrfqehY1u2FyWP9uYw";
+-                      }
+-                    '';
+-                    description = lib.mdDoc ''
+-                      Attribute set from key id to base64 encoded public key.
+-
+-                      If specified synapse will check that the response is signed
+-                      by at least one of the given keys.
+-                    '';
+-                  };
+                 };
+               });
+               default = [ {
