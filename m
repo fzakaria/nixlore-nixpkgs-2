@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xfce: transparent tray icons
-Date: Thu, 18 May 2023 14:22:08 +0000
-Message-ID: <193483.c1553138609@nixpkgs.nixlore.dev>
-In-Reply-To: <193483@nixpkgs.nixlore.dev>
-References: <193483@nixpkgs.nixlore.dev>
+Subject: Re: Remove outdated protobuf versions
+Date: Fri, 19 May 2023 18:05:35 +0000
+Message-ID: <193370.c1555044880@nixpkgs.nixlore.dev>
+In-Reply-To: <193370@nixpkgs.nixlore.dev>
+References: <193370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193483#issuecomment-1553138609
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193370#issuecomment-1555044880
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These looks fine (not transparent) for me. Can you reproduce this with **any** GTK theme, icon theme and panel (icon) size?
+Ghidra 10.3 (released last week) seems to update protobuf:
+
+> Debugger. Upgraded protobuf to 3.21.8. (GP-2302, Issue # 4415, # 4540)
+
+Should we update Ghidra for 23.05 (there are some new cool features)?
