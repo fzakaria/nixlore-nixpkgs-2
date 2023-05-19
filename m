@@ -1,40 +1,20 @@
-From: "jz8132543" <i@dora.im>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] postgresql15Packages.repmgr: 5.3.2 -> 5.4.0
-Date: Fri, 19 May 2023 16:35:22 +0000
-Message-ID: <232856.patch.611a5c04bbfc@nixpkgs.nixlore.dev>
-In-Reply-To: <232856@nixpkgs.nixlore.dev>
-References: <232856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] mautrix-whatsapp: 0.8.4 -> 0.8.5
+Date: Fri, 19 May 2023 16:36:08 +0000
+Message-ID: <232857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232856/commits/611a5c04bbfcc2da3bdec991b713297d2dc19fc4
-X-GitHub-Login: jz8132543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232857
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/repmgr.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #232277.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/repmgr.nix b/pkgs/servers/sql/postgresql/ext/repmgr.nix
-index cea30841708b..94d6084cc751 100644
---- a/pkgs/servers/sql/postgresql/ext/repmgr.nix
-+++ b/pkgs/servers/sql/postgresql/ext/repmgr.nix
-@@ -6,6 +6,8 @@
- , zlib
- , readline
- , flex
-+, curl
-+, json_c
- }:
- 
- stdenv.mkDerivation rec {
-@@ -21,7 +23,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ flex ];
- 
--  buildInputs = [ postgresql openssl zlib readline ];
-+  buildInputs = [ postgresql openssl zlib readline curl json_c ];
- 
-   installPhase = ''
-     mkdir -p $out/{bin,lib,share/postgresql/extension}
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232857
+base-commit: 03f2eb03bf67cda480680f82782889afa8d85b18
