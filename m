@@ -1,12 +1,12 @@
 From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] vimPlugins.nvchad-extensions: init at unstable-2023-05-14
-Date: Fri, 19 May 2023 16:34:10 +0000
-Message-ID: <232855.patch.04a6d9fc6139@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] vimPlugins.nvchad-ui: init at unstable-2023-05-18
+Date: Fri, 19 May 2023 16:34:11 +0000
+Message-ID: <232855.patch.bff94277d34a@nixpkgs.nixlore.dev>
 In-Reply-To: <232855@nixpkgs.nixlore.dev>
 References: <232855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232855/commits/04a6d9fc61391fe229a3bfe5aa7ccce6c8c77b3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232855/commits/bff94277d34a30be1488ef5407cac3252e52a53d
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index c9c6a5d99dfb..f6ca58557d41 100644
+index f6ca58557d41..b7ba30d5c970 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -6213,6 +6213,18 @@ final: prev:
-     meta.homepage = "https://github.com/ChristianChiarulli/nvcode-color-schemes.vim/";
+@@ -6225,6 +6225,18 @@ final: prev:
+     meta.homepage = "https://github.com/nvchad/extensions/";
    };
  
-+  nvchad-extensions = buildVimPluginFrom2Nix {
-+    pname = "nvchad-extensions";
-+    version = "unstable-2023-05-14";
++  nvchad-ui = buildVimPluginFrom2Nix {
++    pname = "nvchad-ui";
++    version = "unstable-2023-05-18";
 +    src = fetchFromGitHub {
 +      owner = "nvchad";
-+      repo = "extensions";
-+      rev = "6025bdbbac5c14b96ba4734e61eaf28db2742676";
-+      sha256 = "1dfj4a3vh8djgylcc4f7bg7hq2mmg8imizglzbqr0my74v4shd1w";
++      repo = "ui";
++      rev = "168ca134ae186ad977872bff3301378c0af5be71";
++      sha256 = "0xwvgbv7xj1ja7fgw14vnm083hab6q19rihv8nky93wj5v5xjkya";
 +    };
-+    meta.homepage = "https://github.com/nvchad/extensions/";
++    meta.homepage = "https://github.com/nvchad/ui/";
 +  };
 +
    nvim-FeMaco-lua = buildVimPluginFrom2Nix {
      pname = "nvim-FeMaco.lua";
      version = "2023-04-20";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index be11795e1e51..b96603b45bd9 100644
+index b96603b45bd9..012363306abf 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -254,6 +254,7 @@ https://github.com/dmix/elvish.vim/,,
- https://github.com/mattn/emmet-vim/,,
- https://github.com/vim-scripts/emodeline/,,
- https://github.com/sainnhe/everforest/,,
-+https://github.com/nvchad/extensions/,HEAD,nvchad-extensions
- https://github.com/fenetikm/falcon/,,
- https://github.com/brooth/far.vim/,,
- https://github.com/konfekt/fastfold/,,
+@@ -796,6 +796,7 @@ https://github.com/Quramy/tsuquyomi/,,
+ https://github.com/folke/twilight.nvim/,,
+ https://github.com/leafgarland/typescript-vim/,,
+ https://github.com/jose-elias-alvarez/typescript.nvim/,,
++https://github.com/nvchad/ui/,HEAD,nvchad-ui
+ https://github.com/SirVer/ultisnips/,,
+ https://github.com/mbbill/undotree/,,
+ https://github.com/chrisbra/unicode.vim/,,
