@@ -1,55 +1,62 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] _1password-gui-beta: 8.10.6-20.BETA -> 8.10.7-11.BETA
-Date: Thu, 18 May 2023 23:50:21 +0000
-Message-ID: <232718.patch.809eaafd8b19@nixpkgs.nixlore.dev>
-In-Reply-To: <232718@nixpkgs.nixlore.dev>
-References: <232718@nixpkgs.nixlore.dev>
+Subject: `python310Packages.google-cloud-testutils` build failure on x86_64-linux as of `2a49ffd1`
+Date: Fri, 19 May 2023 00:22:48 +0000
+Message-ID: <232719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232718/commits/809eaafd8b19027b57215596179d0d2cca0c4cb6
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232719
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/1password-gui/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
-index 51ebc6ec63a0..235bb9672722 100644
---- a/pkgs/applications/misc/1password-gui/default.nix
-+++ b/pkgs/applications/misc/1password-gui/default.nix
-@@ -9,7 +9,7 @@
- let
- 
-   pname = "1password";
--  version = if channel == "stable" then "8.10.6" else "8.10.6-20.BETA";
-+  version = if channel == "stable" then "8.10.6" else "8.10.7-11.BETA";
- 
-   sources = {
-     stable = {
-@@ -33,19 +33,19 @@ let
-     beta = {
-       x86_64-linux = {
-         url = "https://downloads.1password.com/linux/tar/beta/x86_64/1password-${version}.x64.tar.gz";
--        sha256 = "sha256-zhZF6BlJMlEcjKUv43f5yKv8cOzjX01yiVtIrAgw578=";
-+        sha256 = "sha256-O7dzNRukIk654FoS1HxqHYcB8mLNORvz59p3skRXuYM=";
-       };
-       aarch64-linux = {
-         url = "https://downloads.1password.com/linux/tar/beta/aarch64/1password-${version}.arm64.tar.gz";
--        sha256 = "sha256-pzZSV4mKhdm/zGErWSLwaf0WISvYBheGzCgB34ysCe4=";
-+        sha256 = "sha256-npEVlGwMmYXH4wW6VvAhPzWNFOZl1LvuCnOgvm94rds=";
-       };
-       x86_64-darwin = {
-         url = "https://downloads.1password.com/mac/1Password-${version}-x86_64.zip";
--        sha256 = "sha256-2Lbh5WPhBAJxvZ7J8/DDXDHkN8Th595RdA/S4Dwi3+0=";
-+        sha256 = "sha256-Z0IZNEU8ggSF20SZziT5UTEMiWPNdVWY82nhuGyeFVU=";
-       };
-       aarch64-darwin = {
-         url = "https://downloads.1password.com/mac/1Password-${version}-aarch64.zip";
--        sha256 = "sha256-XpVT5yfo6HkvbmZWyoPLD7/M3FrNIKec6yt450bPUxQ=";
-+        sha256 = "sha256-qy1Vr6nDJo44Qd7mKZYR65+tIaSq0YOjjw84/mg1RgE=";
-       };
-     };
-   };
+## Issue description
+Build of `python310Packages.google-cloud-testutils` failed on x86_64-linux as of 2a49ffd1580c5dc5042a71ffb8c6f7365a424a8a. This is currently breaking `python3Packages.wandb`.
+```
+error: builder for '/nix/store/0xj5s5ffps3yrxk1vcvjwrbnnrxrar65-python3.10-google-cloud-testutils-1.3.3.drv' failed with exit code 1;
+       last 10 log lines:
+       > Requirement already satisfied: click>=7.0.0 in /nix/store/zyp9dp53f8yx99fh76mbkgxdrb1iw4yf-python3.10-click-8.1.3/lib/python3.10/site-packages (from google-cloud-testutils==1.3.3) (8.1.3)
+       > Requirement already satisfied: google-auth>=0.4.0 in /nix/store/lp69346jq4239da546rv2x4gfmv5g0l9-python3.10-google-auth-2.18.1/lib/python3.10/site-packages (from google-cloud-testutils==1.3.3) (2.18.1)
+       > Requirement already satisfied: six>=1.9.0 in /nix/store/pbrzc0798laj1vndgjs0i3byjm3cgzcf-python3.10-six-1.16.0/lib/python3.10/site-packages (from google-auth>=0.4.0->google-cloud-testutils==1.3.3) (1.16.0)
+       > Requirement already satisfied: pyasn1-modules>=0.2.1 in /nix/store/1hsdxwqp2vh0wanwwgdyn9ld4dpspc4m-python3.10-pyasn1-modules-0.3.0/lib/python3.10/site-packages (from google-auth>=0.4.0->google-cloud-testutils==1.3.3) (0.3.0)
+       > INFO: pip is looking at multiple versions of click to determine which version is compatible with other requirements. This could take a while.
+       > INFO: pip is looking at multiple versions of <Python from Requires-Python> to determine which version is compatible with other requirements. This could take a while.
+       > INFO: pip is looking at multiple versions of google-cloud-testutils to determine which version is compatible with other requirements. This could take a while.
+       > ERROR: Could not find a version that satisfies the requirement urllib3<2.0 (from google-auth) (from versions: none)
+       > ERROR: No matching distribution found for urllib3<2.0
+       > 
+       For full logs, run 'nix log /nix/store/0xj5s5ffps3yrxk1vcvjwrbnnrxrar65-python3.10-google-cloud-testutils-1.3.3.drv'.
+error: 1 dependencies of derivation '/nix/store/215l6y0vim3a66bc1qhxkahw14k7cdhf-python3.10-google-cloud-storage-2.9.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/qb7vn8vijfzw02byzfwbrzwgwss23fra-python3.10-wandb-0.15.2.drv' failed to build
+```
+[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/5019395234)
+
+python3Packages.wandb maintainers cc: @samuela
+python310Packages.google-cloud-testutils maintainers cc: @SuperSandro2000
+Other cc: n/a
+
+### Steps to reproduce
+1. Checkout nixpkgs at commit 2a49ffd1580c5dc5042a71ffb8c6f7365a424a8a
+2. Run `nix-build -A python310Packages.google-cloud-testutils`
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-1037-azure, Ubuntu, 22.04.2 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.0`
+ - nixpkgs: `/nix/store/w70g8rnflqzfrm9z62fnvryw0hdviakk-source`
+```
+Contents of `~/.config/nixpkgs/config.nix`:
+```
+{ allowUnfree = true; cudaSupport = true; cudaCapabilities = ["8.0"]; }
+```
+## Misc.
+This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
+- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/5019395234) that created this issue.
+- Internal tags: -650112586593945955 1554612928635993214
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232719
