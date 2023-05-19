@@ -1,21 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rapt-ble: 0.1.0 -> 0.1.1
-Date: Fri, 19 May 2023 02:29:09 +0000
-Message-ID: <232733.c1553918250@nixpkgs.nixlore.dev>
-In-Reply-To: <232733@nixpkgs.nixlore.dev>
-References: <232733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pysam: 0.20.0 -> 0.21.0
+Date: Fri, 19 May 2023 02:35:40 +0000
+Message-ID: <232583.rc1198487669@nixpkgs.nixlore.dev>
+In-Reply-To: <232583.rc1198306189@nixpkgs.nixlore.dev>
+References: <232583@nixpkgs.nixlore.dev> <232583.rc1198306189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232733#issuecomment-1553918250
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232583#discussion_r1198487669
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232733` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/pysam/default.nix b/pkgs/development/python-modules/pysam/default.nix
+> @@ -8,30 +8,33 @@
+> [...]
+>  
+>    # Fetching from GitHub instead of PyPi cause the 0.13 src release on PyPi is
+>    # missing some files which cause test failures.
+>    # Tracked at: https://github.com/pysam-developers/pysam/issues/616
+>    src = fetchFromGitHub {
+>      owner = "pysam-developers";
+> -    repo = "pysam";
+> +    repo = pname;
 
-  3 packages built:
-
-- home-assistant-component-tests.rapt_ble
-- python310Packages.rapt-ble
-- python311Packages.rapt-ble
+Reverted change.
