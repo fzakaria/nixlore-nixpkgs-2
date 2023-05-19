@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pywbem: 1.6.0 -> 1.6.1
-Date: Fri, 19 May 2023 01:12:42 +0000
-Message-ID: <232725.patch.eea3e3bc569d@nixpkgs.nixlore.dev>
-In-Reply-To: <232725@nixpkgs.nixlore.dev>
-References: <232725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pattypan: build with JDK that includes JavaFX
+Date: Fri, 19 May 2023 01:16:24 +0000
+Message-ID: <232701.r1433648819@nixpkgs.nixlore.dev>
+In-Reply-To: <232701@nixpkgs.nixlore.dev>
+References: <232701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232725/commits/eea3e3bc569dfd8d5baa4be50ef8c9cf31643644
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232701#pullrequestreview-1433648819
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywbem/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
-index 0b32bf7f545b..73376122eb1d 100644
---- a/pkgs/development/python-modules/pywbem/default.nix
-+++ b/pkgs/development/python-modules/pywbem/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "pywbem";
--  version = "1.6.0";
-+  version = "1.6.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4mqwMkR17lMp10lx+UK0sxW2rA7a8njnDha1YDJ475g=";
-+    hash = "sha256-q9vWzgi2xZfN1sdzDmtJqELZE/L2s8xitYXFjsPueUU=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
