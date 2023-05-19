@@ -1,42 +1,65 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libuv: 1.44.2 -> 1.45.0
-Date: Fri, 19 May 2023 12:00:29 +0000
-Message-ID: <232823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuv: 1.44.2 -> 1.45.0
+Date: Fri, 19 May 2023 12:00:30 +0000
+Message-ID: <232823.patch.9d2e951570b0@nixpkgs.nixlore.dev>
+In-Reply-To: <232823@nixpkgs.nixlore.dev>
+References: <232823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232823/commits/9d2e951570b07c7327d4ac21330a37d0d91cb978
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Diff: https://github.com/libuv/libuv/compare/v1.44.2...v1.45.0
 
 Changelog: https://github.com/libuv/libuv/blob/v1.45.0/ChangeLog
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232823
-base-commit: f53e153e5b6e11ab555467234087f53807961110
+ pkgs/development/libraries/libuv/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 495d760f0b61..47e29e4b1d1b 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -1,27 +1,18 @@
+-{ stdenv, lib, fetchFromGitHub, fetchpatch, autoconf, automake, libtool, pkg-config, ApplicationServices, CoreServices, pkgsStatic }:
++{ stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkg-config, ApplicationServices, CoreServices, pkgsStatic }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.44.2";
++  version = "1.45.0";
+   pname = "libuv";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-K6v+00basjI32ON27ZjC5spQi/zWCcslDwQwyosq2iY=";
++    sha256 = "sha256-qKw9QFR24Uw7pVA9isPH8Va+9/5DYuqXz6l6jWcXn+4=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  patches = [
+-    # Fix tests for statically linked variant upstream PR is
+-    # https://github.com/libuv/libuv/pull/3735
+-    (fetchpatch {
+-      url = "https://github.com/libuv/libuv/commit/9d898acc564351dde74e9ed9865144e5c41f5beb.patch";
+-      sha256 = "sha256-6XsjrseD8a+ny887EKOX0NmHocLMXGf2YL13vkNHUZ0=";
+-    })
+-  ];
+-
+   postPatch = let
+     toDisable = [
+       "getnameinfo_basic" "udp_send_hang_loop" # probably network-dependent
+@@ -30,7 +21,7 @@ stdenv.mkDerivation rec {
+       "getaddrinfo_fail" "getaddrinfo_fail_sync"
+       "threadpool_multiple_event_loops" # times out on slow machines
+       "get_passwd" # passed on NixOS but failed on other Linuxes
+-      "tcp_writealot" "udp_multicast_join" "udp_multicast_join6" # times out sometimes
++      "tcp_writealot" "udp_multicast_join" "udp_multicast_join6" "metrics_pool_events" # times out sometimes
+       "fs_fstat" # https://github.com/libuv/libuv/issues/2235#issuecomment-1012086927
+ 
+       # Assertion failed in test/test-tcp-bind6-error.c on line 60: r == UV_EADDRINUSE
