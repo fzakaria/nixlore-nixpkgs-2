@@ -1,40 +1,62 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shairport-sync: switch to openssl 3
-Date: Fri, 19 May 2023 23:05:32 +0000
-Message-ID: <232912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shairport-sync: switch to openssl 3
+Date: Fri, 19 May 2023 23:05:33 +0000
+Message-ID: <232912.patch.4b939b45c691@nixpkgs.nixlore.dev>
+In-Reply-To: <232912@nixpkgs.nixlore.dev>
+References: <232912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232912/commits/4b939b45c6911216c441761b714e8a0d49af54e7
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-untested, it was switched to openssl 1.1 in #203869, but I couldn't find the reasoning and the package still builds
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232912
-base-commit: 43d27d0790526ae009864cc1d0f6c7eaa9de86a6
+ pkgs/servers/shairport-sync/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/shairport-sync/default.nix b/pkgs/servers/shairport-sync/default.nix
+index 5bfe05a86dff..40a02c3ce084 100644
+--- a/pkgs/servers/shairport-sync/default.nix
++++ b/pkgs/servers/shairport-sync/default.nix
+@@ -3,7 +3,7 @@
+ , fetchFromGitHub
+ , autoreconfHook
+ , pkg-config
+-, openssl_1_1
++, openssl
+ , avahi
+ , alsa-lib
+ , libplist
+@@ -34,6 +34,10 @@
+ , enableLibdaemon ? false
+ }:
+ 
++let
++  inherit (lib) optional optionals;
++in
++
+ stdenv.mkDerivation rec {
+   version = "4.1.1";
+   pname = "shairport-sync";
+@@ -47,8 +51,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
+-  buildInputs = with lib; [
+-    openssl_1_1
++  buildInputs = [
++    openssl
+     avahi
+     popt
+     libconfig
+@@ -76,7 +80,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  configureFlags = with lib; [
++  configureFlags = [
+     "--without-configfiles"
+     "--sysconfdir=/etc"
+     "--with-ssl=openssl"
