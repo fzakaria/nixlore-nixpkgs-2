@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/62] With lib is bad
-Date: Fri, 19 May 2023 14:52:03 +0000
-Message-ID: <229030.c1554709808@nixpkgs.nixlore.dev>
-In-Reply-To: <229030@nixpkgs.nixlore.dev>
-References: <229030@nixpkgs.nixlore.dev>
+Subject: Re: [Stumpwm] Cannot load-modules anymore
+Date: Fri, 19 May 2023 23:40:24 +0000
+Message-ID: <228980.c1555375386@nixpkgs.nixlore.dev>
+In-Reply-To: <228980@nixpkgs.nixlore.dev>
+References: <228980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030#issuecomment-1554709808
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228980#issuecomment-1555375386
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was merged with one approval, this is not what I meant by "enough approvals", *sigh*.
+Can you try with this? ~https://github.com/NixOS/nixpkgs/issues/228980~ https://github.com/NixOS/nixpkgs/pull/232913
