@@ -1,27 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mqttui: 0.18.0 -> 0.19.0
-Date: Fri, 19 May 2023 17:12:36 +0000
-Message-ID: <232593.rc1199193736@nixpkgs.nixlore.dev>
-In-Reply-To: <232593.rc1198467983@nixpkgs.nixlore.dev>
-References: <232593@nixpkgs.nixlore.dev> <232593.rc1198467983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] util-linux: 2.38.1 -> 2.39, add darwin support
+Date: Fri, 19 May 2023 17:14:55 +0000
+Message-ID: <232713.rc1199195485@nixpkgs.nixlore.dev>
+In-Reply-To: <232713.patch.e3ef6258965f@nixpkgs.nixlore.dev>
+References: <232713@nixpkgs.nixlore.dev> <232713.patch.e3ef6258965f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232593#discussion_r1199193736
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232713#discussion_r1199195485
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/mqttui/default.nix b/pkgs/tools/networking/mqttui/default.nix
-> @@ -7,22 +7,23 @@
-> [...]
-> +  version = "0.19.0";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27722,15 +27722,18 @@ with pkgs;
 >  
->    src = fetchFromGitHub {
->      owner = "EdJoPaTo";
->      repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "sha256-XREY86CcxH+YqzOpu5vXiP6lIZaj+twKQgGmn7MR1As=";
-> +    rev = "refs/tags/${version}";
+>    usermount = callPackage ../os-specific/linux/usermount { };
+>  
+> -  util-linux = if stdenv.isLinux then callPackage ../os-specific/linux/util-linux { }
+> -              else unixtools.util-linux;
+> +  util-linux = (callPackage ../os-specific/linux/util-linux { }).override {
 
-Thanks, fixed.
+```suggestion
+  util-linux = callPackage ../os-specific/linux/util-linux {
+    capabilitiesSupport = stdenv.isLinux;
+    writeSupport = stdenv.isLinux;
+    shadowSupport = stdenv.isLinux;
+  };
+```
+Is probably the preferred style. Or maybe moving these defaults into the `default.nix` instead of in `all-packages.nix`? Not sure what the current best-practice is :thinking:
