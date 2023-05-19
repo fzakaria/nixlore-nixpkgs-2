@@ -1,52 +1,61 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/57] haskell.packages.ghc96.haskell-language-server: explicitly disable fourmolu plugin
-Date: Fri, 19 May 2023 23:47:27 +0000
-Message-ID: <232914.patch.6ddd5973f4c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/57] tests.haskell.incremental: change package used from turtle to temporary
+Date: Fri, 19 May 2023 23:47:28 +0000
+Message-ID: <232914.patch.dd9e4575ec2e@nixpkgs.nixlore.dev>
 In-Reply-To: <232914@nixpkgs.nixlore.dev>
 References: <232914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232914/commits/6ddd5973f4c219331c5f94a7852716b947ae35f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232914/commits/dd9e4575ec2eb18e0cb005f36d52a8d5edea84df
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With a recent hackage update, turtle stopped compiling on ghc94.  This
+commit changes the tests.haskell.incremental test to use the temporary
+package instead of turtle.
 ---
- .../configuration-ghc-9.6.x.nix               | 23 +++++++++++++------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+ pkgs/test/haskell/incremental/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index 486e44975dae..2fa5a3a6a4ff 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -154,13 +154,22 @@ self: super: {
+diff --git a/pkgs/test/haskell/incremental/default.nix b/pkgs/test/haskell/incremental/default.nix
+index b94a85277db3..4509939ba4f4 100644
+--- a/pkgs/test/haskell/incremental/default.nix
++++ b/pkgs/test/haskell/incremental/default.nix
+@@ -9,26 +9,26 @@ let
+   inherit (haskell.lib.compose) overrideCabal;
  
-   # 2023-04-03: plugins disabled for hls 1.10.0.0 based on
+   # Incremental builds work with GHC >=9.4.
+-  turtle = haskell.packages.ghc944.turtle;
++  temporary = haskell.packages.ghc944.temporary;
+ 
+-  # This will do a full build of `turtle`, while writing the intermediate build products
++  # This will do a full build of `temporary`, while writing the intermediate build products
+   # (compiled modules, etc.) to the `intermediates` output.
+-  turtle-full-build-with-incremental-output = overrideCabal (drv: {
++  temporary-full-build-with-incremental-output = overrideCabal (drv: {
+     doInstallIntermediates = true;
+     enableSeparateIntermediatesOutput = true;
+-  }) turtle;
++  }) temporary;
+ 
+-  # This will do an incremental build of `turtle` by copying the previously
++  # This will do an incremental build of `temporary` by copying the previously
+   # compiled modules and intermediate build products into the source tree
+   # before running the build.
    #
--  haskell-language-server = super.haskell-language-server.override {
--    hls-ormolu-plugin = null;
--    hls-floskell-plugin = null;
--    hls-fourmolu-plugin = null;
--    hls-hlint-plugin = null;
--    hls-stylish-haskell-plugin = null;
--  };
-+  haskell-language-server =
-+    let
-+      # TODO: HLS-2.0.0.0 added support for the foumolu plugin for ghc-9.6.
-+      # However, putting together all the overrides to get the latest
-+      # version of fourmolu compiling together with ghc-9.6 and HLS is a
-+      # little annoying, so currently fourmolu has been disabled.  We should
-+      # try to enable this at some point in the future.
-+      hlsWithFlags = disableCabalFlag "fourmolu" super.haskell-language-server;
-+    in
-+    hlsWithFlags.override {
-+      hls-ormolu-plugin = null;
-+      hls-floskell-plugin = null;
-+      hls-fourmolu-plugin = null;
-+      hls-hlint-plugin = null;
-+      hls-stylish-haskell-plugin = null;
-+    };
- 
-   MonadRandom = super.MonadRandom_0_6;
-   unix-compat = super.unix-compat_0_7;
+   # GHC will then naturally pick up and reuse these products, making this build
+   # complete much more quickly than the previous one.
+-  turtle-incremental-build = overrideCabal (drv: {
+-    previousIntermediates = turtle-full-build-with-incremental-output.intermediates;
+-  }) turtle;
++  temporary-incremental-build = overrideCabal (drv: {
++    previousIntermediates = temporary-full-build-with-incremental-output.intermediates;
++  }) temporary;
+ in
+-  turtle-incremental-build.overrideAttrs (old: {
++  temporary-incremental-build.overrideAttrs (old: {
+     meta = {
+       maintainers = lib.teams.mercury.members;
+     };
