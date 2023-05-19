@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-auth: 2.17.3 -> 2.18.1
-Date: Fri, 19 May 2023 06:03:23 +0000
-Message-ID: <232663.c1554053765@nixpkgs.nixlore.dev>
-In-Reply-To: <232663@nixpkgs.nixlore.dev>
-References: <232663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loganalyzer: init at 23.5.1
+Date: Fri, 19 May 2023 06:04:41 +0000
+Message-ID: <232631.rc1198578693@nixpkgs.nixlore.dev>
+In-Reply-To: <232631.patch.97c45e2f5b2f@nixpkgs.nixlore.dev>
+References: <232631@nixpkgs.nixlore.dev> <232631.patch.97c45e2f5b2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232663#issuecomment-1554053765
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232631#discussion_r1198578693
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The impact certainly seems like a few hundred broken builds.  (transitive ones, summed over Hydra's platforms)
+> diff --git a/pkgs/development/tools/loganalyzer/default.nix b/pkgs/development/tools/loganalyzer/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    wrapQtAppsHook
+> +  ];
+> +
+> +  buildPhase = ''
+> +    qmake ${appname}.pro CONFIG+=release
 
-/cc ZHF #230712
+You can define `qmakeFlags` to avoid overwriting `buildPhase`.
