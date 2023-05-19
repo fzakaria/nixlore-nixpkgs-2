@@ -1,27 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pretalx: init at 2.3.2
-Date: Fri, 19 May 2023 13:55:37 +0000
-Message-ID: <231684.rc1198988172@nixpkgs.nixlore.dev>
-In-Reply-To: <231684.rc1198955505@nixpkgs.nixlore.dev>
-References: <231684@nixpkgs.nixlore.dev> <231684.rc1198955505@nixpkgs.nixlore.dev>
+Date: Fri, 19 May 2023 13:55:58 +0000
+Message-ID: <231684.rc1198988576@nixpkgs.nixlore.dev>
+In-Reply-To: <231684.rc1198960903@nixpkgs.nixlore.dev>
+References: <231684@nixpkgs.nixlore.dev> <231684.rc1198960903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231684#discussion_r1198988172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231684#discussion_r1198988576
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/pretalx/default.nix b/pkgs/servers/web-apps/pretalx/default.nix
-> @@ -0,0 +1,140 @@
+> diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
+> @@ -0,0 +1,406 @@
 > [...]
 > +
-> +  outputs = [
-> +    "out"
-> +    "static"
-> +  ];
+> +  format = pkgs.formats.ini {};
 > +
-> +  postPatch = ''
-> +    cd src
+> +  extras = cfg.package.optional-dependencies.redis
+> +    ++ lib.optionals (cfg.settings.database.backend == "mysql") cfg.package.optional-dependencies.mysql
+> +    ++ lib.optionals (cfg.settings.database.backend == "postgresql") cfg.package.optional-dependencies.postgres;
+> +
+> +  PYTHONPATH = "${cfg.package.PYTHONPATH}:${cfg.package.python.pkgs.makePythonPath extras}";
 
-Done.
+Good point, will look into this later tonight.
