@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wapp: init at 1.0
-Date: Fri, 19 May 2023 16:46:15 +0000
-Message-ID: <231178.merged.1684514775@nixpkgs.nixlore.dev>
-In-Reply-To: <231178@nixpkgs.nixlore.dev>
-References: <231178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtile: move to python-modules
+Date: Fri, 19 May 2023 18:32:32 +0000
+Message-ID: <231252.rc1199261500@nixpkgs.nixlore.dev>
+In-Reply-To: <231252.rc1198341864@nixpkgs.nixlore.dev>
+References: <231252@nixpkgs.nixlore.dev> <231252.rc1198341864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231178
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231252#discussion_r1199261500
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76de6523595370bba7b8e87b7826c0f79fcf5ea2.
+> diff --git a/pkgs/development/python-modules/qtile/wrapper.nix b/pkgs/development/python-modules/qtile/wrapper.nix
+> @@ -0,0 +1,9 @@
+> [...]
+> +(python3.withPackages (_: [ python3.pkgs.qtile ])).overrideAttrs (_: {
+> +  # otherwise will be exported as "env", this restores `nix search` behavior
+> +  name = "${python3.pkgs.qtile.pname}-${python3.pkgs.qtile.version}";
+> +  # export underlying qtile package
+> +  passthru = { unwrapped = python3.pkgs.qtile; };
+> +  # restore original qtile attrs
+> +  inherit (python3.pkgs.qtile) pname version meta;
+> +})
+
+Thanks, looks much cleaner!
