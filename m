@@ -1,16 +1,17 @@
-From: "tgwow" <tgwow@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segmentation fault running Android emulator provided by androidenv.composeAndroidPackages
-Date: Thu, 18 May 2023 23:43:59 +0000
-Message-ID: <219745.c1553786249@nixpkgs.nixlore.dev>
-In-Reply-To: <219745@nixpkgs.nixlore.dev>
-References: <219745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6ct: init at 0.8
+Date: Fri, 19 May 2023 00:48:24 +0000
+Message-ID: <220054.r1433631524@nixpkgs.nixlore.dev>
+In-Reply-To: <220054@nixpkgs.nixlore.dev>
+References: <220054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219745#issuecomment-1553786249
-X-GitHub-Login: tgwow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220054#pullrequestreview-1433631524
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-idk why, but `-gpu guest` works here, thank you!!!
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
