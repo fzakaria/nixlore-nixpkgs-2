@@ -1,17 +1,18 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mongodb-3_4, mongodb-3_6: drop
-Date: Fri, 19 May 2023 12:45:28 +0000
-Message-ID: <207382.c1554519562@nixpkgs.nixlore.dev>
-In-Reply-To: <207382@nixpkgs.nixlore.dev>
-References: <207382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
+Date: Fri, 19 May 2023 15:41:16 +0000
+Message-ID: <207115.c1554769901@nixpkgs.nixlore.dev>
+In-Reply-To: <207115@nixpkgs.nixlore.dev>
+References: <207115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207382#issuecomment-1554519562
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#issuecomment-1554769901
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @riotbib @winterqt Could you please take a look at including the instructions in the release notes?
-
-Sure, @wegank. Added to my TODOs. Thanks for the reminder!
+o/
+I am testing this out on unstable.    
+By any chance does anyone have a config of this working?  
+And Looking at teh code it seems like computers cannot automatically enroll themselves, are there any plans for auto enroll?
