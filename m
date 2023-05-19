@@ -1,24 +1,39 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "matrss" <matrss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sanjuuni: 0.3 -> 0.4
-Date: Wed, 17 May 2023 17:03:50 +0000
-Message-ID: <218516.rc1196822716@nixpkgs.nixlore.dev>
-In-Reply-To: <218516.rc1195589423@nixpkgs.nixlore.dev>
-References: <218516@nixpkgs.nixlore.dev> <218516.rc1195589423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yash: 2.53 -> 2.54
+Date: Fri, 19 May 2023 13:14:07 +0000
+Message-ID: <218264.r1434402054@nixpkgs.nixlore.dev>
+In-Reply-To: <218264@nixpkgs.nixlore.dev>
+References: <218264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218516#discussion_r1196822716
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218264#pullrequestreview-1434402054
+X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/sanjuuni/default.nix b/pkgs/tools/graphics/sanjuuni/default.nix
-> @@ -36,7 +36,8 @@ stdenv.mkDerivation rec {
->  
->    meta = with lib; {
->      homepage = "https://github.com/MCJack123/sanjuuni";
-> -    description = "A command-line tool that converts images and videos into a format that can be displayed in ComputerCraft";
-> +    description =
-> +      "A command-line tool that converts images and videos into a format that can be displayed in ComputerCraft";
+##### Reviewed points
 
-Whoops, turns out I used the wrong formatter. I've reformatted using the _real_ `nixpkgs-fmt`.
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [ ] all depending packages build
+
+##### Possible improvements
+
+##### Comments
+I have to retract my previous comment, it looks like this yash version indeed introduces a change that breaks getoptions test suite. I previously assumed that the issue was the failing shellcheck addressed in #230869.
+
+Specifically it looks like this change is the issue here (from yash's changelog):
+```
+  =  The shell now requires a corresponding external executable to
+     exist in $PATH when running a built-in that works like a standard
+     external utility even when the POSIXly-correct mode is inactive.
+     Such built-ins are now categorized as "substitutive" built-ins.
+```
+
+shellspec in getoptions' test suite complains about missing `[` and `echo` commands in yash.
+The weird thing is that `[` and `echo` are actually available in the PATH of the check phase and should therefore be available as built-ins from yash. I am not sure how to fix this issue.
+
+Edit: filed an issue with shellspec, since I think the problem lies there: https://github.com/shellspec/shellspec/issues/299
