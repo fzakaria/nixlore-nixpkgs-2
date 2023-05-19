@@ -1,35 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.eio:_init_at_0.10;_mtime:_1.4.0_?= =?utf-8?q?=E2=86=92_2.0.0;_iomux_init_at_0.3;_domain-local-await:_init_at?= =?utf-8?q?_0.2.0?=
-Date: Fri, 19 May 2023 11:14:07 +0000
-Message-ID: <230270.c1554419706@nixpkgs.nixlore.dev>
-In-Reply-To: <230270@nixpkgs.nixlore.dev>
-References: <230270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavm: init at 2022-05-14
+Date: Fri, 19 May 2023 11:34:55 +0000
+Message-ID: <230382.c1554441576@nixpkgs.nixlore.dev>
+In-Reply-To: <230382@nixpkgs.nixlore.dev>
+References: <230382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230270#issuecomment-1554419706
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230382#issuecomment-1554441576
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 230270` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages failed to build:
-
-- comby
-- ocamlPackages.awa-lwt
-- ocamlPackages.dns-cli
-
-  11 packages built:
-
-- ocamlPackages.eliom
-- ocamlPackages.iomux
-- ocamlPackages.mtime
-- ocamlPackages.mtime_1
-- ocamlPackages.ocsigen-start
-- ocamlPackages.ocsigen-toolkit
-- ocamlPackages.ocsigen_server
-- ocamlPackages.ocsipersist
-- ocamlPackages.ocsipersist-pgsql
-- ocamlPackages.ocsipersist-sqlite
-- ocamlPackages.opium
+Result of `nixpkgs-review pr 230382` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
