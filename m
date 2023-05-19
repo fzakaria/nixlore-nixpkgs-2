@@ -1,17 +1,17 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] mautrix-whatsapp: 0.8.4 -> 0.8.5
-Date: Fri, 19 May 2023 17:31:14 +0000
-Message-ID: <232857.r1434828954@nixpkgs.nixlore.dev>
-In-Reply-To: <232857@nixpkgs.nixlore.dev>
-References: <232857@nixpkgs.nixlore.dev>
+Subject: Re: jdt-language-server crashes on startup
+Date: Fri, 19 May 2023 17:31:24 +0000
+Message-ID: <232822.c1555010744@nixpkgs.nixlore.dev>
+In-Reply-To: <232822@nixpkgs.nixlore.dev>
+References: <232822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232857#pullrequestreview-1434828954
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232822#issuecomment-1555010744
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I can't reproduce the error, here is my nvim-jdtls config: https://github.com/figsoda/cfg/blob/52449c9931f4a5aee49c7d6e440a95ee0e9a0421/src/programs/neovim/configure/plugins.lua#L218-L254
 
-Reviewed-by: chvp <chvp@users.noreply.github.com>
+What is your config and the java code you are working with?
