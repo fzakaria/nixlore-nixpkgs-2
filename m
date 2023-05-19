@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages311.pysha3: replace with safe-pysha3
-Date: Fri, 19 May 2023 21:13:15 +0000
-Message-ID: <232845.c1555258862@nixpkgs.nixlore.dev>
-In-Reply-To: <232845@nixpkgs.nixlore.dev>
-References: <232845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gd: disable fontconfig when built without Xorg
+Date: Fri, 19 May 2023 21:14:12 +0000
+Message-ID: <232898.c1555259832@nixpkgs.nixlore.dev>
+In-Reply-To: <232898@nixpkgs.nixlore.dev>
+References: <232898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232845#issuecomment-1555258862
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232898#issuecomment-1555259832
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * But the package name is different and may break builds, not sure if I should delete the alias?
-
-Is the import name the same?
+with -> without?
