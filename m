@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.coq_nvim: add python dependencies
-Date: Fri, 19 May 2023 07:41:00 +0000
-Message-ID: <223056.rc1198648583@nixpkgs.nixlore.dev>
-In-Reply-To: <223056.rc1196811560@nixpkgs.nixlore.dev>
-References: <223056@nixpkgs.nixlore.dev> <223056.rc1196811560@nixpkgs.nixlore.dev>
+Date: Fri, 19 May 2023 10:08:06 +0000
+Message-ID: <223056.r1434149912@nixpkgs.nixlore.dev>
+In-Reply-To: <223056@nixpkgs.nixlore.dev>
+References: <223056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#discussion_r1198648583
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#pullrequestreview-1434149912
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -316,6 +316,59 @@ self: super: {
-> [...]
-> +        src = fetchFromGitHub {
-> +          owner = "ms-jpq";
-> +          repo = "std2";
-> +          rev = "d6a7a719ef902e243b7bbd162defed762a27416f";
-> +          fetchSubmodules = false;
-> +
-> +          # This maps the current version of std2 to the sha256 of its source.
-> +          # Hence, if the dependency version changes in the requirements.txt, the build will fail.
+Approved.
 
-Done !
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
