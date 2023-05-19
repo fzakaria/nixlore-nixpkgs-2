@@ -1,65 +1,47 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/57] ghc: 9.2.7 -> 9.2.8
-Date: Fri, 19 May 2023 23:47:11 +0000
-Message-ID: <232914.patch.b9d249b3372c@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/57] haskell.packages.ghc96.ghc-lib: 9.6.1.20230312 -> 9.6.2.20230523
+Date: Fri, 19 May 2023 23:47:12 +0000
+Message-ID: <232914.patch.1203b93d868c@nixpkgs.nixlore.dev>
 In-Reply-To: <232914@nixpkgs.nixlore.dev>
 References: <232914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232914/commits/b9d249b3372c1ecdd8f1b07268c3e10c77267c54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232914/commits/1203b93d868cb96688abafc179f638c42b2c437b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/haskell-packages.nix | 4 ++--
- pkgs/top-level/release-haskell.nix  | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix    | 2 +-
+ pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 66bfcbca079a..86da7a6bbc9f 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -250,7 +250,7 @@ in {
-       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
-       llvmPackages = pkgs.llvmPackages_12;
-     };
--    ghc92 = ghc927;
-+    ghc92 = ghc928;
-     ghc942 = callPackage ../development/compilers/ghc/9.4.2.nix {
-       bootPkgs =
-         # Building with 9.2 is broken due to
-@@ -509,7 +509,7 @@ in {
-       ghc = bh.compiler.ghc928;
-       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.2.x.nix { };
-     };
--    ghc92 = ghc927;
-+    ghc92 = ghc928;
-     ghc942 = callPackage ../development/haskell-modules {
-       buildHaskellPackages = bh.packages.ghc942;
-       ghc = bh.compiler.ghc942;
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 6c4d20973c46..2cf902702654 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -438,8 +438,8 @@ let
-               ;
-             };
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8d1433d9e4f5..f9337c496169 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2661,7 +2661,7 @@ self: super: {
+   # https://github.com/fourmolu/fourmolu/issues/231
+   fourmolu_0_12_0_0 = dontCheck (super.fourmolu_0_12_0_0.overrideScope (lself: lsuper: {
+     Cabal-syntax = lself.Cabal-syntax_3_10_1_0;
+-    ghc-lib-parser = lself.ghc-lib-parser_9_6_1_20230312;
++    ghc-lib-parser = lself.ghc-lib-parser_9_6_2_20230523;
+     parsec = lself.parsec_3_1_16_1;
+     text = lself.text_2_0_2;
+   }));
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index a80c10df756a..878551091eb8 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -77,8 +77,8 @@ self: super: {
+   aeson = doDistribute self.aeson_2_1_2_1;
+   memory = doDistribute self.memory_0_18_0;
  
--            haskell.packages.native-bignum.ghc927 = {
--              inherit (packagePlatforms pkgs.pkgsStatic.haskell.packages.native-bignum.ghc927)
-+            haskell.packages.native-bignum.ghc928 = {
-+              inherit (packagePlatforms pkgs.pkgsStatic.haskell.packages.native-bignum.ghc928)
-                 hello
-                 lens
-                 random
-@@ -650,7 +650,7 @@ let
-         };
-         constituents = accumulateDerivations [
-           jobs.pkgsStatic.haskellPackages
--          jobs.pkgsStatic.haskell.packages.native-bignum.ghc927
-+          jobs.pkgsStatic.haskell.packages.native-bignum.ghc928
-         ];
-       };
-     }
+-  ghc-lib = doDistribute self.ghc-lib_9_6_1_20230312;
+-  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_6_1_20230312;
++  ghc-lib = doDistribute self.ghc-lib_9_6_2_20230523;
++  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_6_2_20230523;
+   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_6_0_0;
+ 
+   # allows mtl, template-haskell, text and transformers
