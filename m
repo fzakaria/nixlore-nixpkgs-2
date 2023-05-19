@@ -1,15 +1,19 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stratis-cli: 3.5.1 -> 3.5.2, stratisd: 3.5.4 -> 3.5.5
-Date: Fri, 19 May 2023 14:08:28 +0000
-Message-ID: <232812.merged.1684505308@nixpkgs.nixlore.dev>
-In-Reply-To: <232812@nixpkgs.nixlore.dev>
-References: <232812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] credhub-cli: 2.9.14 -> 2.9.15
+Date: Fri, 19 May 2023 14:10:19 +0000
+Message-ID: <232833.c1554646329@nixpkgs.nixlore.dev>
+In-Reply-To: <232833@nixpkgs.nixlore.dev>
+References: <232833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232833#issuecomment-1554646329
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91bfad070b89c95cda1c2a9131ace8481f742465.
+Result of `nixpkgs-review pr 232833` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- credhub-cli
