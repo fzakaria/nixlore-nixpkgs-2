@@ -1,32 +1,17 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [backport-22.11] wordpress6_2: 6.2 -> 6.2.1
-Date: Fri, 19 May 2023 12:21:15 +0000
-Message-ID: <232827.patch.408c4d38ecb8@nixpkgs.nixlore.dev>
-In-Reply-To: <232827@nixpkgs.nixlore.dev>
-References: <232827@nixpkgs.nixlore.dev>
+Subject: Re: `syncthing-init` broke suddenly because failure to connect to 127.0.0.1:8483
+Date: Fri, 19 May 2023 12:21:46 +0000
+Message-ID: <232679.c1554492230@nixpkgs.nixlore.dev>
+In-Reply-To: <232679@nixpkgs.nixlore.dev>
+References: <232679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232827/commits/408c4d38ecb8250e165735168ca60441e65cb03e
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232679#issuecomment-1554492230
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I also wonder: how come @RaitoBezarius' configuration hasn't failed before? @RaitoBezarius did you rely upon `syncthing-init.service` in any way? Is this merely an issue of a systemd service you don't need that now is enabled and fails?
 
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index 4e47404fbd89..3beef235f669 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -9,7 +9,7 @@
-     hash = "sha256-IR6FSmm3Pd8cCHNQTH1oIaLYsEP1obVjr0bDJkD7H60=";
-   };
-   wordpress6_2 = {
--    version = "6.2";
--    hash = "sha256-FDEo3rZc7SU9yqAplUScSMUWOEVS0e/PsrOPjS9m+QQ=";
-+    version = "6.2.1";
-+    hash = "sha256-jGmOEmdj3n4bCoTJH/4DEsjTBiaEmaxBt1kA19HctU8=";
-   };
- }
+I probably never relied on that.
