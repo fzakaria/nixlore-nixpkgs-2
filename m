@@ -1,17 +1,15 @@
-From: "shivak" <shivak@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postgresql: add option for domain sockets
-Date: Wed, 17 May 2023 16:27:51 +0000
-Message-ID: <207736.c1551715689@nixpkgs.nixlore.dev>
-In-Reply-To: <207736@nixpkgs.nixlore.dev>
-References: <207736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow IPv6LinkLocalAddressGenerationMode in networkConfig
+Date: Fri, 19 May 2023 22:37:18 +0000
+Message-ID: <207717.c1555342987@nixpkgs.nixlore.dev>
+In-Reply-To: <207717@nixpkgs.nixlore.dev>
+References: <207717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207736#issuecomment-1551715689
-X-GitHub-Login: shivak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207717#issuecomment-1555342987
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump: this module is still broken when custom socket directories are desired.
-
-This becomes a problem when running two PostgreSQL instances on the same host. In NixOS, this is accomplished by running a container with its own PostgreSQL service enabled. In order to make this instance externally accessible, one bind-mounts a host directory, which must then be configured as the socket directory.
+Bump @dasJ.
