@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluej: 5.0.3 -> 5.1.0
-Date: Fri, 19 May 2023 16:54:05 +0000
-Message-ID: <232391.rc1199177085@nixpkgs.nixlore.dev>
-In-Reply-To: <232391.patch.cf69135539e3@nixpkgs.nixlore.dev>
-References: <232391@nixpkgs.nixlore.dev> <232391.patch.cf69135539e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfwbar: init at 1.0_beta11
+Date: Fri, 19 May 2023 17:45:27 +0000
+Message-ID: <232069.merged.1684518327@nixpkgs.nixlore.dev>
+In-Reply-To: <232069@nixpkgs.nixlore.dev>
+References: <232069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232391#discussion_r1199177085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232069
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/openjfx/17.nix b/pkgs/development/compilers/openjdk/openjfx/17.nix
-> @@ -14,6 +14,16 @@ let
-> [...]
-> +    url = "https://github.com/unicode-org/icu/releases/download/release-71-1/icu4c-71_1-data-bin-l.zip";
-> +    hash = "sha256-pVWIy0BkICsthA5mxhR9SJQHleMNnaEcGl/AaLi5qZM=";
-> +  };
-> +
-> +  fakeRepository = runCommand "icu-data-repository" {} ''
-> +    mkdir -p $out/download/release-71-1
-> +    cp ${icu-data} $out/download/release-71-1/icu4c-71_1-data-bin-l.zip
-> +  '';
-
-We should assert that the ico version matches
+Merged into master as 298599d97b2977a95ebb2a45165d3f43e34f1761.
