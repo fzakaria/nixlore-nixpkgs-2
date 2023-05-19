@@ -1,21 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyoverkiz: 1.7.8 -> 1.7.9
-Date: Fri, 19 May 2023 19:35:16 +0000
-Message-ID: <232876.c1555141065@nixpkgs.nixlore.dev>
-In-Reply-To: <232876@nixpkgs.nixlore.dev>
-References: <232876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/options: nullable mkPackageOption
+Date: Fri, 19 May 2023 19:37:14 +0000
+Message-ID: <232808.rc1199308084@nixpkgs.nixlore.dev>
+In-Reply-To: <232808.patch.4a56b2655ef3@nixpkgs.nixlore.dev>
+References: <232808@nixpkgs.nixlore.dev> <232808.patch.4a56b2655ef3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232876#issuecomment-1555141065
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232808#discussion_r1199308084
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232876` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -164,19 +166,24 @@ rec {
+> [...]
+> -        ${if example != null then "example" else null} = literalExpression
+> +      } else if nullable then {
+> +        default = null;
+> +      } else { }) // lib.optionalAttrs (example != null) {
+> +        example = literalExpression
+>            (if isList example then "pkgs." + concatStringsSep "." example else example);
+> -      };
+> +      });
 
-  3 packages built:
-
-- home-assistant-component-tests.overkiz
-- python310Packages.pyoverkiz
-- python311Packages.pyoverkiz
+This getting way too complicated to go without tests.
