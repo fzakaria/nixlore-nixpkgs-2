@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libclc: 15.0.7 -> 16.0.3; fix cross
-Date: Fri, 19 May 2023 07:18:41 +0000
-Message-ID: <231107.merged.1684480721@nixpkgs.nixlore.dev>
-In-Reply-To: <231107@nixpkgs.nixlore.dev>
-References: <231107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 23.5.0 -> 23.5.3
+Date: Fri, 19 May 2023 08:37:36 +0000
+Message-ID: <231079.r1434017729@nixpkgs.nixlore.dev>
+In-Reply-To: <231079@nixpkgs.nixlore.dev>
+References: <231079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231107
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231079#pullrequestreview-1434017729
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ab036e45ac19e29b2fa914bc04e1e7318a3f8861.
+Approved.
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>
