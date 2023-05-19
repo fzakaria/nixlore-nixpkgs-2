@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.systems.doubles: add missing MIPS linux doubles
-Date: Fri, 19 May 2023 21:20:08 +0000
-Message-ID: <232885.rc1199410139@nixpkgs.nixlore.dev>
-In-Reply-To: <232885.patch.0028e60688c7@nixpkgs.nixlore.dev>
-References: <232885@nixpkgs.nixlore.dev> <232885.patch.0028e60688c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hikari: init at 2.0.0.dev124
+Date: Fri, 19 May 2023 21:20:31 +0000
+Message-ID: <232557.rc1199410380@nixpkgs.nixlore.dev>
+In-Reply-To: <232557.rc1197561001@nixpkgs.nixlore.dev>
+References: <232557@nixpkgs.nixlore.dev> <232557.rc1197561001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232885#discussion_r1199410139
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232557#discussion_r1199410380
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-> @@ -27,7 +27,9 @@ let
->      # Linux
->      "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux"
->      "armv7l-linux" "i686-linux" "loongarch64-linux" "m68k-linux" "microblaze-linux"
-> -    "microblazeel-linux" "mipsel-linux" "mips64el-linux" "powerpc64-linux"
-> +    "microblazeel-linux" "mips-linux" "mips64-linux" "mips64el-linux"
-> +    "mipsel-linux" "mipsisa32r6-linux" "mipsisa32r6el-linux"
-> +    "mipsisa64r6-linux" "mipsisa64r6el-linux" "powerpc64-linux"
+> diff --git a/pkgs/development/python-modules/hikari-python/default.nix b/pkgs/development/python-modules/hikari-python/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  ];
+> +
+> +  postPatch = ''
+> +    # Hikari wants a Git commit hash.
+> +    export SHA=$(${git}/bin/git log -n 1 --pretty=format:"%H")
+> +    substituteInPlace hikari/_about.py --replace "__git_sha1__.* = (.*)" $SHA
+> +
+> +    echo "" > requirements.txt
 
-We could do the same here and group arm, mipsel, power/s390, riscv and others or so but it is really just formatting which is not really important.
+Updated to use `pythonRelaxDepsHook`.
