@@ -1,15 +1,31 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolf-shaper: update links, clarify license
-Date: Fri, 19 May 2023 14:30:37 +0000
-Message-ID: <232265.merged.1684506637@nixpkgs.nixlore.dev>
-In-Reply-To: <232265@nixpkgs.nixlore.dev>
-References: <232265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/code-server: add tests and more command line options
+Date: Fri, 19 May 2023 14:40:41 +0000
+Message-ID: <232360.rc1199045037@nixpkgs.nixlore.dev>
+In-Reply-To: <232360.patch.2c95ebadf3d0@nixpkgs.nixlore.dev>
+References: <232360@nixpkgs.nixlore.dev> <232360.patch.2c95ebadf3d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232265
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232360#discussion_r1199045037
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2fc0b72aba16f77bff7b224db5ce76fc15d4cc2.
+> diff --git a/nixos/modules/services/web-apps/code-server.nix b/nixos/modules/services/web-apps/code-server.nix
+> @@ -1,126 +1,225 @@
+> [...]
+> +        description = lib.mdDoc ''
+> +          Domain used for proxying ports.
+> +        '';
+> +        type = lib.types.nullOr lib.types.str;
+> +      };
+> +
+> +      disableTelemetry = lib.mkOption {
+> +        default = false;
+
+```suggestion
+        default = true;
+```
+
+we don't ship stuff with telemetry enabled by default in nixpkgs
