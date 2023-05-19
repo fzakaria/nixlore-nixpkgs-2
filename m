@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] callaudiod: 0.1.7 -> 0.1.9
-Date: Fri, 19 May 2023 21:39:03 +0000
-Message-ID: <232838.merged.1684532343@nixpkgs.nixlore.dev>
-In-Reply-To: <232838@nixpkgs.nixlore.dev>
-References: <232838@nixpkgs.nixlore.dev>
+Subject: Package request: stable-studio
+Date: Fri, 19 May 2023 21:40:07 +0000
+Message-ID: <232901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232838
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232901
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b6e1e610c6f895c2158261c9eb0d310418369e7.
+**Project description**
+
+StableStudio is [Stability AI](https://stability.ai/)'s official open-source variant of [DreamStudio](https://www.dreamstudio.ai/). It is a web-based application that allows users to create and edit generated images
+
+**Metadata**
+
+* homepage URL: https://github.com/Stability-AI/StableStudio
+* source URL: https://github.com/Stability-AI/StableStudio
+* license: mit
+* platforms: probably everything node supports
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/232901
