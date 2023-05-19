@@ -1,27 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hikari: init at 2.0.0.dev124
-Date: Fri, 19 May 2023 21:20:31 +0000
-Message-ID: <232557.rc1199410380@nixpkgs.nixlore.dev>
-In-Reply-To: <232557.rc1197561001@nixpkgs.nixlore.dev>
-References: <232557@nixpkgs.nixlore.dev> <232557.rc1197561001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-touch-detector: add icon
+Date: Fri, 19 May 2023 21:21:23 +0000
+Message-ID: <232889.c1555266154@nixpkgs.nixlore.dev>
+In-Reply-To: <232889@nixpkgs.nixlore.dev>
+References: <232889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232557#discussion_r1199410380
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232889#issuecomment-1555266154
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hikari-python/default.nix b/pkgs/development/python-modules/hikari-python/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  ];
-> +
-> +  postPatch = ''
-> +    # Hikari wants a Git commit hash.
-> +    export SHA=$(${git}/bin/git log -n 1 --pretty=format:"%H")
-> +    substituteInPlace hikari/_about.py --replace "__git_sha1__.* = (.*)" $SHA
-> +
-> +    echo "" > requirements.txt
-
-Updated to use `pythonRelaxDepsHook`.
+I would just use a basic `fetchurl` and put it inside the main expression (so not in a different file).
