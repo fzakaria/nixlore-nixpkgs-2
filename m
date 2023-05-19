@@ -1,19 +1,23 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.14.9 -> 1.14.10, add figsoda as a maintainer
+Subject: Re: [PATCH 0/1] xpdf: add recent CVE IDs to the knownVulnerabilities
 Date: Fri, 19 May 2023 15:28:43 +0000
-Message-ID: <232842.r1434644321@nixpkgs.nixlore.dev>
-In-Reply-To: <232842@nixpkgs.nixlore.dev>
-References: <232842@nixpkgs.nixlore.dev>
+Message-ID: <232848.r1434644328@nixpkgs.nixlore.dev>
+In-Reply-To: <232848@nixpkgs.nixlore.dev>
+References: <232848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232842#pullrequestreview-1434644321
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232848#pullrequestreview-1434644328
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me
+I have long long ago given up on xpdf.
 
-Reviewed-by: mgttlinger <mgttlinger@users.noreply.github.com>
+> Upstream expects to to fix all of that in xpdf 5.
+
+🤣
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
