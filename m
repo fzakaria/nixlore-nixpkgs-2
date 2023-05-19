@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs_14: is EOL on 2023-04-30, nodejs_16: goes EOL during 23.05 release
-Date: Fri, 19 May 2023 13:21:59 +0000
-Message-ID: <229910.merged.1684502519@nixpkgs.nixlore.dev>
-In-Reply-To: <229910@nixpkgs.nixlore.dev>
-References: <229910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/pam: add fingerprint auth ordering
+Date: Fri, 19 May 2023 14:57:16 +0000
+Message-ID: <229803.c1554716029@nixpkgs.nixlore.dev>
+In-Reply-To: <229803@nixpkgs.nixlore.dev>
+References: <229803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229910
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229803#issuecomment-1554716029
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7a9deb5bd778e53be505ce8d10f524a86d34e07.
+> @RaitoBezarius I saw you reviewed another Pam PR, could you take a look at this?
+> 
+> I noticed you wanted a test included on the other PR - I'm not sure how to form an independent test for this PR that wouldn't be fluff, since it seems to be just an ordering thing. But I can write one up if you'd like.
+
+I still need a test for any PAM PRs that I judge having the potential of breaking things (almost all of them), that's my policy.
+
+If you can provide a test, we can proceed.
