@@ -1,27 +1,18 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libremidi: init at unstable-2023-05-05
-Date: Fri, 19 May 2023 06:53:45 +0000
-Message-ID: <232578.rc1198610441@nixpkgs.nixlore.dev>
-In-Reply-To: <232578.patch.abc55e615af2@nixpkgs.nixlore.dev>
-References: <232578@nixpkgs.nixlore.dev> <232578.patch.abc55e615af2@nixpkgs.nixlore.dev>
+Date: Fri, 19 May 2023 06:56:26 +0000
+Message-ID: <232578.r1433868562@nixpkgs.nixlore.dev>
+In-Reply-To: <232578@nixpkgs.nixlore.dev>
+References: <232578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232578#discussion_r1198610441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232578#pullrequestreview-1433868562
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libremidi/default.nix b/pkgs/development/libraries/libremidi/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    sha256 = "sha256-CydoCprxqDl5FXjtgT+AckaRTqQAlCDwwrnPDK17A6o=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  buildInputs = [ ]
-> +    ++ lib.optional stdenv.isLinux alsa-lib
-> +    ++ lib.optionals stdenv.isDarwin [ CoreAudio CoreFoundation CoreMIDI ];
+Changes requested.
 
-One item per line is preferred.
+Something is wrong with `x86_64-darwin`.
+It may be necessary to mark it as broken.
