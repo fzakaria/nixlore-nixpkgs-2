@@ -1,29 +1,40 @@
-From: "jamesdbrock" <jamesdbrock@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Python_dvc_=E2=80=98platformdirs=E2=80=99_has_no_attribute_?= =?utf-8?q?=E2=80=98site=5Fcache=5Fdir=E2=80=99?=
-Date: Fri, 19 May 2023 08:53:21 +0000
-Message-ID: <232790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bfscripts: init at unstable-2023-05-15
+Date: Fri, 19 May 2023 08:54:41 +0000
+Message-ID: <232791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232790
-X-GitHub-Login: jamesdbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232791
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @CMCDragonkai thanks for packaging `dvc`.
+###### Description of changes
 
-In __nixpkgs-unstable__ `dvc` currently has this problem:
+Add bfscripts a collection of tools for BlueField development. Notably this includes mlx-mkbfb which allows to create bootstreams a format to install a new operating system onto a BlueField. Hopefully, NixOS can be installed via a bootstream soon ;)
 
-https://discuss.dvc.org/t/module-platformdirs-has-no-attribute-site-cache-dir/1636
+###### Things done
 
-```
-$ dvc add asset
-ERROR: unexpected error - module 'platformdirs' has no attribute 'site_cache_dir'
-```
-
-Do you know what to do about this?
-
-https://github.com/NixOS/nixpkgs/blob/582e084ca3c1a96fc19765280d09678f972fac16/pkgs/applications/version-management/dvc/default.nix#LL58C8-L58C8
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/232790
+GitHub: https://github.com/NixOS/nixpkgs/pull/232791
+base-commit: 4fdd43e51ed7bdac05a294e944f8233f66875089
