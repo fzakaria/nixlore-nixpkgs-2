@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pcsx2: 1.7.3331 -> 1.7.4554
-Date: Fri, 19 May 2023 16:43:24 +0000
-Message-ID: <219156.rc1199166967@nixpkgs.nixlore.dev>
-In-Reply-To: <219156.patch.83ff7cdc656b@nixpkgs.nixlore.dev>
-References: <219156@nixpkgs.nixlore.dev> <219156.patch.83ff7cdc656b@nixpkgs.nixlore.dev>
+Date: Fri, 19 May 2023 20:15:18 +0000
+Message-ID: <219156.rc1199335099@nixpkgs.nixlore.dev>
+In-Reply-To: <219156.rc1199166967@nixpkgs.nixlore.dev>
+References: <219156@nixpkgs.nixlore.dev> <219156.rc1199166967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219156#discussion_r1199166967
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219156#discussion_r1199335099
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ cmake git ];
 
-Can we avoid using git?
+It's used here: https://github.com/biojppm/cmake/blob/52a4f4e64993589673b35b78b52b9212cb848d3a/c4Project.cmake#L1142
