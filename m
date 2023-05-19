@@ -1,28 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.openssl: build against OpenSSL 3
-Date: Fri, 19 May 2023 22:49:02 +0000
-Message-ID: <232906.c1555349756@nixpkgs.nixlore.dev>
-In-Reply-To: <232906@nixpkgs.nixlore.dev>
-References: <232906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] airfield: remove
+Date: Fri, 19 May 2023 22:49:06 +0000
+Message-ID: <232907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232906#issuecomment-1555349756
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232907
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build rubyPackages_3_0.openssl
-@ofborg build rubyPackages_3_1.openssl
-@ofborg build rubyPackages_3_2.openssl
+###### Description of changes
 
-Fails when building GitLab, but generally builds.
-```
-ruby3.0.6-openssl>         --without-ssllib
-ruby3.0.6-openssl> extconf.rb:113:in `<main>': OpenSSL >= 1.0.1, < 3.0.0 or LibreSSL >= 2.5.0 is required (RuntimeError)
-ruby3.0.6-openssl> 
-ruby3.0.6-openssl> To see why this extension failed to compile, please check the mkmf.log which can be found here:
-ruby3.0.6-openssl> 
-ruby3.0.6-openssl>   /nix/store/lpck7a5chp110ywk72k982hhvcca4vjp-ruby3.0.6-openssl-2.2.2/lib/ruby/gems/3.0.0/extensions/x86_64-linux/3.0.0/openssl-2.2.2/mkmf.log
-ruby3.0.6-openssl> 
-ruby3.0.6-openssl> extconf failed, exit code 1
+airfield is unmaintained (last commit was in 2015) and depends on nodejs_14 which is EOL: #229910
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232907
+base-commit: 0b32abe4a4679a199674c8376e36b44b5e828c0c
