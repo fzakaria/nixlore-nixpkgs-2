@@ -1,15 +1,19 @@
-From: "shhht" <shhht@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mainsail: init at 2.4.1
-Date: Fri, 19 May 2023 09:30:18 +0000
-Message-ID: <220148.c1554298054@nixpkgs.nixlore.dev>
-In-Reply-To: <220148@nixpkgs.nixlore.dev>
-References: <220148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: fix cross compilation for armv7l
+Date: Fri, 19 May 2023 16:43:09 +0000
+Message-ID: <220204.r1434761266@nixpkgs.nixlore.dev>
+In-Reply-To: <220204@nixpkgs.nixlore.dev>
+References: <220204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220148#issuecomment-1554298054
-X-GitHub-Login: shhht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220204#pullrequestreview-1434761266
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @lovesegfault was busy printing.
+Approved.
+
+LGTM but I'd really like there to be an upstream issue about this.  They shouldn't be passing -m32 to the native compiler just because they're cross compiling for 32 bit.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
