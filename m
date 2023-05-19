@@ -1,39 +1,48 @@
 From: =?utf-8?q?Antti_Ker=C3=A4nen?= <detegr@rbx.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] mbqn: 0.pre+date=2023-05-09 -> unstable-2023-05-17
-Date: Fri, 19 May 2023 11:49:08 +0000
-Message-ID: <232821.patch.15e880fc1cea@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] cbqn-bytecode: unstable-2023-04-19 -> unstable-2023-05-17
+Date: Fri, 19 May 2023 11:49:09 +0000
+Message-ID: <232821.patch.9ec2af177e69@nixpkgs.nixlore.dev>
 In-Reply-To: <232821@nixpkgs.nixlore.dev>
 References: <232821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232821/commits/15e880fc1ceadf9dd308c95b4eaf2cd6c5d9afea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232821/commits/9ec2af177e699806870754ace9a286769a8a1bf3
 X-GitHub-Login: Detegr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/bqn/cbqn/cbqn-bytecode.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix b/pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix
-index 85a3be161caa..d217ec99ebe5 100644
---- a/pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix
-+++ b/pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/interpreters/bqn/cbqn/cbqn-bytecode.nix b/pkgs/development/interpreters/bqn/cbqn/cbqn-bytecode.nix
+index 34768c1955ec..d311f3d61ebd 100644
+--- a/pkgs/development/interpreters/bqn/cbqn/cbqn-bytecode.nix
++++ b/pkgs/development/interpreters/bqn/cbqn/cbqn-bytecode.nix
+@@ -5,13 +5,13 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "bqn";
--  version = "0.pre+date=2023-05-09";
+ stdenvNoCC.mkDerivation {
+   pname = "cbqn-bytecode";
+-  version = "unstable-2023-04-19";
 +  version = "unstable-2023-05-17";
  
    src = fetchFromGitHub {
-     owner = "mlochbaum";
-     repo = "BQN";
--    rev = "656b176c5dc783b038b018f0ed17a5414ea62b4d";
--    hash = "sha256-6r+N0eCvwvaoB84cw+Vtoqa6MXuI0NXLbOPblemY4M8=";
-+    rev = "070bd07dc10c291695215265218ec0ff856ce457";
-+    hash = "sha256-GRIIzJwlJ+JTBHXZjoX/9vLFbAC7zyeuqVcrA/Jm/NA=";
+     owner = "dzaima";
+     repo = "cbqnBytecode";
+-    rev = "78ed4102f914eb5fa490d76d4dcd4f8be6e53417";
+-    hash = "sha256-IOhxcfGmpARiTdFMSpc+Rh8VXtasZdfP6vKJzULNxAg=";
++    rev = "32db4dfbfc753835bf112f3d8ae2991d8aebbe3d";
++    hash = "sha256-9uBPrEESn/rB9u0xXwKaQ7ABveQWPc8LRMPlnI/79kg=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   dontConfigure = true;
+@@ -20,7 +20,7 @@ stdenvNoCC.mkDerivation {
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -D $src/gen/{compiles,explain,formatter,runtime0,runtime1,src} -t $out/dev
++    install -D $src/gen/{compiles,explain,formatter,runtime0,runtime1,runtime1x,src} -t $out/dev
+ 
+     runHook postInstall
+   '';
