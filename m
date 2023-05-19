@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wasmtime: run tests depending on the platform features
-Date: Fri, 19 May 2023 11:44:50 +0000
-Message-ID: <230923.rc1198868941@nixpkgs.nixlore.dev>
-In-Reply-To: <230923.patch.e5ec4eb6c59c@nixpkgs.nixlore.dev>
-References: <230923@nixpkgs.nixlore.dev> <230923.patch.e5ec4eb6c59c@nixpkgs.nixlore.dev>
+Date: Fri, 19 May 2023 11:46:36 +0000
+Message-ID: <230923.rc1198870367@nixpkgs.nixlore.dev>
+In-Reply-To: <230923.rc1198868941@nixpkgs.nixlore.dev>
+References: <230923@nixpkgs.nixlore.dev> <230923.rc1198868941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230923#discussion_r1198868941
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230923#discussion_r1198870367
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      (!isx86_64
 > +        || (sse3Support && ssse3Support && sse4_1Support && sse4_2Support))));
 
-This is probably clearer when expressed as an implication:
-
-```nix
-        (isx86_64 -> sse3Support && ssse3Support && sse4_1Support && sse4_2Support)
-```
+Oh neat, didn't know that!
