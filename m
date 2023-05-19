@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] discord: add option to install Vencord
-Date: Fri, 19 May 2023 16:55:43 +0000
-Message-ID: <229173.rc1199178320@nixpkgs.nixlore.dev>
-In-Reply-To: <229173.patch.018089645979@nixpkgs.nixlore.dev>
-References: <229173@nixpkgs.nixlore.dev> <229173.patch.018089645979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forge-mtg: 1.6.53 -> 1.6.56
+Date: Fri, 19 May 2023 17:56:49 +0000
+Message-ID: <229457.c1555034329@nixpkgs.nixlore.dev>
+In-Reply-To: <229457@nixpkgs.nixlore.dev>
+References: <229457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229173#discussion_r1199178320
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229457#issuecomment-1555034329
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24195,6 +24195,10 @@ with pkgs;
->  
->    vcg = callPackage ../development/libraries/vcg { };
->  
-> +  vencord = callPackage ../misc/vencord { };
-> +
-> +  vencord-web-extension = callPackage ../misc/vencord { buildWebExtension = true; };
+Result of `nixpkgs-review pr 229457` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-How about we move this to passthru?
+  1 package built:
+
+- forge-mtg
