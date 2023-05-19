@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roxctl: 4.0.0 -> 4.0.1
-Date: Fri, 19 May 2023 14:11:59 +0000
-Message-ID: <232804.merged.1684505519@nixpkgs.nixlore.dev>
-In-Reply-To: <232804@nixpkgs.nixlore.dev>
-References: <232804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme-square: 23.04.28 -> 23.05.15
+Date: Fri, 19 May 2023 14:12:18 +0000
+Message-ID: <232832.r1434508938@nixpkgs.nixlore.dev>
+In-Reply-To: <232832@nixpkgs.nixlore.dev>
+References: <232832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232804
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232832#pullrequestreview-1434508938
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46b2c33aa795561a926fbd7fae78753d8f06688a.
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
