@@ -1,19 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: fix cross compilation for armv7l
-Date: Fri, 19 May 2023 16:43:09 +0000
-Message-ID: <220204.r1434761266@nixpkgs.nixlore.dev>
-In-Reply-To: <220204@nixpkgs.nixlore.dev>
-References: <220204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: init at v0.0.31
+Date: Fri, 19 May 2023 16:59:16 +0000
+Message-ID: <220057.rc1199181091@nixpkgs.nixlore.dev>
+In-Reply-To: <220057.patch.e684920f0d59@nixpkgs.nixlore.dev>
+References: <220057@nixpkgs.nixlore.dev> <220057.patch.e684920f0d59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220204#pullrequestreview-1434761266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220057#discussion_r1199181091
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/mcap/mcap-cli/default.nix b/pkgs/development/tools/mcap/mcap-cli/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  sourceRoot = "source/go/cli/mcap";
+> +
+> +  vendorHash = "sha256-3TSwOgTIaBg5U8UdQ74LmsS8gS05Yw02JjfaIN9fKQQ=";
+> +
+> +  GOWORK = "off";
+> +
+> +  # tests are currently failing because the test mcap files are in another directory in the repo
 
-LGTM but I'd really like there to be an upstream issue about this.  They shouldn't be passing -m32 to the native compiler just because they're cross compiling for 32 bit.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Is still still true now that we're using sourceRoot?
