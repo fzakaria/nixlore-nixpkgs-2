@@ -1,19 +1,21 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maptool: init at 1.13.0
-Date: Fri, 19 May 2023 08:22:41 +0000
-Message-ID: <232728.c1554220402@nixpkgs.nixlore.dev>
-In-Reply-To: <232728@nixpkgs.nixlore.dev>
-References: <232728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlterm: disable fb gui due to mlconfig tool issue
+Date: Fri, 19 May 2023 08:23:16 +0000
+Message-ID: <232706.r1433997368@nixpkgs.nixlore.dev>
+In-Reply-To: <232706@nixpkgs.nixlore.dev>
+References: <232706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232728#issuecomment-1554220402
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232706#pullrequestreview-1433997368
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232728` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM
 
-- maptool
+Small nit: `mlterm: Disable fb gui due to mlconfig tool issue` -> `mlterm: disable fb gui due to mlconfig tool issue`
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
