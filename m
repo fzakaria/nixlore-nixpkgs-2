@@ -1,19 +1,21 @@
-From: "thornycrackers" <thornycrackers@users.noreply.github.com>
+From: "spectre256" <spectre256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Python_dvc_=E2=80=98platformdirs=E2=80=99_has_no_attribute_?= =?utf-8?q?=E2=80=98site=5Fcache=5Fdir=E2=80=99?=
-Date: Fri, 19 May 2023 16:42:36 +0000
-Message-ID: <232790.c1554866926@nixpkgs.nixlore.dev>
-In-Reply-To: <232790@nixpkgs.nixlore.dev>
-References: <232790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-plymouth: init at unstable-2022-12-10
+Date: Fri, 19 May 2023 16:43:41 +0000
+Message-ID: <232651.rc1199167195@nixpkgs.nixlore.dev>
+In-Reply-To: <232651.rc1198556530@nixpkgs.nixlore.dev>
+References: <232651@nixpkgs.nixlore.dev> <232651.rc1198556530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232790#issuecomment-1554866926
-X-GitHub-Login: thornycrackers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232651#discussion_r1199167195
+X-GitHub-Login: spectre256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/platformdirs/platformdirs/blob/main/CHANGES.rst#platformdirs-310-2023-03-03
-https://github.com/iterative/dvc/blob/main/pyproject.toml#L51
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/platformdirs/default.nix#L14
+> diff --git a/pkgs/data/themes/catppuccin-plymouth/default.nix b/pkgs/data/themes/catppuccin-plymouth/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenv, lib, fetchFromGitHub, variant ? "macchiato" }:
+> +
+> +assert lib.assertMsg
 
-Looks like dvc is looking is using and older version platformdirs (3.0.0)
+It does provide a nicer error message and it's slightly simpler this way, so I'll go with your suggestion.
