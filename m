@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.34.0 -> 3.36.0
-Date: Fri, 19 May 2023 04:46:47 +0000
-Message-ID: <232754.c1553988614@nixpkgs.nixlore.dev>
-In-Reply-To: <232754@nixpkgs.nixlore.dev>
-References: <232754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fiano: init at 1.2.0
+Date: Fri, 19 May 2023 04:52:48 +0000
+Message-ID: <232715.rc1198541880@nixpkgs.nixlore.dev>
+In-Reply-To: <232715.patch.e8d796f8abcb@nixpkgs.nixlore.dev>
+References: <232715@nixpkgs.nixlore.dev> <232715.patch.e8d796f8abcb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232754#issuecomment-1553988614
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232715#discussion_r1198541880
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232754` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-  1 package built:
-
-- trufflehog
+Would you please split the addition of the maintainer into separate commits?
