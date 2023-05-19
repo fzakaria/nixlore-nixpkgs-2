@@ -1,29 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fiano: init at 1.2.0
-Date: Fri, 19 May 2023 04:54:23 +0000
-Message-ID: <232715.rc1198542628@nixpkgs.nixlore.dev>
-In-Reply-To: <232715.patch.e8d796f8abcb@nixpkgs.nixlore.dev>
-References: <232715@nixpkgs.nixlore.dev> <232715.patch.e8d796f8abcb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-ndk: 3.0.1 -> 3.1.2
+Date: Fri, 19 May 2023 04:57:00 +0000
+Message-ID: <232748.merged.1684472220@nixpkgs.nixlore.dev>
+In-Reply-To: <232748@nixpkgs.nixlore.dev>
+References: <232748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232715#discussion_r1198542628
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232748
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fiano/default.nix b/pkgs/tools/misc/fiano/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    "cmds/fspinfo"
-> +    "cmds/glzma"
-> +    "cmds/guid2english"
-> +    "cmds/microcode"
-> +    "cmds/utk"
-> +  ];
-> +
-> +  vendorSha256 = "sha256-00ZSAVEmk2pNjv6fo++gnpIheK8lo4AVWf+ghXappnI=";
-
-```suggestion
-  vendorHash = "sha256-00ZSAVEmk2pNjv6fo++gnpIheK8lo4AVWf+ghXappnI=";
-```
+Merged into master as 9c82602247a58de900df71fdcc0cfdae2bf29189.
