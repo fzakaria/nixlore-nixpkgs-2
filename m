@@ -1,37 +1,32 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/57] haskell.packages.ghc94.cborg: remove unneeded patch
-Date: Fri, 19 May 2023 23:47:19 +0000
-Message-ID: <232914.patch.1388b98f13f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/57] haskell.packages.ghc96.cborg: remove unneeded jailbreak
+Date: Fri, 19 May 2023 23:47:20 +0000
+Message-ID: <232914.patch.47b2bd788b4b@nixpkgs.nixlore.dev>
 In-Reply-To: <232914@nixpkgs.nixlore.dev>
 References: <232914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232914/commits/1388b98f13f3a1e1ffd1e0dfb4398780205d6da1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232914/commits/47b2bd788b4b2f9730b73b81cb30f0fab01e19a0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-ghc-9.4.x.nix           | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index b2d32bf32c00..2d02849c4caa 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -190,14 +190,6 @@ in {
-   # https://github.com/kowainik/relude/issues/436
-   relude = dontCheck (doJailbreak super.relude);
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index 878551091eb8..486e44975dae 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -103,8 +103,7 @@ self: super: {
  
--  # Fixes compilation failure with GHC >= 9.4 on aarch64-* due to an API change
--  cborg = appendPatch (pkgs.fetchpatch {
--    name = "cborg-support-ghc-9.4.patch";
--    url = "https://github.com/well-typed/cborg/pull/304.diff";
--    sha256 = "sha256-W4HldlESKOVkTPhz9nkFrvbj9akCOtF1SbIt5eJqtj8=";
--    relative = "cborg";
--  }) super.cborg;
--
-   ormolu = doDistribute self.ormolu_0_5_3_0;
-   # https://github.com/tweag/ormolu/issues/941
-   fourmolu = overrideCabal (drv: {
+   # Forbids base >= 4.18, fix proposed: https://github.com/sjakobi/newtype-generics/pull/25
+   newtype-generics = jailbreakForCurrentVersion super.newtype-generics "0.6.2";
+-  # Forbids base >= 4.18, fix proposed: https://github.com/well-typed/cborg/pull/312
+-  cborg = jailbreakForCurrentVersion super.cborg "0.2.8.0";
++
+   cborg-json = jailbreakForCurrentVersion super.cborg-json "0.2.5.0";
+   serialise = jailbreakForCurrentVersion super.serialise "0.2.6.0";
+ 
