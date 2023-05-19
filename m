@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-sitter: Update grammars
-Date: Fri, 19 May 2023 18:50:40 +0000
-Message-ID: <232633.c1555093112@nixpkgs.nixlore.dev>
-In-Reply-To: <232633@nixpkgs.nixlore.dev>
-References: <232633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] mautrix-whatsapp: 0.8.4 -> 0.8.5
+Date: Fri, 19 May 2023 18:51:41 +0000
+Message-ID: <232857.r1434935271@nixpkgs.nixlore.dev>
+In-Reply-To: <232857@nixpkgs.nixlore.dev>
+References: <232857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232633#issuecomment-1555093112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232857#pullrequestreview-1434935271
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be easier for me to review since it's simpler and I'm also not familiar with the update script, but either option would work
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
