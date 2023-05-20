@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/home-assistant: Don't test matter
-Date: Sat, 20 May 2023 01:05:10 +0000
-Message-ID: <232903.merged.1684544710@nixpkgs.nixlore.dev>
-In-Reply-To: <232903@nixpkgs.nixlore.dev>
-References: <232903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.chat-downloader: 0.2.5 -> 0.2.6
+Date: Sat, 20 May 2023 01:05:30 +0000
+Message-ID: <232819.merged.1684544730@nixpkgs.nixlore.dev>
+In-Reply-To: <232819@nixpkgs.nixlore.dev>
+References: <232819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232903
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232819
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c10ad88b7680a05758294b1c95a1506e3429e29.
+Merged into master as 7c5942f94aa85505efce1c1327401e570cbc7430.
