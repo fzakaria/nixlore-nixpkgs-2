@@ -1,15 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numix-icon-theme-circle: 23.04.28 -> 23.05.15
-Date: Sat, 20 May 2023 10:07:11 +0000
-Message-ID: <232954.merged.1684577231@nixpkgs.nixlore.dev>
-In-Reply-To: <232954@nixpkgs.nixlore.dev>
-References: <232954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gotosocial: init
+Date: Sat, 20 May 2023 10:07:56 +0000
+Message-ID: <232862.rc1199591308@nixpkgs.nixlore.dev>
+In-Reply-To: <232862.rc1199588694@nixpkgs.nixlore.dev>
+References: <232862@nixpkgs.nixlore.dev> <232862.rc1199588694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232954
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232862#discussion_r1199591308
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3188785277ae1730e0c23aafc11282f83ad59fd.
+> diff --git a/pkgs/servers/gotosocial/default.nix b/pkgs/servers/gotosocial/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    "-w"
+> +    "-X main.Version=${version}"
+> +  ];
+> +
+> +  postInstall = ''
+> +    tar xf ${web-assets}
+> +    mkdir -p $out/share
+> +    mv web $out/share/
+
+Fixed, thanks!
