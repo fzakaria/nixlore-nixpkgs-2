@@ -1,27 +1,23 @@
-From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ossutil: 1.7.6 -> 1.7.16
-Date: Sat, 20 May 2023 15:16:26 +0000
-Message-ID: <232839.rc1199624504@nixpkgs.nixlore.dev>
-In-Reply-To: <232839.rc1199535088@nixpkgs.nixlore.dev>
-References: <232839@nixpkgs.nixlore.dev> <232839.rc1199535088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento4: fix on darwin, remove broken on aarch64
+Date: Sat, 20 May 2023 15:16:38 +0000
+Message-ID: <233033.rc1199624541@nixpkgs.nixlore.dev>
+In-Reply-To: <233033.rc1199622079@nixpkgs.nixlore.dev>
+References: <233033@nixpkgs.nixlore.dev> <233033.rc1199622079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232839#discussion_r1199624504
-X-GitHub-Login: jpetrucciani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233033#discussion_r1199624541
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/ossutil/default.nix b/pkgs/tools/admin/ossutil/default.nix
-> @@ -1,32 +1,25 @@
-> [...]
->    # don't run tests as they require secret access keys that only travis has
->    doCheck = false;
->  
->    meta = with lib; {
-> -    homepage = "https://github.com/aliyun/ossutil";
->      description = "A user friendly command line tool to access Alibaba Cloud OSS";
-> +    homepage = "https://github.com/aliyun/ossutil";
-> +    changelog = "https://github.com/aliyun/ossutil/blob/master/CHANGELOG.md";
+> diff --git a/pkgs/tools/video/bento4/default.nix b/pkgs/tools/video/bento4/default.nix
+> @@ -23,17 +23,21 @@ stdenv.mkDerivation rec {
+>    installPhase = ''
+>      runHook preInstall
+>      mkdir -p $out/{lib,bin}
+> -    find -iname '*.so' -exec mv --target-directory="$out/lib" {} \;
+> +    find -iname '*.so' -o -iname '*.dylib' -exec mv --target-directory="$out/lib" {} \;
 
-Good call, fixed! Thanks for the review!
+Amended, thanks!
