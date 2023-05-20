@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tagref: 1.7.0 -> 1.8.1
-Date: Sat, 20 May 2023 22:59:43 +0000
-Message-ID: <233106.patch.30faa31dd1b9@nixpkgs.nixlore.dev>
-In-Reply-To: <233106@nixpkgs.nixlore.dev>
-References: <233106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.timm: 0.6.12 -> 0.9.2
+Date: Sat, 20 May 2023 23:00:08 +0000
+Message-ID: <233105.c1556037929@nixpkgs.nixlore.dev>
+In-Reply-To: <233105@nixpkgs.nixlore.dev>
+References: <233105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233106/commits/30faa31dd1b9f26c78c0caf5c70bfcc610bf7c9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233105#issuecomment-1556037929
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tagref/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 233105` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/tagref/default.nix b/pkgs/tools/misc/tagref/default.nix
-index 72ff71af2eb9..0bd69e362bbb 100644
---- a/pkgs/tools/misc/tagref/default.nix
-+++ b/pkgs/tools/misc/tagref/default.nix
-@@ -1,16 +1,16 @@
- { lib, fetchFromGitHub, rustPlatform }:
- rustPlatform.buildRustPackage rec {
-   pname = "tagref";
--  version = "1.7.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "stepchowfun";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ESImTR3CFe6ABCP7JHU7XQYvc2VsDN03lkVaKK9MUEU=";
-+    sha256 = "sha256-fEFMzBLQl93QmaviJXOZkiJ3cqYKNOiz3a+CZL7nyRI=";
-   };
- 
--  cargoHash = "sha256-vqRVD5RW0j2bMF/Zl+Ldc06zyDlzRpADWqxtkvKtydE=";
-+  cargoHash = "sha256-dvSP1djkjvdm04lsdxZsxS+0R0PI+jo8blg3zOQcBrU=";
- 
-   meta = with lib; {
-     description = "Tagref helps you refer to other locations in your codebase.";
+  2 packages built:
+
+- python310Packages.timm
+- python310Packages.timm.dist
