@@ -1,17 +1,19 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam_mount: fix cryptmount options
-Date: Sat, 20 May 2023 10:56:11 +0000
-Message-ID: <232873.c1555886433@nixpkgs.nixlore.dev>
-In-Reply-To: <232873@nixpkgs.nixlore.dev>
-References: <232873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgedoc: unpin nodejs_16
+Date: Sat, 20 May 2023 10:56:19 +0000
+Message-ID: <232919.r1435394166@nixpkgs.nixlore.dev>
+In-Reply-To: <232919@nixpkgs.nixlore.dev>
+References: <232919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232873#issuecomment-1555886433
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232919#pullrequestreview-1435394166
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the option is just for "general options" that should apply to all crypt mounts.
+Approved.
 
-You can still define specific options in every volume tag.
+Tested that on my own hedgedoc instance and it looks like everything is working as it should.
+
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>
