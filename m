@@ -1,40 +1,95 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.py-pdf-parser: init at 0.10.2
-Date: Sat, 20 May 2023 19:54:49 +0000
-Message-ID: <233084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.py-pdf-parser: init at 0.10.2
+Date: Sat, 20 May 2023 19:54:50 +0000
+Message-ID: <233084.patch.30ffc49b91eb@nixpkgs.nixlore.dev>
+In-Reply-To: <233084@nixpkgs.nixlore.dev>
+References: <233084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233084/commits/30ffc49b91eb5c8a9c3cc546933b337e2e4775b0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add https://github.com/jstockwin/py-pdf-parser
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233084
-base-commit: af56b152ea691a5d1993dcdb52f70b45e5821475
+ .../python-modules/py-pdf-parser/default.nix  | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-pdf-parser/default.nix
+
+diff --git a/pkgs/development/python-modules/py-pdf-parser/default.nix b/pkgs/development/python-modules/py-pdf-parser/default.nix
+new file mode 100644
+index 000000000000..b5d9ef6806c3
+--- /dev/null
++++ b/pkgs/development/python-modules/py-pdf-parser/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, buildPythonPackage
++, docopt
++, fetchPypi
++, pdfminer-six
++, pythonOlder
++, pythonRelaxDepsHook
++, setuptools
++, wand
++}:
++
++buildPythonPackage rec {
++  pname = "py-pdf-parser";
++  version = "0.10.2";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-F12uDAjG9P3eVyaXqVSHNFrEGnOzLlJERDwOiWSq1ZY=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    pythonRelaxDepsHook
++  ];
++
++  propagatedBuildInputs = [
++    docopt
++    pdfminer-six
++    wand
++  ];
++
++  pythonRelaxDeps = [
++    "docopt"
++    "pdfminer.six"
++    "wand"
++  ];
++
++  # needs pyvoronoi, which isn't packaged yet
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "py_pdf_parser"
++    "py_pdf_parser.loaders"
++  ];
++
++  meta = with lib; {
++    description = "A tool to help extracting information from structured PDFs";
++    homepage = "https://github.com/jstockwin/py-pdf-parser";
++    changelog = "https://github.com/jstockwin/py-pdf-parser/blob/v${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = [ maintainers.marsam ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b0582347de26..ea9b6119e744 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8101,6 +8101,8 @@ self: super: with self; {
+ 
+   py-nightscout = callPackage ../development/python-modules/py-nightscout { };
+ 
++  py-pdf-parser = callPackage ../development/python-modules/py-pdf-parser { };
++
+   py-serializable = callPackage ../development/python-modules/py-serializable { };
+ 
+   py-synologydsm-api = callPackage ../development/python-modules/py-synologydsm-api { };
