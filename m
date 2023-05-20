@@ -1,41 +1,41 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlive.bin.core-big: fix CVE-2023-32700
-Date: Sat, 20 May 2023 11:19:06 +0000
-Message-ID: <233000.patch.23cf0d4b69de@nixpkgs.nixlore.dev>
-In-Reply-To: <233000@nixpkgs.nixlore.dev>
-References: <233000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bearer: init at 1.7.0
+Date: Sat, 20 May 2023 11:20:09 +0000
+Message-ID: <233001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233000/commits/23cf0d4b69defae9bd6e80b3d4a96a069f14c27b
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233001
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a bug that allowed any document compiled with LuaTeX to execute
-arbitrary shell commands, even with shell escape disabled.
+###### Description of changes
+Code security scanning tool (SAST) to discover, filter and prioritize security and privacy risks
 
-See https://tug.org/~mseven/luatex.html for more details.
+https://github.com/bearer/bearer
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index c29c68a7dfb0..d77bc836464d 100644
---- a/pkgs/tools/typesetting/tex/texlive/bin.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -202,6 +202,14 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
-       url = "https://bugs.debian.org/cgi-bin/bugreport.cgi?att=1;bug=1009196;filename=reproducible_exception_strings.patch;msg=5";
-       sha256 = "sha256-RNZoEeTcWnrLaltcYrhNIORh42fFdwMzBfxMRWVurbk=";
-     })
-+    # fixes a security-issue in luatex that allows arbitrary code execution even with shell-escape disabled, see https://tug.org/~mseven/luatex.html
-+    (fetchpatch {
-+      name = "CVE-2023-32700.patch";
-+      url = "https://tug.org/~mseven/luatex-files/2022/patch";
-+      hash = "sha256-o9ENLc1ZIIOMX6MdwpBIgrR/Jdw6tYLmAyzW8i/FUbY=";
-+      excludes = [  "build.sh" ];
-+      stripLen = 1;
-+    })
-   ];
- 
-   hardeningDisable = [ "format" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/233001
+base-commit: 486995ccc1c38df71c94bf96d82be59ea172dc6f
