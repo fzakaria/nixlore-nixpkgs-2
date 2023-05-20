@@ -1,39 +1,34 @@
 From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] k3s: add packaging README regarding release versioning
-Date: Sat, 20 May 2023 00:50:51 +0000
-Message-ID: <224483.rc1199512620@nixpkgs.nixlore.dev>
-In-Reply-To: <224483.rc1159767951@nixpkgs.nixlore.dev>
-References: <224483@nixpkgs.nixlore.dev> <224483.rc1159767951@nixpkgs.nixlore.dev>
+Date: Sat, 20 May 2023 01:17:21 +0000
+Message-ID: <224483.c1555408840@nixpkgs.nixlore.dev>
+In-Reply-To: <224483@nixpkgs.nixlore.dev>
+References: <224483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224483#discussion_r1199512620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224483#issuecomment-1555408840
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3s/README.md b/pkgs/applications/networking/cluster/k3s/README.md
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +(Note: the above graph will render if you view this markdown on GitHub, or when using [mermaid](https://mermaid.js.org/))
-> +
-> +In this scenario even though k3s 1.24 is still technically supported when the NixOS 23.05
-> +release is cut, since it goes EOL before the NixOS 23.11 release is made, we would
-> +not want to include it. Similarly, k3s 1.25 would go EOL before NixOS 23.11.
-> +
-> +As such, we should only include k3s 1.26 in the 23.05 release.
+Apologies for not pushing forward this issue for a bit! Life's been busy.
 
-Apologies for the slow response!
+It doesn't feel like we have consensus on the general approach to take here, per the discussion thread above.
 
-I guess I don't really know the best thing to do here. I agree that other apps/operators can lag behind some amount, which can make it more difficult to upgrade promptly.
+For this release specifically, I think our two options are basically:
 
-Basically, I think the options we have on the NixOS side are:
+1. 23.05 with k3s 1.26, backport 1.27 to it once it's packaged
+2. 23.05 with k3s 1.25 + 1.26, backport 1.27 once it's packaged.
 
-1. For each release, maintain the maximum number of versions of k3s that will be supported throughout the whole release
-2. For each release, maintain the minimum number that will allow a safe upgrade path
-3. For each release, maintain all k3s versions that were supported when the release was cut, even if they may go EOL during it.
+The argument against 2 is that 1.25 will go EOL in october, before NixOS 23.05 is EOL.
 
-I'm arguing for 2 because it's less maintenance work, and because in practice I haven't run into the issues you speak of. Everything I use has worked "fine" when upgrading, even if I upgrade before they announce official support or such. The k8s project's backwards compatibility story means that's supposed to typically be the case.
+The argument for 2 is that some parts of the k8s ecosystem may require 1.25 still (and it is still supported, even though it EOLs before the nixos release), and so if you want both updates for k3s and a supported nixos version, that's the only solution.
 
-I believe you're arguing for 3, right?
+@yajo brought up rancher as an example of software that still only supports 1.25.
+
+I don't think software lagging that far behind on k8s versions is common though, and I haven't personally had issues requiring me to stick on an old version within 6 months of its EOL date yet.
+
+My personal preference remains to do option 1 above. I personally don't think we want to ship software that will go EOL as part of a NixOS release branch, and if someone wants to maintain 1.25 on nixpkgs-unstable right up until it goes EOL, I think that might be a better compromise.
+
+@yajo does the above work for you, and seem like a reasonable path forward for this release?
