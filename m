@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] darwin.stdenv: Update to LLVM 15 and clang to 15.0.7
-Date: Sat, 20 May 2023 21:08:04 +0000
-Message-ID: <229786.c1556005811@nixpkgs.nixlore.dev>
-In-Reply-To: <229786@nixpkgs.nixlore.dev>
-References: <229786@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gajim_1.6.1_=E2=86=92_1.7.3?=
+Date: Sat, 20 May 2023 22:34:05 +0000
+Message-ID: <229934.closed.1684622045@nixpkgs.nixlore.dev>
+In-Reply-To: <229934@nixpkgs.nixlore.dev>
+References: <229934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229786#issuecomment-1556005811
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229934
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed the current branch. I expect I’ll be opening separate PRs to fix things that don’t build with the new clang that aren’t really needed for the bootstrap (or fail immediately). I still need to do some cleanup on commit messages before marking this ready and review any other issues that could be resolved/affected. I dropped the `platforms.nix` changes for now.
+Closed.
