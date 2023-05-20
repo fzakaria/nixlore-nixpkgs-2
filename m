@@ -1,15 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/pam: add fingerprint auth ordering
-Date: Sat, 20 May 2023 14:39:23 +0000
-Message-ID: <229803.c1555926258@nixpkgs.nixlore.dev>
-In-Reply-To: <229803@nixpkgs.nixlore.dev>
-References: <229803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mov-cli: unstable-2022-06-30 -> 1.3.8
+Date: Sat, 20 May 2023 16:00:34 +0000
+Message-ID: <229837.r1435420600@nixpkgs.nixlore.dev>
+In-Reply-To: <229837@nixpkgs.nixlore.dev>
+References: <229837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229803#issuecomment-1555926258
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229837#pullrequestreview-1435420600
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also please cleanup the commit history according to the CONTRIBUTING guide
+Changes requested.
+
+Please change the PR title and the commit 33064dd  from `Update mov-cli version` to `mov-cli: unstable-2022-06-30 -> 1.3.8` and make sure you end up with two commits again.
