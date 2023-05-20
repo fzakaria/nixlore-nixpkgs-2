@@ -1,27 +1,19 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gotosocial: init
-Date: Sat, 20 May 2023 10:07:56 +0000
-Message-ID: <232862.rc1199591308@nixpkgs.nixlore.dev>
-In-Reply-To: <232862.rc1199588694@nixpkgs.nixlore.dev>
-References: <232862@nixpkgs.nixlore.dev> <232862.rc1199588694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: 2023-1.1 -> 2023-1.3
+Date: Sat, 20 May 2023 10:09:56 +0000
+Message-ID: <232979.c1555879353@nixpkgs.nixlore.dev>
+In-Reply-To: <232979@nixpkgs.nixlore.dev>
+References: <232979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232862#discussion_r1199591308
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232979#issuecomment-1555879353
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gotosocial/default.nix b/pkgs/servers/gotosocial/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    "-w"
-> +    "-X main.Version=${version}"
-> +  ];
-> +
-> +  postInstall = ''
-> +    tar xf ${web-assets}
-> +    mkdir -p $out/share
-> +    mv web $out/share/
+Result of `nixpkgs-review pr 232979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed, thanks!
+  1 package built:
+
+- irpf
