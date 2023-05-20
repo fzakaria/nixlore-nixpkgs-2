@@ -1,15 +1,15 @@
 From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: fractal-next breaks on startup
-Date: Sat, 20 May 2023 16:20:55 +0000
-Message-ID: <219216.c1555945459@nixpkgs.nixlore.dev>
+Date: Sat, 20 May 2023 16:20:58 +0000
+Message-ID: <219216.closed.1684599658@nixpkgs.nixlore.dev>
 In-Reply-To: <219216@nixpkgs.nixlore.dev>
 References: <219216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219216#issuecomment-1555945459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219216
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed
+Closed.
