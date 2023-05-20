@@ -1,19 +1,31 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: fix file picker crashing
-Date: Sat, 20 May 2023 22:16:23 +0000
-Message-ID: <233077.c1556028324@nixpkgs.nixlore.dev>
-In-Reply-To: <233077@nixpkgs.nixlore.dev>
-References: <233077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tell-me-your-secrets: init at 2.4.2
+Date: Sat, 20 May 2023 22:17:59 +0000
+Message-ID: <233101.c1556028766@nixpkgs.nixlore.dev>
+In-Reply-To: <233101@nixpkgs.nixlore.dev>
+References: <233101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233077#issuecomment-1556028324
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233101#issuecomment-1556028766
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Change looks good to me, although it didn't crash for me before, probably because I use GNOME desktop, so I didn't verify it's actually fixed now.
->
-> Seeing that `tor-browser-bundle-bin` also doesn't have `wrapGAppsHook` do you have the same issue there?
+Result of `nixpkgs-review pr 233101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am not sure, I don't use either, I was just told to fix it. Though a real solution would be to package the program from source via `buildMozillaMach` like `librewolf` see -> <https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/networking/browsers/librewolf>
+  2 packages failed to build:
+
+- python311Packages.gitignore-parser
+- python311Packages.gitignore-parser.dist
+
+  8 packages built:
+
+- python310Packages.gitignore-parser
+- python310Packages.gitignore-parser.dist
+- python310Packages.single-source
+- python310Packages.single-source.dist
+- python311Packages.single-source
+- python311Packages.single-source.dist
+- tell-me-your-secrets
+- tell-me-your-secrets.dist
