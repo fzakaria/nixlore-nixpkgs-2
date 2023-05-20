@@ -1,46 +1,42 @@
-From: "midchildan" <git@midchildan.org>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mirakurun: use node 18
-Date: Sat, 20 May 2023 20:42:39 +0000
-Message-ID: <233092.patch.c3346f87c46d@nixpkgs.nixlore.dev>
-In-Reply-To: <233092@nixpkgs.nixlore.dev>
-References: <233092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typst: 0.3.0 -> 0.4.0
+Date: Sat, 20 May 2023 20:48:11 +0000
+Message-ID: <233093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233092/commits/c3346f87c46d8abb7a2037714c8d4f848a140c58
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233093
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relates to #229910.
+Diff: https://github.com/typst/typst/compare/v0.3.0...v0.4.0
+
+Changelog: https://github.com/typst/typst/releases/tag/v0.4.0
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/video/mirakurun.nix    |    6 +-
- pkgs/applications/video/mirakurun/default.nix |   98 +-
- .../video/mirakurun/fix-musl-detection.patch  |   29 +
- pkgs/applications/video/mirakurun/mirakurun.1 |   44 +
- .../applications/video/mirakurun/package.json |  129 -
- pkgs/applications/video/mirakurun/update.nix  |   51 -
- pkgs/applications/video/mirakurun/yarn.lock   | 3232 --------------
- pkgs/applications/video/mirakurun/yarn.nix    | 3765 -----------------
- pkgs/top-level/all-packages.nix               |    8 +-
- 9 files changed, 117 insertions(+), 7245 deletions(-)
- create mode 100644 pkgs/applications/video/mirakurun/fix-musl-detection.patch
- create mode 100644 pkgs/applications/video/mirakurun/mirakurun.1
- delete mode 100644 pkgs/applications/video/mirakurun/package.json
- delete mode 100644 pkgs/applications/video/mirakurun/update.nix
- delete mode 100644 pkgs/applications/video/mirakurun/yarn.lock
- delete mode 100644 pkgs/applications/video/mirakurun/yarn.nix
-
-[nixlore: this patch is 304505 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/nixos/modules/services/video/mirakurun.nix b/nixos/modules/services/video/mirakurun.nix
-diff --git a/pkgs/applications/video/mirakurun/default.nix b/pkgs/applications/video/mirakurun/default.nix
-diff --git a/pkgs/applications/video/mirakurun/fix-musl-detection.patch b/pkgs/applications/video/mirakurun/fix-musl-detection.patch
-diff --git a/pkgs/applications/video/mirakurun/mirakurun.1 b/pkgs/applications/video/mirakurun/mirakurun.1
-diff --git a/pkgs/applications/video/mirakurun/package.json b/pkgs/applications/video/mirakurun/package.json
-diff --git a/pkgs/applications/video/mirakurun/update.nix b/pkgs/applications/video/mirakurun/update.nix
-diff --git a/pkgs/applications/video/mirakurun/yarn.lock b/pkgs/applications/video/mirakurun/yarn.lock
-diff --git a/pkgs/applications/video/mirakurun/yarn.nix b/pkgs/applications/video/mirakurun/yarn.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/c3346f87c46d8abb7a2037714c8d4f848a140c58.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/233093
+base-commit: 8bf3e834daedadc6d0f4172616b2bdede1109c48
