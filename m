@@ -1,15 +1,26 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: 7.8.3 -> 7.8.4
-Date: Sat, 20 May 2023 10:40:06 +0000
-Message-ID: <229989.merged.1684579206@nixpkgs.nixlore.dev>
-In-Reply-To: <229989@nixpkgs.nixlore.dev>
-References: <229989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add Gaupol application
+Date: Sat, 20 May 2023 13:28:07 +0000
+Message-ID: <229802.rc1199612549@nixpkgs.nixlore.dev>
+In-Reply-To: <229802.patch.ffb6b6078e80@nixpkgs.nixlore.dev>
+References: <229802@nixpkgs.nixlore.dev> <229802.patch.ffb6b6078e80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229989
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229802#discussion_r1199612549
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e09d23a99e8f567bb7844d6252e4bde2f0e6b931.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23945,6 +23945,8 @@ with pkgs;
+>  
+>    subdl = callPackage ../applications/video/subdl { };
+>  
+> +  gaupol = callPackage ../applications/video/gaupol { };
+
+```suggestion
+  gaupol = callPackage ../applications/video/gaupol {
+    python = python39;
+  };
+```
