@@ -1,13 +1,13 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] sage: 9.8 -> 10.0
-Date: Sat, 20 May 2023 20:38:32 +0000
-Message-ID: <218014.rc1199657772@nixpkgs.nixlore.dev>
-In-Reply-To: <218014.patch.c13e4258f6bc@nixpkgs.nixlore.dev>
-References: <218014@nixpkgs.nixlore.dev> <218014.patch.c13e4258f6bc@nixpkgs.nixlore.dev>
+Date: Sat, 20 May 2023 22:30:56 +0000
+Message-ID: <218014.rc1199667557@nixpkgs.nixlore.dev>
+In-Reply-To: <218014.rc1199657772@nixpkgs.nixlore.dev>
+References: <218014@nixpkgs.nixlore.dev> <218014.rc1199657772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218014#discussion_r1199657772
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218014#discussion_r1199667557
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # of Sage-the-distribution SPKGs. Remove doc references to them.
 > +    ./patches/dont-reference-spkg.patch
 
-I am considering just running `src/doc/bootstrap`, it would remove a few hacks (and it doesn't require running `src/bootstrap`, which is good).
+Are there any drawbacks to using that `bootstrap` script?
