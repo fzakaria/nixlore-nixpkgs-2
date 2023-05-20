@@ -1,19 +1,17 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduinoOTA: init at 1.4.1
-Date: Sat, 20 May 2023 08:56:27 +0000
-Message-ID: <232055.c1555866689@nixpkgs.nixlore.dev>
-In-Reply-To: <232055@nixpkgs.nixlore.dev>
-References: <232055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pythonefl: broken only with python 3.11
+Date: Sat, 20 May 2023 12:15:20 +0000
+Message-ID: <231956.c1555898940@nixpkgs.nixlore.dev>
+In-Reply-To: <231956@nixpkgs.nixlore.dev>
+References: <231956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232055#issuecomment-1555866689
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231956#issuecomment-1555898940
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232055` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- arduinoOTA
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2244
