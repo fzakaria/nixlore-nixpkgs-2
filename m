@@ -1,44 +1,40 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.11] moodle: 4.0.5 -> 4.0.8
-Date: Sat, 20 May 2023 18:34:07 +0000
-Message-ID: <233061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moodle: 4.0.5 -> 4.0.8
+Date: Sat, 20 May 2023 18:34:08 +0000
+Message-ID: <233061.patch.f14991672df5@nixpkgs.nixlore.dev>
+In-Reply-To: <233061@nixpkgs.nixlore.dev>
+References: <233061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233061/commits/f14991672df570502558d6332f92f7165a81e8c6
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Addresses CVE-2023-30944 https://moodle.org/mod/forum/discuss.php?d=446286
-
-4.0.x not vulnerable to CVE-2023-30943 - see https://moodle.org/mod/forum/discuss.php?d=446285
-
-See  #232655 for master
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233061
-base-commit: e2a6a84799c5363d8569226fd40456946d5703dd
+ pkgs/servers/web-apps/moodle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
+index 02bb13f5f7e3..cde3600c5c78 100644
+--- a/pkgs/servers/web-apps/moodle/default.nix
++++ b/pkgs/servers/web-apps/moodle/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, writeText, plugins ? [ ], nixosTests }:
+ 
+ let
+-  version = "4.0.5";
++  version = "4.0.8";
+ 
+   versionParts = lib.take 2 (lib.splitVersion version);
+   # 4.2 -> 402, 3.11 -> 311
+@@ -15,7 +15,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://download.moodle.org/stable${stableVersion}/${pname}-${version}.tgz";
+-    sha256 = "sha256-m4LyAg/C/ZV3nBD4gNFNjwI6glg7ZAH2nSGg0mU2DsI=";
++    sha256 = "sha256-rntSKh2s3pHTRT033WNLLcAMyi/OrHCFApyxP8K3wr4=";
+   };
+ 
+   phpConfig = writeText "config.php" ''
