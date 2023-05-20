@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: doCheck only if canExecute
-Date: Sat, 20 May 2023 22:20:37 +0000
-Message-ID: <232305.c1556029521@nixpkgs.nixlore.dev>
-In-Reply-To: <232305@nixpkgs.nixlore.dev>
-References: <232305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanomq: 0.16.3 -> 0.18.2
+Date: Sat, 20 May 2023 23:09:49 +0000
+Message-ID: <232475.merged.1684624189@nixpkgs.nixlore.dev>
+In-Reply-To: <232475@nixpkgs.nixlore.dev>
+References: <232475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232305#issuecomment-1556029521
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232475
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2246
+Merged into master as 4f4a905ef345dc099c5ad11bc21f0e2d93eac326.
