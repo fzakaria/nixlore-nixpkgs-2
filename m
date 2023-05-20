@@ -1,15 +1,19 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "ElXreno" <ElXreno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bitwarden: 2023.3.2 -> 2023.4.0; backport update to build against Node 18
-Date: Sat, 20 May 2023 23:35:28 +0000
-Message-ID: <230971.c1556042692@nixpkgs.nixlore.dev>
-In-Reply-To: <230971@nixpkgs.nixlore.dev>
-References: <230971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnvBubblewrap: escape runScript path
+Date: Sat, 20 May 2023 23:38:23 +0000
+Message-ID: <230693.c1556043023@nixpkgs.nixlore.dev>
+In-Reply-To: <230693@nixpkgs.nixlore.dev>
+References: <230693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230971#issuecomment-1556042692
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230693#issuecomment-1556043023
+X-GitHub-Login: ElXreno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased off latest master (first force-push), then addressed review comments and did some rework of the patches and sourceRoot handling (second force push, so the diff is clear and separate from the master rebase).
+This PR breaks the `lens` package:
+```
+/nix/store/sayzkznm9n8knqmg5kdp1bwzxck8nfxb-lens-6.4.15-init: line 19: /home/elxreno/appimage-exec.sh -w /nix/store/53g61qbaqqskcwq4hbclgdrv4ik0p89m-lens-6.4.15-extracted --: No such file or directory
+```
+I've got this PR by bisecting the good and bad commits.
