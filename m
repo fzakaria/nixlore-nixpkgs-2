@@ -1,32 +1,64 @@
-From: "ruby0b" <ruby0b@users.noreply.github.com>
+From: "ruby0b" <106119328+ruby0b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pyload-ng: init at 0.5.0b3.dev72
-Date: Sat, 20 May 2023 22:00:06 +0000
-Message-ID: <233100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.flask-themes2: init at 1.0.0
+Date: Sat, 20 May 2023 22:00:07 +0000
+Message-ID: <233100.patch.c3c5ebb8a70d@nixpkgs.nixlore.dev>
+In-Reply-To: <233100@nixpkgs.nixlore.dev>
+References: <233100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233100/commits/c3c5ebb8a70d9e11aaa740811931de63f0aba879
 X-GitHub-Login: ruby0b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This packages the newer pyload-ng version of [pyload](https://pyload.net/), a download manager with support for 1-click-hosting sites.
-
-The old pyload got dropped from nixpkgs in 2021 due to being unmaintained: https://github.com/NixOS/nixpkgs/commit/c0914a76c40230fb06eb6df8f54995796edef3ef
-
-Potential future work: writing a NixOS service for autostarting
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233100
-base-commit: 664c30f76bdb5a5cb739675bf1b513a7a8ed5677
+ .../python-modules/flask-themes2/default.nix  | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-themes2/default.nix
+
+diff --git a/pkgs/development/python-modules/flask-themes2/default.nix b/pkgs/development/python-modules/flask-themes2/default.nix
+new file mode 100644
+index 000000000000..56c03ca39e0c
+--- /dev/null
++++ b/pkgs/development/python-modules/flask-themes2/default.nix
+@@ -0,0 +1,25 @@
++{ lib, fetchPypi, buildPythonPackage, flask, pythonOlder, pytestCheckHook }:
++
++buildPythonPackage rec {
++  pname = "flask-themes2";
++  version = "1.0.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    pname = "Flask-Themes2";
++    inherit version;
++    hash = "sha256-0U0cSdBddb9+IG3CU6zUPlxaJhQlxOV6OLgxnNDChy8=";
++  };
++
++  nativeCheckInputs = [ pytestCheckHook ];
++  propagatedBuildInputs = [ flask ];
++
++  meta = with lib; {
++    description = "Easily theme your Flask app";
++    homepage = "https://github.com/sysr-q/flask-themes2";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ruby0b ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 98f340025331..f732d02be641 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3794,6 +3794,8 @@ self: super: with self; {
+ 
+   flask-testing = callPackage ../development/python-modules/flask-testing { };
+ 
++  flask-themes2 = callPackage ../development/python-modules/flask-themes2 { };
++
+   flask-versioned = callPackage ../development/python-modules/flask-versioned { };
+ 
+   flask-wtf = callPackage ../development/python-modules/flask-wtf { };
