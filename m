@@ -1,21 +1,24 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.ruby-terminfo: fix ruby 3 build
-Date: Sat, 20 May 2023 21:44:39 +0000
-Message-ID: <232960.c1556020355@nixpkgs.nixlore.dev>
-In-Reply-To: <232960@nixpkgs.nixlore.dev>
-References: <232960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cbqn: 0.2.0 -> 0.3.0
+Date: Sat, 20 May 2023 21:47:38 +0000
+Message-ID: <232821.rc1199664094@nixpkgs.nixlore.dev>
+In-Reply-To: <232821.patch.8e3839b13ee7@nixpkgs.nixlore.dev>
+References: <232821@nixpkgs.nixlore.dev> <232821.patch.8e3839b13ee7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232960#issuecomment-1556020355
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232821#discussion_r1199664094
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
+> @@ -54,8 +54,11 @@ stdenv.mkDerivation rec {
+>  
+>    buildFlags = [
+>      # interpreter binary
+> -    (lib.flatten (if enableSingeli then ["o3n-singeli" "f='-mavx2'"] else ["o3"]))
+> +    "o3"
+> +    "notui=1" # display build progress in a plain-text format
 
-  3 packages built:
-
-- rubyPackages.ruby-terminfo
-- rubyPackages_3_0.ruby-terminfo
-- rubyPackages_3_2.ruby-terminfo
+Without this, what would happen?
