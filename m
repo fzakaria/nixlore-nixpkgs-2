@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.7.1 -> 2.7.2
-Date: Sat, 20 May 2023 22:41:50 +0000
-Message-ID: <233041.merged.1684622510@nixpkgs.nixlore.dev>
-In-Reply-To: <233041@nixpkgs.nixlore.dev>
-References: <233041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.ruby-terminfo: fix ruby 3 build
+Date: Sat, 20 May 2023 22:48:53 +0000
+Message-ID: <232960.merged.1684622933@nixpkgs.nixlore.dev>
+In-Reply-To: <232960@nixpkgs.nixlore.dev>
+References: <232960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233041
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232960
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42fa9a39bfccfbc615e0914a764957889f0d46d4.
+Merged into master as 9ef4289e7515e0a70eb23b4b687bd44064eb6210.
