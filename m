@@ -1,37 +1,42 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.gauge: fix darwin build
-Date: Sat, 20 May 2023 05:34:50 +0000
-Message-ID: <232950.patch.cfed22c6dfbb@nixpkgs.nixlore.dev>
-In-Reply-To: <232950@nixpkgs.nixlore.dev>
-References: <232950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-music: 1.19.0 -> 1.20.0
+Date: Sat, 20 May 2023 05:37:23 +0000
+Message-ID: <232951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232950/commits/cfed22c6dfbbff15f9c20711c40ca5d17370a335
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232951
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Include unreleased patch which is already merged upstream to fix the
-aarch64 darwin build.
----
- pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Changelog: https://github.com/th-ch/youtube-music/blob/master/changelog.md#v1200
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 6989c67211c5..6ef15d64d392 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2661,4 +2661,12 @@ self: super: {
-     parsec = lself.parsec_3_1_16_1;
-     text = lself.text_2_0_2;
-   }));
-+
-+  # Merged upstream, but never released. Allows both intel and aarch64 darwin to build.
-+  # https://github.com/vincenthz/hs-gauge/pull/106
-+  gauge = appendPatch (pkgs.fetchpatch {
-+    name = "darwin-aarch64-fix.patch";
-+    url = "https://github.com/vincenthz/hs-gauge/commit/3d7776f41187c70c4f0b4517e6a7dde10dc02309.patch";
-+    hash = "sha256-4osUMo0cvTvyDTXF8lY9tQbFqLywRwsc3RkHIhqSriQ=";
-+  }) super.gauge;
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+Closes #232615
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232951
+base-commit: 68c1807f3c523788b5ce58879ec67ed9c43022d6
