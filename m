@@ -1,88 +1,44 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: trrntzip, romvault
-Date: Sat, 20 May 2023 16:56:46 +0000
-Message-ID: <233049.c1555951694@nixpkgs.nixlore.dev>
-In-Reply-To: <233049@nixpkgs.nixlore.dev>
-References: <233049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/licenses: Business Source License 1.1 is redistributable
+Date: Sat, 20 May 2023 17:01:52 +0000
+Message-ID: <233050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233049#issuecomment-1555951694
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233050
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to try this, here's a diff to start this.
-```diff
-commit 56ad91abc53d27c630e45d6b77d212fa47f7eeac
-Author: lasers <lasers@users.noreply.github.com>
-Date:   Sat May 20 11:53:23 2023 -0500
 
-    wip
+###### Description of changes
 
-diff --git a/pkgs/tools/archivers/trrntzip/default.nix b/pkgs/tools/archivers/trrntzip/default.nix
-new file mode 100644
-index 00000000..4e62bc4
---- /dev/null
-+++ b/pkgs/tools/archivers/trrntzip/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, buildDotnetPackage
-+, dotnetPackages
-+, pkg-config
-+}:
-+
-+buildDotnetPackage rec {
-+  pname = "trrntzip";
-+  version = "3.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "RomVault";
-+    repo = "RVWorld";
-+    rev = "${version}";
-+    sha256 = "sha256-Rx+tviE6M+PrkQ9ubYXEoMG+41SZ14P4I2XhYzn8oZk=";
-+  };
-+
-+  xBuildFiles = [
-+    "Trrntzip/Trrntzip.csproj"
-+    "TrrntZipCMD/TrrntZipCMD.csproj"
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+  ];
-+
-+  propagatedBuildInputs = [
-+  ];
-+
-+  # checkInputs = [
-+  #   dotnetPackages.NUnit
-+  #   dotnetPackages.NUnitRunners
-+  # ];
-+
-+  meta = with lib; {
-+    homepage = "https://www.romvault.com/trrntzip/";
-+    description = "";
-+    license = licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 820de96..272fd9d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1671,6 +1671,8 @@ with pkgs;
- 
-   redfang = callPackage ../tools/networking/redfang { };
- 
-+  trrntzip = callPackage ../tools/archivers/trrntzip { };
-+
-   s0ix-selftest-tool = callPackage ../tools/system/s0ix-selftest-tool { };
- 
-   scarab = callPackage ../tools/games/scarab { };
+Feel free to bikeshed me.
+It is written in its text, still unfree though and cannot be used for *production*.
 
-```
+At the request here: #232235.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233050
+base-commit: 3751e1e40bfbcc2072b21a800387d87aa52c11c0
