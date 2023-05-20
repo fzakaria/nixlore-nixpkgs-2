@@ -1,25 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-pdf: 0.1.5 -> 0.1.6
-Date: Sat, 20 May 2023 02:47:15 +0000
-Message-ID: <232225.rc1199543442@nixpkgs.nixlore.dev>
-In-Reply-To: <232225.patch.17a338a5d4fe@nixpkgs.nixlore.dev>
-References: <232225@nixpkgs.nixlore.dev> <232225.patch.17a338a5d4fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qq: 3.1.1-11223 -> 3.1.2-12912
+Date: Sat, 20 May 2023 03:23:17 +0000
+Message-ID: <232409.c1555451539@nixpkgs.nixlore.dev>
+In-Reply-To: <232409@nixpkgs.nixlore.dev>
+References: <232409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232225#discussion_r1199543442
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232409#issuecomment-1555451539
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/mdbook-pdf/default.nix b/pkgs/tools/text/mdbook-pdf/default.nix
-> @@ -28,6 +30,12 @@ rustPlatform.buildRustPackage rec {
->      CoreServices
->    ];
->  
-> +  # Stop downloading from the Internet to
-> +  # generate the Chrome Devtools Protocol
-> +  preBuild = ''
-> +    export DOCS_RS=true
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Shall we set it as `env.DOCS_RS = true;` (aka. structured attrs)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2238
