@@ -1,17 +1,19 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tcl-fcgi: init at 0.5.0
-Date: Sat, 20 May 2023 12:38:15 +0000
-Message-ID: <232208.r1435402614@nixpkgs.nixlore.dev>
-In-Reply-To: <232208@nixpkgs.nixlore.dev>
-References: <232208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] poco: 1.11.1 -> 1.12.4
+Date: Sat, 20 May 2023 12:38:53 +0000
+Message-ID: <232340.r1435402672@nixpkgs.nixlore.dev>
+In-Reply-To: <232340@nixpkgs.nixlore.dev>
+References: <232340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232208#pullrequestreview-1435402614
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232340#pullrequestreview-1435402672
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
