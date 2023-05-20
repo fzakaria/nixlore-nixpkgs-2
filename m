@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pygpgme: disable
-Date: Sat, 20 May 2023 15:39:10 +0000
-Message-ID: <233036.c1555937945@nixpkgs.nixlore.dev>
-In-Reply-To: <233036@nixpkgs.nixlore.dev>
-References: <233036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgedoc: unpin nodejs_16
+Date: Sat, 20 May 2023 15:40:00 +0000
+Message-ID: <232919.merged.1684597200@nixpkgs.nixlore.dev>
+In-Reply-To: <232919@nixpkgs.nixlore.dev>
+References: <232919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233036#issuecomment-1555937945
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232919
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as df8cabc8f7a89741047168fd58e15b972d3aa567.
