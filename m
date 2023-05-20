@@ -1,15 +1,15 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages311.pysha3: replace with safe-pysha3
-Date: Sat, 20 May 2023 08:10:37 +0000
-Message-ID: <232845.c1555852608@nixpkgs.nixlore.dev>
-In-Reply-To: <232845@nixpkgs.nixlore.dev>
-References: <232845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyvesync: 2.1.6 -> 2.1.7
+Date: Sat, 20 May 2023 08:10:39 +0000
+Message-ID: <232879.merged.1684570239@nixpkgs.nixlore.dev>
+In-Reply-To: <232879@nixpkgs.nixlore.dev>
+References: <232879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232845#issuecomment-1555852608
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232879
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased due to conflicts from #232892
+Merged into master as 227b9a591ed1c4b99334d543578a518dbefb3da9.
