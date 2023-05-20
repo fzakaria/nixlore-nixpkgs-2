@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose: 2.17.3 -> 2.18.1
-Date: Sat, 20 May 2023 16:10:06 +0000
-Message-ID: <232744.merged.1684599006@nixpkgs.nixlore.dev>
-In-Reply-To: <232744@nixpkgs.nixlore.dev>
-References: <232744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2stepshell: init at unstable-2023-04-07
+Date: Sat, 20 May 2023 16:10:08 +0000
+Message-ID: <233040.c1555943493@nixpkgs.nixlore.dev>
+In-Reply-To: <233040@nixpkgs.nixlore.dev>
+References: <233040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232744
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233040#issuecomment-1555943493
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0f31c3daf21de8d670e6b7854e23488327cabc3.
+Result of `nixpkgs-review pr 233040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- ec2stepshell
+- ec2stepshell.dist
