@@ -1,40 +1,39 @@
-From: "jlamur" <jlamur@users.noreply.github.com>
+From: "Jules Lamur" <contact@juleslamur.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx: fix build of module spnego-http-auth
-Date: Sat, 20 May 2023 14:31:08 +0000
-Message-ID: <233029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx: fix build of module spnego-http-auth
+Date: Sat, 20 May 2023 14:31:09 +0000
+Message-ID: <233029.patch.dcb2cc849eb2@nixpkgs.nixlore.dev>
+In-Reply-To: <233029@nixpkgs.nixlore.dev>
+References: <233029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233029/commits/dcb2cc849eb2cf158aca419f1cecf1202d5409eb
 X-GitHub-Login: jlamur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Build input `libkrb5` was missing to compile `nginx` with the `spnego-http-auth` module.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233029
-base-commit: 552a15429972a9c74374eba5ba1d4b3eb540537e
+ pkgs/servers/http/nginx/modules.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index aa070df188c4..9e18e774c6cf 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -15,6 +15,7 @@
+ , geoip
+ , libbsd
+ , libiconv
++, libkrb5
+ , libmaxminddb
+ , libmodsecurity
+ , libuuid
+@@ -782,6 +783,8 @@ let self = {
+       sha256 = "05rw3a7cv651951li995r5l1yzz6kwkm2xpbd59jsfzd74bw941i";
+     };
+ 
++    inputs = [ libkrb5 ];
++
+     meta = with lib; {
+       description = "SPNEGO HTTP Authentication Module";
+       homepage = "https://github.com/stnoonan/spnego-http-auth-nginx-module";
