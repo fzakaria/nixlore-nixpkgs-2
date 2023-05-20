@@ -1,31 +1,44 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mediamtx: fix version
-Date: Sat, 20 May 2023 18:31:09 +0000
-Message-ID: <233060.patch.7cded0fa3732@nixpkgs.nixlore.dev>
-In-Reply-To: <233060@nixpkgs.nixlore.dev>
-References: <233060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] moodle: 4.0.5 -> 4.0.8
+Date: Sat, 20 May 2023 18:34:07 +0000
+Message-ID: <233061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233060/commits/7cded0fa373276aec3d19e16e6836a456928a851
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233061
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mediamtx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/mediamtx/default.nix b/pkgs/servers/mediamtx/default.nix
-index a5155ca4872c..2e55b14b367a 100644
---- a/pkgs/servers/mediamtx/default.nix
-+++ b/pkgs/servers/mediamtx/default.nix
-@@ -20,7 +20,7 @@ buildGoModule rec {
-   doCheck = false;
- 
-   ldflags = [
--    "-X github.com/aler9/mediamtx/internal/core.version=v${version}"
-+    "-X github.com/bluenviron/mediamtx/internal/core.version=v${version}"
-   ];
- 
-   meta = with lib; {
+Addresses CVE-2023-30944 https://moodle.org/mod/forum/discuss.php?d=446286
+
+4.0.x not vulnerable to CVE-2023-30943 - see https://moodle.org/mod/forum/discuss.php?d=446285
+
+See  #232655 for master
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233061
+base-commit: e2a6a84799c5363d8569226fd40456946d5703dd
