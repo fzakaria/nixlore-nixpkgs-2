@@ -1,44 +1,192 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgpool: fix darwin build
-Date: Sat, 20 May 2023 10:55:24 +0000
-Message-ID: <232996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgpool: fix darwin build
+Date: Sat, 20 May 2023 10:55:25 +0000
+Message-ID: <232996.patch.927acf9a8947@nixpkgs.nixlore.dev>
+In-Reply-To: <232996@nixpkgs.nixlore.dev>
+References: <232996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232996/commits/927acf9a8947070751bb81b4faa73cf0d2173345
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Fix the darwin build by removing the included copy from the Makefiles.
-
-ZHF: #230712
-
-(Ideally this would be fixed upstream by making this file conditional, but contributing there is... not trivial)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232996
-base-commit: e09d23a99e8f567bb7844d6252e4bde2f0e6b931
+ pkgs/servers/sql/pgpool/darwin-strlcpy.patch | 148 +++++++++++++++++++
+ pkgs/servers/sql/pgpool/default.nix          |   6 +
+ 2 files changed, 154 insertions(+)
+ create mode 100644 pkgs/servers/sql/pgpool/darwin-strlcpy.patch
+
+diff --git a/pkgs/servers/sql/pgpool/darwin-strlcpy.patch b/pkgs/servers/sql/pgpool/darwin-strlcpy.patch
+new file mode 100644
+index 000000000000..2d6924af48b4
+--- /dev/null
++++ b/pkgs/servers/sql/pgpool/darwin-strlcpy.patch
+@@ -0,0 +1,148 @@
++diff --git a/src/Makefile.in b/src/Makefile.in
++index 3b19ca27..4d2e8e52 100644
++--- a/src/Makefile.in
+++++ b/src/Makefile.in
++@@ -124,7 +124,7 @@ am_pgpool_OBJECTS = main/main.$(OBJEXT) main/pool_globals.$(OBJEXT) \
++ 	context/pool_query_context.$(OBJEXT) \
++ 	streaming_replication/pool_worker_child.$(OBJEXT) \
++ 	rewrite/pool_timestamp.$(OBJEXT) rewrite/pool_lobj.$(OBJEXT) \
++-	utils/pool_select_walker.$(OBJEXT) utils/strlcpy.$(OBJEXT) \
+++	utils/pool_select_walker.$(OBJEXT) \
++ 	utils/psprintf.$(OBJEXT) utils/pool_params.$(OBJEXT) \
++ 	utils/ps_status.$(OBJEXT) utils/pool_shmem.$(OBJEXT) \
++ 	utils/pool_sema.$(OBJEXT) utils/pool_signal.$(OBJEXT) \
++@@ -469,7 +469,6 @@ pgpool_SOURCES = main/main.c \
++ 	rewrite/pool_timestamp.c \
++ 	rewrite/pool_lobj.c \
++ 	utils/pool_select_walker.c \
++-	utils/strlcpy.c \
++ 	utils/psprintf.c \
++ 	utils/pool_params.c \
++ 	utils/ps_status.c \
++@@ -762,7 +761,6 @@ utils/$(am__dirstamp):
++ 	@$(MKDIR_P) utils
++ 	@: > utils/$(am__dirstamp)
++ utils/pool_select_walker.$(OBJEXT): utils/$(am__dirstamp)
++-utils/strlcpy.$(OBJEXT): utils/$(am__dirstamp)
++ utils/psprintf.$(OBJEXT): utils/$(am__dirstamp)
++ utils/pool_params.$(OBJEXT): utils/$(am__dirstamp)
++ utils/ps_status.$(OBJEXT): utils/$(am__dirstamp)
++diff --git a/src/libs/pcp/Makefile.in b/src/libs/pcp/Makefile.in
++index 5ea3213a..5689fb33 100644
++--- a/src/libs/pcp/Makefile.in
+++++ b/src/libs/pcp/Makefile.in
++@@ -129,7 +129,7 @@ libpcp_la_LIBADD =
++ am__dirstamp = $(am__leading_dot)dirstamp
++ dist_libpcp_la_OBJECTS = pcp.lo ../../utils/pool_path.lo \
++ 	../../tools/fe_port.lo ../../tools/fe_memutils.lo \
++-	../../utils/strlcpy.lo ../../utils/pool_health_check_stats.lo
+++	../../utils/pool_health_check_stats.lo
++ nodist_libpcp_la_OBJECTS = pcp_stream.lo md5.lo json.lo
++ libpcp_la_OBJECTS = $(dist_libpcp_la_OBJECTS) \
++ 	$(nodist_libpcp_la_OBJECTS)
++@@ -347,7 +347,6 @@ dist_libpcp_la_SOURCES = pcp.c \
++ 					../../utils/pool_path.c \
++ 					../../tools/fe_port.c \
++ 					../../tools/fe_memutils.c \
++-					../../utils/strlcpy.c \
++ 					../../utils/pool_health_check_stats.c
++ 
++ nodist_libpcp_la_SOURCES = pcp_stream.c \
++@@ -437,7 +436,6 @@ clean-libLTLIBRARIES:
++ 	@: > ../../tools/$(am__dirstamp)
++ ../../tools/fe_port.lo: ../../tools/$(am__dirstamp)
++ ../../tools/fe_memutils.lo: ../../tools/$(am__dirstamp)
++-../../utils/strlcpy.lo: ../../utils/$(am__dirstamp)
++ ../../utils/pool_health_check_stats.lo: ../../utils/$(am__dirstamp)
++ 
++ libpcp.la: $(libpcp_la_OBJECTS) $(libpcp_la_DEPENDENCIES) $(EXTRA_libpcp_la_DEPENDENCIES) 
++diff --git a/src/tools/pgenc/Makefile.in b/src/tools/pgenc/Makefile.in
++index ad117a5e..5c5fc838 100644
++--- a/src/tools/pgenc/Makefile.in
+++++ b/src/tools/pgenc/Makefile.in
++@@ -101,7 +101,7 @@ PROGRAMS = $(bin_PROGRAMS)
++ am__dirstamp = $(am__leading_dot)dirstamp
++ dist_pg_enc_OBJECTS = pg_enc.$(OBJEXT) ../fe_port.$(OBJEXT)
++ nodist_pg_enc_OBJECTS = ssl_utils.$(OBJEXT) md5.$(OBJEXT) \
++-	base64.$(OBJEXT) pool_passwd.$(OBJEXT) strlcpy.$(OBJEXT) \
+++	base64.$(OBJEXT) pool_passwd.$(OBJEXT) \
++ 	regex_array.$(OBJEXT) pool_config_variables.$(OBJEXT) \
++ 	pool_config.$(OBJEXT) fe_memutils.$(OBJEXT) \
++ 	pool_path.$(OBJEXT)
++@@ -320,7 +320,6 @@ nodist_pg_enc_SOURCES = ssl_utils.c \
++ 		md5.c \
++ 		base64.c \
++ 		pool_passwd.c \
++-		strlcpy.c \
++ 		regex_array.c \
++ 		pool_config_variables.c \
++ 		pool_config.c \
++@@ -664,8 +663,6 @@ base64.h: ../../../src/include/utils/base64.h
++ 	rm -f $@ && ln -s $< .
++ ssl_utils.h: ../../../src/include/utils/ssl_utils.h
++ 	rm -f $@ && ln -s $< .
++-strlcpy.c: ../../../src/utils/strlcpy.c
++-	rm -f $@ && ln -s $< .
++ regex_array.c: ../../../src/utils/regex_array.c
++ 	rm -f $@ && ln -s $< .
++ pool_config_variables.c: ../../../src/config/pool_config_variables.c
++diff --git a/src/tools/pgmd5/Makefile.in b/src/tools/pgmd5/Makefile.in
++index 275f39e5..d3af1e25 100644
++--- a/src/tools/pgmd5/Makefile.in
+++++ b/src/tools/pgmd5/Makefile.in
++@@ -101,7 +101,7 @@ PROGRAMS = $(bin_PROGRAMS)
++ am__dirstamp = $(am__leading_dot)dirstamp
++ dist_pg_md5_OBJECTS = pg_md5.$(OBJEXT) ../fe_port.$(OBJEXT)
++ nodist_pg_md5_OBJECTS = md5.$(OBJEXT) pool_passwd.$(OBJEXT) \
++-	strlcpy.$(OBJEXT) regex_array.$(OBJEXT) \
+++	regex_array.$(OBJEXT) \
++ 	pool_config_variables.$(OBJEXT) pool_config.$(OBJEXT) \
++ 	fe_memutils.$(OBJEXT) pool_path.$(OBJEXT)
++ pg_md5_OBJECTS = $(dist_pg_md5_OBJECTS) $(nodist_pg_md5_OBJECTS)
++@@ -317,7 +317,6 @@ dist_pg_md5_SOURCES = pg_md5.c \
++ 
++ nodist_pg_md5_SOURCES = md5.c \
++ 		pool_passwd.c \
++-		strlcpy.c \
++ 		regex_array.c \
++ 		pool_config_variables.c \
++ 		pool_config.c \
++@@ -653,8 +652,6 @@ pool_passwd.c: ../../../src/auth/pool_passwd.c
++ 	rm -f $@ && ln -s $< .
++ pool_path.c: ../../../src/utils/pool_path.c
++ 	rm -f $@ && ln -s $< .
++-strlcpy.c: ../../../src/utils/strlcpy.c
++-	rm -f $@ && ln -s $< .
++ regex_array.c: ../../../src/utils/regex_array.c
++ 	rm -f $@ && ln -s $< .
++ pool_config_variables.c: ../../../src/config/pool_config_variables.c
++diff --git a/src/tools/watchdog/Makefile.in b/src/tools/watchdog/Makefile.in
++index 3e578b44..c7fbce4e 100644
++--- a/src/tools/watchdog/Makefile.in
+++++ b/src/tools/watchdog/Makefile.in
++@@ -105,7 +105,7 @@ nodist_wd_cli_OBJECTS = ssl_utils.$(OBJEXT) wd_ipc_conn.$(OBJEXT) \
++ 	wd_commands.$(OBJEXT) json_writer.$(OBJEXT) json.$(OBJEXT) \
++ 	pool_config_variables.$(OBJEXT) pool_config.$(OBJEXT) \
++ 	pool_path.$(OBJEXT) fe_memutils.$(OBJEXT) stringinfo.$(OBJEXT) \
++-	strlcpy.$(OBJEXT) socket_stream.$(OBJEXT) \
+++	socket_stream.$(OBJEXT) \
++ 	regex_array.$(OBJEXT) psprintf.$(OBJEXT) md5.$(OBJEXT)
++ wd_cli_OBJECTS = $(dist_wd_cli_OBJECTS) $(nodist_wd_cli_OBJECTS)
++ wd_cli_LDADD = $(LDADD)
++@@ -359,7 +359,6 @@ nodist_wd_cli_SOURCES = ssl_utils.c \
++ 		fe_memutils.c \
++ 		stringinfo.h \
++ 		stringinfo.c \
++-		strlcpy.c \
++ 		socket_stream.c \
++ 		regex_array.c \
++ 		psprintf.c \
++@@ -732,8 +731,6 @@ md5.h: ../../../src/include/auth/md5.h
++ 	rm -f $@ && ln -s $< .
++ socket_stream.c: ../../../src/utils/socket_stream.c
++ 	rm -f $@ && ln -s $< .
++-strlcpy.c: ../../../src/utils/strlcpy.c
++-	rm -f $@ && ln -s $< .
++ regex_array.c: ../../../src/utils/regex_array.c
++ 	rm -f $@ && ln -s $< .
++ wd_ipc_conn.c: ../../../src/watchdog/wd_ipc_conn.c
+diff --git a/pkgs/servers/sql/pgpool/default.nix b/pkgs/servers/sql/pgpool/default.nix
+index ff277e06805c..ce47b3f3f3fe 100644
+--- a/pkgs/servers/sql/pgpool/default.nix
++++ b/pkgs/servers/sql/pgpool/default.nix
+@@ -34,6 +34,12 @@ stdenv.mkDerivation rec {
+     "sysconfdir=\${out}/etc"
+   ];
+ 
++  patches = lib.optionals (stdenv.isDarwin) [
++    # Build checks for strlcpy being available in the system, but doesn't
++    # actually exclude its own copy from being built
++    ./darwin-strlcpy.patch
++  ];
++
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
