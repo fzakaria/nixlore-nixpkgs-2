@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.gtts: 2.3.1 -> 2.3.2
-Date: Sat, 20 May 2023 19:53:33 +0000
-Message-ID: <233054.merged.1684612413@nixpkgs.nixlore.dev>
-In-Reply-To: <233054@nixpkgs.nixlore.dev>
-References: <233054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: 4.1.2 -> 4.1.3
+Date: Sat, 20 May 2023 19:59:19 +0000
+Message-ID: <232655.c1555983285@nixpkgs.nixlore.dev>
+In-Reply-To: <232655@nixpkgs.nixlore.dev>
+References: <232655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233054
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232655#issuecomment-1555983285
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 295e234658fc21f895e0b3625b353bdf7a623368.
+Backport in #233061
