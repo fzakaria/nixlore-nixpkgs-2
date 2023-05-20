@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oven-media-engine: 0.15.10 -> 0.15.11
-Date: Sat, 20 May 2023 14:49:23 +0000
-Message-ID: <232934.c1555928456@nixpkgs.nixlore.dev>
-In-Reply-To: <232934@nixpkgs.nixlore.dev>
-References: <232934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.4.0 -> 2.5.0
+Date: Sat, 20 May 2023 14:50:26 +0000
+Message-ID: <232995.c1555928679@nixpkgs.nixlore.dev>
+In-Reply-To: <232995@nixpkgs.nixlore.dev>
+References: <232995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232934#issuecomment-1555928456
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232995#issuecomment-1555928679
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build oven-media-engine oven-media-engine.passthru.tests
+This should do it
