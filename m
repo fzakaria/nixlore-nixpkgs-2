@@ -1,19 +1,21 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: Remove algorithms that do MAC-then-encrypt
-Date: Sat, 20 May 2023 05:53:52 +0000
-Message-ID: <231165.c1555640779@nixpkgs.nixlore.dev>
-In-Reply-To: <231165@nixpkgs.nixlore.dev>
-References: <231165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.26.4+k3s1 -> 1.27.1+k3s1
+Date: Sat, 20 May 2023 06:35:46 +0000
+Message-ID: <231342.c1555708253@nixpkgs.nixlore.dev>
+In-Reply-To: <231342@nixpkgs.nixlore.dev>
+References: <231342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231165#issuecomment-1555640779
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231342#issuecomment-1555708253
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke iOS PhotoSync with NixOS as its SFTP target; when uploading, it is stuck at 0% and reports nothing useful in the app; fortunately at least the server says
+I think the right thing to do long term is to have the update script be aware of all active supported channels.
 
-```
-sshd[17331]: Unable to negotiate with 192.168.10.176 port 49419: no matching MAC found. Their offer: hmac-sha2-256,hmac-sha2-512,hmac-sha1,hmac-sha1-96,hmac-md5,hmac-md5-96,hmac-ripemd160,hmac-ripemd160@openssh.com [preauth]
-```
+I haven't had time to rewrite the update script for that, but I think that's the way to fix this.
+
+For now, when there's major version changes we'll have to handle it manually. I'll open a new PR for this one.
+
+I'll also try and share the builder between them since indeed, in this case it seems possible, and that definitely seems cleaner.
