@@ -1,15 +1,27 @@
-From: "bd-g" <bd-g@users.noreply.github.com>
+From: "hadriencaron" <hadriencaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/pam: add fingerprint auth ordering
-Date: Sat, 20 May 2023 05:32:53 +0000
-Message-ID: <229803.c1555607785@nixpkgs.nixlore.dev>
-In-Reply-To: <229803@nixpkgs.nixlore.dev>
-References: <229803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add Gaupol application
+Date: Sat, 20 May 2023 05:46:52 +0000
+Message-ID: <229802.rc1199563110@nixpkgs.nixlore.dev>
+In-Reply-To: <229802.rc1189760385@nixpkgs.nixlore.dev>
+References: <229802@nixpkgs.nixlore.dev> <229802.rc1189760385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229803#issuecomment-1555607785
-X-GitHub-Login: bd-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229802#discussion_r1199563110
+X-GitHub-Login: hadriencaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius I added a test as requested, and also added the other existing tests to the pam passthru.tests attribute for automatic testing in the future.
+> diff --git a/pkgs/applications/video/gaupol/default.nix b/pkgs/applications/video/gaupol/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +in python.pkgs.buildPythonApplication rec {
+> +  pname = "gaupol";
+> +  version = "1.11.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "otsaloma";
+> +    repo = "gaupol";
+> +    rev = "51ae5c96e25fef795f29df0684f9c00e615e74e7";
+
+done
