@@ -1,43 +1,45 @@
 From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] perlPackages.DateRange: init at 1.41
-Date: Sat, 20 May 2023 16:39:40 +0000
-Message-ID: <233047.patch.96a0590d7989@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] perlPackages.libwwwperl: init at 6.70
+Date: Sat, 20 May 2023 16:39:41 +0000
+Message-ID: <233047.patch.bd5b75d8ca2e@nixpkgs.nixlore.dev>
 In-Reply-To: <233047@nixpkgs.nixlore.dev>
 References: <233047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233047/commits/96a0590d798920dbe12238928d3274babb7137dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233047/commits/bd5b75d8ca2e10667d900bfbd8a11d494ae377b0
 X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 687abe240e9f..c9715944d27c 100644
+index c9715944d27c..2a47eb70596b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6162,6 +6162,20 @@ with self; {
+@@ -13100,6 +13100,22 @@ with self; {
      };
    };
  
-+  DateRange = buildPerlPackage {
-+    pname = "Date-Range";
-+    version = "1.41";
++  libwwwperl = buildPerlPackage {
++    pname = "libwww-perl";
++    version = "6.70";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TM/TMTM/Date-Range-1.41.tar.gz";
-+      hash = "sha256-v5iXSSsQHAUDh50Up+fr6QJUQ4NgGufGmpXedcvZSLk=";
++      url = "mirror://cpan/authors/id/S/SI/SIMBABQUE/libwww-perl-6.70.tar.gz";
++      hash = "sha256-NPANI0R1e5wLVa01gI1T6T19kvekZOyDf+anPFH7WWk=";
 +    };
-+    propagatedBuildInputs = [ DateSimple ];
++    buildInputs = [ HTTPDaemon TestFatal TestNeeds TestRequiresInternet ];
++    propagatedBuildInputs = [ EncodeLocale FileListing HTMLParser HTTPCookieJar HTTPCookies HTTPDate HTTPMessage HTTPNegotiate LWPMediaTypes NetHTTP TryTiny URI WWWRobotRules ];
 +    meta = {
-+      description = "work with a range of dates";
-+      license = with lib.licenses; [ gpl2Plus ];
++      homepage = "https://github.com/libwww-perl/libwww-perl";
++      description = "The World-Wide Web library for Perl";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   DateSimple = buildPerlPackage {
-     pname = "Date-Simple";
-     version = "3.03";
+   libxml_perl = buildPerlPackage {
+     pname = "libxml-perl";
+     version = "0.08";
