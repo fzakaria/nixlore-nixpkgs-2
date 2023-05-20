@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.6.10 -> 0.7.1
-Date: Sat, 20 May 2023 22:20:36 +0000
-Message-ID: <232304.c1556029512@nixpkgs.nixlore.dev>
-In-Reply-To: <232304@nixpkgs.nixlore.dev>
-References: <232304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenmpt: doCheck only if canExecute
+Date: Sat, 20 May 2023 22:20:37 +0000
+Message-ID: <232305.c1556029521@nixpkgs.nixlore.dev>
+In-Reply-To: <232305@nixpkgs.nixlore.dev>
+References: <232305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232304#issuecomment-1556029512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232305#issuecomment-1556029521
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
