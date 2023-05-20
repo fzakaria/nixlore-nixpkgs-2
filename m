@@ -1,27 +1,27 @@
-From: "hadriencaron" <hadriencaron@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add Gaupol application
-Date: Sat, 20 May 2023 05:46:52 +0000
-Message-ID: <229802.rc1199563110@nixpkgs.nixlore.dev>
-In-Reply-To: <229802.rc1189760385@nixpkgs.nixlore.dev>
-References: <229802@nixpkgs.nixlore.dev> <229802.rc1189760385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] prismlauncher: add unwrapped packages
+Date: Sat, 20 May 2023 07:57:43 +0000
+Message-ID: <229918.rc1199576588@nixpkgs.nixlore.dev>
+In-Reply-To: <229918.rc1199162081@nixpkgs.nixlore.dev>
+References: <229918@nixpkgs.nixlore.dev> <229918.rc1199162081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229802#discussion_r1199563110
-X-GitHub-Login: hadriencaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229918#discussion_r1199576588
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/gaupol/default.nix b/pkgs/applications/video/gaupol/default.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
+> @@ -46,51 +33,29 @@ stdenv.mkDerivation rec {
 > [...]
-> +in python.pkgs.buildPythonApplication rec {
-> +  pname = "gaupol";
-> +  version = "1.11.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "otsaloma";
-> +    repo = "gaupol";
-> +    rev = "51ae5c96e25fef795f29df0684f9c00e615e74e7";
+> +    [
+> +      qtbase
+> +      zlib
+> +      quazip
+> +      ghc_filesystem
+> +      tomlplusplus
+> +    ]
+> +    ++ lib.optional gamemodeSupport gamemode;
 
-done
+Dropped my alejandra commit again.
