@@ -1,29 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanomq: 0.16.3 -> 0.18.2
-Date: Sat, 20 May 2023 16:57:06 +0000
-Message-ID: <232475.rc1199635013@nixpkgs.nixlore.dev>
-In-Reply-To: <232475.rc1199631672@nixpkgs.nixlore.dev>
-References: <232475@nixpkgs.nixlore.dev> <232475.rc1199631672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-videobridge: refactor broken `apis` option to `colibriRestApi`
+Date: Sat, 20 May 2023 17:31:04 +0000
+Message-ID: <232534.c1555957694@nixpkgs.nixlore.dev>
+In-Reply-To: <232534@nixpkgs.nixlore.dev>
+References: <232534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232475#discussion_r1199635013
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232534#issuecomment-1555957694
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mqtt/nanomq/default.nix b/pkgs/servers/mqtt/nanomq/default.nix
-> @@ -1,25 +1,65 @@
-> [...]
->      rev = finalAttrs.version;
-> -    hash = "sha256-9w4afVxuJbYrkagpAe1diftDnjrRjunyhJdJ0BZq3K0=";
-> +    hash = "sha256-ld+UuuIWcAIt4XkC+wTbgwNUoIyyyjWi+U90YL3I3Tw=";
->      fetchSubmodules = true;
->    };
->  
-> +  patches = [
-> +    # https://github.com/emqx/nanomq/pull/1250
-
-Ah - I completely forgot to update this after that was merged.
-
-Standby...
+@SuperSandro2000 Could you take another look, whenever you've got a minute?
