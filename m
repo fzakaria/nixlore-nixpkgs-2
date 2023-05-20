@@ -1,30 +1,41 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xen: never build on Hydra
-Date: Sat, 20 May 2023 14:22:49 +0000
-Message-ID: <233028.patch.71823beaa5f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pkgs/top-level/release: enable cache for all (reasonably) insecure packages
+Date: Sat, 20 May 2023 14:22:50 +0000
+Message-ID: <233028.patch.b6dac4f61b51@nixpkgs.nixlore.dev>
 In-Reply-To: <233028@nixpkgs.nixlore.dev>
 References: <233028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233028/commits/71823beaa5f9857357f5c7f514f97c8025fb4953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233028/commits/b6dac4f61b514b37b7a555bb46abf940ce7678f5
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has a high build time and is a security-oriented package which contains unfixed known vulnerabilities and is unmaintained.
----
- pkgs/applications/virtualization/xen/generic.nix | 1 +
- 1 file changed, 1 insertion(+)
+This is an alternative approach to the insecure package issue, we enable by default caching for all of them.
 
-diff --git a/pkgs/applications/virtualization/xen/generic.nix b/pkgs/applications/virtualization/xen/generic.nix
-index dd84f642e32d..ecc208a60e15 100644
---- a/pkgs/applications/virtualization/xen/generic.nix
-+++ b/pkgs/applications/virtualization/xen/generic.nix
-@@ -261,5 +261,6 @@ stdenv.mkDerivation (rec {
-     ] ++ lib.optionals (lib.versionOlder version "4.15") [
-       "This version of Xen has reached its end of life. See https://xenbits.xen.org/docs/unstable/support-matrix.html"
-     ];
-+    hydraPlatforms = [ ]; # Do not build them until someone maintain them seriously.
-   } // (config.meta or {});
- } // removeAttrs config [ "xenfiles" "buildInputs" "patches" "postPatch" "meta" ])
+According to vcunat, the rebuild count is the following:
+```
+    493 x86_64-darwin
+    662 x86_64-linux
+```
+
+We manually put `hydraPlatforms = [ ];` on highly dangerous and expensive to build packages
+which are what we consider unreasonably insecure packages.
+---
+ pkgs/top-level/release.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 8888371aa062..e534be786c8e 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -16,7 +16,7 @@
+   # Strip most of attributes when evaluating to spare memory usage
+ , scrubJobs ? true
+   # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+-, nixpkgsArgs ? { config = { allowUnfree = false; inHydra = true; }; }
++, nixpkgsArgs ? { config = { allowUnfree = false; allowInsecurePredicate = x: true; inHydra = true; }; }
+ }:
+ 
+ with import ./release-lib.nix { inherit supportedSystems scrubJobs nixpkgsArgs; };
