@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] php: add new builder with composer plugin
-Date: Sat, 20 May 2023 00:14:37 +0000
-Message-ID: <232450.c1555390022@nixpkgs.nixlore.dev>
-In-Reply-To: <232450@nixpkgs.nixlore.dev>
-References: <232450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] tts: 0.13.3 -> 0.14.0
+Date: Sat, 20 May 2023 00:40:23 +0000
+Message-ID: <232238.merged.1684543223@nixpkgs.nixlore.dev>
+In-Reply-To: <232238@nixpkgs.nixlore.dev>
+References: <232238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232450#issuecomment-1555390022
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232238
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build php.packages.composer
+Merged into master as 67b3dc9bc9d2860df6e8fee90380903f476b37be.
