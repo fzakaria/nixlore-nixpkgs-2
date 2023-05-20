@@ -1,15 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] add updateScript to various packages
-Date: Sat, 20 May 2023 21:06:08 +0000
-Message-ID: <231747.c1556005487@nixpkgs.nixlore.dev>
-In-Reply-To: <231747@nixpkgs.nixlore.dev>
-References: <231747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mir: Pull patch to fix evdev device misses
+Date: Sat, 20 May 2023 22:20:35 +0000
+Message-ID: <231630.c1556029507@nixpkgs.nixlore.dev>
+In-Reply-To: <231630@nixpkgs.nixlore.dev>
+References: <231630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231747#issuecomment-1556005487
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231630#issuecomment-1556029507
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we merge this? I'll be gone for a week, so it might actually be useful to have these update scripts in place for that time.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2246
