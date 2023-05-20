@@ -1,21 +1,19 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rubyPackages.ruby-terminfo: fix ruby 3 build
-Date: Sat, 20 May 2023 22:11:31 +0000
-Message-ID: <232960.c1556027091@nixpkgs.nixlore.dev>
+Date: Sat, 20 May 2023 22:18:07 +0000
+Message-ID: <232960.r1435451631@nixpkgs.nixlore.dev>
 In-Reply-To: <232960@nixpkgs.nixlore.dev>
 References: <232960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232960#issuecomment-1556027091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232960#pullrequestreview-1435451631
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232960` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Good to go
 
-- rubyPackages.ruby-terminfo
-- rubyPackages_3_0.ruby-terminfo
-- rubyPackages_3_2.ruby-terminfo
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
