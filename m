@@ -1,42 +1,116 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] papirus-nord: init at 3.2.0
-Date: Sat, 20 May 2023 07:45:38 +0000
-Message-ID: <232965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] papirus-nord: init at 3.2.0
+Date: Sat, 20 May 2023 07:45:39 +0000
+Message-ID: <232965.patch.fdd9b7a9d515@nixpkgs.nixlore.dev>
+In-Reply-To: <232965@nixpkgs.nixlore.dev>
+References: <232965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232965/commits/fdd9b7a9d515deb67cf09e9596713dee5b28f0e7
 X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-papirus-nord: init at 3.2.0
-
-Note: this is similar to catpuccino papirus folder package as the install requires to recopy the icons from papirus.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232965
-base-commit: 68c1807f3c523788b5ce58879ec67ed9c43022d6
+ pkgs/data/icons/papirus-nord/default.nix | 77 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/data/icons/papirus-nord/default.nix
+
+diff --git a/pkgs/data/icons/papirus-nord/default.nix b/pkgs/data/icons/papirus-nord/default.nix
+new file mode 100644
+index 000000000000..0ab41f6f2030
+--- /dev/null
++++ b/pkgs/data/icons/papirus-nord/default.nix
+@@ -0,0 +1,77 @@
++{ stdenvNoCC
++, lib
++, fetchFromGitHub
++, gtk3
++, getent
++, papirus-icon-theme
++, accent ? "frostblue1"
++}:
++let
++  validAccents = [
++    "auroragreen"
++    "auroragreenb"
++    "auroramagenta"
++    "auroramagentab"
++    "auroraorange"
++    "auroraorangeb"
++    "aurorared"
++    "auroraredb"
++    "aurorayellow"
++    "aurorayellowb"
++    "frostblue1"
++    "frostblue2"
++    "frostblue3"
++    "frostblue4"
++    "polarnight1"
++    "polarnight2"
++    "polarnight3"
++    "polarnight3"
++    "snowstorm1"
++    "snowstorm1b"
++  ];
++  pname = "papirus-nord";
++  version = "3.2.0";
++in
++lib.checkListOfEnum "${pname}: accent colors" validAccents [ accent ]
++
++stdenvNoCC.mkDerivation
++{
++  inherit pname;
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "adapta-projects";
++    repo = "papirus-nord";
++    rev = version;
++    sha256 = "sha256-KwwTDGJQ4zN9XH/pKFQDQ+EgyuSCFhN2PQAI35G+3YM=";
++  };
++
++  nativeBuildInputs = [ gtk3 getent ];
++
++  postPatch = ''
++    patchShebangs ./papirus-folders
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/icons
++    cp -r --no-preserve=mode ${papirus-icon-theme}/share/icons/Papirus* $out/share/icons
++    for size in 64x64 48x48 32x32 24x24 22x22; do
++      cp -f Icons/$size/* $out/share/icons/Papirus/$size/places
++    done
++    for theme in $out/share/icons/*; do
++        USER_HOME=$HOME DISABLE_UPDATE_ICON_CACHE=1 \
++          ./papirus-folders -t $theme -o -C ${accent}
++        gtk-update-icon-cache --force $theme
++    done
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Nord version of Papirus Icon Theme";
++    homepage = "https://github.com/Adapta-Projects/Papirus-Nord";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ aacebedo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42bfd2693429..667a27e6ced5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28575,6 +28575,8 @@ with pkgs;
+ 
+   papirus-folders = callPackage ../data/misc/papirus-folders { };
+ 
++  papirus-nord = callPackage ../data/icons/papirus-nord { };
++
+   plasma-overdose-kde-theme = callPackage ../data/themes/plasma-overdose-kde-theme { };
+ 
+   papis = with python3Packages; toPythonApplication papis;
