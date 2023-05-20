@@ -1,38 +1,42 @@
-From: "Daniel Albert" <git@esclear.de>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgmodeler: 1.0.3 -> 1.0.4
-Date: Sat, 20 May 2023 20:38:38 +0000
-Message-ID: <233090.patch.b906d8a3a700@nixpkgs.nixlore.dev>
-In-Reply-To: <233090@nixpkgs.nixlore.dev>
-References: <233090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] maintainers/team-list: Add team gitlab
+Date: Sat, 20 May 2023 20:39:33 +0000
+Message-ID: <233091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233090/commits/b906d8a3a7002c79045b35ce46c95040286272f3
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233091
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pgmodeler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+With the growing list of gitlab related packages I propose adding a gitlab team to keep the `meta.maintainers` somewhat consistent.
 
-diff --git a/pkgs/applications/misc/pgmodeler/default.nix b/pkgs/applications/misc/pgmodeler/default.nix
-index 367c0aee4082..fa6b1f86e03b 100644
---- a/pkgs/applications/misc/pgmodeler/default.nix
-+++ b/pkgs/applications/misc/pgmodeler/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgmodeler";
--  version = "1.0.3";
-+  version = "1.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "pgmodeler";
-     repo = "pgmodeler";
-     rev = "v${version}";
--    sha256 = "sha256-ZlIz+7YyER0/wQEkEe8XHYHcLK4vu09v1zkDrIgR/Dc=";
-+    sha256 = "sha256-1d+zox46h22ox9zC+SvN3w3LkpHmN1jpf/tDPD5D80s=";
-   };
- 
-   nativeBuildInputs = [ pkg-config qmake wrapQtAppsHook ];
+###### Description of changes
+- Adds a new team `gitlab` to `maintainers/team-list.nix`
+
+###### Things done
+- Test the validity of the format with `nix-build lib/tests/teams.nix`
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233091
+base-commit: 8bf3e834daedadc6d0f4172616b2bdede1109c48
