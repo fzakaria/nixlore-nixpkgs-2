@@ -1,15 +1,15 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Stumpwm] Cannot load-modules anymore
-Date: Fri, 19 May 2023 23:40:24 +0000
-Message-ID: <228980.c1555375386@nixpkgs.nixlore.dev>
-In-Reply-To: <228980@nixpkgs.nixlore.dev>
-References: <228980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/62] With lib is bad
+Date: Sat, 20 May 2023 00:42:53 +0000
+Message-ID: <229030.c1555400323@nixpkgs.nixlore.dev>
+In-Reply-To: <229030@nixpkgs.nixlore.dev>
+References: <229030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228980#issuecomment-1555375386
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229030#issuecomment-1555400323
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try with this? ~https://github.com/NixOS/nixpkgs/issues/228980~ https://github.com/NixOS/nixpkgs/pull/232913
+The only "blocker" for the approvals was two convoluted patches and one disagreement between explicit lib prefix vs inherit listing. The overall intention was agreed.
