@@ -1,42 +1,83 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kube-bench: 0.6.13 -> 0.6.14
-Date: Sat, 20 May 2023 12:48:45 +0000
-Message-ID: <233013.patch.13f2a12d8389@nixpkgs.nixlore.dev>
-In-Reply-To: <233013@nixpkgs.nixlore.dev>
-References: <233013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update
+Date: Sat, 20 May 2023 12:58:47 +0000
+Message-ID: <233010.c1555906488@nixpkgs.nixlore.dev>
+In-Reply-To: <233010@nixpkgs.nixlore.dev>
+References: <233010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233013/commits/13f2a12d8389f59d5c47fa48b14bc634cd6a77f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233010#issuecomment-1555906488
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kube-bench/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 233010` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/kube-bench/default.nix b/pkgs/tools/security/kube-bench/default.nix
-index 83804b7fc302..a13b2013084f 100644
---- a/pkgs/tools/security/kube-bench/default.nix
-+++ b/pkgs/tools/security/kube-bench/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kube-bench";
--  version = "0.6.13";
-+  version = "0.6.14";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tr6QQAxFAejX05rv8/cx6LXAATlutXX6UmrIv7ru3gM=";
-+    hash = "sha256-82yldHexXommX4Tb2ItYUdwe3qOalvQKNVosFPGhgYw=";
-   };
- 
--  vendorHash = "sha256-kOY9cIkh272A8PJTpMfNVlVNkY9PqPTOVYw25rTwd84=";
-+  vendorHash = "sha256-jPmF8uebdXsrsawHbdr4AgMXyCWUsI1GKoAoxCde9d4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+  1 package failed to build:
+
+- thelounge
+
+  61 packages built:
+
+- balanceofsatoshis
+- bitwarden-cli
+- castnow
+- commitlint
+- concurrently
+- create-cycle-app
+- emacsPackages.lsp-bridge
+- emanote
+- emanote.data
+- fast-cli
+- flexoptix-app
+- graphite-cli
+- gtop
+- joplin
+- lessc
+- lighthouse
+- lv_img_conv
+- mastodon-bot
+- morgen
+- node2nix
+- openmoji-black
+- openmoji-color
+- pm2
+- postcss-cli
+- pulp
+- pulsar
+- pyright
+- redoc-cli
+- reveal-md
+- shout
+- slack
+- styx
+- styx.lib
+- styx.themes
+- teams
+- theLoungePlugins.plugins.closepms
+- theLoungePlugins.plugins.giphy
+- theLoungePlugins.themes.flat-blue
+- theLoungePlugins.themes.flat-dark
+- uppy-companion
+- vimPlugins.coc-docker
+- vimPlugins.coc-explorer
+- vimPlugins.coc-go
+- vimPlugins.coc-metals
+- vimPlugins.coc-nginx
+- vimPlugins.coc-pyright
+- vimPlugins.coc-sh
+- vimPlugins.coc-sqlfluff
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-tslint
+- vimPlugins.coc-vetur
+- vimPlugins.markdown-preview-nvim
+- vscode
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.rust-lang.rust-analyzer
+- vscode-fhs
+- vscode-with-extensions
+- vscodium
+- vscodium-fhs
+- wrangler
+- zx
