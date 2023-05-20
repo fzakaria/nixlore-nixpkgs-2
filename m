@@ -1,19 +1,17 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pgpool: fix darwin build
-Date: Sat, 20 May 2023 16:35:09 +0000
-Message-ID: <232996.c1555947878@nixpkgs.nixlore.dev>
+Date: Sat, 20 May 2023 16:35:20 +0000
+Message-ID: <232996.r1435423475@nixpkgs.nixlore.dev>
 In-Reply-To: <232996@nixpkgs.nixlore.dev>
 References: <232996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232996#issuecomment-1555947878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232996#pullrequestreview-1435423475
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232996` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- pgpool
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
