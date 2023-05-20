@@ -1,17 +1,22 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cohere: 4.3.1 -> 4.5.1
-Date: Sat, 20 May 2023 11:24:54 +0000
-Message-ID: <232968.r1435396647@nixpkgs.nixlore.dev>
-In-Reply-To: <232968@nixpkgs.nixlore.dev>
-References: <232968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages311.pysha3: replace with safe-pysha3
+Date: Sat, 20 May 2023 11:25:14 +0000
+Message-ID: <232845.rc1199599662@nixpkgs.nixlore.dev>
+In-Reply-To: <232845.rc1199596918@nixpkgs.nixlore.dev>
+References: <232845@nixpkgs.nixlore.dev> <232845.rc1199596918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232968#pullrequestreview-1435396647
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232845#discussion_r1199599662
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -225,6 +225,7 @@ mapAliases ({
+>    Pyro4 = pyro4; # added 2023-02-19
+>    Pyro5 = pyro5; # added 2023-02-19
+>    PyRSS2Gen = pyrss2gen; # added 2023-02-19
+> +  pysha3 = safe-pysha3; # added 2023-05-19
 
-Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>
+Done
