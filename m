@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webfontkitgenerator: init at 1.0.3
-Date: Sat, 20 May 2023 17:03:27 +0000
-Message-ID: <208409.r1435425842@nixpkgs.nixlore.dev>
-In-Reply-To: <208409@nixpkgs.nixlore.dev>
-References: <208409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.catboost: 1.0.5 -> 1.1.1, use ya.make
+Date: Sat, 20 May 2023 19:17:05 +0000
+Message-ID: <208317.closed.1684610225@nixpkgs.nixlore.dev>
+In-Reply-To: <208317@nixpkgs.nixlore.dev>
+References: <208317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208409#pullrequestreview-1435425842
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208317
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed without merging.
