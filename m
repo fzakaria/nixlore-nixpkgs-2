@@ -1,15 +1,21 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.memfd: mark supported on linux only
-Date: Sat, 20 May 2023 21:56:21 +0000
-Message-ID: <233003.c1556023282@nixpkgs.nixlore.dev>
-In-Reply-To: <233003@nixpkgs.nixlore.dev>
-References: <233003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.ruby-terminfo: fix ruby 3 build
+Date: Sat, 20 May 2023 21:58:10 +0000
+Message-ID: <232960.c1556023760@nixpkgs.nixlore.dev>
+In-Reply-To: <232960@nixpkgs.nixlore.dev>
+References: <232960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233003#issuecomment-1556023282
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232960#issuecomment-1556023760
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. With the long list in the file, I didn't even spot that `supported` was a category available :)
+Result of `nixpkgs-review pr 232960` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- rubyPackages.ruby-terminfo
+- rubyPackages_3_0.ruby-terminfo
+- rubyPackages_3_2.ruby-terminfo
