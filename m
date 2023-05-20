@@ -1,15 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lisp-modules.facts: use backup url
-Date: Sat, 20 May 2023 10:10:37 +0000
-Message-ID: <232203.c1555879464@nixpkgs.nixlore.dev>
-In-Reply-To: <232203@nixpkgs.nixlore.dev>
-References: <232203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] dokuwiki: Backport xss vulnerability fix
+Date: Sat, 20 May 2023 10:36:50 +0000
+Message-ID: <232173.r1435392547@nixpkgs.nixlore.dev>
+In-Reply-To: <232173@nixpkgs.nixlore.dev>
+References: <232173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232203#issuecomment-1555879464
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232173#pullrequestreview-1435392547
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea about Hydra failure caching logic, sorry, and probably generic enough to ask there (presumably there are people reading ZHF discussions who can force-restart the attempt on Hydra)
+Approved.
+
+Patch looks reasonable.
+
+Result of `nixpkgs-review pr 232173` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dokuwiki
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
