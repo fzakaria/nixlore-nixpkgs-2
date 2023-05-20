@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeclarity: rename from kubei
-Date: Sat, 20 May 2023 21:43:52 +0000
-Message-ID: <233097.c1556020173@nixpkgs.nixlore.dev>
-In-Reply-To: <233097@nixpkgs.nixlore.dev>
-References: <233097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vmprof: fix build
+Date: Sat, 20 May 2023 21:56:17 +0000
+Message-ID: <233066.r1435450389@nixpkgs.nixlore.dev>
+In-Reply-To: <233066@nixpkgs.nixlore.dev>
+References: <233066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233097#issuecomment-1556020173
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233066#pullrequestreview-1435450389
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233097` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
 
-- kubeclarity
+Reviewed-by: risicle <risicle@users.noreply.github.com>
