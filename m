@@ -1,46 +1,37 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpv: fix umpv.desktop
-Date: Sat, 20 May 2023 18:22:30 +0000
-Message-ID: <233058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv: fix umpv.desktop
+Date: Sat, 20 May 2023 18:22:31 +0000
+Message-ID: <233058.patch.61e812c97cb3@nixpkgs.nixlore.dev>
+In-Reply-To: <233058@nixpkgs.nixlore.dev>
+References: <233058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233058/commits/61e812c97cb38bdb6197b3390463487900829935
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mpv ships with a wrapper-script umpv that adds files to the queue of a currently running mpv instance. This script does not take any options.
+mpv ships with a wrapper-script umpv that adds files to the queue of a currently
+running mpv instance. This script does not take any options.
 
-The desktop file for it simply substituted mpv with umpv in mpv.desktop, resuting in an incorrect desktop file with `Exec=umpv --player-operation-mode=pseudo-gui -- %U`. This resulted in umpv adding bogus files to the queue.
-
-![mpv](https://github.com/NixOS/nixpkgs/assets/73002165/85aec78d-c162-486a-980a-864cce5ac3bc)
-
-This PR removes these options.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested Compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The desktop file for it simply substituted mpv with umpv in mpv.desktop,
+resuting in an incorrect desktop file with `Exec=umpv --player-operation-mode=pseudo-gui -- %U`.
+This resulted in umpv adding bogus files to the queue.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233058
-base-commit: 68dccd63d125a2a379c19f6026306160df577767
+ pkgs/applications/video/mpv/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 74eaf375a24d..68a8624c5eed 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -200,7 +200,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     cp ../TOOLS/mpv_identify.sh $out/bin
+     cp ../TOOLS/umpv $out/bin
+     cp $out/share/applications/mpv.desktop $out/share/applications/umpv.desktop
+-    sed -i '/Icon=/ ! s/mpv/umpv/g' $out/share/applications/umpv.desktop
++    sed -i '/Icon=/ ! s/mpv/umpv/g; s/^Exec=.*/Exec=umpv %U/' $out/share/applications/umpv.desktop
+   '' + lib.optionalString stdenv.isDarwin ''
+     mkdir -p $out/Applications
+     cp -r mpv.app $out/Applications
