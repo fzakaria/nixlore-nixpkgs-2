@@ -1,18 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] media-types: init at 10.1.0
-Date: Fri, 19 May 2023 15:59:59 +0000
-Message-ID: <203433.c1554790110@nixpkgs.nixlore.dev>
-In-Reply-To: <203433@nixpkgs.nixlore.dev>
-References: <203433@nixpkgs.nixlore.dev>
+Subject: Re: srb2 assets outdated
+Date: Sat, 20 May 2023 09:50:54 +0000
+Message-ID: <203224.c1555876301@nixpkgs.nixlore.dev>
+In-Reply-To: <203224@nixpkgs.nixlore.dev>
+References: <203224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#issuecomment-1554790110
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203224#issuecomment-1555876301
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the status here? Should we merge or not?
-
-I don't know how to optimize it better.
-Can leave it like this :)
+closing as I'm making a new issue
