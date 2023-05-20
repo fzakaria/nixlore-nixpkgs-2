@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "bd-g" <bd-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mov-cli: unstable-2022-06-30 -> 1.3.8
-Date: Fri, 19 May 2023 23:34:41 +0000
-Message-ID: <229837.c1555373117@nixpkgs.nixlore.dev>
-In-Reply-To: <229837@nixpkgs.nixlore.dev>
-References: <229837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/pam: add fingerprint auth ordering
+Date: Sat, 20 May 2023 05:32:53 +0000
+Message-ID: <229803.c1555607785@nixpkgs.nixlore.dev>
+In-Reply-To: <229803@nixpkgs.nixlore.dev>
+References: <229803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229837#issuecomment-1555373117
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229803#issuecomment-1555607785
+X-GitHub-Login: bd-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Selmer443 please take a look at the [contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes). Your Git commit messages are not correctly formatted.
+@RaitoBezarius I added a test as requested, and also added the other existing tests to the pam passthru.tests attribute for automatic testing in the future.
