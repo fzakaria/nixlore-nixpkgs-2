@@ -1,70 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mantra: init at 1.1
-Date: Sat, 20 May 2023 09:29:47 +0000
-Message-ID: <232980.patch.c079fef923ec@nixpkgs.nixlore.dev>
-In-Reply-To: <232980@nixpkgs.nixlore.dev>
-References: <232980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gotosocial: init
+Date: Sat, 20 May 2023 09:41:15 +0000
+Message-ID: <232862.rc1199588694@nixpkgs.nixlore.dev>
+In-Reply-To: <232862.patch.45ffb3351448@nixpkgs.nixlore.dev>
+References: <232862@nixpkgs.nixlore.dev> <232862.patch.45ffb3351448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232980/commits/c079fef923eccbfa76589ecd3b285e1376cebca8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232862#discussion_r1199588694
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/mantra/default.nix | 31 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/tools/security/mantra/default.nix
+> diff --git a/pkgs/servers/gotosocial/default.nix b/pkgs/servers/gotosocial/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    "-w"
+> +    "-X main.Version=${version}"
+> +  ];
+> +
+> +  postInstall = ''
+> +    tar xf ${web-assets}
+> +    mkdir -p $out/share
+> +    mv web $out/share/
 
-diff --git a/pkgs/tools/security/mantra/default.nix b/pkgs/tools/security/mantra/default.nix
-new file mode 100644
-index 000000000000..7453926a8bd3
---- /dev/null
-+++ b/pkgs/tools/security/mantra/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "mantra";
-+  version = "1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "MrEmpy";
-+    repo = "Mantra";
-+    rev = "refs/tags/v.${version}";
-+    hash = "sha256-wIFZgxl6qULDvdUeq4yiuc5dPDudKsYvVUewSL0ITNM=";
-+  };
-+
-+  vendorHash = null;
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Tool used to hunt down API key leaks in JS files and pages";
-+    homepage = "https://github.com/MrEmpy/Mantra";
-+    changelog = "https://github.com/MrEmpy/Mantra/releases/tag/v.${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b03392cf33e..199a27f60531 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5353,6 +5353,8 @@ with pkgs;
- 
-   mandown = callPackage ../tools/misc/mandown { };
- 
-+  mantra = callPackage ../tools/security/mantra { };
-+
-   mapcidr = callPackage ../tools/misc/mapcidr { };
- 
-   maple-mono = (callPackage ../data/fonts/maple-font { }).Mono;
+The folder name `web` could cause a collision in a linkfarm/lfs. I commonly see other packages use a folder name that match the package, i.e. `$out/share/gotosocial`
