@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level/release: allow nodejs 16 and openssl 1.1 to be cached on Hydra temporarily
-Date: Sat, 20 May 2023 17:06:59 +0000
-Message-ID: <233024.r1435426126@nixpkgs.nixlore.dev>
-In-Reply-To: <233024@nixpkgs.nixlore.dev>
-References: <233024@nixpkgs.nixlore.dev>
+Subject: Re: Latest Steam Beta fails to load steamui.so
+Date: Sat, 20 May 2023 17:07:26 +0000
+Message-ID: <232971.c1555953810@nixpkgs.nixlore.dev>
+In-Reply-To: <232971@nixpkgs.nixlore.dev>
+References: <232971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233024#pullrequestreview-1435426126
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232971#issuecomment-1555953810
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+i'm able to reproduce this as well
