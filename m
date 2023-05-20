@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doppler: 3.58.0 -> 3.60.1
-Date: Sat, 20 May 2023 18:53:09 +0000
-Message-ID: <233067.patch.2d9c30663078@nixpkgs.nixlore.dev>
-In-Reply-To: <233067@nixpkgs.nixlore.dev>
-References: <233067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.scancode-toolkit: fix build
+Date: Sat, 20 May 2023 18:55:43 +0000
+Message-ID: <233068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233067/commits/2d9c30663078e97411c199275193c384075e7744
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233068
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/doppler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Version 31.2.4 requires an alpha release of spdx-tools, but we package a stable release. A patch is necessary to use the stable API.
 
-diff --git a/pkgs/tools/security/doppler/default.nix b/pkgs/tools/security/doppler/default.nix
-index 88e03ba04bf0..d58869c5d4c9 100644
---- a/pkgs/tools/security/doppler/default.nix
-+++ b/pkgs/tools/security/doppler/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "doppler";
--  version = "3.58.0";
-+  version = "3.60.1";
- 
-   src = fetchFromGitHub {
-     owner = "dopplerhq";
-     repo = "cli";
-     rev = version;
--    sha256 = "sha256-1cAsoaKKxSz2YhwMkfyzAyH8zFHm7YWS01/3CmcD8uY=";
-+    sha256 = "sha256-WzR2oKBQ3GEEmOC0hhb6tcVR4GfapS0LzLCJosQo37k=";
-   };
- 
-   vendorHash = "sha256-yuGjaUHfXCJnMvxfaSwbVAApflwfsvX2W7iEZdruMDE=";
+###### Description of changes
+
+ZHF: #230712
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233068
+base-commit: 95c7a595cef4ffb097bf3718a29982d8d66902b7
