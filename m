@@ -1,15 +1,15 @@
-From: "jcleng" <jcleng@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .narinfo is corrupt, cannot install software and cannot update after gc
-Date: Sat, 20 May 2023 00:49:35 +0000
-Message-ID: <232802.closed.1684543775@nixpkgs.nixlore.dev>
-In-Reply-To: <232802@nixpkgs.nixlore.dev>
-References: <232802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/home-assistant: Don't test matter
+Date: Sat, 20 May 2023 01:05:10 +0000
+Message-ID: <232903.merged.1684544710@nixpkgs.nixlore.dev>
+In-Reply-To: <232903@nixpkgs.nixlore.dev>
+References: <232903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232802
-X-GitHub-Login: jcleng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232903
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 5c10ad88b7680a05758294b1c95a1506e3429e29.
