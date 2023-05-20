@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-i18n-helpers: init 0.1.0
-Date: Sat, 20 May 2023 21:19:47 +0000
-Message-ID: <232486.c1556010062@nixpkgs.nixlore.dev>
-In-Reply-To: <232486@nixpkgs.nixlore.dev>
-References: <232486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-videobridge: refactor broken `apis` option to `colibriRestApi`
+Date: Sat, 20 May 2023 21:19:48 +0000
+Message-ID: <232534.c1556010066@nixpkgs.nixlore.dev>
+In-Reply-To: <232534@nixpkgs.nixlore.dev>
+References: <232534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232486#issuecomment-1556010062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232534#issuecomment-1556010066
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
