@@ -1,70 +1,61 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "WhiteBlackGoose" <WhiteBlackGoose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scancode-toolkit: fix build
-Date: Sat, 20 May 2023 18:55:44 +0000
-Message-ID: <233068.patch.384aff71f2d2@nixpkgs.nixlore.dev>
-In-Reply-To: <233068@nixpkgs.nixlore.dev>
-References: <233068@nixpkgs.nixlore.dev>
+Subject: matplotlib 3.7.0 fails to evaluate for python 38
+Date: Sat, 20 May 2023 19:01:21 +0000
+Message-ID: <233069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233068/commits/384aff71f2d2bdd044e3c7072b4bdfc431eeac62
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233069
+X-GitHub-Login: WhiteBlackGoose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 31.2.4 requires an alpha release of spdx-tools, but we package a
-stable release. A patch is necessary to use the stable API.
----
- .../python-modules/scancode-toolkit/default.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+### Describe the bug
+```
+error: matplotlib-3.7.0 not supported for interpreter python3.8
+```
 
-diff --git a/pkgs/development/python-modules/scancode-toolkit/default.nix b/pkgs/development/python-modules/scancode-toolkit/default.nix
-index 9d50a87e3c48..4dc74dcbf6a1 100644
---- a/pkgs/development/python-modules/scancode-toolkit/default.nix
-+++ b/pkgs/development/python-modules/scancode-toolkit/default.nix
-@@ -16,9 +16,10 @@
- , extractcode-libarchive
- , fasteners
- , fetchPypi
-+, fetchpatch
- , fingerprints
- , ftfy
--, gemfileparser
-+, gemfileparser2
- , html5lib
- , importlib-metadata
- , intbitset
-@@ -89,7 +90,7 @@ buildPythonPackage rec {
-     fasteners
-     fingerprints
-     ftfy
--    gemfileparser
-+    gemfileparser2
-     html5lib
-     importlib-metadata
-     intbitset
-@@ -133,13 +134,23 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "${pname}-allow-stable-spdx-tools.patch";
-+      url = "https://github.com/nexB/scancode-toolkit/commit/d89ab6584d3df6b7eb1d1394559e9d967d6db6ae.patch";
-+      includes = [ "src/*" ];
-+      hash = "sha256-AU3vJlOxmCy3yvkupVaAVxAKxJI3ymXEk+A5DWSkfOM=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace setup.cfg \
-       --replace "pdfminer.six >= 20200101" "pdfminer.six" \
-       --replace "pluggy >= 0.12.0, < 1.0" "pluggy" \
-       --replace "pygmars >= 0.7.0" "pygmars" \
-       --replace "license_expression >= 21.6.14" "license_expression" \
--      --replace "intbitset >= 2.3.0,  < 3.0" "intbitset"
-+      --replace "intbitset >= 2.3.0,  < 3.0" "intbitset" \
-+      --replace "spdx_tools == 0.7.0a3" "spdx_tools"
-   '';
- 
-   # Importing scancode needs a writeable home, and preCheck happens in between
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix repl`
+2. `:lf path/to/nixpkgs`
+3. `outputs.legacyPackages.x86_64-linux.python38Packages.matplotlib`
+
+Error:
+```
+error: matplotlib-3.7.0 not supported for interpreter python3.8
+«derivation
+```
+
+### Expected behavior
+
+There should be a working matplotlib for 3.8, and the newer one for 3.9+, I guess
+
+### Additional context
+
+Commit `0d5041f8054a` caused this regression. For 3.7.0:
+```
+disabled = pythonOlder "3.9";
+```
+
+Latest matplotlib that worked for 3.8 is 3.6.2. [I tried to pack it](https://github.com/WhiteBlackGoose/nixpkgs/tree/matplotlib-3_6_2) by simply taking the old version of `matplotlib/default.nix` (before the said commit), which builds but fails to work with tk (I'm not sure tbh how to approach it).
+
+### Notify maintainers
+
+@lovek323 @veprbl 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.11, NixOS, 23.05 (Stoat), 23.05.20230417.f00994e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/etc/nix/path/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/233069
