@@ -1,88 +1,88 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.single-source: init at 0.3.0
-Date: Sat, 20 May 2023 22:05:52 +0000
-Message-ID: <233101.patch.2e7a04c7a114@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tell-me-your-secrets: init at 2.4.2
+Date: Sat, 20 May 2023 22:05:53 +0000
+Message-ID: <233101.patch.030fcdee5719@nixpkgs.nixlore.dev>
 In-Reply-To: <233101@nixpkgs.nixlore.dev>
 References: <233101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233101/commits/2e7a04c7a11407175177cd603ab5ab5c389f852d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233101/commits/030fcdee5719c8ff6852cbe6c8c531ba1d5259a3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/single-source/default.nix  | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
+ .../security/tell-me-your-secrets/default.nix | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
  2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/single-source/default.nix
+ create mode 100644 pkgs/tools/security/tell-me-your-secrets/default.nix
 
-diff --git a/pkgs/development/python-modules/single-source/default.nix b/pkgs/development/python-modules/single-source/default.nix
+diff --git a/pkgs/tools/security/tell-me-your-secrets/default.nix b/pkgs/tools/security/tell-me-your-secrets/default.nix
 new file mode 100644
-index 000000000000..3bf2ff810d50
+index 000000000000..c01308e0de6e
 --- /dev/null
-+++ b/pkgs/development/python-modules/single-source/default.nix
++++ b/pkgs/tools/security/tell-me-your-secrets/default.nix
 @@ -0,0 +1,49 @@
 +{ lib
-+, buildPythonPackage
++, python3
 +, fetchFromGitHub
-+, importlib-metadata
-+, poetry-core
-+, pytest-mock
-+, pytestCheckHook
-+, pythonOlder
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "single-source";
-+  version = "0.3.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "tell-me-your-secrets";
++  version = "2.4.2";
 +  format = "pyproject";
 +
-+  disabled = pythonOlder "3.7";
-+
 +  src = fetchFromGitHub {
-+    owner = "rabbit72";
-+    repo = "single-source";
++    owner = "valayDave";
++    repo = "tell-me-your-secrets";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-bhfMRIeJUd5JhN2tPww7fdbmHQ7ypcsZrYSa55v0+W8=";
++    hash = "sha256-3ZJyL/V1dsW6F+PiEhnWpv/Pz2H9/UKSJWDgw68M/Z8=";
 +  };
 +
-+  nativeBuildInputs = [
++  pythonRelaxDeps = [
++    "gitignore-parser"
++  ];
++
++  nativeBuildInputs = with python3.pkgs; [
 +    poetry-core
++    pythonRelaxDepsHook
 +  ];
 +
-+  propagatedBuildInputs = [
-+    importlib-metadata
++  propagatedBuildInputs = with python3.pkgs; [
++    gitignore-parser
++    pandas
++    pyyaml
++    single-source
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytest-mock
++  nativeCheckInputs = with python3.pkgs; [
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "single_source"
++    "tell_me_your_secrets"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Access to the project version in Python code for PEP 621-style projects";
-+    homepage = "https://github.com/rabbit72/single-source";
-+    changelog = "https://github.com/rabbit72/single-source/releases/tag/v${version}";
++    description = "Tools to find secrets from various signatures";
++    homepage = "https://github.com/valayDave/tell-me-your-secrets";
++    changelog = "https://github.com/valayDave/tell-me-your-secrets/blob/${version}/CHANGELOG.md";
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fcead3a33816..e3544fd6d3d4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11072,6 +11072,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b03392cf33e..7bb4a1c3df50 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39614,6 +39614,8 @@ with pkgs;
  
-   simpy = callPackage ../development/python-modules/simpy { };
+   tcat = callPackage ../tools/misc/tcat { };
  
-+  single-source = callPackage ../development/python-modules/single-source { };
++  tell-me-your-secrets = callPackage ../tools/security/tell-me-your-secrets { };
 +
-   single-version = callPackage ../development/python-modules/single-version { };
+   tellico = libsForQt5.callPackage ../applications/misc/tellico { };
  
-   signify = callPackage ../development/python-modules/signify { };
+   termpdfpy = python3Packages.callPackage ../applications/misc/termpdf.py { };
