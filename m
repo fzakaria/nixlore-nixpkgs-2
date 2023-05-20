@@ -1,44 +1,27 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pygpgme: disable
-Date: Sat, 20 May 2023 15:10:03 +0000
-Message-ID: <233036.patch.e32dd6455862@nixpkgs.nixlore.dev>
-In-Reply-To: <233036@nixpkgs.nixlore.dev>
-References: <233036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ossutil: 1.7.6 -> 1.7.16
+Date: Sat, 20 May 2023 15:16:26 +0000
+Message-ID: <232839.rc1199624504@nixpkgs.nixlore.dev>
+In-Reply-To: <232839.rc1199535088@nixpkgs.nixlore.dev>
+References: <232839@nixpkgs.nixlore.dev> <232839.rc1199535088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233036/commits/e32dd64558621ed1291038d81cc1cf6e28af6a02
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232839#discussion_r1199624504
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pygpgme/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/admin/ossutil/default.nix b/pkgs/tools/admin/ossutil/default.nix
+> @@ -1,32 +1,25 @@
+> [...]
+>    # don't run tests as they require secret access keys that only travis has
+>    doCheck = false;
+>  
+>    meta = with lib; {
+> -    homepage = "https://github.com/aliyun/ossutil";
+>      description = "A user friendly command line tool to access Alibaba Cloud OSS";
+> +    homepage = "https://github.com/aliyun/ossutil";
+> +    changelog = "https://github.com/aliyun/ossutil/blob/master/CHANGELOG.md";
 
-diff --git a/pkgs/development/python-modules/pygpgme/default.nix b/pkgs/development/python-modules/pygpgme/default.nix
-index 29be02751bb2..ea6364f1125b 100644
---- a/pkgs/development/python-modules/pygpgme/default.nix
-+++ b/pkgs/development/python-modules/pygpgme/default.nix
-@@ -1,10 +1,18 @@
--{ lib, buildPythonPackage, fetchurl, isPyPy
--, gpgme }:
-+{ lib
-+, buildPythonPackage
-+, fetchurl
-+, gpgme
-+, isPyPy
-+, pythonAtLeast
-+}:
- 
- buildPythonPackage rec {
-   version = "0.3";
-   pname = "pygpgme";
--  disabled = isPyPy;
-+
-+  # Native code doesn't compile against the C API of Python 3.11:
-+  # https://bugs.launchpad.net/pygpgme/+bug/1996122
-+  disabled = isPyPy || pythonAtLeast "3.11";
- 
-   src = fetchurl {
-     url = "https://launchpad.net/pygpgme/trunk/${version}/+download/${pname}-${version}.tar.gz";
+Good call, fixed! Thanks for the review!
