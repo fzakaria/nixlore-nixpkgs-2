@@ -1,44 +1,53 @@
-From: "koenw" <koenw@users.noreply.github.com>
+From: "Koen Wilde" <koen@chillheid.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/libreswan: Use StateDirectory to setup ipsec/nss
-Date: Sat, 20 May 2023 13:21:47 +0000
-Message-ID: <233017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/libreswan: Use StateDirectory to setup ipsec/nss
+Date: Sat, 20 May 2023 13:21:48 +0000
+Message-ID: <233017.patch.0f37581eab92@nixpkgs.nixlore.dev>
+In-Reply-To: <233017@nixpkgs.nixlore.dev>
+References: <233017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233017/commits/0f37581eab9258755adf6fef2c6b46c20add6fc3
 X-GitHub-Login: koenw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The systemd manual `systemd.exec(5)` addresses the partly overlapping functionality of the `tmpfiles.d(5)` setting and other, more semantic settings and recommends their use if they fit your needs because these semantic versions offer more guarantees.
+The systemd manual `systemd.exec(5)` addresses the partly overlapping
+functionality of the `tmpfiles.d(5)` setting and other, more semantic
+settings and recommends their use if they fit your needs because these
+semantic versions offer more guarantees.
 
-One of those guarantees is that they are guaranteed to be ready by the time the process starts whereas `tmpfiles.d` can be executed asynchronously. I believe this is the cause of some issues I ran into where I had to manually create the `/var/lib/ipsec/nss` directory. This patch fixed those issues for me.
-
-###### Description of changes
-
-I changed the systemd configuration to no longer create `/var/lib/ipsec/nss` using `tmpfiles.d(5)` but instead configured `ipsec/nss` as `StateDirectory`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+One of those guarantees is that they are guaranteed to be ready by the
+time the process starts whereas `tmpfiles.d` can be executed
+asynchronously. I believe this is the cause of some issues I ran into
+where I had to manually create the `/var/lib/ipsec/nss` directory. This
+patch fixed those issues for me.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233017
-base-commit: dca1f561a9dec4f921ee69cb7b58001daa7e6649
+ nixos/modules/services/networking/libreswan.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/libreswan.nix b/nixos/modules/services/networking/libreswan.nix
+index 785729d8f742..637cd5493819 100644
+--- a/nixos/modules/services/networking/libreswan.nix
++++ b/nixos/modules/services/networking/libreswan.nix
+@@ -133,9 +133,6 @@ in
+       "ipsec.d/01-nixos.conf".source = configFile;
+     } // policyFiles;
+ 
+-    # Create NSS database directory
+-    systemd.tmpfiles.rules = [ "d /var/lib/ipsec/nss 755 root root -" ];
+-
+     systemd.services.ipsec = {
+       description = "Internet Key Exchange (IKE) Protocol Daemon for IPsec";
+       wantedBy = [ "multi-user.target" ];
+@@ -153,6 +150,10 @@ in
+         echo 0 | tee /proc/sys/net/ipv4/conf/*/send_redirects
+         echo 0 | tee /proc/sys/net/ipv{4,6}/conf/*/accept_redirects
+       '';
++      serviceConfig = {
++        StateDirectory = "ipsec/nss";
++        StateDirectoryMode = 0700;
++      };
+     };
+ 
+   };
