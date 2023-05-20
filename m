@@ -1,15 +1,17 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insync: 3.8.5.50499 -> 3.8.6.50504
-Date: Sat, 20 May 2023 17:03:22 +0000
-Message-ID: <233044.c1555952976@nixpkgs.nixlore.dev>
-In-Reply-To: <233044@nixpkgs.nixlore.dev>
-References: <233044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/top-level/release: allow nodejs 16 and openssl 1.1 to be cached on Hydra temporarily
+Date: Sat, 20 May 2023 17:06:59 +0000
+Message-ID: <233024.r1435426126@nixpkgs.nixlore.dev>
+In-Reply-To: <233024@nixpkgs.nixlore.dev>
+References: <233024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233044#issuecomment-1555952976
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233024#pullrequestreview-1435426126
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build insync
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
