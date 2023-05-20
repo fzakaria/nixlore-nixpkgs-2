@@ -1,43 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-exploitdb: init at 0.4.5
-Date: Sat, 20 May 2023 19:53:14 +0000
-Message-ID: <233082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-exploitdb: init at 0.4.5
+Date: Sat, 20 May 2023 19:53:15 +0000
+Message-ID: <233082.patch.4a6077e77f54@nixpkgs.nixlore.dev>
+In-Reply-To: <233082@nixpkgs.nixlore.dev>
+References: <233082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233082/commits/4a6077e77f54582de7ee1d938061ddc1903ece61
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tool for searching Exploits from Exploit Databases, etc
-
-https://github.com/vulsio/go-exploitdb
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233082
-base-commit: 868aa79d72a494c433a3e6c5399a1b12fdfb2d76
+ pkgs/tools/security/go-exploitdb/default.nix | 32 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/security/go-exploitdb/default.nix
+
+diff --git a/pkgs/tools/security/go-exploitdb/default.nix b/pkgs/tools/security/go-exploitdb/default.nix
+new file mode 100644
+index 000000000000..345b40fbaf14
+--- /dev/null
++++ b/pkgs/tools/security/go-exploitdb/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "go-exploitdb";
++  version = "0.4.5";
++
++  src = fetchFromGitHub {
++    owner = "vulsio";
++    repo = "go-exploitdb";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-iBOpgeL/cLoQufla0MpQs/0icRWUj1HngnAwOcKLSsQ=";
++  };
++
++  vendorHash = "sha256-e+E8qcc5sRlb9clOFUrOzVwJlp3AFnZ6/lNAxaBe+hQ=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/vulsio/go-exploitdb/config.Version=${version}"
++  ];
++
++  meta = with lib; {
++    description = "Tool for searching Exploits from Exploit Databases, etc";
++    homepage = "https://github.com/vulsio/go-exploitdb";
++    changelog = "https://github.com/vulsio/go-exploitdb/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index be33c1d3d065..778ec87f7fe6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35698,6 +35698,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) IOKit;
+   };
+ 
++  go-exploitdb = callPackage ../tools/security/go-exploitdb { };
++
+   groestlcoin  = libsForQt5.callPackage ../applications/blockchains/groestlcoin {
+     boost = boost17x;
+     withGui = true;
