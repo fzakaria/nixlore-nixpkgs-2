@@ -1,48 +1,60 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-tauri: 1.2.4 -> 1.3.0
-Date: Sat, 20 May 2023 10:35:11 +0000
-Message-ID: <232990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-tauri: 1.2.4 -> 1.3.0
+Date: Sat, 20 May 2023 10:35:12 +0000
+Message-ID: <232990.patch.ac5014b90b42@nixpkgs.nixlore.dev>
+In-Reply-To: <232990@nixpkgs.nixlore.dev>
+References: <232990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232990/commits/ac5014b90b42c9410d908c40ead631651fad5bbc
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Fixes CVE-2023-31134
 
 https://tauri.app/blog/2023/05/03/tauri-1-3/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cargo-tauri
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232990
-base-commit: 26575bdf00777a46955fb95ac3418bb5923cf7be
+ pkgs/development/tools/rust/cargo-tauri/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-tauri/default.nix b/pkgs/development/tools/rust/cargo-tauri/default.nix
+index 64bf3fccbc4f..fa3e03d41512 100644
+--- a/pkgs/development/tools/rust/cargo-tauri/default.nix
++++ b/pkgs/development/tools/rust/cargo-tauri/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , rustPlatform
+ , fetchFromGitHub
++, openssl
+ , pkg-config
+ , glibc
+ , libsoup
+@@ -16,22 +17,22 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "tauri";
+-  version = "1.2.4";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tauri-apps";
+     repo = pname;
+     rev = "tauri-v${version}";
+-    sha256 = "sha256-BzstYoRZuZTNAkVGqPGYrd/AiWEhoH6t/XezDaFdmVo=";
++    hash = "sha256-+Zez3dxLtcPFzrPdi+yGucr+55GDmMsaLlUZcyqprtc=";
+   };
+ 
+   # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
+   # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
+   sourceRoot = "source/tooling/cli";
+ 
+-  cargoHash = "sha256-t5MlJpQOA5T/EwbPoSD95kATGReiZTmq+JkbDVbRj+0=";
++  cargoHash = "sha256-ErUzhmPA2M1H4B4SrEt4FRWHcWLA1UzQqVA1gkrmdJQ=";
+ 
+-  buildInputs = lib.optionals stdenv.isLinux [ glibc libsoup cairo gtk3 webkitgtk ]
++  buildInputs = [ openssl ] ++ lib.optionals stdenv.isLinux [ glibc libsoup cairo gtk3 webkitgtk ]
+     ++ lib.optionals stdenv.isDarwin [ CoreServices Security ];
+   nativeBuildInputs = [ pkg-config ];
+ 
