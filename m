@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-music: 1.19.0 -> 1.20.0
-Date: Sat, 20 May 2023 11:06:42 +0000
-Message-ID: <232951.merged.1684580802@nixpkgs.nixlore.dev>
-In-Reply-To: <232951@nixpkgs.nixlore.dev>
-References: <232951@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_youtubemusic_1.19.0_=E2=86=92_1.20.0?=
+Date: Sat, 20 May 2023 11:06:43 +0000
+Message-ID: <232615.closed.1684580803@nixpkgs.nixlore.dev>
+In-Reply-To: <232615@nixpkgs.nixlore.dev>
+References: <232615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232615
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb72133afa131230494bea896a7270b30b17683a.
+Closed.
