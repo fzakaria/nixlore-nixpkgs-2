@@ -1,27 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/options: nullable mkPackageOption
-Date: Sat, 20 May 2023 16:24:10 +0000
-Message-ID: <232808.rc1199631513@nixpkgs.nixlore.dev>
-In-Reply-To: <232808.rc1199308084@nixpkgs.nixlore.dev>
-References: <232808@nixpkgs.nixlore.dev> <232808.rc1199308084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: 1.19.0 -> 1.20.0
+Date: Sat, 20 May 2023 16:26:51 +0000
+Message-ID: <232951.c1555946470@nixpkgs.nixlore.dev>
+In-Reply-To: <232951@nixpkgs.nixlore.dev>
+References: <232951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232808#discussion_r1199631513
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232951#issuecomment-1555946470
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -164,19 +166,24 @@ rec {
-> [...]
-> -        ${if example != null then "example" else null} = literalExpression
-> +      } else if nullable then {
-> +        default = null;
-> +      } else { }) // lib.optionalAttrs (example != null) {
-> +        example = literalExpression
->            (if isList example then "pkgs." + concatStringsSep "." example else example);
-> -      };
-> +      });
+Result of `nixpkgs-review pr 232951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Here you go
+  1 package built:
+
+- youtube-music
