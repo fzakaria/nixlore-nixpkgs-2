@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] apbs: init at 3.4.1
-Date: Fri, 19 May 2023 16:45:20 +0000
-Message-ID: <230644.rc1199168569@nixpkgs.nixlore.dev>
-In-Reply-To: <230644.patch.2a2580120225@nixpkgs.nixlore.dev>
-References: <230644@nixpkgs.nixlore.dev> <230644.patch.2a2580120225@nixpkgs.nixlore.dev>
+Date: Sat, 20 May 2023 01:43:56 +0000
+Message-ID: <230644.rc1199519366@nixpkgs.nixlore.dev>
+In-Reply-To: <230644.rc1199168569@nixpkgs.nixlore.dev>
+References: <230644@nixpkgs.nixlore.dev> <230644.rc1199168569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230644#discussion_r1199168569
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230644#discussion_r1199519366
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace CMakeLists.txt --replace "include(ImportFETK)" ""
 > +    substituteInPlace CMakeLists.txt --replace 'import_fetk(''${FETK_VERSION})' ""
 
-```suggestion
-    substituteInPlace CMakeLists.txt \
-      --replace "include(ImportFETK)" "" \
-      --replace 'import_fetk(''${FETK_VERSION})' ""
-```
+I did not know that I could combine them into one.
+Thank you.
