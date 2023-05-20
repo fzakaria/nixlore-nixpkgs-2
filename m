@@ -1,45 +1,47 @@
 From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] perlPackages.WebScraper: init at 0.38
-Date: Sat, 20 May 2023 16:39:43 +0000
-Message-ID: <233047.patch.b296e8d9276d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] perlPackages.FinanceQuote: 1.49 -> 1.55
+Date: Sat, 20 May 2023 16:39:44 +0000
+Message-ID: <233047.patch.f9e1f2d63ab7@nixpkgs.nixlore.dev>
 In-Reply-To: <233047@nixpkgs.nixlore.dev>
 References: <233047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233047/commits/b296e8d9276d8a2eb0104a1eb4eff0b3162746ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233047/commits/f9e1f2d63ab7052b3c3a6cf51af3b804eb0a0adb
 X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/perl-packages.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f4a29b05e039..474c4b1ed0b2 100644
+index 474c4b1ed0b2..3a6a76c5a023 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -27907,6 +27907,22 @@ with self; {
+@@ -9857,17 +9857,18 @@ with self; {
+ 
+   FinanceQuote = buildPerlPackage {
+     pname = "Finance-Quote";
+-    version = "1.49";
++    version = "1.55";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/E/EC/ECOCODE/Finance-Quote-1.49.tar.gz";
+-      hash = "sha256-ldvERDumVjILNjxWYl0E83nJQ+IC9g9AoqNRUrVLv1M=";
++      url = "mirror://cpan/authors/id/B/BP/BPSCHUCK/Finance-Quote-1.55.tar.gz";
++      hash = "sha256-4uAAtnxmtq9Q1HYYWEkhEFEKVaAwqJEBfUDH3iGLdI8=";
+     };
+-    propagatedBuildInputs = [ CGI DateTimeFormatStrptime HTMLTableExtract JSON JSONParse LWPProtocolHttps StringUtil TextTemplate ];
+-    buildInputs = [ TestPod ];
++    buildInputs = [ DateManip DateRange DateSimple DateTime DateTimeFormatISO8601 StringUtil TestKwalitee TestPerlCritic TestPod TestPodCoverage ];
++    propagatedBuildInputs = [ DateTimeFormatStrptime Encode HTMLTableExtract HTMLTokeParserSimple HTMLTree HTMLTreeBuilderXPath HTTPCookies JSON IOCompress LWPProtocolHttps Readonly StringUtil SpreadsheetXLSX TextTemplate TryTiny WebScraper XMLLibXML libwwwperl ];
+     meta = {
+       homepage = "https://finance-quote.sourceforge.net/";
+       description = "Get stock and mutual fund quotes from various exchanges";
+-      license = with lib.licenses; [gpl2 ];
++      license = with lib.licenses; [ gpl2Plus ];
++      maintainers = with lib.maintainers; [ nevivurn ];
      };
    };
  
-+  WebScraper = buildPerlModule {
-+    pname = "Web-Scraper";
-+    version = "0.38";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/Web-Scraper-0.38.tar.gz";
-+      hash = "sha256-+VtuX41/7r4RbQW/WaK3zxpR7Z0wvKgBI0MOxFZ1Q78=";
-+    };
-+    buildInputs = [ ModuleBuildTiny TestBase TestRequires ];
-+    propagatedBuildInputs = [ HTMLParser HTMLSelectorXPath HTMLTagset HTMLTree HTMLTreeBuilderXPath UNIVERSALrequire URI XMLXPathEngine YAML libwwwperl ];
-+    meta = {
-+      homepage = "https://github.com/miyagawa/web-scraper";
-+      description = "Web Scraping Toolkit using HTML and CSS Selectors or XPath expressions";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   WebServiceLinode = buildPerlModule {
-     pname = "WebService-Linode";
-     version = "0.29";
