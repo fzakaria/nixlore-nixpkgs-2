@@ -1,56 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "koenw" <koenw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] revive: 1.3.1 -> 1.3.2
-Date: Sat, 20 May 2023 13:18:42 +0000
-Message-ID: <233016.patch.c8f87935e583@nixpkgs.nixlore.dev>
-In-Reply-To: <233016@nixpkgs.nixlore.dev>
-References: <233016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/libreswan: Use StateDirectory to setup ipsec/nss
+Date: Sat, 20 May 2023 13:21:47 +0000
+Message-ID: <233017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233016/commits/c8f87935e58302e7e515875e2da37dc1c38e0842
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233017
+X-GitHub-Login: koenw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/revive/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The systemd manual `systemd.exec(5)` addresses the partly overlapping functionality of the `tmpfiles.d(5)` setting and other, more semantic settings and recommends their use if they fit your needs because these semantic versions offer more guarantees.
 
-diff --git a/pkgs/development/tools/revive/default.nix b/pkgs/development/tools/revive/default.nix
-index 8ce52abc2f7f..a66a232eb06e 100644
---- a/pkgs/development/tools/revive/default.nix
-+++ b/pkgs/development/tools/revive/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "revive";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "mgechev";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Iqe3iFE9hTPUgIO6MoPHAkr+KU5mEJ3ZY4Oh9xhXido=";
-+    sha256 = "sha256-zv9N5Sw23SalP2keII/WC71uhGU+nr+DG3GJcbUwonQ=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -18,7 +18,7 @@ buildGoModule rec {
-       rm -rf $out/.git
-     '';
-   };
--  vendorHash = "sha256-FHm4TjsAYu4VM2WAHdd2xPP3/54YM6ei6cppHWF8LDc=";
-+  vendorHash = "sha256-7VZcZR04JyNa1a4CpLbE7ig+orML3fhdeBOZGTNACKc=";
- 
-   ldflags = [
-     "-s"
-@@ -35,7 +35,7 @@ buildGoModule rec {
- 
-   # The following tests fail when built by nix:
-   #
--  # $ nix log /nix/store/build-revive.1.3.1.drv | grep FAIL
-+  # $ nix log /nix/store/build-revive.1.3.2.drv | grep FAIL
-   #
-   # --- FAIL: TestAll (0.01s)
-   # --- FAIL: TestTimeEqual (0.00s)
+One of those guarantees is that they are guaranteed to be ready by the time the process starts whereas `tmpfiles.d` can be executed asynchronously. I believe this is the cause of some issues I ran into where I had to manually create the `/var/lib/ipsec/nss` directory. This patch fixed those issues for me.
+
+###### Description of changes
+
+I changed the systemd configuration to no longer create `/var/lib/ipsec/nss` using `tmpfiles.d(5)` but instead configured `ipsec/nss` as `StateDirectory`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233017
+base-commit: dca1f561a9dec4f921ee69cb7b58001daa7e6649
