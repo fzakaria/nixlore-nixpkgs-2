@@ -1,15 +1,30 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers.ShamrockLee: renew information
-Date: Sat, 20 May 2023 03:15:33 +0000
-Message-ID: <232924.merged.1684552533@nixpkgs.nixlore.dev>
-In-Reply-To: <232924@nixpkgs.nixlore.dev>
-References: <232924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: update 2023-05-20
+Date: Sat, 20 May 2023 03:17:02 +0000
+Message-ID: <232931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232924
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232931
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ef1311212df22e0fadedc261c3cf3deb99a5e78.
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+
+https://github.com/NixOS/nixpkgs/actions/runs/5030077903
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/232931
+base-commit: 6ef1311212df22e0fadedc261c3cf3deb99a5e78
