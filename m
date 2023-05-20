@@ -1,17 +1,27 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "sochotnicky" <sochotnicky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clash-verge: 1.3.1 -> 1.3.2, remove bundled clash cores
-Date: Sat, 20 May 2023 03:45:15 +0000
-Message-ID: <232373.c1555456580@nixpkgs.nixlore.dev>
-In-Reply-To: <232373@nixpkgs.nixlore.dev>
-References: <232373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tremotesf: init at 2.4.0
+Date: Sat, 20 May 2023 06:56:39 +0000
+Message-ID: <232488.rc1199570434@nixpkgs.nixlore.dev>
+In-Reply-To: <232488.rc1197570582@nixpkgs.nixlore.dev>
+References: <232488@nixpkgs.nixlore.dev> <232488.rc1197570582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232373#issuecomment-1555456580
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232488#discussion_r1199570434
+X-GitHub-Login: sochotnicky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/NixOS/nixpkgs/assets/12882091/604d86f2-496f-416c-a86d-c67d1e7168e8)
+> diff --git a/pkgs/applications/networking/p2p/tremotesf/default.nix b/pkgs/applications/networking/p2p/tremotesf/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  version = "2.3.0";
+> +
+> +  doCheck = true;
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/equeim/tremotesf2/releases/download/${version}/${pname}-${version}.tar.gz";
+> +    sha256 = "sha256-/zRKPMdik4rDIoKL97zjJTfZ8iHmHTLXcDsWyjPBcJ8=";
+> +  };
 
-Tested and works fine with the opensource version of the official clash core.
+Done. I had to use fetchSubmodules which I missed originally.
