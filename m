@@ -1,43 +1,43 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] livecaptions: switch to newer english model
-Date: Sat, 20 May 2023 13:39:05 +0000
-Message-ID: <233021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] livecaptions: switch to newer english model
+Date: Sat, 20 May 2023 13:39:06 +0000
+Message-ID: <233021.patch.7030023e19dd@nixpkgs.nixlore.dev>
+In-Reply-To: <233021@nixpkgs.nixlore.dev>
+References: <233021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233021/commits/7030023e19dd6ce5dce2d880f88440ccfd7be3a2
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 This switches the integrated model to april-english-dev-01110_en.april
 
-See here for other models: https://abb128.github.io/april-asr/models.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233021
-base-commit: b7d8a4d2be052ed062b8b07d954d0ff7850601ad
+ pkgs/applications/misc/livecaptions/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/livecaptions/default.nix b/pkgs/applications/misc/livecaptions/default.nix
+index b64b16a416de..5ef779183608 100644
+--- a/pkgs/applications/misc/livecaptions/default.nix
++++ b/pkgs/applications/misc/livecaptions/default.nix
+@@ -19,13 +19,13 @@
+     owner = "abb128";
+     repo = "april-asr";
+     rev = "c2f138c674cad58e2708ecaddc95cc72e7f85549";
+-    sha256 = "hZe2iss3BGdzeTM5FCp9wp6LaDOjtGJrZS5vB5F6uLg=";
++    hash = "sha256-hZe2iss3BGdzeTM5FCp9wp6LaDOjtGJrZS5vB5F6uLg=";
+   };
+ 
+   aprilModel = fetchurl {
+-    name = "aprilv0_en-us.april";
+-    url = "https://april.sapples.net/aprilv0_en-us.april";
+-    sha256 = "9aMPiI55d2mxt94UPAXSySoXAsJjtbcdYv0gKM7eVic=";
++    name = "april-english-dev-01110_en.april";
++    url = "https://april.sapples.net/april-english-dev-01110_en.april";
++    hash = "sha256-d+uV0PpPdwijfoaMImUwHubELcsl5jymPuo9nLrbwfM=";
+   };
+ in
+   stdenv.mkDerivation rec {
