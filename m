@@ -1,24 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/42] staging-next-22.11 - iteration 9 - 2023-05-20
-Date: Sat, 20 May 2023 16:31:46 +0000
-Message-ID: <233045@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/42] cacert: 3.86 -> 3.89.1
+Date: Sat, 20 May 2023 16:31:47 +0000
+Message-ID: <233045.patch.5d11127871bc@nixpkgs.nixlore.dev>
+In-Reply-To: <233045@nixpkgs.nixlore.dev>
+References: <233045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233045/commits/5d11127871bcb0b0df83ded7398a7e0ad6d027f2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-22.11/unstable#tabs-constituents
-- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-22.11
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-22.11 PR: https://github.com/NixOS/nixpkgs/pull/230451
-- - - 
-##### Significant breakages
-(will be edited in future)
-
+https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_89_1.rst
+(cherry picked from commit bc4549fe3a13688aef1c486666b6ba351cc8b2bf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233045
-base-commit: 640db163ada81ebfb6e3c73b26553f1ddc719695
+ pkgs/data/misc/cacert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
+index 2ae33c049bd2..baa714576b62 100644
+--- a/pkgs/data/misc/cacert/default.nix
++++ b/pkgs/data/misc/cacert/default.nix
+@@ -30,7 +30,7 @@ let
+   ]));
+   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (lib.concatStringsSep "\n\n" extraCertificateStrings);
+ 
+-  srcVersion = "3.86";
++  srcVersion = "3.89.1";
+   version = if nssOverride != null then nssOverride.version else srcVersion;
+   meta = with lib; {
+     homepage = "https://curl.haxx.se/docs/caextract.html";
+@@ -45,7 +45,7 @@ let
+ 
+     src = if nssOverride != null then nssOverride.src else fetchurl {
+       url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings ["."] ["_"] version}_RTM/src/nss-${version}.tar.gz";
+-      sha256 = "sha256-PzhfxoZHa7uoEQNfpoIbVCR11VdHsYwgwiHU1mVzuXU=";
++      hash = "sha256-OtrtuecMPF9AYDv2CgHjNhkKbb4Bkp05XxawH+hKAVY=";
+     };
+ 
+     dontBuild = true;
