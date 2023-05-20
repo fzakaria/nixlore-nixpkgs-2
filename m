@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanomq: 0.16.3 -> 0.18.2
-Date: Sat, 20 May 2023 12:05:49 +0000
-Message-ID: <232475.c1555897399@nixpkgs.nixlore.dev>
-In-Reply-To: <232475@nixpkgs.nixlore.dev>
-References: <232475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: 45.0 -> 46.0
+Date: Sat, 20 May 2023 12:29:52 +0000
+Message-ID: <232224.merged.1684585792@nixpkgs.nixlore.dev>
+In-Reply-To: <232224@nixpkgs.nixlore.dev>
+References: <232224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232475#issuecomment-1555897399
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232224
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is that an approval? :)
+Merged into master as eea79d584eff53bf7a76aeb63f8845da6d386129.
