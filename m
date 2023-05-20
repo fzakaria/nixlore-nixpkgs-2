@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.py-pdf-parser: init at 0.10.2
-Date: Sat, 20 May 2023 22:10:47 +0000
-Message-ID: <233084.r1435451232@nixpkgs.nixlore.dev>
-In-Reply-To: <233084@nixpkgs.nixlore.dev>
-References: <233084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] maintainers/team-list: Add team gitlab
+Date: Sat, 20 May 2023 22:15:33 +0000
+Message-ID: <233091.c1556028068@nixpkgs.nixlore.dev>
+In-Reply-To: <233091@nixpkgs.nixlore.dev>
+References: <233091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233084#pullrequestreview-1435451232
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233091#issuecomment-1556028068
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Maybe even create a GitHub team?
