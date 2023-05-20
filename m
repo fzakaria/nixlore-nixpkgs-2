@@ -1,86 +1,43 @@
-From: "seriousbusinessuser" <seriousbusinessuser@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: virtualbox-modules-7.0.6-6.3.3
-Date: Sat, 20 May 2023 07:01:15 +0000
-Message-ID: <232959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rubyPackages.ruby-terminfo: fix ruby 3 build
+Date: Sat, 20 May 2023 07:03:12 +0000
+Message-ID: <232960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232959
-X-GitHub-Login: seriousbusinessuser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232960
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-1. Update to latest `nixpkgs-unstable` channel(5b1bc788f578cd83d54b48bb057d6f6703ae7725).
-2. Try to install virtualbox. In my case I have `virtualisation.virtualbox.host.enable = true;` in my NixOS config file.
+`rubyio.h` was a backwards compatibility hack, removed in recent versions. Use `ruby/io.h` instead.
+The official `ruby-terminfo` gem has not been updated since 2009, so a local patch is needed.
 
-### Build log
+ZHF: #230712
 
-```
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/i63fs3cwjsw160vscmydd9m1kgd7vq4w-virtualbox-7.0.6-modsrc
-source root is virtualbox-7.0.6-modsrc
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-@nix { "action": "setPhase", "phase": "configurePhase" }
-configuring
-no configure script, doing nothing
-@nix { "action": "setPhase", "phase": "buildPhase" }
-building
-build flags: -j8 SHELL=/nix/store/rhvbjmcfnkg8i2dxpzr114cp1ws7f667-bash-5.2-p15/bin/bash INSTALL_MOD_PATH=\$\(out\)
-=== Building 'vboxdrv' module ===
-make[1]: Entering directory '/build/virtualbox-7.0.6-modsrc/vboxdrv'
-make V= CONFIG_MODULE_SIG= CONFIG_MODULE_SIG_ALL= -C /nix/store/bi8mfrqha64hilpk4mrhmgwi2w255gx8-linux-6.3.3-dev/lib/modules/6.3.3/build M=/build/virtualbox-7.0.6-modsrc/vboxdrv SRCROOT=/build/virtualbox-7.0.6-modsrc/vboxdrv -j8 modules
-make[2]: Entering directory '/nix/store/bi8mfrqha64hilpk4mrhmgwi2w255gx8-linux-6.3.3-dev/lib/modules/6.3.3/build'
-make[2]: warning: -j8 forced in submake: resetting jobserver mode.
-  CC [M]  /build/virtualbox-7.0.6-modsrc/vboxdrv/linux/SUPDrv-linux.o
-  CC [M]  /build/virtualbox-7.0.6-modsrc/vboxdrv/SUPDrv.o
-  CC [M]  /build/virtualbox-7.0.6-modsrc/vboxdrv/SUPDrvGip.o
-  CC [M]  /build/virtualbox-7.0.6-modsrc/vboxdrv/SUPDrvSem.o
-  CC [M]  /build/virtualbox-7.0.6-modsrc/vboxdrv/SUPDrvTracer.o
-  CC [M]  /build/virtualbox-7.0.6-modsrc/vboxdrv/SUPLibAll.o
-  CC [M]  /build/virtualbox-7.0.6-modsrc/vboxdrv/common/string/strformatrt.o
-  CC [M]  /build/virtualbox-7.0.6-modsrc/vboxdrv/combined-agnostic1.o
-  CC [M]  /build/virtualbox-7.0.6-modsrc/vboxdrv/combined-agnostic2.o
-  CC [M]  /build/virtualbox-7.0.6-modsrc/vboxdrv/combined-os-specific.o
-In file included from /build/virtualbox-7.0.6-modsrc/vboxdrv/combined-os-specific.c:43:
-/build/virtualbox-7.0.6-modsrc/vboxdrv/r0drv/linux/memobj-r0drv-linux.c: In function 'rtR0MemObjNativeLockUser':
-/build/virtualbox-7.0.6-modsrc/vboxdrv/r0drv/linux/memobj-r0drv-linux.c:1404:39: error: assignment of read-only member 'vm_flags'
- 1404 |                 papVMAs[rc]->vm_flags |= VM_DONTCOPY | VM_LOCKED;
-      |                                       ^~
-/build/virtualbox-7.0.6-modsrc/vboxdrv/r0drv/linux/memobj-r0drv-linux.c: In function 'rtR0MemObjNativeMapUser':
-/build/virtualbox-7.0.6-modsrc/vboxdrv/r0drv/linux/memobj-r0drv-linux.c:1876:35: error: assignment of read-only member 'vm_flags'
- 1876 |                     vma->vm_flags |= VM_DONTEXPAND | VM_DONTDUMP;
-      |                                   ^~
-make[3]: *** [/nix/store/bi8mfrqha64hilpk4mrhmgwi2w255gx8-linux-6.3.3-dev/lib/modules/6.3.3/source/scripts/Makefile.build:252: /build/virtualbox-7.0.6-modsrc/vboxdrv/combined-os-specific.o] Error 1
-make[3]: *** Waiting for unfinished jobs....
-make[2]: *** [/nix/store/bi8mfrqha64hilpk4mrhmgwi2w255gx8-linux-6.3.3-dev/lib/modules/6.3.3/source/Makefile:2025: /build/virtualbox-7.0.6-modsrc/vboxdrv] Error 2
-make[2]: Leaving directory '/nix/store/bi8mfrqha64hilpk4mrhmgwi2w255gx8-linux-6.3.3-dev/lib/modules/6.3.3/build'
-make[1]: *** [/build/virtualbox-7.0.6-modsrc/vboxdrv/Makefile-footer.gmk:133: vboxdrv] Error 2
-make[1]: Leaving directory '/build/virtualbox-7.0.6-modsrc/vboxdrv'
-make: *** [Makefile:78: vboxdrv] Error 2
-```
+###### Things done
 
-Looks like it's broken on Hydra too: https://hydra.nixos.org/build/220650905.
-
-
-### Notify maintainers
-
-@svanderburg 
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.3, NixOS, 23.05 (Stoat), 23.05.20230519.5b1bc78`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.0`
- - channels(work): `""`
- - channels(root): `"nixos-22.05"`
- - nixpkgs: `/nix/store/xwx0anyv1mdfwbyga8ypcafbynvip0zr-source`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/232959
+GitHub: https://github.com/NixOS/nixpkgs/pull/232960
+base-commit: c0463bbba7a7dd135b73267c6e1fba355274a9a8
