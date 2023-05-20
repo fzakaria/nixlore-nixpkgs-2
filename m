@@ -1,21 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-22.11] libcap: backport 2.69 security fixes
-Date: Fri, 19 May 2023 23:51:51 +0000
-Message-ID: <232537.r1435273469@nixpkgs.nixlore.dev>
-In-Reply-To: <232537@nixpkgs.nixlore.dev>
-References: <232537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mkdocs-material: 9.1.8 -> 9.1.13
+Date: Sat, 20 May 2023 00:00:20 +0000
+Message-ID: <232334.merged.1684540820@nixpkgs.nixlore.dev>
+In-Reply-To: <232334@nixpkgs.nixlore.dev>
+References: <232334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232537#pullrequestreview-1435273469
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232334
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built `qemu.tests`, `libgcrypt`, `libvirt`, `tor`, `uwsgi`, `bind`, `htop`, `chrony`, `ntp` & `squid`, nixos x86_64.
-
-`pkgsCross.aarch64-multiplatform` & `pkgsStatic` variants build. Builds on aarch64-linux.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into staging as f7cb3244103584aae65e9ebc2cd24206a95c1898.
