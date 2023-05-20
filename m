@@ -1,44 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ppenguin" <ppenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.json-stream-rs-tokenizer: fix darwin build
-Date: Sat, 20 May 2023 20:51:40 +0000
-Message-ID: <233094.patch.2af04a503f8c@nixpkgs.nixlore.dev>
-In-Reply-To: <233094@nixpkgs.nixlore.dev>
-References: <233094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enkei: init at 0.9.3
+Date: Sat, 20 May 2023 20:55:46 +0000
+Message-ID: <233095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233094/commits/2af04a503f8c75cf30d60b1b3ce600db39a225f5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233095
+X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/json-stream-rs-tokenizer/default.nix     | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/json-stream-rs-tokenizer/default.nix b/pkgs/development/python-modules/json-stream-rs-tokenizer/default.nix
-index 513bf89cfc04..299a526dfdd7 100644
---- a/pkgs/development/python-modules/json-stream-rs-tokenizer/default.nix
-+++ b/pkgs/development/python-modules/json-stream-rs-tokenizer/default.nix
-@@ -1,8 +1,10 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchFromGitHub
- , rustPlatform
- , cargo
-+, darwin
- , rustc
- , setuptools-rust
- , json-stream-rs-tokenizer
-@@ -38,6 +40,10 @@ buildPythonPackage rec {
-     rustc
-   ];
- 
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    darwin.libiconv
-+  ];
-+
-   # Tests depend on json-stream, which depends on this package.
-   # To avoid infinite recursion, we only enable tests when building passthru.tests.
-   doCheck = false;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233095
+base-commit: 11e7173ccafb614633fca0694a6056dc688653eb
