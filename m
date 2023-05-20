@@ -1,15 +1,15 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] {caddy2,h2o}: use hash of path as ETag in Nix store (take 2)
-Date: Sat, 20 May 2023 13:01:02 +0000
-Message-ID: <222354.c1555906925@nixpkgs.nixlore.dev>
+Date: Sat, 20 May 2023 22:41:15 +0000
+Message-ID: <222354.c1556033448@nixpkgs.nixlore.dev>
 In-Reply-To: <222354@nixpkgs.nixlore.dev>
 References: <222354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222354#issuecomment-1555906925
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222354#issuecomment-1556033448
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(also filed caddyserver/caddy#5548 proposing that caddy no longer generate a default ETag or send a Last-Modified header when mtime==0 or mtime==1; too early to say what the reception will be, but if we _did_ provide an optional handler/plugin, that would make the consequences of not using it less severe).
+Thanks for the pointers; those seem like reasonable changes on their own merits and it's good that this could be implemented without a patch. I still worry, though, about people getting a bad experience serving from the Nix store out of the box in a way that fails silently and in ways that are hard to notice and understand unless you already know what's going on. Does anyone more Caddy-savvy know if it would be possible to maintain a smaller patch that just injects a Nix-specific plugin automatically? That might let us get the best of both worlds: `/nix/store` paths just work, and we don't have to maintain a fragile patch that pokes into the guts of the server.
