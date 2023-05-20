@@ -1,32 +1,27 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.kexec: do not use module argument `config`
-Date: Sat, 20 May 2023 15:03:45 +0000
-Message-ID: <233035.patch.627a8838fa72@nixpkgs.nixlore.dev>
-In-Reply-To: <233035@nixpkgs.nixlore.dev>
-References: <233035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.bin.core-big: fix CVE-2023-32700
+Date: Sat, 20 May 2023 15:07:01 +0000
+Message-ID: <233000.rc1199623402@nixpkgs.nixlore.dev>
+In-Reply-To: <233000.patch.23cf0d4b69de@nixpkgs.nixlore.dev>
+References: <233000@nixpkgs.nixlore.dev> <233000.patch.23cf0d4b69de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233035/commits/627a8838fa728e0f2bbe1c9fbe9b19e49e9cefc9
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233000#discussion_r1199623402
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is deprecated now.
----
- nixos/tests/kexec.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+> @@ -202,6 +202,13 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
+>        url = "https://bugs.debian.org/cgi-bin/bugreport.cgi?att=1;bug=1009196;filename=reproducible_exception_strings.patch;msg=5";
+>        sha256 = "sha256-RNZoEeTcWnrLaltcYrhNIORh42fFdwMzBfxMRWVurbk=";
+>      })
+> +    # fixes a security-issue in luatex that allows arbitrary code execution even with shell-escape disabled, see https://tug.org/~mseven/luatex.html
+> +    (fetchpatch {
+> +      url = "https://tug.org/~mseven/luatex-files/2022/patch";
 
-diff --git a/nixos/tests/kexec.nix b/nixos/tests/kexec.nix
-index 5c0f0b60c853..4d1be497b8ba 100644
---- a/nixos/tests/kexec.nix
-+++ b/nixos/tests/kexec.nix
-@@ -37,7 +37,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-     # Kexec node1 to the toplevel of node2 via the kexec-boot script
-     node1.succeed('touch /run/foo')
-     node1.fail('hello')
--    node1.execute('${nodes.node2.config.system.build.kexecTree}/kexec-boot', check_output=False)
-+    node1.execute('${nodes.node2.system.build.kexecTree}/kexec-boot', check_output=False)
-     node1.connected = False
-     node1.connect()
-     node1.wait_for_unit("multi-user.target")
+```suggestion
+      name = "CVE-2023-32700.patch";
+      url = "https://tug.org/~mseven/luatex-files/2022/patch";
+```
