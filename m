@@ -1,19 +1,17 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfy-sh: 2.4.0 -> 2.5.0
-Date: Sat, 20 May 2023 11:04:48 +0000
-Message-ID: <232995.c1555887849@nixpkgs.nixlore.dev>
-In-Reply-To: <232995@nixpkgs.nixlore.dev>
-References: <232995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sofia_sip: 1.13.14 -> 1.13.15
+Date: Sat, 20 May 2023 11:05:55 +0000
+Message-ID: <232953.r1435394959@nixpkgs.nixlore.dev>
+In-Reply-To: <232953@nixpkgs.nixlore.dev>
+References: <232953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232995#issuecomment-1555887849
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232953#pullrequestreview-1435394959
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232995` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
-
-- ntfy-sh
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
