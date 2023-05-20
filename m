@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-videobridge: refactor broken `apis` option to `colibriRestApi`
-Date: Sat, 20 May 2023 17:31:04 +0000
-Message-ID: <232534.c1555957694@nixpkgs.nixlore.dev>
-In-Reply-To: <232534@nixpkgs.nixlore.dev>
-References: <232534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ftxui: 3.0.0 -> 4.1.0
+Date: Sat, 20 May 2023 18:04:40 +0000
+Message-ID: <232288.c1555963348@nixpkgs.nixlore.dev>
+In-Reply-To: <232288@nixpkgs.nixlore.dev>
+References: <232288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232534#issuecomment-1555957694
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232288#issuecomment-1555963348
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Could you take another look, whenever you've got a minute?
+Do we need more approvals for this to come to the attention of someone who can merge this ?
