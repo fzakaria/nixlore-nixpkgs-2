@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Latest Steam Beta fails to load steamui.so
-Date: Sat, 20 May 2023 17:14:30 +0000
-Message-ID: <232971.c1555955022@nixpkgs.nixlore.dev>
-In-Reply-To: <232971@nixpkgs.nixlore.dev>
-References: <232971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insync: 3.8.5.50499 -> 3.8.6.50504
+Date: Sat, 20 May 2023 17:16:51 +0000
+Message-ID: <233044.c1555955385@nixpkgs.nixlore.dev>
+In-Reply-To: <233044@nixpkgs.nixlore.dev>
+References: <233044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232971#issuecomment-1555955022
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233044#issuecomment-1555955385
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case anyone experiences this and wants a temporary workaround, you can opt out of the Steam Beta by running `rm ~/.local/share/Steam/package/beta`
+Hmm, why is https://github.com/NixOS/nixpkgs/pull/233044/checks?check_run_id=13630890667 not evaluated?
