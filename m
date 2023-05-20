@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harfbuzz: 7.2.0 -> 7.3.0
-Date: Sat, 20 May 2023 03:13:29 +0000
-Message-ID: <232930.patch.37bb0dc70d30@nixpkgs.nixlore.dev>
-In-Reply-To: <232930@nixpkgs.nixlore.dev>
-References: <232930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers.ShamrockLee: renew information
+Date: Sat, 20 May 2023 03:15:32 +0000
+Message-ID: <232924.r1435319505@nixpkgs.nixlore.dev>
+In-Reply-To: <232924@nixpkgs.nixlore.dev>
+References: <232924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232930/commits/37bb0dc70d30ae3fd60070140b24791db6797b6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232924#pullrequestreview-1435319505
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/harfbuzz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index 24d00992eaab..41e29d0d88a3 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -34,11 +34,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "harfbuzz${lib.optionalString withIcu "-icu"}";
--  version = "7.2.0";
-+  version = "7.3.0";
- 
-   src = fetchurl {
-     url = "https://github.com/harfbuzz/harfbuzz/releases/download/${version}/harfbuzz-${version}.tar.xz";
--    hash = "sha256-/FVgyAfq4O/V+VtapMZYAMeo7tZkIAimsefj//94c8w=";
-+    hash = "sha256-IHcHiXSaybqEbfM5g9vaItuDbHDZ9dBQy5qlNHCUqPs=";
-   };
- 
-   postPatch = ''
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
