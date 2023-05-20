@@ -1,43 +1,87 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.bayesian-optimization: 1.2.0 -> 1.4.3; unbreak on darwin
-Date: Sat, 20 May 2023 10:53:04 +0000
-Message-ID: <232994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.bayesian-optimization: 1.2.0 -> 1.4.3
+Date: Sat, 20 May 2023 10:53:05 +0000
+Message-ID: <232994.patch.2a8c40ef77d6@nixpkgs.nixlore.dev>
+In-Reply-To: <232994@nixpkgs.nixlore.dev>
+References: <232994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232994/commits/2a8c40ef77d6178bdf746661d407cf9e038aca36
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF: #230712
-https://hydra.nixos.org/build/220628718
-
-###### Things done
-
-I tried to cross-build for aarch64-linux, but could not build it because it failed to build the dependency, gfortran12.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/bayesian-optimization/BayesianOptimization/compare/1.2.0...v1.4.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232994
-base-commit: 85fb079d0f938ef4dddbc7c3f7e5b5bb97c3de45
+ .../bayesian-optimization/default.nix         | 33 +++++--------------
+ 1 file changed, 9 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bayesian-optimization/default.nix b/pkgs/development/python-modules/bayesian-optimization/default.nix
+index 82b8738285bf..dd320b024962 100644
+--- a/pkgs/development/python-modules/bayesian-optimization/default.nix
++++ b/pkgs/development/python-modules/bayesian-optimization/default.nix
+@@ -4,46 +4,31 @@
+ , fetchFromGitHub
+ , scikit-learn
+ , scipy
++, colorama
+ , pytestCheckHook
+-, isPy27
+-, fetchpatch
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "bayesian-optimization";
+-  version = "1.2.0";
+-  disabled = isPy27;
++  version = "1.4.3";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+-    owner = "fmfn";
++    owner = "bayesian-optimization";
+     repo = "BayesianOptimization";
+-    rev = version;
+-    sha256 = "01mg9npiqh1qmq5ldnbpjmr8qkiw827msiv3crpkhbj4bdzasbfm";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Bp/ZhVSW5lTGwnsd/doOXu++Gxw/51owCfMm96Qmgd4=";
+   };
+ 
+   propagatedBuildInputs = [
+     scikit-learn
+     scipy
+-  ];
+-
+-  patches = [
+-    # TypeError with scipy >= 1.8
+-    # https://github.com/fmfn/BayesianOptimization/issues/300
+-    (fetchpatch {
+-      url = "https://github.com/fmfn/BayesianOptimization/commit/b4e09a25842985a4a0acea0c0f5c8789b7be125e.patch";
+-      hash = "sha256-PfcifCFd4GRNTA+4+T+6A760QAgyZxhDCTyzNn2crdM=";
+-      name = "scipy_18_fix.patch";
+-    })
++    colorama
+   ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  disabledTests = [
+-    # New sklearn broke one test
+-    # https://github.com/fmfn/BayesianOptimization/issues/243
+-    "test_suggest_with_one_observation"
+-  ];
+-
+   pythonImportsCheck = [ "bayes_opt" ];
+ 
+   meta = with lib; {
+@@ -51,7 +36,7 @@ buildPythonPackage rec {
+     description = ''
+       A Python implementation of global optimization with gaussian processes
+     '';
+-    homepage = "https://github.com/fmfn/BayesianOptimization";
++    homepage = "https://github.com/bayesian-optimization/BayesianOptimization";
+     license = licenses.mit;
+     maintainers = [ maintainers.juliendehos ];
+   };
