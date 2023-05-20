@@ -1,28 +1,21 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apbs: init at 3.4.1
-Date: Sat, 20 May 2023 01:43:56 +0000
-Message-ID: <230644.rc1199519366@nixpkgs.nixlore.dev>
-In-Reply-To: <230644.rc1199168569@nixpkgs.nixlore.dev>
-References: <230644@nixpkgs.nixlore.dev> <230644.rc1199168569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] npmHooks.npmConfigHook: add npmRoot option
+Date: Sat, 20 May 2023 02:57:15 +0000
+Message-ID: <230991.c1555444625@nixpkgs.nixlore.dev>
+In-Reply-To: <230991@nixpkgs.nixlore.dev>
+References: <230991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230644#discussion_r1199519366
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230991#issuecomment-1555444625
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/chemistry/apbs/default.nix b/pkgs/applications/science/chemistry/apbs/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    rev = "refs/tags/v${finalAttrs.version}";
-> +    hash = "sha256-2DnHU9hMDl4OJBaTtcRiB+6R7gAeFcuOUy7aI63A3gQ=";
-> +  };
-> +
-> +  postPatch = ''
-> +    # ImportFETK.cmake downloads source and builds fetk
-> +    substituteInPlace CMakeLists.txt --replace "include(ImportFETK)" ""
-> +    substituteInPlace CMakeLists.txt --replace 'import_fetk(''${FETK_VERSION})' ""
+> Do the other hooks need `pushd`/`popd` too?
 
-I did not know that I could combine them into one.
-Thank you.
+I don't think so, all this is meant to do is allow the installation of dependencies (which is arguably the most annoying part without the hook), just like the Rust hooks.
+
+> It's not the same version. Pre #230092, there's a `nodejs = pkgs.nodejs_14;` in there. That was my motivation for #230092, moving from a soon to me marked EOL nodejs release to a supported one.
+
+Got it, I was looking for something like that, but guess I missed it. Thanks.
