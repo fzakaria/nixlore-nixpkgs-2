@@ -1,35 +1,35 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpress6_1: 6.1.1 -> 6.1.2
-Date: Sat, 20 May 2023 12:29:15 +0000
-Message-ID: <233011.patch.149fa3e66dc4@nixpkgs.nixlore.dev>
-In-Reply-To: <233011@nixpkgs.nixlore.dev>
-References: <233011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osc-lib: unstable-2022-03-09 -> 2.8.0
+Date: Sat, 20 May 2023 12:32:07 +0000
+Message-ID: <232619.c1555902041@nixpkgs.nixlore.dev>
+In-Reply-To: <232619@nixpkgs.nixlore.dev>
+References: <232619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233011/commits/149fa3e66dc4e542cf21e02b4328cd78d4bb31c8
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232619#issuecomment-1555902041
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This upgrade appears to contain 3 security fixes.
+@ofborg build python311Packages.osc-lib
 
-https://wordpress.org/documentation/wordpress-version/version-6-1-2/
----
- pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fails for me on macos 10.15 (though `python310Packages` variant passes :shrug: )
 
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index 9faf0af2f3f0..fed815eb5cc9 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -5,7 +5,7 @@
-     hash = "sha256-jGmOEmdj3n4bCoTJH/4DEsjTBiaEmaxBt1kA19HctU8=";
-   };
-   wordpress6_1 = {
--    version = "6.1.1";
--    hash = "sha256-IR6FSmm3Pd8cCHNQTH1oIaLYsEP1obVjr0bDJkD7H60=";
-+    version = "6.1.2";
-+    hash = "sha256-ozpuCVeni71CUylmUBk8wVo5ygZAKY7IdZ12DKbpSrw=";
-   };
- }
+```
+{0} osc_lib.tests.test_shell.TestShellCliPrecedence.test_shell_args_precedence_1 [0.035138s] ... FAILED
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/nix/store/7fkcip5klr0gksrjgdb3xf0wiz89mdak-python3-3.11.3/lib/python3.11/unittest/mock.py", line 1369, in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/private/tmp/nix-build-python3.11-osc-lib-2.8.0.drv-0/source/osc_lib/tests/test_shell.py", line 521, in test_shell_args_precedence_1
+    _shell.client_manager.region_name,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+    AttributeError: 'NoneType' object has no attribute 'region_name'
+```
