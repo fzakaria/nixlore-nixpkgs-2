@@ -1,44 +1,39 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spacegun: remove
-Date: Sat, 20 May 2023 06:25:46 +0000
-Message-ID: <232957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spacegun: remove
+Date: Sat, 20 May 2023 06:25:47 +0000
+Message-ID: <232957.patch.c2bee25c96a4@nixpkgs.nixlore.dev>
+In-Reply-To: <232957@nixpkgs.nixlore.dev>
+References: <232957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232957/commits/c2bee25c96a492408cda209dd4145f4322f12a05
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-App has not been updated since 2019. It's been failing builds for one release cycle at least.
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/230712
-
-(upstream https://github.com/dvallin/spacegun)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+App has not been updated since 2019. It's been failing builds for one
+release cycle at least.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/232957
-base-commit: 68c1807f3c523788b5ce58879ec67ed9c43022d6
+ .../networking/cluster/spacegun/default.nix   |    33 -
+ .../cluster/spacegun/generate-dependencies.sh |    17 -
+ .../cluster/spacegun/node-composition.nix     |    17 -
+ .../cluster/spacegun/node-packages.nix        | 10907 ----------------
+ pkgs/top-level/aliases.nix                    |     1 +
+ pkgs/top-level/all-packages.nix               |     2 -
+ 6 files changed, 1 insertion(+), 10976 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/spacegun/default.nix
+ delete mode 100644 pkgs/applications/networking/cluster/spacegun/generate-dependencies.sh
+ delete mode 100644 pkgs/applications/networking/cluster/spacegun/node-composition.nix
+ delete mode 100644 pkgs/applications/networking/cluster/spacegun/node-packages.nix
+
+[nixlore: this patch is 411544 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/networking/cluster/spacegun/default.nix b/pkgs/applications/networking/cluster/spacegun/default.nix
+diff --git a/pkgs/applications/networking/cluster/spacegun/generate-dependencies.sh b/pkgs/applications/networking/cluster/spacegun/generate-dependencies.sh
+diff --git a/pkgs/applications/networking/cluster/spacegun/node-composition.nix b/pkgs/applications/networking/cluster/spacegun/node-composition.nix
+diff --git a/pkgs/applications/networking/cluster/spacegun/node-packages.nix b/pkgs/applications/networking/cluster/spacegun/node-packages.nix
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/c2bee25c96a492408cda209dd4145f4322f12a05.patch
