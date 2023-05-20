@@ -1,43 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tell-me-your-secrets: init at 2.4.2
-Date: Sat, 20 May 2023 22:05:50 +0000
-Message-ID: <233101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.gitignore-parser: init at 0.1.2
+Date: Sat, 20 May 2023 22:05:51 +0000
+Message-ID: <233101.patch.aa4b05f18fa8@nixpkgs.nixlore.dev>
+In-Reply-To: <233101@nixpkgs.nixlore.dev>
+References: <233101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233101/commits/aa4b05f18fa8341e1cdcffd4479d79a302d6bb5b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tools to find secrets from various signatures
-
-https://github.com/valayDave/tell-me-your-secrets
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233101
-base-commit: e2ae06bfa852f741325414b45f4b53621442d6bf
+ .../gitignore-parser/default.nix              | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gitignore-parser/default.nix
+
+diff --git a/pkgs/development/python-modules/gitignore-parser/default.nix b/pkgs/development/python-modules/gitignore-parser/default.nix
+new file mode 100644
+index 000000000000..f9758e38c2d7
+--- /dev/null
++++ b/pkgs/development/python-modules/gitignore-parser/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, unittestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "gitignore-parser";
++  version = "0.1.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "mherrmann";
++    repo = "gitignore_parser";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-F1ZQQ33naOO7KNuSdlo0JN8i50lLty+eGSJAzVJL730=";
++  };
++
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "gitignore_parser"
++  ];
++
++  meta = with lib; {
++    description = "A spec-compliant gitignore parser";
++    homepage = "https://github.com/mherrmann/gitignore_parser";
++    changelog = "https://github.com/mherrmann/gitignore_parser/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6d9722e67e3b..fcead3a33816 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4053,6 +4053,8 @@ self: super: with self; {
+ 
+   github3_py = callPackage ../development/python-modules/github3_py { };
+ 
++  gitignore-parser = callPackage ../development/python-modules/gitignore-parser { };
++
+   gitpython = callPackage ../development/python-modules/gitpython { };
+ 
+   glad =  callPackage ../development/python-modules/glad { };
