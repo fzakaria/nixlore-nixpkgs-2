@@ -1,40 +1,83 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] python3Packages.gst-python: 1.22.2 -> 1.22.3
-Date: Sat, 20 May 2023 22:18:39 +0000
-Message-ID: <233102.patch.1494009afb85@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] gst_all_1.gst-plugins-rs: enable audiofx and hotdoc
+Date: Sat, 20 May 2023 22:18:40 +0000
+Message-ID: <233102.patch.093a5ffd9729@nixpkgs.nixlore.dev>
 In-Reply-To: <233102@nixpkgs.nixlore.dev>
 References: <233102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233102/commits/1494009afb85d61d37c44567bd5ad7ac9cb02795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233102/commits/093a5ffd972947fc30601469a73849126e5b9ccd
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I also threw in a couple of drive-by nit fixes.
 ---
- pkgs/development/python-modules/gst-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/gstreamer/rs/default.nix            | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
-index 17bf2042cdc4..386dd82e8296 100644
---- a/pkgs/development/python-modules/gst-python/default.nix
-+++ b/pkgs/development/python-modules/gst-python/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
+index 5ad11cef9dcd..b50d7d45180f 100644
+--- a/pkgs/development/libraries/gstreamer/rs/default.nix
++++ b/pkgs/development/libraries/gstreamer/rs/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitLab
+-, fetchpatch
+ , writeText
+ , rustPlatform
+ , meson
+@@ -27,11 +26,14 @@
+ , Security
+ , gst-plugins-good
+ , nix-update-script
++# specifies a limited subset of plugins to build (the default `null` means all plugins supported on the stdenv platform)
++, plugins ? null
++# Checks meson.is_cross_build(), so even canExecute isn't enough.
++, enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform && plugins == null
++, hotdoc
+ # TODO: required for case-insensitivity hack below
+ , yq
+ , moreutils
+-# specify a limited set of plugins to build if not all supported plugins
+-, plugins ? null
+ }:
  
- buildPythonPackage rec {
-   pname = "gst-python";
--  version = "1.22.2";
-+  version = "1.22.3";
+ let
+@@ -94,7 +96,6 @@ let
  
-   format = "other";
+   selectedPlugins = if plugins != null then lib.unique (lib.sort lib.lessThan plugins) else lib.subtractLists (
+     [
+-      "audiofx" # tests have race-y failure, see https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/337
+       "csound" # tests have weird failure on x86, does not currently work on arm or darwin
+     ] ++ lib.optionals stdenv.isDarwin [
+       "reqwest" # tests hang on darwin
+@@ -161,6 +162,8 @@ stdenv.mkDerivation rec {
+     cargo
+     cargo-c
+     nasm
++  ] ++ lib.optionals enableDocumentation [
++    hotdoc
+   ];
  
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   buildInputs = [
+@@ -177,7 +180,7 @@ stdenv.mkDerivation rec {
+     map (plugin: lib.mesonEnable plugin true) selectedPlugins
+   ) ++ [
+     (lib.mesonOption "sodium-source" "system")
+-    (lib.mesonEnable "doc" false) # `hotdoc` not packaged in nixpkgs as of writing
++    (lib.mesonEnable "doc" enableDocumentation)
+   ] ++ (let
+     crossFile = writeText "cross-file.conf" ''
+       [binaries]
+@@ -187,7 +190,7 @@ stdenv.mkDerivation rec {
+     "--cross-file=${crossFile}"
+   ]);
  
-   src = fetchurl {
-     url = "${meta.homepage}/src/gst-python/${pname}-${version}.tar.xz";
--    hash = "sha256-vvKz2Czkvka3dbG7VjBcEAPuAbU1pTqC+f6JJJchU60=";
-+    hash = "sha256-cL7T+r5jS8Yi723k5uscM7yc79ZL2rIA9voxa0aMcxw=";
-   };
+-  # turn off all auto plugins if a list is specified
++  # turn off all auto plugins since we use a list of plugins we generate
+   mesonAutoFeatures = "disabled";
  
-   # Python 2.x is not supported.
+   doCheck = true;
