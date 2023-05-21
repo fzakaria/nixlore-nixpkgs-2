@@ -1,26 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "juliusrickert" <juliusrickert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.dsnap: init at 1.0.0
-Date: Sun, 21 May 2023 13:25:17 +0000
-Message-ID: <233232.c1556179953@nixpkgs.nixlore.dev>
-In-Reply-To: <233232@nixpkgs.nixlore.dev>
-References: <233232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] asitop: init at 0.0.23
+Date: Sun, 21 May 2023 13:25:43 +0000
+Message-ID: <233224.rc1199766367@nixpkgs.nixlore.dev>
+In-Reply-To: <233224.rc1199760857@nixpkgs.nixlore.dev>
+References: <233224@nixpkgs.nixlore.dev> <233224.rc1199760857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233232#issuecomment-1556179953
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233224#discussion_r1199766367
+X-GitHub-Login: juliusrickert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233232` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+> @@ -64,6 +64,8 @@ impure-cmds // appleSourcePackages // chooseLibs // {
+>  
+>    inherit apple_sdk apple_sdk_10_12 apple_sdk_11_0;
+>  
+> +  asitop = pkgs.python3Packages.callPackage ../os-specific/darwin/asitop { };
 
-  8 packages built:
-
-- python310Packages.dsnap
-- python310Packages.dsnap.dist
-- python310Packages.mypy-boto3-ebs
-- python310Packages.mypy-boto3-ebs.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
-- python311Packages.mypy-boto3-ebs
-- python311Packages.mypy-boto3-ebs.dist
+Moved it!
