@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ec2stepshell: init at unstable-2023-04-07
-Date: Sun, 21 May 2023 18:54:29 +0000
-Message-ID: <233040.merged.1684695269@nixpkgs.nixlore.dev>
-In-Reply-To: <233040@nixpkgs.nixlore.dev>
-References: <233040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghidra,ghidra-bin: update to 10.3
+Date: Sun, 21 May 2023 19:07:58 +0000
+Message-ID: <232882.c1556263542@nixpkgs.nixlore.dev>
+In-Reply-To: <232882@nixpkgs.nixlore.dev>
+References: <232882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233040
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232882#issuecomment-1556263542
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e52ed28cf2a689d0417d812d424822acd788a22.
+Marked broken on Darwin.
+
+From what I understand, the darwin build does not require the same Gradle dependencies. Maybe someone could contribute a patch for `ghidra.deps` with a correct `outputHash`.
