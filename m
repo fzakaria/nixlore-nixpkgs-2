@@ -1,22 +1,27 @@
-From: "juliusrickert" <juliusrickert@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asitop: init at 0.0.23
-Date: Sun, 21 May 2023 13:33:15 +0000
-Message-ID: <233224.rc1199767711@nixpkgs.nixlore.dev>
-In-Reply-To: <233224.rc1199760857@nixpkgs.nixlore.dev>
-References: <233224@nixpkgs.nixlore.dev> <233224.rc1199760857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: fix darwin build
+Date: Sun, 21 May 2023 13:37:59 +0000
+Message-ID: <233136.rc1199768397@nixpkgs.nixlore.dev>
+In-Reply-To: <233136.patch.6a18e4b8a4ec@nixpkgs.nixlore.dev>
+References: <233136@nixpkgs.nixlore.dev> <233136.patch.6a18e4b8a4ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233224#discussion_r1199767711
-X-GitHub-Login: juliusrickert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233136#discussion_r1199768397
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-> @@ -64,6 +64,8 @@ impure-cmds // appleSourcePackages // chooseLibs // {
+> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+> @@ -81,11 +82,14 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>      libiconv
+> +    System
+>      UserNotifications
+>    ];
 >  
->    inherit apple_sdk apple_sdk_10_12 apple_sdk_11_0;
+>    buildFeatures = [ "distro-defaults" ];
 >  
-> +  asitop = pkgs.python3Packages.callPackage ../os-specific/darwin/asitop { };
+> +  env.NIX_LDFLAGS = lib.optionalString stdenv.isDarwin "-framework System";
 
-Done, sorry for that.
+Does the build still succeed without this line on your machine?
