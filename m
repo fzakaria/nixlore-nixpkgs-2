@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.opcua-widgets: init, opcua-client-gui: init
-Date: Sun, 21 May 2023 09:46:24 +0000
-Message-ID: <227460.rc1199732404@nixpkgs.nixlore.dev>
-In-Reply-To: <227460.patch.3ab939dd0f10@nixpkgs.nixlore.dev>
-References: <227460@nixpkgs.nixlore.dev> <227460.patch.3ab939dd0f10@nixpkgs.nixlore.dev>
+Date: Sun, 21 May 2023 09:49:01 +0000
+Message-ID: <227460.rc1199733247@nixpkgs.nixlore.dev>
+In-Reply-To: <227460.rc1199732404@nixpkgs.nixlore.dev>
+References: <227460@nixpkgs.nixlore.dev> <227460.rc1199732404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227460#discussion_r1199732404
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227460#discussion_r1199733247
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Missed:
-```nix
-nativeBuildInputs = [ copyDesktopItems ];
-```
+Should I open a new PR adding it?
