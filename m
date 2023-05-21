@@ -1,58 +1,40 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphin-emu: 5.0-18498 -> 5.0-19368
-Date: Sun, 21 May 2023 11:09:21 +0000
-Message-ID: <233210.patch.2277443bdcdb@nixpkgs.nixlore.dev>
-In-Reply-To: <233210@nixpkgs.nixlore.dev>
-References: <233210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtl88xxau-aircrack: 35308f -> unstable-02-05-2023; fix build on kernel 6.3
+Date: Sun, 21 May 2023 11:10:19 +0000
+Message-ID: <233211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233210/commits/2277443bdcdbd5d66566e83796ff64126c52a364
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233211
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/dolphin-emu/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/emulators/dolphin-emu/default.nix b/pkgs/applications/emulators/dolphin-emu/default.nix
-index 825340beee37..c341d2a58725 100644
---- a/pkgs/applications/emulators/dolphin-emu/default.nix
-+++ b/pkgs/applications/emulators/dolphin-emu/default.nix
-@@ -55,13 +55,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dolphin-emu";
--  version = "5.0-18498";
-+  version = "5.0-19368";
- 
-   src = fetchFromGitHub {
-     owner = "dolphin-emu";
-     repo = "dolphin";
--    rev = "46b99671d9158e0ca840c1d8ef249db0f321ced7";
--    sha256 = "sha256-K+OF8o8I1XDLQQcsWC8p8jUuWeb+RoHlBG3cEZ1aWIU=";
-+    rev = "dadbeb4bae7e7fa23af2b46e0add4143094dc107";
-+    sha256 = "sha256-XLtFn2liONPizvrKyySZx0mY7qC2fpwhAWaRZLlEzh8=";
-     fetchSubmodules = true;
-   };
- 
-@@ -101,7 +101,8 @@ stdenv.mkDerivation rec {
-     libevdev
-     libXext
-     libXrandr
--    mgba # Derivation doesn't support Darwin
-+    # FIXME: Remove comment on next mgba version
-+    #mgba # Derivation doesn't support Darwin
-     udev
-     vulkan-loader
-   ] ++ lib.optionals stdenv.isDarwin [
-@@ -126,7 +127,7 @@ stdenv.mkDerivation rec {
-     # Bundles the application folder into a standalone executable, so we cannot devendor libraries
-     "-DSKIP_POSTPROCESS_BUNDLE=ON"
-     # Needs xcode so compilation fails with it enabled. We would want the version to be fixed anyways.
--    # Note: The updater isn't available on linux, so we dont need to disable it there.
-+    # Note: The updater isn't available on linux, so we don't need to disable it there.
-     "-DENABLE_AUTOUPDATE=OFF"
-   ];
- 
+ZHF: https://github.com/NixOS/nixpkgs/issues/230712
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233211
+base-commit: 49dcbd5fe2ce27ad6caf270654cca629f21023fb
