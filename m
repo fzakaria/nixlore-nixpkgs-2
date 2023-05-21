@@ -1,15 +1,26 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.matthewpi.caddyfile-support: 0.2.4 -> 0.3.0
-Date: Sun, 21 May 2023 11:02:07 +0000
-Message-ID: <232263.merged.1684666927@nixpkgs.nixlore.dev>
-In-Reply-To: <232263@nixpkgs.nixlore.dev>
-References: <232263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squeezelite: add darwin support
+Date: Sun, 21 May 2023 12:24:40 +0000
+Message-ID: <232452.rc1199756750@nixpkgs.nixlore.dev>
+In-Reply-To: <232452.patch.524f06e386af@nixpkgs.nixlore.dev>
+References: <232452@nixpkgs.nixlore.dev> <232452.patch.524f06e386af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232263
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232452#discussion_r1199756750
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f76e1d0636eaf3ece4436fac811072433de549e6.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34148,9 +34148,15 @@ with pkgs;
+>  
+>    psst = callPackage ../applications/audio/psst { };
+>  
+> -  squeezelite = callPackage ../applications/audio/squeezelite { audioBackend = "alsa"; };
+> +  squeezelite = darwin.apple_sdk_11_0.callPackage ../applications/audio/squeezelite {
+> +    inherit (darwin.apple_sdk.frameworks) CoreVideo VideoDecodeAcceleration CoreAudio AudioToolbox AudioUnit Carbon;
+
+```suggestion
+    inherit (darwin.apple_sdk_11_0.frameworks) CoreVideo VideoDecodeAcceleration CoreAudio AudioToolbox AudioUnit Carbon;
+```
