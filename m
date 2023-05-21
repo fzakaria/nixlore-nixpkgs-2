@@ -1,15 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chamber: 2.12.0 -> 2.13.0
-Date: Sun, 21 May 2023 01:18:10 +0000
-Message-ID: <233109.merged.1684631890@nixpkgs.nixlore.dev>
-In-Reply-To: <233109@nixpkgs.nixlore.dev>
-References: <233109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] chromium: 113.0.5672.92 -> 113.0.5672.126
+Date: Sun, 21 May 2023 01:22:44 +0000
+Message-ID: <233124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233109
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233124
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dd6fd3dc24ec5fc35da24f8e0b6506e449d8480.
+Bot-based backport to `release-22.11`, triggered by a label in #232908.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233124
+base-commit: e31e2ce559a628995f6f564a80a2074b7f5dcd25
