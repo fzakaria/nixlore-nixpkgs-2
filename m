@@ -1,29 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insync: 3.8.5.50499 -> 3.8.6.50504
-Date: Sun, 21 May 2023 20:11:11 +0000
-Message-ID: <233044.rc1199821141@nixpkgs.nixlore.dev>
-In-Reply-To: <233044.patch.00253158de35@nixpkgs.nixlore.dev>
-References: <233044@nixpkgs.nixlore.dev> <233044.patch.00253158de35@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/overseerr: init at 1.32.5
+Date: Sun, 21 May 2023 20:28:36 +0000
+Message-ID: <232915.c1556283662@nixpkgs.nixlore.dev>
+In-Reply-To: <232915@nixpkgs.nixlore.dev>
+References: <232915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233044#discussion_r1199821141
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232915#issuecomment-1556283662
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/insync/default.nix b/pkgs/applications/networking/insync/default.nix
-> @@ -81,30 +82,43 @@ let
-> [...]
->      exec "${insync-pkg.outPath}/lib/insync/insync" "$@"
-> +    '';
-> +
-> +    # "insync start" command starts a daemon.
-> +    dieWithParent = false;
-> +  };
-> +
-> +in stdenv.mkDerivation {
+Result of `nixpkgs-review pr 232915` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-in stdenvNoCC.mkDerivation {
-```
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- overseerr
