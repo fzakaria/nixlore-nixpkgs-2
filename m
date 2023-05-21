@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sntx626" <Sntx626@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nbxplorer: 2.3.62 -> 2.3.63
-Date: Sun, 21 May 2023 09:30:10 +0000
-Message-ID: <233191.patch.6f1b155206ff@nixpkgs.nixlore.dev>
-In-Reply-To: <233191@nixpkgs.nixlore.dev>
-References: <233191@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_swayfx_0.2_=E2=86=92_0.3?=
+Date: Sun, 21 May 2023 09:33:58 +0000
+Message-ID: <233178.c1556130970@nixpkgs.nixlore.dev>
+In-Reply-To: <233178@nixpkgs.nixlore.dev>
+References: <233178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233191/commits/6f1b155206ff6c0bb8c0241dc29d98cdac366e27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233178#issuecomment-1556130970
+X-GitHub-Login: Sntx626
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/nbxplorer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/blockchains/nbxplorer/default.nix b/pkgs/applications/blockchains/nbxplorer/default.nix
-index debf89c617c7..49f8779f5115 100644
---- a/pkgs/applications/blockchains/nbxplorer/default.nix
-+++ b/pkgs/applications/blockchains/nbxplorer/default.nix
-@@ -6,13 +6,13 @@
- 
- buildDotnetModule rec {
-   pname = "nbxplorer";
--  version = "2.3.62";
-+  version = "2.3.63";
- 
-   src = fetchFromGitHub {
-     owner = "dgarage";
-     repo = "NBXplorer";
-     rev = "v${version}";
--    sha256 = "sha256-FpAMkVgvl0SxJ59FjL4H3Fvqb1LKsET2I+A01TQlvFA=";
-+    sha256 = "sha256-K3dlXwzKNzwJstp1DW5T5s5Gs0ebPNWXtzqr3rw5294=";
-   };
- 
-   projectFile = "NBXplorer/NBXplorer.csproj";
+c.f. https://github.com/NixOS/nixpkgs/compare/master...Sntx626:nixpkgs:bump/swayfx-version
