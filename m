@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/epgstation: add a new option 'ffmpeg'
-Date: Sat, 20 May 2023 23:22:54 +0000
-Message-ID: <187120.rc1199671768@nixpkgs.nixlore.dev>
+Date: Sun, 21 May 2023 05:21:18 +0000
+Message-ID: <187120.rc1199698200@nixpkgs.nixlore.dev>
 In-Reply-To: <187120.rc1199665463@nixpkgs.nixlore.dev>
 References: <187120@nixpkgs.nixlore.dev> <187120.rc1199665463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187120#discussion_r1199671768
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187120#discussion_r1199698200
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +    ffmpeg = lib.mkOption {
 > +      default = pkgs.ffmpeg-full;
 
-Hardware acceleration usually comes via VAAPI or VDPAU/NVENC/NVDEC, all of which are support by `ffmpeg-headless`, so I'm not sure what you are missing.
+Sorry, I missed that. Last time I checked, ffmpeg-headless didn't support libmfx and I misremembered that as not having support for hardware acceleration in general.
+
+I'll fix it in https://github.com/NixOS/nixpkgs/pull/233053.
