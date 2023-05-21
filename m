@@ -1,23 +1,21 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghidra,ghidra-bin: update to 10.3
-Date: Sun, 21 May 2023 17:09:52 +0000
-Message-ID: <232882.c1556227945@nixpkgs.nixlore.dev>
-In-Reply-To: <232882@nixpkgs.nixlore.dev>
-References: <232882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cxxopts: 3.0.0 -> 3.1.1
+Date: Sun, 21 May 2023 17:37:59 +0000
+Message-ID: <232786.r1435571237@nixpkgs.nixlore.dev>
+In-Reply-To: <232786@nixpkgs.nixlore.dev>
+References: <232786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232882#issuecomment-1556227945
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232786#pullrequestreview-1435571237
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232882` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+exact same `nixpkgs-review`
 
-- ghidra
+all clear functionality-wise
 
-  1 package built:
-
-- ghidra-bin
+Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
