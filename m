@@ -1,19 +1,15 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages.nsight_systems: `nsys-ui` binary fails to start
-Date: Sun, 21 May 2023 19:01:04 +0000
-Message-ID: <232458.c1556261350@nixpkgs.nixlore.dev>
-In-Reply-To: <232458@nixpkgs.nixlore.dev>
-References: <232458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-i18n-helpers: init 0.1.0
+Date: Sun, 21 May 2023 20:09:28 +0000
+Message-ID: <232486.merged.1684699768@nixpkgs.nixlore.dev>
+In-Reply-To: <232486@nixpkgs.nixlore.dev>
+References: <232486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232458#issuecomment-1556261350
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: I looked at this a bit and was able to patch the initial issue with this:
-
-https://github.com/mcwitt/nixpkgs/commit/5198631f61310f49815ca650d609f8b87d5ce19c
-
-With this, I'm able to launch the UI when using `cudaPackages.nsight_systems`. However, the UI still crashes when trying to load a profile as described in https://github.com/NixOS/nixpkgs/issues/232458#issuecomment-1555095211. At least the behavior is now the same between `cudatoolkit` and `cudaPackages.nsight_systems`.
+Merged into master as c35303e98737e30f251876ce780db796e433cdd4.
