@@ -1,38 +1,128 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Quick additions
-Date: Sun, 21 May 2023 00:13:13 +0000
-Message-ID: <233116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] audit: refactor
+Date: Sun, 21 May 2023 00:13:14 +0000
+Message-ID: <233116.patch.2b868a962ffe@nixpkgs.nixlore.dev>
+In-Reply-To: <233116@nixpkgs.nixlore.dev>
+References: <233116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233116/commits/2b868a962ffebde92b80134202e2739861903578
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233116
-base-commit: 836556269041e8d139668c034ad51e5178441ad2
+ pkgs/os-specific/linux/audit/default.nix | 84 +++++++++++++++---------
+ 1 file changed, 52 insertions(+), 32 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
+index 34043ce083c6..1387eb71add0 100644
+--- a/pkgs/os-specific/linux/audit/default.nix
++++ b/pkgs/os-specific/linux/audit/default.nix
+@@ -1,13 +1,19 @@
+-{
+-  lib, stdenv, buildPackages, fetchurl, fetchpatch,
+-  runCommand,
+-  autoreconfHook,
+-  autoconf, automake, libtool, bash,
+-  # Enabling python support while cross compiling would be possible, but
+-  # the configure script tries executing python to gather info instead of
+-  # relying on python3-config exclusively
+-  enablePython ? stdenv.hostPlatform == stdenv.buildPlatform, python3, swig,
+-  linuxHeaders ? stdenv.cc.libc.linuxHeaders
++{ lib
++, stdenv
++, fetchurl
++, fetchpatch
++, autoreconfHook
++, bash
++, buildPackages
++, libtool
++, linuxHeaders ? stdenv.cc.libc.linuxHeaders
++, python3
++, swig
++
++# Enabling python support while cross compiling would be possible, but the
++# configure script tries executing python to gather info instead of relying on
++# python3-config exclusively
++, enablePython ? stdenv.hostPlatform == stdenv.buildPlatform,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -16,27 +22,9 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://people.redhat.com/sgrubb/audit/audit-${version}.tar.gz";
+-    sha256 = "sha256-tc882rsnhsCLHeNZmjsaVH5V96n5wesgePW0TPROg3g=";
++    hash = "sha256-tc882rsnhsCLHeNZmjsaVH5V96n5wesgePW0TPROg3g=";
+   };
+ 
+-  outputs = [ "bin" "dev" "out" "man" ];
+-
+-  strictDeps = true;
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ autoreconfHook ]
+-    ++ lib.optionals enablePython [ python3 swig ];
+-  buildInputs = [ bash ];
+-
+-  configureFlags = [
+-    # z/OS plugin is not useful on Linux,
+-    # and pulls in an extra openldap dependency otherwise
+-    "--disable-zos-remote"
+-    (if enablePython then "--with-python" else "--without-python")
+-    "--with-arm"
+-    "--with-aarch64"
+-  ];
+-
+-  enableParallelBuilding = true;
+   patches = [
+     ./fix-static.patch
+ 
+@@ -55,11 +43,43 @@ stdenv.mkDerivation rec {
+       --replace "/usr/include/linux/audit.h" \
+                 "${linuxHeaders}/include/linux/audit.h"
+   '';
++
++  outputs = [ "bin" "dev" "out" "man" ];
++
++  strictDeps = true;
++
++  depsBuildBuild = [
++    buildPackages.stdenv.cc
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ]
++  ++ lib.optionals enablePython [
++    python3
++    swig
++  ];
++
++  buildInputs = [
++    bash
++  ];
++
++  configureFlags = [
++    # z/OS plugin is not useful on Linux, and pulls in an extra openldap
++    # dependency otherwise
++    "--disable-zos-remote"
++    "--with-arm"
++    "--with-aarch64"
++    (if enablePython then "--with-python" else "--without-python")
++  ];
++
++  enableParallelBuilding = true;
++
+   meta = {
+-    description = "Audit Library";
+     homepage = "https://people.redhat.com/sgrubb/audit/";
+-    license = lib.licenses.gpl2;
+-    platforms = lib.platforms.linux;
++    description = "Audit Library";
++    license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ ];
++    platforms = lib.platforms.linux;
+   };
+ }
