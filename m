@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mir: Pull patch to fix evdev device misses
-Date: Sat, 20 May 2023 22:20:35 +0000
-Message-ID: <231630.c1556029507@nixpkgs.nixlore.dev>
-In-Reply-To: <231630@nixpkgs.nixlore.dev>
-References: <231630@nixpkgs.nixlore.dev>
+Subject: Re: fetchzip appears to hang while downloading xonotic
+Date: Sun, 21 May 2023 00:41:40 +0000
+Message-ID: <231715.c1556052602@nixpkgs.nixlore.dev>
+In-Reply-To: <231715@nixpkgs.nixlore.dev>
+References: <231715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231630#issuecomment-1556029507
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231715#issuecomment-1556052602
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2246
+reported upstream 
+https://github.com/NixOS/nix/issues/8379
