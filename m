@@ -1,60 +1,19 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woof: 2020-12-17 -> 2022-01-13
-Date: Sun, 21 May 2023 12:54:18 +0000
-Message-ID: <233228.patch.48d2bad0e3b2@nixpkgs.nixlore.dev>
-In-Reply-To: <233228@nixpkgs.nixlore.dev>
-References: <233228@nixpkgs.nixlore.dev>
+Subject: Re: volctl and/or mictray not working on sway
+Date: Sun, 21 May 2023 12:55:23 +0000
+Message-ID: <233186.c1556173301@nixpkgs.nixlore.dev>
+In-Reply-To: <233186@nixpkgs.nixlore.dev>
+References: <233186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233228/commits/48d2bad0e3b227d303522c216f0a5aa4819db1b3
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233186#issuecomment-1556173301
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/simon-budig/woof/compare/4aab9bca5b80379522ab0bdc5a07e4d652c375c5..f51e9db264118d4cbcd839348c4a6223fda49813
----
- pkgs/tools/misc/woof/default.nix | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+> volctl and/or mictray
 
-diff --git a/pkgs/tools/misc/woof/default.nix b/pkgs/tools/misc/woof/default.nix
-index 3f13cd496c54..c958d9f65a67 100644
---- a/pkgs/tools/misc/woof/default.nix
-+++ b/pkgs/tools/misc/woof/default.nix
-@@ -1,24 +1,22 @@
- { lib, stdenv, fetchFromGitHub, python3 }:
- 
--stdenv.mkDerivation rec {
--  version = "2020-12-17";
-+stdenv.mkDerivation {
-   pname = "woof";
-+  version = "2022-01-13";
- 
-   src = fetchFromGitHub {
-     owner = "simon-budig";
-     repo = "woof";
--    rev = "4aab9bca5b80379522ab0bdc5a07e4d652c375c5";
--    sha256 = "0ypd2fs8isv6bqmlrdl2djgs5lnk91y1c3rn4ar6sfkpsqp9krjn";
-+    rev = "f51e9db264118d4cbcd839348c4a6223fda49813";
-+    sha256 = "sha256-tk55q2Ew2mZkQtkxjWCuNgt9t+UbjH4llIJ42IruqGY=";
-   };
- 
-   propagatedBuildInputs = [ python3 ];
- 
--  dontUnpack = true;
--
-   installPhase = ''
--    mkdir -p $out/bin
--    cp $src/woof $out/bin/woof
--    chmod +x $out/bin/woof
-+    runHook preInstall
-+    install -Dm555 -t $out/bin woof
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
-@@ -29,4 +27,3 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ matthiasbeyer ];
-   };
- }
--
+> WM          -  Sway (Wayland)
+
+On cinnamon both opens fine (i.e. tray icon appears and functions), I expect both are system tray apps and I imagine this can happen if these apps don't support the type of status icon that's probably supported in sway (StatusNotifier? I don't know)
