@@ -1,51 +1,40 @@
-From: "Stijn DW" <nixdev@rinsa.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retroshare: fix build failure
-Date: Sun, 21 May 2023 19:04:23 +0000
-Message-ID: <233283.patch.3cd4c7cc769d@nixpkgs.nixlore.dev>
-In-Reply-To: <233283@nixpkgs.nixlore.dev>
-References: <233283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] step-ca: 0.23.2 -> 0.24.2
+Date: Sun, 21 May 2023 19:04:53 +0000
+Message-ID: <233284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233283/commits/3cd4c7cc769d71eb2989e8e4901c752b85733b34
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233284
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0781ee46f9463b1be668a3864c54d465e5e05331)
----
- .../networking/p2p/retroshare/cpp-filesystem.patch   | 12 ++++++++++++
- .../networking/p2p/retroshare/default.nix            |  1 +
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/applications/networking/p2p/retroshare/cpp-filesystem.patch
+Diff: https://github.com/smallstep/certificates/compare/v0.23.2...v0.24.2
 
-diff --git a/pkgs/applications/networking/p2p/retroshare/cpp-filesystem.patch b/pkgs/applications/networking/p2p/retroshare/cpp-filesystem.patch
-new file mode 100644
-index 000000000000..e9aa64e2871a
---- /dev/null
-+++ b/pkgs/applications/networking/p2p/retroshare/cpp-filesystem.patch
-@@ -0,0 +1,12 @@
-+diff --git a/libretroshare/src/util/rsdir.cc b/libretroshare/src/util/rsdir.cc
-+index 8556b8198..d63699216 100644
-+--- a/libretroshare/src/util/rsdir.cc
-++++ b/libretroshare/src/util/rsdir.cc
-+@@ -47,6 +47,7 @@
-+ 
-+ #include <fstream>
-+ #include <stdexcept>
-++#include <filesystem>
-+ 
-+ #if defined(WIN32) || defined(__CYGWIN__)
-+ #include "util/rsstring.h"
-diff --git a/pkgs/applications/networking/p2p/retroshare/default.nix b/pkgs/applications/networking/p2p/retroshare/default.nix
-index 7a213b880348..680905e42bca 100644
---- a/pkgs/applications/networking/p2p/retroshare/default.nix
-+++ b/pkgs/applications/networking/p2p/retroshare/default.nix
-@@ -19,6 +19,7 @@ mkDerivation rec {
-     # The build normally tries to get git sub-modules during build
-     # but we already have them checked out
-     ./no-submodules.patch
-+    ./cpp-filesystem.patch
-   ];
- 
-   nativeBuildInputs = [ pkg-config qmake cmake ];
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233284
+base-commit: 9cc514b582c66eb84c5427a07653a99d48e0ee51
