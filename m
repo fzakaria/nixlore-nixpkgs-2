@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] util-linux: 2.38.1 -> 2.39, add darwin support
-Date: Sun, 21 May 2023 22:50:47 +0000
-Message-ID: <232713.c1556316200@nixpkgs.nixlore.dev>
-In-Reply-To: <232713@nixpkgs.nixlore.dev>
-References: <232713@nixpkgs.nixlore.dev>
+Subject: Re: `syncthing-init` broke suddenly because failure to connect to 127.0.0.1:8483
+Date: Sun, 21 May 2023 23:15:47 +0000
+Message-ID: <232679.c1556323032@nixpkgs.nixlore.dev>
+In-Reply-To: <232679@nixpkgs.nixlore.dev>
+References: <232679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232713#issuecomment-1556316200
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232679#issuecomment-1556323032
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it fails to build on x86_64-darwin:
-
-```bash
-$ nix-build -A util-linux --argstr system x86_64-darwin
-...
-Undefined symbols for architecture x86_64:
-  "_open_memstream", referenced from:
-      _main in wall-wall.o
-ld: symbol(s) not found for architecture x86_64
-...
-```
-
-Probably this can be fixed with `memstreamHook` or `darwin.apple_sdk_11_0.callPackage`?
+Branch-off is tomorrow night, we really need a fix here :) — were you able to find a convenient solution? (I still suffer from like 10 minutes long restart of home-manager due to this…)
