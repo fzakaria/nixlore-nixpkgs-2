@@ -1,86 +1,41 @@
-From: "figsoda" <figsoda@pm.me>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bombardier: init at 1.2.6
+Subject: [PATCH 0/1] bottles: 51.5 -> 51.6
 Date: Sun, 21 May 2023 14:11:20 +0000
-Message-ID: <233239.patch.8d0b23a5e4ab@nixpkgs.nixlore.dev>
-In-Reply-To: <233239@nixpkgs.nixlore.dev>
-References: <233239@nixpkgs.nixlore.dev>
+Message-ID: <233240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233239/commits/8d0b23a5e4ab92baa505c1a76760c4d34bbd84f3
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233240
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/codesenberg/bombardier
----
- pkgs/tools/networking/bombardier/default.nix | 46 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/tools/networking/bombardier/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/bombardier/default.nix b/pkgs/tools/networking/bombardier/default.nix
-new file mode 100644
-index 000000000000..56f179b22ca7
---- /dev/null
-+++ b/pkgs/tools/networking/bombardier/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, testers
-+, bombardier
-+}:
-+
-+buildGoModule rec {
-+  pname = "bombardier";
-+  version = "1.2.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "codesenberg";
-+    repo = "bombardier";
-+    rev = "v${version}";
-+    hash = "sha256-sJ5+nxfyWSN6dFlA4INaqa3UHTY7huYkZhaTidMJFAs=";
-+  };
-+
-+  vendorHash = "sha256-SxW/87l1w86H5cxEhiF/Fj8SxJ/uAfhtc7I1DVvIilk=";
-+
-+  subPackages = [
-+    "."
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${version}"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = bombardier;
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "Fast cross-platform HTTP benchmarking tool written in Go";
-+    homepage = "https://github.com/codesenberg/bombardier";
-+    changelog = "https://github.com/codesenberg/bombardier/releases/tag/${src.rev}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c6bf4993f8a4..67f2dfd2c00b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6463,6 +6463,8 @@ with pkgs;
- 
-   bluetooth_battery = python3Packages.callPackage ../applications/misc/bluetooth_battery { };
- 
-+  bombardier = callPackage ../tools/networking/bombardier { };
-+
-   calyx-vpn = libsForQt5.callPackage ../tools/networking/bitmask-vpn {
-     provider = "calyx";
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+https://github.com/bottlesdevs/Bottles/releases/tag/51.6
+I didn't want to do it because of the regression https://github.com/bottlesdevs/Bottles/issues/2897, but vkd3d-proton 2.9 released, and it won't apply correctly on Bottles 51.5.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233240
+base-commit: 29fb888e151e3044f2f226b26d5e1225b4f16988
