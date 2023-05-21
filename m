@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-plymouth: init at unstable-2022-12-10
-Date: Sun, 21 May 2023 22:27:20 +0000
-Message-ID: <232651.merged.1684708040@nixpkgs.nixlore.dev>
-In-Reply-To: <232651@nixpkgs.nixlore.dev>
-References: <232651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] util-linux: 2.38.1 -> 2.39, add darwin support
+Date: Sun, 21 May 2023 22:50:47 +0000
+Message-ID: <232713.c1556316200@nixpkgs.nixlore.dev>
+In-Reply-To: <232713@nixpkgs.nixlore.dev>
+References: <232713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232651
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232713#issuecomment-1556316200
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6819a08e4e92bc12fe9c3a30c14a84b1a780b1e1.
+Looks like it fails to build on x86_64-darwin:
+
+```bash
+$ nix-build -A util-linux --argstr system x86_64-darwin
+...
+Undefined symbols for architecture x86_64:
+  "_open_memstream", referenced from:
+      _main in wall-wall.o
+ld: symbol(s) not found for architecture x86_64
+...
+```
+
+Probably this can be fixed with `memstreamHook` or `darwin.apple_sdk_11_0.callPackage`?
