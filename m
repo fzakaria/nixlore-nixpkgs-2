@@ -1,19 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: default stdenv.hostPlatform.linux-kernel
-Date: Sun, 21 May 2023 14:15:51 +0000
-Message-ID: <233185.r1435546761@nixpkgs.nixlore.dev>
-In-Reply-To: <233185@nixpkgs.nixlore.dev>
-References: <233185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heroic: small cleanup
+Date: Sun, 21 May 2023 14:16:21 +0000
+Message-ID: <233242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233185#pullrequestreview-1435546761
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233242
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-I don't know the details of the Kernel's configuration system, but code seams reasonable and definitely +1 on the idea.
+From `fhsenv.nix`, remove `lib` and duplicate entries.
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233242
+base-commit: 4916216d763985cc43b0eeeebe0b64359f0d21c8
