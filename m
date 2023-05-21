@@ -1,25 +1,17 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "jocelynthode" <jocelynthode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pystencils
-Date: Sun, 21 May 2023 07:32:50 +0000
-Message-ID: <233168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taxi-cli: 6.1.1 -> 6.2.0
+Date: Sun, 21 May 2023 07:37:39 +0000
+Message-ID: <233165.r1435486895@nixpkgs.nixlore.dev>
+In-Reply-To: <233165@nixpkgs.nixlore.dev>
+References: <233165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233168
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233165#pullrequestreview-1435486895
+X-GitHub-Login: jocelynthode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Run blazingly fast stencil codes on numpy arrays.
-
-**Metadata**
-
-* homepage URL:https://i10git.cs.fau.de/pycodegen/pystencils/
-* source URL:https://i10git.cs.fau.de/pycodegen/pystencils/
-* license: GNU Affero General Public License v3 or later (AGPLv3+) (AGPLv3)
-* platforms: unknown
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/233168
+Reviewed-by: jocelynthode <jocelynthode@users.noreply.github.com>
