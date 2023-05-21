@@ -1,46 +1,29 @@
-From: "figsoda" <figsoda@pm.me>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orogene: 0.3.26 -> 0.3.27
-Date: Sun, 21 May 2023 22:42:59 +0000
-Message-ID: <233319.patch.752cf0f48577@nixpkgs.nixlore.dev>
-In-Reply-To: <233319@nixpkgs.nixlore.dev>
-References: <233319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser: build with buildMozillaMach
+Date: Sun, 21 May 2023 22:48:36 +0000
+Message-ID: <233305.rc1199839760@nixpkgs.nixlore.dev>
+In-Reply-To: <233305.patch.46498d8032f4@nixpkgs.nixlore.dev>
+References: <233305@nixpkgs.nixlore.dev> <233305.patch.46498d8032f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233319/commits/752cf0f485774753d3b104bb7bab4f6b58cc1d41
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233305#discussion_r1199839760
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/orogene/orogene/compare/v0.3.26...v0.3.27
+> diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+> @@ -1,233 +1,44 @@
+> [...]
+> -    runHook postInstall
+> -  '';
+> -
+> -  meta = with lib; {
+> -    description = "Privacy-focused browser made in a collaboration between The Tor Project and Mullvad";
+> -    homepage = "https://mullvad.net/en/browser";
+> -    platforms = attrNames srcs;
+> -    maintainers = with maintainers; [ felschr ];
 
-Changelog: https://github.com/orogene/orogene/blob/v0.3.27/CHANGELOG.md
----
- pkgs/development/tools/misc/orogene/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+cc @felschr 
 
-diff --git a/pkgs/development/tools/misc/orogene/default.nix b/pkgs/development/tools/misc/orogene/default.nix
-index ffd576c18f91..a3e0deffa8a8 100644
---- a/pkgs/development/tools/misc/orogene/default.nix
-+++ b/pkgs/development/tools/misc/orogene/default.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "orogene";
--  version = "0.3.26";
-+  version = "0.3.27";
- 
-   src = fetchFromGitHub {
-     owner = "orogene";
-     repo = "orogene";
-     rev = "v${version}";
--    hash = "sha256-9Rq2/o2W0l2/JR/D95+2AjpVzdZuDVDyQFFNb5Us/hg=";
-+    hash = "sha256-y58S8oou1GBR1Cx77IzLvLmZ/MN88P9k1RGCFOVbHHc=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-X7DWJ/3Zqtjgw2s/H+dG8tu8f7/aZVIliloJe2Uz9RE=";
-+  cargoHash = "sha256-hZQxzhq61h83geLazhEkoaB1oRz/xSXuwW7BuBWxfHs=";
- 
-   nativeBuildInputs = [
-     pkg-config
+(maintainer didn't get requested, because you removed them)
