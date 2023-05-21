@@ -1,92 +1,40 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacs29: init at 20.0.91
-Date: Sun, 21 May 2023 20:29:32 +0000
-Message-ID: <233301.patch.3d43f48a93c0@nixpkgs.nixlore.dev>
-In-Reply-To: <233301@nixpkgs.nixlore.dev>
-References: <233301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lwc: init at unstable-2022-07-26
+Date: Sun, 21 May 2023 20:31:53 +0000
+Message-ID: <233302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233301/commits/3d43f48a93c0b9ba6981c8533e92b816fd9ee6a7
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233302
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that Emacs 29 is considered beta, it will not be aliased to `emacs`.
-And, given that Emacs 29 ships with Pure GTK feature, why not to make it
-available?
----
- pkgs/applications/editors/emacs/default.nix | 21 +++++++++++++++++++++
- pkgs/applications/editors/emacs/sources.nix | 11 +++++++++++
- pkgs/top-level/all-packages.nix             |  4 ++++
- 3 files changed, 36 insertions(+)
+https://github.com/timdp/lwc
 
-diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
-index 373570f10fb6..b2edc8597013 100644
---- a/pkgs/applications/editors/emacs/default.nix
-+++ b/pkgs/applications/editors/emacs/default.nix
-@@ -33,6 +33,27 @@ lib.makeScope pkgs.newScope (self:
-       noGui = true;
-     });
- 
-+    emacs29 = callPackage (self.sources.emacs29) {
-+      inherit gconf;
-+
-+      inherit (pkgs.darwin) sigtool;
-+      inherit (pkgs.darwin.apple_sdk.frameworks)
-+        AppKit Carbon Cocoa GSS ImageCaptureCore ImageIO IOKit OSAKit Quartz
-+        QuartzCore WebKit;
-+    };
-+
-+    emacs29-gtk3 = self.emacs29.override {
-+      withGTK3 = true;
-+    };
-+
-+    emacs29-nox = self.emacs29.override {
-+      noGui = true;
-+    };
-+
-+    emacs29-pgtk = self.emacs29.override {
-+      withPgtk = true;
-+    };
-+
-     emacs-macport = callPackage (self.sources.emacs-macport) {
-       inherit gconf;
- 
-diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index 3e1de723b730..4744456ee434 100644
---- a/pkgs/applications/editors/emacs/sources.nix
-+++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -15,6 +15,17 @@
-     };
-   };
- 
-+  emacs29 = import ./generic.nix {
-+    pname = "emacs";
-+    version = "29.0.91";
-+    variant = "mainline";
-+    src = fetchFromSavannah {
-+      repo = "emacs";
-+      rev = "29.0.91";
-+      hash = "sha256-YU/sbIr7xX5ELJtPcTL9ZQgZtjEW5oI7YC20fQsOVSY=";
-+    };
-+  };
-+
-   emacs-macport = import ./generic.nix {
-     pname = "emacs-mac";
-     version = "28.2";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eace74cb5f4a..5ec8de13936b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30213,6 +30213,10 @@ with pkgs;
-     emacs28-gtk2
-     emacs28-gtk3
-     emacs28-nox
-+    emacs29
-+    emacs29-gtk3
-+    emacs29-nox
-+    emacs29-pgtk
-     emacs-macport
-   ;
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233302
+base-commit: c35303e98737e30f251876ce780db796e433cdd4
