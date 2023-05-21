@@ -1,13 +1,13 @@
-From: "juliusrickert" <juliusrickert@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] asitop: init at 0.0.23
-Date: Sun, 21 May 2023 13:25:43 +0000
-Message-ID: <233224.rc1199766367@nixpkgs.nixlore.dev>
+Date: Sun, 21 May 2023 13:27:14 +0000
+Message-ID: <233224.rc1199766689@nixpkgs.nixlore.dev>
 In-Reply-To: <233224.rc1199760857@nixpkgs.nixlore.dev>
 References: <233224@nixpkgs.nixlore.dev> <233224.rc1199760857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233224#discussion_r1199766367
-X-GitHub-Login: juliusrickert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233224#discussion_r1199766689
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  asitop = pkgs.python3Packages.callPackage ../os-specific/darwin/asitop { };
 
-Moved it!
+And `darwin.asitop` -> `asitop` in the commit message.
