@@ -1,15 +1,19 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-container-registry: init at 3.74.0
-Date: Sun, 21 May 2023 17:47:51 +0000
-Message-ID: <233266.c1556239050@nixpkgs.nixlore.dev>
-In-Reply-To: <233266@nixpkgs.nixlore.dev>
-References: <233266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.eth-hash: fix the build by not depending on safe-pysha3
+Date: Sun, 21 May 2023 17:55:05 +0000
+Message-ID: <233264.r1435572868@nixpkgs.nixlore.dev>
+In-Reply-To: <233264@nixpkgs.nixlore.dev>
+References: <233264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233266#issuecomment-1556239050
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233264#pullrequestreview-1435572868
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noticed we don't actually need to keep the registry version in our data.json because there is no specific version listed in the gitlab-org/gitlab repository. I'm going to remove that part from our update script
+Approved.
+
+LGTM, also maybe safe-pysha3 should be fixed to say `pythonOlder "3.9"` instead of `pythonOlder "3.8"`, as it is broken for < 3.9, not < 3.8.
+
+Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>
