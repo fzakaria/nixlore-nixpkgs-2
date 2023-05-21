@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages: add script to remove attrs for aliases
-Date: Sun, 21 May 2023 00:08:26 +0000
-Message-ID: <230782.merged.1684627706@nixpkgs.nixlore.dev>
-In-Reply-To: <230782@nixpkgs.nixlore.dev>
-References: <230782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bitwarden: 2023.3.2 -> 2023.4.0; backport update to build against Node 18
+Date: Sun, 21 May 2023 00:14:05 +0000
+Message-ID: <230971.c1556048260@nixpkgs.nixlore.dev>
+In-Reply-To: <230971@nixpkgs.nixlore.dev>
+References: <230971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230782
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230971#issuecomment-1556048260
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b2c4fc04c004528290e0834f7f188b9e66f887d.
+Tested and works for me.
