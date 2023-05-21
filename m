@@ -1,17 +1,32 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] release: cache all insecure packages except the worse ones
-Date: Sun, 21 May 2023 16:46:29 +0000
-Message-ID: <233028.c1556222820@nixpkgs.nixlore.dev>
-In-Reply-To: <233028@nixpkgs.nixlore.dev>
-References: <233028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cxxopts: 3.0.0 -> 3.1.1
+Date: Sun, 21 May 2023 16:47:49 +0000
+Message-ID: <232786.c1556223056@nixpkgs.nixlore.dev>
+In-Reply-To: <232786@nixpkgs.nixlore.dev>
+References: <232786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233028#issuecomment-1556222820
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232786#issuecomment-1556223056
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This way of blacklisting doesn't work transitively, i.e. they can still get pulled by another package to get built on Hydra. Maybe it doesn't really work now already.
+Result of `nixpkgs-review pr 232786` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What about blocking the offenders directly from the `allowedInsecurePredicate`?
+  14 packages built:
+
+- avizo
+- chia
+- chia-dev-tools
+- chia-dev-tools.dist
+- chia.dist
+- cxxopts
+- libtree
+- nwg-panel
+- nwg-panel.dist
+- pamixer
+- python310Packages.chiapos
+- python310Packages.chiapos.dist
+- python311Packages.chiapos
+- python311Packages.chiapos.dist
