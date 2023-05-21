@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-05-19
-Date: Sun, 21 May 2023 07:31:00 +0000
-Message-ID: <232829.merged.1684654260@nixpkgs.nixlore.dev>
-In-Reply-To: <232829@nixpkgs.nixlore.dev>
-References: <232829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento4: fix on darwin, remove broken on aarch64
+Date: Sun, 21 May 2023 07:33:22 +0000
+Message-ID: <233033.r1435486397@nixpkgs.nixlore.dev>
+In-Reply-To: <233033@nixpkgs.nixlore.dev>
+References: <233033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232829
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233033#pullrequestreview-1435486397
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 121320cc22d68672dda854b13c9795b8c8acd902.
+Approved.
+
+cannot test on darwin but patch looks good
+
+Reviewed-by: makefu <makefu@users.noreply.github.com>
