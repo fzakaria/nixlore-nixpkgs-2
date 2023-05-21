@@ -1,44 +1,51 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] perlPackages.NetLibIDN2: init at 1.02
-Date: Sun, 21 May 2023 18:56:09 +0000
-Message-ID: <233282.patch.584cd908f08f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] perlPackages.MailDMARC: init at 1.20230215
+Date: Sun, 21 May 2023 18:56:10 +0000
+Message-ID: <233282.patch.62654174d07e@nixpkgs.nixlore.dev>
 In-Reply-To: <233282@nixpkgs.nixlore.dev>
 References: <233282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233282/commits/584cd908f08fe302537a434fb0d593eed32f5e61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233282/commits/62654174d07e52a6a6e8fa7cff6b6050f97333bc
 X-GitHub-Login: pkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/perl-packages.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b2714c0826a7..0f34b152bce6 100644
+index 0f34b152bce6..ffa2532f99b9 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -18001,6 +18001,21 @@ with self; {
+@@ -14256,6 +14256,28 @@ with self; {
      };
    };
  
-+  NetLibIDN2 = buildPerlModule {
-+    pname = "Net-LibIDN2";
-+    version = "1.02";
++  MailDMARC = buildPerlPackage {
++    pname = "Mail-DMARC";
++    version = "1.20230215";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TH/THOR/Net-LibIDN2-1.02.tar.gz";
-+      hash = "sha256-0fMK/GrPplQbAMCafkx059jkuknjJ3wLvEGuNcE5DQc=";
++      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-DMARC-1.20230215.tar.gz";
++      hash = "sha256-V9z1R1nLkkSOVukUE0D2E0QnTFjZ3WWqkKqczw5+uQM=";
 +    };
-+    propagatedBuildInputs = [ pkgs.libidn2 ];
++    buildInputs = [ ExtUtilsMakeMaker FileShareDirInstall ];
++    doCheck = false;  # uses actual DNS at runtime
++    checkInputs = [ XMLSAX XMLValidatorSchema TestException TestFileShareDir TestMore TestOutput ];
++    propagatedBuildInputs = [
++      ConfigTiny DBDSQLite DBIxSimple EmailMIME EmailSender Encode FileShareDir GetoptLong
++      IOCompress IO IOSocketSSL NetDNS NetIDNEncode NetIP NetSSLeay RegexpCommon Socket6
++      SysSyslog URI XMLLibXML
++    ];
 +    meta = {
-+      description = "Perl bindings for GNU Libidn2";
-+      homepage = "https://github.com/gnuthor/Net--LibIDN2";
++      description = "Perl implementation of DMARC";
++      homepage = "https://github.com/msimerson/mail-dmarc";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   NetNetmask = buildPerlPackage {
-     pname = "Net-Netmask";
-     version = "2.0001";
+   MailMaildir = buildPerlPackage {
+     version = "1.0.0";
+     pname = "Mail-Maildir";
