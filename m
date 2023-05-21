@@ -1,22 +1,27 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "benwis" <benwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] opensmalltalk-vm: init at 202206021410
-Date: Sun, 21 May 2023 14:42:20 +0000
-Message-ID: <215158.rc1199779245@nixpkgs.nixlore.dev>
-In-Reply-To: <215158.rc1199724366@nixpkgs.nixlore.dev>
-References: <215158@nixpkgs.nixlore.dev> <215158.rc1199724366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-leptos: init at 0.1.8
+Date: Sun, 21 May 2023 15:46:55 +0000
+Message-ID: <215400.rc1199788745@nixpkgs.nixlore.dev>
+In-Reply-To: <215400.rc1193156678@nixpkgs.nixlore.dev>
+References: <215400@nixpkgs.nixlore.dev> <215400.rc1193156678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215158#discussion_r1199779245
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215400#discussion_r1199788745
+X-GitHub-Login: benwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16352,7 +16352,10 @@ with pkgs;
->  
->    ograc = callPackage ../development/tools/rust/ograc { };
->  
-> +  opensmalltalk-vm = callPackage ../development/compilers/opensmalltalk-vm { };
+> diff --git a/pkgs/development/tools/rust/cargo-leptos/default.nix b/pkgs/development/tools/rust/cargo-leptos/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    owner = "leptos-rs";
+> +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-z4AqxvKu9E8GGMj6jNUAAWeqoE/j+6NoAEZWeNZ+1BA=";
+> +  };
+> +
+> +  cargoHash = "sha256-w/9W4DXbh4G5DZ8IGUz4nN3LEjHhL7HgybHqODMFzHw=";
+> +  nativeBuildInputs = optionals isLinux [ pkg-config ];
 
-How do you recommend flattening the set? Should I prefix `opensmalltalk-vm-` to each name, or leave them as `squeak-cog-spur`, etc.? I prefer prefixing or not flattening, so that these packages are grouped in some way.
+Good callout, fixed
