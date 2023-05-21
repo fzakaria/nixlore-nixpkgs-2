@@ -1,73 +1,89 @@
-From: "figsoda" <figsoda@pm.me>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kool: init at 2.1.0
-Date: Sun, 21 May 2023 18:02:08 +0000
-Message-ID: <233267.patch.b835e4434122@nixpkgs.nixlore.dev>
-In-Reply-To: <233267@nixpkgs.nixlore.dev>
-References: <233267@nixpkgs.nixlore.dev>
+Subject: Build failure: linuxKernel.kernels.linux_5_4_hardened
+Date: Sun, 21 May 2023 18:03:04 +0000
+Message-ID: <233268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233267/commits/b835e44341228e166d75af728298b24ad13697af
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233268
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://kool.dev
-https://github.com/kool-dev/kool
----
- pkgs/development/tools/misc/kool/default.nix | 32 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/tools/misc/kool/default.nix
+### Steps To Reproduce
 
-diff --git a/pkgs/development/tools/misc/kool/default.nix b/pkgs/development/tools/misc/kool/default.nix
-new file mode 100644
-index 000000000000..6da5586ca177
---- /dev/null
-+++ b/pkgs/development/tools/misc/kool/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "kool";
-+  version = "2.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "kool-dev";
-+    repo = "kool";
-+    rev = version;
-+    hash = "sha256-dMmokaFPzunpCdkJFVc3422SEKZNIOi8nzRB99Gi5Tg=";
-+  };
-+
-+  vendorHash = "sha256-8t+OZB9jrlOVHLURPmtz0ent6COEOVMFfObe2LH1jRM=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=kool-dev/kool/commands.version=${version}"
-+  ];
-+
-+  meta = with lib; {
-+    description = "From local development to the cloud: development workflow made easy";
-+    homepage = "https://kool.dev";
-+    changelog = "https://github.com/kool-dev/kool/releases/tag/${src.rev}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2467c74d2213..5acca43a2b4a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9078,6 +9078,8 @@ with pkgs;
- 
-   knockpy = callPackage ../tools/security/knockpy { };
- 
-+  kool = callPackage ../development/tools/misc/kool { };
-+
-   kore = callPackage ../development/web/kore {
-     openssl = openssl_1_1;
-   };
+Steps to reproduce the behavior:
+1. build *linuxKernel.kernels.linux_5_4_hardened* (with `NIXPKGS_ALLOW_BROKEN=1`)
+
+### Build log
+
+```
+[...]
+QUESTION: Debug boot parameters, NAME: DEBUG_BOOT_PARAMS, ALTS: Y/n/?, ANSWER: 
+GOT: 
+QUESTION: CPA self-test code, NAME: CPA_DEBUG, ALTS: N/y/?, ANSWER: 
+GOT: 
+QUESTION: Debug low-level entry code, NAME: DEBUG_ENTRY, ALTS: N/y/?, ANSWER: 
+GOT: 
+QUESTION: NMI Selftest, NAME: DEBUG_NMI_SELFTEST, ALTS: N/y/?, ANSWER: 
+GOT: 
+QUESTION: Debug the x86 FPU code, NAME: X86_DEBUG_FPU, ALTS: Y/n/?, ANSWER: 
+GOT: 
+QUESTION: ATOM Punit debug driver, NAME: PUNIT_ATOM_DEBUG, ALTS: M/n/y/?, ANSWER: 
+GOT: 
+GOT: Choose kernel unwinder
+GOT: > 1. ORC unwinder (UNWINDER_ORC)
+GOT:   2. Frame pointer unwinder (UNWINDER_FRAME_POINTER)
+CHOICE: 1-2?, ANSWER: 
+GOT: 
+GOT: #
+GOT: # configuration written to .config
+GOT: #
+GOT: make: Leaving directory '/build/linux-5.4.240'
+warning: unused option: DEBUG_INFO_BTF
+warning: unused option: INET_DIAG_DESTROY
+warning: unused option: INET_MPTCP_DIAG
+warning: unused option: INET_RAW_DIAG
+warning: unused option: INET_TCP_DIAG
+warning: unused option: INET_UDP_DIAG
+warning: unused option: IO_STRICT_DEVMEM
+error: unused option: REFCOUNT_FULL
+warning: unused option: SECURITY_WRITABLE_HOOKS
+warning: unused option: STRICT_DEVMEM
+```
+
+### Additional context
+
+This causes many failure in Hydra (one per module).
+The non-hardened version works fine.
+Other kernel versions work fine.
+
+### Notify maintainers
+
+@TredwellGit 
+@Ma27 
+@NeQuissimus 
+@alyssais 
+@thoughtpolice 
+
+@RaitoBezarius (for previous ZHF discussion)
+
+ZHF: https://github.com/NixOS/nixpkgs/issues/230712
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.13, NixOS, 22.11 (Raccoon), 22.11.20230430.db1e4ee`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/233268
