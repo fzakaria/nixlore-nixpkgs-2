@@ -1,38 +1,65 @@
-From: "luisnquin" <luisnquin@users.noreply.github.com>
+From: =?utf-8?q?Luis_Qui=C3=B1ones?= <lpaandres2020@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Updated pgweb to v0.14.0
-Date: Sun, 21 May 2023 18:17:22 +0000
-Message-ID: <233272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgweb: 0.11.11 -> 0.14.0
+Date: Sun, 21 May 2023 18:17:23 +0000
+Message-ID: <233272.patch.c86ee97f3b07@nixpkgs.nixlore.dev>
+In-Reply-To: <233272@nixpkgs.nixlore.dev>
+References: <233272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233272/commits/c86ee97f3b078af2cd6be7e95a0e83ecf197ac44
 X-GitHub-Login: luisnquin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233272
-base-commit: b956863fd33aeb2419bc3bc88339c81512653f39
+ maintainers/maintainer-list.nix                   | 7 +++++++
+ pkgs/development/tools/database/pgweb/default.nix | 6 +++---
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f639dc7ab21f..868bd4e4d324 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9357,6 +9357,13 @@
+     githubId = 22085373;
+     name = "Luis Hebendanz";
+   };
++  luisnquin = {
++    email = "lpaandres2020@gmail.com";
++    matrix = "@luisnquin:matrix.org";
++    github = "luisnquin";
++    githubId = 86449787;
++    name = "Luis Quiñones";
++  };
+   luispedro = {
+     email = "luis@luispedro.org";
+     github = "luispedro";
+diff --git a/pkgs/development/tools/database/pgweb/default.nix b/pkgs/development/tools/database/pgweb/default.nix
+index 7cdf913736a6..f93c2de7b547 100644
+--- a/pkgs/development/tools/database/pgweb/default.nix
++++ b/pkgs/development/tools/database/pgweb/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "pgweb";
+-  version = "0.13.1";
++  version = "0.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sosedoff";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-+sU+kNTOv78g4mvynXoIyNtmeIDxzfAs4Kr/Lx9zfiU=";
++    sha256 = "sha256-NPuL7ffDLpnu0khJBIz+tItYyeHYPeOuTHXr4DjBgM0=";
+   };
+ 
+   postPatch = ''
+@@ -28,6 +28,6 @@ buildGoModule rec {
+     '';
+     homepage = "https://sosedoff.github.io/pgweb/";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ zupo ];
++    maintainers = with maintainers; [ zupo luisnquin ];
+   };
+ }
