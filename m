@@ -1,38 +1,39 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Revert "Merge pull request #230693 from Atemu/fix/fhsenv-escape-runScript-path"
-Date: Sun, 21 May 2023 11:08:24 +0000
-Message-ID: <233209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Revert "Merge pull request #230693 from Atemu/fix/fhsenv-escape-runScript-path"
+Date: Sun, 21 May 2023 11:08:25 +0000
+Message-ID: <233209.patch.5c7de8cf37d4@nixpkgs.nixlore.dev>
+In-Reply-To: <233209@nixpkgs.nixlore.dev>
+References: <233209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233209/commits/5c7de8cf37d477725ca26c408a63419611652255
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This reverts commit 840f2e0ac566862d93aff6721351fc09977c1f54, reversing
+changes made to d3ed0402e50852342ec06edfe4bd23f597d5ae2a.
 
-###### Things done
+This breaks appimage which puts args into the runScript and we don't provide a
+good way to pass thru additional args.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The actual bug was in nix-alien which should escape paths; providing a valid
+runScript is the responsibility of the caller.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233209
-base-commit: e449e38b861a9c7095bc8e4dc7734cefe170ad22
+ pkgs/build-support/build-fhsenv-bubblewrap/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+index fb4559875917..6c9b71624c2b 100644
+--- a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
++++ b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+@@ -111,7 +111,7 @@ let
+   init = run: writeShellScript "${name}-init" ''
+     source /etc/profile
+     ${createLdConfCache}
+-    exec ${lib.escapeShellArg run} "$@"
++    exec ${run} "$@"
+   '';
+ 
+   indentLines = str: lib.concatLines (map (s: "  " + s) (filter (s: s != "") (lib.splitString "\n" str)));
