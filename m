@@ -1,63 +1,56 @@
-From: "justryanw" <justryanw@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ghost and duplicated files in Nautilus
-Date: Sun, 21 May 2023 18:44:31 +0000
-Message-ID: <233277@nixpkgs.nixlore.dev>
+Subject: diffoscope: building suggests to adding "tools" to allowUnfreePredicate
+Date: Sun, 21 May 2023 18:45:36 +0000
+Message-ID: <233278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233277
-X-GitHub-Login: justryanw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233278
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-Nautilus shows ghost or duplicated files when moving or deleting files, leaving and returning to the folder shows the actual files.
+`diffoscope` now depends on an unfree package named `tools` -- a too generic name to be used meaningfully in allowUnfreePredicate.
+
+(Related: the fact that using diffoscope now requires accepting an unfree license is a regression since NixOS 22.11.)
+
 ### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Be in a folder with a few folders and files inside
-2. Move a file to wastebasket or into one of the other folders.
-3. A different folder/file will disappear while the file intended to be moved/deleted will remain.
-4. Undoing the action will duplicate the intended file.
-5. Leaving and returning to the folder the actual file structure
+```
+$ nix-build -A diffoscope
+error: Package ‘androidsdk’ in /home/bf/nixpkgs/pkgs/development/mobile/androidenv/deploy-androidpackages.nix:64 has an unfree license (‘unfree’), refusing to evaluate.
+
+       a) To temporarily allow unfree packages, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNFREE=1
+
+        Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
+        (Flake) command, `--impure` must be passed in order to read this
+        environment variable.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnfree = true; }
+       in configuration.nix to override this.
+
+       Alternatively you can configure a predicate to allow specific packages:
+         { nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+             "tools"
+           ];
+         }
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnfree = true; }
+       to ~/.config/nixpkgs/config.nix.
+(use '--show-trace' to show detailed location information)
+```
 
 ### Expected behavior
-Show the intended file being deleted/moved.
-
-### Screenshots
-Test folder
-![image](https://github.com/NixOS/nixpkgs/assets/34030157/58745876-0146-4d9a-b253-7edeef51eee2)
-
-Attempting to remove the file
-![image](https://github.com/NixOS/nixpkgs/assets/34030157/4aa28e7a-fb37-43fa-8ad4-629e857d1d3a)
-
-Folder 1 disappears instead of the file
-![image](https://github.com/NixOS/nixpkgs/assets/34030157/b69db6e5-c912-4c5c-81a9-7e27d81028ae)
-
-Pressing undo and now the file is duplicated
-![image](https://github.com/NixOS/nixpkgs/assets/34030157/cfdadd6b-a56d-4914-91f8-3ab6a35dd122)
-
-Leaving and returning to the folder and it returns to how it should be
-![image](https://github.com/NixOS/nixpkgs/assets/34030157/58745876-0146-4d9a-b253-7edeef51eee2)
-
-### Additional context
-This consistently happens on 3 different machines that I use.
-My system flake is here https://github.com/justryanw/Flake
+Packages having somewhat unique names, allowing `allowUnfreePredicate` to be used meaningfully.
 
 ### Notify maintainers
 
-@bobby285271 @hedning @dasj19 @maxeaubrey
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.28, NixOS, 23.05 (Stoat), 23.05.20230520.3005f20`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+@dezgeg @danielfullmer
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/233277
+GitHub: https://github.com/NixOS/nixpkgs/issues/233278
