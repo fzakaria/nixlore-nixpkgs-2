@@ -1,51 +1,40 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] perlPackages.MailDMARC: init at 1.20230215
-Date: Sun, 21 May 2023 18:56:10 +0000
-Message-ID: <233282.patch.62654174d07e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] spamassassin: switch back to Perl-bundled ExtUtils::MakeMaker
+Date: Sun, 21 May 2023 18:56:11 +0000
+Message-ID: <233282.patch.0b48da2e8834@nixpkgs.nixlore.dev>
 In-Reply-To: <233282@nixpkgs.nixlore.dev>
 References: <233282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233282/commits/62654174d07e52a6a6e8fa7cff6b6050f97333bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233282/commits/0b48da2e88346e8691c68f9cd31c995f238668c5
 X-GitHub-Login: pkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It's past the required minimum version now, so we can drop this comment
+and the explicit dependency.
 ---
- pkgs/top-level/perl-packages.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ pkgs/servers/mail/spamassassin/default.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 0f34b152bce6..ffa2532f99b9 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -14256,6 +14256,28 @@ with self; {
-     };
+diff --git a/pkgs/servers/mail/spamassassin/default.nix b/pkgs/servers/mail/spamassassin/default.nix
+index 996db226e0d1..fd8acd7d9a6c 100644
+--- a/pkgs/servers/mail/spamassassin/default.nix
++++ b/pkgs/servers/mail/spamassassin/default.nix
+@@ -9,14 +9,7 @@ perlPackages.buildPerlPackage rec {
+     hash = "sha256-5aoXBQowvHK6qGr9xgSMrepNHsLsxh14dxegWbgxnog=";
    };
  
-+  MailDMARC = buildPerlPackage {
-+    pname = "Mail-DMARC";
-+    version = "1.20230215";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-DMARC-1.20230215.tar.gz";
-+      hash = "sha256-V9z1R1nLkkSOVukUE0D2E0QnTFjZ3WWqkKqczw5+uQM=";
-+    };
-+    buildInputs = [ ExtUtilsMakeMaker FileShareDirInstall ];
-+    doCheck = false;  # uses actual DNS at runtime
-+    checkInputs = [ XMLSAX XMLValidatorSchema TestException TestFileShareDir TestMore TestOutput ];
-+    propagatedBuildInputs = [
-+      ConfigTiny DBDSQLite DBIxSimple EmailMIME EmailSender Encode FileShareDir GetoptLong
-+      IOCompress IO IOSocketSSL NetDNS NetIDNEncode NetIP NetSSLeay RegexpCommon Socket6
-+      SysSyslog URI XMLLibXML
-+    ];
-+    meta = {
-+      description = "Perl implementation of DMARC";
-+      homepage = "https://github.com/msimerson/mail-dmarc";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   MailMaildir = buildPerlPackage {
-     version = "1.0.0";
-     pname = "Mail-Maildir";
+-  # ExtUtil::MakeMaker is bundled with Perl, but the bundled version
+-  # causes build errors for aarch64-darwin, so we override it with the
+-  # latest version.  We can drop the dependency to go back to the
+-  # bundled version when the version that comes with Perl is ≥7.57_02.
+-  #
+-  # Check the version bundled with Perl like this:
+-  #   perl -e 'use ExtUtils::MakeMaker qw($VERSION); print "$VERSION\n"'
+-  nativeBuildInputs = [ makeWrapper perlPackages.ExtUtilsMakeMaker ];
++  nativeBuildInputs = [ makeWrapper ];
+   buildInputs = (with perlPackages; [
+     HTMLParser NetCIDRLite NetDNS NetAddrIP DBFile HTTPDate MailDKIM LWP
+     LWPProtocolHttps IOSocketSSL DBI EncodeDetect IPCountry NetIdent
