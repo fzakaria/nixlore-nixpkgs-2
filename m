@@ -1,42 +1,98 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: default stdenv.hostPlatform.linux-kernel
-Date: Sun, 21 May 2023 08:55:20 +0000
-Message-ID: <233185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: default stdenv.hostPlatform.linux-kernel
+Date: Sun, 21 May 2023 08:55:21 +0000
+Message-ID: <233185.patch.21c94896468a@nixpkgs.nixlore.dev>
+In-Reply-To: <233185@nixpkgs.nixlore.dev>
+References: <233185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233185/commits/21c94896468abf3c42bf82e3c8e3440646ef1199
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+With this change, we can do a reasonable default build of Linux for
+configurations that do not have a corresponding platforms.nix entry,
+and where the user has not explicitly specified the linux-kernel
+values.  This allows us to do best effort builds for obscure
+architectures (I tested a build for s390x).
 
-With this change, we can do a reasonable default build of Linux for configurations that do not have a corresponding platforms.nix entry, and where the user has not explicitly specified the linux-kernel values.  This allows us to do best effort builds for obscure architectures (I tested a build for s390x).
-
-The platformName binding has not been used since 70cb7050f5c ("Trying to make the linux kernels also cross-build."), so I removed it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The platformName binding has not been used since
+70cb7050f5c ("Trying to make the linux kernels also cross-build."),
+so I removed it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233185
-base-commit: a05fb440dc56d4d23a05511e41e920248f7e0045
+ pkgs/os-specific/linux/kernel/generic.nix       | 9 ++++-----
+ pkgs/os-specific/linux/kernel/manual-config.nix | 9 +++++----
+ 2 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 56d89f67c64a..04f6cfc70ad3 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -47,7 +47,7 @@
+   # symbolic name and `patch' is the actual patch.  The patch may
+   # optionally be compressed with gzip or bzip2.
+   kernelPatches ? []
+-, ignoreConfigErrors ? stdenv.hostPlatform.linux-kernel.name != "pc"
++, ignoreConfigErrors ? stdenv.hostPlatform.linux-kernel.name or "" != "pc"
+ , extraMeta ? {}
+ 
+ , isZen      ? false
+@@ -55,7 +55,7 @@
+ , isHardened ? false
+ 
+ # easy overrides to stdenv.hostPlatform.linux-kernel members
+-, autoModules ? stdenv.hostPlatform.linux-kernel.autoModules
++, autoModules ? stdenv.hostPlatform.linux-kernel.autoModules or true
+ , preferBuiltin ? stdenv.hostPlatform.linux-kernel.preferBuiltin or false
+ , kernelArch ? stdenv.hostPlatform.linuxArch
+ , kernelTests ? []
+@@ -128,11 +128,10 @@ let
+       ++ lib.optionals (lib.versionAtLeast version "4.16") [ bison flex ]
+       ++ lib.optional (lib.versionAtLeast version "5.2") pahole;
+ 
+-    platformName = stdenv.hostPlatform.linux-kernel.name;
+     # e.g. "defconfig"
+-    kernelBaseConfig = if defconfig != null then defconfig else stdenv.hostPlatform.linux-kernel.baseConfig;
++    kernelBaseConfig = if defconfig != null then defconfig else stdenv.hostPlatform.linux-kernel.baseConfig or "defconfig";
+     # e.g. "bzImage"
+-    kernelTarget = stdenv.hostPlatform.linux-kernel.target;
++    kernelTarget = stdenv.hostPlatform.linux-kernel.target or "vmlinux";
+ 
+     makeFlags = lib.optionals (stdenv.hostPlatform.linux-kernel ? makeFlags) stdenv.hostPlatform.linux-kernel.makeFlags
+       ++ extraMakeFlags;
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 4a623fda9bec..9908d22c4112 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -87,7 +87,8 @@ let
+ 
+   isModular = config.isYes "MODULES";
+ 
+-  kernelConf =  stdenv.hostPlatform.linux-kernel;
++  kernelConf = stdenv.hostPlatform.linux-kernel;
++  target = kernelConf.target or "vmlinux";
+ 
+   buildDTBs = kernelConf.DTB or false;
+ in
+@@ -101,7 +102,7 @@ stdenv.mkDerivation ({
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr zstd python3Minimal ]
+-      ++ optional  (kernelConf.target == "uImage") buildPackages.ubootTools
++      ++ optional  (target == "uImage") buildPackages.ubootTools
+       ++ optional  (lib.versionOlder version "5.8") libelf
+       ++ optionals (lib.versionAtLeast version "4.16") [ bison flex ]
+       ++ optionals (lib.versionAtLeast version "5.2")  [ cpio pahole zlib ]
+@@ -297,8 +298,8 @@ stdenv.mkDerivation ({
+   # Some image types need special install targets (e.g. uImage is installed with make uinstall)
+   installTargets = [
+     (kernelConf.installTarget or (
+-      /**/ if kernelConf.target == "uImage" then "uinstall"
+-      else if kernelConf.target == "zImage" || kernelConf.target == "Image.gz" then "zinstall"
++      /**/ if target == "uImage" then "uinstall"
++      else if target == "zImage" || target == "Image.gz" then "zinstall"
+       else "install"))
+   ];
+ 
