@@ -1,40 +1,836 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mesa: 23.0.3 -> 23.1.1
-Date: Sun, 21 May 2023 12:09:17 +0000
-Message-ID: <233220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mesa_22_3: drop
+Date: Sun, 21 May 2023 12:09:18 +0000
+Message-ID: <233220.patch.67f8f84a8bb3@nixpkgs.nixlore.dev>
+In-Reply-To: <233220@nixpkgs.nixlore.dev>
+References: <233220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233220/commits/67f8f84a8bb307243035a336ab2786a37f123c0f
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-<del>I remember something about `.0` releases being not considered stable, so this is a draft</del>
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233220
-base-commit: d6ef66212ba90dcffb1207ba86d5a85ebf02ecd8
+ pkgs/development/libraries/mesa/22.3.nix    |   4 -
+ pkgs/development/libraries/mesa/23.0.nix    |   4 -
+ pkgs/development/libraries/mesa/default.nix | 378 ++++++++++++++++++++
+ pkgs/development/libraries/mesa/generic.nix | 377 -------------------
+ pkgs/top-level/all-packages.nix             |   9 +-
+ 5 files changed, 379 insertions(+), 393 deletions(-)
+ delete mode 100644 pkgs/development/libraries/mesa/22.3.nix
+ delete mode 100644 pkgs/development/libraries/mesa/23.0.nix
+ create mode 100644 pkgs/development/libraries/mesa/default.nix
+ delete mode 100644 pkgs/development/libraries/mesa/generic.nix
+
+diff --git a/pkgs/development/libraries/mesa/22.3.nix b/pkgs/development/libraries/mesa/22.3.nix
+deleted file mode 100644
+index 1a1127dae508..000000000000
+--- a/pkgs/development/libraries/mesa/22.3.nix
++++ /dev/null
+@@ -1,4 +0,0 @@
+-import ./generic.nix {
+-  version = "22.3.7";
+-  hash = "sha256-iUzi9KHC52F3zdIoRiAZLQ2jBmskPuwvux18838TBCw=";
+-}
+diff --git a/pkgs/development/libraries/mesa/23.0.nix b/pkgs/development/libraries/mesa/23.0.nix
+deleted file mode 100644
+index 323e00196181..000000000000
+--- a/pkgs/development/libraries/mesa/23.0.nix
++++ /dev/null
+@@ -1,4 +0,0 @@
+-import ./generic.nix {
+-  version = "23.0.3";
+-  hash = "sha256-OGNipdgN87CWY2tn80Dhzme3BbRHZ9W90R0u0QNxktU=";
+-}
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+new file mode 100644
+index 000000000000..7cd22c077a7e
+--- /dev/null
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -0,0 +1,378 @@
++{ stdenv, lib, fetchurl, fetchpatch
++, meson, pkg-config, ninja
++, intltool, bison, flex, file, python3Packages, wayland-scanner
++, expat, libdrm, xorg, wayland, wayland-protocols, openssl
++, llvmPackages_15, libffi, libomxil-bellagio, libva-minimal
++, libelf, libvdpau
++, libglvnd, libunwind
++, vulkan-loader, glslang
++, galliumDrivers ?
++  if stdenv.isLinux then
++    [
++      "d3d12" # WSL emulated GPU (aka Dozen)
++      "nouveau" # Nvidia
++      "radeonsi" # new AMD (GCN+)
++      "r300" # very old AMD
++      "r600" # less old AMD
++      "swrast" # software renderer (aka LLVMPipe)
++      "svga" # VMWare virtualized GPU
++      "virgl" # QEMU virtualized GPU (aka VirGL)
++      "zink" # generic OpenGL over Vulkan, experimental
++    ] ++ lib.optionals (stdenv.isAarch64 || stdenv.isAarch32) [
++      "etnaviv" # Vivante GPU designs (mostly NXP/Marvell SoCs)
++      "freedreno" # Qualcomm Adreno (all Qualcomm SoCs)
++      "lima" # ARM Mali 4xx
++      "panfrost" # ARM Mali Midgard and up (T/G series)
++      "vc4" # Broadcom VC4 (Raspberry Pi 0-3)
++    ] ++ lib.optionals stdenv.isAarch64 [
++      "tegra" # Nvidia Tegra SoCs
++      "v3d" # Broadcom VC5 (Raspberry Pi 4)
++    ] ++ lib.optionals stdenv.hostPlatform.isx86 [
++      "iris" # new Intel, could work on non-x86 with PCIe cards, but doesn't build as of 22.3.4
++      "crocus" # Intel legacy, x86 only
++    ]
++  else [ "auto" ]
++, vulkanDrivers ?
++  if stdenv.isLinux then
++    [
++      "amd" # AMD (aka RADV)
++      "microsoft-experimental" # WSL virtualized GPU (aka DZN/Dozen)
++      "swrast" # software renderer (aka Lavapipe)
++    ]
++    ++ lib.optionals (stdenv.hostPlatform.isAarch -> lib.versionAtLeast stdenv.hostPlatform.parsed.cpu.version "6") [
++      # QEMU virtualized GPU (aka VirGL)
++      # Requires ATOMIC_INT_LOCK_FREE == 2.
++      "virtio-experimental"
++    ]
++    ++ lib.optionals stdenv.isAarch64 [
++      "broadcom" # Broadcom VC5 (Raspberry Pi 4, aka V3D)
++      "freedreno" # Qualcomm Adreno (all Qualcomm SoCs)
++      "imagination-experimental" # PowerVR Rogue (currently N/A)
++      "panfrost" # ARM Mali Midgard and up (T/G series)
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isx86 [
++      "intel" # Intel (aka ANV), could work on non-x86 with PCIe cards, but doesn't build
++      "intel_hasvk" # Intel Haswell/Broadwell, "legacy" Vulkan driver (https://www.phoronix.com/news/Intel-HasVK-Drop-Dead-Code)
++    ]
++  else [ "auto" ]
++, eglPlatforms ? [ "x11" ] ++ lib.optionals stdenv.isLinux [ "wayland" ]
++, vulkanLayers ? lib.optionals (!stdenv.isDarwin) [ "device-select" "overlay" "intel-nullhw" ] # No Vulkan support on Darwin
++, OpenGL, Xplugin
++, withValgrind ? lib.meta.availableOn stdenv.hostPlatform valgrind-light && !valgrind-light.meta.broken, valgrind-light
++, enableGalliumNine ? stdenv.isLinux
++, enableOSMesa ? stdenv.isLinux
++, enableOpenCL ? stdenv.isLinux && stdenv.isx86_64
++, enablePatentEncumberedCodecs ? true
++, libclc
++, jdupes
++, rustc
++, rust-bindgen
++, spirv-llvm-translator
++, zstd
++, directx-headers
++, udev
++}:
++
++/** Packaging design:
++  - The basic mesa ($out) contains headers and libraries (GLU is in libGLU now).
++    This or the mesa attribute (which also contains GLU) are small (~ 2 MB, mostly headers)
++    and are designed to be the buildInput of other packages.
++  - DRI drivers are compiled into $drivers output, which is much bigger and
++    depends on LLVM. These should be searched at runtime in
++    "/run/opengl-driver{,-32}/lib/*" and so are kind-of impure (given by NixOS).
++    (I suppose on non-NixOS one would create the appropriate symlinks from there.)
++  - libOSMesa is in $osmesa (~4 MB)
++*/
++
++let
++  version = "23.0.3";
++  hash = "sha256-OGNipdgN87CWY2tn80Dhzme3BbRHZ9W90R0u0QNxktU=";
++
++  # Release calendar: https://www.mesa3d.org/release-calendar.html
++  # Release frequency: https://www.mesa3d.org/releasing.html#schedule
++  branch = lib.versions.major version;
++
++  withLibdrm = lib.meta.availableOn stdenv.hostPlatform libdrm;
++
++  llvmPackages = llvmPackages_15;
++  # Align all the Mesa versions used. Required to prevent explosions when
++  # two different LLVMs are loaded in the same process.
++  # FIXME: these should really go into some sort of versioned LLVM package set
++  rust-bindgen' = rust-bindgen.override {
++    rust-bindgen-unwrapped = rust-bindgen.unwrapped.override {
++      clang = llvmPackages.clang;
++    };
++  };
++  spirv-llvm-translator' = spirv-llvm-translator.override {
++    inherit (llvmPackages) llvm;
++  };
++
++  haveWayland = lib.elem "wayland" eglPlatforms;
++  haveZink = lib.elem "zink" galliumDrivers;
++  haveDozen = (lib.elem "d3d12" galliumDrivers) || (lib.elem "microsoft-experimental" vulkanDrivers);
++self = stdenv.mkDerivation {
++  pname = "mesa";
++  inherit version;
++
++  src = fetchurl {
++    urls = [
++      "https://archive.mesa3d.org/mesa-${version}.tar.xz"
++      "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
++      "ftp://ftp.freedesktop.org/pub/mesa/mesa-${version}.tar.xz"
++      "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
++      "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
++    ];
++    inherit hash;
++  };
++
++  # TODO:
++  #  revive ./dricore-gallium.patch when it gets ported (from Ubuntu), as it saved
++  #  ~35 MB in $drivers; watch https://launchpad.net/ubuntu/+source/mesa/+changelog
++  patches = [
++    # fixes pkgsMusl.mesa build
++    ./musl.patch
++
++    ./opencl.patch
++    ./disk_cache-include-dri-driver-path-in-cache-key.patch
++  ];
++
++  postPatch = ''
++    patchShebangs .
++
++    # The drirc.d directory cannot be installed to $drivers as that would cause a cyclic dependency:
++    substituteInPlace src/util/xmlconfig.c --replace \
++      'DATADIR "/drirc.d"' '"${placeholder "out"}/share/drirc.d"'
++    substituteInPlace src/util/meson.build --replace \
++      "get_option('datadir')" "'${placeholder "out"}/share'"
++    substituteInPlace src/amd/vulkan/meson.build --replace \
++      "get_option('datadir')" "'${placeholder "out"}/share'"
++  ''
++  # TODO: can be removed >= 23.0.4 (most likely)
++  # https://gitlab.freedesktop.org/mesa/mesa/-/commit/035aa34ed5eb418339c0e2d2
++  + ''
++    sed '/--size_t-is-usize/d' -i src/gallium/frontends/rusticl/meson.build
++  '';
++
++  outputs = [ "out" "dev" "drivers" ]
++    ++ lib.optional enableOSMesa "osmesa"
++    ++ lib.optional stdenv.isLinux "driversdev"
++    ++ lib.optional enableOpenCL "opencl"
++    # the Dozen drivers depend on libspirv2dxil, but link it statically, and
++    # libspirv2dxil itself is pretty chonky, so relocate it to its own output
++    # in case anything wants to use it at some point
++    ++ lib.optional haveDozen "spirv2dxil";
++
++  # FIXME: this fixes rusticl/iris segfaulting on startup, _somehow_.
++  # Needs more investigating.
++  separateDebugInfo = true;
++
++  preConfigure = ''
++    PATH=${llvmPackages.libllvm.dev}/bin:$PATH
++  '';
++
++  # TODO: Figure out how to enable opencl without having a runtime dependency on clang
++  mesonFlags = [
++    "--sysconfdir=/etc"
++    "--datadir=${placeholder "drivers"}/share" # Vendor files
++
++    # Don't build in debug mode
++    # https://gitlab.freedesktop.org/mesa/mesa/blob/master/docs/meson.html#L327
++    "-Db_ndebug=true"
++
++    "-Ddisk-cache-key=${placeholder "drivers"}"
++    "-Ddri-search-path=${libglvnd.driverLink}/lib/dri"
++
++    "-Dplatforms=${lib.concatStringsSep "," eglPlatforms}"
++    "-Dgallium-drivers=${lib.concatStringsSep "," galliumDrivers}"
++    "-Dvulkan-drivers=${lib.concatStringsSep "," vulkanDrivers}"
++
++    "-Ddri-drivers-path=${placeholder "drivers"}/lib/dri"
++    "-Dvdpau-libs-path=${placeholder "drivers"}/lib/vdpau"
++    "-Domx-libs-path=${placeholder "drivers"}/lib/bellagio"
++    "-Dva-libs-path=${placeholder "drivers"}/lib/dri"
++    "-Dd3d-drivers-path=${placeholder "drivers"}/lib/d3d"
++
++    "-Dgallium-nine=${lib.boolToString enableGalliumNine}" # Direct3D in Wine
++    "-Dosmesa=${lib.boolToString enableOSMesa}" # used by wine
++    "-Dmicrosoft-clc=disabled" # Only relevant on Windows (OpenCL 1.2 API on top of D3D12)
++
++    # To enable non-mesa gbm backends to be found (e.g. Nvidia)
++    "-Dgbm-backends-path=${libglvnd.driverLink}/lib/gbm:${placeholder "out"}/lib/gbm"
++  ] ++ lib.optionals stdenv.isLinux [
++    "-Dglvnd=true"
++
++    # Enable RT for Intel hardware
++    "-Dintel-clc=enabled"
++  ] ++ lib.optionals enableOpenCL [
++    # Clover, old OpenCL frontend
++    "-Dgallium-opencl=icd"
++    "-Dopencl-spirv=true"
++
++    # Rusticl, new OpenCL frontend
++    "-Dgallium-rusticl=true" "-Drust_std=2021"
++    "-Dclang-libdir=${llvmPackages.clang-unwrapped.lib}/lib"
++  ] ++ lib.optional enablePatentEncumberedCodecs
++    "-Dvideo-codecs=h264dec,h264enc,h265dec,h265enc,vc1dec"
++  ++ lib.optional (vulkanLayers != []) "-D vulkan-layers=${builtins.concatStringsSep "," vulkanLayers}";
++
++  buildInputs = with xorg; [
++    expat llvmPackages.libllvm libglvnd xorgproto
++    libX11 libXext libxcb libXt libXfixes libxshmfence libXrandr
++    libffi libvdpau libelf libXvMC
++    libpthreadstubs openssl /*or another sha1 provider*/
++    zstd
++  ] ++ lib.optionals haveWayland [ wayland wayland-protocols ]
++    ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal udev ]
++    ++ lib.optionals stdenv.isDarwin [ libunwind ]
++    ++ lib.optionals enableOpenCL [ libclc llvmPackages.clang llvmPackages.clang-unwrapped rustc rust-bindgen' spirv-llvm-translator' ]
++    ++ lib.optional withValgrind valgrind-light
++    ++ lib.optional haveZink vulkan-loader
++    ++ lib.optional haveDozen directx-headers;
++
++  depsBuildBuild = [ pkg-config ];
++
++  nativeBuildInputs = [
++    meson pkg-config ninja
++    intltool bison flex file
++    python3Packages.python python3Packages.mako python3Packages.ply
++    jdupes glslang
++  ] ++ lib.optional haveWayland wayland-scanner;
++
++  propagatedBuildInputs = with xorg; [
++    libXdamage libXxf86vm
++  ] ++ lib.optional withLibdrm libdrm
++    ++ lib.optionals stdenv.isDarwin [ OpenGL Xplugin ];
++
++  doCheck = false;
++
++  postInstall = ''
++    # Some installs don't have any drivers so this directory is never created.
++    mkdir -p $drivers $osmesa
++  '' + lib.optionalString stdenv.isLinux ''
++    mkdir -p $drivers/lib
++
++    if [ -n "$(shopt -s nullglob; echo "$out/lib/libxatracker"*)" -o -n "$(shopt -s nullglob; echo "$out/lib/libvulkan_"*)" ]; then
++      # move gallium-related stuff to $drivers, so $out doesn't depend on LLVM
++      mv -t $drivers/lib       \
++        $out/lib/libxatracker* \
++        $out/lib/libvulkan_*
++    fi
++
++    if [ -n "$(shopt -s nullglob; echo "$out"/lib/lib*_mesa*)" ]; then
++      # Move other drivers to a separate output
++      mv -t $drivers/lib $out/lib/lib*_mesa*
++    fi
++
++    # Update search path used by glvnd
++    for js in $drivers/share/glvnd/egl_vendor.d/*.json; do
++      substituteInPlace "$js" --replace '"libEGL_' '"'"$drivers/lib/libEGL_"
++    done
++
++    # Update search path used by Vulkan (it's pointing to $out but
++    # drivers are in $drivers)
++    for js in $drivers/share/vulkan/icd.d/*.json; do
++      substituteInPlace "$js" --replace "$out" "$drivers"
++    done
++  '' + lib.optionalString enableOpenCL ''
++    # Move OpenCL stuff
++    mkdir -p $opencl/lib
++    mv -t "$opencl/lib/"     \
++      $out/lib/gallium-pipe   \
++      $out/lib/lib*OpenCL*
++
++    # We construct our own .icd files that contain absolute paths.
++    mkdir -p $opencl/etc/OpenCL/vendors/
++    echo $opencl/lib/libMesaOpenCL.so > $opencl/etc/OpenCL/vendors/mesa.icd
++    echo $opencl/lib/libRusticlOpenCL.so > $opencl/etc/OpenCL/vendors/rusticl.icd
++  '' + lib.optionalString enableOSMesa ''
++    # move libOSMesa to $osmesa, as it's relatively big
++    mkdir -p $osmesa/lib
++    mv -t $osmesa/lib/ $out/lib/libOSMesa*
++  '' + lib.optionalString (vulkanLayers != []) ''
++    mv -t $drivers/lib $out/lib/libVkLayer*
++    for js in $drivers/share/vulkan/{im,ex}plicit_layer.d/*.json; do
++      substituteInPlace "$js" --replace '"libVkLayer_' '"'"$drivers/lib/libVkLayer_"
++    done
++  '' + lib.optionalString haveDozen ''
++    mkdir -p $spirv2dxil/{bin,lib}
++    mv -t $spirv2dxil/lib $out/lib/libspirv_to_dxil*
++    mv -t $spirv2dxil/bin $out/bin/spirv2dxil
++  '';
++
++  postFixup = lib.optionalString stdenv.isLinux ''
++    # set the default search path for DRI drivers; used e.g. by X server
++    substituteInPlace "$dev/lib/pkgconfig/dri.pc" --replace "$drivers" "${libglvnd.driverLink}"
++    [ -f "$dev/lib/pkgconfig/d3d.pc" ] && substituteInPlace "$dev/lib/pkgconfig/d3d.pc" --replace "$drivers" "${libglvnd.driverLink}"
++
++    # remove pkgconfig files for GL/EGL; they are provided by libGL.
++    rm -f $dev/lib/pkgconfig/{gl,egl}.pc
++
++    # Move development files for libraries in $drivers to $driversdev
++    mkdir -p $driversdev/include
++    mv $dev/include/xa_* $dev/include/d3d* -t $driversdev/include || true
++    mkdir -p $driversdev/lib/pkgconfig
++    for pc in lib/pkgconfig/{xatracker,d3d}.pc; do
++      if [ -f "$dev/$pc" ]; then
++        substituteInPlace "$dev/$pc" --replace $out $drivers
++        mv $dev/$pc $driversdev/$pc
++      fi
++    done
++
++    # NAR doesn't support hard links, so convert them to symlinks to save space.
++    jdupes --hard-links --link-soft --recurse "$drivers"
++
++    # add RPATH so the drivers can find the moved libgallium and libdricore9
++    # moved here to avoid problems with stripping patchelfed files
++    for lib in $drivers/lib/*.so* $drivers/lib/*/*.so*; do
++      if [[ ! -L "$lib" ]]; then
++        patchelf --set-rpath "$(patchelf --print-rpath $lib):$drivers/lib" "$lib"
++      fi
++    done
++    # add RPATH here so Zink can find libvulkan.so
++    ${lib.optionalString haveZink ''
++      patchelf --add-rpath ${vulkan-loader}/lib $drivers/lib/dri/zink_dri.so
++    ''}
++  '';
++
++  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.isDarwin [ "-fno-common" ] ++ lib.optionals enableOpenCL [
++    "-UPIPE_SEARCH_DIR"
++    "-DPIPE_SEARCH_DIR=\"${placeholder "opencl"}/lib/gallium-pipe\""
++  ]);
++
++  passthru = {
++    inherit (libglvnd) driverLink;
++    inherit llvmPackages;
++
++    libdrm = if withLibdrm then libdrm else null;
++
++    tests = lib.optionalAttrs stdenv.isLinux {
++      devDoesNotDependOnLLVM = stdenv.mkDerivation {
++        name = "mesa-dev-does-not-depend-on-llvm";
++        buildCommand = ''
++          echo ${self.dev} >>$out
++        '';
++        disallowedRequisites = [ llvmPackages.llvm self.drivers ];
++      };
++    };
++  };
++
++  meta = with lib; {
++    description = "An open source 3D graphics library";
++    longDescription = ''
++      The Mesa project began as an open-source implementation of the OpenGL
++      specification - a system for rendering interactive 3D graphics. Over the
++      years the project has grown to implement more graphics APIs, including
++      OpenGL ES (versions 1, 2, 3), OpenCL, OpenMAX, VDPAU, VA API, XvMC, and
++      Vulkan.  A variety of device drivers allows the Mesa libraries to be used
++      in many different environments ranging from software emulation to
++      complete hardware acceleration for modern GPUs.
++    '';
++    homepage = "https://www.mesa3d.org/";
++    changelog = "https://www.mesa3d.org/relnotes/${version}.html";
++    license = licenses.mit; # X11 variant, in most files
++    platforms = platforms.mesaPlatforms;
++    maintainers = with maintainers; [ primeos vcunat ]; # Help is welcome :)
++  };
++};
++
++in self
+diff --git a/pkgs/development/libraries/mesa/generic.nix b/pkgs/development/libraries/mesa/generic.nix
+deleted file mode 100644
+index ea7c1cb8b7b5..000000000000
+--- a/pkgs/development/libraries/mesa/generic.nix
++++ /dev/null
+@@ -1,377 +0,0 @@
+-{ version, hash }:
+-
+-{ stdenv, lib, fetchurl, fetchpatch
+-, meson, pkg-config, ninja
+-, intltool, bison, flex, file, python3Packages, wayland-scanner
+-, expat, libdrm, xorg, wayland, wayland-protocols, openssl
+-, llvmPackages_15, libffi, libomxil-bellagio, libva-minimal
+-, libelf, libvdpau
+-, libglvnd, libunwind
+-, vulkan-loader, glslang
+-, galliumDrivers ?
+-  if stdenv.isLinux then
+-    [
+-      "d3d12" # WSL emulated GPU (aka Dozen)
+-      "nouveau" # Nvidia
+-      "radeonsi" # new AMD (GCN+)
+-      "r300" # very old AMD
+-      "r600" # less old AMD
+-      "swrast" # software renderer (aka LLVMPipe)
+-      "svga" # VMWare virtualized GPU
+-      "virgl" # QEMU virtualized GPU (aka VirGL)
+-      "zink" # generic OpenGL over Vulkan, experimental
+-    ] ++ lib.optionals (stdenv.isAarch64 || stdenv.isAarch32) [
+-      "etnaviv" # Vivante GPU designs (mostly NXP/Marvell SoCs)
+-      "freedreno" # Qualcomm Adreno (all Qualcomm SoCs)
+-      "lima" # ARM Mali 4xx
+-      "panfrost" # ARM Mali Midgard and up (T/G series)
+-      "vc4" # Broadcom VC4 (Raspberry Pi 0-3)
+-    ] ++ lib.optionals stdenv.isAarch64 [
+-      "tegra" # Nvidia Tegra SoCs
+-      "v3d" # Broadcom VC5 (Raspberry Pi 4)
+-    ] ++ lib.optionals stdenv.hostPlatform.isx86 [
+-      "iris" # new Intel, could work on non-x86 with PCIe cards, but doesn't build as of 22.3.4
+-      "crocus" # Intel legacy, x86 only
+-    ]
+-  else [ "auto" ]
+-, vulkanDrivers ?
+-  if stdenv.isLinux then
+-    [
+-      "amd" # AMD (aka RADV)
+-      "microsoft-experimental" # WSL virtualized GPU (aka DZN/Dozen)
+-      "swrast" # software renderer (aka Lavapipe)
+-    ]
+-    ++ lib.optionals (stdenv.hostPlatform.isAarch -> lib.versionAtLeast stdenv.hostPlatform.parsed.cpu.version "6") [
+-      # QEMU virtualized GPU (aka VirGL)
+-      # Requires ATOMIC_INT_LOCK_FREE == 2.
+-      "virtio-experimental"
+-    ]
+-    ++ lib.optionals stdenv.isAarch64 [
+-      "broadcom" # Broadcom VC5 (Raspberry Pi 4, aka V3D)
+-      "freedreno" # Qualcomm Adreno (all Qualcomm SoCs)
+-      "imagination-experimental" # PowerVR Rogue (currently N/A)
+-      "panfrost" # ARM Mali Midgard and up (T/G series)
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isx86 [
+-      "intel" # Intel (aka ANV), could work on non-x86 with PCIe cards, but doesn't build
+-      "intel_hasvk" # Intel Haswell/Broadwell, "legacy" Vulkan driver (https://www.phoronix.com/news/Intel-HasVK-Drop-Dead-Code)
+-    ]
+-  else [ "auto" ]
+-, eglPlatforms ? [ "x11" ] ++ lib.optionals stdenv.isLinux [ "wayland" ]
+-, vulkanLayers ? lib.optionals (!stdenv.isDarwin) [ "device-select" "overlay" "intel-nullhw" ] # No Vulkan support on Darwin
+-, OpenGL, Xplugin
+-, withValgrind ? lib.meta.availableOn stdenv.hostPlatform valgrind-light && !valgrind-light.meta.broken, valgrind-light
+-, enableGalliumNine ? stdenv.isLinux
+-, enableOSMesa ? stdenv.isLinux
+-, enableOpenCL ? stdenv.isLinux && stdenv.isx86_64
+-, enablePatentEncumberedCodecs ? true
+-, libclc
+-, jdupes
+-, rustc
+-, rust-bindgen
+-, spirv-llvm-translator
+-, zstd
+-, directx-headers
+-, udev
+-}:
+-
+-/** Packaging design:
+-  - The basic mesa ($out) contains headers and libraries (GLU is in libGLU now).
+-    This or the mesa attribute (which also contains GLU) are small (~ 2 MB, mostly headers)
+-    and are designed to be the buildInput of other packages.
+-  - DRI drivers are compiled into $drivers output, which is much bigger and
+-    depends on LLVM. These should be searched at runtime in
+-    "/run/opengl-driver{,-32}/lib/*" and so are kind-of impure (given by NixOS).
+-    (I suppose on non-NixOS one would create the appropriate symlinks from there.)
+-  - libOSMesa is in $osmesa (~4 MB)
+-*/
+-
+-let
+-  # Release calendar: https://www.mesa3d.org/release-calendar.html
+-  # Release frequency: https://www.mesa3d.org/releasing.html#schedule
+-  branch = lib.versions.major version;
+-
+-  withLibdrm = lib.meta.availableOn stdenv.hostPlatform libdrm;
+-
+-  llvmPackages = llvmPackages_15;
+-  # Align all the Mesa versions used. Required to prevent explosions when
+-  # two different LLVMs are loaded in the same process.
+-  # FIXME: these should really go into some sort of versioned LLVM package set
+-  rust-bindgen' = rust-bindgen.override {
+-    rust-bindgen-unwrapped = rust-bindgen.unwrapped.override {
+-      clang = llvmPackages.clang;
+-    };
+-  };
+-  spirv-llvm-translator' = spirv-llvm-translator.override {
+-    inherit (llvmPackages) llvm;
+-  };
+-
+-  haveWayland = lib.elem "wayland" eglPlatforms;
+-  haveZink = lib.elem "zink" galliumDrivers;
+-  haveDozen = (lib.elem "d3d12" galliumDrivers) || (lib.elem "microsoft-experimental" vulkanDrivers);
+-self = stdenv.mkDerivation {
+-  pname = "mesa";
+-  inherit version;
+-
+-  src = fetchurl {
+-    urls = [
+-      "https://archive.mesa3d.org/mesa-${version}.tar.xz"
+-      "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
+-      "ftp://ftp.freedesktop.org/pub/mesa/mesa-${version}.tar.xz"
+-      "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
+-      "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+-    ];
+-    inherit hash;
+-  };
+-
+-  # TODO:
+-  #  revive ./dricore-gallium.patch when it gets ported (from Ubuntu), as it saved
+-  #  ~35 MB in $drivers; watch https://launchpad.net/ubuntu/+source/mesa/+changelog
+-  patches = [
+-    # fixes pkgsMusl.mesa build
+-    ./musl.patch
+-
+-    ./opencl.patch
+-    ./disk_cache-include-dri-driver-path-in-cache-key.patch
+-  ];
+-
+-  postPatch = ''
+-    patchShebangs .
+-
+-    # The drirc.d directory cannot be installed to $drivers as that would cause a cyclic dependency:
+-    substituteInPlace src/util/xmlconfig.c --replace \
+-      'DATADIR "/drirc.d"' '"${placeholder "out"}/share/drirc.d"'
+-    substituteInPlace src/util/meson.build --replace \
+-      "get_option('datadir')" "'${placeholder "out"}/share'"
+-    substituteInPlace src/amd/vulkan/meson.build --replace \
+-      "get_option('datadir')" "'${placeholder "out"}/share'"
+-  ''
+-  # TODO: can be removed >= 23.0.4 (most likely)
+-  # https://gitlab.freedesktop.org/mesa/mesa/-/commit/035aa34ed5eb418339c0e2d2
+-  + ''
+-    sed '/--size_t-is-usize/d' -i src/gallium/frontends/rusticl/meson.build
+-  '';
+-
+-  outputs = [ "out" "dev" "drivers" ]
+-    ++ lib.optional enableOSMesa "osmesa"
+-    ++ lib.optional stdenv.isLinux "driversdev"
+-    ++ lib.optional enableOpenCL "opencl"
+-    # the Dozen drivers depend on libspirv2dxil, but link it statically, and
+-    # libspirv2dxil itself is pretty chonky, so relocate it to its own output
+-    # in case anything wants to use it at some point
+-    ++ lib.optional haveDozen "spirv2dxil";
+-
+-  # FIXME: this fixes rusticl/iris segfaulting on startup, _somehow_.
+-  # Needs more investigating.
+-  separateDebugInfo = true;
+-
+-  preConfigure = ''
+-    PATH=${llvmPackages.libllvm.dev}/bin:$PATH
+-  '';
+-
+-  # TODO: Figure out how to enable opencl without having a runtime dependency on clang
+-  mesonFlags = [
+-    "--sysconfdir=/etc"
+-    "--datadir=${placeholder "drivers"}/share" # Vendor files
+-
+-    # Don't build in debug mode
+-    # https://gitlab.freedesktop.org/mesa/mesa/blob/master/docs/meson.html#L327
+-    "-Db_ndebug=true"
+-
+-    "-Ddisk-cache-key=${placeholder "drivers"}"
+-    "-Ddri-search-path=${libglvnd.driverLink}/lib/dri"
+-
+-    "-Dplatforms=${lib.concatStringsSep "," eglPlatforms}"
+-    "-Dgallium-drivers=${lib.concatStringsSep "," galliumDrivers}"
+-    "-Dvulkan-drivers=${lib.concatStringsSep "," vulkanDrivers}"
+-
+-    "-Ddri-drivers-path=${placeholder "drivers"}/lib/dri"
+-    "-Dvdpau-libs-path=${placeholder "drivers"}/lib/vdpau"
+-    "-Domx-libs-path=${placeholder "drivers"}/lib/bellagio"
+-    "-Dva-libs-path=${placeholder "drivers"}/lib/dri"
+-    "-Dd3d-drivers-path=${placeholder "drivers"}/lib/d3d"
+-
+-    "-Dgallium-nine=${lib.boolToString enableGalliumNine}" # Direct3D in Wine
+-    "-Dosmesa=${lib.boolToString enableOSMesa}" # used by wine
+-    "-Dmicrosoft-clc=disabled" # Only relevant on Windows (OpenCL 1.2 API on top of D3D12)
+-
+-    # To enable non-mesa gbm backends to be found (e.g. Nvidia)
+-    "-Dgbm-backends-path=${libglvnd.driverLink}/lib/gbm:${placeholder "out"}/lib/gbm"
+-  ] ++ lib.optionals stdenv.isLinux [
+-    "-Dglvnd=true"
+-
+-    # Enable RT for Intel hardware
+-    "-Dintel-clc=enabled"
+-  ] ++ lib.optionals enableOpenCL [
+-    # Clover, old OpenCL frontend
+-    "-Dgallium-opencl=icd"
+-    "-Dopencl-spirv=true"
+-
+-    # Rusticl, new OpenCL frontend
+-    "-Dgallium-rusticl=true" "-Drust_std=2021"
+-    "-Dclang-libdir=${llvmPackages.clang-unwrapped.lib}/lib"
+-  ] ++ lib.optional enablePatentEncumberedCodecs
+-    "-Dvideo-codecs=h264dec,h264enc,h265dec,h265enc,vc1dec"
+-  ++ lib.optional (vulkanLayers != []) "-D vulkan-layers=${builtins.concatStringsSep "," vulkanLayers}";
+-
+-  buildInputs = with xorg; [
+-    expat llvmPackages.libllvm libglvnd xorgproto
+-    libX11 libXext libxcb libXt libXfixes libxshmfence libXrandr
+-    libffi libvdpau libelf libXvMC
+-    libpthreadstubs openssl /*or another sha1 provider*/
+-    zstd
+-  ] ++ lib.optionals haveWayland [ wayland wayland-protocols ]
+-    ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal udev ]
+-    ++ lib.optionals stdenv.isDarwin [ libunwind ]
+-    ++ lib.optionals enableOpenCL [ libclc llvmPackages.clang llvmPackages.clang-unwrapped rustc rust-bindgen' spirv-llvm-translator' ]
+-    ++ lib.optional withValgrind valgrind-light
+-    ++ lib.optional haveZink vulkan-loader
+-    ++ lib.optional haveDozen directx-headers;
+-
+-  depsBuildBuild = [ pkg-config ];
+-
+-  nativeBuildInputs = [
+-    meson pkg-config ninja
+-    intltool bison flex file
+-    python3Packages.python python3Packages.mako python3Packages.ply
+-    jdupes glslang
+-  ] ++ lib.optional haveWayland wayland-scanner;
+-
+-  propagatedBuildInputs = with xorg; [
+-    libXdamage libXxf86vm
+-  ] ++ lib.optional withLibdrm libdrm
+-    ++ lib.optionals stdenv.isDarwin [ OpenGL Xplugin ];
+-
+-  doCheck = false;
+-
+-  postInstall = ''
+-    # Some installs don't have any drivers so this directory is never created.
+-    mkdir -p $drivers $osmesa
+-  '' + lib.optionalString stdenv.isLinux ''
+-    mkdir -p $drivers/lib
+-
+-    if [ -n "$(shopt -s nullglob; echo "$out/lib/libxatracker"*)" -o -n "$(shopt -s nullglob; echo "$out/lib/libvulkan_"*)" ]; then
+-      # move gallium-related stuff to $drivers, so $out doesn't depend on LLVM
+-      mv -t $drivers/lib       \
+-        $out/lib/libxatracker* \
+-        $out/lib/libvulkan_*
+-    fi
+-
+-    if [ -n "$(shopt -s nullglob; echo "$out"/lib/lib*_mesa*)" ]; then
+-      # Move other drivers to a separate output
+-      mv -t $drivers/lib $out/lib/lib*_mesa*
+-    fi
+-
+-    # Update search path used by glvnd
+-    for js in $drivers/share/glvnd/egl_vendor.d/*.json; do
+-      substituteInPlace "$js" --replace '"libEGL_' '"'"$drivers/lib/libEGL_"
+-    done
+-
+-    # Update search path used by Vulkan (it's pointing to $out but
+-    # drivers are in $drivers)
+-    for js in $drivers/share/vulkan/icd.d/*.json; do
+-      substituteInPlace "$js" --replace "$out" "$drivers"
+-    done
+-  '' + lib.optionalString enableOpenCL ''
+-    # Move OpenCL stuff
+-    mkdir -p $opencl/lib
+-    mv -t "$opencl/lib/"     \
+-      $out/lib/gallium-pipe   \
+-      $out/lib/lib*OpenCL*
+-
+-    # We construct our own .icd files that contain absolute paths.
+-    mkdir -p $opencl/etc/OpenCL/vendors/
+-    echo $opencl/lib/libMesaOpenCL.so > $opencl/etc/OpenCL/vendors/mesa.icd
+-    echo $opencl/lib/libRusticlOpenCL.so > $opencl/etc/OpenCL/vendors/rusticl.icd
+-  '' + lib.optionalString enableOSMesa ''
+-    # move libOSMesa to $osmesa, as it's relatively big
+-    mkdir -p $osmesa/lib
+-    mv -t $osmesa/lib/ $out/lib/libOSMesa*
+-  '' + lib.optionalString (vulkanLayers != []) ''
+-    mv -t $drivers/lib $out/lib/libVkLayer*
+-    for js in $drivers/share/vulkan/{im,ex}plicit_layer.d/*.json; do
+-      substituteInPlace "$js" --replace '"libVkLayer_' '"'"$drivers/lib/libVkLayer_"
+-    done
+-  '' + lib.optionalString haveDozen ''
+-    mkdir -p $spirv2dxil/{bin,lib}
+-    mv -t $spirv2dxil/lib $out/lib/libspirv_to_dxil*
+-    mv -t $spirv2dxil/bin $out/bin/spirv2dxil
+-  '';
+-
+-  postFixup = lib.optionalString stdenv.isLinux ''
+-    # set the default search path for DRI drivers; used e.g. by X server
+-    substituteInPlace "$dev/lib/pkgconfig/dri.pc" --replace "$drivers" "${libglvnd.driverLink}"
+-    [ -f "$dev/lib/pkgconfig/d3d.pc" ] && substituteInPlace "$dev/lib/pkgconfig/d3d.pc" --replace "$drivers" "${libglvnd.driverLink}"
+-
+-    # remove pkgconfig files for GL/EGL; they are provided by libGL.
+-    rm -f $dev/lib/pkgconfig/{gl,egl}.pc
+-
+-    # Move development files for libraries in $drivers to $driversdev
+-    mkdir -p $driversdev/include
+-    mv $dev/include/xa_* $dev/include/d3d* -t $driversdev/include || true
+-    mkdir -p $driversdev/lib/pkgconfig
+-    for pc in lib/pkgconfig/{xatracker,d3d}.pc; do
+-      if [ -f "$dev/$pc" ]; then
+-        substituteInPlace "$dev/$pc" --replace $out $drivers
+-        mv $dev/$pc $driversdev/$pc
+-      fi
+-    done
+-
+-    # NAR doesn't support hard links, so convert them to symlinks to save space.
+-    jdupes --hard-links --link-soft --recurse "$drivers"
+-
+-    # add RPATH so the drivers can find the moved libgallium and libdricore9
+-    # moved here to avoid problems with stripping patchelfed files
+-    for lib in $drivers/lib/*.so* $drivers/lib/*/*.so*; do
+-      if [[ ! -L "$lib" ]]; then
+-        patchelf --set-rpath "$(patchelf --print-rpath $lib):$drivers/lib" "$lib"
+-      fi
+-    done
+-    # add RPATH here so Zink can find libvulkan.so
+-    ${lib.optionalString haveZink ''
+-      patchelf --add-rpath ${vulkan-loader}/lib $drivers/lib/dri/zink_dri.so
+-    ''}
+-  '';
+-
+-  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.isDarwin [ "-fno-common" ] ++ lib.optionals enableOpenCL [
+-    "-UPIPE_SEARCH_DIR"
+-    "-DPIPE_SEARCH_DIR=\"${placeholder "opencl"}/lib/gallium-pipe\""
+-  ]);
+-
+-  passthru = {
+-    inherit (libglvnd) driverLink;
+-    inherit llvmPackages;
+-
+-    libdrm = if withLibdrm then libdrm else null;
+-
+-    tests = lib.optionalAttrs stdenv.isLinux {
+-      devDoesNotDependOnLLVM = stdenv.mkDerivation {
+-        name = "mesa-dev-does-not-depend-on-llvm";
+-        buildCommand = ''
+-          echo ${self.dev} >>$out
+-        '';
+-        disallowedRequisites = [ llvmPackages.llvm self.drivers ];
+-      };
+-    };
+-  };
+-
+-  meta = with lib; {
+-    description = "An open source 3D graphics library";
+-    longDescription = ''
+-      The Mesa project began as an open-source implementation of the OpenGL
+-      specification - a system for rendering interactive 3D graphics. Over the
+-      years the project has grown to implement more graphics APIs, including
+-      OpenGL ES (versions 1, 2, 3), OpenCL, OpenMAX, VDPAU, VA API, XvMC, and
+-      Vulkan.  A variety of device drivers allows the Mesa libraries to be used
+-      in many different environments ranging from software emulation to
+-      complete hardware acceleration for modern GPUs.
+-    '';
+-    homepage = "https://www.mesa3d.org/";
+-    changelog = "https://www.mesa3d.org/relnotes/${version}.html";
+-    license = licenses.mit; # X11 variant, in most files
+-    platforms = platforms.mesaPlatforms;
+-    maintainers = with maintainers; [ primeos vcunat ]; # Help is welcome :)
+-  };
+-};
+-
+-in self
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bdecfddf8bed..53858e2ea435 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22991,17 +22991,10 @@ with pkgs;
+   # Default libGLU
+   libGLU = mesa_glu;
+ 
+-  # Keep Mesa 22.3 for now because 23.0 does not build on Darwin.
+-  # FIXME: remove, also investigate why we even need Mesa on Darwin.
+-  mesa_22_3 = darwin.apple_sdk_11_0.callPackage ../development/libraries/mesa/22.3.nix {
++  mesa = darwin.apple_sdk_11_0.callPackage ../development/libraries/mesa {
+     inherit (darwin.apple_sdk_11_0.frameworks) OpenGL;
+     inherit (darwin.apple_sdk_11_0.libs) Xplugin;
+   };
+-  mesa_23_0 = darwin.apple_sdk_11_0.callPackage ../development/libraries/mesa/23.0.nix {
+-    inherit (darwin.apple_sdk_11_0.frameworks) OpenGL;
+-    inherit (darwin.apple_sdk_11_0.libs) Xplugin;
+-  };
+-  mesa = if stdenv.isDarwin then mesa_22_3 else mesa_23_0;
+ 
+   mesa_glu =  callPackage ../development/libraries/mesa-glu {
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
