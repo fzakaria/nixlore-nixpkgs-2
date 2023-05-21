@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.eth-hash: fix the build by not depending on safe-pysha3
-Date: Sun, 21 May 2023 22:16:39 +0000
-Message-ID: <233264.c1556308258@nixpkgs.nixlore.dev>
-In-Reply-To: <233264@nixpkgs.nixlore.dev>
-References: <233264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trino-cli: 416 -> 418
+Date: Sun, 21 May 2023 22:21:10 +0000
+Message-ID: <233205.merged.1684707670@nixpkgs.nixlore.dev>
+In-Reply-To: <233205@nixpkgs.nixlore.dev>
+References: <233205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233264#issuecomment-1556308258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233205
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thats why there is no rebuild ``error: matplotlib-3.7.0 not supported for interpreter python3.8``
+Merged into master as e8580e427e95216437374e812568569e88ff870f.
