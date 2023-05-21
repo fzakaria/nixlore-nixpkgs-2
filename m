@@ -1,15 +1,27 @@
-From: "ruby0b" <ruby0b@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.glualint: init at 1.24.1
-Date: Sat, 20 May 2023 23:39:21 +0000
-Message-ID: <222356.closed.1684625961@nixpkgs.nixlore.dev>
-In-Reply-To: <222356@nixpkgs.nixlore.dev>
-References: <222356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
+Date: Sun, 21 May 2023 14:39:19 +0000
+Message-ID: <222536.rc1199778775@nixpkgs.nixlore.dev>
+In-Reply-To: <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
+References: <222536@nixpkgs.nixlore.dev> <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222356
-X-GitHub-Login: ruby0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1199778775
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+> @@ -1,222 +1,1190 @@
+> [...]
+> -        defaultText = literalExpression "config.system.nixos.distroId";
+> -        example = "mySpecialSSID";
+> -        type = types.str;
+> -        description = lib.mdDoc "SSID to be used in IEEE 802.11 management frames.";
+> -      };
+> +          For each radio, hostapd requires a separate logical interface (like wlp3s0, wlp3s1, ...).
+> +          A default interface is usually be created automatically by your system, but to use
+> +          multiple radios with a single device, you will likely have to use {command}`iw` to create
+
+I believe there's `networking.wlanInterfaces` for this. It would be better to recommend the declarative approach.
