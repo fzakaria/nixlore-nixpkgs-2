@@ -1,8 +1,8 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Remove outdated protobuf versions
-Date: Sun, 21 May 2023 21:54:47 +0000
-Message-ID: <193370.reopened.1684706087@nixpkgs.nixlore.dev>
+Date: Sun, 21 May 2023 21:55:06 +0000
+Message-ID: <193370.closed.1684706106@nixpkgs.nixlore.dev>
 In-Reply-To: <193370@nixpkgs.nixlore.dev>
 References: <193370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
