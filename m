@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gloox: 1.0.26 -> 1.0.27
-Date: Sun, 21 May 2023 06:41:07 +0000
-Message-ID: <233160.patch.dd3b15fdc20c@nixpkgs.nixlore.dev>
-In-Reply-To: <233160@nixpkgs.nixlore.dev>
-References: <233160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: 0.20.1 -> 0.20.3
+Date: Sun, 21 May 2023 06:48:25 +0000
+Message-ID: <233159.r1435481133@nixpkgs.nixlore.dev>
+In-Reply-To: <233159@nixpkgs.nixlore.dev>
+References: <233159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233160/commits/dd3b15fdc20c371290e9e124094e88e957786e9a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233159#pullrequestreview-1435481133
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gloox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/gloox/default.nix b/pkgs/development/libraries/gloox/default.nix
-index e1c05548ff96..bb2ff11be3d8 100644
---- a/pkgs/development/libraries/gloox/default.nix
-+++ b/pkgs/development/libraries/gloox/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec{
-   pname = "gloox";
--  version = "1.0.26";
-+  version = "1.0.27";
- 
-   src = fetchurl {
-     url = "https://camaya.net/download/gloox-${version}.tar.bz2";
--    sha256 = "sha256-a0WzkNOwNGo89swRjVzK/N8Q1RvlegKwB27fBkAzq28=";
-+    sha256 = "sha256-C4tzcUObxY2eUThLYWyWSxi3tBuHrxt4VRBDgO2ob/s=";
-   };
- 
-   # needed since gcc12
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
