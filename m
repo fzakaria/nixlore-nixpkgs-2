@@ -1,19 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ockam: init at 0.87.0
-Date: Sun, 21 May 2023 22:13:54 +0000
-Message-ID: <233279.c1556307459@nixpkgs.nixlore.dev>
-In-Reply-To: <233279@nixpkgs.nixlore.dev>
-References: <233279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.eth-hash: fix the build by not depending on safe-pysha3
+Date: Sun, 21 May 2023 22:16:39 +0000
+Message-ID: <233264.c1556308258@nixpkgs.nixlore.dev>
+In-Reply-To: <233264@nixpkgs.nixlore.dev>
+References: <233264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233279#issuecomment-1556307459
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233264#issuecomment-1556308258
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- ockam
+thats why there is no rebuild ``error: matplotlib-3.7.0 not supported for interpreter python3.8``
