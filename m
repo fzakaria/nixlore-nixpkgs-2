@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2c: init at 1.7.0
-Date: Sun, 21 May 2023 13:52:13 +0000
-Message-ID: <233056.merged.1684677133@nixpkgs.nixlore.dev>
-In-Reply-To: <233056@nixpkgs.nixlore.dev>
-References: <233056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubestroyer: init at 0.2
+Date: Sun, 21 May 2023 13:55:02 +0000
+Message-ID: <233233.c1556186526@nixpkgs.nixlore.dev>
+In-Reply-To: <233233@nixpkgs.nixlore.dev>
+References: <233233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233056
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233233#issuecomment-1556186526
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f290ce1d53addeb3e9cc13b65bd7ce811614b862.
+Result of `nixpkgs-review pr 233233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kubestroyer
