@@ -1,19 +1,17 @@
-From: "mokrinsky" <mokrinsky@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: fix darwin build
-Date: Sun, 21 May 2023 02:55:21 +0000
-Message-ID: <233136.c1556069632@nixpkgs.nixlore.dev>
-In-Reply-To: <233136@nixpkgs.nixlore.dev>
-References: <233136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-compose: 0.43.1 -> 0.45.0
+Date: Sun, 21 May 2023 02:58:49 +0000
+Message-ID: <233125.r1435466630@nixpkgs.nixlore.dev>
+In-Reply-To: <233125@nixpkgs.nixlore.dev>
+References: <233125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233136#issuecomment-1556069632
-X-GitHub-Login: mokrinsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233125#pullrequestreview-1435466630
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233136` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- wezterm
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
