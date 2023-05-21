@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Conan 2.0 (`nixos-unstable`)
-Date: Sun, 21 May 2023 08:31:02 +0000
-Message-ID: <228361.c1556118203@nixpkgs.nixlore.dev>
-In-Reply-To: <228361@nixpkgs.nixlore.dev>
-References: <228361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yai: init at 0.6.0
+Date: Sun, 21 May 2023 22:07:46 +0000
+Message-ID: <228289.merged.1684706866@nixpkgs.nixlore.dev>
+In-Reply-To: <228289@nixpkgs.nixlore.dev>
+References: <228289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228361#issuecomment-1556118203
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228289
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> would you happen to have any insight about it?
-
-Not sure, what's going on.
+Merged into master as 531051bd179b33ddb56aba05dbc117927a3b4385.
