@@ -1,44 +1,121 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "Gabriel Fontes" <hi@m7.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests/headscale: test improvements
-Date: Sun, 21 May 2023 04:41:29 +0000
-Message-ID: <233151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/headscale: test improvements
+Date: Sun, 21 May 2023 04:41:30 +0000
+Message-ID: <233151.patch.d18612fa7cc1@nixpkgs.nixlore.dev>
+In-Reply-To: <233151@nixpkgs.nixlore.dev>
+References: <233151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233151/commits/d18612fa7cc15c35f7e3c1bd5e31f23c851b0032
 X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The test covers actual headscale+tailscale usage now.
-
-###### Description of changes
-
-We need a custom DERP for the tests to run without internet access; it's pretty easy to setup, but it requires the headscale server to be served through https. For that, we generate a self-signed tls cert, and set nginx in front of it.
-
-I've also added the test to headscale package's passthru, so that it runs on future headscale PRs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233151
-base-commit: 0d324083df5fbf7399c6c2b953781dc4346d0486
+ nixos/tests/headscale.nix | 95 ++++++++++++++++++++++++++++++++-------
+ 1 file changed, 80 insertions(+), 15 deletions(-)
+
+diff --git a/nixos/tests/headscale.nix b/nixos/tests/headscale.nix
+index a3d0155cad35..80188b65dbfc 100644
+--- a/nixos/tests/headscale.nix
++++ b/nixos/tests/headscale.nix
+@@ -1,17 +1,82 @@
+-import ./make-test-python.nix ({ pkgs, lib, ... }: {
+-  name = "headscale";
+-  meta.maintainers = with lib.maintainers; [ misterio77 ];
++import ./make-test-python.nix ({ pkgs, lib, ... }:
++  let
++    tls-cert =
++      pkgs.runCommand "selfSignedCerts" { buildInputs = [ pkgs.openssl ]; } ''
++        openssl req \
++          -x509 -newkey rsa:4096 -sha256 -days 365 \
++          -nodes -out cert.pem -keyout key.pem \
++          -subj '/CN=headscale' -addext "subjectAltName=DNS:headscale"
+ 
+-  nodes.machine = { ... }: {
+-    services.headscale.enable = true;
+-    environment.systemPackages = [ pkgs.headscale ];
+-  };
++        mkdir -p $out
++        cp key.pem cert.pem $out
++      '';
++  in {
++    name = "headscale";
++    meta.maintainers = with lib.maintainers; [ misterio77 ];
+ 
+-  testScript = ''
+-    machine.wait_for_unit("headscale")
+-    machine.wait_for_open_port(8080)
+-    # Test basic functionality
+-    machine.succeed("headscale namespaces create test")
+-    machine.succeed("headscale preauthkeys -u test create")
+-  '';
+-})
++    nodes = let
++      headscalePort = 8080;
++      stunPort = 3478;
++      peer = {
++        services.tailscale.enable = true;
++        security.pki.certificateFiles = [ "${tls-cert}/cert.pem" ];
++      };
++    in {
++      peer1 = peer;
++      peer2 = peer;
++
++      headscale = {
++        services = {
++          headscale = {
++            enable = true;
++            port = headscalePort;
++            settings = {
++              server_url = "https://headscale";
++              ip_prefixes = [ "100.64.0.0/10" ];
++              derp.server = {
++                enabled = true;
++                region_id = 999;
++                stun_listen_addr = "0.0.0.0:${toString stunPort}";
++              };
++            };
++          };
++          nginx = {
++            enable = true;
++            virtualHosts.headscale = {
++              addSSL = true;
++              sslCertificate = "${tls-cert}/cert.pem";
++              sslCertificateKey = "${tls-cert}/key.pem";
++              locations."/" = {
++                proxyPass = "http://127.0.0.1:${toString headscalePort}";
++                proxyWebsockets = true;
++              };
++            };
++          };
++        };
++        networking.firewall = {
++          allowedTCPPorts = [ 80 443 ];
++          allowedUDPPorts = [ stunPort ];
++        };
++        environment.systemPackages = [ pkgs.headscale ];
++      };
++    };
++
++    testScript = ''
++      start_all()
++      headscale.wait_for_unit("headscale")
++      headscale.wait_for_open_port(443)
++
++      # Create headscale user and preauth-key
++      headscale.succeed("headscale users create test")
++      authkey = headscale.succeed("headscale preauthkeys -u test create --reusable")
++
++      # Connect peers
++      up_cmd = f"tailscale up --login-server 'https://headscale' --auth-key {authkey}"
++      peer1.execute(up_cmd)
++      peer2.execute(up_cmd)
++
++      # Check that they are reachable from the tailnet
++      peer1.wait_until_succeeds("tailscale ping peer2")
++      peer2.wait_until_succeeds("tailscale ping peer1")
++    '';
++  })
