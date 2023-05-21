@@ -1,110 +1,44 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minimal-bootstrap.gnugrep: init at 2.4
-Date: Sun, 21 May 2023 23:45:17 +0000
-Message-ID: <233323.patch.8586478e1744@nixpkgs.nixlore.dev>
-In-Reply-To: <233323@nixpkgs.nixlore.dev>
-References: <233323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fwupd: 1.8.15 -> 1.9.2
+Date: Sun, 21 May 2023 23:45:30 +0000
+Message-ID: <233324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233323/commits/8586478e174493b4eff3ef4904e814a0480aecf4
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233324
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/minimal-bootstrap/default.nix       |  6 ++
- .../minimal-bootstrap/gnugrep/default.nix     | 60 +++++++++++++++++++
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gnugrep/default.nix
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 423f9e3f5651..1a5f85e79a15 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -15,6 +15,11 @@ lib.makeScope
- 
-     coreutils = callPackage ./coreutils { tinycc = tinycc-mes; };
- 
-+    gnugrep = callPackage ./gnugrep {
-+      bash = bash_2_05;
-+      tinycc = tinycc-mes;
-+    };
-+
-     gnumake = callPackage ./gnumake { tinycc = tinycc-mes; };
- 
-     gnupatch = callPackage ./gnupatch { tinycc = tinycc-mes; };
-@@ -40,6 +45,7 @@ lib.makeScope
- 
-     test = kaem.runCommand "minimal-bootstrap-test" {} ''
-       echo ${bash_2_05.tests.get-version}
-+      echo ${gnugrep.tests.get-version}
-       echo ${gnused.tests.get-version}
-       echo ${mes.compiler.tests.get-version}
-       echo ${tinycc-mes.compiler.tests.chain}
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/default.nix
-new file mode 100644
-index 000000000000..434b92fafe6f
---- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/default.nix
-@@ -0,0 +1,60 @@
-+{ lib
-+, fetchurl
-+, bash
-+, tinycc
-+, gnumake
-+}:
-+let
-+  pname = "gnugrep";
-+  version = "2.4";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/grep/grep-${version}.tar.gz";
-+    sha256 = "05iayw5sfclc476vpviz67hdy03na0pz2kb5csa50232nfx34853";
-+  };
-+
-+  # Thanks to the live-bootstrap project!
-+  # See https://github.com/fosslinux/live-bootstrap/blob/1bc4296091c51f53a5598050c8956d16e945b0f5/sysa/grep-2.4
-+  makefile = fetchurl {
-+    url = "https://github.com/fosslinux/live-bootstrap/raw/1bc4296091c51f53a5598050c8956d16e945b0f5/sysa/grep-2.4/mk/main.mk";
-+    sha256 = "08an9ljlqry3p15w28hahm6swnd3jxizsd2188przvvsj093j91k";
-+  };
-+in
-+bash.runCommand "${pname}-${version}" {
-+  inherit pname version;
-+
-+  nativeBuildInputs = [
-+    tinycc.compiler
-+    gnumake
-+  ];
-+
-+  passthru.tests.get-version = result:
-+    bash.runCommand "${pname}-get-version-${version}" {} ''
-+      ${result}/bin/grep --version
-+      mkdir ''${out}
-+    '';
-+
-+  meta = with lib; {
-+    description = "GNU implementation of the Unix grep command";
-+    homepage = "https://www.gnu.org/software/grep";
-+    license = licenses.gpl3Plus;
-+    maintainers = teams.minimal-bootstrap.members;
-+    mainProgram = "grep";
-+    platforms = platforms.unix;
-+  };
-+} ''
-+  # Unpack
-+  ungz --file ${src} --output grep.tar
-+  untar --file grep.tar
-+  rm grep.tar
-+  cd grep-${version}
-+
-+  # Configure
-+  cp ${makefile} Makefile
-+
-+  # Build
-+  make CC="tcc -static -B ${tinycc.libs}/lib"
-+
-+  # Install
-+  make install PREFIX=$out
-+''
+Release notes:
+* https://github.com/fwupd/fwupd/releases/tag/1.9.1
+* https://github.com/fwupd/fwupd/releases/tag/1.9.2
+
+Ping @jtojnar @zhaofengli
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233324
+base-commit: 25cf9f5c7aa6f5ef2cdebb16ab4f8d087748523b
