@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-dock: 0.3.3 -> 0.3.4
-Date: Sun, 21 May 2023 03:20:09 +0000
-Message-ID: <233143.patch.0bda285f063f@nixpkgs.nixlore.dev>
-In-Reply-To: <233143@nixpkgs.nixlore.dev>
-References: <233143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Quick additions
+Date: Sun, 21 May 2023 03:22:48 +0000
+Message-ID: <233116.c1556072703@nixpkgs.nixlore.dev>
+In-Reply-To: <233116@nixpkgs.nixlore.dev>
+References: <233116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233143/commits/0bda285f063f3d67c1ddc0475d307aa87e706267
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233116#issuecomment-1556072703
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nwg-dock/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Closing because too much rebuilds
 
-diff --git a/pkgs/applications/misc/nwg-dock/default.nix b/pkgs/applications/misc/nwg-dock/default.nix
-index ff12f5d159ce..71b1bccb0891 100644
---- a/pkgs/applications/misc/nwg-dock/default.nix
-+++ b/pkgs/applications/misc/nwg-dock/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "nwg-dock";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-RCVG38Y8VV7qGz/CaOZ4aw4Sg3PQdrB29zZqATjvYDQ=";
-+    sha256 = "sha256-4cyhE9CJz/4omvzucLuTR4QLQnd5iVANCG/BI6Sdhq8=";
-   };
- 
--  vendorSha256 = "sha256-WDygnKdldZda4GadfStHWsDel1KLdzjVjw0RxmnFPRE=";
-+  vendorHash = "sha256-WDygnKdldZda4GadfStHWsDel1KLdzjVjw0RxmnFPRE=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+https://github.com/NixOS/nixpkgs/pull/233144
