@@ -1,38 +1,65 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stargazer: enable on darwin
-Date: Sun, 21 May 2023 07:00:04 +0000
-Message-ID: <233162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stargazer: enable on darwin
+Date: Sun, 21 May 2023 07:00:05 +0000
+Message-ID: <233162.patch.9a18b6c073d8@nixpkgs.nixlore.dev>
+In-Reply-To: <233162@nixpkgs.nixlore.dev>
+References: <233162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233162/commits/9a18b6c073d80d6a4ba3689201f89ad167e35e94
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Enable on darwin.
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233162
-base-commit: 2dee1073d978512e21155a664c9bd15d54792c9e
+ pkgs/servers/gemini/stargazer/default.nix | 5 ++++-
+ pkgs/top-level/all-packages.nix           | 4 +++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/gemini/stargazer/default.nix b/pkgs/servers/gemini/stargazer/default.nix
+index fdcd31777cf0..4dc0ba5cc0f5 100644
+--- a/pkgs/servers/gemini/stargazer/default.nix
++++ b/pkgs/servers/gemini/stargazer/default.nix
+@@ -1,8 +1,10 @@
+ { lib
++, stdenv
+ , fetchFromSourcehut
+ , rustPlatform
+ , installShellFiles
+ , scdoc
++, Security
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -22,6 +24,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ installShellFiles scdoc ];
+ 
++  buildInputs = lib.optional stdenv.isDarwin Security;
++
+   postInstall = ''
+     scdoc < doc/stargazer.scd  > stargazer.1
+     scdoc < doc/stargazer-ini.scd  > stargazer.ini.5
+@@ -36,6 +40,5 @@ rustPlatform.buildRustPackage rec {
+     license = licenses.agpl3Plus;
+     changelog = "https://git.sr.ht/~zethra/stargazer/refs/${version}";
+     maintainers = with maintainers; [ gaykitty ];
+-    platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c6ad14c09721..8b6ba4b1bd58 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1697,7 +1697,9 @@ with pkgs;
+ 
+   speedtest-rs = callPackage ../tools/networking/speedtest-rs { };
+ 
+-  stargazer = callPackage ../servers/gemini/stargazer { };
++  stargazer = callPackage ../servers/gemini/stargazer {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   steamtinkerlaunch = callPackage ../tools/games/steamtinkerlaunch { };
+ 
