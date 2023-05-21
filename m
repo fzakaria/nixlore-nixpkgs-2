@@ -1,26 +1,21 @@
-From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivpn: 3.10.15 -> 3.14.2
-Date: Sun, 21 May 2023 20:36:05 +0000
-Message-ID: <232801.r1435588873@nixpkgs.nixlore.dev>
-In-Reply-To: <232801@nixpkgs.nixlore.dev>
-References: <232801@nixpkgs.nixlore.dev>
+Subject: Re: `syncthing-init` broke suddenly because failure to connect to 127.0.0.1:8483
+Date: Sun, 21 May 2023 20:44:29 +0000
+Message-ID: <232679.c1556287481@nixpkgs.nixlore.dev>
+In-Reply-To: <232679@nixpkgs.nixlore.dev>
+References: <232679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232801#pullrequestreview-1435588873
-X-GitHub-Login: AtaraxiaSjel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232679#issuecomment-1556287481
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> > well the default value for settings (checked in the repl):
+>
+> How did you check that @Lassulus ? Do you think it is even possible to truely set `default = {}`? I'd like to play with that too.
+>
+> I have proposed an alternative fix to this issue at #232969 - touching only the documentation for the `services.syncthing.settings` option instructing how to completely disable `syncthing-init.service`.
 
-When updating ivpn, we must also update ivpn-service.
-
-```diff
-ivpn-service = {
-     modRoot = "daemon";
--    vendorHash = "sha256-9Rk6ruMpyWtQe+90kw4F8OLq7/JcDSrG6ufkfcrS4W8=";
-+    vendorHash = "sha256-1bGh3Yvou+xnQvhj5T3Z3yq0agvk8BCUX+M83f+5qOg=";
-     nativeBuildInputs = [ makeWrapper ];
-     buildInputs = [ wirelesstools ];
-```
+ah I just put raitos config in a file and ran `nix repl -I nixos-config=./raito.nix '<nixpkgs/nixos>'`. To get settings to be {} on default we would need to remove all the default values in the nested types, since the nested default values override the outer ones.
