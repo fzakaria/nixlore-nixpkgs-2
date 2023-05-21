@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-videobridge: refactor broken `apis` option to `colibriRestApi`
-Date: Sun, 21 May 2023 16:43:59 +0000
-Message-ID: <232534.merged.1684687439@nixpkgs.nixlore.dev>
-In-Reply-To: <232534@nixpkgs.nixlore.dev>
-References: <232534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kodiPackages: add visualizations
+Date: Sun, 21 May 2023 18:28:56 +0000
+Message-ID: <232306.merged.1684693736@nixpkgs.nixlore.dev>
+In-Reply-To: <232306@nixpkgs.nixlore.dev>
+References: <232306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232534
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232306
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a74a4a2f324fb54637a9e2597ef1fdca6ad869c8.
+Merged into master as ee43065bc476ddbccf384b167f15bde37cd44133.
