@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.21.3 -> 1.22.0
-Date: Sun, 21 May 2023 18:46:47 +0000
-Message-ID: <233269.merged.1684694807@nixpkgs.nixlore.dev>
-In-Reply-To: <233269@nixpkgs.nixlore.dev>
-References: <233269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/headscale: test improvements
+Date: Sun, 21 May 2023 18:51:02 +0000
+Message-ID: <233151.c1556258299@nixpkgs.nixlore.dev>
+In-Reply-To: <233151@nixpkgs.nixlore.dev>
+References: <233151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233269
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233151#issuecomment-1556258299
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04b76eb6ea9ed5313f1d2c5739214e6aa4ffdefe.
+Very nice.
+
+Any thoughts on putting this test on tailscale CLI too?
