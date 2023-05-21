@@ -1,32 +1,55 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] doc:fhs-envs: mention that runScript must be escaped by the caller
-Date: Sun, 21 May 2023 11:08:26 +0000
-Message-ID: <233209.patch.61478401223e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] doc:fhs-envs: format example properly
+Date: Sun, 21 May 2023 11:08:27 +0000
+Message-ID: <233209.patch.d7d31ead760b@nixpkgs.nixlore.dev>
 In-Reply-To: <233209@nixpkgs.nixlore.dev>
 References: <233209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233209/commits/61478401223ecf6f9e144169793ebcbc86cb95c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233209/commits/d7d31ead760bc6654023b0a95d54a0971121c02b
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+That sort of formatting wouldn't be accepted into Nixpkgs. We shouldn't format
+an example like that.
 ---
- doc/builders/special/fhs-environments.section.md | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../special/fhs-environments.section.md       | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/doc/builders/special/fhs-environments.section.md b/doc/builders/special/fhs-environments.section.md
-index 0adacb59cfd4..13d744ab7549 100644
+index 13d744ab7549..91d4060cdeb1 100644
 --- a/doc/builders/special/fhs-environments.section.md
 +++ b/doc/builders/special/fhs-environments.section.md
-@@ -17,7 +17,8 @@
- - `extraInstallCommands`
-         Additional commands to be executed for finalizing the derivation with runner script.
- - `runScript`
--        A command that would be executed inside the sandbox and passed all the command line arguments. It defaults to `bash`.
-+        A shell command to be executed inside the sandbox. It defaults to `bash`. Command line arguments passed to the resulting wrapper are appended to this command by default.
-+        This command must be escaped; i.e. `"foo app" --do-stuff --with "some file"`. See `lib.escapeShellArgs`.
- - `profile`
-         Optional script for `/etc/profile` within the sandbox.
+@@ -29,18 +29,18 @@ One can create a simple environment using a `shell.nix` like that:
  
+ (pkgs.buildFHSEnv {
+   name = "simple-x11-env";
+-  targetPkgs = pkgs: (with pkgs;
+-    [ udev
+-      alsa-lib
+-    ]) ++ (with pkgs.xorg;
+-    [ libX11
+-      libXcursor
+-      libXrandr
+-    ]);
+-  multiPkgs = pkgs: (with pkgs;
+-    [ udev
+-      alsa-lib
+-    ]);
++  targetPkgs = pkgs: (with pkgs; [
++    udev
++    alsa-lib
++  ]) ++ (with pkgs.xorg; [
++    libX11
++    libXcursor
++    libXrandr
++  ]);
++  multiPkgs = pkgs: (with pkgs; [
++    udev
++    alsa-lib
++  ]);
+   runScript = "bash";
+ }).env
+ ```
