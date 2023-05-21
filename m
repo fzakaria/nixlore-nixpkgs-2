@@ -1,42 +1,45 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update pony corral
-Date: Sun, 21 May 2023 14:14:08 +0000
-Message-ID: <233241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pony-corral: unstable -> 0.7.0
+Date: Sun, 21 May 2023 14:14:09 +0000
+Message-ID: <233241.patch.13e23cd8b0e2@nixpkgs.nixlore.dev>
+In-Reply-To: <233241@nixpkgs.nixlore.dev>
+References: <233241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233241/commits/13e23cd8b0e275d82f2aa34c01ce9f4facc63139
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-updating pony-corral.
-I've updated a dependency of ponyc because I took a look at the failure on darwin.
-Basically the darwin failure (on x86_64) says that libtool is not found, but if you add it, it says that the -static is unrecognized flag. I didn't go further and thought that pony could still benefit from the update of one of it's dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233241
-base-commit: d98364dcbb55267e30ed6642c5523edd03882042
+ pkgs/development/compilers/ponyc/pony-corral.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/ponyc/pony-corral.nix b/pkgs/development/compilers/ponyc/pony-corral.nix
+index db2473f29144..ce785e5d140d 100644
+--- a/pkgs/development/compilers/ponyc/pony-corral.nix
++++ b/pkgs/development/compilers/ponyc/pony-corral.nix
+@@ -2,11 +2,12 @@
+ , stdenv
+ , fetchFromGitHub
+ , ponyc
++, nix-update-script
+ }:
+ 
+ stdenv.mkDerivation ( rec {
+   pname = "corral";
+-  version = "unstable-2023-02-11";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ponylang";
+@@ -19,6 +20,8 @@ stdenv.mkDerivation ( rec {
+ 
+   installFlags = [ "prefix=${placeholder "out"}" "install" ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Corral is a dependency management tool for ponylang (ponyc)";
+     homepage = "https://www.ponylang.io";
