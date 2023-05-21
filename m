@@ -1,39 +1,70 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <68489118+Tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darklua: init at 0.9.0
-Date: Sun, 21 May 2023 00:34:31 +0000
-Message-ID: <233119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darklua: init at 0.9.0
+Date: Sun, 21 May 2023 00:34:32 +0000
+Message-ID: <233119.patch.0305e8da5b42@nixpkgs.nixlore.dev>
+In-Reply-To: <233119@nixpkgs.nixlore.dev>
+References: <233119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233119/commits/0305e8da5b42fde53f94277fa76b39771a434968
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Darklua](https://darklua.com) is a tool for transforming Lua code. Operations include enforcing style and minimizing source code.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233119
-base-commit: 836556269041e8d139668c034ad51e5178441ad2
+ pkgs/development/tools/darklua/default.nix | 31 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/tools/darklua/default.nix
+
+diff --git a/pkgs/development/tools/darklua/default.nix b/pkgs/development/tools/darklua/default.nix
+new file mode 100644
+index 000000000000..9258e1e10655
+--- /dev/null
++++ b/pkgs/development/tools/darklua/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "darklua";
++  version = "0.9.0";
++
++  src = fetchFromGitHub {
++    owner = "seaofvoices";
++    repo = "darklua";
++    rev = "v${version}";
++    hash = "sha256-ABzhtAbWv2oM4VqxRUWC+xh2fwUw1s2iU1IWb5EEhiE=";
++  };
++
++  cargoHash = "sha256-36YN/7aI69xsnwGz8oQG5RZu8XjQ9vwQtRNMWQ7pT0Q=";
++
++  # error: linker `aarch64-linux-gnu-gcc` not found
++  postPatch = ''
++    rm .cargo/config.toml
++  '';
++
++  meta = with lib; {
++    description = "A command line tool that transforms Lua code";
++    homepage = "https://darklua.com";
++    changelog = "https://github.com/seaofvoices/darklua/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ tomodachi94 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 86a96c255e4c..ee6d6302ee4f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2607,6 +2607,8 @@ with pkgs;
+ 
+   ctx = callPackage ../applications/terminal-emulators/ctx { };
+ 
++  darklua = callPackage ../development/tools/darklua { };
++
+   darktile = callPackage ../applications/terminal-emulators/darktile { };
+ 
+   dterm = callPackage ../applications/terminal-emulators/dterm { };
