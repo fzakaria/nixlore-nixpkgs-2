@@ -1,17 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.denops-vim: init at 2023-01-20
-Date: Sat, 20 May 2023 20:07:36 +0000
-Message-ID: <212044.c1555986313@nixpkgs.nixlore.dev>
+Date: Sun, 21 May 2023 00:42:50 +0000
+Message-ID: <212044.r1435458835@nixpkgs.nixlore.dev>
 In-Reply-To: <212044@nixpkgs.nixlore.dev>
 References: <212044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212044#issuecomment-1555986313
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212044#pullrequestreview-1435458835
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@figsoda after light testing, I can't find any cases where it attempts to write to the Nix store.
+Approved.
 
-I've applied your suggestion and patched denops.vim#L21.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
