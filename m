@@ -1,37 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pwntools: 4.9.0 -> 4.10.0
-Date: Sun, 21 May 2023 19:22:05 +0000
-Message-ID: <233290.patch.00342befa0f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pwntools: clean-up postPatch section
+Date: Sun, 21 May 2023 19:22:06 +0000
+Message-ID: <233290.patch.197ef3259462@nixpkgs.nixlore.dev>
 In-Reply-To: <233290@nixpkgs.nixlore.dev>
 References: <233290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233290/commits/00342befa0f2635feb1a000134fa9c12f12f50ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233290/commits/197ef32594629926abce61aedce845d7c35b9aef
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- add changelog to meta
 ---
- pkgs/development/python-modules/pwntools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pwntools/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-index 42cd7035cb74..32cc0f9f0eeb 100644
+index 32cc0f9f0eeb..8e3df0360de5 100644
 --- a/pkgs/development/python-modules/pwntools/default.nix
 +++ b/pkgs/development/python-modules/pwntools/default.nix
-@@ -28,12 +28,12 @@ let
+@@ -28,8 +28,8 @@ let
    debuggerName = lib.strings.getName debugger;
  in
  buildPythonPackage rec {
--  version = "4.9.0";
-+  version = "4.10.0";
+-  version = "4.10.0";
    pname = "pwntools";
++  version = "4.10.0";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-7qZ9GC+RcEiDkpmNmy8d67dYiTgFBVAfB3B2RfrH5xI=";
-+    hash = "sha256-WI6J6meFJ8C1tsru7n524xNS544vHPPdp7yaz1JuRG0=";
+@@ -37,11 +37,6 @@ buildPythonPackage rec {
    };
  
    postPatch = ''
+-    # Upstream has set an upper bound on unicorn because of https://github.com/Gallopsled/pwntools/issues/1538,
+-    # but since that is a niche use case and it requires extra work to get unicorn 1.0.2rc3 to work we relax
+-    # the bound here. Check if this is still necessary when updating!
+-    sed -i 's/unicorn>=1.0.2rc1,<1.0.2rc4/unicorn>=1.0.2rc1/' setup.py
+-
+     # Upstream hardcoded the check for the command `gdb-multiarch`;
+     # Forcefully use the provided debugger, as `gdb` (hence `pwndbg`) is built with multiarch in `nixpkgs`.
+     sed -i 's/gdb-multiarch/${debuggerName}/' pwnlib/gdb.py
+@@ -84,8 +79,9 @@ buildPythonPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://pwntools.com";
+     description = "CTF framework and exploit development library";
++    homepage = "https://pwntools.com";
++    changelog = "https://github.com/Gallopsled/pwntools/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ bennofs kristoff3r pamplemousse ];
+   };
