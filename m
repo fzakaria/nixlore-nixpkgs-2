@@ -1,27 +1,27 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] epgstation: use node18 + other fixes
-Date: Sun, 21 May 2023 15:40:42 +0000
-Message-ID: <233053.rc1199787942@nixpkgs.nixlore.dev>
-In-Reply-To: <233053.rc1199781190@nixpkgs.nixlore.dev>
-References: <233053@nixpkgs.nixlore.dev> <233053.rc1199781190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] util-linux: 2.38.1 -> 2.39, add darwin support
+Date: Sun, 21 May 2023 15:50:39 +0000
+Message-ID: <232713.rc1199789275@nixpkgs.nixlore.dev>
+In-Reply-To: <232713.rc1199756247@nixpkgs.nixlore.dev>
+References: <232713@nixpkgs.nixlore.dev> <232713.rc1199756247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233053#discussion_r1199787942
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232713#discussion_r1199789275
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/epgstation/default.nix b/pkgs/applications/video/epgstation/default.nix
-> @@ -1,85 +1,91 @@
+> diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+> @@ -33,23 +35,24 @@ stdenv.mkDerivation rec {
 > [...]
-> +    NODE_OPTIONS = "--openssl-legacy-provider";
-> +  };
-> 
-> -      # Workaround for https://github.com/svanderburg/node2nix/issues/275
-> -      sed -i -e "s|#!/usr/bin/env node|#! ${nodejs}/bin/node|" node_modules/node-gyp-build/bin.js
-> +  postBuild = ''
-> +    rm -rf client
-> +    cp -r ${clientDir} client
+> -      --replace "/bin/login" "${shadow}/bin/login"
+>      substituteInPlace sys-utils/eject.c \
+>        --replace "/bin/umount" "$bin/bin/umount"
+> -  '';
+> +  '' + (if shadowSupport then ''
+> +    substituteInPlace include/pathnames.h \
+> +      --replace "/bin/login" "${shadow}/bin/login"
+> +  '' else "");
 
-It's safer not to, because code under `client/` references code in other directories. I only built it using a separate derivation to make it work with `buildNpmPackage`.
+Done.
