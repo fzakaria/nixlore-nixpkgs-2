@@ -1,41 +1,40 @@
 From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hadoop: 3.3.4 -> 3.3.5
-Date: Sun, 21 May 2023 23:49:29 +0000
-Message-ID: <233326.patch.b31a6e8782f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hbase: 2.4.16 -> 2.4.17, 2.5.3 -> 2.5.4
+Date: Sun, 21 May 2023 23:49:30 +0000
+Message-ID: <233326.patch.679d2c5493ad@nixpkgs.nixlore.dev>
 In-Reply-To: <233326@nixpkgs.nixlore.dev>
 References: <233326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233326/commits/b31a6e8782f8a8faadd05f0840a83bb6ef0a8fa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233326/commits/679d2c5493ad30e812c4dcfcf2da8da160d14716
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/hadoop/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/servers/hbase/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
-index 58ba8a4168e9..65512de2031b 100644
---- a/pkgs/applications/networking/cluster/hadoop/default.nix
-+++ b/pkgs/applications/networking/cluster/hadoop/default.nix
-@@ -92,14 +92,13 @@ in
-     pname = "hadoop";
-     platformAttrs = rec {
-         x86_64-linux = {
--          version = "3.3.4";
--          hash = "sha256-akg9GgsSNJDr2N8/cbZOs58zP3i5XwkK61jkM8vCQW0=";
-+          version = "3.3.5";
-+          hash = "sha256-RG4FypL6I6YGF6ixeUbe3kcoGvFQQEFhfLfV9i50JSo=";
-         };
-         x86_64-darwin = x86_64-linux;
-         aarch64-linux = {
--          version = "3.3.1";
--          hash = "sha256-v1Om2pk0wsgKBghRD2wgTSHJoKd3jkm1wPKAeDcKlgI=";
--          meta.knownVulnerabilities = [ "CVE-2021-37404" "CVE-2021-33036" ];
-+          version = "3.3.5";
-+          hash = "sha256-qcKjbE881isauWBxIv+NY0UFbYit704/Re8Kdl6x1LA=";
-         };
-         aarch64-darwin = aarch64-linux;
-     };
+diff --git a/pkgs/servers/hbase/default.nix b/pkgs/servers/hbase/default.nix
+index a295086ed18c..61b571574cfd 100644
+--- a/pkgs/servers/hbase/default.nix
++++ b/pkgs/servers/hbase/default.nix
+@@ -39,13 +39,13 @@ let common = { version, hash, jdk ? jdk11_headless, tests }:
+ in
+ {
+   hbase_2_4 = common {
+-    version = "2.4.16";
+-    hash = "sha256-vMuTqS2bXFRcCsZ7bOaNLVGyOG38HhL8WlCq2MFmAaE=";
++    version = "2.4.17";
++    hash = "sha256-1JT57kpp+dqoXY5ZZig1nHDtSqvfLjEWviu73J7hKj0=";
+     tests.standalone = nixosTests.hbase_2_4;
+   };
+   hbase_2_5 = common {
+-    version = "2.5.3";
+-    hash = "sha256-h08jnDQaakpkYFHHn9qeg4JCSBtwRjv42qKLpyOVdsI=";
++    version = "2.5.4";
++    hash = "sha256-/7kp0f/K8DCeFheDPzs2ZFqcnZwQtH1rrMx+UMbQ7TM=";
+     tests.standalone = nixosTests.hbase2;
+   };
+   hbase_3_0 = common {
