@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblc3: 1.0.2 -> 1.0.3
-Date: Sun, 21 May 2023 23:28:39 +0000
-Message-ID: <233012.merged.1684711719@nixpkgs.nixlore.dev>
-In-Reply-To: <233012@nixpkgs.nixlore.dev>
-References: <233012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: 0.16.0 -> 0.16.1
+Date: Sun, 21 May 2023 23:29:28 +0000
+Message-ID: <232993.merged.1684711768@nixpkgs.nixlore.dev>
+In-Reply-To: <232993@nixpkgs.nixlore.dev>
+References: <232993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232993
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b09cbe85588b6915a4539c50cf2fc8925ef83ac2.
+Merged into master as 46d38d19f2768fdb1e2db46c5c5b72aefc3a5445.
