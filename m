@@ -1,29 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] squeezelite: add darwin support
-Date: Sun, 21 May 2023 12:24:52 +0000
-Message-ID: <232452.rc1199756789@nixpkgs.nixlore.dev>
-In-Reply-To: <232452.patch.524f06e386af@nixpkgs.nixlore.dev>
-References: <232452@nixpkgs.nixlore.dev> <232452.patch.524f06e386af@nixpkgs.nixlore.dev>
+Date: Sun, 21 May 2023 12:26:30 +0000
+Message-ID: <232452.rc1199757020@nixpkgs.nixlore.dev>
+In-Reply-To: <232452.patch.7d2ef6889198@nixpkgs.nixlore.dev>
+References: <232452@nixpkgs.nixlore.dev> <232452.patch.7d2ef6889198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232452#discussion_r1199756789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232452#discussion_r1199757020
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -34148,9 +34148,15 @@ with pkgs;
+> diff --git a/pkgs/applications/audio/squeezelite/default.nix b/pkgs/applications/audio/squeezelite/default.nix
+> @@ -65,10 +77,15 @@ stdenv.mkDerivation {
 > [...]
+>      ++ optional ffmpegSupport "-DFFMPEG"
+>      ++ optional opusSupport "-DOPUS"
+> +    ++ optional portaudioSupport "-DPORTAUDIO"
+>      ++ optional pulseSupport "-DPULSEAUDIO"
+>      ++ optional resampleSupport "-DRESAMPLE"
+>      ++ optional sslSupport "-DUSE_SSL";
 >  
-> -  squeezelite = callPackage ../applications/audio/squeezelite { audioBackend = "alsa"; };
-> +  squeezelite = darwin.apple_sdk_11_0.callPackage ../applications/audio/squeezelite {
-> +    inherit (darwin.apple_sdk.frameworks) CoreVideo VideoDecodeAcceleration CoreAudio AudioToolbox AudioUnit Carbon;
-> +  };
-> +
-> +  squeezelite-pulse = darwin.apple_sdk_11_0.callPackage ../applications/audio/squeezelite {
-> +    inherit (darwin.apple_sdk.frameworks) CoreVideo VideoDecodeAcceleration CoreAudio AudioToolbox AudioUnit Carbon;
+> +  LDADD = if stdenv.isLinux
 
-```suggestion
-    inherit (darwin.apple_sdk_11_0.frameworks) CoreVideo VideoDecodeAcceleration CoreAudio AudioToolbox AudioUnit Carbon;
-```
+Should probably be set to `null` if it is not needed on Linux.
