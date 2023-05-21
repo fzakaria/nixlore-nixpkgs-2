@@ -1,27 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: build with buildMozillaMach
-Date: Sun, 21 May 2023 22:50:53 +0000
-Message-ID: <233305.rc1199840049@nixpkgs.nixlore.dev>
-In-Reply-To: <233305.rc1199839760@nixpkgs.nixlore.dev>
-References: <233305@nixpkgs.nixlore.dev> <233305.rc1199839760@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/installation-cd-base:_include_edition_to_?= =?utf-8?q?distinguish_different_=E2=80=A6?=
+Date: Sun, 21 May 2023 22:53:07 +0000
+Message-ID: <233236.c1556316935@nixpkgs.nixlore.dev>
+In-Reply-To: <233236@nixpkgs.nixlore.dev>
+References: <233236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233305#discussion_r1199840049
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233236#issuecomment-1556316935
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-> @@ -1,233 +1,44 @@
-> [...]
-> -    runHook postInstall
-> -  '';
-> -
-> -  meta = with lib; {
-> -    description = "Privacy-focused browser made in a collaboration between The Tor Project and Mullvad";
-> -    homepage = "https://mullvad.net/en/browser";
-> -    platforms = attrNames srcs;
-> -    maintainers = with maintainers; [ felschr ];
-
-oops, i just wrote it from scratch. ill add them in a sec
+Reading the code, you seems to be fixing a bug if anything?
