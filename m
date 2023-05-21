@@ -1,39 +1,40 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtl8814au: unstable-2022-11-09 -> unstable-2023-03-21
-Date: Sun, 21 May 2023 09:53:07 +0000
-Message-ID: <233196.patch.6ccd904251b8@nixpkgs.nixlore.dev>
-In-Reply-To: <233196@nixpkgs.nixlore.dev>
-References: <233196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] volctl: 0.9.2 -> 0.9.4
+Date: Sun, 21 May 2023 09:53:17 +0000
+Message-ID: <233197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233196/commits/6ccd904251b8baa782896f36dce6114c72bc37c2
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233197
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl8814au/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/buzz/volctl/compare/v0.9.2...v0.9.4
 
-diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
-index c11493237cdc..0b1522c96972 100644
---- a/pkgs/os-specific/linux/rtl8814au/default.nix
-+++ b/pkgs/os-specific/linux/rtl8814au/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation {
-   pname = "rtl8814au";
--  version = "${kernel.version}-unstable-2022-11-09";
-+  version = "${kernel.version}-unstable-2023-03-21";
- 
-   src = fetchFromGitHub {
-     owner = "morrownr";
-     repo = "8814au";
--    rev = "932df6f7da6c3a384cf91f33eb195097eb0cb6c5";
--    hash = "sha256-nMQiT59IIhzpePWWDiyCQFmYLWM42L/mG0BKsbEwreo=";
-+    rev = "6f80699e68fd2a9f2bba3f1a56ca06d1b7992bd8";
-+    hash = "sha256-7dv+8vNI1OLLA4SdZQPL87pTS9HR6mGijzWo9WL7vc0=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233197
+base-commit: 50a183182d7ae39133555414d48d5d609a28a57d
