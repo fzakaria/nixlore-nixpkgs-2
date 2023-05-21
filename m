@@ -1,27 +1,15 @@
-From: "mokrinsky" <mokrinsky@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: fix darwin build
-Date: Sun, 21 May 2023 13:31:13 +0000
-Message-ID: <233136.rc1199767328@nixpkgs.nixlore.dev>
-In-Reply-To: <233136.rc1199755623@nixpkgs.nixlore.dev>
-References: <233136@nixpkgs.nixlore.dev> <233136.rc1199755623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.color-theme-solarized: use packageRequires
+Date: Sun, 21 May 2023 13:33:05 +0000
+Message-ID: <233225.merged.1684675985@nixpkgs.nixlore.dev>
+In-Reply-To: <233225@nixpkgs.nixlore.dev>
+References: <233225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233136#discussion_r1199767328
-X-GitHub-Login: mokrinsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233225
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-> @@ -81,11 +82,14 @@ rustPlatform.buildRustPackage rec {
-> [...]
->      libiconv
-> +    System
->      UserNotifications
->    ];
->  
->    buildFeatures = [ "distro-defaults" ];
->  
-> +  NIX_LDFLAGS = lib.optional stdenv.isDarwin "-framework System";
-
-Thank you!
+Merged into master as bf17936bdf8e11420f92402bc24eab171a2131ac.
