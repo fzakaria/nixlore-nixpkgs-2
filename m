@@ -1,29 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nix-optimise: persist timer
-Date: Sun, 21 May 2023 15:26:38 +0000
-Message-ID: <232920.rc1199785948@nixpkgs.nixlore.dev>
-In-Reply-To: <232920.patch.f2ea5c05c14e@nixpkgs.nixlore.dev>
-References: <232920@nixpkgs.nixlore.dev> <232920.patch.f2ea5c05c14e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] epgstation: use node18 + other fixes
+Date: Sun, 21 May 2023 15:40:42 +0000
+Message-ID: <233053.rc1199787942@nixpkgs.nixlore.dev>
+In-Reply-To: <233053.rc1199781190@nixpkgs.nixlore.dev>
+References: <233053@nixpkgs.nixlore.dev> <233053.rc1199781190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232920#discussion_r1199785948
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233053#discussion_r1199787942
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nix-optimise.nix b/nixos/modules/services/misc/nix-optimise.nix
-> @@ -43,14 +33,19 @@ in
+> diff --git a/pkgs/applications/video/epgstation/default.nix b/pkgs/applications/video/epgstation/default.nix
+> @@ -1,85 +1,91 @@
 > [...]
->          serviceConfig.ExecStart = "${config.nix.package}/bin/nix-store --optimise";
-> -        startAt = optionals cfg.automatic cfg.dates;
-> +        startAt = lib.optionals cfg.automatic cfg.dates;
->        };
->  
-> +      timers.nix-optimise.timerConfig = {
-> +        Persistent = true;
-> +        RandomizedDelaySec = 1800;
+> +    NODE_OPTIONS = "--openssl-legacy-provider";
+> +  };
+> 
+> -      # Workaround for https://github.com/svanderburg/node2nix/issues/275
+> -      sed -i -e "s|#!/usr/bin/env node|#! ${nodejs}/bin/node|" node_modules/node-gyp-build/bin.js
+> +  postBuild = ''
+> +    rm -rf client
+> +    cp -r ${clientDir} client
 
-Why do you hardcode `RandomizedDelaySec`?
-
-It is also not mentioned in the commit message.
+It's safer not to, because code under `client/` references code in other directories. I only built it using a separate derivation to make it work with `buildNpmPackage`.
