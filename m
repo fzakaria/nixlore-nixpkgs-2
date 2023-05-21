@@ -1,21 +1,27 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cxxopts: 3.0.0 -> 3.1.1
-Date: Sun, 21 May 2023 17:37:59 +0000
-Message-ID: <232786.r1435571237@nixpkgs.nixlore.dev>
-In-Reply-To: <232786@nixpkgs.nixlore.dev>
-References: <232786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghidra,ghidra-bin: update to 10.3
+Date: Sun, 21 May 2023 17:44:37 +0000
+Message-ID: <232882.rc1199803490@nixpkgs.nixlore.dev>
+In-Reply-To: <232882.rc1199779741@nixpkgs.nixlore.dev>
+References: <232882@nixpkgs.nixlore.dev> <232882.rc1199779741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232786#pullrequestreview-1435571237
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232882#discussion_r1199803490
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
+> @@ -24,12 +24,12 @@ let
+> [...]
+> -  versiondate = "20230208";
+> +  version = "10.3";
+> +  versiondate = "20230510";
+>  
+>    src = fetchzip {
+>      url = "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_${version}_build/ghidra_${version}_PUBLIC_${versiondate}.zip";
+> -    hash = "sha256-0uDLS+fnUqLw+oqoR/Vs56vhzNmA54k0WBvhvDmlGKs=";
+> +    sha256 = "sha256-uFyTMWhj3yMVIPxEwkLtTqpJUi2S8A2GFjjY3rNTC2c=";
 
-exact same `nixpkgs-review`
-
-all clear functionality-wise
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+Oops, my bad. Fixed!
