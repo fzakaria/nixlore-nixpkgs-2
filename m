@@ -1,45 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] conan: 2.0.0 -> 2.0.5
-Date: Sun, 21 May 2023 08:47:28 +0000
-Message-ID: <233184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] conan: 2.0.0 -> 2.0.5
+Date: Sun, 21 May 2023 08:47:29 +0000
+Message-ID: <233184.patch.e42b89ffbac8@nixpkgs.nixlore.dev>
+In-Reply-To: <233184@nixpkgs.nixlore.dev>
+References: <233184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233184/commits/e42b89ffbac888e3b7125fcc6e6314d8fc84a6c8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/conan-io/conan/releases/tag/2.0.5
-
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/220641217)
-
-ZHF: #230712
-
-Fixes #228361
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233184
-base-commit: bcacb9f40428a0c70b4373dc3ab77b543d1244a8
+ pkgs/development/tools/build-managers/conan/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+index cb66df77e316..e58ffaefd305 100644
+--- a/pkgs/development/tools/build-managers/conan/default.nix
++++ b/pkgs/development/tools/build-managers/conan/default.nix
+@@ -9,14 +9,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "conan";
+-  version = "2.0.0";
++  version = "2.0.5";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "conan-io";
+     repo = "conan";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-yx/MO5QAVKnGraQXJitXxaZooLtBqa+L04s73DwiE14=";
++    hash = "sha256-+ohUOQ9WBER/X0TDklf/qZCm9LhM1I1QRmED4FnkweM=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -71,13 +71,17 @@ python3.pkgs.buildPythonApplication rec {
+     # Requires cmake, meson, autotools, apt-get, etc.
+     "conans/test/functional/command/new_test.py"
+     "conans/test/functional/command/test_install_deploy.py"
++    "conans/test/functional/graph/test_transitive_build_scripts.py"
++    "conans/test/functional/layout/test_editable_cmake_components.py"
+     "conans/test/functional/layout/test_editable_cmake.py"
+     "conans/test/functional/layout/test_in_subfolder.py"
+     "conans/test/functional/layout/test_source_folder.py"
+     "conans/test/functional/toolchains/"
+     "conans/test/functional/tools_versions_test.py"
++    "conans/test/functional/tools/scm/test_git.py"
+     "conans/test/functional/tools/system/package_manager_test.py"
+     "conans/test/functional/util/test_cmd_args_to_string.py"
++    "conans/test/integration/command_v2/list_test.py"
+     "conans/test/unittests/tools/env/test_env_files.py"
+   ];
+ 
