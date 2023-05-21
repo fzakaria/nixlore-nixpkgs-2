@@ -1,15 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level/release: allow nodejs 16 and openssl 1.1 to be cached on Hydra temporarily
-Date: Sun, 21 May 2023 06:29:51 +0000
-Message-ID: <233024.c1556096833@nixpkgs.nixlore.dev>
-In-Reply-To: <233024@nixpkgs.nixlore.dev>
-References: <233024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-comfy: 1.2.0->1.3.0
+Date: Sun, 21 May 2023 06:35:05 +0000
+Message-ID: <232977.c1556097664@nixpkgs.nixlore.dev>
+In-Reply-To: <232977@nixpkgs.nixlore.dev>
+References: <232977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233024#issuecomment-1556096833
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232977#issuecomment-1556097664
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For unstable I can rather imagine delaying the `knownVulnerabilities` flag until the EOL date, or perhaps even until some vulnerability is suspected.  (On stable this flag is getting a bit of a misnomer unfortunately.)
+Result of `nixpkgs-review pr 232977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-motion
+- iosevka-comfy.comfy-motion-duo
+- iosevka-comfy.comfy-motion-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-duo
+- iosevka-comfy.comfy-wide-fixed
+- iosevka-comfy.comfy-wide-motion
+- iosevka-comfy.comfy-wide-motion-duo
+- iosevka-comfy.comfy-wide-motion-fixed
