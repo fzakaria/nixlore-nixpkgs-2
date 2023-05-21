@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Stekke" <Stekke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.prometheus-exporters.domain fix test
-Date: Sun, 21 May 2023 20:05:56 +0000
-Message-ID: <233245.merged.1684699556@nixpkgs.nixlore.dev>
-In-Reply-To: <233245@nixpkgs.nixlore.dev>
-References: <233245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] retroshare: fix build failure
+Date: Sun, 21 May 2023 20:08:40 +0000
+Message-ID: <233283.r1435586128@nixpkgs.nixlore.dev>
+In-Reply-To: <233283@nixpkgs.nixlore.dev>
+References: <233283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233245
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233283#pullrequestreview-1435586128
+X-GitHub-Login: Stekke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f113e06f0f337c24829fbb6025d88abc279e1d98.
+Approved.
+
+Reviewed-by: Stekke <Stekke@users.noreply.github.com>
