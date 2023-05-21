@@ -1,40 +1,85 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "SaltyKitkat" <56984513+SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] PythonPackages.randomgen: init at 1.23.1
-Date: Sun, 21 May 2023 08:00:56 +0000
-Message-ID: <233173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] PythonPackages.randomgen: init at 1.23.1
+Date: Sun, 21 May 2023 08:00:57 +0000
+Message-ID: <233173.patch.dad9acce8a4b@nixpkgs.nixlore.dev>
+In-Reply-To: <233173@nixpkgs.nixlore.dev>
+References: <233173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233173/commits/dad9acce8a4bacad6c75fc5f3bcbf360a67609c5
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-PythonPackages.randomgen: init at 1.23.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233173
-base-commit: c38b2c80e2a88608eeea5d0fdbb7c6aaa0b23a39
+ .../python-modules/randomgen/default.nix      | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/randomgen/default.nix
+
+diff --git a/pkgs/development/python-modules/randomgen/default.nix b/pkgs/development/python-modules/randomgen/default.nix
+new file mode 100644
+index 000000000000..1a041e2ce33d
+--- /dev/null
++++ b/pkgs/development/python-modules/randomgen/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, cython
++, numpy
++, packaging
++, setuptools
++, setuptools-scm
++, wheel
++}:
++
++buildPythonPackage rec {
++  pname = "randomgen";
++  version = "1.23.1";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-gmMZ6Pz0YppGCvDIZJ32XFXYi8OEzN5B90hekqKuwXw=";
++  };
++
++  nativeBuildInputs = [
++    cython
++    numpy
++    packaging
++    setuptools
++    setuptools-scm
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    cython
++    numpy
++    setuptools
++    wheel
++  ];
++
++  pythonImportsCheck = [ "randomgen" ];
++
++  meta = with lib; {
++    description = "Random generator supporting multiple PRNGs";
++    homepage = "https://pypi.org/project/randomgen";
++    license = licenses.ncsa;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ebccdd17911c..27447b080552 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10290,6 +10290,8 @@ self: super: with self; {
+ 
+   random2 = callPackage ../development/python-modules/random2 { };
+ 
++  randomgen = callPackage ../development/python-modules/randomgen { };
++
+   range-typed-integers = callPackage ../development/python-modules/range-typed-integers { };
+ 
+   rangehttpserver = callPackage ../development/python-modules/rangehttpserver { };
