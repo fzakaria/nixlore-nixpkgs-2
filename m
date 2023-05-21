@@ -1,38 +1,125 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailctl: init at 0.8.8
-Date: Sun, 21 May 2023 19:56:47 +0000
-Message-ID: <233295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailctl: init at 0.8.8
+Date: Sun, 21 May 2023 19:56:48 +0000
+Message-ID: <233295.patch.49de589aea50@nixpkgs.nixlore.dev>
+In-Reply-To: <233295@nixpkgs.nixlore.dev>
+References: <233295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233295/commits/49de589aea5036aef1878119aed0b7adb03463dd
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add package [mailctl](https://github.com/pdobsan/mailctl).
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233295
-base-commit: 3c8dd9ff4815d1f7df6e4c8913d6d747df3e7500
+ pkgs/tools/networking/mailctl/default.nix | 85 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  3 +
+ 2 files changed, 88 insertions(+)
+ create mode 100644 pkgs/tools/networking/mailctl/default.nix
+
+diff --git a/pkgs/tools/networking/mailctl/default.nix b/pkgs/tools/networking/mailctl/default.nix
+new file mode 100644
+index 000000000000..873d6f370939
+--- /dev/null
++++ b/pkgs/tools/networking/mailctl/default.nix
+@@ -0,0 +1,85 @@
++{ mkDerivation
++, fetchFromSourcehut
++, aeson
++, base
++, bytestring
++, containers
++, directory
++, hsyslog
++, http-conduit
++, lib
++, network-uri
++, optparse-applicative
++, pretty-simple
++, process
++, template-haskell
++, text
++, time
++, twain
++, utf8-string
++, warp
++, yaml
++}:
++mkDerivation rec {
++  pname = "mailctl";
++  version = "0.8.8";
++
++  src = fetchFromSourcehut {
++    owner = "~petrus";
++    repo = "mailctl";
++    rev = version;
++    hash = "sha256-aFt6y2DzreROLcOLU8ynnSSVQW840T5wFqSRdSODQX4=";
++  };
++
++  isLibrary = true;
++  isExecutable = true;
++
++  libraryHaskellDepends = [
++    aeson
++    base
++    bytestring
++    containers
++    directory
++    hsyslog
++    http-conduit
++    network-uri
++    optparse-applicative
++    pretty-simple
++    process
++    template-haskell
++    text
++    time
++    twain
++    utf8-string
++    warp
++    yaml
++  ];
++
++  executableHaskellDepends = [
++    aeson
++    base
++    bytestring
++    containers
++    directory
++    hsyslog
++    http-conduit
++    network-uri
++    optparse-applicative
++    pretty-simple
++    process
++    template-haskell
++    text
++    time
++    twain
++    utf8-string
++    warp
++    yaml
++  ];
++
++  description = "OAuth2 tool for mail clients";
++  homepage = "https://sr.ht/~petrus/mailctl/";
++  changelog = "https://git.sr.ht/~petrus/mailctl/refs/${version}";
++  license = lib.licenses.bsd3;
++  maintainers = with lib.maintainers; [ aidalgol ];
++  mainProgram = "mailctl";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a1d1223e8858..85626823f6e5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2292,6 +2292,9 @@ with pkgs;
+ 
+   mainsail = callPackage ../applications/misc/mainsail { };
+ 
++  # Does not build with default Haskell version because upstream uses a newer Cabal version.
++  mailctl = haskell.packages.ghc94.callPackage ../tools/networking/mailctl { };
++
+   mame = libsForQt5.callPackage ../applications/emulators/mame { };
+ 
+   mame-tools = lib.addMetaAttrs {
