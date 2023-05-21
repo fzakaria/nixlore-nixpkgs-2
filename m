@@ -1,49 +1,38 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hmmlearn: 0.2.8 -> 0.3.0
-Date: Sun, 21 May 2023 06:54:49 +0000
-Message-ID: <233161.patch.6d0603232881@nixpkgs.nixlore.dev>
-In-Reply-To: <233161@nixpkgs.nixlore.dev>
-References: <233161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stargazer: enable on darwin
+Date: Sun, 21 May 2023 07:00:04 +0000
+Message-ID: <233162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233161/commits/6d0603232881864ca863dd921c2231aff876b4dd
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233162
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hmmlearn/hmmlearn/compare/0.2.8...13b56b2731716acf33fb13087fb0469c5558b320
----
- pkgs/development/python-modules/hmmlearn/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
+Enable on darwin.
 
-diff --git a/pkgs/development/python-modules/hmmlearn/default.nix b/pkgs/development/python-modules/hmmlearn/default.nix
-index 8097cc3b46b4..a7c673c38cad 100644
---- a/pkgs/development/python-modules/hmmlearn/default.nix
-+++ b/pkgs/development/python-modules/hmmlearn/default.nix
-@@ -1,5 +1,5 @@
- { lib
--, fetchurl
-+, fetchPypi
- , buildPythonPackage
- , numpy
- , scikit-learn
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "hmmlearn";
--  version = "0.2.8";
-+  version = "0.3.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
--  src = fetchurl {
--    url = "mirror://pypi/h/hmmlearn/${pname}-${version}.tar.gz";
--    hash = "sha256-aWkx49zmgBzJt4xin1QwYd1+tnpxFVsD0bOeoXKipfk=";
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-0TqR6jaV34gUZePTYTLX7vToTUg/S6U4pLRuJLXqEA8=";
-   };
- 
-   buildInputs = [
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233162
+base-commit: 2dee1073d978512e21155a664c9bd15d54792c9e
