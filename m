@@ -1,41 +1,57 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] elasticsearch-curator: 5.8.4 -> 8.0.4
-Date: Sun, 21 May 2023 09:02:46 +0000
-Message-ID: <233187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] elasticsearch-curator: add changelog to meta
+Date: Sun, 21 May 2023 09:02:47 +0000
+Message-ID: <233187.patch.699492aa7e80@nixpkgs.nixlore.dev>
+In-Reply-To: <233187@nixpkgs.nixlore.dev>
+References: <233187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233187/commits/699492aa7e809533d2d435adf0d59bd18e40f1ad
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/220630169)
-
-ZHF: #230712
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233187
-base-commit: e9bcf849e6c583258e9eca45247807f6113ce549
+ pkgs/tools/admin/elasticsearch-curator/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/elasticsearch-curator/default.nix b/pkgs/tools/admin/elasticsearch-curator/default.nix
+index b33aa22dd304..5df08e4f6b4d 100644
+--- a/pkgs/tools/admin/elasticsearch-curator/default.nix
++++ b/pkgs/tools/admin/elasticsearch-curator/default.nix
+@@ -1,4 +1,7 @@
+-{ lib, fetchFromGitHub, python3 }:
++{ lib
++, fetchFromGitHub
++, python3
++}:
+ 
+ let
+   python = python3.override {
+@@ -16,7 +19,7 @@ let
+     };
+   };
+ in python.pkgs.buildPythonApplication rec {
+-  pname   = "elasticsearch-curator";
++  pname = "elasticsearch-curator";
+   version = "5.8.4";
+ 
+   format = "setuptools";
+@@ -24,7 +27,7 @@ in python.pkgs.buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "elastic";
+     repo = "curator";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-wSfd52jebUkgF5xhjcoUjI7j46eJF33pVb4Wrybq44g=";
+   };
+ 
+@@ -80,6 +83,7 @@ in python.pkgs.buildPythonApplication rec {
+ 
+       * Perform various actions on the items which remain in the actionable list.
+     '';
++    changelog = "https://github.com/elastic/curator/releases/tag/v${version}";
+     maintainers = with maintainers; [ basvandijk ];
+   };
+ }
