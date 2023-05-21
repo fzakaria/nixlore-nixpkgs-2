@@ -1,89 +1,38 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: linuxKernel.kernels.linux_5_4_hardened
-Date: Sun, 21 May 2023 18:03:04 +0000
-Message-ID: <233268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] broot: 1.21.3 -> 1.22.0
+Date: Sun, 21 May 2023 18:08:05 +0000
+Message-ID: <233269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233268
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233269
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
+https://github.com/Canop/broot/releases/tag/v1.22.0
 
-Steps to reproduce the behavior:
-1. build *linuxKernel.kernels.linux_5_4_hardened* (with `NIXPKGS_ALLOW_BROKEN=1`)
-
-### Build log
-
-```
-[...]
-QUESTION: Debug boot parameters, NAME: DEBUG_BOOT_PARAMS, ALTS: Y/n/?, ANSWER: 
-GOT: 
-QUESTION: CPA self-test code, NAME: CPA_DEBUG, ALTS: N/y/?, ANSWER: 
-GOT: 
-QUESTION: Debug low-level entry code, NAME: DEBUG_ENTRY, ALTS: N/y/?, ANSWER: 
-GOT: 
-QUESTION: NMI Selftest, NAME: DEBUG_NMI_SELFTEST, ALTS: N/y/?, ANSWER: 
-GOT: 
-QUESTION: Debug the x86 FPU code, NAME: X86_DEBUG_FPU, ALTS: Y/n/?, ANSWER: 
-GOT: 
-QUESTION: ATOM Punit debug driver, NAME: PUNIT_ATOM_DEBUG, ALTS: M/n/y/?, ANSWER: 
-GOT: 
-GOT: Choose kernel unwinder
-GOT: > 1. ORC unwinder (UNWINDER_ORC)
-GOT:   2. Frame pointer unwinder (UNWINDER_FRAME_POINTER)
-CHOICE: 1-2?, ANSWER: 
-GOT: 
-GOT: #
-GOT: # configuration written to .config
-GOT: #
-GOT: make: Leaving directory '/build/linux-5.4.240'
-warning: unused option: DEBUG_INFO_BTF
-warning: unused option: INET_DIAG_DESTROY
-warning: unused option: INET_MPTCP_DIAG
-warning: unused option: INET_RAW_DIAG
-warning: unused option: INET_TCP_DIAG
-warning: unused option: INET_UDP_DIAG
-warning: unused option: IO_STRICT_DEVMEM
-error: unused option: REFCOUNT_FULL
-warning: unused option: SECURITY_WRITABLE_HOOKS
-warning: unused option: STRICT_DEVMEM
-```
-
-### Additional context
-
-This causes many failure in Hydra (one per module).
-The non-hardened version works fine.
-Other kernel versions work fine.
-
-### Notify maintainers
-
-@TredwellGit 
-@Ma27 
-@NeQuissimus 
-@alyssais 
-@thoughtpolice 
-
-@RaitoBezarius (for previous ZHF discussion)
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/230712
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.13, NixOS, 22.11 (Raccoon), 22.11.20230430.db1e4ee`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/233268
+GitHub: https://github.com/NixOS/nixpkgs/pull/233269
+base-commit: 601b8658d53c5e25ac3b5203e4a163122a77a84b
