@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.motionblinds: 0.6.17 -> 0.6.18
-Date: Sun, 21 May 2023 07:29:06 +0000
-Message-ID: <233081.merged.1684654146@nixpkgs.nixlore.dev>
-In-Reply-To: <233081@nixpkgs.nixlore.dev>
-References: <233081@nixpkgs.nixlore.dev>
+Subject: Package request: pystencils
+Date: Sun, 21 May 2023 07:32:50 +0000
+Message-ID: <233168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233081
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233168
+X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8348535706a933fbb498d88523b271eaa7e13dd9.
+**Project description**
+
+Run blazingly fast stencil codes on numpy arrays.
+
+**Metadata**
+
+* homepage URL:https://i10git.cs.fau.de/pycodegen/pystencils/
+* source URL:https://i10git.cs.fau.de/pycodegen/pystencils/
+* license: GNU Affero General Public License v3 or later (AGPLv3+) (AGPLv3)
+* platforms: unknown
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/233168
