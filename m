@@ -1,22 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: document dontNpmBuild option
-Date: Sat, 20 May 2023 22:32:45 +0000
-Message-ID: <230157.rc1199667732@nixpkgs.nixlore.dev>
-In-Reply-To: <230157.patch.3a2cf5b3f572@nixpkgs.nixlore.dev>
-References: <230157@nixpkgs.nixlore.dev> <230157.patch.3a2cf5b3f572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Gotemplate init
+Date: Sun, 21 May 2023 10:15:22 +0000
+Message-ID: <230086.r1435510243@nixpkgs.nixlore.dev>
+In-Reply-To: <230086@nixpkgs.nixlore.dev>
+References: <230086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230157#discussion_r1199667732
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230086#pullrequestreview-1435510243
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -196,6 +196,7 @@ buildNpmPackage rec {
->  * `npmDepsHash`: The output hash of the dependencies for this project. Can be calculated in advance with [`prefetch-npm-deps`](#javascript-buildNpmPackage-prefetch-npm-deps).
->  * `makeCacheWritable`: Whether to make the cache writable prior to installing dependencies. Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
->  * `npmBuildScript`: The script to run to build the project. Defaults to `"build"`.
-> +* `dontNpmBuild`: Option to disable running the build script, set to `true` if it's missing in the project. Defaults to `false`.
+Approved.
 
-I'd argue we should also mention you can disable this by setting `buildPhase` explicitly. cc @lilyinstarlight for her thoughts
+Reviewed-by: wegank <wegank@users.noreply.github.com>
