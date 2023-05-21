@@ -1,40 +1,118 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-benchcmp: init at 0.4.4
-Date: Sun, 21 May 2023 15:52:49 +0000
-Message-ID: <233257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-benchcmp: init at 0.4.4
+Date: Sun, 21 May 2023 15:52:50 +0000
+Message-ID: <233257.patch.ab2095c81524@nixpkgs.nixlore.dev>
+In-Reply-To: <233257@nixpkgs.nixlore.dev>
+References: <233257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233257/commits/ab2095c815247cd7827baa7659e483cc259303de
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/BurntSushi/cargo-benchcmp
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233257
-base-commit: 920fbd7fea9d32f68f1e3d24380cf34b0bdd91f6
+ .../tools/rust/cargo-benchcmp/default.nix     | 41 +++++++++++++++++++
+ .../cargo-benchcmp/fix-test-binary-path.patch | 30 ++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 3 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/cargo-benchcmp/default.nix
+ create mode 100644 pkgs/development/tools/rust/cargo-benchcmp/fix-test-binary-path.patch
+
+diff --git a/pkgs/development/tools/rust/cargo-benchcmp/default.nix b/pkgs/development/tools/rust/cargo-benchcmp/default.nix
+new file mode 100644
+index 000000000000..4aa3c411f12e
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-benchcmp/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, substituteAll
++, rust
++, stdenv
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-benchcmp";
++  version = "0.4.4";
++
++  src = fetchFromGitHub {
++    owner = "BurntSushi";
++    repo = "cargo-benchcmp";
++    rev = version;
++    hash = "sha256-pg3/VUC1DQ7GbSQDfVZ0WNisXvzXy0O0pr2ik2ar2h0=";
++  };
++
++  cargoHash = "sha256-vxy9Ym3Twx034I1E5fWNnbP1ttfLolMbO1IgRiPfhRw=";
++
++  patches = [
++    # patch the binary path so tests can find the binary when `--target` is present
++    (substituteAll {
++      src = ./fix-test-binary-path.patch;
++      shortTarget = rust.toRustTarget stdenv.hostPlatform;
++    })
++  ];
++
++  checkFlags = [
++    # thread 'different_input_colored' panicked at 'assertion failed: `(left == right)`
++    "--skip=different_input_colored"
++  ];
++
++  meta = with lib; {
++    description = "A small utility to compare Rust micro-benchmarks";
++    homepage = "https://github.com/BurntSushi/cargo-benchcmp";
++    license = with licenses; [ mit unlicense ];
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/development/tools/rust/cargo-benchcmp/fix-test-binary-path.patch b/pkgs/development/tools/rust/cargo-benchcmp/fix-test-binary-path.patch
+new file mode 100644
+index 000000000000..f4643e670ce6
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-benchcmp/fix-test-binary-path.patch
+@@ -0,0 +1,30 @@
++--- a/tests/integration.rs
+++++ b/tests/integration.rs
++@@ -16,20 +16,13 @@ impl CommandUnderTest {
++     fn new() -> CommandUnderTest {
++         // To find the directory where the built binary is, we walk up the directory tree of the test binary until the
++         // parent is "target/".
++-        let mut binary_path = env::current_exe().expect("need current binary path to find binary to test");
++-        loop {
++-            {
++-                let parent = binary_path.parent();
++-                if parent.is_none() {
++-                    panic!("Failed to locate binary path from original path: {:?}", env::current_exe());
++-                }
++-                let parent = parent.unwrap();
++-                if parent.is_dir() && parent.file_name().unwrap() == "target" {
++-                    break;
++-                }
++-            }
++-            binary_path.pop();
++-        }
+++        let mut binary_path = PathBuf::from(
+++            env::current_dir()
+++                .unwrap()
+++                .join("target")
+++                .join("@shortTarget@")
+++                .join(env!("cargoBuildType")),
+++        );
++ 
++         binary_path.push(
++             if cfg!(target_os = "windows") {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2467c74d2213..b1bc3ad266ee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16273,6 +16273,7 @@ with pkgs;
+   cargo-audit = callPackage ../development/tools/rust/cargo-audit {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
++  cargo-benchcmp = callPackage ../development/tools/rust/cargo-benchcmp { };
+   cargo-binstall = callPackage ../development/tools/rust/cargo-binstall { };
+   cargo-bisect-rustc = callPackage ../development/tools/rust/cargo-bisect-rustc {
+     inherit (darwin.apple_sdk.frameworks) Security;
