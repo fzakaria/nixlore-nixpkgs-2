@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] theharvester: 4.2.0 -> 4.3.0
-Date: Sun, 21 May 2023 13:11:06 +0000
-Message-ID: <233171.merged.1684674666@nixpkgs.nixlore.dev>
-In-Reply-To: <233171@nixpkgs.nixlore.dev>
-References: <233171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] souffle: 2.3 -> 2.4
+Date: Sun, 21 May 2023 13:11:31 +0000
+Message-ID: <233231.c1556176993@nixpkgs.nixlore.dev>
+In-Reply-To: <233231@nixpkgs.nixlore.dev>
+References: <233231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233171
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233231#issuecomment-1556176993
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffe71e34b53da607b8d8b5c50cbf77e02335bc81.
+Ping @thoughtpolice , @copumpkin , @wchresta .
