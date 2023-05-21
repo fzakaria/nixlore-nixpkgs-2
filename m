@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_contrast:_0.0.7_=E2=86=92_0.0.8?=
-Date: Sun, 21 May 2023 18:32:43 +0000
-Message-ID: <233189.merged.1684693963@nixpkgs.nixlore.dev>
-In-Reply-To: <233189@nixpkgs.nixlore.dev>
-References: <233189@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.kernels.linux_5_4_hardened
+Date: Sun, 21 May 2023 18:36:04 +0000
+Message-ID: <233268.c1556253386@nixpkgs.nixlore.dev>
+In-Reply-To: <233268@nixpkgs.nixlore.dev>
+References: <233268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233189
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233268#issuecomment-1556253386
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e805348861a9176ad5215677927baf30d921dc6.
+linuxKernel.kernels.linux_5_4_hardened was introduced in 3af43aa8792e654f77f3e63749a6d0f5b948fb70 and seems to build fine at this commit. I am going to `git bisect` from this point.
