@@ -1,24 +1,15 @@
-From: "Detegr" <Detegr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cbqn: 0.2.0 -> 0.3.0
-Date: Sun, 21 May 2023 06:23:10 +0000
-Message-ID: <232821.rc1199704060@nixpkgs.nixlore.dev>
-In-Reply-To: <232821.rc1199664094@nixpkgs.nixlore.dev>
-References: <232821@nixpkgs.nixlore.dev> <232821.rc1199664094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/top-level/release: allow nodejs 16 and openssl 1.1 to be cached on Hydra temporarily
+Date: Sun, 21 May 2023 06:29:51 +0000
+Message-ID: <233024.c1556096833@nixpkgs.nixlore.dev>
+In-Reply-To: <233024@nixpkgs.nixlore.dev>
+References: <233024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232821#discussion_r1199704060
-X-GitHub-Login: Detegr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233024#issuecomment-1556096833
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
-> @@ -54,8 +54,11 @@ stdenv.mkDerivation rec {
->  
->    buildFlags = [
->      # interpreter binary
-> -    (lib.flatten (if enableSingeli then ["o3n-singeli" "f='-mavx2'"] else ["o3"]))
-> +    "o3"
-> +    "notui=1" # display build progress in a plain-text format
-
-Without `notui=1`? Then the build process uses more fancy progress output, rewriting the same line by outputting `\r` first. It's not strictly necessary here, but I guessed it might produce better logs in case there are problems in the build. The comment is taken directly from CBQN's [README.md](https://github.com/dzaima/CBQN/blob/master/README.md?plain=1#L47).
+For unstable I can rather imagine delaying the `knownVulnerabilities` flag until the EOL date, or perhaps even until some vulnerability is suspected.  (On stable this flag is getting a bit of a misnomer unfortunately.)
