@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viceroy: 0.5.0 -> 0.5.1
-Date: Sun, 21 May 2023 19:44:28 +0000
-Message-ID: <233274.merged.1684698268@nixpkgs.nixlore.dev>
-In-Reply-To: <233274@nixpkgs.nixlore.dev>
-References: <233274@nixpkgs.nixlore.dev>
+Subject: Re: diffoscope: building suggests to adding "tools" to allowUnfreePredicate
+Date: Sun, 21 May 2023 19:44:50 +0000
+Message-ID: <233278.c1556272864@nixpkgs.nixlore.dev>
+In-Reply-To: <233278@nixpkgs.nixlore.dev>
+References: <233278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233274
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233278#issuecomment-1556272864
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c80808fcbc5833d5388b680cfb4effbbd886964c.
+> tools is the name of that package in the Android SDK, however, I can change the derivation's name to something like androidenv-tools, and if it doesn't break anything I'll create the PR, but first you need to confirm this is what you are asking here.
+
+Yes, that sounds perfect.
