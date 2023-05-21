@@ -1,45 +1,15 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heroic: small cleanup
-Date: Sun, 21 May 2023 14:16:22 +0000
-Message-ID: <233242.patch.c921e7c28b95@nixpkgs.nixlore.dev>
-In-Reply-To: <233242@nixpkgs.nixlore.dev>
-References: <233242@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/installation-cd-base:_include_edition_to_?= =?utf-8?q?distinguish_different_=E2=80=A6?=
+Date: Sun, 21 May 2023 14:16:44 +0000
+Message-ID: <233236.c1556191142@nixpkgs.nixlore.dev>
+In-Reply-To: <233236@nixpkgs.nixlore.dev>
+References: <233236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233242/commits/c921e7c28b9587e5cc08861b7f8fb621eb643b10
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233236#issuecomment-1556191142
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/heroic/fhsenv.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/pkgs/games/heroic/fhsenv.nix b/pkgs/games/heroic/fhsenv.nix
-index 920f88411fc8..d47a567999c2 100644
---- a/pkgs/games/heroic/fhsenv.nix
-+++ b/pkgs/games/heroic/fhsenv.nix
-@@ -1,5 +1,4 @@
--{ lib
--, buildFHSEnv
-+{ buildFHSEnv
- , heroic-unwrapped
- , extraPkgs ? pkgs: [ ]
- , extraLibraries ? pkgs: [ ]
-@@ -81,7 +80,6 @@ buildFHSEnv {
-     libpulseaudio
-     libselinux
-     libsndfile
--    libsndfile
-     libsoup
-     libtheora
-     libtiff
-@@ -108,7 +106,6 @@ buildFHSEnv {
-     speex
-     sqlite
-     udev
--    udev
-     unixODBC
-     util-linux
-     v4l-utils
+I can't assess if this is going to break the channel update scripts or not.
