@@ -1,28 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/sshd: check for duplicate config keys
-Date: Sun, 21 May 2023 13:35:00 +0000
-Message-ID: <231467.c1556182218@nixpkgs.nixlore.dev>
-In-Reply-To: <231467@nixpkgs.nixlore.dev>
-References: <231467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tuxedo-rs: init at 0.2.2
+Date: Sun, 21 May 2023 14:27:42 +0000
+Message-ID: <231384.c1556193399@nixpkgs.nixlore.dev>
+In-Reply-To: <231384@nixpkgs.nixlore.dev>
+References: <231384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231467#issuecomment-1556182218
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231384#issuecomment-1556193399
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to check key by key instead so that it can give an error message with the duplicated keyname but the following snippet failed  even with a proper config:
-```
-    assertions = let
-      compareKey = lowerCaseSettingName:
-        lib.lists.count (y: lib.strings.toLower y == lowerCaseSettingName) (attrNames cfg.settings);
-      in[{ assertion = if cfg.settings.X11Forwarding then cfgc.setXAuthLocation else true;
-                    message = "cannot enable X11 forwarding without setting xauth location";}
-        ]
-      ++ (forEach (attrNames cfg.settings) (x: {
-                    assertion = compareKey (lib.strings.toLower x) > 1;
-                    message =  "Duplicate sshd config key ${x}; does your capitalization match the option's?";
-                  }))
-```
-but another pair of eyeballs might be able to see it more clearly
+Please rebase and fix merge conflicts.
+
+Also personally I'd prefer to split "init" of the package and module into 2 commits. I am not sure about waht the consensus is on that. Therefore not "demanding" or "requiring" any change on that. Just putting it to the discussion here.
