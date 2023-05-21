@@ -1,24 +1,17 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: lbmpy
-Date: Sun, 21 May 2023 07:11:02 +0000
-Message-ID: <233164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-dock: 0.3.3 -> 0.3.4
+Date: Sun, 21 May 2023 07:11:09 +0000
+Message-ID: <233143.r1435483699@nixpkgs.nixlore.dev>
+In-Reply-To: <233143@nixpkgs.nixlore.dev>
+References: <233143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233164
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233143#pullrequestreview-1435483699
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Run fast fluid simulations based on the lattice Boltzmann method in Python on CPUs and GPUs. lbmpy creates highly optimized LB compute kernels in C or CUDA, for a wide variety of different collision operators, including MRT, entropic, and cumulant schemes.
-**Metadata**
-
-* homepage URL: https://i10git.cs.fau.de/pycodegen/lbmpy/
-* source URL: https://i10git.cs.fau.de/pycodegen/lbmpy/
-* license: GNU Affero General Public License v3 or later (AGPLv3+) (AGPLv3)
-* platforms: unknown
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/233164
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
