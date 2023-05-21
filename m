@@ -1,39 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.glances-api: add changelog to meta
-Date: Sun, 21 May 2023 11:16:20 +0000
-Message-ID: <233212.patch.7045ef9fd859@nixpkgs.nixlore.dev>
-In-Reply-To: <233212@nixpkgs.nixlore.dev>
-References: <233212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rebar3: 3.20.0 -> 3.21.0
+Date: Sun, 21 May 2023 11:17:05 +0000
+Message-ID: <233149.c1556152355@nixpkgs.nixlore.dev>
+In-Reply-To: <233149@nixpkgs.nixlore.dev>
+References: <233149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233212/commits/7045ef9fd859d77c6e27cce9f61f896c061e8bb3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233149#issuecomment-1556152355
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/glances-api/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 233149` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/glances-api/default.nix b/pkgs/development/python-modules/glances-api/default.nix
-index ee2b620d0605..c57cee073f7d 100644
---- a/pkgs/development/python-modules/glances-api/default.nix
-+++ b/pkgs/development/python-modules/glances-api/default.nix
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "home-assistant-ecosystem";
-     repo = "python-glances-api";
--    rev = version;
-+    rev = "refs/tags/${version}";
-     hash = "sha256-fcQgwOYGhpwxSXfa1PYFOe2UDTEu+2YGIQmuSa5J0g4=";
-   };
- 
-@@ -44,6 +44,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python API for interacting with Glances";
-     homepage = "https://github.com/home-assistant-ecosystem/python-glances-api";
-+    changelog = "https://github.com/home-assistant-ecosystem/python-glances-api/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+  10 packages built:
+
+- akkoma
+- elixir-ls
+- elvis-erlang
+- erlang-ls
+- erlfmt
+- lfe (lfe_2_1)
+- plausible
+- pleroma
+- rebar3
+- sonic-pi
