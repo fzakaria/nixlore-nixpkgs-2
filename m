@@ -1,99 +1,46 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: patch for openssl 3.x support
-Date: Sun, 21 May 2023 13:41:40 +0000
-Message-ID: <233235.patch.aa3ce1202f49@nixpkgs.nixlore.dev>
-In-Reply-To: <233235@nixpkgs.nixlore.dev>
-References: <233235@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nixos/installation-cd-base:_include_edition_to_dist?= =?utf-8?q?inguish_different_=E2=80=A6?=
+Date: Sun, 21 May 2023 13:42:20 +0000
+Message-ID: <233236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233235/commits/aa3ce1202f49c3e55ef855ff6422ea14f8e2fcb0
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233236
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/version-management/gitlab/rubyEnv/Gemfile | 2 +-
- .../version-management/gitlab/rubyEnv/Gemfile.lock         | 7 +++----
- .../version-management/gitlab/rubyEnv/gemset.nix           | 5 ++---
- pkgs/applications/version-management/gitlab/update.py      | 3 +++
- 4 files changed, 9 insertions(+), 8 deletions(-)
+…self build iso's by default
 
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
-index 25fbc65d271c..b0826a2482e5 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
-@@ -19,7 +19,7 @@ gem 'bootsnap', '~> 1.16.0', require: false
- 
- # Pin openssl to match the version bundled with our supported Rubies.
- # See https://stdgems.org/openssl/#gem-version.
--gem 'openssl', '2.2.2'
-+gem 'openssl', '3.0.2'
- gem 'ipaddr', '~> 1.2.5'
- 
- # Responders respond_to and respond_with
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-index cbc11b360a2d..0b14f9032d1f 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-@@ -1093,8 +1093,7 @@ GEM
-       validate_email
-       validate_url
-       webfinger (>= 1.0.1)
--    openssl (2.2.2)
--      ipaddr
-+    openssl (3.0.2)
-     openssl-signature_algorithm (1.3.0)
-       openssl (> 2.0)
-     opentracing (0.5.0)
-@@ -1855,7 +1854,7 @@ DEPENDENCIES
-   omniauth_crowd (~> 2.4.0)!
-   omniauth_openid_connect (~> 0.6.1)
-   openid_connect (= 1.3.0)
--  openssl (= 2.2.2)
-+  openssl (= 3.0.2)
-   org-ruby (~> 0.9.12)
-   pact (~> 1.63)
-   parallel (~> 1.19)
-@@ -1967,4 +1966,4 @@ DEPENDENCIES
-   yajl-ruby (~> 1.4.3)
- 
- BUNDLED WITH
--   2.4.12
-+   2.4.13
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-index 579dcd4242c2..237c9ab5a53d 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-@@ -4218,15 +4218,14 @@ src:
-     version = "1.3.0";
-   };
-   openssl = {
--    dependencies = ["ipaddr"];
-     groups = ["default"];
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0xx01in25q31rpxmq2qlimi44zarsp4px7046xnc6in0pa127xsk";
-+      sha256 = "0mcg47zz4w902cq6c8cdj62npawgwq68sfh7n7aqy7vm3pgvls9h";
-       type = "gem";
-     };
--    version = "2.2.2";
-+    version = "3.0.2";
-   };
-   openssl-signature_algorithm = {
-     dependencies = ["openssl"];
-diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
-index 1965ce78b7a0..bfdf51d49b41 100755
---- a/pkgs/applications/version-management/gitlab/update.py
-+++ b/pkgs/applications/version-management/gitlab/update.py
-@@ -144,6 +144,9 @@ def update_rubyenv():
-         with open(rubyenv_dir / fn, 'w') as f:
-             f.write(repo.get_file(fn, rev))
- 
-+    # patch for openssl 3.x support
-+    subprocess.check_output(['sed', '-i', "s:'openssl', '2.*':'openssl', '3.0.2':g", 'Gemfile'], cwd=rubyenv_dir)
-+
-     # Fetch vendored dependencies temporarily in order to build the gemset.nix
-     subprocess.check_output(['mkdir', '-p', 'vendor/gems'], cwd=rubyenv_dir)
-     subprocess.check_output(['sh', '-c', f'curl -L https://gitlab.com/gitlab-org/gitlab/-/archive/v{version}-ee/gitlab-v{version}-ee.tar.bz2?path=vendor/gems | tar -xj --strip-components=3'], cwd=f'{rubyenv_dir}/vendor/gems')
+With this change:
+
+![image](https://github.com/NixOS/nixpkgs/assets/7258858/8eae7072-c269-4dac-aacc-f15185f220e5)
+
+before the string after nixos and before 23.05 was missing
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233236
+base-commit: 6ec6cd1caf2f28d922fbd9b865a2ac07edd94e1f
