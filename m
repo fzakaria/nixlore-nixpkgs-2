@@ -1,17 +1,15 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dae: 0.1.8 -> 0.1.9patch1
-Date: Sun, 21 May 2023 15:18:32 +0000
-Message-ID: <233048.r1435555618@nixpkgs.nixlore.dev>
-In-Reply-To: <233048@nixpkgs.nixlore.dev>
-References: <233048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nix-optimise: persist timer
+Date: Sun, 21 May 2023 15:22:54 +0000
+Message-ID: <232920.c1556206351@nixpkgs.nixlore.dev>
+In-Reply-To: <232920@nixpkgs.nixlore.dev>
+References: <232920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233048#pullrequestreview-1435555618
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232920#issuecomment-1556206351
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: oluceps <oluceps@users.noreply.github.com>
+My device was turned off last night and the timer successful ran later today.
