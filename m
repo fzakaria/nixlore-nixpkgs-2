@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddcci-driver: fix kernel 6.2 and 6.3 compatibility
-Date: Sun, 21 May 2023 14:02:14 +0000
-Message-ID: <233219.merged.1684677734@nixpkgs.nixlore.dev>
-In-Reply-To: <233219@nixpkgs.nixlore.dev>
-References: <233219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuid2cpuflags: init at version 12
+Date: Sun, 21 May 2023 14:02:59 +0000
+Message-ID: <233195.c1556188266@nixpkgs.nixlore.dev>
+In-Reply-To: <233195@nixpkgs.nixlore.dev>
+References: <233195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233219
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233195#issuecomment-1556188266
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4df6f5e6c9ddd91c4f49c84f964fb80f847ba2ae.
+The format is: `cpuiid2cpuflags: init at 12` (no `version` should appear)
