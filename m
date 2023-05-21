@@ -1,41 +1,44 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.prometheus-exporters.statsd fix test
-Date: Sun, 21 May 2023 15:12:19 +0000
-Message-ID: <233247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.prometheus-exporters.statsd fix test
+Date: Sun, 21 May 2023 15:12:20 +0000
+Message-ID: <233247.patch.810268b85317@nixpkgs.nixlore.dev>
+In-Reply-To: <233247@nixpkgs.nixlore.dev>
+References: <233247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233247/commits/810268b85317d5ce6b79309ca27f3f561c2186a5
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The test command succeeds eventually, just needs a few retries. Let's try it 10 times.
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/230712
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233247
-base-commit: b069eeaa9675360810982f4af8dc61d1ed178bf8
+ nixos/tests/prometheus-exporters.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index adc2b467be51..4e2e0401ddf0 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -1194,13 +1194,15 @@ let
+         wait_for_unit("prometheus-statsd-exporter.service")
+         wait_for_open_port(9102)
+         succeed("curl http://localhost:9102/metrics | grep 'statsd_exporter_build_info{'")
+-        succeed(
+-          "echo 'test.udp:1|c' > /dev/udp/localhost/9125",
+-          "curl http://localhost:9102/metrics | grep 'test_udp 1'",
++        wait_until_succeeds(
++          "echo 'test.udp:1|c' > /dev/udp/localhost/9125 && \
++          curl http://localhost:9102/metrics | grep 'test_udp 1'",
++          timeout=10
+         )
+-        succeed(
+-          "echo 'test.tcp:1|c' > /dev/tcp/localhost/9125",
+-          "curl http://localhost:9102/metrics | grep 'test_tcp 1'",
++        wait_until_succeeds(
++          "echo 'test.tcp:1|c' > /dev/tcp/localhost/9125 && \
++          curl http://localhost:9102/metrics | grep 'test_tcp 1'",
++          timeout=10
+         )
+       '';
+     };
