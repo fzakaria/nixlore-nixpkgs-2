@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-22.11] ungoogled-chromium: 113.0.5672.93 -> 113.0.5672.126
-Date: Sun, 21 May 2023 01:23:18 +0000
-Message-ID: <232911.merged.1684632198@nixpkgs.nixlore.dev>
-In-Reply-To: <232911@nixpkgs.nixlore.dev>
-References: <232911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitti3: init at unstable-2021-09-11
+Date: Sun, 21 May 2023 01:35:00 +0000
+Message-ID: <233039.rc1199681165@nixpkgs.nixlore.dev>
+In-Reply-To: <233039.rc1199644532@nixpkgs.nixlore.dev>
+References: <233039@nixpkgs.nixlore.dev> <233039.rc1199644532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232911
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233039#discussion_r1199681165
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as d0dade110dc7072d67ce27826cfe9ab2ab0cf247.
+> diff --git a/pkgs/applications/window-managers/i3/kitti3.nix b/pkgs/applications/window-managers/i3/kitti3.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    repo = pname;
+> +    rev = "f9f94c8b9f8b61a9d085206ada470cfe755a2a92";
+> +    hash = "sha256-bcIzbDpIe2GKS9EcVqpjwz0IG2ixNMn06OIQpZ7PeH0=";
+> +  };
+> +
+> +  patches = [
+> +    # Fixes `build-system` not being specified in `pyproject.toml`
+> +    # https://github.com/LandingEllipse/kitti3/pull/25
+
+Updated :+1:
