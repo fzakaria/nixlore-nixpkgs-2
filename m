@@ -1,17 +1,20 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/installation-cd-base:_include_edition_to_?= =?utf-8?q?distinguish_different_=E2=80=A6?=
-Date: Sun, 21 May 2023 14:18:32 +0000
-Message-ID: <233236.c1556191540@nixpkgs.nixlore.dev>
-In-Reply-To: <233236@nixpkgs.nixlore.dev>
-References: <233236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update pony corral
+Date: Sun, 21 May 2023 14:19:18 +0000
+Message-ID: <233241.c1556191684@nixpkgs.nixlore.dev>
+In-Reply-To: <233241@nixpkgs.nixlore.dev>
+References: <233241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233236#issuecomment-1556191540
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233241#issuecomment-1556191684
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can't assess if this is going to break the channel update scripts or not.
+Result of `nixpkgs-review pr 233241` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Do you have a link to where are those?
+  2 packages built:
+
+- pony-corral
+- ponyc
