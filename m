@@ -1,17 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whatsapp-chat-exporter: init at 0.9.1
-Date: Sun, 21 May 2023 03:21:51 +0000
-Message-ID: <232720.r1435467780@nixpkgs.nixlore.dev>
-In-Reply-To: <232720@nixpkgs.nixlore.dev>
-References: <232720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/licenses: Business Source License 1.1 is redistributable
+Date: Sun, 21 May 2023 03:35:04 +0000
+Message-ID: <233050.c1556073923@nixpkgs.nixlore.dev>
+In-Reply-To: <233050@nixpkgs.nixlore.dev>
+References: <233050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232720#pullrequestreview-1435467780
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233050#issuecomment-1556073923
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Heh, we can also parametrize it with a date and a fallback license, so to automatically switch it to fallback license using the date from git)
