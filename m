@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kool: init at 2.1.0
-Date: Sun, 21 May 2023 18:02:07 +0000
-Message-ID: <233267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kool: init at 2.1.0
+Date: Sun, 21 May 2023 18:02:08 +0000
+Message-ID: <233267.patch.b835e4434122@nixpkgs.nixlore.dev>
+In-Reply-To: <233267@nixpkgs.nixlore.dev>
+References: <233267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233267/commits/b835e44341228e166d75af728298b24ad13697af
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,30 +14,60 @@ Content-Transfer-Encoding: 8bit
 
 https://kool.dev
 https://github.com/kool-dev/kool
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233267
-base-commit: 601b8658d53c5e25ac3b5203e4a163122a77a84b
+ pkgs/development/tools/misc/kool/default.nix | 32 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/kool/default.nix
+
+diff --git a/pkgs/development/tools/misc/kool/default.nix b/pkgs/development/tools/misc/kool/default.nix
+new file mode 100644
+index 000000000000..6da5586ca177
+--- /dev/null
++++ b/pkgs/development/tools/misc/kool/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "kool";
++  version = "2.1.0";
++
++  src = fetchFromGitHub {
++    owner = "kool-dev";
++    repo = "kool";
++    rev = version;
++    hash = "sha256-dMmokaFPzunpCdkJFVc3422SEKZNIOi8nzRB99Gi5Tg=";
++  };
++
++  vendorHash = "sha256-8t+OZB9jrlOVHLURPmtz0ent6COEOVMFfObe2LH1jRM=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=kool-dev/kool/commands.version=${version}"
++  ];
++
++  meta = with lib; {
++    description = "From local development to the cloud: development workflow made easy";
++    homepage = "https://kool.dev";
++    changelog = "https://github.com/kool-dev/kool/releases/tag/${src.rev}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2467c74d2213..5acca43a2b4a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9078,6 +9078,8 @@ with pkgs;
+ 
+   knockpy = callPackage ../tools/security/knockpy { };
+ 
++  kool = callPackage ../development/tools/misc/kool { };
++
+   kore = callPackage ../development/web/kore {
+     openssl = openssl_1_1;
+   };
