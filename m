@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] epgstation: use node18 + other fixes
-Date: Sun, 21 May 2023 14:56:27 +0000
-Message-ID: <233053.rc1199781321@nixpkgs.nixlore.dev>
-In-Reply-To: <233053.patch.21cd3ea8b883@nixpkgs.nixlore.dev>
-References: <233053@nixpkgs.nixlore.dev> <233053.patch.21cd3ea8b883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/licenses: Business Source License 1.1 is redistributable
+Date: Sun, 21 May 2023 14:56:44 +0000
+Message-ID: <233050.c1556200026@nixpkgs.nixlore.dev>
+In-Reply-To: <233050@nixpkgs.nixlore.dev>
+References: <233050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233053#discussion_r1199781321
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233050#issuecomment-1556200026
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/epgstation/default.nix b/pkgs/applications/video/epgstation/default.nix
-> @@ -1,85 +1,91 @@
-> [...]
-> +      pushd $out$npmRootPath
-> 
->        mv config/enc.js.template $out/libexec/enc.js
->        mv LICENSE Readme.md $out/share/doc/epgstation
->        mv doc/* $out/share/doc/epgstation
-> -      sed 's/@DESCRIPTION@/${drv.meta.description}/g' ${./epgstation.1} \
-> +      sed 's/@DESCRIPTION@/${meta.description}/g' ${./epgstation.1} \
->          | ${gzip}/bin/gzip > $out/share/man/man1/epgstation.1.gz
-
-```suggestion
-      sed 's/@DESCRIPTION@/${meta.description}/g' ${./epgstation.1} > epgstation.1
-      installManPage epgstation.1
-```
+oh lord that's much more complicated than the scope of this PR, can you open a follow up for that?
