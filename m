@@ -1,69 +1,39 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperwm: unstable-2023-04-20 -> 44.0.0-beta.1
-Date: Sun, 21 May 2023 00:26:44 +0000
-Message-ID: <233118.patch.6fdd1389838b@nixpkgs.nixlore.dev>
-In-Reply-To: <233118@nixpkgs.nixlore.dev>
-References: <233118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darklua: init at 0.9.0
+Date: Sun, 21 May 2023 00:34:31 +0000
+Message-ID: <233119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233118/commits/6fdd1389838bf7ab052b3f2ab8d664c673a94b5d
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233119
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome/extensions/paperwm/default.nix      | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+###### Description of changes
+[Darklua](https://darklua.com) is a tool for transforming Lua code. Operations include enforcing style and minimizing source code.
 
-diff --git a/pkgs/desktops/gnome/extensions/paperwm/default.nix b/pkgs/desktops/gnome/extensions/paperwm/default.nix
-index b90a363581e1..c3b41ca3cace 100644
---- a/pkgs/desktops/gnome/extensions/paperwm/default.nix
-+++ b/pkgs/desktops/gnome/extensions/paperwm/default.nix
-@@ -3,15 +3,15 @@
- , fetchFromGitHub
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell-extension-paperwm";
--  version = "unstable-2023-04-20";
-+  version = "44.0.0-beta.1";
- 
-   src = fetchFromGitHub {
-     owner = "paperwm";
-     repo = "PaperWM";
--    rev = "1130b663806d6daba1c8355c4b99c287d237e918";
--    hash = "sha256-JlamW5DznVZ8G0REqXcxEt/IlHa3GMN184WFpeclhd4=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-YRIaSD22bvzXo/wla178GeXIhvIwW6xLacjAQDC2P40=";
-   };
- 
-   dontConfigure = true;
-@@ -19,18 +19,21 @@ stdenv.mkDerivation {
- 
-   installPhase = ''
-     runHook preInstall
-+
-     mkdir -p "$out/share/gnome-shell/extensions/paperwm@hedning:matrix.org"
-     cp -r . "$out/share/gnome-shell/extensions/paperwm@hedning:matrix.org"
-+
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/paperwm/PaperWM";
-     description = "Tiled scrollable window management for Gnome Shell";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ hedning AndersonTorres ];
--    platforms = platforms.all;
-+    changelog = "https://github.com/paperwm/PaperWM/releases/tag/${finalAttrs.src.rev}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ hedning AndersonTorres ];
-+    platforms = lib.platforms.all;
-   };
- 
-   passthru.extensionUuid = "paperwm@hedning:matrix.org";
--}
-+})
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233119
+base-commit: 836556269041e8d139668c034ad51e5178441ad2
