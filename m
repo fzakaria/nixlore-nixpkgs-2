@@ -1,40 +1,39 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl8821au: unstable-2022-12-22 -> unstable-2023-03-22; fix build on kernel 6.3
-Date: Sun, 21 May 2023 10:01:36 +0000
-Message-ID: <233200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl8821au: unstable-2022-12-22 -> unstable-2023-03-22
+Date: Sun, 21 May 2023 10:01:37 +0000
+Message-ID: <233200.patch.d6ac86661384@nixpkgs.nixlore.dev>
+In-Reply-To: <233200@nixpkgs.nixlore.dev>
+References: <233200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233200/commits/d6ac86661384a885b4cc749e61f94121b3e728ff
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/230712
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233200
-base-commit: 50a183182d7ae39133555414d48d5d609a28a57d
+ pkgs/os-specific/linux/rtl8821au/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtl8821au/default.nix b/pkgs/os-specific/linux/rtl8821au/default.nix
+index aa4a7f661e7b..37494d9c37ec 100644
+--- a/pkgs/os-specific/linux/rtl8821au/default.nix
++++ b/pkgs/os-specific/linux/rtl8821au/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rtl8821au";
+-  version = "${kernel.version}-unstable-2022-12-22";
++  version = "${kernel.version}-unstable-2023-03-22";
+ 
+   src = fetchFromGitHub {
+     owner = "morrownr";
+     repo = "8821au-20210708";
+-    rev = "73f2036bc6c8666555fa453d267d3732392c1e00";
+-    sha256 = "sha256-wx7xQBCfLu3UWB7ghp8dZ7OB2MFd5i8X0/ygyvW2K50=";
++    rev = "a133274b0532c17318e8790b771566f4a6b12b7c";
++    hash = "sha256-xn2cmbtqQhLM9qLCEvVhCuoCa7y8LM4sevPqv3a6pBw=";
+   };
+ 
+   nativeBuildInputs = [ bc nukeReferences ] ++ kernel.moduleBuildDependencies;
