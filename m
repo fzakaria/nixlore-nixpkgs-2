@@ -1,67 +1,42 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bottles: 51.5 -> 51.6
-Date: Sun, 21 May 2023 14:11:21 +0000
-Message-ID: <233240.patch.8bc1db0a0d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <233240@nixpkgs.nixlore.dev>
-References: <233240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update pony corral
+Date: Sun, 21 May 2023 14:14:08 +0000
+Message-ID: <233241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233240/commits/8bc1db0a0d9f4d11ebef187559f08a38e5a08a5e
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233241
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/bottles/default.nix | 11 ++---------
- pkgs/applications/misc/bottles/fhsenv.nix  |  3 +--
- 2 files changed, 3 insertions(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
-index 1c7a382cb385..34f0f3236101 100644
---- a/pkgs/applications/misc/bottles/default.nix
-+++ b/pkgs/applications/misc/bottles/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , fetchFromGitHub
--, fetchpatch
- , gitUpdater
- , python3Packages
- , blueprint-compiler
-@@ -29,23 +28,17 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "bottles-unwrapped";
--  version = "51.5";
-+  version = "51.6";
- 
-   src = fetchFromGitHub {
-     owner = "bottlesdevs";
-     repo = "bottles";
-     rev = version;
--    sha256 = "sha256-8VF/CD0Wu2eV6wOpj/M6peKDthFWlcg+1NzzTSIH4S8=";
-+    sha256 = "sha256-9oEC+ksgHz2HP4jVwTbLzjqc8WG1+S8hmVgl2dcuPB0=";
-   };
- 
-   patches = [
-     ./vulkan_icd.patch
--
--    # Remove next version
--    (fetchpatch {
--      url = "https://github.com/bottlesdevs/Bottles/commit/7cb284f9bac0b71bf632bfc70d94f7a53bc51267.patch";
--      hash = "sha256-mRF+BtQ0qM7Yvx7SONeH2wc04F87fEyNRlBuyQrzN8Y=";
--    })
-   ];
- 
-   # https://github.com/bottlesdevs/Bottles/wiki/Packaging
-diff --git a/pkgs/applications/misc/bottles/fhsenv.nix b/pkgs/applications/misc/bottles/fhsenv.nix
-index c5b6f924c385..3096eab69728 100644
---- a/pkgs/applications/misc/bottles/fhsenv.nix
-+++ b/pkgs/applications/misc/bottles/fhsenv.nix
-@@ -1,5 +1,4 @@
--{ lib
--, buildFHSEnv
-+{ buildFHSEnv
- , symlinkJoin
- , bottles-unwrapped
- , gst_all_1
+updating pony-corral.
+I've updated a dependency of ponyc because I took a look at the failure on darwin.
+Basically the darwin failure (on x86_64) says that libtool is not found, but if you add it, it says that the -static is unrecognized flag. I didn't go further and thought that pony could still benefit from the update of one of it's dependency.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233241
+base-commit: d98364dcbb55267e30ed6642c5523edd03882042
