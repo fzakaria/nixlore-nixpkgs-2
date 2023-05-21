@@ -1,23 +1,22 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: diffoscope: building suggests to adding "tools" to allowUnfreePredicate
-Date: Sun, 21 May 2023 19:28:25 +0000
-Message-ID: <233278.c1556268521@nixpkgs.nixlore.dev>
-In-Reply-To: <233278@nixpkgs.nixlore.dev>
-References: <233278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-bigtable: 2.17.0 -> 2.18.1
+Date: Sun, 21 May 2023 19:29:23 +0000
+Message-ID: <233289.c1556268703@nixpkgs.nixlore.dev>
+In-Reply-To: <233289@nixpkgs.nixlore.dev>
+References: <233289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233278#issuecomment-1556268521
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233289#issuecomment-1556268703
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor there are different answers on different levels:
+Result of `nixpkgs-review pr 233289` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- `tools` is the name of that package in the Android SDK, however, I can change the derivation's name to something like `androidenv-tools`, and if it doesn't break anything I'll create the PR, but first you need to confirm this is what you are asking here.
+  4 packages built:
 
-- as far as I remember, androidenv required `allowUnfree` before I applied any changes, so I don't understand why you found my commit!
-
-- I have no clue what's  `allowUnfreePredicate`!
-
-If none of the above answers are useful, please explain more.
+- python310Packages.google-cloud-bigtable
+- python310Packages.google-cloud-bigtable.dist
+- python311Packages.google-cloud-bigtable
+- python311Packages.google-cloud-bigtable.dist
