@@ -1,44 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] spire: 1.6.3 -> 1.6.4
-Date: Mon, 22 May 2023 21:59:31 +0000
-Message-ID: <233507.patch.f1ad765f6945@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] gloox: 1.0.26 -> 1.0.27
+Date: Mon, 22 May 2023 21:59:32 +0000
+Message-ID: <233507.patch.dd3b15fdc20c@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/f1ad765f694574ad4635f3c254bd894f00f8a3d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/dd3b15fdc20c371290e9e124094e88e957786e9a
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/spire/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gloox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/spire/default.nix b/pkgs/tools/security/spire/default.nix
-index ae063e5caee7..23a19794abe8 100644
---- a/pkgs/tools/security/spire/default.nix
-+++ b/pkgs/tools/security/spire/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/libraries/gloox/default.nix b/pkgs/development/libraries/gloox/default.nix
+index e1c05548ff96..bb2ff11be3d8 100644
+--- a/pkgs/development/libraries/gloox/default.nix
++++ b/pkgs/development/libraries/gloox/default.nix
+@@ -7,11 +7,11 @@
  
- buildGoModule rec {
-   pname = "spire";
--  version = "1.6.3";
-+  version = "1.6.4";
+ stdenv.mkDerivation rec{
+   pname = "gloox";
+-  version = "1.0.26";
++  version = "1.0.27";
  
-   outputs = [ "out" "agent" "server" ];
- 
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "spiffe";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-l+qDRcSZoCMfG20uE7xit2xhwwxVSBByqrRJcAH/WH4=";
-+    sha256 = "sha256-frnqxy4Z/pg4tpNEHkIY2V+bu4rtuo8h1TX44mEnbnc=";
+   src = fetchurl {
+     url = "https://camaya.net/download/gloox-${version}.tar.bz2";
+-    sha256 = "sha256-a0WzkNOwNGo89swRjVzK/N8Q1RvlegKwB27fBkAzq28=";
++    sha256 = "sha256-C4tzcUObxY2eUThLYWyWSxi3tBuHrxt4VRBDgO2ob/s=";
    };
  
--  vendorHash = "sha256-th6HoMn5PjDFMnXwjNVC0Ngqtyu+XB1SFyrd5j8ZI8k=";
-+  vendorHash = "sha256-LR8aY2n8wU4abP+mcSgI03+I6Y1vcQGsp41+YNmZo9A=";
- 
-   subPackages = [ "cmd/spire-agent" "cmd/spire-server" ];
- 
+   # needed since gcc12
