@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.yapf: 0.32.0 -> 0.33.0
-Date: Mon, 22 May 2023 14:39:10 +0000
-Message-ID: <233297.c1557341069@nixpkgs.nixlore.dev>
-In-Reply-To: <233297@nixpkgs.nixlore.dev>
-References: <233297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailutils: 3.15 -> 3.16
+Date: Mon, 22 May 2023 14:39:19 +0000
+Message-ID: <233320.r1436790067@nixpkgs.nixlore.dev>
+In-Reply-To: <233320@nixpkgs.nixlore.dev>
+References: <233320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233297#issuecomment-1557341069
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233320#pullrequestreview-1436790067
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Such a huge warning about rebuilds requires `staging`
+Approved.
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>
