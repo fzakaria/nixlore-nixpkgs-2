@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renpy: 8.0.1 -> 8.1.0
-Date: Mon, 22 May 2023 17:08:21 +0000
-Message-ID: <232364.merged.1684775301@nixpkgs.nixlore.dev>
-In-Reply-To: <232364@nixpkgs.nixlore.dev>
-References: <232364@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.CoLoR:_1.8.2_=E2=86=92_1.8.3?=
+Date: Mon, 22 May 2023 17:32:14 +0000
+Message-ID: <232214.r1437115955@nixpkgs.nixlore.dev>
+In-Reply-To: <232214@nixpkgs.nixlore.dev>
+References: <232214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232364
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232214#pullrequestreview-1437115955
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 101a3913d5daf9f9d481134d111ca72f2b6e9bb8.
+Approved.
+
+Reviewed-by: Alizter <Alizter@users.noreply.github.com>
