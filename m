@@ -1,43 +1,88 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Euan Kemp" <euank@euank.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/61] postgresqlPackages.timescaledb: 2.10.3 -> 2.11.0
-Date: Mon, 22 May 2023 20:29:57 +0000
-Message-ID: <233492.patch.fe3a69ab0c75@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/61] rcodesign: init at 0.22.0
+Date: Mon, 22 May 2023 20:29:58 +0000
+Message-ID: <233492.patch.38bbcb5f4223@nixpkgs.nixlore.dev>
 In-Reply-To: <233492@nixpkgs.nixlore.dev>
 References: <233492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/fe3a69ab0c7557224e610ae225bc95fab4603963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/38bbcb5f42235ac3175595757f85621d0fdf9498
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/timescale/timescaledb/compare/2.10.3...2.11.0
-
-Changelog: https://github.com/timescale/timescaledb/raw/2.11.0/CHANGELOG.md
 ---
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rcodesign/default.nix | 49 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/tools/rcodesign/default.nix
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 1422fb3f90c2..73d0e7bb8da5 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/tools/rcodesign/default.nix b/pkgs/development/tools/rcodesign/default.nix
+new file mode 100644
+index 000000000000..34227dfa705e
+--- /dev/null
++++ b/pkgs/development/tools/rcodesign/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "rcodesign";
++  version = "0.22.0";
++
++  src = fetchFromGitHub {
++    owner = "indygreg";
++    repo = "apple-platform-rs";
++    rev = "apple-codesign/${version}";
++    hash = "sha256-ndbDBGtTOfHHUquKrETe4a+hB5Za9samlnXwVGVvWy4=";
++  };
++
++  cargoHash = "sha256-cpQBdxTw/ge4VtzjdL2a2xgSeCT22fMIjuKu5UEedhI=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk_11_0.frameworks.Security
++  ];
++
++  cargoBuildFlags = [
++    # Only build the binary we want
++    "--bin"
++    "rcodesign"
++  ];
++
++  checkFlags = [
++    # Does network IO
++    "--skip=ticket_lookup::test::lookup_ticket"
++  ];
++
++  meta = with lib; {
++    description = "A cross-platform CLI interface to interact with Apple code signing.";
++    longDescription = ''
++      rcodesign provides various commands to interact with Apple signing,
++      including signing and notarizing binaries, generating signing
++      certificates, and verifying existing signed binaries.
++
++      For more information, refer to the [documentation](https://gregoryszorc.com/docs/apple-codesign/stable/apple_codesign_rcodesign.html).
++    '';
++    homepage = "https://github.com/indygreg/apple-platform-rs";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ euank ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aed4f4b75471..89b5c780d37f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17943,6 +17943,8 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
--  version = "2.10.3";
-+  version = "2.11.0";
+   hammer = callPackage ../development/tools/parsing/hammer { };
  
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ postgresql openssl libkrb5 ];
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     owner = "timescale";
-     repo = "timescaledb";
-     rev = version;
--    sha256 = "sha256-gI5zPEg2jKQhK63E2rvPd6laF3dmP52oHg/UMitHifk=";
-+    sha256 = "sha256-CACOd3z3nPlAevtiRsLxBjZcaqygliibBq5Y2+jiuOA=";
-   };
++  rcodesign = darwin.apple_sdk_11_0.callPackage ../development/tools/rcodesign {};
++
+   rdocker = callPackage ../development/tools/rdocker { };
  
-   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" "-DTAP_CHECKS=OFF" ]
+   redis-dump = callPackage ../development/tools/redis-dump { };
