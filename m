@@ -1,69 +1,39 @@
-From: "Anna Aurora" <anna@annaaurora.eu>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_05/61]_kaufkauflist:_2.0.0_=E2=86=92_2.2.0?=
-Date: Mon, 22 May 2023 20:29:40 +0000
-Message-ID: <233492.patch.e9c96e43993b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/61] python311Packages.pywbem: 1.6.0 -> 1.6.1
+Date: Mon, 22 May 2023 20:29:41 +0000
+Message-ID: <233492.patch.eea3e3bc569d@nixpkgs.nixlore.dev>
 In-Reply-To: <233492@nixpkgs.nixlore.dev>
 References: <233492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/e9c96e43993b9baf13e86051fe1cb9bdb533b5fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/eea3e3bc569dfd8d5baa4be50ef8c9cf31643644
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/kaufkauflist/default.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/pywbem/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/kaufkauflist/default.nix b/pkgs/applications/misc/kaufkauflist/default.nix
-index a0034d203ce3..1d72341a3981 100644
---- a/pkgs/applications/misc/kaufkauflist/default.nix
-+++ b/pkgs/applications/misc/kaufkauflist/default.nix
-@@ -3,40 +3,36 @@
- let
-   esbuild' = buildPackages.esbuild.override {
-     buildGoModule = args: buildPackages.buildGoModule (args // rec {
--      version = "0.16.15";
-+      version = "0.17.19";
-       src = fetchFromGitHub {
-         owner = "evanw";
-         repo = "esbuild";
-         rev = "v${version}";
--        hash = "sha256-iTAtPHjrBvHweSIiAbkkbBLgjF3v68jipJEzc0I4G04=";
-+        hash = "sha256-PLC7OJLSOiDq4OjvrdfCawZPfbfuZix4Waopzrj8qsU=";
-       };
-       vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
-     });
-   };
- in buildNpmPackage rec {
-   pname = "kaufkauflist";
--  version = "2.0.0";
-+  version = "2.2.0";
+diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
+index 0b32bf7f545b..73376122eb1d 100644
+--- a/pkgs/development/python-modules/pywbem/default.nix
++++ b/pkgs/development/python-modules/pywbem/default.nix
+@@ -24,14 +24,14 @@
  
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "annaaurora";
-     repo = "kaufkauflist";
-     rev = "v${version}";
--    hash = "sha256-oXrb6n1oD27bHt/zPWP0REQyCyZXI8BB57pdR/q42gY=";
-+    hash = "sha256-a7C4yHTHPhL5/p1/XsrMA0PnbIzer6FShDiwUMOg69Y=";
+ buildPythonPackage rec {
+   pname = "pywbem";
+-  version = "1.6.0";
++  version = "1.6.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-4mqwMkR17lMp10lx+UK0sxW2rA7a8njnDha1YDJ475g=";
++    hash = "sha256-q9vWzgi2xZfN1sdzDmtJqELZE/L2s8xitYXFjsPueUU=";
    };
  
--  npmDepsHash = "sha256-lSnGLK7+ac/wEpAxlpkZS/kgr9F+8WK+nRjCzkrPJt0=";
-+  npmDepsHash = "sha256-uQ4XoaR3JjvPm8EQ2pnDM+x4zjVn4PEHq7BRqVbvFyw=";
- 
-   ESBUILD_BINARY_PATH = "${lib.getExe esbuild'}";
- 
--  installPhase = ''
--    runHook preInstall
--
-+  postInstall = ''
-     mkdir -p $out/share/kaufkauflist $out/share/pocketbase
-     cp -vr build/* $out/share/kaufkauflist/
-     cp -v pb_schema.json $out/share/pocketbase/
--
--    runHook postInstall
-   '';
- 
-   # Uncomment this when nix-update-script supports Gitea.
+   propagatedBuildInputs = [
