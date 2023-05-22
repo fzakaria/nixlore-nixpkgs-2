@@ -1,42 +1,17 @@
-From: "overtoneblue" <overtoneblue@users.noreply.github.com>
+From: "matthew-levan" <matthew-levan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cider: 1.6.0->1.6.1 version bump causes error on launch-fails to start application
-Date: Mon, 22 May 2023 00:16:19 +0000
-Message-ID: <233327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urbit: 2.3 -> 2.6
+Date: Mon, 22 May 2023 01:00:47 +0000
+Message-ID: <233175.r1435633368@nixpkgs.nixlore.dev>
+In-Reply-To: <233175@nixpkgs.nixlore.dev>
+References: <233175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233327
-X-GitHub-Login: overtoneblue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233175#pullrequestreview-1435633368
+X-GitHub-Login: matthew-levan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Cider application fails to start providing this error: 
-`/nix/store/75ylj23za2hpr8shms7i28ma58qxvjbc-cider-1.6.1-init: line 19: /home/selmer/download/appimage-exec.sh -w /nix/store/bya3wm74vxxxp3bcbp0wpawx9icymcsz-cider-1.6.1-extracted --: No such file or directory`
+Approved.
 
-This error was not present on my system when using cider 1.6.0, moving to 1.6.1 causes this issue for me.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-Install Cider package 1.6.1 using nixpkgs unstable
-
-### Expected behavior
-App should start and launch normally
-
-### Notify maintainers
-@cigrainger 
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
-- host os: `Linux 6.3.3, NixOS, 23.05 (Stoat), 23.05.20230520.3005f20`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.15.0`
-- nixpkgs: `/nix/store/ivbddh1g0p4rc85lksflqp2clcpfqfp3-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/233327
+Reviewed-by: matthew-levan <matthew-levan@users.noreply.github.com>
