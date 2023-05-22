@@ -1,41 +1,40 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minimal-bootstrap: mark recurseIntoAttrs on compiler packages
-Date: Mon, 22 May 2023 01:36:26 +0000
-Message-ID: <233329.patch.ae9bada02d46@nixpkgs.nixlore.dev>
-In-Reply-To: <233329@nixpkgs.nixlore.dev>
-References: <233329@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] fmt: 9.1.0 -> 10.0.0
+Date: Mon, 22 May 2023 01:39:31 +0000
+Message-ID: <233330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233329/commits/ae9bada02d463980dea332fc5c6c1dccd0ac7793
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233330
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/minimal-bootstrap/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 423f9e3f5651..ae32d63431da 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -26,15 +26,15 @@ lib.makeScope
- 
-     ln-boot = callPackage ./ln-boot { };
- 
--    mes = callPackage ./mes { };
-+    mes = lib.recurseIntoAttrs (callPackage ./mes { });
-     mes-libc = callPackage ./mes/libc.nix { };
- 
-     stage0-posix = callPackage ./stage0-posix { };
- 
-     inherit (self.stage0-posix) kaem m2libc mescc-tools mescc-tools-extra;
- 
--    tinycc-bootstrappable = callPackage ./tinycc/bootstrappable.nix { };
--    tinycc-mes = callPackage ./tinycc/mes.nix { };
-+    tinycc-bootstrappable = lib.recurseIntoAttrs (callPackage ./tinycc/bootstrappable.nix { });
-+    tinycc-mes = lib.recurseIntoAttrs (callPackage ./tinycc/mes.nix { });
- 
-     inherit (callPackage ./utils.nix { }) fetchurl derivationWithMeta writeTextFile writeText;
- 
+https://github.com/fmtlib/fmt/releases/tag/10.0.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233330
+base-commit: 140d4f0b8c4e12b6cd70834a7b98cdb240b5b0c6
