@@ -1,40 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-23.05] python310Packages.requests: apply patch for CVE-2023-32681
-Date: Mon, 22 May 2023 19:57:08 +0000
-Message-ID: <233479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.requests: apply patch for CVE-2023-32681
+Date: Mon, 22 May 2023 19:57:09 +0000
+Message-ID: <233479.patch.a4dc8c49d5ca@nixpkgs.nixlore.dev>
+In-Reply-To: <233479@nixpkgs.nixlore.dev>
+References: <233479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233479/commits/a4dc8c49d5cac24b57eea71312cf6b11cc48022a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/psf/requests/security/advisories/GHSA-j8r2-6x86-q33q
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233479
-base-commit: 8966c43feba2c701ed624302b6a935f97bcbdf88
+ pkgs/development/python-modules/requests/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
+index 23506a63f1ae..5a1759f8e85a 100644
+--- a/pkgs/development/python-modules/requests/default.nix
++++ b/pkgs/development/python-modules/requests/default.nix
+@@ -30,6 +30,15 @@ buildPythonPackage rec {
+     hash = "sha256-8uNKdfR0kBm7Dj7/tmaDYw5P/q91gZ+1G+vvG/Wu8Fk=";
+   };
+ 
++  pathes = [
++    (fetchpatch {
++      # https://github.com/psf/requests/security/advisories/GHSA-j8r2-6x86-q33q
++      name = "CVE-2023-32681.patch";
++      url = "https://github.com/psf/requests/commit/74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5.patch";
++      hash = "sha256-x8NJfu9Qta0ieAjk1VQn9zNyARInEcjR4MPTFUwANTc=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     brotlicffi
+     certifi
