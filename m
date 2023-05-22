@@ -1,18 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] nettle: 3.8.1 -> 3.9
-Date: Mon, 22 May 2023 06:07:17 +0000
-Message-ID: <233314.c1556591233@nixpkgs.nixlore.dev>
-In-Reply-To: <233314@nixpkgs.nixlore.dev>
-References: <233314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nvidia-ml-py: 11.525.84 -> 11.525.112
+Date: Mon, 22 May 2023 06:36:59 +0000
+Message-ID: <233153.r1435869584@nixpkgs.nixlore.dev>
+In-Reply-To: <233153@nixpkgs.nixlore.dev>
+References: <233153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233314#issuecomment-1556591233
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233153#pullrequestreview-1435869584
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🤔 
-> Version 6.2.1 of GNU GMP (the most recent GMP release as of this writing) has a known issue for MacOS on 64-bit ARM
+Approved.
 
-EDIT: but that doesn't seem tied to the nettle update in any way, so let's separate that.
+OK for me !
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
