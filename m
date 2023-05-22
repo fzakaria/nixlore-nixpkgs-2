@@ -1,17 +1,15 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insync: 3.8.5.50499 -> 3.8.6.50504
-Date: Mon, 22 May 2023 09:21:35 +0000
-Message-ID: <233044.c1556864651@nixpkgs.nixlore.dev>
-In-Reply-To: <233044@nixpkgs.nixlore.dev>
-References: <233044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.4.0 -> 2.5.0
+Date: Mon, 22 May 2023 09:24:16 +0000
+Message-ID: <232995.merged.1684747456@nixpkgs.nixlore.dev>
+In-Reply-To: <232995@nixpkgs.nixlore.dev>
+References: <232995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233044#issuecomment-1556864651
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232995
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @SuperSandro2000, incorporated your changes, especially now using stdenvNoCC in both occasions.
-
-I haven't found the original document of it, but I assume it means what it says on the label...
+Merged into master as 0ee5bb202b234661d9353e34732faca484d0092e.
