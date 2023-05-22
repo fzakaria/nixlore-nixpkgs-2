@@ -1,20 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ronin: init at 2.0.1
-Date: Mon, 22 May 2023 04:23:23 +0000
-Message-ID: <224580.rc1199940281@nixpkgs.nixlore.dev>
-In-Reply-To: <224580@nixpkgs.nixlore.dev>
-References: <224580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Improvements to pathType, pathIsDirectory and pathIsRegularFile
+Date: Mon, 22 May 2023 08:20:12 +0000
+Message-ID: <224834.rc1200136339@nixpkgs.nixlore.dev>
+In-Reply-To: <224834.patch.378bf1a6192a@nixpkgs.nixlore.dev>
+References: <224834@nixpkgs.nixlore.dev> <224834.patch.378bf1a6192a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224580#discussion_r1199940281
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224834#discussion_r1200136339
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ronin/.bundle/config b/pkgs/tools/security/ronin/.bundle/config
-> @@ -0,0 +1,2 @@
-> +---
-> +BUNDLE_FORCE_RUBY_PLATFORM: "true"
+> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+> @@ -2,12 +2,94 @@
+> [...]
+> +
+> +      pathType /some/file.nix
+> +      => "regular"
+> +  */
+> +  pathType =
+> +    # Introduced in Nix 2.14
+> +    builtins.readFileType or
+> +    (path:
 
-Please remove this file since it doesn't have any effect in the package.
+```suggestion
+    builtins.readFileType or
+    # Nix <2.14 compatibility shim
+    (path:
+```
+Same info, but more useful to a sporadic user.
