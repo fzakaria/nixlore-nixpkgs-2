@@ -1,34 +1,15 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir_1_14: 1.14.4 -> 1.14.5
-Date: Mon, 22 May 2023 15:47:31 +0000
-Message-ID: <233440.patch.9c9d0a0a4c2c@nixpkgs.nixlore.dev>
-In-Reply-To: <233440@nixpkgs.nixlore.dev>
-References: <233440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: 2.13.3 -> 2.15.1
+Date: Mon, 22 May 2023 15:48:47 +0000
+Message-ID: <233439.c1557466089@nixpkgs.nixlore.dev>
+In-Reply-To: <233439@nixpkgs.nixlore.dev>
+References: <233439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233440/commits/9c9d0a0a4c2ce749127797d79315a489f35da352
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233439#issuecomment-1557466089
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/elixir/1.14.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/interpreters/elixir/1.14.nix b/pkgs/development/interpreters/elixir/1.14.nix
-index bfe1b012021c..1b20938a6108 100644
---- a/pkgs/development/interpreters/elixir/1.14.nix
-+++ b/pkgs/development/interpreters/elixir/1.14.nix
-@@ -1,8 +1,8 @@
- { mkDerivation }:
- 
- mkDerivation {
--  version = "1.14.4";
--  sha256 = "sha256-mV40pSpLrYKT43b8KXiQsaIB+ap+B4cS2QUxUoylm7c=";
--  # https://hexdocs.pm/elixir/1.14.4/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-+  version = "1.14.5";
-+  sha256 = "sha256-bCCTjFT+FG1hz+0H6k/izbCmi0JgO3Kkqc3LWWCs5Po=";
-+  # https://hexdocs.pm/elixir/1.14.5/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-   minimumOTPVersion = "23";
- }
+2.14 badly broke some stuff on the profile handling. 2.15 has fixes for most of these, so we should be good with bumping in in nixpkgs
