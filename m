@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 15.11.3 -> 15.11.5
-Date: Mon, 22 May 2023 20:24:42 +0000
-Message-ID: <233373.c1557921827@nixpkgs.nixlore.dev>
-In-Reply-To: <233373@nixpkgs.nixlore.dev>
-References: <233373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmlint: drop unneeded util-linux
+Date: Mon, 22 May 2023 20:27:06 +0000
+Message-ID: <233485.c1557925886@nixpkgs.nixlore.dev>
+In-Reply-To: <233485@nixpkgs.nixlore.dev>
+References: <233485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233373#issuecomment-1557921827
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233485#issuecomment-1557925886
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I better go to sleep m)
+The commit messages should have a motivation for this change.
