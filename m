@@ -1,15 +1,42 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.matplotlib: 3.7.0 -> 3.7.1
+Subject: [PATCH 050/100] navidrome: Use npmConfigHook and fetchNpmDeps for the UI bits
 Date: Mon, 22 May 2023 21:59:43 +0000
-Message-ID: <233507.closed.1684792783@nixpkgs.nixlore.dev>
+Message-ID: <233507.patch.8dd18f69875f@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/8dd18f69875f88412105a40279522b110ffe4f5e
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Simplifies the moving parts we need to keep around by a lot.
+
+This also obsoletes the custom update script, because nix-update can
+handle all hashes we use in this package.
+---
+ pkgs/servers/misc/navidrome/default.nix       |    51 +-
+ pkgs/servers/misc/navidrome/ui/default.nix    |    27 -
+ .../misc/navidrome/ui/node-composition.nix    |    17 -
+ pkgs/servers/misc/navidrome/ui/node-env.nix   |   686 -
+ .../misc/navidrome/ui/node-packages.nix       | 15094 ----------------
+ pkgs/servers/misc/navidrome/update.nix        |    28 -
+ 6 files changed, 31 insertions(+), 15872 deletions(-)
+ delete mode 100644 pkgs/servers/misc/navidrome/ui/default.nix
+ delete mode 100644 pkgs/servers/misc/navidrome/ui/node-composition.nix
+ delete mode 100644 pkgs/servers/misc/navidrome/ui/node-env.nix
+ delete mode 100644 pkgs/servers/misc/navidrome/ui/node-packages.nix
+ delete mode 100644 pkgs/servers/misc/navidrome/update.nix
+
+[nixlore: this patch is 646532 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
+diff --git a/pkgs/servers/misc/navidrome/ui/default.nix b/pkgs/servers/misc/navidrome/ui/default.nix
+diff --git a/pkgs/servers/misc/navidrome/ui/node-composition.nix b/pkgs/servers/misc/navidrome/ui/node-composition.nix
+diff --git a/pkgs/servers/misc/navidrome/ui/node-env.nix b/pkgs/servers/misc/navidrome/ui/node-env.nix
+diff --git a/pkgs/servers/misc/navidrome/ui/node-packages.nix b/pkgs/servers/misc/navidrome/ui/node-packages.nix
+diff --git a/pkgs/servers/misc/navidrome/update.nix b/pkgs/servers/misc/navidrome/update.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/8dd18f69875f88412105a40279522b110ffe4f5e.patch
