@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] buildkite-agent: 3.46.0 -> 3.46.1
-Date: Mon, 22 May 2023 21:59:19 +0000
-Message-ID: <233507.patch.6695c8d7d07a@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] janet: 1.27.0 -> 1.28.0
+Date: Mon, 22 May 2023 21:59:20 +0000
+Message-ID: <233507.patch.1da4ea5ac217@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/6695c8d7d07affa96f2d828d8cd534f44a073f07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/1da4ea5ac2170c7201419d3572a66e319a51eaa4
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/buildkite-agent/default.nix  | 4 ++--
+ pkgs/development/interpreters/janet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-index 8854bd65a46e..0f846cdb8a5d 100644
---- a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-+++ b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-@@ -3,13 +3,13 @@
-   nixosTests }:
- buildGoModule rec {
-   pname = "buildkite-agent";
--  version = "3.46.0";
-+  version = "3.46.1";
+diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
+index 64edc0ca96ef..a7f89c1f87c9 100644
+--- a/pkgs/development/interpreters/janet/default.nix
++++ b/pkgs/development/interpreters/janet/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "janet";
+-  version = "1.27.0";
++  version = "1.28.0";
  
    src = fetchFromGitHub {
-     owner = "buildkite";
-     repo = "agent";
+     owner = "janet-lang";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-4SCQcirphI/vmWa/5OrVh9k8utMmX4pUOYhIE1t1NRU=";
-+    sha256 = "sha256-IhTzN0L5wKXmo2GkuSy6mQyqyUjh97Dugd6SQ0c2ng8=";
+-    sha256 = "sha256-UsM7J1LsiO5g3yxpO245Yr0oJQaCxs7LMNvxuHv6pTk=";
++    sha256 = "sha256-QfW17BDP+xa+Qy9FuIioe8UY6BBGsvbSyyz6GFODg5g=";
    };
  
-   vendorHash = "sha256-54v3P4uqU7A77yizjWAIzlvpjUaG8HHmH3j9p8d+LQc=";
+   postPatch = ''
