@@ -1,47 +1,133 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x265: fix cross compilation to non-aarch64
-Date: Mon, 22 May 2023 18:57:33 +0000
-Message-ID: <233470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x265: fix cross compilation to non-aarch64
+Date: Mon, 22 May 2023 18:57:34 +0000
+Message-ID: <233470.patch.a6128dea0c6b@nixpkgs.nixlore.dev>
+In-Reply-To: <233470@nixpkgs.nixlore.dev>
+References: <233470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233470/commits/a6128dea0c6b6da6edbd02c9692b78cf924deac4
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Previously, the multibitdepth cmake invocations didn't use cmakeFlags.
 This meant that they didn't get the flags added by stdenv for cross
 compilation, and so they didn't cross compile.  To fix this, add
 cmakeCommonFlags into cmakeFlags, and then add all the non-common
-flags to cmakeFlagsArray after the multibitdepth stuff has been built.
+flags to cmakeFlagsArray after the multibitdepth stuff has been
+configured.
 
 As a consequence of this change, we also no longer need to disable asm
 for RISC-V.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: ash lea <example@thisismyactual.email>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233470
-base-commit: e8096ee1e1b78e17b362bf9daf67a46c8c02f28b
+ pkgs/development/libraries/x265/default.nix | 78 +++++++++++----------
+ 1 file changed, 40 insertions(+), 38 deletions(-)
+
+diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
+index b63b0101d54b..e090e4606030 100644
+--- a/pkgs/development/libraries/x265/default.nix
++++ b/pkgs/development/libraries/x265/default.nix
+@@ -26,26 +26,6 @@ let
+   mkFlag = optSet: flag: if optSet then "-D${flag}=ON" else "-D${flag}=OFF";
+ 
+   isCross = stdenv.buildPlatform != stdenv.hostPlatform;
+-
+-  cmakeCommonFlags = [
+-    "-Wno-dev"
+-    (mkFlag custatsSupport "DETAILED_CU_STATS")
+-    (mkFlag debugSupport "CHECKED_BUILD")
+-    (mkFlag ppaSupport "ENABLE_PPA")
+-    (mkFlag vtuneSupport "ENABLE_VTUNE")
+-    (mkFlag werrorSupport "WARNINGS_AS_ERRORS")
+-    # Potentially riscv cross could be fixed by providing the correct CMAKE_SYSTEM_PROCESSOR flag
+-  ] ++ lib.optional (isCross && stdenv.hostPlatform.isRiscV) "-DENABLE_ASSEMBLY=OFF";
+-
+-  cmakeStaticLibFlags = [
+-    "-DHIGH_BIT_DEPTH=ON"
+-    "-DENABLE_CLI=OFF"
+-    "-DENABLE_SHARED=OFF"
+-    "-DEXPORT_C_API=OFF"
+-  ] ++ lib.optionals stdenv.hostPlatform.isPower [
+-    "-DENABLE_ALTIVEC=OFF" # https://bitbucket.org/multicoreware/x265_git/issues/320/fail-to-build-on-power8-le
+-  ];
+-
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -96,32 +76,54 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake nasm ] ++ lib.optionals (numaSupport) [ numactl ];
+ 
++  cmakeFlags = [
++    "-Wno-dev"
++    (mkFlag custatsSupport "DETAILED_CU_STATS")
++    (mkFlag debugSupport "CHECKED_BUILD")
++    (mkFlag ppaSupport "ENABLE_PPA")
++    (mkFlag vtuneSupport "ENABLE_VTUNE")
++    (mkFlag werrorSupport "WARNINGS_AS_ERRORS")
++  ];
++
++  cmakeStaticLibFlags = [
++    "-DHIGH_BIT_DEPTH=ON"
++    "-DENABLE_CLI=OFF"
++    "-DENABLE_SHARED=OFF"
++    "-DEXPORT_C_API=OFF"
++  ] ++ lib.optionals stdenv.hostPlatform.isPower [
++    "-DENABLE_ALTIVEC=OFF" # https://bitbucket.org/multicoreware/x265_git/issues/320/fail-to-build-on-power8-le
++  ];
++
++  preConfigure = lib.optionalString multibitdepthSupport ''
++    cmake -B build-10bits $cmakeFlags "''${cmakeFlagsArray[@]}" $cmakeStaticLibFlags
++    cmake -B build-12bits $cmakeFlags "''${cmakeFlagsArray[@]}" $cmakeStaticLibFlags -DMAIN12=ON
++    cmakeFlagsArray+=(
++      -DEXTRA_LIB="x265-10.a;x265-12.a"
++      -DEXTRA_LINK_FLAGS=-L.
++      -DLINKED_10BIT=ON
++      -DLINKED_12BIT=ON
++    )
++  '' + ''
++    cmakeFlagsArray+=(
++      -DGIT_ARCHETYPE=1 # https://bugs.gentoo.org/814116
++      ${mkFlag (!stdenv.hostPlatform.isStatic) "ENABLE_SHARED"}
++      -DHIGH_BIT_DEPTH=OFF
++      -DENABLE_HDR10_PLUS=ON
++      ${mkFlag (isCross && stdenv.hostPlatform.isAarch) "CROSS_COMPILE_ARM"}
++      ${mkFlag cliSupport "ENABLE_CLI"}
++      ${mkFlag unittestsSupport "ENABLE_TESTS"}
++    )
++  '';
++
+   # Builds 10bits and 12bits static libs on the side if multi bit-depth is wanted
+   # (we are in x265_<version>/source/build)
+-  preBuild = lib.optionalString (multibitdepthSupport) ''
+-    cmake -S ../ -B ../build-10bits ${toString cmakeCommonFlags} ${toString cmakeStaticLibFlags}
++  preBuild = lib.optionalString multibitdepthSupport ''
+     make -C ../build-10bits -j $NIX_BUILD_CORES
+-    cmake -S ../ -B ../build-12bits ${toString cmakeCommonFlags} ${toString cmakeStaticLibFlags} -DMAIN12=ON
+     make -C ../build-12bits -j $NIX_BUILD_CORES
+     ln -s ../build-10bits/libx265.a ./libx265-10.a
+     ln -s ../build-12bits/libx265.a ./libx265-12.a
+   '';
+ 
+-  cmakeFlags = cmakeCommonFlags ++ [
+-    "-DGIT_ARCHETYPE=1" # https://bugs.gentoo.org/814116
+-    "-DENABLE_SHARED=${if stdenv.hostPlatform.isStatic then "OFF" else "ON"}"
+-    "-DHIGH_BIT_DEPTH=OFF"
+-    "-DENABLE_HDR10_PLUS=ON"
+-    (mkFlag (isCross && stdenv.hostPlatform.isAarch) "CROSS_COMPILE_ARM")
+-    (mkFlag cliSupport "ENABLE_CLI")
+-    (mkFlag unittestsSupport "ENABLE_TESTS")
+-  ] ++ lib.optionals (multibitdepthSupport) [
+-    "-DEXTRA_LIB=x265-10.a;x265-12.a"
+-    "-DEXTRA_LINK_FLAGS=-L."
+-    "-DLINKED_10BIT=ON"
+-    "-DLINKED_12BIT=ON"
+-  ];
+-
+   doCheck = unittestsSupport;
+   checkPhase = ''
+     runHook preCheck
