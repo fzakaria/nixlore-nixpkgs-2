@@ -1,65 +1,20 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.skorch: 0.12.1 -> 0.13.0
-Date: Mon, 22 May 2023 12:46:15 +0000
-Message-ID: <233405.patch.7fc30298e4f5@nixpkgs.nixlore.dev>
-In-Reply-To: <233405@nixpkgs.nixlore.dev>
-References: <233405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlxbf-bootimages: init at 4.0.3-12704
+Date: Mon, 22 May 2023 12:46:49 +0000
+Message-ID: <233387.c1557158265@nixpkgs.nixlore.dev>
+In-Reply-To: <233387@nixpkgs.nixlore.dev>
+References: <233387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233405/commits/7fc30298e4f5904b40f851eb5fa2c1ca36feae7f
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233387#issuecomment-1557158265
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/skorch-dev/skorch/blob/master/CHANGES.md
----
- .../python-modules/skorch/default.nix          | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+No it works because fetchFromGitHub depends really on the sha256, not on the name of the repo.
 
-diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
-index f4b45e88811e..17cc53dccc7a 100644
---- a/pkgs/development/python-modules/skorch/default.nix
-+++ b/pkgs/development/python-modules/skorch/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchPypi
- , pytestCheckHook
-@@ -14,11 +15,11 @@
- 
- buildPythonPackage rec {
-   pname = "skorch";
--  version = "0.12.1";
-+  version = "0.13.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fjNbNY/Dr7lgVGPrHJTvPGuhyPR6IVS7ohBQMI+J1+k=";
-+    hash = "sha256-k9Zs4uqskHLqVHOKK7dIOmBSUmbDpOMuPS9eSdxNjO0=";
-   };
- 
-   propagatedBuildInputs = [ numpy torch scikit-learn scipy tabulate tqdm ];
-@@ -37,10 +38,19 @@ buildPythonPackage rec {
-     "test_load_cuda_params_to_cpu"
-     # failing tests
-     "test_pickle_load"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # there is a problem with the compiler selection
-+    "test_fit_and_predict_with_compile"
-   ];
- 
--  # tries to import `transformers` and download HuggingFace data
--  disabledTestPaths = [ "skorch/tests/test_hf.py" ];
-+  disabledTestPaths = [
-+    # tries to import `transformers` and download HuggingFace data
-+    "skorch/tests/test_hf.py"
-+  ] ++ lib.optionals (stdenv.hostPlatform.system != "x86_64-linux") [
-+    # torch.distributed is disabled by default in darwin
-+    # aarch64-linux also failed these tests
-+    "skorch/tests/test_history.py"
-+  ];
- 
-   pythonImportsCheck = [ "skorch" ];
- 
+`┃        > trying https://linux.mellanox.com/public/repo/bluefield/12679/bootimages/prod/mlxbf-bootimages-signed_4.0.2-12679_arm64.deb`
+is not the good URL
+
+Try it on another machine or kill the tarball of the source code and OBSERVE
