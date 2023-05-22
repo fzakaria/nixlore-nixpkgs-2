@@ -1,42 +1,38 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] thelounge: fix build
-Date: Mon, 22 May 2023 22:25:15 +0000
-Message-ID: <233511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] npmHooks.npmInstallHook: allow disabling `npm prune` invocation
+Date: Mon, 22 May 2023 22:25:16 +0000
+Message-ID: <233511.patch.9de86832f4e2@nixpkgs.nixlore.dev>
+In-Reply-To: <233511@nixpkgs.nixlore.dev>
+References: <233511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233511/commits/9de86832f4e23480bde56e870a09f1fdf5cec0ad
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upstream switched to using TypeScript in v4.4.0, which broke the patch. This fixes that issue by migrating to building The Lounge from source, instead of having to patch the minified JavaScript.
-
-Closes #233630.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In some odd scenarios, `npm prune` either fails, or hangs. I have no idea
+what could possibly be wrong at the moment, but let's provide an escape
+hatch for packages that can still use the rest of the install hook's
+functionality.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233511
-base-commit: 22c55e283061a3ce1ab0893c8e9acc46ab71f439
+ .../node/build-npm-package/hooks/npm-install-hook.sh         | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
+index 59ea2da993d8..4282419d5d6b 100644
+--- a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
++++ b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
+@@ -27,7 +27,10 @@ npmInstallHook() {
+     local -r nodeModulesPath="$packageOut/node_modules"
+ 
+     if [ ! -d "$nodeModulesPath" ]; then
+-        npm prune --omit dev --no-save $npmInstallFlags "${npmInstallFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
++        if [ -z "${dontNpmPrune-}" ]; then
++            npm prune --omit dev --no-save $npmInstallFlags "${npmInstallFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
++        fi
++
+         find node_modules -maxdepth 1 -type d -empty -delete
+ 
+         cp -r node_modules "$nodeModulesPath"
