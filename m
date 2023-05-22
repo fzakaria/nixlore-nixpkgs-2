@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python310Packages.pyvcd: 0.3.0 -> 0.4.0
-Date: Mon, 22 May 2023 21:59:13 +0000
-Message-ID: <233507.patch.0488b1a64f16@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python310Packages.mailsuite: 1.9.14 -> 1.9.15
+Date: Mon, 22 May 2023 21:59:14 +0000
+Message-ID: <233507.patch.0c8765623355@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/0488b1a64f16059b0180a03e29ee243651f67f84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/0c87656233559adfc30d4949f0b337f86e3ae0f7
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvcd/default.nix | 4 ++--
+ pkgs/development/python-modules/mailsuite/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvcd/default.nix b/pkgs/development/python-modules/pyvcd/default.nix
-index f16a530530cf..ad79a35d5e04 100644
---- a/pkgs/development/python-modules/pyvcd/default.nix
-+++ b/pkgs/development/python-modules/pyvcd/default.nix
-@@ -8,13 +8,13 @@
- }:
+diff --git a/pkgs/development/python-modules/mailsuite/default.nix b/pkgs/development/python-modules/mailsuite/default.nix
+index 6767e86feb22..0069defa4b89 100644
+--- a/pkgs/development/python-modules/mailsuite/default.nix
++++ b/pkgs/development/python-modules/mailsuite/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
--  version = "0.3.0";
-+  version = "0.4.0";
-   pname = "pyvcd";
+   pname = "mailsuite";
+-  version = "1.9.14";
++  version = "1.9.15";
+   format = "pyproject";
+ 
    disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ec4d9198bd20f9e07d78f6558ff8bcd45b172ee332e7e8a4588727eeb6a362bc";
-+    sha256 = "sha256-Mb4/UBRBqbjF3HJmD/e5z++bQ7ISGiPZb1htKGMnApA=";
+-    hash = "sha256-8vybabJPQyR0XMXaNp8lQFyuPajrhucgdfazt2ci8Gs=";
++    hash = "sha256-R4nAphydamZojQR7pro5Y3dZg3nYK0+X5lFBMJUpCfw=";
    };
  
-   buildInputs = [ setuptools-scm ];
+   nativeBuildInputs = [
