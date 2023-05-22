@@ -1,40 +1,47 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] fmt: 9.1.0 -> 10.0.0
-Date: Mon, 22 May 2023 01:39:31 +0000
-Message-ID: <233330@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] fmt_10: init at 10.0.0
+Date: Mon, 22 May 2023 01:39:32 +0000
+Message-ID: <233330.patch.6ed59c84208f@nixpkgs.nixlore.dev>
+In-Reply-To: <233330@nixpkgs.nixlore.dev>
+References: <233330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233330/commits/6ed59c84208f8e14ee0b020b3b31090b04a3daa3
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://github.com/fmtlib/fmt/releases/tag/10.0.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233330
-base-commit: 140d4f0b8c4e12b6cd70834a7b98cdb240b5b0c6
+ pkgs/development/libraries/fmt/default.nix | 5 +++++
+ pkgs/top-level/all-packages.nix            | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+index 5f810ecbe5ed..7facad7ef438 100644
+--- a/pkgs/development/libraries/fmt/default.nix
++++ b/pkgs/development/libraries/fmt/default.nix
+@@ -51,4 +51,9 @@ in
+     version = "9.1.0";
+     sha256 = "sha256-rP6ymyRc7LnKxUXwPpzhHOQvpJkpnRFOt2ctvUNlYI0=";
+   };
++
++  fmt_10 = generic {
++    version = "10.0.0";
++    sha256 = "sha256-sVY2TVPS/Zx32p5XIYR6ghqN4kOZexzH7Cr+y8sZXK8=";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f233b2d3d3b9..de1a291019e6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20381,7 +20381,7 @@ with pkgs;
+ 
+   flyway = callPackage ../development/tools/flyway { };
+ 
+-  inherit (callPackages ../development/libraries/fmt { }) fmt_8 fmt_9;
++  inherit (callPackages ../development/libraries/fmt { }) fmt_8 fmt_9 fmt_10;
+ 
+   fmt = fmt_9;
+ 
