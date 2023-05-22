@@ -1,53 +1,45 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minimal-bootstrap.coreutils: backport `uniq` stdio patch
-Date: Mon, 22 May 2023 09:13:28 +0000
-Message-ID: <233380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minimal-bootstrap.coreutils: backport `uniq` stdio patch
+Date: Mon, 22 May 2023 09:13:29 +0000
+Message-ID: <233380.patch.5a4800d69c36@nixpkgs.nixlore.dev>
+In-Reply-To: <233380@nixpkgs.nixlore.dev>
+References: <233380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233380/commits/5a4800d69c361b2a21d930b8fd336ea7ba761f84
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Backports a fix to `uniq` from https://git.savannah.gnu.org/cgit/coreutils.git/commit/?id=786ebb2ceca72f69aa2de701671fb41f53cb1489
-
-Before:
-```
-$ echo -e "hi\nhi\nhello" | ./result/bin/uniq
-./result/bin/uniq: -
-```
-After:
-```
-$ echo -e "hi\nhi\nhello"| ./result/bin/uniq
-hi
-hello
-```
-Related #227914
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233380
-base-commit: 95be45f1581ff4967b14fa0b1b2265eec9f19068
+ .../linux/minimal-bootstrap/coreutils/default.nix        | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/default.nix
+index b7876b0939f5..eb4fe9bcf993 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/default.nix
+@@ -15,8 +15,8 @@ let
+   };
+ 
+   # Thanks to the live-bootstrap project!
+-  # See https://github.com/fosslinux/live-bootstrap/blob/e86db47b6ee40d68e26866dd15e8637f64d6d778/sysa/coreutils-5.0/coreutils-5.0.kaem
+-  liveBootstrap = "https://github.com/fosslinux/live-bootstrap/raw/e86db47b6ee40d68e26866dd15e8637f64d6d778/sysa/coreutils-5.0";
++  # See https://github.com/fosslinux/live-bootstrap/blob/a8752029f60217a5c41c548b16f5cdd2a1a0e0db/sysa/coreutils-5.0/coreutils-5.0.kaem
++  liveBootstrap = "https://github.com/fosslinux/live-bootstrap/raw/a8752029f60217a5c41c548b16f5cdd2a1a0e0db/sysa/coreutils-5.0";
+ 
+   makefile = fetchurl {
+     url = "${liveBootstrap}/mk/main.mk";
+@@ -63,6 +63,11 @@ let
+       url = "${liveBootstrap}/patches/sort-locale.patch";
+       sha256 = "0bdch18mpyyxyl6gyqfs0wb4pap9flr11izqdyxccx1hhz0a2i6c";
+     })
++    # don't assume fopen cannot return stdin or stdout.
++    (fetchurl {
++      url = "${liveBootstrap}/patches/uniq-fopen.patch";
++      sha256 = "0qs6shyxl9j4h34v5j5sgpxrr4gjfljd2hxzw416ghwc3xzv63fp";
++    })
+   ];
+ in
+ kaem.runCommand "${pname}-${version}" {
