@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvd: 0.2.0 -> 0.2.3
-Date: Mon, 22 May 2023 21:56:27 +0000
-Message-ID: <233471.merged.1684792587@nixpkgs.nixlore.dev>
-In-Reply-To: <233471@nixpkgs.nixlore.dev>
-References: <233471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.basement: mark broken on i686-linux
+Date: Mon, 22 May 2023 21:57:12 +0000
+Message-ID: <233483.c1558075700@nixpkgs.nixlore.dev>
+In-Reply-To: <233483@nixpkgs.nixlore.dev>
+References: <233483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233471
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233483#issuecomment-1558075700
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd2065bbeab13e4420567ab87209666819109ff4.
+Does Hydra even attempt to build this? I think it may not be worth marking it as broken, as no one will notice it unbreaking potentially leaving a stale broken flag.
