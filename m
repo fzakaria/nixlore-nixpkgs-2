@@ -1,86 +1,65 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/61] bombardier: init at 1.2.6
-Date: Mon, 22 May 2023 20:29:46 +0000
-Message-ID: <233492.patch.8d0b23a5e4ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/61] critcmp: init at 0.1.7
+Date: Mon, 22 May 2023 20:29:47 +0000
+Message-ID: <233492.patch.399793ab53ff@nixpkgs.nixlore.dev>
 In-Reply-To: <233492@nixpkgs.nixlore.dev>
 References: <233492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/8d0b23a5e4ab92baa505c1a76760c4d34bbd84f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/399793ab53ffa5bc2e1a5e58fbfcaa146481e5a0
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/codesenberg/bombardier
+https://github.com/BurntSushi/critcmp
 ---
- pkgs/tools/networking/bombardier/default.nix | 46 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/tools/networking/bombardier/default.nix
+ .../tools/rust/critcmp/default.nix            | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/critcmp/default.nix
 
-diff --git a/pkgs/tools/networking/bombardier/default.nix b/pkgs/tools/networking/bombardier/default.nix
+diff --git a/pkgs/development/tools/rust/critcmp/default.nix b/pkgs/development/tools/rust/critcmp/default.nix
 new file mode 100644
-index 000000000000..56f179b22ca7
+index 000000000000..da387daeb950
 --- /dev/null
-+++ b/pkgs/tools/networking/bombardier/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/tools/rust/critcmp/default.nix
+@@ -0,0 +1,25 @@
 +{ lib
-+, buildGoModule
++, rustPlatform
 +, fetchFromGitHub
-+, testers
-+, bombardier
 +}:
 +
-+buildGoModule rec {
-+  pname = "bombardier";
-+  version = "1.2.6";
++rustPlatform.buildRustPackage rec {
++  pname = "critcmp";
++  version = "0.1.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "codesenberg";
-+    repo = "bombardier";
-+    rev = "v${version}";
-+    hash = "sha256-sJ5+nxfyWSN6dFlA4INaqa3UHTY7huYkZhaTidMJFAs=";
++    owner = "BurntSushi";
++    repo = "critcmp";
++    rev = version;
++    hash = "sha256-B9unlodAhdmRogHX7tqky320xpaUG2p8nRZS7uGOXGY=";
 +  };
 +
-+  vendorHash = "sha256-SxW/87l1w86H5cxEhiF/Fj8SxJ/uAfhtc7I1DVvIilk=";
-+
-+  subPackages = [
-+    "."
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${version}"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = bombardier;
-+    };
-+  };
++  cargoHash = "sha256-Y1vfUOwCWAjMnNlm40XM9sQvooVtnGETTpIIsN/HTOU=";
 +
 +  meta = with lib; {
-+    description = "Fast cross-platform HTTP benchmarking tool written in Go";
-+    homepage = "https://github.com/codesenberg/bombardier";
-+    changelog = "https://github.com/codesenberg/bombardier/releases/tag/${src.rev}";
-+    license = licenses.mit;
++    description = "A command line tool for comparing benchmarks run by Criterion";
++    homepage = "https://github.com/BurntSushi/critcmp";
++    license = with licenses; [ mit unlicense ];
 +    maintainers = with maintainers; [ figsoda ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c6bf4993f8a4..67f2dfd2c00b 100644
+index 2467c74d2213..7cf2a797b403 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6463,6 +6463,8 @@ with pkgs;
+@@ -16456,6 +16456,8 @@ with pkgs;
  
-   bluetooth_battery = python3Packages.callPackage ../applications/misc/bluetooth_battery { };
+   crate2nix = callPackage ../development/tools/rust/crate2nix { };
  
-+  bombardier = callPackage ../tools/networking/bombardier { };
++  critcmp = callPackage ../development/tools/rust/critcmp { };
 +
-   calyx-vpn = libsForQt5.callPackage ../tools/networking/bitmask-vpn {
-     provider = "calyx";
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+   convco = callPackage ../development/tools/convco {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
