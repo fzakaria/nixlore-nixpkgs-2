@@ -1,15 +1,15 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/61] Merge pull request #233444 from figsoda/scip
-Date: Mon, 22 May 2023 20:30:11 +0000
-Message-ID: <233492.patch.dc6162074cb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/61] Merge pull request #233399 from NixOS/update/isso
+Date: Mon, 22 May 2023 20:30:12 +0000
+Message-ID: <233492.patch.4a22f84b8327@nixpkgs.nixlore.dev>
 In-Reply-To: <233492@nixpkgs.nixlore.dev>
 References: <233492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/dc6162074cb79596aa1a1132dc76ec69b7bf9d1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/4a22f84b8327c4e6d0543eafaf3a94a98964d568
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit dc6162074cb79596aa1a1132dc76ec69b7bf9d1d is a merge and has no patch of its own.]
+[nixlore: commit 4a22f84b8327c4e6d0543eafaf3a94a98964d568 is a merge and has no patch of its own.]
