@@ -1,17 +1,17 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tuxedo-rs: init at 0.2.2
-Date: Mon, 22 May 2023 17:20:35 +0000
-Message-ID: <231384.rc1200808226@nixpkgs.nixlore.dev>
-In-Reply-To: <231384@nixpkgs.nixlore.dev>
-References: <231384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pdb2pqr: init at 3.6.1
+Date: Mon, 22 May 2023 19:33:37 +0000
+Message-ID: <231095.c1557830395@nixpkgs.nixlore.dev>
+In-Reply-To: <231095@nixpkgs.nixlore.dev>
+References: <231095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231384#discussion_r1200808226
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231095#issuecomment-1557830395
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tailor_gui/default.nix b/pkgs/os-specific/linux/tailor_gui/default.nix
+> I think `pythonImportsCheck` is redundant because it passes `pytest`. Should I still check it in this case?
 
-Please remove any punctuation from `meta.description` and please note that the value should only be one sentence long.
+Yes, it should always be added. It is an extra basic check to make sure that the library is in a most basic form working.
