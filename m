@@ -1,40 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.shodan: 1.29.0 -> 1.29.1
-Date: Mon, 22 May 2023 22:54:58 +0000
-Message-ID: <233515.patch.72aab12981a0@nixpkgs.nixlore.dev>
-In-Reply-To: <233515@nixpkgs.nixlore.dev>
-References: <233515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/scripts/check-hydra-by-maintainer: don't check aliases
+Date: Mon, 22 May 2023 22:55:44 +0000
+Message-ID: <233505.rc1201267541@nixpkgs.nixlore.dev>
+In-Reply-To: <233505.rc1201252903@nixpkgs.nixlore.dev>
+References: <233505@nixpkgs.nixlore.dev> <233505.rc1201252903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233515/commits/72aab12981a0cd8f60b4246962cbe1cb28cec705
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233505#discussion_r1201267541
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/achillean/shodan-python/blob/1.29.1/CHANGELOG.md
----
- pkgs/development/python-modules/shodan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/scripts/update.nix b/maintainers/scripts/update.nix
+> @@ -17,9 +17,9 @@
+>  
+>  let
+>    pkgs = import ./../../default.nix (
+> -    if include-overlays == false then
+> +    if !include-overlays then
 
-diff --git a/pkgs/development/python-modules/shodan/default.nix b/pkgs/development/python-modules/shodan/default.nix
-index 6ea585e8a2d5..3987dab5d87f 100644
---- a/pkgs/development/python-modules/shodan/default.nix
-+++ b/pkgs/development/python-modules/shodan/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "shodan";
--  version = "1.29.0";
-+  version = "1.29.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6+ptvBlESX6ROSY0I+pNED3NWMCFxd2/TWqx226x0UI=";
-+    hash = "sha256-4q9iVOGdKo+k6Slzi+VR4l3Hqvw5RzLndufjD6RM4zk=";
-   };
- 
-   propagatedBuildInputs = [
+dropped that commit
