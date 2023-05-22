@@ -1,53 +1,40 @@
-From: "Wael M. Nasreddine" <wael@keeptruckin.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] todoist-electron: use electron 24
-Date: Mon, 22 May 2023 22:51:46 +0000
-Message-ID: <233514.patch.f96976d58537@nixpkgs.nixlore.dev>
-In-Reply-To: <233514@nixpkgs.nixlore.dev>
-References: <233514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.shodan: 1.29.0 -> 1.29.1
+Date: Mon, 22 May 2023 22:54:57 +0000
+Message-ID: <233515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233514/commits/f96976d58537126cc556d48c2d44233c800c5c29
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233515
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/todoist-electron/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                     | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+Changelog: https://github.com/achillean/shodan-python/blob/1.29.1/CHANGELOG.md
 
-diff --git a/pkgs/applications/misc/todoist-electron/default.nix b/pkgs/applications/misc/todoist-electron/default.nix
-index 50e8a2ea10d8..1a2ccf0febf6 100644
---- a/pkgs/applications/misc/todoist-electron/default.nix
-+++ b/pkgs/applications/misc/todoist-electron/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron_21, libsecret }:
-+{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron, libsecret }:
- 
- stdenv.mkDerivation rec {
-   pname = "todoist-electron";
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postFixup = ''
--    makeWrapper ${electron_21}/bin/electron $out/bin/${pname} \
-+    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
-       --add-flags $out/share/${pname}/resources/app.asar \
-       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc libsecret ]}" \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7be9fc41582e..2d1583e3013f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19401,7 +19401,9 @@ with pkgs;
- 
-   todoist = callPackage ../applications/misc/todoist { };
- 
--  todoist-electron = callPackage ../applications/misc/todoist-electron { };
-+  todoist-electron = callPackage ../applications/misc/todoist-electron {
-+    electron = electron_24;
-+  };
- 
-   toil = callPackage ../applications/science/misc/toil { };
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233515
+base-commit: a76302bbd9d006c0de940147d020eeb5f29cd1b1
