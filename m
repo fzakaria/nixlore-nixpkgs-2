@@ -1,29 +1,19 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] util-linux: 2.38.1 -> 2.39, add darwin support
-Date: Mon, 22 May 2023 01:15:08 +0000
-Message-ID: <232713.c1556369780@nixpkgs.nixlore.dev>
-In-Reply-To: <232713@nixpkgs.nixlore.dev>
-References: <232713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: 23.03 -> 23.05
+Date: Mon, 22 May 2023 01:33:46 +0000
+Message-ID: <232621.c1556381414@nixpkgs.nixlore.dev>
+In-Reply-To: <232621@nixpkgs.nixlore.dev>
+References: <232621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232713#issuecomment-1556369780
-X-GitHub-Login: eliasnaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232621#issuecomment-1556381414
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like it fails to build on x86_64-darwin:
+> > Update: The grammar files aren't included anymore in the release tarball.
 > 
-> ```shell
-> $ nix-build -A util-linux --argstr system x86_64-darwin
-> ...
-> Undefined symbols for architecture x86_64:
->   "_open_memstream", referenced from:
->       _main in wall-wall.o
-> ld: symbol(s) not found for architecture x86_64
-> ...
-> ```
-> 
-> Probably this can be fixed with `memstreamHook` or `darwin.apple_sdk_11_0.callPackage`?
+> This one definitely still has them under `runtime/grammars`: https://github.com/helix-editor/helix/releases/download/23.05/helix-23.05-x86_64-linux.tar.xz Or which release tarball do you mean?
 
-Thank you. `memstreamHook` seemed to do the trick.
+Why aren't we using the release tarball?
