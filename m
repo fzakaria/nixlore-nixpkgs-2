@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_kaufkauflist:_2.0.0_=E2=86=92_2.2.0?=
-Date: Mon, 22 May 2023 19:52:51 +0000
-Message-ID: <231904.merged.1684785171@nixpkgs.nixlore.dev>
-In-Reply-To: <231904@nixpkgs.nixlore.dev>
-References: <231904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libngspice: 37 -> 40
+Date: Mon, 22 May 2023 19:58:21 +0000
+Message-ID: <231769.merged.1684785501@nixpkgs.nixlore.dev>
+In-Reply-To: <231769@nixpkgs.nixlore.dev>
+References: <231769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231769
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c166bc9d8d2f2229fed9d5738fd25b5d047579d.
+Merged into master as 419e858a893c1ce328ff3b16320f3fe14d8852a6.
