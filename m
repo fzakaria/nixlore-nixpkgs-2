@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimal-bootstrap: remove imports from outside bootstrap
-Date: Mon, 22 May 2023 12:27:11 +0000
-Message-ID: <233391.r1436520779@nixpkgs.nixlore.dev>
-In-Reply-To: <233391@nixpkgs.nixlore.dev>
-References: <233391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isso: 0.12.6.2 -> 0.13.0
+Date: Mon, 22 May 2023 12:27:37 +0000
+Message-ID: <233399.c1557133675@nixpkgs.nixlore.dev>
+In-Reply-To: <233399@nixpkgs.nixlore.dev>
+References: <233399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233391#pullrequestreview-1436520779
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233399#issuecomment-1557133675
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Contributes towards #229910.
