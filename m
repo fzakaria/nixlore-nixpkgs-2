@@ -1,39 +1,145 @@
 From: "agentx3" <agentx3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frankendrift: init at 0.6.1
-Date: Mon, 22 May 2023 20:15:38 +0000
-Message-ID: <233486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frankendrift: init at 0.6.1
+Date: Mon, 22 May 2023 20:15:39 +0000
+Message-ID: <233486.patch.2635567149f6@nixpkgs.nixlore.dev>
+In-Reply-To: <233486@nixpkgs.nixlore.dev>
+References: <233486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233486/commits/2635567149f67fb80fedf602f30693a32b6ff6ad
 X-GitHub-Login: agentx3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Packaging of https://github.com/awlck/frankendrift, a cross-platform frontend for the [ADRIFT Runner](https://adrift.co/), and interactive-fiction/text-adventure platform.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233486
-base-commit: a95a7508a53164276468a761cd90091c03cb0f2a
+ maintainers/maintainer-list.nix     |  5 +++
+ pkgs/games/frankendrift/default.nix | 61 +++++++++++++++++++++++++++++
+ pkgs/games/frankendrift/deps.nix    | 20 ++++++++++
+ pkgs/top-level/all-packages.nix     |  2 +
+ 4 files changed, 88 insertions(+)
+ create mode 100644 pkgs/games/frankendrift/default.nix
+ create mode 100644 pkgs/games/frankendrift/deps.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 96154eab48a4..18bd93c871a4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -462,6 +462,11 @@
+     githubId = 19290901;
+     name = "Andrew Brooks";
+   };
++  agentx3 = {
++    name="agentx3";
++    github = "agentx3";
++    githubId = 104329992;
++  };
+   aherrmann = {
+     email = "andreash87@gmx.ch";
+     github = "aherrmann";
+diff --git a/pkgs/games/frankendrift/default.nix b/pkgs/games/frankendrift/default.nix
+new file mode 100644
+index 000000000000..deaa231b66fa
+--- /dev/null
++++ b/pkgs/games/frankendrift/default.nix
+@@ -0,0 +1,61 @@
++{ lib
++, fetchFromGitHub
++, buildDotnetModule
++, dotnet-sdk
++, dotnetCorePackages
++, gtk3
++, libnotify
++, makeDesktopItem
++, glibc
++}:
++
++buildDotnetModule rec {
++  pname = "frankendrift";
++  version = "0.6.1";
++
++  src = fetchFromGitHub {
++    owner = "awlck";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-WiBSc09atlwywDIEw9LYHr6P0qi1EqMCMi2UqQDl7Ys=";
++  };
++
++  projectFile = "FrankenDrift.Runner/FrankenDrift.Runner.Gtk/FrankenDrift.Runner.Gtk.csproj";
++  dotnet-sdk = dotnetCorePackages.sdk_6_0;
++  dotnet-runtime = dotnetCorePackages.runtime_6_0;
++  dotnetFlags = [
++    "-p:Configuration=Release"
++    "-p:Version=0.6.1"
++  ];
++  runtimeDeps = [
++    gtk3
++    libnotify
++  ];
++  executables = [ "FrankenDrift.Runner.Gtk" ];
++
++  postFixup = ''
++    mv $out/bin/FrankenDrift.Runner.Gtk $out/bin/frankendrift
++  '';
++  nugetDeps = ./deps.nix;
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      exec = meta.mainProgram;
++      icon = pname;
++      desktopName = "FrankenDrift";
++      comment = meta.description;
++      categories = [ "Game" ];
++      startupWMClass = meta.mainProgram;
++    })
++  ];
++
++
++  meta = with lib.licenses; {
++    homepage = "https://github.com/awlck/frankendrift";
++    description = "Cross-platform frontend for the ADRIFT Runner";
++    license = [ mit bsd3 ];
++    maintainers = with lib.maintainers; [ agentx3 ];
++    mainProgram = "FrankenDrift.Runner.Gtk";
++  };
++}
+diff --git a/pkgs/games/frankendrift/deps.nix b/pkgs/games/frankendrift/deps.nix
+new file mode 100644
+index 000000000000..1450150c0ad1
+--- /dev/null
++++ b/pkgs/games/frankendrift/deps.nix
+@@ -0,0 +1,20 @@
++# This file was automatically generated by passthru.fetch-deps.
++# Please dont edit it manually, your changes might get overwritten!
++
++{ fetchNuGet }: [
++  (fetchNuGet { pname = "AtkSharp"; version = "3.24.24.38"; sha256 = "12dv3j8nzhjb5c0093djajdnv8n7m0q7vq2d5ry2v4xk9wqzxpr7"; })
++  (fetchNuGet { pname = "CairoSharp"; version = "3.24.24.38"; sha256 = "0n3y5w088k81apxik9amfvjdwcic4k2ixxvnrk9cw6d2wh1d5r8d"; })
++  (fetchNuGet { pname = "Eto.Forms"; version = "2.7.1"; sha256 = "1hzbdnmn5znycfi0mvqa5k5mz9gasy58qzwa7fjmlkwj8ab87l9r"; })
++  (fetchNuGet { pname = "Eto.Platform.Gtk"; version = "2.7.1"; sha256 = "09iz85s728jy5qg7y30qvqw5rpsr3yxffrchk1avryk87ky1ysys"; })
++  (fetchNuGet { pname = "GdkSharp"; version = "3.24.24.38"; sha256 = "0c5gzg106bnnc4wwwhch6lja68623a9hk8r2sjcv35hl5dh21616"; })
++  (fetchNuGet { pname = "GioSharp"; version = "3.24.24.38"; sha256 = "1b3irarxjbbpf24fw2avdglcslb5653gn6m829yhlcm5ay37pds4"; })
++  (fetchNuGet { pname = "GLibSharp"; version = "3.24.24.38"; sha256 = "1a0ixdq1gdb46gkb2nnlydsi10bjrbd3risfyaphsy8fbsyzrzvm"; })
++  (fetchNuGet { pname = "GShark"; version = "1.5.0"; sha256 = "0xbzjsmlz8d1cy8ldy2nrwfqkqqmlgm5cw8nimnzcp9cnxvdh1mb"; })
++  (fetchNuGet { pname = "GtkSharp"; version = "3.24.24.38"; sha256 = "0cn8aggci6n088y5giiaxmyzv01rcz37r8pm738q2bsb57zppz2j"; })
++  (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "5.0.0"; sha256 = "0mwpwdflidzgzfx2dlpkvvnkgkr2ayaf0s80737h4wa35gaj11rc"; })
++  (fetchNuGet { pname = "Microsoft.Win32.SystemEvents"; version = "5.0.0"; sha256 = "0sja4ba0mrvdamn0r9mhq38b9dxi08yb3c1hzh29n1z6ws1hlrcq"; })
++  (fetchNuGet { pname = "PangoSharp"; version = "3.24.24.38"; sha256 = "0cma8j4cy4j3fw0nvsxlqi0azjkvfjsw0wb6k6b2k21rdpy5rbbn"; })
++  (fetchNuGet { pname = "SharpZipLib"; version = "1.4.0"; sha256 = "1s8l7gxqpjm0sz87l1ayg28na76nlqw9ss8gdykkg86wq6qfb734"; })
++  (fetchNuGet { pname = "System.ComponentModel.Annotations"; version = "5.0.0"; sha256 = "021h7x98lblq9avm1bgpa4i31c2kgsa7zn4sqhxf39g087ar756j"; })
++  (fetchNuGet { pname = "System.Drawing.Common"; version = "5.0.3"; sha256 = "1rnvqh5hwsqvxgn9g8g98sppg32llhk4y45lgv4dw0q6k945pgcy"; })
++]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42bfd2693429..1ef9b4fe26d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36347,6 +36347,8 @@ with pkgs;
+ 
+   forge-mtg = callPackage ../games/forge-mtg { };
+ 
++  frankendrift = callPackage ../games/frankendrift {};
++
+   freecell-solver = callPackage ../games/freecell-solver { };
+ 
+   freeciv = callPackage ../games/freeciv {
