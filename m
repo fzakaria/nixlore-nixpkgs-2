@@ -1,57 +1,39 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] mattermost-desktop: 5.1.0 -> 5.3.1
-Date: Mon, 22 May 2023 21:59:07 +0000
-Message-ID: <233507.patch.ae1ce53f74bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python311Packages.pywbem: 1.6.0 -> 1.6.1
+Date: Mon, 22 May 2023 21:59:08 +0000
+Message-ID: <233507.patch.eea3e3bc569d@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/ae1ce53f74bb3aa0e6313cbc4423b73b50833592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/eea3e3bc569dfd8d5baa4be50ef8c9cf31643644
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-2000 / MMSA-2023-00142.
-
-https://docs.mattermost.com/install/desktop-app-changelog.html
 ---
- .../mattermost-desktop/default.nix                   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/pywbem/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-index bb900654d1e8..263610b65cb2 100644
---- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-@@ -14,17 +14,17 @@
- let
+diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
+index 0b32bf7f545b..73376122eb1d 100644
+--- a/pkgs/development/python-modules/pywbem/default.nix
++++ b/pkgs/development/python-modules/pywbem/default.nix
+@@ -24,14 +24,14 @@
  
-   pname = "mattermost-desktop";
--  version = "5.1.0";
-+  version = "5.3.1";
+ buildPythonPackage rec {
+   pname = "pywbem";
+-  version = "1.6.0";
++  version = "1.6.1";
+   format = "setuptools";
  
-   srcs = {
-     "x86_64-linux" = {
-       url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-x64.tar.gz";
--      hash = "sha256-KmtQUqg2ODbZ6zJjsnwlvB+vhR1xbK2X9qqmZpyTR78=";
-+      hash = "sha256-rw+SYCFmN2W4t5iIWEpV9VHxcvwTLOckMV58WRa5dZE=";
-     };
+   disabled = pythonOlder "3.7";
  
--    "i686-linux" = {
--      url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-ia32.tar.gz";
--      hash = "sha256-X8Zrthw1hZOqmcYidt72l2vonh31iiA3EDGmCQr7e4c=";
-+    "aarch64-linux" = {
-+      url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-arm64.tar.gz";
-+      hash = "sha256-FEIldkb3FbUfVAYRkjs7oPRJDHdsIGDW5iaC2Qz1dpc=";
-     };
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-4mqwMkR17lMp10lx+UK0sxW2rA7a8njnDha1YDJ475g=";
++    hash = "sha256-q9vWzgi2xZfN1sdzDmtJqELZE/L2s8xitYXFjsPueUU=";
    };
  
-@@ -86,7 +86,7 @@ stdenv.mkDerivation {
-     homepage = "https://about.mattermost.com/";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.asl20;
--    platforms = [ "x86_64-linux" "i686-linux" ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-     maintainers = [ maintainers.joko ];
-   };
- }
+   propagatedBuildInputs = [
