@@ -1,19 +1,22 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: make KICAD7_TEMPLATE_DIR a single path
-Date: Mon, 22 May 2023 16:06:57 +0000
-Message-ID: <233441.r1436974004@nixpkgs.nixlore.dev>
-In-Reply-To: <233441@nixpkgs.nixlore.dev>
-References: <233441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: 2.13.3 -> 2.15.1
+Date: Mon, 22 May 2023 16:11:28 +0000
+Message-ID: <233439.c1557513415@nixpkgs.nixlore.dev>
+In-Reply-To: <233439@nixpkgs.nixlore.dev>
+References: <233439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233441#pullrequestreview-1436974004
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233439#issuecomment-1557513415
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Given https://github.com/NixOS/nixpkgs/pull/146515 is unmerged and references changes to the NixOS module logic for some paths, this can have consequences we would need to stabilize during the beta.
 
-fixes the project templates issue and symbol/footprint libraries are still found if kicad config is nuked
+To cite Sandro:
+> I don't think we should squeeze in such a change last minute. There are probably more packages which need some adjustment and having that change a few months in unstable will probably reveal most of them. Especially DEs which heavily rely on XDG* shoulnd't break.
 
-Reviewed-by: pennae <pennae@users.noreply.github.com>
+I am not in favor of this change **being merged in the next hours**, stabilization cost is too high in my opinion.
+
+I am available in https://matrix.to/#/#nixos-release-management:nixos.org to discuss this further.
