@@ -1,45 +1,39 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] minimal-bootstrap.ln-boot: fix typo in usage
-Date: Mon, 22 May 2023 12:58:58 +0000
-Message-ID: <233408.patch.d402a52e2680@nixpkgs.nixlore.dev>
-In-Reply-To: <233408@nixpkgs.nixlore.dev>
-References: <233408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ftxui: set strictDeps, fix cross compilation
+Date: Mon, 22 May 2023 13:06:55 +0000
+Message-ID: <233409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233408/commits/d402a52e2680d731656cfa412abbd6fc39d92385
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233409
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/minimal-bootstrap/ln-boot/default.nix | 2 +-
- pkgs/os-specific/linux/minimal-bootstrap/ln-boot/ln.c        | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/ln-boot/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/ln-boot/default.nix
-index 85f998198aa7..c24504ec00a0 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/ln-boot/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/ln-boot/default.nix
-@@ -4,7 +4,7 @@
- }:
- let
-   pname = "ln-boot";
--  version = "unstable-2023-05-01";
-+  version = "unstable-2023-05-22";
- 
-   src = ./ln.c;
- in
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/ln-boot/ln.c b/pkgs/os-specific/linux/minimal-bootstrap/ln-boot/ln.c
-index c8dde76a9364..b7a681f8270c 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/ln-boot/ln.c
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/ln-boot/ln.c
-@@ -8,7 +8,7 @@ int main(int argc, char** argv)
-   if (argc != 4 || strcmp(argv[1], "-s")) {
-     fputs("Usage: ", stdout);
-     fputs(argv[0], stdout);
--    fputs("ln -s TARGET LINK_NAME\n", stdout);
-+    fputs(" -s TARGET LINK_NAME\n", stdout);
-     exit(EXIT_FAILURE);
-   }
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] riscv64-linux (cross)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233409
+base-commit: c7eb65213bd7d95eafb8c5e2e181f04da103d054
