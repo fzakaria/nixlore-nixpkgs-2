@@ -1,74 +1,46 @@
-From: "figsoda" <figsoda@pm.me>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starcharts: init at 1.7.0
-Date: Mon, 22 May 2023 02:50:58 +0000
-Message-ID: <233337.patch.00b70818302f@nixpkgs.nixlore.dev>
-In-Reply-To: <233337@nixpkgs.nixlore.dev>
-References: <233337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.word2vec: remove
+Date: Mon, 22 May 2023 02:55:58 +0000
+Message-ID: <233338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233337/commits/00b70818302f64a039ddabeeb987e21fec5ab1d7
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233338
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/caarlos0/starcharts
----
- pkgs/servers/misc/starcharts/default.nix | 34 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/servers/misc/starcharts/default.nix
+###### Description of changes
 
-diff --git a/pkgs/servers/misc/starcharts/default.nix b/pkgs/servers/misc/starcharts/default.nix
-new file mode 100644
-index 000000000000..213b3d9aaec3
---- /dev/null
-+++ b/pkgs/servers/misc/starcharts/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "starcharts";
-+  version = "1.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "caarlos0";
-+    repo = "starcharts";
-+    rev = "v${version}";
-+    hash = "sha256-XlR3AZgxp3ZljDR4H/BANeCqfR/G0a1KXo789GqNN8Y=";
-+  };
-+
-+  vendorHash = "sha256-ki+LaJ3dgN/cPA5zpbV/LiWIjuTKqojjpdRZ8VCZ0Kk=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${version}"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = with lib; {
-+    description = "Plot your repository stars over time";
-+    homepage = "https://github.com/caarlos0/starcharts";
-+    changelog = "https://github.com/caarlos0/starcharts/releases/tag/${src.rev}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c2a437a0b52..923f5fd7aba4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12668,6 +12668,8 @@ with pkgs;
- 
-   stabber = callPackage ../misc/stabber { };
- 
-+  starcharts = callPackage ../servers/misc/starcharts { };
-+
-   staticjinja = with python3.pkgs; toPythonApplication staticjinja;
- 
-   stevenblack-blocklist  = callPackage ../tools/networking/stevenblack-blocklist { };
+This library has not been maintained for several years and has recently been archived.
+https://github.com/danielfrg/word2vec
+
+There are no other libraries that depend on it.
+
+ZHF: #230712
+https://hydra.nixos.org/build/220647579
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233338
+base-commit: b31c968ff28927d477eed85012e8090578c70852
