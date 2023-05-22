@@ -1,44 +1,108 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ubi_reader: 0.8.5 -> 0.8.9
-Date: Mon, 22 May 2023 20:03:06 +0000
-Message-ID: <233481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.lzallright: init at 0.2.3
+Date: Mon, 22 May 2023 20:03:07 +0000
+Message-ID: <233481.patch.0479d24b0e25@nixpkgs.nixlore.dev>
+In-Reply-To: <233481@nixpkgs.nixlore.dev>
+References: <233481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233481/commits/0479d24b0e25105415527dd3ea72c55ba69cb985
 X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Repository ownership was transferred to `onekey-sec`[^1].
-- Packaging now uses `Poetry`
-- `python-lzo` is switched to `lzallright`, which is the same commit as in https://github.com/NixOS/nixpkgs/pull/233487
-
-[^1]: https://github.com/onekey-sec/ubi_reader/discussions/74
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233481
-base-commit: 24789450646e739d6c315bfa8e9c2325af1124b9
+ .../python-modules/lzallright/default.nix     | 46 +++++++++++++++++++
+ .../python-modules/lzallright/tests.nix       | 15 ++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lzallright/default.nix
+ create mode 100644 pkgs/development/python-modules/lzallright/tests.nix
+
+diff --git a/pkgs/development/python-modules/lzallright/default.nix b/pkgs/development/python-modules/lzallright/default.nix
+new file mode 100644
+index 000000000000..0c78957ed634
+--- /dev/null
++++ b/pkgs/development/python-modules/lzallright/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, callPackage
++, fetchFromGitHub
++, rustPlatform
++}:
++
++buildPythonPackage rec {
++  pname = "lzallright";
++  version = "0.2.3";
++
++  src = fetchFromGitHub {
++    owner = "vlaci";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-Zzif6WtecgAkNmml0kt0Z+Ewx0L30ahr+kwzYR5aUAM=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-+pV9q2QM6qFA1a5E10OAsE7KJEUsTiEiU1KqO4/2rFw=";
++  };
++
++  format = "pyproject";
++
++  nativeBuildInputs = with rustPlatform; [ cargoSetupHook maturinBuildHook ];
++
++  pythonImportsCheck = [ "lzallright" ];
++
++  doCheck = false;
++
++  passthru.tests = {
++    pytest = callPackage ./tests.nix { };
++  };
++
++  meta = with lib; {
++    description = ''
++      A Python 3.8+ binding for lzokay library which is an MIT licensed
++      a minimal, C++14 implementation of the LZO compression format.
++    '';
++    homepage = "https://github.com/vlaci/lzallright";
++    license = licenses.mit;
++    maintainers = with maintainers; [ vlaci ];
++  };
++}
+diff --git a/pkgs/development/python-modules/lzallright/tests.nix b/pkgs/development/python-modules/lzallright/tests.nix
+new file mode 100644
+index 000000000000..1093fc3c79e9
+--- /dev/null
++++ b/pkgs/development/python-modules/lzallright/tests.nix
+@@ -0,0 +1,15 @@
++{ lzallright, buildPythonPackage, pytestCheckHook }:
++
++buildPythonPackage {
++  inherit (lzallright) version src;
++  pname = "lzallright-tests";
++  format = "other";
++
++  dontBuild = true;
++  dontInstall = true;
++
++  nativeCheckInputs = [
++    lzallright
++    pytestCheckHook
++  ];
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 81297e8e43e8..4c260b693c24 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5969,6 +5969,8 @@ self: super: with self; {
+ 
+   lz4 = callPackage ../development/python-modules/lz4 { };
+ 
++  lzallright = callPackage ../development/python-modules/lzallright { };
++
+   lzstring = callPackage ../development/python-modules/lzstring { };
+ 
+   m2crypto = callPackage ../development/python-modules/m2crypto { };
