@@ -1,53 +1,48 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python310Packages.torch: drop util-linux
-Date: Mon, 22 May 2023 21:59:59 +0000
-Message-ID: <233507.patch.eb34adff558f@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] halfempty: fix build on darwin
+Date: Mon, 22 May 2023 22:00:00 +0000
+Message-ID: <233507.patch.1e923ee61f2b@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/eb34adff558f6b0d5da10dd6450acf993f8262cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/1e923ee61f2b4f6c821de291f38d187f79b89bab
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/torch/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/tools/halfempty/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-index c9db241af4a1..9b639c467826 100644
---- a/pkgs/development/python-modules/torch/default.nix
-+++ b/pkgs/development/python-modules/torch/default.nix
-@@ -1,11 +1,11 @@
--{ stdenv, lib, fetchFromGitHub, fetchpatch, buildPythonPackage, python,
-+{ stdenv, lib, fetchFromGitHub, buildPythonPackage, python,
-   cudaSupport ? false, cudaPackages, magma,
-   useSystemNccl ? true,
-   MPISupport ? false, mpi,
-   buildDocs ? false,
+diff --git a/pkgs/development/tools/halfempty/default.nix b/pkgs/development/tools/halfempty/default.nix
+index 35fdf7702a87..113647da9ff8 100644
+--- a/pkgs/development/tools/halfempty/default.nix
++++ b/pkgs/development/tools/halfempty/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, glib, util-linux, scowl }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, glib, hexdump, scowl }:
  
-   # Native build inputs
--  cmake, util-linux, linkFarm, symlinkJoin, which, pybind11, removeReferencesTo,
-+  cmake, linkFarm, symlinkJoin, which, pybind11, removeReferencesTo,
-   pythonRelaxDepsHook,
+ stdenv.mkDerivation rec {
+   pname = "halfempty";
+@@ -11,9 +11,11 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-YGq6fneAMo2jCpLPrjzRJ0eeOsStKaK5L+lwQfqcfpY=";
+   };
  
-   # Build inputs
-@@ -39,7 +39,7 @@
-   # dependencies for torch.utils.tensorboard
-   pillow, six, future, tensorboard, protobuf,
+-  nativeBuildInputs = [ pkg-config util-linux ];
++  nativeBuildInputs = [ pkg-config hexdump ];
+   buildInputs = [ glib ];
  
--  isPy3k, pythonOlder,
-+  pythonOlder,
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
++
+   enableParallelBuilding = true;
  
-   # ROCm dependencies
-   rocmSupport ? false,
-@@ -277,7 +277,6 @@ in buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     cmake
--    util-linux
-     which
-     ninja
-     pybind11
+   patches = [
+@@ -41,5 +43,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/googleprojectzero/halfempty/";
+     maintainers = with lib.maintainers; [ fpletz ];
+     license = with lib.licenses; [ asl20 ];
++    platforms = lib.platforms.unix;
+   };
+ }
