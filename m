@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] signalbackup-tools: 20230510 -> 20230518
-Date: Mon, 22 May 2023 21:59:26 +0000
-Message-ID: <233507.patch.a08884b3c5f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] xst: 0.8.4.1 -> 0.9.0
+Date: Mon, 22 May 2023 21:59:27 +0000
+Message-ID: <233507.patch.4bf9a6a42e1e@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/a08884b3c5f0d699affbd186c5013c674f1d929f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/4bf9a6a42e1e1f06456364b50f8b88ad32ad4b64
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
+ pkgs/applications/terminal-emulators/st/xst.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index 95a57a701924..b7fb864918ba 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/terminal-emulators/st/xst.nix b/pkgs/applications/terminal-emulators/st/xst.nix
+index b8bceda50dcd..b0d46a2c22a0 100644
+--- a/pkgs/applications/terminal-emulators/st/xst.nix
++++ b/pkgs/applications/terminal-emulators/st/xst.nix
+@@ -11,13 +11,13 @@
  
- (if stdenv.isDarwin then darwin.apple_sdk_11_0.clang14Stdenv else stdenv).mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20230510";
-+  version = "20230518";
+ stdenv.mkDerivation rec {
+   pname = "xst";
+-  version = "0.8.4.1";
++  version = "0.9.0";
  
    src = fetchFromGitHub {
-     owner = "bepaald";
+     owner = "gnotclub";
      repo = pname;
-     rev = version;
--    hash = "sha256-EsFF9fPpHfVmbLm2hRpcJBmwfovfK4CV3LukrG9nP3U=";
-+    hash = "sha256-wtCCQtYYYR+aFpNLS/pABEyYrTEW0W0Fh4kDClJn0dg=";
+     rev = "v${version}";
+-    sha256 = "nOJcOghtzFkl7B/4XeXptn2TdrGQ4QTKBo+t+9npxOA=";
++    sha256 = "sha256-V7WzletBFOOXBXClDJZIGT2comnC5WDApO1ZCoPKThY=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
