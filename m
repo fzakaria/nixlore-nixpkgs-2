@@ -1,15 +1,20 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] Merge pull request #235282 from ereslibre/bump-unison-M4i
-Date: Mon, 22 May 2023 19:54:07 +0000
-Message-ID: <233477.patch.609733b94ba5@nixpkgs.nixlore.dev>
-In-Reply-To: <233477@nixpkgs.nixlore.dev>
-References: <233477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 8.0.1 -> 9.0.0
+Date: Mon, 22 May 2023 19:54:08 +0000
+Message-ID: <233443.c1557868676@nixpkgs.nixlore.dev>
+In-Reply-To: <233443@nixpkgs.nixlore.dev>
+References: <233443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233477/commits/609733b94ba5a4e32b96a86ce27d6680d0271f3f
-X-GitHub-Login: PhilippWoelfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233443#issuecomment-1557868676
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 609733b94ba5a4e32b96a86ce27d6680d0271f3f is a merge and has no patch of its own.]
+Result of `nixpkgs-review pr 233443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- wasmtime
+- wasmtime.dev
