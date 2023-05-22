@@ -1,19 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap.coreutils: backport `uniq` stdio patch
-Date: Mon, 22 May 2023 13:54:58 +0000
-Message-ID: <233380.r1436695251@nixpkgs.nixlore.dev>
-In-Reply-To: <233380@nixpkgs.nixlore.dev>
-References: <233380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bootspec: 0.2.0 -> 1.0.0
+Date: Mon, 22 May 2023 13:55:25 +0000
+Message-ID: <233424.c1557265968@nixpkgs.nixlore.dev>
+In-Reply-To: <233424@nixpkgs.nixlore.dev>
+References: <233424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233380#pullrequestreview-1436695251
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233424#issuecomment-1557265968
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 233424` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Idea looks good to me
+  1 package built:
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+- bootspec
