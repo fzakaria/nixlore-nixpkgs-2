@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: 2.13.3 -> 2.15.1
-Date: Mon, 22 May 2023 15:21:01 +0000
-Message-ID: <233439.c1557416142@nixpkgs.nixlore.dev>
-In-Reply-To: <233439@nixpkgs.nixlore.dev>
-References: <233439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/syncthing: turn into RFC42 style settings
+Date: Mon, 22 May 2023 15:27:37 +0000
+Message-ID: <233386.c1557426663@nixpkgs.nixlore.dev>
+In-Reply-To: <233386@nixpkgs.nixlore.dev>
+References: <233386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233439#issuecomment-1557416142
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233386#issuecomment-1557426663
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The other interesting question is... will Nix 2.13 receive backports for bugfixes (and patch-level releases) since it'll be used in NixOS for *at least* another 6 months?
+> The most important thing for a release is not to ship things that were tested by one person after breakage saying "it works on my machine" but that we take the time to find the right fix and the right semantics for what we want, especially to avoid over-breakages by piling up on fixes which apparently covers up for the previous issues / cornercases.
+
+You have a point. Though I am rather sure the solution would have worked for you. Still, giving this more time to get cooked in unstable won't hurt anyone :) :+1:.
