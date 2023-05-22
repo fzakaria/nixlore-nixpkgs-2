@@ -1,12 +1,12 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buzztrax: init at unstable-2022-01-26
-Date: Mon, 22 May 2023 09:08:40 +0000
-Message-ID: <233364.rc1200223007@nixpkgs.nixlore.dev>
-In-Reply-To: <233364.rc1200097755@nixpkgs.nixlore.dev>
-References: <233364@nixpkgs.nixlore.dev> <233364.rc1200097755@nixpkgs.nixlore.dev>
+Date: Mon, 22 May 2023 09:10:13 +0000
+Message-ID: <233364.rc1200224942@nixpkgs.nixlore.dev>
+In-Reply-To: <233364.rc1200098399@nixpkgs.nixlore.dev>
+References: <233364@nixpkgs.nixlore.dev> <233364.rc1200098399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233364#discussion_r1200223007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233364#discussion_r1200224942
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/buzztrax/default.nix b/pkgs/applications/audio/buzztrax/default.nix
 > @@ -0,0 +1,65 @@
 > [...]
-> +  postUnpack = ''
-> +    touch $sourceRoot/AUTHORS
-> +  '';
+> +  configureFlags = [
+> +    "--enable-debug=no"
+> +  ];
 > +
-> +  NIX_CFLAGS_COMPILE = [
-> +    ## 'g_memdup' is deprecated: Use 'g_memdup2' instead
-> +    "-Wno-error=deprecated-declarations"
+> +  nativeBuildInputs = [
+> +    automake autoconf gtk-doc intltool libtool pkgconfig
+> +    wrapGAppsHook yelp-tools itstool
 > +  ];
 
-I wasn't aware that `env` in mkDerivation was a thing.
+Is disabling debug supposed to be part of `autoreconfHook`?
