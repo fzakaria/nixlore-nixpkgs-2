@@ -1,27 +1,40 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minimal-bootstrap: init `gnutar`, `gzip`, `bzip2`
-Date: Mon, 22 May 2023 13:42:31 +0000
-Message-ID: <233404.rc1200537571@nixpkgs.nixlore.dev>
-In-Reply-To: <233404.patch.d8e94638d108@nixpkgs.nixlore.dev>
-References: <233404@nixpkgs.nixlore.dev> <233404.patch.d8e94638d108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.latex2mathml: 3.75.5 -> 3.76.0
+Date: Mon, 22 May 2023 13:42:36 +0000
+Message-ID: <233427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233404#discussion_r1200537571
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233427
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gzip/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gzip/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    tinycc.compiler
-> +    gnumake
-> +    gnused
-> +    gnugrep
-> +  ];
-> +
-> +  passthru.tests.get-version = result:
+###### Description of changes
 
-since these now take a `result` we need to feed that in for the test now right?
+https://github.com/roniemartinez/latex2mathml/compare/3.75.5...3.76.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233427
+base-commit: 6a78de9bc181220f91334ca286ddac78c53ab1b5
