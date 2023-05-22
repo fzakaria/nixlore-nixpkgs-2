@@ -1,15 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: fix decrypting credentials after update
-Date: Mon, 22 May 2023 07:52:56 +0000
-Message-ID: <233369.c1556715870@nixpkgs.nixlore.dev>
-In-Reply-To: <233369@nixpkgs.nixlore.dev>
-References: <233369@nixpkgs.nixlore.dev>
+Subject: Package request: sourcegraph-scip
+Date: Mon, 22 May 2023 07:53:19 +0000
+Message-ID: <233372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233369#issuecomment-1556715870
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233372
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Undrafting, found another workaround.
+**Project description**
+
+SCIP - a better code indexing format than LSIF
+
+**Metadata**
+
+* homepage URL: https://about.sourcegraph.com/blog/announcing-scip
+* source URL: https://github.com/sourcegraph/scip
+* license: apache2.0
+* platforms:  linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/233372
