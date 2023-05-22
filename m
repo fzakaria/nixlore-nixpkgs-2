@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2023.5.1 -> 2023.5.2
-Date: Mon, 22 May 2023 02:36:34 +0000
-Message-ID: <233328.merged.1684722994@nixpkgs.nixlore.dev>
-In-Reply-To: <233328@nixpkgs.nixlore.dev>
-References: <233328@nixpkgs.nixlore.dev>
+Subject: Re: Package request: libgbm
+Date: Mon, 22 May 2023 02:37:02 +0000
+Message-ID: <233333.c1556430884@nixpkgs.nixlore.dev>
+In-Reply-To: <233333@nixpkgs.nixlore.dev>
+References: <233333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233328
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233333#issuecomment-1556430884
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40d26ce0b8aae4607adea54a82544c1c2b01d698.
+It is contained in mesa.
