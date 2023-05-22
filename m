@@ -1,19 +1,20 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/syncthing: use rfc42 style settings"
-Date: Mon, 22 May 2023 08:39:55 +0000
-Message-ID: <233377.r1436092380@nixpkgs.nixlore.dev>
-In-Reply-To: <233377@nixpkgs.nixlore.dev>
-References: <233377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] wget: 1.21.3 -> 1.21.4
+Date: Mon, 22 May 2023 08:47:51 +0000
+Message-ID: <233378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233377#pullrequestreview-1436092380
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233378
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #233313.
 
-Thank you!
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233378
+base-commit: 1f01751b96488f1d0eadffc1916c87b452bd406b
