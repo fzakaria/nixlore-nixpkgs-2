@@ -1,27 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pgadmin4: 7.0 -> 7.1
-Date: Mon, 22 May 2023 19:46:38 +0000
-Message-ID: <232012.rc1200974257@nixpkgs.nixlore.dev>
-In-Reply-To: <232012.rc1199214917@nixpkgs.nixlore.dev>
-References: <232012@nixpkgs.nixlore.dev> <232012.rc1199214917@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_kaufkauflist:_2.0.0_=E2=86=92_2.2.0?=
+Date: Mon, 22 May 2023 19:52:43 +0000
+Message-ID: <231904.rc1200980641@nixpkgs.nixlore.dev>
+In-Reply-To: <231904.patch.e9c96e43993b@nixpkgs.nixlore.dev>
+References: <231904@nixpkgs.nixlore.dev> <231904.patch.e9c96e43993b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232012#discussion_r1200974257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231904#discussion_r1200980641
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/pgadmin/update.sh b/pkgs/tools/admin/pgadmin/update.sh
-> @@ -0,0 +1,130 @@
+> diff --git a/pkgs/applications/misc/kaufkauflist/default.nix b/pkgs/applications/misc/kaufkauflist/default.nix
+> @@ -3,40 +3,36 @@
 > [...]
-> +#             `yarn.lock` file back to version 1.              #
-> +#   This isn't trivially done and relies on 3rd party tools    #
-> +#       and a hand-written converter (in this script).         #
-> +# Also, the converter cannot check for `github` repos in the   #
-> +#   `yarn.lock` file, which this script will add automatically #
-> +################################################################
-> +
-> +
+> -    hash = "sha256-oXrb6n1oD27bHt/zPWP0REQyCyZXI8BB57pdR/q42gY=";
+> +    hash = "sha256-a7C4yHTHPhL5/p1/XsrMA0PnbIzer6FShDiwUMOg69Y=";
+>    };
+>  
+> -  npmDepsHash = "sha256-lSnGLK7+ac/wEpAxlpkZS/kgr9F+8WK+nRjCzkrPJt0=";
+> +  npmDepsHash = "sha256-uQ4XoaR3JjvPm8EQ2pnDM+x4zjVn4PEHq7BRqVbvFyw=";
+>  
+>    ESBUILD_BINARY_PATH = "${lib.getExe esbuild'}";
 
-For me actually no but the script does not need to be fancy and readable, just simple and working
+```suggestion
+  ESBUILD_BINARY_PATH = lib.getExe esbuild';
+```
+nit
