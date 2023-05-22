@@ -1,27 +1,15 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shell-mommy: init at unstable-2023-03-08
-Date: Mon, 22 May 2023 15:20:45 +0000
-Message-ID: <233415.rc1200667193@nixpkgs.nixlore.dev>
-In-Reply-To: <233415.patch.2ee92136dde9@nixpkgs.nixlore.dev>
-References: <233415@nixpkgs.nixlore.dev> <233415.patch.2ee92136dde9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: 2.13.3 -> 2.15.1
+Date: Mon, 22 May 2023 15:21:01 +0000
+Message-ID: <233439.c1557416142@nixpkgs.nixlore.dev>
+In-Reply-To: <233439@nixpkgs.nixlore.dev>
+References: <233439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233415#discussion_r1200667193
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233439#issuecomment-1557416142
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/shell-mommy/default.nix b/pkgs/tools/misc/shell-mommy/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  installPhase = ''
-> +    install -Dt $out/bin shell-mommy.sh
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/sudofox/shell-mommy/commit/";
-
-I omitted `/commit/`. Will wait for an answer to license / maintainers first.
+The other interesting question is... will Nix 2.13 receive backports for bugfixes (and patch-level releases) since it'll be used in NixOS for *at least* another 6 months?
