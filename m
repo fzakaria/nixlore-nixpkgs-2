@@ -1,15 +1,15 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/61] Merge pull request #233322 from seirl/master
-Date: Mon, 22 May 2023 20:30:08 +0000
-Message-ID: <233492.patch.9c5f1a0dc5a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/61] Merge pull request #219414 from kmarker1101/mit-scheme
+Date: Mon, 22 May 2023 20:30:09 +0000
+Message-ID: <233492.patch.14caf1b6fe46@nixpkgs.nixlore.dev>
 In-Reply-To: <233492@nixpkgs.nixlore.dev>
 References: <233492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/9c5f1a0dc5a9860ff8eea7a8b8f905ec276354e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/14caf1b6fe469655491ce316b8e2368dce631b1b
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9c5f1a0dc5a9860ff8eea7a8b8f905ec276354e1 is a merge and has no patch of its own.]
+[nixlore: commit 14caf1b6fe469655491ce316b8e2368dce631b1b is a merge and has no patch of its own.]
