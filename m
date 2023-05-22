@@ -1,15 +1,15 @@
-From: "softinio" <softinio@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plausible: 1.4.4 -> 1.5.1
-Date: Sun, 21 May 2023 23:36:38 +0000
-Message-ID: <229201.c1556328354@nixpkgs.nixlore.dev>
-In-Reply-To: <229201@nixpkgs.nixlore.dev>
-References: <229201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otf2bdf: init at 3.1
+Date: Mon, 22 May 2023 01:15:22 +0000
+Message-ID: <229414.merged.1684718122@nixpkgs.nixlore.dev>
+In-Reply-To: <229414@nixpkgs.nixlore.dev>
+References: <229414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229201#issuecomment-1556328354
-X-GitHub-Login: softinio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229414
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilylange thank you so much for your time, help and direction. Will do what you suggested next and will let you know how it goes.
+Merged into master as a12111248be65015c42b485c466994b9bba247c2.
