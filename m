@@ -1,38 +1,15 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moar: 1.15.0 -> 1.15.1
-Date: Mon, 22 May 2023 12:29:21 +0000
-Message-ID: <233400.patch.7f0d4a351a11@nixpkgs.nixlore.dev>
-In-Reply-To: <233400@nixpkgs.nixlore.dev>
-References: <233400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-9 -> 7.1.1-10
+Date: Mon, 22 May 2023 12:30:55 +0000
+Message-ID: <233381.merged.1684758655@nixpkgs.nixlore.dev>
+In-Reply-To: <233381@nixpkgs.nixlore.dev>
+References: <233381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233400/commits/7f0d4a351a111a125e88460a06a9fb10c3f45a1a
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233381
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/moar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/moar/default.nix b/pkgs/tools/misc/moar/default.nix
-index d77390e73be6..d4f88096c1b8 100644
---- a/pkgs/tools/misc/moar/default.nix
-+++ b/pkgs/tools/misc/moar/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "moar";
--  version = "1.15.0";
-+  version = "1.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-FhP77kp3OOlUTIu96NTRjzF+x5K3MGKIMeQP4mMhy/I=";
-+    sha256 = "sha256-ZCzRSySsgg8uOlnKZ5e9Ydzwaya+5JJpG20hOFwds2w=";
-   };
- 
-   vendorHash = "sha256-aFCv6VxHD1bOLhCHXhy4ubik8Z9uvU6AeqcMqIZI2Oo=";
+Merged into master as a96075f5eebb8a5b8be6e0ad5de4b5fc13b9ed65.
