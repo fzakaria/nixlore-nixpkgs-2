@@ -1,44 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] poetryPlugins.poetry-plugin-up: make compatible with poetry 1.5
-Date: Mon, 22 May 2023 11:36:49 +0000
-Message-ID: <233393.patch.15d805ea1114@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.poetry-plugin-export: 1.3.1 -> 1.4.0
+Date: Mon, 22 May 2023 11:36:50 +0000
+Message-ID: <233393.patch.7c231bd5e899@nixpkgs.nixlore.dev>
 In-Reply-To: <233393@nixpkgs.nixlore.dev>
 References: <233393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233393/commits/15d805ea1114460c137ed449547ebe1785deb2bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233393/commits/7c231bd5e899d5c444bd783525ffc32b5493b468
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../poetry/plugins/poetry-plugin-up.nix                  | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Diff: https://github.com/python-poetry/poetry-plugin-export/compare/refs/tags/1.3.1...1.4.0
 
-diff --git a/pkgs/tools/package-management/poetry/plugins/poetry-plugin-up.nix b/pkgs/tools/package-management/poetry/plugins/poetry-plugin-up.nix
-index 71b7b96c486d..ab00788facc3 100644
---- a/pkgs/tools/package-management/poetry/plugins/poetry-plugin-up.nix
-+++ b/pkgs/tools/package-management/poetry/plugins/poetry-plugin-up.nix
-@@ -1,5 +1,6 @@
- { lib
- , fetchFromGitHub
-+, fetchpatch
- , buildPythonPackage
- , poetry-core
- , pytestCheckHook
-@@ -19,6 +20,14 @@ buildPythonPackage rec {
-     hash = "sha256-QDfXgLkwh5rfyNZv0S7+cq6ubldXsbuCiTr6VYx8ZQs=";
+Changelog: https://github.com/python-poetry/poetry-plugin-export/blob/refs/tags/1.4.0/CHANGELOG.md
+---
+ .../python-modules/poetry-plugin-export/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/poetry-plugin-export/default.nix b/pkgs/development/python-modules/poetry-plugin-export/default.nix
+index d712dacff7cd..24433f3601eb 100644
+--- a/pkgs/development/python-modules/poetry-plugin-export/default.nix
++++ b/pkgs/development/python-modules/poetry-plugin-export/default.nix
+@@ -6,14 +6,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "poetry-plugin-export";
+-  version = "1.3.1";
++  version = "1.4.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "python-poetry";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-zA5YHZ3/iVoNf2AKqkrKVDYJIoJh+FMwuoskWHutG5I=";
++    hash = "sha256-okI91Z9u5w7IHpPb9jL4Hb8+MkYJEF2qm0mqqCdyKbk=";
    };
  
-+  patches = [
-+    # https://github.com/MousaZeidBaker/poetry-plugin-up/pull/24
-+    (fetchpatch {
-+      url = "https://github.com/MousaZeidBaker/poetry-plugin-up/commit/31d78c547896efd27c2be0956a982638f32b07f8.patch";
-+      hash = "sha256-CkZgX/ES+VkfxBofxWeparXNjsdP4qcQ1I32zaBBmWo=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     poetry-core
-   ];
+   postPatch = ''
