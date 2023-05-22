@@ -1,31 +1,20 @@
-From: "Julien Malka" <julien@malka.sh>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.basement: mark broken on i686-linux
-Date: Mon, 22 May 2023 20:13:05 +0000
-Message-ID: <233483.patch.af40c4513069@nixpkgs.nixlore.dev>
-In-Reply-To: <233483@nixpkgs.nixlore.dev>
-References: <233483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] navidrome: Use npmConfig and fetchNpmDeps
+Date: Mon, 22 May 2023 20:13:39 +0000
+Message-ID: <233484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233483/commits/af40c4513069406fe5fd23482e23996c30ea1fcc
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233484
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/hackage-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-23.05`, triggered by a label in #229953.
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index ede7c9cdf947..b535eeaaa588 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -41422,6 +41422,8 @@ self: {
-        libraryHaskellDepends = [ base ghc-prim ];
-        description = "Foundation scrap box of array & string";
-        license = lib.licenses.bsd3;
-+       # Broken on i686: https://github.com/haskell-foundation/foundation/issues/565
-+       broken = stdenv.hostPlatform.is32bit;
-      }) {};
- 
-   "basement-cd" = callPackage
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233484
+base-commit: 8966c43feba2c701ed624302b6a935f97bcbdf88
