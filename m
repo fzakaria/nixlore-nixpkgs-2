@@ -1,27 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minimal-bootstrap: init `gnutar`, `gzip`, `bzip2`
-Date: Mon, 22 May 2023 13:46:52 +0000
-Message-ID: <233404.rc1200543174@nixpkgs.nixlore.dev>
-In-Reply-To: <233404.rc1200537571@nixpkgs.nixlore.dev>
-References: <233404@nixpkgs.nixlore.dev> <233404.rc1200537571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxManualConfig: always depend on ubootTools
+Date: Mon, 22 May 2023 13:49:39 +0000
+Message-ID: <233394.merged.1684763379@nixpkgs.nixlore.dev>
+In-Reply-To: <233394@nixpkgs.nixlore.dev>
+References: <233394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233404#discussion_r1200543174
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233394
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gzip/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gzip/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    tinycc.compiler
-> +    gnumake
-> +    gnused
-> +    gnugrep
-> +  ];
-> +
-> +  passthru.tests.get-version = result:
-
-ahh. so does everything in `passthru.tests` need to be a function that takes self/result?
+Merged into staging as c7ebac39aea813fb501f3cf3f4929c43c59ab322.
