@@ -1,17 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6ct: init at 0.8
-Date: Fri, 19 May 2023 00:48:24 +0000
-Message-ID: <220054.r1433631524@nixpkgs.nixlore.dev>
-In-Reply-To: <220054@nixpkgs.nixlore.dev>
-References: <220054@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nginx-rtmp-module
+Date: Mon, 22 May 2023 20:20:13 +0000
+Message-ID: <219964.c1557916905@nixpkgs.nixlore.dev>
+In-Reply-To: <219964@nixpkgs.nixlore.dev>
+References: <219964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220054#pullrequestreview-1433631524
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219964#issuecomment-1557916905
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Currenly https://github.com/arut/nginx-rtmp-module is in nixpkgs. And this request is about a fork.
 
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/b18427fb2faed486bf90a6ab155e4d9041c5eb1c/pkgs/servers/http/nginx/modules.nix#L647-L663
