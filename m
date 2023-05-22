@@ -1,163 +1,105 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.poetry-plugin-export: move to poetryPlugins
-Date: Mon, 22 May 2023 11:36:51 +0000
-Message-ID: <233393.patch.e7e3cd85cea1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] poetry: 1.4.2 -> 1.5.1
+Date: Mon, 22 May 2023 11:36:52 +0000
+Message-ID: <233393.patch.28ed9b141ffb@nixpkgs.nixlore.dev>
 In-Reply-To: <233393@nixpkgs.nixlore.dev>
 References: <233393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233393/commits/e7e3cd85cea16d0058f7457a16875a58be60f028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233393/commits/28ed9b141ffb252c04d1e146c7219ea627eb3889
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../poetry-plugin-export/default.nix          | 38 -------------------
- .../package-management/poetry/default.nix     | 12 +++---
- .../poetry/plugins/poetry-plugin-export.nix   | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 -
- 4 files changed, 45 insertions(+), 45 deletions(-)
- delete mode 100644 pkgs/development/python-modules/poetry-plugin-export/default.nix
- create mode 100644 pkgs/tools/package-management/poetry/plugins/poetry-plugin-export.nix
+Diff: https://github.com/python-poetry/poetry/compare/refs/tags/1.4.2...1.5.1
 
-diff --git a/pkgs/development/python-modules/poetry-plugin-export/default.nix b/pkgs/development/python-modules/poetry-plugin-export/default.nix
-deleted file mode 100644
-index 24433f3601eb..000000000000
---- a/pkgs/development/python-modules/poetry-plugin-export/default.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, poetry-core
--}:
--
--buildPythonPackage rec {
--  pname = "poetry-plugin-export";
--  version = "1.4.0";
--  format = "pyproject";
--
--  src = fetchFromGitHub {
--    owner = "python-poetry";
--    repo = pname;
--    rev = "refs/tags/${version}";
--    hash = "sha256-okI91Z9u5w7IHpPb9jL4Hb8+MkYJEF2qm0mqqCdyKbk=";
--  };
--
--  postPatch = ''
--    sed -i '/poetry =/d' pyproject.toml
--  '';
--
--  nativeBuildInputs = [
--    poetry-core
--  ];
--
--  # infinite recursion with poetry
--  doCheck = false;
--  pythonImportsCheck = [];
--
--  meta = with lib; {
--    changelog = "https://github.com/python-poetry/poetry-plugin-export/blob/${src.rev}/CHANGELOG.md";
--    description = "Poetry plugin to export the dependencies to various formats";
--    license = licenses.mit;
--    homepage = "https://github.com/python-poetry/poetry-plugin-export";
--    maintainers = with maintainers; [ hexa ];
--  };
--}
+Changelog: https://github.com/python-poetry/poetry/blob/refs/tags/1.5.1/CHANGELOG.md
+---
+ .../package-management/poetry/default.nix     | 29 +++++++++++--------
+ .../package-management/poetry/unwrapped.nix   |  5 ++--
+ 2 files changed, 20 insertions(+), 14 deletions(-)
+
 diff --git a/pkgs/tools/package-management/poetry/default.nix b/pkgs/tools/package-management/poetry/default.nix
-index 7af4fb550b87..40d6f2c8647e 100644
+index 40d6f2c8647e..928023e0b41b 100644
 --- a/pkgs/tools/package-management/poetry/default.nix
 +++ b/pkgs/tools/package-management/poetry/default.nix
-@@ -41,18 +41,19 @@ let
-           hash = "sha256-GpZ0vMByHTu5kl7KrrFFK2aZMmkNO7xOEc8NI2H9k34=";
-         };
+@@ -1,6 +1,7 @@
+ { lib
+ , python3
+ , fetchFromGitHub
++, fetchPypi
+ }:
+ 
+ let
+@@ -22,24 +23,28 @@ let
+           self.lockfile
+         ];
        });
--    };
-+    } // (plugins self);
+-      platformdirs = super.platformdirs.overridePythonAttrs (old: rec {
+-        version = "2.6.2";
+-        src = fetchFromGitHub {
+-          owner = "platformdirs";
+-          repo = "platformdirs";
+-          rev = "refs/tags/${version}";
+-          hash = "sha256-yGpDAwn8Kt6vF2K2zbAs8+fowhYQmvsm/87WJofuhME=";
+-        };
+-        SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-      });
+       poetry-core = super.poetry-core.overridePythonAttrs (old: rec {
+-        version = "1.5.2";
++        version = "1.6.1";
+         src = fetchFromGitHub {
+           owner = "python-poetry";
+           repo = "poetry-core";
+           rev = version;
+-          hash = "sha256-GpZ0vMByHTu5kl7KrrFFK2aZMmkNO7xOEc8NI2H9k34=";
++          hash = "sha256-Gc22Y2T4uO39jiOqEUFeOfnVCbknuDjmzFPZgk2eY74=";
+         };
++        nativeCheckInputs = old.nativeCheckInputs ++ [
++          self.tomli-w
++        ];
++      });
++      virtualenv = super.virtualenv.overridePythonAttrs (old: rec {
++        version = "20.23.1";
++        src = fetchPypi {
++          inherit (old) pname;
++          inherit version;
++          hash = "sha256-j/GaOMECHHQhSO3E+By0PX+MaBbS7eKrcq9bhMdJreE=";
++        };
++        nativeCheckInputs = old.nativeCheckInputs ++ [
++          self.time-machine
++        ];
+       });
+     } // (plugins self);
+   };
+diff --git a/pkgs/tools/package-management/poetry/unwrapped.nix b/pkgs/tools/package-management/poetry/unwrapped.nix
+index 550a8335e26c..839b1882aa05 100644
+--- a/pkgs/tools/package-management/poetry/unwrapped.nix
++++ b/pkgs/tools/package-management/poetry/unwrapped.nix
+@@ -44,7 +44,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "poetry";
+-  version = "1.4.2";
++  version = "1.5.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+     owner = "python-poetry";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-AiRQFZA5+M1niTzj1RO2lx0QFOMmSzpQo1gzauyTblg=";
++    hash = "sha256-1zqfGzSI5RDACSNcz0tLA4VKMFwE5uD/YqOkgpzg2nQ=";
    };
  
--  plugins = with python.pkgs; {
-+  plugins = ps: with ps; {
-     poetry-audit-plugin = callPackage ./plugins/poetry-audit-plugin.nix { };
-+    poetry-plugin-export = callPackage ./plugins/poetry-plugin-export.nix { };
-     poetry-plugin-up = callPackage ./plugins/poetry-plugin-up.nix { };
-   };
+   nativeBuildInputs = [
+@@ -123,6 +123,7 @@ buildPythonPackage rec {
+   '';
  
-   # selector is a function mapping pythonPackages to a list of plugins
-   # e.g. poetry.withPlugins (ps: with ps; [ poetry-plugin-up ])
-   withPlugins = selector: let
--    selected = selector plugins;
-+    selected = selector (plugins python.pkgs);
-   in python.pkgs.toPythonApplication (python.pkgs.poetry.overridePythonAttrs (old: {
-     propagatedBuildInputs = old.propagatedBuildInputs ++ selected;
- 
-@@ -65,8 +66,9 @@ let
-       rm $out/nix-support/propagated-build-inputs
-     '';
- 
--    passthru = rec {
--      inherit plugins withPlugins python;
-+    passthru = {
-+      plugins = plugins python.pkgs;
-+      inherit withPlugins python;
-     };
-   }));
- in withPlugins (ps: [ ])
-diff --git a/pkgs/tools/package-management/poetry/plugins/poetry-plugin-export.nix b/pkgs/tools/package-management/poetry/plugins/poetry-plugin-export.nix
-new file mode 100644
-index 000000000000..24433f3601eb
---- /dev/null
-+++ b/pkgs/tools/package-management/poetry/plugins/poetry-plugin-export.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "poetry-plugin-export";
-+  version = "1.4.0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "python-poetry";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-okI91Z9u5w7IHpPb9jL4Hb8+MkYJEF2qm0mqqCdyKbk=";
-+  };
-+
-+  postPatch = ''
-+    sed -i '/poetry =/d' pyproject.toml
-+  '';
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  # infinite recursion with poetry
-+  doCheck = false;
-+  pythonImportsCheck = [];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/python-poetry/poetry-plugin-export/blob/${src.rev}/CHANGELOG.md";
-+    description = "Poetry plugin to export the dependencies to various formats";
-+    license = licenses.mit;
-+    homepage = "https://github.com/python-poetry/poetry-plugin-export";
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 108029471b6c..7ea8e419350d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8103,8 +8103,6 @@ self: super: with self; {
- 
-   poetry-dynamic-versioning = callPackage ../development/python-modules/poetry-dynamic-versioning { };
- 
--  poetry-plugin-export = callPackage ../development/python-modules/poetry-plugin-export { };
--
-   poetry-semver = callPackage ../development/python-modules/poetry-semver { };
- 
-   poezio = callPackage ../applications/networking/instant-messengers/poezio { };
+   disabledTests = [
++    "test_installer_with_pypi_repository"
+     # touches network
+     "git"
+     "solver"
