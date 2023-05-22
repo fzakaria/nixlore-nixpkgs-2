@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: remove useless passthru.version
-Date: Mon, 22 May 2023 18:30:44 +0000
-Message-ID: <233450.merged.1684780244@nixpkgs.nixlore.dev>
-In-Reply-To: <233450@nixpkgs.nixlore.dev>
-References: <233450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] srb2: 2.2.10 -> 2.2.11
+Date: Mon, 22 May 2023 18:33:54 +0000
+Message-ID: <233467.c1557706384@nixpkgs.nixlore.dev>
+In-Reply-To: <233467@nixpkgs.nixlore.dev>
+References: <233467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233450
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233467#issuecomment-1557706384
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dd362f2226f1e8c4c1c2223ea1a59ec7dee9850.
+some cmake error, that I don't know how to interpret
+https://asciinema.org/a/1qEUPwxtZlxUAqsE4T42Oq772
