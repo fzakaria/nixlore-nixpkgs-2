@@ -1,40 +1,40 @@
-From: "Bryan Gardiner" <bog@khumba.net>
+From: "pjrm" <pjrm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvd: 0.2.0 -> 0.2.3
-Date: Mon, 22 May 2023 19:15:06 +0000
-Message-ID: <233471.patch.13807f6e707f@nixpkgs.nixlore.dev>
-In-Reply-To: <233471@nixpkgs.nixlore.dev>
-References: <233471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tf-summarize: init at 0.3.2
+Date: Mon, 22 May 2023 19:22:22 +0000
+Message-ID: <233472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233471/commits/13807f6e707f434a02fc17193c867b5857d36181
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233472
+X-GitHub-Login: pjrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-https://gitlab.com/khumba/nvd/-/blob/master/CHANGELOG.md#023-2023-05-22
----
- pkgs/tools/package-management/nvd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/package-management/nvd/default.nix b/pkgs/tools/package-management/nvd/default.nix
-index f2aa6e5f4916..066b23cbd8d8 100644
---- a/pkgs/tools/package-management/nvd/default.nix
-+++ b/pkgs/tools/package-management/nvd/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nvd";
--  version = "0.2.0";
-+  version = "0.2.3";
- 
-   src = fetchFromGitLab {
-     owner = "khumba";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-kOPcQP2tSym69qSOBwVc2XFO8+uy7bgYIQq4L/orS+A=";
-+    sha256 = "sha256:005nh24j01s0hd5j0g0qp67wpivpjwryxyyh6y44jijb4arrfrjf";
-   };
- 
-   buildInputs = [ python3 ];
+new package: tf-summarize (https://github.com/dineshba/tf-summarize)
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233472
+base-commit: abf74a234e676fa3ad05c66f757f881514634220
