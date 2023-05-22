@@ -1,57 +1,53 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python310Packages.crocoddyl: 1.9.0 -> 2.0.0
-Date: Mon, 22 May 2023 21:59:58 +0000
-Message-ID: <233507.patch.5aaa7ff07203@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python310Packages.torch: drop util-linux
+Date: Mon, 22 May 2023 21:59:59 +0000
+Message-ID: <233507.patch.eb34adff558f@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/5aaa7ff0720332c32910dc4eca3bdd86eb39fc2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/eb34adff558f6b0d5da10dd6450acf993f8262cc
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/crocoddyl/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/torch/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/crocoddyl/default.nix b/pkgs/development/libraries/crocoddyl/default.nix
-index 2a8267f9d6b9..877296334fe4 100644
---- a/pkgs/development/libraries/crocoddyl/default.nix
-+++ b/pkgs/development/libraries/crocoddyl/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , example-robot-data
- , pinocchio
-@@ -10,16 +11,24 @@
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index c9db241af4a1..9b639c467826 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -1,11 +1,11 @@
+-{ stdenv, lib, fetchFromGitHub, fetchpatch, buildPythonPackage, python,
++{ stdenv, lib, fetchFromGitHub, buildPythonPackage, python,
+   cudaSupport ? false, cudaPackages, magma,
+   useSystemNccl ? true,
+   MPISupport ? false, mpi,
+   buildDocs ? false,
  
- stdenv.mkDerivation rec {
-   pname = "crocoddyl";
--  version = "1.9.0";
-+  version = "2.0.0";
+   # Native build inputs
+-  cmake, util-linux, linkFarm, symlinkJoin, which, pybind11, removeReferencesTo,
++  cmake, linkFarm, symlinkJoin, which, pybind11, removeReferencesTo,
+   pythonRelaxDepsHook,
  
-   src = fetchFromGitHub {
-     owner = "loco-3d";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-IQ+8ZZXVTTRFa4uGetpylRab4P9MSTU2YtytYA3z6ys=";
-     fetchSubmodules = true;
-+    hash = "sha256-wDHCHTJXmJjU7mhQ2huUVdEc9ap7PMeqlHPrKm//jBQ=";
-   };
+   # Build inputs
+@@ -39,7 +39,7 @@
+   # dependencies for torch.utils.tensorboard
+   pillow, six, future, tensorboard, protobuf,
  
-+  patches = [
-+    # error: no matching function for call to 'max(double&, int)'
-+    (fetchpatch {
-+      url = "https://github.com/loco-3d/crocoddyl/commit/d2e4116257595317740975e745739bb76b92e5c0.patch";
-+      hash = "sha256-M79jNdIxzx9PfW3TStRny76dVo/HDf/Rp08ZPx+ymBg";
-+    })
-+  ];
-+
-   strictDeps = true;
+-  isPy3k, pythonOlder,
++  pythonOlder,
+ 
+   # ROCm dependencies
+   rocmSupport ? false,
+@@ -277,7 +277,6 @@ in buildPythonPackage rec {
  
    nativeBuildInputs = [
+     cmake
+-    util-linux
+     which
+     ninja
+     pybind11
