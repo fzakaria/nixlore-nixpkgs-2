@@ -1,40 +1,18 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "vdot0x23" <vdot0x23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/61] python3Packages.matplotlib: 3.7.0 -> 3.7.1
-Date: Mon, 22 May 2023 20:30:36 +0000
-Message-ID: <233492.patch.7898d2af0c22@nixpkgs.nixlore.dev>
-In-Reply-To: <233492@nixpkgs.nixlore.dev>
-References: <233492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankendrift: init at 0.6.1
+Date: Mon, 22 May 2023 20:32:29 +0000
+Message-ID: <233486.c1557939131@nixpkgs.nixlore.dev>
+In-Reply-To: <233486@nixpkgs.nixlore.dev>
+References: <233486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/7898d2af0c22b2ab3362facce62aba5f83a9fec3
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233486#issuecomment-1557939131
+X-GitHub-Login: vdot0x23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/matplotlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Build fails for me because you are not in https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 4df554f89160..ddc597b90b73 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -76,7 +76,7 @@ let
- in
- 
- buildPythonPackage rec {
--  version = "3.7.0";
-+  version = "3.7.1";
-   pname = "matplotlib";
-   format = "pyproject";
- 
-@@ -84,7 +84,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-j279MTQw1+9wo4oydigcsuhkazois7IesifaIOFeaBM=";
-+    hash = "sha256-e3MwXyXqtFQb1+4Llth+U66cnxgjvlZZuAbNhXhv6II=";
-   };
- 
-   env.XDG_RUNTIME_DIR = "/tmp";
+I think you should add yourself in accordance with
+https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers :)
