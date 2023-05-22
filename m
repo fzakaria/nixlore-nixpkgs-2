@@ -1,15 +1,72 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] Merge pull request #233234 from figsoda/abbr
-Date: Mon, 22 May 2023 22:00:18 +0000
-Message-ID: <233507.patch.29cdfd50f06e@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] funzzy: init at 0.6.0
+Date: Mon, 22 May 2023 22:00:19 +0000
+Message-ID: <233507.patch.09e292fba614@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/29cdfd50f06e966f7498a21d344a6385299f1177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/09e292fba614125a2a9a64859e8dd7b754e34b47
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 29cdfd50f06e966f7498a21d344a6385299f1177 is a merge and has no patch of its own.]
+https://github.com/cristianoliveira/funzzy
+---
+ .../development/tools/misc/funzzy/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/funzzy/default.nix
+
+diff --git a/pkgs/development/tools/misc/funzzy/default.nix b/pkgs/development/tools/misc/funzzy/default.nix
+new file mode 100644
+index 000000000000..03fd9a3a0916
+--- /dev/null
++++ b/pkgs/development/tools/misc/funzzy/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "funzzy";
++  version = "0.6.0";
++
++  src = fetchFromGitHub {
++    owner = "cristianoliveira";
++    repo = "funzzy";
++    rev = "v${version}";
++    hash = "sha256-vrfhxGlNCsUifEYnQS+3CkU8Eh1QCb9gFQeXwqSXvVk=";
++  };
++
++  cargoHash = "sha256-AOI1wSWD9JfIawMK0WPnApkWLODWkj5zFLRZrru1CnA=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.CoreServices
++  ];
++
++  meta = with lib; {
++    description = "A lightweight watcher";
++    homepage = "https://github.com/cristianoliveira/funzzy";
++    changelog = "https://github.com/cristianoliveira/funzzy/releases/tag/${src.rev}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c6bf4993f8a4..88409a7a37e7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18366,6 +18366,8 @@ with pkgs;
+ 
+   fundoc = callPackage ../development/tools/fundoc { };
+ 
++  funzzy = callPackage ../development/tools/misc/funzzy { };
++
+   gede = libsForQt5.callPackage ../development/tools/misc/gede { };
+ 
+   gdbgui = python3Packages.callPackage ../development/tools/misc/gdbgui { };
