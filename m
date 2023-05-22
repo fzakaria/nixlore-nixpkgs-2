@@ -1,69 +1,94 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] hercules-ci-agent: Add ssh and use makeBinaryWrapper
-Date: Mon, 22 May 2023 12:08:59 +0000
-Message-ID: <233397.patch.38fd1bad36c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] hercules-ci-agent: tests: Only build NixOS config for Linux
+Date: Mon, 22 May 2023 12:09:00 +0000
+Message-ID: <233397.patch.3746d88d79a3@nixpkgs.nixlore.dev>
 In-Reply-To: <233397@nixpkgs.nixlore.dev>
 References: <233397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233397/commits/38fd1bad36c80e19d4cd5a843afda7bfc27620fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233397/commits/3746d88d79a31136293ae32d224f574258a056cd
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... like upstream.
 ---
- .../hercules-ci-agent/default.nix             | 28 ++++++++++++++++---
- 1 file changed, 24 insertions(+), 4 deletions(-)
+ .../hercules-ci-agent/default.nix             | 64 ++++++++++---------
+ 1 file changed, 33 insertions(+), 31 deletions(-)
 
 diff --git a/pkgs/development/tools/continuous-integration/hercules-ci-agent/default.nix b/pkgs/development/tools/continuous-integration/hercules-ci-agent/default.nix
-index a1ed3d6ebe72..205d1bf1dde5 100644
+index 205d1bf1dde5..d655941e7a27 100644
 --- a/pkgs/development/tools/continuous-integration/hercules-ci-agent/default.nix
 +++ b/pkgs/development/tools/continuous-integration/hercules-ci-agent/default.nix
-@@ -1,8 +1,21 @@
--{ gnutar, gzip, git, haskell, haskellPackages, lib, makeWrapper, nixos, runc, stdenv }:
-+{
-+  git,
-+  gnutar,
-+  gzip,
-+  haskell,
-+  haskellPackages,
-+  lib,
-+  makeBinaryWrapper,
-+  nixos,
-+  openssh,
-+  runc,
-+  runCommand,
-+  stdenv,
-+}:
- let
-   inherit (haskell.lib.compose) overrideCabal addBuildTools justStaticExecutables;
-   inherit (lib) makeBinPath;
--  bundledBins = [ gnutar gzip git ] ++ lib.optional stdenv.isLinux runc;
-+  bundledBins = [ gnutar gzip git openssh ] ++ lib.optional stdenv.isLinux runc;
- 
-   pkg =
-     # justStaticExecutables is needed due to https://github.com/NixOS/nix/issues/2990
-@@ -15,12 +28,19 @@ let
-           makeWrapper $out/libexec/hercules-ci-agent $out/bin/hercules-ci-agent --prefix PATH : ${lib.escapeShellArg (makeBinPath bundledBins)}
-         '';
-       })
--      (addBuildTools [ makeWrapper ] (justStaticExecutables haskellPackages.hercules-ci-agent));
--in pkg.overrideAttrs (o: {
-+      (addBuildTools [ makeBinaryWrapper ] (justStaticExecutables haskellPackages.hercules-ci-agent));
-+in pkg.overrideAttrs (finalAttrs: o: {
-     meta = o.meta // {
-       position = toString ./default.nix + ":1";
+@@ -35,38 +35,40 @@ in pkg.overrideAttrs (finalAttrs: o: {
      };
      passthru = o.passthru // {
-+
-+      tests.help = runCommand "test-hercules-ci-agent-help" { } ''
-+        (${finalAttrs.finalPackage}/bin/hercules-ci-agent --help 2>&1 || true) | grep -F -- '--config'
-+        (${lib.getExe finalAttrs.finalPackage} --help 2>&1 || true) | grep -F -- '--config'
-+        touch $out
-+      '';
-+
-       # Does not test the package, but evaluation of the related NixOS module.
-       tests.nixos-simple-config = (nixos {
-         boot.loader.grub.enable = false;
+ 
+-      tests.help = runCommand "test-hercules-ci-agent-help" { } ''
+-        (${finalAttrs.finalPackage}/bin/hercules-ci-agent --help 2>&1 || true) | grep -F -- '--config'
+-        (${lib.getExe finalAttrs.finalPackage} --help 2>&1 || true) | grep -F -- '--config'
+-        touch $out
+-      '';
+-
+-      # Does not test the package, but evaluation of the related NixOS module.
+-      tests.nixos-simple-config = (nixos {
+-        boot.loader.grub.enable = false;
+-        fileSystems."/".device = "bogus";
+-        services.hercules-ci-agent.enable = true;
+-        # Dummy value for testing only.
+-        system.stateVersion = lib.trivial.release; # TEST ONLY
+-      }).config.system.build.toplevel;
++      tests = {
++        help = runCommand "test-hercules-ci-agent-help" { } ''
++          (${finalAttrs.finalPackage}/bin/hercules-ci-agent --help 2>&1 || true) | grep -F -- '--config'
++          (${lib.getExe finalAttrs.finalPackage} --help 2>&1 || true) | grep -F -- '--config'
++          touch $out
++        '';
++      } // lib.optionalAttrs (stdenv.isLinux) {
++        # Does not test the package, but evaluation of the related NixOS module.
++        nixos-simple-config = (nixos {
++          boot.loader.grub.enable = false;
++          fileSystems."/".device = "bogus";
++          services.hercules-ci-agent.enable = true;
++          # Dummy value for testing only.
++          system.stateVersion = lib.trivial.release; # TEST ONLY
++        }).config.system.build.toplevel;
+ 
+-      tests.nixos-many-options-config = (nixos ({ pkgs, ... }: {
+-        boot.loader.grub.enable = false;
+-        fileSystems."/".device = "bogus";
+-        services.hercules-ci-agent = {
+-          enable = true;
+-          package = pkgs.hercules-ci-agent;
+-          settings = {
+-            workDirectory = "/var/tmp/hci";
+-            binaryCachesPath = "/var/keys/binary-caches.json";
+-            labels.foo.bar.baz = "qux";
+-            labels.qux = ["q" "u"];
+-            apiBaseUrl = "https://hci.dev.biz.example.com";
+-            concurrentTasks = 42;
++        nixos-many-options-config = (nixos ({ pkgs, ... }: {
++          boot.loader.grub.enable = false;
++          fileSystems."/".device = "bogus";
++          services.hercules-ci-agent = {
++            enable = true;
++            package = pkgs.hercules-ci-agent;
++            settings = {
++              workDirectory = "/var/tmp/hci";
++              binaryCachesPath = "/var/keys/binary-caches.json";
++              labels.foo.bar.baz = "qux";
++              labels.qux = ["q" "u"];
++              apiBaseUrl = "https://hci.dev.biz.example.com";
++              concurrentTasks = 42;
++            };
+           };
+-        };
+-        # Dummy value for testing only.
+-        system.stateVersion = lib.trivial.release; # TEST ONLY
+-      })).config.system.build.toplevel;
++          # Dummy value for testing only.
++          system.stateVersion = lib.trivial.release; # TEST ONLY
++        })).config.system.build.toplevel;
++      };
+     };
+   })
