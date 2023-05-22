@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferretdb: 1.1.0 -> 1.2.0
-Date: Mon, 22 May 2023 20:53:47 +0000
-Message-ID: <233458.c1557976641@nixpkgs.nixlore.dev>
-In-Reply-To: <233458@nixpkgs.nixlore.dev>
-References: <233458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openconnect: 9.01 -> 9.12
+Date: Mon, 22 May 2023 20:54:49 +0000
+Message-ID: <233491.c1557978907@nixpkgs.nixlore.dev>
+In-Reply-To: <233491@nixpkgs.nixlore.dev>
+References: <233491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233458#issuecomment-1557976641
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233491#issuecomment-1557978907
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Smells like sandbox issues again.
+LGTM and works on my machine, please target the `staging` branch though because of the large number of packages that depend on openconnect.
+(also sorry for not having done the last few version bumps, for some reason GitLab wasn't notifying me of the new releases)
