@@ -1,15 +1,24 @@
-From: "nedwill" <nedwill@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_16: init
-Date: Sat, 20 May 2023 19:19:34 +0000
-Message-ID: <223282.c1555975880@nixpkgs.nixlore.dev>
-In-Reply-To: <223282@nixpkgs.nixlore.dev>
-References: <223282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-mpi: init at 2021.8.0
+Date: Mon, 22 May 2023 23:25:52 +0000
+Message-ID: <223471.rc1201292570@nixpkgs.nixlore.dev>
+In-Reply-To: <223471.patch.b0d3c22d75bd@nixpkgs.nixlore.dev>
+References: <223471@nixpkgs.nixlore.dev> <223471.patch.b0d3c22d75bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223282#issuecomment-1555975880
-X-GitHub-Login: nedwill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223471#discussion_r1201292570
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@willcohen Thanks for letting me know. I was having some trouble getting one of the documentation tests to pass but was able to work around it with a derivation that skipped checking the tests. Now that this is merged the binary package the original derivation is working great for me.
+> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+> @@ -142,10 +142,15 @@ in stdenvNoCC.mkDerivation ({
+>  
+>      # CMake config
+>      cp -r opt/intel/oneapi/mkl/${mklVersion}/lib/cmake $out/lib
+> +
+> +    # pkgconfig
+> +    # sdl: library for choosing mkl threading library at runtime
+
+those comments are bit silly but well, not important
