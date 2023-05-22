@@ -1,17 +1,15 @@
-From: "twesterhout" <twesterhout@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Enable tests for Halide; replace llvmPackages.stdenv with stdenv
-Date: Mon, 22 May 2023 19:23:33 +0000
-Message-ID: <224473.c1557810798@nixpkgs.nixlore.dev>
-In-Reply-To: <224473@nixpkgs.nixlore.dev>
-References: <224473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flare-signal: 0.6.0 -> 0.8.0
+Date: Mon, 22 May 2023 20:33:38 +0000
+Message-ID: <224155.merged.1684787618@nixpkgs.nixlore.dev>
+In-Reply-To: <224155@nixpkgs.nixlore.dev>
+References: <224155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224473#issuecomment-1557810798
-X-GitHub-Login: twesterhout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224155
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should skip the test 520 to avoid randomly breaking builds.
-
-Done in the latest commit.
+Merged into master as 8ce9b4f25f00a381c4c2181d30c8235407d5af20.
