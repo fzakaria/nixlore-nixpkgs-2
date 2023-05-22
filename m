@@ -1,38 +1,80 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "Jack Leightcap" <jack@leightcap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.vunit: init at 4.7.0
-Date: Mon, 22 May 2023 19:35:47 +0000
-Message-ID: <233474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.vunit: init at 4.7.0
+Date: Mon, 22 May 2023 19:35:48 +0000
+Message-ID: <233474.patch.3f28dd0fabbd@nixpkgs.nixlore.dev>
+In-Reply-To: <233474@nixpkgs.nixlore.dev>
+References: <233474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233474/commits/3f28dd0fabbdc1cb8433aa4b99d91550ad1dc146
 X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+https://vunit.github.io/index.html
+VUnit: a test framework for HDL
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Jack Leightcap <jack@leightcap.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233474
-base-commit: e9e3a5a42321f05861b7ab528f94dc8c49617511
+ .../python-modules/vunit/default.nix          | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vunit/default.nix
+
+diff --git a/pkgs/development/python-modules/vunit/default.nix b/pkgs/development/python-modules/vunit/default.nix
+new file mode 100644
+index 000000000000..48a4544f9703
+--- /dev/null
++++ b/pkgs/development/python-modules/vunit/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, colorama
++, fetchPypi
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "vunit";
++  version = "4.7.0";
++  format = "setuptools";
++
++  src = fetchPypi {
++    pname = "vunit_hdl";
++    inherit version;
++    sha256 = "sha256-ol+5kbq9LqhRlm4NvcX02PZJqz5lDjASmDsp/V0Y8i0=";
++  };
++
++  propagatedBuildInputs = [ colorama ];
++
++  pythonImportsCheck = [ "vunit" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTestPaths = [
++    "tests/lint"
++    "tests/acceptance"
++  ];
++
++  meta = with lib; {
++    changelog = "https://github.com/VUnit/vunit/releases/tag/${version}";
++    description = "A unit testing framework for VHDL/SystemVerilog";
++    homepage = "https://vunit.github.io/index.html";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ jleightcap ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bc2b87870c49..335d8a2c76b1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15360,6 +15360,8 @@ self: super: with self; {
+ 
+   vulture = callPackage ../development/python-modules/vulture { };
+ 
++  vunit = callPackage ../development/python-modules/vunit { };
++
+   vxi11 = callPackage ../development/python-modules/vxi11 { };
+ 
+   vyper = callPackage ../development/compilers/vyper { };
