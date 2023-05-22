@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.xtensor-python: 0.25.1 -> 0.26.1
-Date: Mon, 22 May 2023 16:09:45 +0000
-Message-ID: <225904.rc1200731679@nixpkgs.nixlore.dev>
-In-Reply-To: <225904.patch.68c60efed21c@nixpkgs.nixlore.dev>
-References: <225904@nixpkgs.nixlore.dev> <225904.patch.68c60efed21c@nixpkgs.nixlore.dev>
+Date: Mon, 22 May 2023 17:50:52 +0000
+Message-ID: <225904.rc1200842067@nixpkgs.nixlore.dev>
+In-Reply-To: <225904.rc1200731679@nixpkgs.nixlore.dev>
+References: <225904@nixpkgs.nixlore.dev> <225904.rc1200731679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225904#discussion_r1200731679
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225904#discussion_r1200842067
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    make $checkTarget
 > +  '';
 
-We can add `pytestCheckHook` and `setuptools` to `nativeCheckInputs` and run tests under "test_python/".
+This hook runs the C++ tests/doctest, not pytest. But you're right they seem to also have python tests, which this derivation currently doesn't seem to run. I should look into this
