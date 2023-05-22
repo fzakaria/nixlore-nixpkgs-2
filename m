@@ -1,16 +1,15 @@
-From: "vdot0x23" <vdot0x23@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluej: 5.0.3 -> 5.1.0
-Date: Mon, 22 May 2023 21:54:35 +0000
-Message-ID: <232391.c1558073693@nixpkgs.nixlore.dev>
-In-Reply-To: <232391@nixpkgs.nixlore.dev>
-References: <232391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apr: 1.7.2 -> 1.7.4
+Date: Mon, 22 May 2023 22:10:37 +0000
+Message-ID: <232152.merged.1684793437@nixpkgs.nixlore.dev>
+In-Reply-To: <232152@nixpkgs.nixlore.dev>
+References: <232152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232391#issuecomment-1558073693
-X-GitHub-Login: vdot0x23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232152
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
+Merged into master as 37d18cead68d39e79973347f2b594ec9f8db04b0.
