@@ -1,27 +1,23 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thelounge: fix build
-Date: Mon, 22 May 2023 22:34:04 +0000
-Message-ID: <233511.rc1201250560@nixpkgs.nixlore.dev>
-In-Reply-To: <233511.rc1201244641@nixpkgs.nixlore.dev>
-References: <233511@nixpkgs.nixlore.dev> <233511.rc1201244641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/scripts/check-hydra-by-maintainer: don't check aliases
+Date: Mon, 22 May 2023 22:36:09 +0000
+Message-ID: <233505.rc1201252903@nixpkgs.nixlore.dev>
+In-Reply-To: <233505@nixpkgs.nixlore.dev>
+References: <233505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233511#discussion_r1201250560
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233505#discussion_r1201252903
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/thelounge/default.nix b/pkgs/applications/networking/irc/thelounge/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +    runHook preConfigure
-> +
-> +    export HOME="$PWD"
-> +
-> +    fixup_yarn_lock yarn.lock
-> +    yarn config --offline set yarn-offline-mirror ${finalAttrs.offlineCache}
-> +    yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
-> +    patchShebangs node_modules
+> diff --git a/maintainers/scripts/update.nix b/maintainers/scripts/update.nix
+> @@ -17,9 +17,9 @@
+>  
+>  let
+>    pkgs = import ./../../default.nix (
+> -    if include-overlays == false then
+> +    if !include-overlays then
 
-Something something #210814
+This will break when `include-overlays` is a list of overlays.
