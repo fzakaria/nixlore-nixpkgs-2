@@ -1,15 +1,27 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: acme: (Initial) Generation of multiple certs can be triggered concurrently, causing high system load
-Date: Mon, 22 May 2023 15:37:54 +0000
-Message-ID: <232505.c1557442899@nixpkgs.nixlore.dev>
-In-Reply-To: <232505@nixpkgs.nixlore.dev>
-References: <232505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyperscan: init at 0.2.2
+Date: Mon, 22 May 2023 16:00:16 +0000
+Message-ID: <232314.rc1200717395@nixpkgs.nixlore.dev>
+In-Reply-To: <232314.rc1197021119@nixpkgs.nixlore.dev>
+References: <232314@nixpkgs.nixlore.dev> <232314.rc1197021119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232505#issuecomment-1557442899
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232314#discussion_r1200717395
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One further comment on my lock-based idea: I had only intended to start with the mutually-excluding `flock` as a first try. Having a semaphore lock solution, allowing for a limited number of concurrent runs, is a far better approach and potential improvement. I just need to find a good semaphore solution that does not leave stale locks around after process crash. `flock` appears to unlock automatically once a process crashes and thus the file descriptors used for locking are released.
+> diff --git a/pkgs/development/libraries/vectorscan/default.nix b/pkgs/development/libraries/vectorscan/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +      but will not hesitate to make code changes where it is thought of giving
+> +      better performance or better portability. In addition, the code will be
+> +      gradually simplified and made more uniform and all architecture specific
+> +      code will be abstracted away.
+> +    '';
+> +    homepage = "https://www.vectorcamp.gr/vectorscan/";
+> +    changelog = "https://github.com/VectorCamp/vectorscan/blob/${src.rev}/CHANGELOG.md";
+> +    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+
+Darwin should work, as I have binary wheels targeting that platform. I am unsure what the issue is
