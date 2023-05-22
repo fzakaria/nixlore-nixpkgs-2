@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnustep.gorm: 1.2.28 -> 1.3.1
-Date: Mon, 22 May 2023 21:05:31 +0000
-Message-ID: <232976.merged.1684789531@nixpkgs.nixlore.dev>
-In-Reply-To: <232976@nixpkgs.nixlore.dev>
-References: <232976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hikari: init at 2.0.0.dev124
+Date: Mon, 22 May 2023 21:10:11 +0000
+Message-ID: <232557.r1437593218@nixpkgs.nixlore.dev>
+In-Reply-To: <232557@nixpkgs.nixlore.dev>
+References: <232557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232976
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232557#pullrequestreview-1437593218
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03cf03621dfb5e4b6d23f3b0b15babfaa11966b4.
+Approved.
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
