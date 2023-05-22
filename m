@@ -1,42 +1,115 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] minimal-bootstrap: init `gnutar`, `gzip`, `bzip2`
-Date: Mon, 22 May 2023 12:46:02 +0000
-Message-ID: <233404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] minimal-bootstrap.gnutar: init at 1.12
+Date: Mon, 22 May 2023 12:46:03 +0000
+Message-ID: <233404.patch.5be78a1b0f33@nixpkgs.nixlore.dev>
+In-Reply-To: <233404@nixpkgs.nixlore.dev>
+References: <233404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233404/commits/5be78a1b0f33657b7ba4430e72f836908941b179
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds the essential archive tools. After this we will have a complete set of replacements for `mescc-tools-extra`.
-
-Related #227914
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233404
-base-commit: 8c8b03ba9e463e4bc8e15bda2f43761df63af5de
+ .../linux/minimal-bootstrap/default.nix       |  6 ++
+ .../minimal-bootstrap/gnutar/default.nix      | 65 +++++++++++++++++++
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gnutar/default.nix
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index 0fb708b1892d..f02cd3790c6e 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -34,6 +34,11 @@ lib.makeScope
+       tinycc = tinycc-mes;
+     };
+ 
++    gnutar = callPackage ./gnutar {
++      bash = bash_2_05;
++      tinycc = tinycc-mes;
++    };
++
+     ln-boot = callPackage ./ln-boot { };
+ 
+     mes = callPackage ./mes { };
+@@ -53,6 +58,7 @@ lib.makeScope
+       echo ${gawk.tests.get-version}
+       echo ${gnugrep.tests.get-version}
+       echo ${gnused.tests.get-version}
++      echo ${gnutar.tests.get-version}
+       echo ${mes.compiler.tests.get-version}
+       echo ${tinycc-mes.compiler.tests.chain}
+       mkdir ''${out}
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/default.nix
+new file mode 100644
+index 000000000000..446f7109eda3
+--- /dev/null
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/default.nix
+@@ -0,0 +1,65 @@
++{ lib
++, buildPlatform
++, hostPlatform
++, fetchurl
++, bash
++, tinycc
++, gnumake
++, gnused
++, gnugrep
++}:
++let
++  pname = "gnutar";
++  # >= 1.13 is incompatible with mes-libc
++  version = "1.12";
++
++  src = fetchurl {
++    url = "mirror://gnu/tar/tar-${version}.tar.gz";
++    sha256 = "02m6gajm647n8l9a5bnld6fnbgdpyi4i3i83p7xcwv0kif47xhy6";
++  };
++in
++bash.runCommand "${pname}-${version}" {
++  inherit pname version;
++
++  nativeBuildInputs = [
++    tinycc.compiler
++    gnumake
++    gnused
++    gnugrep
++  ];
++
++  passthru.tests.get-version = result:
++    bash.runCommand "${pname}-get-version-${version}" {} ''
++      ${result}/bin/tar --version
++      mkdir $out
++    '';
++
++  meta = with lib; {
++    description = "GNU implementation of the `tar' archiver";
++    homepage = "https://www.gnu.org/software/tar";
++    license = licenses.gpl3Plus;
++    maintainers = teams.minimal-bootstrap.members;
++    mainProgram = "tar";
++    platforms = platforms.unix;
++  };
++} ''
++  # Unpack
++  ungz --file ${src} --output tar.tar
++  untar --file tar.tar
++  rm tar.tar
++  cd tar-${version}
++
++  # Configure
++  export CC="tcc -static -B ${tinycc.libs}/lib"
++  bash ./configure \
++    --build=${buildPlatform.config} \
++    --host=${hostPlatform.config} \
++    --disable-nls \
++    --prefix=$out
++
++  # Build
++  make AR="tcc -ar"
++
++  # Install
++  make install
++''
