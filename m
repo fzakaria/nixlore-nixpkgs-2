@@ -1,20 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.rdkit: fix python311 & x86_64-darwin
-Date: Mon, 22 May 2023 08:13:56 +0000
-Message-ID: <233370.c1556749921@nixpkgs.nixlore.dev>
-In-Reply-To: <233370@nixpkgs.nixlore.dev>
-References: <233370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: add maintainer
+Date: Mon, 22 May 2023 08:14:04 +0000
+Message-ID: <233362.r1436038508@nixpkgs.nixlore.dev>
+In-Reply-To: <233362@nixpkgs.nixlore.dev>
+References: <233362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233370#issuecomment-1556749921
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233362#pullrequestreview-1436038508
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233370` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python310Packages.rdkit
-- python311Packages.rdkit
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
