@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nvidia-ml-py: 11.525.84 -> 11.525.112
-Date: Mon, 22 May 2023 08:23:30 +0000
-Message-ID: <233153.merged.1684743810@nixpkgs.nixlore.dev>
-In-Reply-To: <233153@nixpkgs.nixlore.dev>
-References: <233153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_testing: 6.4-rc2 -> 6.4-rc3
+Date: Mon, 22 May 2023 08:28:57 +0000
+Message-ID: <233311.c1556773835@nixpkgs.nixlore.dev>
+In-Reply-To: <233311@nixpkgs.nixlore.dev>
+References: <233311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233153
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233311#issuecomment-1556773835
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f374856e425492ed5b3edb3475b93f33b1a72ce.
+@OfBorg build linux_testing
