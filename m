@@ -1,25 +1,17 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add pkgsCross.emscripten, replacing hand-crafted emscriptenPackages
-Date: Mon, 22 May 2023 19:05:30 +0000
-Message-ID: <217428.rc1200923663@nixpkgs.nixlore.dev>
-In-Reply-To: <217428.rc1200853450@nixpkgs.nixlore.dev>
-References: <217428@nixpkgs.nixlore.dev> <217428.rc1200853450@nixpkgs.nixlore.dev>
+Subject: Re: unityhub: cannot create new project
+Date: Mon, 22 May 2023 20:59:33 +0000
+Message-ID: <217326.c1557986236@nixpkgs.nixlore.dev>
+In-Reply-To: <217326@nixpkgs.nixlore.dev>
+References: <217326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217428#discussion_r1200923663
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217326#issuecomment-1557986236
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -390,7 +390,9 @@ else let
->              "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}"
->            ];
->          in
-> -          explicitFlags ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) crossFlags;
-> +          explicitFlags
-> +          ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) crossFlags
-> +          ++ (stdenv.extraCmakeFlags or []) ;
+@mainrs awesome!
 
-I would prefer keeping the parens as it makes it more clear what is meant.
+@FlafyDev if there's nothing that stands out in the console logs, can you send the log file located at `~/.config/unityhub/logs/info-log.json` too?
