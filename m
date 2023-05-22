@@ -1,29 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: matplotlib 3.7.0 fails to evaluate for python 38
-Date: Mon, 22 May 2023 09:37:10 +0000
-Message-ID: <233069.c1556887668@nixpkgs.nixlore.dev>
-In-Reply-To: <233069@nixpkgs.nixlore.dev>
-References: <233069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.ipu6-drivers: 2023-02-20 -> 2023-05-19; linuxPackages.ivsc-driver: 2023-01-06 -> 2023-03-10
+Date: Mon, 22 May 2023 09:58:44 +0000
+Message-ID: <233074.merged.1684749524@nixpkgs.nixlore.dev>
+In-Reply-To: <233074@nixpkgs.nixlore.dev>
+References: <233074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233069#issuecomment-1556887668
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233074
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt greetings !
-
-https://matplotlib.org/stable/devel/dependencies.html lists python 3.8 as compatible ( sorry you need to look at html title tag to see that its for version 3.7.1
-
-matplotlib builds with this change, tested at d2c9a3d7f48cb158f9b240dceab793170378ac74
-
-```
-  disabled = pythonOlder "3.8";
-```
-
-I appreciate how much work you put into this, so I am happy to create a PR for this
-
-
-@WhiteBlackGoose 
-you should be able to just override `disabled` attribute of derivation, you can refer to nixpkgs manual for that, or let us know if you need some assistance
+Merged into master as d5413b971fa00f32ae424e7c075289b039cf352b.
