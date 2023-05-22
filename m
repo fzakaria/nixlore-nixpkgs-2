@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "twesterhout" <twesterhout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare-signal: 0.6.0 -> 0.8.0
-Date: Mon, 22 May 2023 20:33:38 +0000
-Message-ID: <224155.merged.1684787618@nixpkgs.nixlore.dev>
-In-Reply-To: <224155@nixpkgs.nixlore.dev>
-References: <224155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enable tests for Halide; replace llvmPackages.stdenv with stdenv
+Date: Mon, 22 May 2023 21:35:45 +0000
+Message-ID: <224473.c1558047656@nixpkgs.nixlore.dev>
+In-Reply-To: <224473@nixpkgs.nixlore.dev>
+References: <224473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224155
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224473#issuecomment-1558047656
+X-GitHub-Login: twesterhout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ce9b4f25f00a381c4c2181d30c8235407d5af20.
+On second thought, it might be better to disable all performance tests, since one other already failed here in CI. I think there are enough correctness tests in halide to ensure that the installation is successful.
