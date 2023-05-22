@@ -1,35 +1,29 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/self-deploy: set after to requires, type to oneshot and remove wantedBy
-Date: Mon, 22 May 2023 15:46:18 +0000
-Message-ID: <233423.rc1200698533@nixpkgs.nixlore.dev>
-In-Reply-To: <233423.patch.37c95bc86883@nixpkgs.nixlore.dev>
-References: <233423@nixpkgs.nixlore.dev> <233423.patch.37c95bc86883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.dvclive: 2.9.0 -> 2.10.0, dvc: 2.57.2 -> 2.57.3
+Date: Mon, 22 May 2023 15:46:31 +0000
+Message-ID: <233416.c1557463103@nixpkgs.nixlore.dev>
+In-Reply-To: <233416@nixpkgs.nixlore.dev>
+References: <233416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233423#discussion_r1200698533
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233416#issuecomment-1557463103
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/self-deploy.nix b/nixos/modules/services/system/self-deploy.nix
-> @@ -125,13 +125,15 @@ in
-> [...]
->        inherit (cfg) startAt;
->  
->        wantedBy = [ "multi-user.target" ];
->  
->        requires = lib.mkIf (!(isPathType cfg.repository)) [ "network-online.target" ];
->  
-> +      after = requires;
-> +
+Result of `nixpkgs-review pr 233416` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I believe the right thing to do here is to remove the dependencies and instead specify `serviceConfig.Type = "oneshot"`.  This should disable the service until the timer fires.
+  2 packages failed to build:
 
-```suggestion
-    systemd.services.self-deploy = {
-      inherit (cfg) startAt;
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
 
-      serviceConfig.Type = "oneshot";
+  6 packages built:
 
-```
+- dvc
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
