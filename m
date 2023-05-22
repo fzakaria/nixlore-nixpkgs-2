@@ -1,40 +1,38 @@
-From: "Tomas Kala" <tomas.kala@blindspot.ai>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/self-deploy: set after to requires, type to ... oneshot, remove wantedBy
-Date: Mon, 22 May 2023 13:29:21 +0000
-Message-ID: <233423.patch.37c95bc86883@nixpkgs.nixlore.dev>
-In-Reply-To: <233423@nixpkgs.nixlore.dev>
-References: <233423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bootspec: 0.2.0 -> 1.0.0
+Date: Mon, 22 May 2023 13:31:25 +0000
+Message-ID: <233424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233423/commits/37c95bc86883ef71af43dc8aeef3dad887d3b715
-X-GitHub-Login: tomaskala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233424
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/system/self-deploy.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/system/self-deploy.nix b/nixos/modules/services/system/self-deploy.nix
-index 5f9ee06124cb..b5d8ea3f56e7 100644
---- a/nixos/modules/services/system/self-deploy.nix
-+++ b/nixos/modules/services/system/self-deploy.nix
-@@ -125,13 +125,15 @@ in
-   };
- 
-   config = lib.mkIf cfg.enable {
--    systemd.services.self-deploy = {
-+    systemd.services.self-deploy = rec {
-       inherit (cfg) startAt;
- 
--      wantedBy = [ "multi-user.target" ];
-+      serviceConfig.Type = "oneshot";
- 
-       requires = lib.mkIf (!(isPathType cfg.repository)) [ "network-online.target" ];
- 
-+      after = requires;
-+
-       environment.GIT_SSH_COMMAND = lib.mkIf (cfg.sshKeyFile != null)
-         "${pkgs.openssh}/bin/ssh -i ${lib.escapeShellArg cfg.sshKeyFile}";
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233424
+base-commit: 50409df901cd13f02ffdfe7faa831c0b7ed48dfe
