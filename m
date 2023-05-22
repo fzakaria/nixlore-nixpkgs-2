@@ -1,27 +1,17 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Sun, 21 May 2023 16:17:46 +0000
-Message-ID: <222536.rc1199792836@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.rc1199778775@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.rc1199778775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] {caddy2,h2o}: use hash of path as ETag in Nix store (take 2)
+Date: Mon, 22 May 2023 12:45:46 +0000
+Message-ID: <222354.c1557156908@nixpkgs.nixlore.dev>
+In-Reply-To: <222354@nixpkgs.nixlore.dev>
+References: <222354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1199792836
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222354#issuecomment-1557156908
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-> @@ -1,222 +1,1190 @@
-> [...]
-> -        defaultText = literalExpression "config.system.nixos.distroId";
-> -        example = "mySpecialSSID";
-> -        type = types.str;
-> -        description = lib.mdDoc "SSID to be used in IEEE 802.11 management frames.";
-> -      };
-> +          For each radio, hostapd requires a separate logical interface (like wlp3s0, wlp3s1, ...).
-> +          A default interface is usually be created automatically by your system, but to use
-> +          multiple radios with a single device, you will likely have to use {command}`iw` to create
+> Thanks for the pointers; those seem like reasonable changes on their own merits and it's good that this could be implemented without a patch. I still worry, though, about people getting a bad experience serving from the Nix store out of the box in a way that fails silently and in ways that are hard to notice and understand unless you already know what's going on. Does anyone more Caddy-savvy know if it would be possible to maintain a smaller patch that just injects a Nix-specific plugin automatically? That might let us get the best of both worlds: `/nix/store` paths just work, and we don't have to maintain a fragile patch that pokes into the guts of the server.
 
-Good call, that's probably a good thing to do.
+I share your concern, and wonder if @mholt might be willing to chime in here.
