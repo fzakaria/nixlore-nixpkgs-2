@@ -1,32 +1,27 @@
-From: "Philipp Middendorf" <philipp.middendorf@desy.de>
+From: "GrahamDennis" <GrahamDennis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian: use electron-24 which is not EOL
-Date: Mon, 22 May 2023 22:40:50 +0000
-Message-ID: <233513.patch.c1fdaf329c56@nixpkgs.nixlore.dev>
-In-Reply-To: <233513@nixpkgs.nixlore.dev>
-References: <233513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qemu-vm: add option for named network interfaces
+Date: Mon, 22 May 2023 22:42:25 +0000
+Message-ID: <233350.rc1201258068@nixpkgs.nixlore.dev>
+In-Reply-To: <233350.rc1200774722@nixpkgs.nixlore.dev>
+References: <233350@nixpkgs.nixlore.dev> <233350.rc1200774722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233513/commits/c1fdaf329c56109fcbd3a6606c2a9339f664ff67
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233350#discussion_r1201258068
+X-GitHub-Login: GrahamDennis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 990899a387fc61610859fb58bc51b6832bba8b57)
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
+> @@ -18,24 +18,41 @@ let
+> [...]
+>              }];
+>          });
+>  
+> +      qemuOptions = lib.flatten (forEach interfacesNumbered ({ fst, snd }:
+> +        qemu-common.qemuNICFlags snd fst.vlan config.virtualisation.test.nodeNumber));
+> +      udevRules = forEach interfacesNumbered ({ fst, snd }:
+> +        # MAC Addresses for QEMU network devices are lowercase, and udev string comparison is case-sensitive.
+> +        "SUBSYSTEM==\"net\",ACTION==\"add\",ATTR{address}==\"${toLower(qemu-common.qemuNicMac fst.vlan config.virtualisation.test.nodeNumber)}\",NAME=\"${fst.name}\"");
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0654d174f54d..5fd9db3a1677 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31114,7 +31114,7 @@ with pkgs;
-   wrapOBS = callPackage ../applications/video/obs-studio/wrapper.nix {};
- 
-   obsidian = callPackage ../applications/misc/obsidian {
--    electron = electron_21;
-+    electron = electron_24;
-   };
- 
-   octoprint = callPackage ../applications/misc/octoprint { };
+done. I've also rebased on master after the 23.05 release branched.
