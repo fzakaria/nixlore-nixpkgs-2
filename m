@@ -1,15 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Revert "Merge pull request #230693 from Atemu/fix/fhsenv-escape-runScript-path"
-Date: Mon, 22 May 2023 14:34:04 +0000
-Message-ID: <233209.merged.1684766044@nixpkgs.nixlore.dev>
-In-Reply-To: <233209@nixpkgs.nixlore.dev>
-References: <233209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailutils: 3.15 -> 3.16
+Date: Mon, 22 May 2023 14:37:57 +0000
+Message-ID: <233320.c1557338870@nixpkgs.nixlore.dev>
+In-Reply-To: <233320@nixpkgs.nixlore.dev>
+References: <233320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233209
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233320#issuecomment-1557338870
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3009b12817c15e439609aaa794815de40a27564b.
+Result of `nixpkgs-review pr 233320` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- automysqlbackup
+- mailutils
+- mailutils.debug
