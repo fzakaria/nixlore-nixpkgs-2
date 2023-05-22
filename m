@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: fix decrypting credentials after update
-Date: Mon, 22 May 2023 07:36:50 +0000
-Message-ID: <233369.c1556695233@nixpkgs.nixlore.dev>
-In-Reply-To: <233369@nixpkgs.nixlore.dev>
-References: <233369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.manifest-ml: 0.1.5 -> 0.1.7
+Date: Mon, 22 May 2023 07:37:16 +0000
+Message-ID: <233359.r1435971119@nixpkgs.nixlore.dev>
+In-Reply-To: <233359@nixpkgs.nixlore.dev>
+References: <233359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233369#issuecomment-1556695233
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233359#pullrequestreview-1435971119
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drafting, it breaks other things because it starts trying to use portals.
+Approved.
+
+The diff looks fine.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
