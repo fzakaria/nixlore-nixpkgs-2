@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clipboard-jh package: Opening libcbx11.so to look for setX11Clipboard failed, aborting operation
-Date: Sun, 21 May 2023 18:21:31 +0000
-Message-ID: <229659.closed.1684693291@nixpkgs.nixlore.dev>
-In-Reply-To: <229659@nixpkgs.nixlore.dev>
-References: <229659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.jinja2: build offline documentation in separate derivation
+Date: Mon, 22 May 2023 16:22:15 +0000
+Message-ID: <229569.c1557529639@nixpkgs.nixlore.dev>
+In-Reply-To: <229569@nixpkgs.nixlore.dev>
+References: <229569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229659
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229569#issuecomment-1557529639
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ref #233447
