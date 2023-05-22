@@ -1,33 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libva: build minimal without a dependency on wayland
-Date: Mon, 22 May 2023 16:26:23 +0000
-Message-ID: <233449.patch.2222222b0f41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libva: remove libva-minimal input
+Date: Mon, 22 May 2023 16:26:24 +0000
+Message-ID: <233449.patch.55555553a33f@nixpkgs.nixlore.dev>
 In-Reply-To: <233449@nixpkgs.nixlore.dev>
 References: <233449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233449/commits/2222222b0f41747f14fcbeb20a03c7dfc16b9389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233449/commits/55555553a33fbc6bc880fcb5d62b6683dd7f8e95
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes issues with environment.noXLibs
+This is not actually a compile time dependency and sharing libs is not
+worth the it because libva compiles in just a few seconds
 ---
- pkgs/development/libraries/libva/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libva/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
-index d7a7f43e7e80..15fb761aec15 100644
+index 15fb761aec15..7260030df0df 100644
 --- a/pkgs/development/libraries/libva/default.nix
 +++ b/pkgs/development/libraries/libva/default.nix
-@@ -26,7 +26,8 @@ stdenv.mkDerivation rec {
- 
-   depsBuildBuild = [ pkg-config ];
- 
--  nativeBuildInputs = [ meson pkg-config ninja wayland-scanner ];
-+  nativeBuildInputs = [ meson pkg-config ninja ]
-+    ++ lib.optional (!minimal) wayland-scanner;
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchFromGitHub, meson, pkg-config, ninja, wayland-scanner
+ , libdrm
+-, minimal ? false, libva-minimal
++, minimal ? false
+ , libX11, libXext, libXfixes, wayland, libffi, libGL
+ , mesa
+ # for passthru.tests
+@@ -30,8 +30,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optional (!minimal) wayland-scanner;
  
    buildInputs = [ libdrm ]
-     ++ lib.optionals (!minimal) [ libva-minimal libX11 libXext libXfixes wayland libffi libGL ];
+-    ++ lib.optionals (!minimal) [ libva-minimal libX11 libXext libXfixes wayland libffi libGL ];
+-  # TODO: share libs between minimal and !minimal - perhaps just symlink them
++    ++ lib.optionals (!minimal) [ libX11 libXext libXfixes wayland libffi libGL ];
+ 
+   mesonFlags = [
+     # Add FHS and Debian paths for non-NixOS applications
