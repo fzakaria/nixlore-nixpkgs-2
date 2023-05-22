@@ -1,15 +1,17 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix link to firefox policy list
-Date: Sun, 21 May 2023 12:19:35 +0000
-Message-ID: <203527.c1556165837@nixpkgs.nixlore.dev>
-In-Reply-To: <203527@nixpkgs.nixlore.dev>
-References: <203527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] media-types: init at 10.1.0
+Date: Mon, 22 May 2023 19:53:31 +0000
+Message-ID: <203433.c1557867813@nixpkgs.nixlore.dev>
+In-Reply-To: <203433@nixpkgs.nixlore.dev>
+References: <203433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203527#issuecomment-1556165837
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#issuecomment-1557867813
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was fixed in https://github.com/NixOS/nixpkgs/commit/8153ba84caad90ddf1d74e7b95d97f1504a568b7 .
+> What is the status here? Should we merge or not?
+
+The manual patching is not very robust and I think it will break unnoticed with the next update.
