@@ -1,73 +1,71 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/61] kool: init at 2.1.0
-Date: Mon, 22 May 2023 20:29:48 +0000
-Message-ID: <233492.patch.b835e4434122@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/61] lwc: init at unstable-2022-07-26
+Date: Mon, 22 May 2023 20:29:49 +0000
+Message-ID: <233492.patch.e1f0e2f0d9a4@nixpkgs.nixlore.dev>
 In-Reply-To: <233492@nixpkgs.nixlore.dev>
 References: <233492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/b835e44341228e166d75af728298b24ad13697af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/e1f0e2f0d9a40c3df8eca8ced6e604a814abb79d
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://kool.dev
-https://github.com/kool-dev/kool
+https://github.com/timdp/lwc
 ---
- pkgs/development/tools/misc/kool/default.nix | 32 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/tools/misc/kool/default.nix
+ pkgs/tools/misc/lwc/default.nix | 31 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/misc/lwc/default.nix
 
-diff --git a/pkgs/development/tools/misc/kool/default.nix b/pkgs/development/tools/misc/kool/default.nix
+diff --git a/pkgs/tools/misc/lwc/default.nix b/pkgs/tools/misc/lwc/default.nix
 new file mode 100644
-index 000000000000..6da5586ca177
+index 000000000000..f4c2e57eef48
 --- /dev/null
-+++ b/pkgs/development/tools/misc/kool/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/tools/misc/lwc/default.nix
+@@ -0,0 +1,31 @@
 +{ lib
 +, buildGoModule
 +, fetchFromGitHub
 +}:
 +
 +buildGoModule rec {
-+  pname = "kool";
-+  version = "2.1.0";
++  pname = "lwc";
++  version = "unstable-2022-07-26";
 +
 +  src = fetchFromGitHub {
-+    owner = "kool-dev";
-+    repo = "kool";
-+    rev = version;
-+    hash = "sha256-dMmokaFPzunpCdkJFVc3422SEKZNIOi8nzRB99Gi5Tg=";
++    owner = "timdp";
++    repo = "lwc";
++    rev = "3330928c9d82200837350f85335f5e6c09f0658b";
++    hash = "sha256-HFuXA5Y274XtgqG9odDAg9SSCgUxprnojfGavnYW4LE=";
 +  };
 +
-+  vendorHash = "sha256-8t+OZB9jrlOVHLURPmtz0ent6COEOVMFfObe2LH1jRM=";
++  vendorHash = "sha256-av736cW0bPsGQV+XFL/q6p/9VhjOeDwkiK5DLRnRtUg=";
 +
 +  ldflags = [
 +    "-s"
 +    "-w"
-+    "-X=kool-dev/kool/commands.version=${version}"
++    "-X=main.version=${src.rev}"
 +  ];
 +
 +  meta = with lib; {
-+    description = "From local development to the cloud: development workflow made easy";
-+    homepage = "https://kool.dev";
-+    changelog = "https://github.com/kool-dev/kool/releases/tag/${src.rev}";
++    description = "A live-updating version of the UNIX wc command";
++    homepage = "https://github.com/timdp/lwc";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ figsoda ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2467c74d2213..5acca43a2b4a 100644
+index aa474e37640b..b0d857a2ced1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9078,6 +9078,8 @@ with pkgs;
+@@ -9874,6 +9874,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreText;
+   };
  
-   knockpy = callPackage ../tools/security/knockpy { };
- 
-+  kool = callPackage ../development/tools/misc/kool { };
++  lwc = callPackage ../tools/misc/lwc { };
 +
-   kore = callPackage ../development/web/kore {
-     openssl = openssl_1_1;
+   lxc = callPackage ../os-specific/linux/lxc {
+     autoreconfHook = buildPackages.autoreconfHook269;
    };
