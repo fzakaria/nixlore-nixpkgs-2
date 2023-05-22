@@ -1,60 +1,38 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
+From: "vdot0x23" <vdot0x23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ubi_reader: 0.8.5 -> 0.8.9
-Date: Mon, 22 May 2023 20:03:09 +0000
-Message-ID: <233481.patch.9ef718e9d1ae@nixpkgs.nixlore.dev>
-In-Reply-To: <233481@nixpkgs.nixlore.dev>
-References: <233481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jpexs: 15.0.0 -> 18.4.1
+Date: Mon, 22 May 2023 20:11:20 +0000
+Message-ID: <233482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233481/commits/9ef718e9d1aea94bab1fa83358d8c45907fad12e
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233482
+X-GitHub-Login: vdot0x23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Repository ownership was transferred to `onekey-sec`[^1].
-- Packaging now uses `Poetry`
-- `python-lzo` is switched to `lzallright`
+###### Description of changes
 
-[^1]: https://github.com/onekey-sec/ubi_reader/discussions/74
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/filesystems/ubi_reader/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/ubi_reader/default.nix b/pkgs/tools/filesystems/ubi_reader/default.nix
-index 0d2e059b78f0..2bbcc9b901ad 100644
---- a/pkgs/tools/filesystems/ubi_reader/default.nix
-+++ b/pkgs/tools/filesystems/ubi_reader/default.nix
-@@ -5,24 +5,25 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "ubi_reader";
--  version = "0.8.5";
--  format = "setuptools";
-+  version = "0.8.9";
-+  format = "pyproject";
- 
-   src = fetchFromGitHub {
--    owner = "jrspruitt";
-+    owner = "onekey-sec";
-     repo = pname;
--    rev = "v${version}-master";
--    hash = "sha256-tjQs1F9kcFrC9FDkfdnax0C8O8Bg7blkpL7GU56eeWU=";
-+    rev = "v${version}";
-+    hash = "sha256-04HwzkonPzzWfX8VE//fMoVv5ggAS+61zx2W8VEUIy4=";
-   };
- 
--  propagatedBuildInputs = with python3.pkgs; [ python-lzo ];
-+  nativeBuildInputs = with python3.pkgs; [ poetry-core ];
-+  propagatedBuildInputs = with python3.pkgs; [ lzallright ];
- 
-   # There are no tests in the source
-   doCheck = false;
- 
-   meta = with lib; {
-     description = "Collection of Python scripts for reading information about and extracting data from UBI and UBIFS images";
--    homepage = "https://github.com/jrspruitt/ubi_reader";
-+    homepage = "https://github.com/onekey-sec/ubi_reader";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ vlaci ];
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/233482
+base-commit: bf3b1183bf97952303b60862ec5a1a34ccd9a72e
