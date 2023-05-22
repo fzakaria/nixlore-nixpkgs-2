@@ -1,25 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/syncthing: turn into RFC42 style settings
-Date: Mon, 22 May 2023 18:20:52 +0000
-Message-ID: <233386.rc1200875232@nixpkgs.nixlore.dev>
-In-Reply-To: <233386.rc1200693321@nixpkgs.nixlore.dev>
-References: <233386@nixpkgs.nixlore.dev> <233386.rc1200693321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 1.1.0 -> 1.2.0
+Date: Mon, 22 May 2023 18:21:05 +0000
+Message-ID: <233458.c1557689669@nixpkgs.nixlore.dev>
+In-Reply-To: <233458@nixpkgs.nixlore.dev>
+References: <233458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233386#discussion_r1200875232
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233458#issuecomment-1557689669
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -615,7 +615,10 @@ in {
->            ];
->          };
->        };
-> -      syncthing-init = mkIf (cfg.settings != {}) {
-> +      syncthing-init = mkIf (
-> +        # we filter all the null values out to easier compare the two sets
-> +        (lib.filterAttrsRecursive (_: v: v != null) cfg.settings) != { devices = {}; folders = {}; options = {}; }
-
-I pushed a small change to filter settings recursively (also for the json payload)
+Looks like tests are broken on macos
