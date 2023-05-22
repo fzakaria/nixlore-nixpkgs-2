@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dlib: 19.24 -> 19.24.2
-Date: Mon, 22 May 2023 21:42:48 +0000
-Message-ID: <233270.c1558059197@nixpkgs.nixlore.dev>
-In-Reply-To: <233270@nixpkgs.nixlore.dev>
-References: <233270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Audit
+Date: Mon, 22 May 2023 21:54:01 +0000
+Message-ID: <233144.merged.1684792441@nixpkgs.nixlore.dev>
+In-Reply-To: <233144@nixpkgs.nixlore.dev>
+References: <233144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233270#issuecomment-1558059197
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233144
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.dlib
+Merged into staging as 7b4c521005a73d5b30f5947467e637e15c5c06a0.
