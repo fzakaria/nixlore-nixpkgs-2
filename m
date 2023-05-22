@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exabgp: init at 4.2.21
-Date: Mon, 22 May 2023 14:53:42 +0000
-Message-ID: <233403.merged.1684767222@nixpkgs.nixlore.dev>
-In-Reply-To: <233403@nixpkgs.nixlore.dev>
-References: <233403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/syncthing: turn into RFC42 style settings
+Date: Mon, 22 May 2023 14:58:09 +0000
+Message-ID: <233386.c1557373291@nixpkgs.nixlore.dev>
+In-Reply-To: <233386@nixpkgs.nixlore.dev>
+References: <233386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233403
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233386#issuecomment-1557373291
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19120c985d08044e625062ea1074c8c60bdaf8e1.
+alright, have added a revert of the revert here so we can continue after branch off
