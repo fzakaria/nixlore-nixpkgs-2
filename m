@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "john-shaffer" <john-shaffer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jen: init at 1.6.0
-Date: Mon, 22 May 2023 15:39:46 +0000
-Message-ID: <233141.merged.1684769986@nixpkgs.nixlore.dev>
-In-Reply-To: <233141@nixpkgs.nixlore.dev>
-References: <233141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srvc: 0.17.1 -> 0.18.0
+Date: Mon, 22 May 2023 15:44:52 +0000
+Message-ID: <233335.r1436926467@nixpkgs.nixlore.dev>
+In-Reply-To: <233335@nixpkgs.nixlore.dev>
+References: <233335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233141
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233335#pullrequestreview-1436926467
+X-GitHub-Login: john-shaffer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae7f9c70b5f5d054a643de951f3a61c0bb1f6888.
+Approved.
+
+Tested on x86_64-linux
+
+Reviewed-by: john-shaffer <john-shaffer@users.noreply.github.com>
