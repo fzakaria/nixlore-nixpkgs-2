@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halfempty: fix build on darwin
-Date: Mon, 22 May 2023 15:12:30 +0000
-Message-ID: <233426.r1436860201@nixpkgs.nixlore.dev>
-In-Reply-To: <233426@nixpkgs.nixlore.dev>
-References: <233426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimal-bootstrap.tinycc-mes: remove unused ln-boot dependency
+Date: Mon, 22 May 2023 15:12:33 +0000
+Message-ID: <233408.r1436860144@nixpkgs.nixlore.dev>
+In-Reply-To: <233408@nixpkgs.nixlore.dev>
+References: <233408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233426#pullrequestreview-1436860201
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233408#pullrequestreview-1436860144
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
