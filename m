@@ -1,17 +1,27 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isso: 0.12.6.2 -> 0.13.0
-Date: Mon, 22 May 2023 16:26:44 +0000
-Message-ID: <233399.r1437000276@nixpkgs.nixlore.dev>
-In-Reply-To: <233399@nixpkgs.nixlore.dev>
-References: <233399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ssdfs-utils: init at 4.27
+Date: Mon, 22 May 2023 16:26:55 +0000
+Message-ID: <233413.rc1200749294@nixpkgs.nixlore.dev>
+In-Reply-To: <233413.patch.9d666b34082a@nixpkgs.nixlore.dev>
+References: <233413@nixpkgs.nixlore.dev> <233413.patch.9d666b34082a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233399#pullrequestreview-1437000276
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233413#discussion_r1200749294
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/filesystems/ssdfs-utils/default.nix b/pkgs/tools/filesystems/ssdfs-utils/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  pname = "ssdfs-utils";
+> +  version = "4.24";
+> +
+> +  src = fetchFromGitHub {
+> +      owner = "dubeyko";
+> +      repo = "ssdfs-tools";
+> +      rev = "0a3ca85b454e56cf2422f33663639ad13fc792dd";
+> +      hash = "sha256-pzpwbvo0BR4fG6Cnxb9GdH/UZlJ6C5am7TULSLEzdvI=";
 
-Looks like using `fetchNpmDeps` is what you are looking for here :)
+In Nixpkgs we use two spaces for indentation of Nix code.
