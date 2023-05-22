@@ -1,17 +1,21 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/syncthing: turn into RFC42 style settings
-Date: Mon, 22 May 2023 16:40:23 +0000
-Message-ID: <233386.c1557552422@nixpkgs.nixlore.dev>
-In-Reply-To: <233386@nixpkgs.nixlore.dev>
-References: <233386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isso: 0.12.6.2 -> 0.13.0
+Date: Mon, 22 May 2023 16:42:26 +0000
+Message-ID: <233399.c1557554656@nixpkgs.nixlore.dev>
+In-Reply-To: <233399@nixpkgs.nixlore.dev>
+References: <233399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233386#issuecomment-1557552422
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233399#issuecomment-1557554656
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Though I am rather sure the solution would have worked for you. 
+Result of `nixpkgs-review pr 233399` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am certain too, but I am an advanced NixOS user, I don't care about me :P. I have to care about the others. :)
+  3 packages built:
+
+- isso
+- isso.dist
+- isso.doc
