@@ -1,40 +1,98 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] shogun: fix build
-Date: Mon, 22 May 2023 02:48:11 +0000
-Message-ID: <233336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] shogun: refactor derivation
+Date: Mon, 22 May 2023 02:48:12 +0000
+Message-ID: <233336.patch.c812170c74f4@nixpkgs.nixlore.dev>
+In-Reply-To: <233336@nixpkgs.nixlore.dev>
+References: <233336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233336/commits/c812170c74f4cb21a5794eead6205edd0058b8db
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the latest update to `openblas`, by f07a0615ea8, broke the `libshogun-mathematics_lapack` test. It appears that `openblas` now calculates values with slightly less precision, thus [the assertions fail due to the expected epsilon](https://hydra.nixos.org/build/194671473).
-
-Disable the test to fix the build.
-
-ZHF: #230712
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233336
-base-commit: 5c3b9493a25f22cc1d6493d8769df872f3ac822f
+ .../machine-learning/shogun/default.nix       | 32 +++++++++++--------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/science/machine-learning/shogun/default.nix b/pkgs/applications/science/machine-learning/shogun/default.nix
+index c7209d00af51..60b5a4948d37 100644
+--- a/pkgs/applications/science/machine-learning/shogun/default.nix
++++ b/pkgs/applications/science/machine-learning/shogun/default.nix
+@@ -50,21 +50,21 @@ let
+ 
+   srcs = {
+     toolbox = fetchFromGitHub {
+-      owner = pname + "-toolbox";
+-      repo = pname;
+-      rev = pname + "_" + version;
+-      sha256 = "05s9dclmk7x5d7wnnj4qr6r6c827m72a44gizcv09lxr28pr9inz";
++      owner = "shogun-toolbox";
++      repo = "shogun";
++      rev =  "shogun_${version}";
++      sha256 = "sha256-38aULxK50wQ2+/ERosSpRyBmssmYSGv5aaWfWSlrSRc=";
+       fetchSubmodules = true;
+     };
+ 
+     # The CMake external projects expect the packed archives
+     rxcpp = fetchurl {
+       url = "https://github.com/Reactive-Extensions/RxCpp/archive/v${rxcppVersion}.tar.gz";
+-      sha256 = "0y2isr8dy2n1yjr9c5570kpc9lvdlch6jv0jvw000amwn5d3krsh";
++      sha256 = "sha256-UOc5WrG8KgAA3xJsaSCjbdPE7gSnFJay9MEK31DWUXg=";
+     };
+     gtest = fetchurl {
+       url = "https://github.com/google/googletest/archive/release-${gtestVersion}.tar.gz";
+-      sha256 = "1n5p1m2m3fjrjdj752lf92f9wq3pl5cbsfrb49jqbg52ghkz99jq";
++      sha256 = "sha256-WKb0J3yivIVlIis7vVihd2CenEiOinJkk1m6UUUNt9g=";
+     };
+   };
+ in
+@@ -77,13 +77,6 @@ stdenv.mkDerivation rec {
+   src = srcs.toolbox;
+ 
+   patches = [
+-    # Fix compile errors with json-c
+-    # https://github.com/shogun-toolbox/shogun/pull/4104
+-    (fetchpatch {
+-      url = "https://github.com/shogun-toolbox/shogun/commit/365ce4c4c700736d2eec8ba6c975327a5ac2cd9b.patch";
+-      sha256 = "158hqv4xzw648pmjbwrhxjp7qcppqa7kvriif87gn3zdn711c49s";
+-    })
+-
+     # Fix compile errors with GCC 9+
+     # https://github.com/shogun-toolbox/shogun/pull/4811
+     (fetchpatch {
+@@ -95,6 +88,13 @@ stdenv.mkDerivation rec {
+       sha256 = "sha256-AgJJKQA8vc5oKaTQDqMdwBR4hT4sn9+uW0jLe7GteJw=";
+     })
+ 
++    # Fix compile errors with json-c
++    # https://github.com/shogun-toolbox/shogun/pull/4104
++    (fetchpatch {
++      url = "https://github.com/shogun-toolbox/shogun/commit/365ce4c4c700736d2eec8ba6c975327a5ac2cd9b.patch";
++      sha256 = "sha256-OhEWwrHtD/sOcjHmPY/C9zJ8ruww8yXrRcTw38nGEJU=";
++    })
++
+     # Fix compile errors with Eigen 3.4
+     ./eigen-3.4.patch
+ 
+@@ -126,6 +126,10 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = let
+     enableIf = cond: if cond then "ON" else "OFF";
++    excludeTestsRegex = lib.concatStringsSep "|" [
++      # sporadic segfault
++      "TrainedModelSerialization"
++    ];
+   in [
+     "-DBUILD_META_EXAMPLES=ON"
+     "-DCMAKE_DISABLE_FIND_PACKAGE_ARPACK=ON"
+@@ -134,7 +138,7 @@ stdenv.mkDerivation rec {
+     "-DCMAKE_DISABLE_FIND_PACKAGE_Mosek=ON"
+     "-DCMAKE_DISABLE_FIND_PACKAGE_TFLogger=ON"
+     "-DCMAKE_DISABLE_FIND_PACKAGE_ViennaCL=ON"
+-    "-DCMAKE_CTEST_ARGUMENTS='--exclude-regex;TrainedModelSerialization'"  # Sporadic segfault
++    "-DCMAKE_CTEST_ARGUMENTS=--exclude-regex;'${excludeTestsRegex}'"
+     "-DENABLE_TESTING=${enableIf doCheck}"
+     "-DDISABLE_META_INTEGRATION_TESTS=ON"
+     "-DTRAVIS_DISABLE_META_CPP=ON"
