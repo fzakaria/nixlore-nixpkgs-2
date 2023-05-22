@@ -1,13 +1,13 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maubot: init at 0.4.1
-Date: Sun, 21 May 2023 16:58:08 +0000
-Message-ID: <154261.rc1199797824@nixpkgs.nixlore.dev>
-In-Reply-To: <154261.patch.fc6648afed3a@nixpkgs.nixlore.dev>
-References: <154261@nixpkgs.nixlore.dev> <154261.patch.fc6648afed3a@nixpkgs.nixlore.dev>
+Date: Mon, 22 May 2023 16:01:53 +0000
+Message-ID: <154261.rc1200719082@nixpkgs.nixlore.dev>
+In-Reply-To: <154261.rc1199797824@nixpkgs.nixlore.dev>
+References: <154261@nixpkgs.nixlore.dev> <154261.rc1199797824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154261#discussion_r1199797824
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154261#discussion_r1200719082
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +      })
 > +      ./allow-building-plugins-from-nix-store.patch
 
-Usually, these are in a separate dir.
-
-```suggestion
-      ./patches/allow-building-plugins-from-nix-store.patch
+```
+$ find | grep \\.patch | wc -l
+3227
+$ find | grep \\.patch | grep /patch | wc -l
+165
 ```
