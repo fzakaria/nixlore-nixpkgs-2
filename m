@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "dacioromero" <dacioromero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_PCSX2_1.7.0-0_=E2=86=92_1.7.4524?=
-Date: Mon, 22 May 2023 23:45:32 +0000
-Message-ID: <233498.c1558198355@nixpkgs.nixlore.dev>
-In-Reply-To: <233498@nixpkgs.nixlore.dev>
-References: <233498@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains-toolbox: fails to start, appimage-exec.sh -w jetbrains-toolbox-extracted not such file or directory
+Date: Mon, 22 May 2023 23:55:07 +0000
+Message-ID: <233446.c1558205319@nixpkgs.nixlore.dev>
+In-Reply-To: <233446@nixpkgs.nixlore.dev>
+References: <233446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233498#issuecomment-1558198355
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233446#issuecomment-1558205319
+X-GitHub-Login: dacioromero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @GovanifY
+I don't think this is relegated to just jetbrains-toolbox. I've had identical issues with other AppImage apps like protonup-qt which I found when trying to wrap an AppImage myself.
+
+For whatever reason something is attempting to execute appimage-exec.sh from the current directory instead of where the file actually is.
