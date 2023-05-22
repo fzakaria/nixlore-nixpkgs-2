@@ -1,40 +1,37 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishPlugins.fzf-fish: use script from unixtools
-Date: Mon, 22 May 2023 13:44:46 +0000
-Message-ID: <233429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishPlugins.fzf-fish: use script from unixtools
+Date: Mon, 22 May 2023 13:44:47 +0000
+Message-ID: <233429.patch.4a2a84f246ee@nixpkgs.nixlore.dev>
+In-Reply-To: <233429@nixpkgs.nixlore.dev>
+References: <233429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233429/commits/4a2a84f246ee7a4958c7716bc76b53af912b5968
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#232713
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233429
-base-commit: 207f6b2f0e260a0b21b9c25a1109faa95e6fd738
+ pkgs/shells/fish/plugins/fzf-fish.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/fish/plugins/fzf-fish.nix b/pkgs/shells/fish/plugins/fzf-fish.nix
+index f2f7fcd65409..d20c2aeddc4c 100644
+--- a/pkgs/shells/fish/plugins/fzf-fish.nix
++++ b/pkgs/shells/fish/plugins/fzf-fish.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, pkgs, buildFishPlugin, fetchFromGitHub, fd, util-linux, procps, clownfish, fishtape_3, }:
++{ lib, stdenv, pkgs, buildFishPlugin, fetchFromGitHub, fd, unixtools, procps, clownfish, fishtape_3, }:
+ let
+   # we want `pkgs.fzf`, not `fishPlugins.fzf`
+   inherit (pkgs) fzf;
+@@ -14,7 +14,7 @@ buildFishPlugin rec {
+     sha256 = "sha256-haNSqXJzLL3JGvD4JrASVmhLJz6i9lna6/EdojXdFOo=";
+   };
+ 
+-  nativeCheckInputs = [ fzf fd util-linux procps ];
++  nativeCheckInputs = [ fzf fd unixtools.script procps ];
+   checkPlugins = [ clownfish fishtape_3 ];
+   checkFunctionDirs = [ "./functions" ];
+   checkPhase = ''
