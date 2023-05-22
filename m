@@ -1,28 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir_1_14: 1.14.4 -> 1.14.5
-Date: Mon, 22 May 2023 21:56:18 +0000
-Message-ID: <233440.rc1201207280@nixpkgs.nixlore.dev>
-In-Reply-To: <233440.patch.9c9d0a0a4c2c@nixpkgs.nixlore.dev>
-References: <233440@nixpkgs.nixlore.dev> <233440.patch.9c9d0a0a4c2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvd: 0.2.0 -> 0.2.3
+Date: Mon, 22 May 2023 21:56:27 +0000
+Message-ID: <233471.merged.1684792587@nixpkgs.nixlore.dev>
+In-Reply-To: <233471@nixpkgs.nixlore.dev>
+References: <233471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233440#discussion_r1201207280
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233471
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/elixir/1.14.nix b/pkgs/development/interpreters/elixir/1.14.nix
-> @@ -1,8 +1,8 @@
->  { mkDerivation }:
->  
->  mkDerivation {
-> -  version = "1.14.4";
-> -  sha256 = "sha256-mV40pSpLrYKT43b8KXiQsaIB+ap+B4cS2QUxUoylm7c=";
-> +  version = "1.14.5";
-> +  sha256 = "sha256-bCCTjFT+FG1hz+0H6k/izbCmi0JgO3Kkqc3LWWCs5Po=";
->    # https://hexdocs.pm/elixir/1.14.4/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-
-```suggestion
-  # https://hexdocs.pm/elixir/1.14.5/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-```
+Merged into master as cd2065bbeab13e4420567ab87209666819109ff4.
