@@ -1,15 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] thelounge: fix build
-Date: Mon, 22 May 2023 22:33:07 +0000
-Message-ID: <233511.r1437801355@nixpkgs.nixlore.dev>
-In-Reply-To: <233511@nixpkgs.nixlore.dev>
-References: <233511@nixpkgs.nixlore.dev>
+Date: Mon, 22 May 2023 22:34:04 +0000
+Message-ID: <233511.rc1201250560@nixpkgs.nixlore.dev>
+In-Reply-To: <233511.rc1201244641@nixpkgs.nixlore.dev>
+References: <233511@nixpkgs.nixlore.dev> <233511.rc1201244641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233511#pullrequestreview-1437801355
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233511#discussion_r1201250560
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assuming ofborg shows all green, this looks good to me (really want those yarn hooks though and my PR to add a fixup-yarn-lock command independent of yarn2nix...)
+> diff --git a/pkgs/applications/networking/irc/thelounge/default.nix b/pkgs/applications/networking/irc/thelounge/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    runHook preConfigure
+> +
+> +    export HOME="$PWD"
+> +
+> +    fixup_yarn_lock yarn.lock
+> +    yarn config --offline set yarn-offline-mirror ${finalAttrs.offlineCache}
+> +    yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+> +    patchShebangs node_modules
+
+Something something #210814
