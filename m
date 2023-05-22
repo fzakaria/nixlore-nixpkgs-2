@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.manifest-ml: 0.1.5 -> 0.1.7
-Date: Mon, 22 May 2023 08:16:04 +0000
-Message-ID: <233359.merged.1684743364@nixpkgs.nixlore.dev>
-In-Reply-To: <233359@nixpkgs.nixlore.dev>
-References: <233359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] added epub2txt2
+Date: Mon, 22 May 2023 08:16:38 +0000
+Message-ID: <233342.rc1200130751@nixpkgs.nixlore.dev>
+In-Reply-To: <233342.patch.18ca51617f8c@nixpkgs.nixlore.dev>
+References: <233342@nixpkgs.nixlore.dev> <233342.patch.18ca51617f8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233359
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233342#discussion_r1200130751
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c157f8345bdf6aee95900f7d568f7c9138cdab9.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -40548,4 +40548,6 @@ with pkgs;
+>    isolate = callPackage ../tools/security/isolate { };
+>  
+>    reindeer = callPackage ../development/tools/reindeer { };
+> +
+> +  epub2txt2 = callPackage ../tools/text/epub2txt2 { };
+
+Keep the file roughly alphabetically sorted.
