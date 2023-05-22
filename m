@@ -1,59 +1,40 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.latex2mathml: 3.75.5 -> 3.76.0
-Date: Mon, 22 May 2023 13:42:37 +0000
-Message-ID: <233427.patch.6b9462f22748@nixpkgs.nixlore.dev>
-In-Reply-To: <233427@nixpkgs.nixlore.dev>
-References: <233427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] shairport-sync: 4.1.1 -> 4.2
+Date: Mon, 22 May 2023 13:43:57 +0000
+Message-ID: <233428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233427/commits/6b9462f227480b52833cb189fcaf0c0446bc6e10
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233428
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/latex2mathml/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/latex2mathml/default.nix b/pkgs/development/python-modules/latex2mathml/default.nix
-index 2fafb8935008..4ff8ba6df59b 100644
---- a/pkgs/development/python-modules/latex2mathml/default.nix
-+++ b/pkgs/development/python-modules/latex2mathml/default.nix
-@@ -3,7 +3,6 @@
- , pythonOlder
- , fetchFromGitHub
- , poetry-core
--, setuptools
- , pytestCheckHook
- , multidict
- , xmljson
-@@ -11,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "latex2mathml";
--  version = "3.75.5";
-+  version = "3.76.0";
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -19,7 +18,7 @@ buildPythonPackage rec {
-     owner = "roniemartinez";
-     repo = pname;
-     rev = version;
--    hash = "sha256-ezSksOUvSUqo8MktjKU5ZWhAxtFHwFkSAOJ8rG2jgoU=";
-+    hash = "sha256-CoWXWgu1baM5v7OC+OlRHZB0NkPue4qFzylJk4Xq2e4=";
-   };
- 
-   format = "pyproject";
-@@ -28,10 +27,6 @@ buildPythonPackage rec {
-     poetry-core
-   ];
- 
--  propagatedBuildInputs = [
--    setuptools  # needs pkg_resources at runtime
--  ];
--
-   nativeCheckInputs = [
-     pytestCheckHook
-     multidict
+https://github.com/mikebrady/shairport-sync/blob/4.2/RELEASENOTES.md
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233428
+base-commit: 207f6b2f0e260a0b21b9c25a1109faa95e6fd738
