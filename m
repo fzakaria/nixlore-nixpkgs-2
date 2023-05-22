@@ -1,50 +1,17 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable Rust (rust-for-linux) in kernel builds (pkgs.linuxKernel.manualConfig)
-Date: Mon, 22 May 2023 09:00:41 +0000
-Message-ID: <232861.c1556829418@nixpkgs.nixlore.dev>
-In-Reply-To: <232861@nixpkgs.nixlore.dev>
-References: <232861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/licenses: Business Source License 1.1 is redistributable
+Date: Mon, 22 May 2023 09:03:41 +0000
+Message-ID: <233050.c1556834718@nixpkgs.nixlore.dev>
+In-Reply-To: <233050@nixpkgs.nixlore.dev>
+References: <233050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232861#issuecomment-1556829418
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233050#issuecomment-1556834718
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This doesn't "enable Rust" at all.
+> Hmm, I might be misunderstanding this but isn't the Change Date some "target limit date"? If you release a version 1, and something happens where you release version 2, 3, 4, 5, 6, after the 4th anniversary of version 1, all versions gets fallback license?
 
-Yeah, sorry. I adjusted the title.
-
-> If you want to add Rust support for kernels to Nixpkgs, just add the dependencies normally.
-
-Yes, I already thought so. You mean that passing specific versions of rustc and rust-bindgen should instead work like this:
-
-```diff
-diff --cc pkgs/os-specific/linux/kernel/manual-config.nix
-index b238f169bf1,1ac47586f4f..00000000000
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@@ -1,6 -1,6 +1,5 @@@
- -{ lib, stdenv, buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
- -, libelf, cpio, elfutils, zstd, python3Minimal, zlib, pahole
- -, fetchpatch
- +{ lib, buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
-- , libelf, cpio, elfutils, zstd, python3Minimal, zlib, pahole
-- , rustc, rust-bindgen
-++, libelf, cpio, elfutils, zstd, python3Minimal, zlib, pahole, rustc, rust-bindgen
-  }:
-```
-
-```nix
-let
-  manualConfig = pkgs.linuxKernel.manualConfig.override ({
-   # use specific versions as recommended by the ./scripts/rust_is_available.sh script
-    inherit rustc;
-    inherit rust-bindgen;
-  });
-in
-manualConfig { /* ... */ }
-```
-
-do I understand you correctly?
+The way it usually works is that upstream will pick some duration, like 3 years, and then each release will have a change date attached that's 3 years from when that release is made.  So if v1 comes out in 2023, and v2 comes out in 2024, you could use v1 under the fallback license from 2026, and v2 from 2027.  So if you're keeping up to date, the fallback license is irrelevant.  It's only useful if upstream dies, or if you want to run an old version.  Does that answer your question?
