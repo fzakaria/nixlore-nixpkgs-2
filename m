@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pysimplegui: 4.60.4 -> 4.60.5
-Date: Mon, 22 May 2023 05:37:32 +0000
-Message-ID: <233353.patch.b72f90dc4b04@nixpkgs.nixlore.dev>
-In-Reply-To: <233353@nixpkgs.nixlore.dev>
-References: <233353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: Backport fixes to fix regression in nautilus, mutter
+Date: Mon, 22 May 2023 05:44:10 +0000
+Message-ID: <233345.c1556570702@nixpkgs.nixlore.dev>
+In-Reply-To: <233345@nixpkgs.nixlore.dev>
+References: <233345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233353/commits/b72f90dc4b04e17f00fb35f98e99b01b4cd556fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233345#issuecomment-1556570702
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysimplegui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In https://github.com/NixOS/nixpkgs/pull/233345#issuecomment-1556558454 I used budgie and mate-terminal to do the testing because in mutter 44 X11 SSD titlebars run as separate GTK4 processes so this should be affected, well I learnt the story from Pantheon [when "some GTK3 apps has weird titlebars and the fix is on GTK4 stylesheet"](//github.com/elementary/gala/pull/1570#issuecomment-1504888845).
 
-diff --git a/pkgs/development/python-modules/pysimplegui/default.nix b/pkgs/development/python-modules/pysimplegui/default.nix
-index 827c3ececf5e..c5c71810a938 100644
---- a/pkgs/development/python-modules/pysimplegui/default.nix
-+++ b/pkgs/development/python-modules/pysimplegui/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysimplegui";
--  version = "4.60.4";
-+  version = "4.60.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "PySimpleGUI";
-     inherit version;
--    hash = "sha256-+IyCwwGlGuo1vmBdwGC8zrDctmguFigFRIhHAatLI7o=";
-+    hash = "sha256-MQFNHMXu8Tc9fpNWT/JgRmJkXMd0qTmx8BqiU+f514s=";
-   };
- 
-   propagatedBuildInputs = [
+cc @FedericoSchonborn probably you will be interested in this
