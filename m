@@ -1,44 +1,36 @@
-From: "Kevin" <kmarker@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/61] mitscheme:11.2 -> 12.1 https://www.gnu.org/software/mit-scheme/release.html
-Date: Mon, 22 May 2023 20:29:36 +0000
-Message-ID: <233492.patch.8e95f0ac6059@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/61] python311Packages.scikit-fmm: 2022.8.15 -> 2023.4.2
+Date: Mon, 22 May 2023 20:29:37 +0000
+Message-ID: <233492.patch.aa27795944ff@nixpkgs.nixlore.dev>
 In-Reply-To: <233492@nixpkgs.nixlore.dev>
 References: <233492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/8e95f0ac605955a686b79250963f6a3085da2e11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/aa27795944ff6288ed85b7baafcfe92356949d69
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/mit-scheme/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/scikit-fmm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/mit-scheme/default.nix b/pkgs/development/compilers/mit-scheme/default.nix
-index 3d62434a57cf..ea5d15489863 100644
---- a/pkgs/development/compilers/mit-scheme/default.nix
-+++ b/pkgs/development/compilers/mit-scheme/default.nix
-@@ -14,7 +14,7 @@
- }:
+diff --git a/pkgs/development/python-modules/scikit-fmm/default.nix b/pkgs/development/python-modules/scikit-fmm/default.nix
+index ba507803fa84..2915e68767e9 100644
+--- a/pkgs/development/python-modules/scikit-fmm/default.nix
++++ b/pkgs/development/python-modules/scikit-fmm/default.nix
+@@ -7,11 +7,11 @@
  
- let
--  version = "11.2";
-+  version = "12.1";
-   bootstrapFromC = ! ((stdenv.isLinux && stdenv.isAarch64) || stdenv.isx86_64);
+ buildPythonPackage rec {
+   pname = "scikit-fmm";
+-  version = "2022.8.15";
++  version = "2023.4.2";
  
-   arch = if stdenv.isLinux && stdenv.isAarch64 then
-@@ -34,10 +34,10 @@ stdenv.mkDerivation {
-     if stdenv.isLinux && stdenv.isAarch64
-     then fetchurl {
-       url = "mirror://gnu/mit-scheme/stable.pkg/${version}/mit-scheme-${version}-aarch64le.tar.gz";
--      sha256 = "11maixldk20wqb5js5p4imq221zz9nf27649v9pqkdf8fv7rnrs9";
-+      sha256 = "12ra9bc93x8g07impbd8jr6djjzwpb9qvh9zhxvvrba3332zx3vh";
-   } else fetchurl {
-       url = "mirror://gnu/mit-scheme/stable.pkg/${version}/mit-scheme-${version}-x86-64.tar.gz";
--      sha256 = "17822hs9y07vcviv2af17p3va7qh79dird49nj50bwi9rz64ia3w";
-+      sha256 = "035f92vni0vqmgj9hq2i7vwasz7crx52wll4823vhfkm1qdv5ywc";
-     };
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-BgDmxoB1QzZ/DlqIB0m66Km+fbAo5RcpjmX0BZ9985w=";
++    hash = "sha256-14ccR/ggdyq6kvJWUe8U5NJ96M45PArjwCqzxuJCPAs=";
+   };
  
-   buildInputs = [ ncurses ] ++ lib.optionals enableX11 [ libX11 ];
+   propagatedBuildInputs = [
