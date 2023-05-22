@@ -1,40 +1,53 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.torch: drop util-linux
-Date: Mon, 22 May 2023 17:44:06 +0000
-Message-ID: <233463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.torch: drop util-linux
+Date: Mon, 22 May 2023 17:44:07 +0000
+Message-ID: <233463.patch.eb34adff558f@nixpkgs.nixlore.dev>
+In-Reply-To: <233463@nixpkgs.nixlore.dev>
+References: <233463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233463/commits/eb34adff558f6b0d5da10dd6450acf993f8262cc
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The `util-linux` dependency was required everywhere, including on macOS, while it is not needed at all.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233463
-base-commit: 229321224ae97d6a723cc084674f57016c46dacd
+ pkgs/development/python-modules/torch/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index c9db241af4a1..9b639c467826 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -1,11 +1,11 @@
+-{ stdenv, lib, fetchFromGitHub, fetchpatch, buildPythonPackage, python,
++{ stdenv, lib, fetchFromGitHub, buildPythonPackage, python,
+   cudaSupport ? false, cudaPackages, magma,
+   useSystemNccl ? true,
+   MPISupport ? false, mpi,
+   buildDocs ? false,
+ 
+   # Native build inputs
+-  cmake, util-linux, linkFarm, symlinkJoin, which, pybind11, removeReferencesTo,
++  cmake, linkFarm, symlinkJoin, which, pybind11, removeReferencesTo,
+   pythonRelaxDepsHook,
+ 
+   # Build inputs
+@@ -39,7 +39,7 @@
+   # dependencies for torch.utils.tensorboard
+   pillow, six, future, tensorboard, protobuf,
+ 
+-  isPy3k, pythonOlder,
++  pythonOlder,
+ 
+   # ROCm dependencies
+   rocmSupport ? false,
+@@ -277,7 +277,6 @@ in buildPythonPackage rec {
+ 
+   nativeBuildInputs = [
+     cmake
+-    util-linux
+     which
+     ninja
+     pybind11
