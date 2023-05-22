@@ -1,40 +1,54 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxManualConfig: always depend on ubootTools
-Date: Mon, 22 May 2023 11:39:25 +0000
-Message-ID: <233394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxManualConfig: always depend on ubootTools
+Date: Mon, 22 May 2023 11:39:26 +0000
+Message-ID: <233394.patch.e5e02f3214ae@nixpkgs.nixlore.dev>
+In-Reply-To: <233394@nixpkgs.nixlore.dev>
+References: <233394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233394/commits/e5e02f3214ae381142606cf5defc35888d73f883
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Since 41f788b1217 ("linuxManualConfig: use the default make target"), we don't know ahead of time whether the kernel build will attempt to produce a uImage in addition to whatever we're expecting it to build. ubootTools is not a big dependency, so let's just always include it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since 41f788b1217 ("linuxManualConfig: use the default make target"),
+we don't know ahead of time whether the kernel build will attempt to
+produce a uImage in addition to whatever we're expecting it to build.
+ubootTools is not a big dependency, so let's just always include it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233394
-base-commit: 2a264a4a2070325921b13230b77620b175d2c559
+ pkgs/os-specific/linux/kernel/manual-config.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 9908d22c4112..d7ea4ac2c498 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
+-, libelf, cpio, elfutils, zstd, python3Minimal, zlib, pahole
++, libelf, cpio, elfutils, zstd, python3Minimal, zlib, pahole, ubootTools
+ , fetchpatch
+ }:
+ 
+@@ -101,13 +101,13 @@ stdenv.mkDerivation ({
+   inherit version src;
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr zstd python3Minimal ]
+-      ++ optional  (target == "uImage") buildPackages.ubootTools
+-      ++ optional  (lib.versionOlder version "5.8") libelf
+-      ++ optionals (lib.versionAtLeast version "4.16") [ bison flex ]
+-      ++ optionals (lib.versionAtLeast version "5.2")  [ cpio pahole zlib ]
+-      ++ optional  (lib.versionAtLeast version "5.8")  elfutils
+-      ;
++  nativeBuildInputs = [
++    bc gmp libmpc mpfr nettools openssl perl python3Minimal rsync ubootTools
++    zstd
++  ] ++ optional  (lib.versionOlder version "5.8") libelf
++    ++ optionals (lib.versionAtLeast version "4.16") [ bison flex ]
++    ++ optionals (lib.versionAtLeast version "5.2")  [ cpio pahole zlib ]
++    ++ optional  (lib.versionAtLeast version "5.8")  elfutils;
+ 
+   patches =
+     map (p: p.patch) kernelPatches
