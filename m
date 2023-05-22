@@ -1,91 +1,96 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/61] shell2http: init at 1.16.0
-Date: Mon, 22 May 2023 20:29:50 +0000
-Message-ID: <233492.patch.41556d761ca4@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/61] vscode, vscodium: use Nixpkgs `ripgrep` by default
+Date: Mon, 22 May 2023 20:29:51 +0000
+Message-ID: <233492.patch.13b07c6139dc@nixpkgs.nixlore.dev>
 In-Reply-To: <233492@nixpkgs.nixlore.dev>
 References: <233492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/41556d761ca42556d6c0461c7d175633a892b614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/13b07c6139dc580b0d4924b40225455d357ddc09
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/msoap/shell2http
 ---
- pkgs/servers/misc/shell2http/default.nix | 51 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/servers/misc/shell2http/default.nix
+ pkgs/applications/editors/vscode/generic.nix  | 18 ++++++++++++++----
+ pkgs/applications/editors/vscode/vscode.nix   |  3 ++-
+ pkgs/applications/editors/vscode/vscodium.nix |  4 ++--
+ 3 files changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/misc/shell2http/default.nix b/pkgs/servers/misc/shell2http/default.nix
-new file mode 100644
-index 000000000000..994df898215f
---- /dev/null
-+++ b/pkgs/servers/misc/shell2http/default.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+, testers
-+, shell2http
-+}:
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 8a276833a6cc..1ad9bb25e72a 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -16,6 +16,9 @@
+ # sourceExecutableName is the name of the binary in the source archive, over
+ # which we have no control
+ , sourceExecutableName ? executableName
 +
-+buildGoModule rec {
-+  pname = "shell2http";
-+  version = "1.16.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "msoap";
-+    repo = "shell2http";
-+    rev = "v${version}";
-+    hash = "sha256-FHLClAQYCR6DMzHyAo4gjN2nCmMptYevKJbhEZ8AJyE=";
-+  };
-+
-+  vendorHash = "sha256-K/0ictKvX0sl/5hFDKjTkpGMze0x9fJA98RXNsep+DM=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${version}"
-+  ];
-+
-+  postInstall = ''
-+    installManPage shell2http.1
-+  '';
-+
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = shell2http;
-+    };
-+  };
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = with lib; {
-+    description = "Executing shell commands via HTTP server";
-+    homepage = "https://github.com/msoap/shell2http";
-+    changelog = "https://github.com/msoap/shell2http/releases/tag/${src.rev}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0105c2f966d2..60a80bb3425b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12229,6 +12229,8 @@ with pkgs;
++, useVSCodeRipgrep ? false
++, ripgrep
+ }:
  
-   sharutils = callPackage ../tools/archivers/sharutils { };
+ let
+@@ -131,10 +134,17 @@ let
+       # and the window immediately closes which renders VSCode unusable
+       # see https://github.com/NixOS/nixpkgs/issues/152939 for full log
+       ln -rs "$unpacked" "$packed"
+-
+-      # this fixes bundled ripgrep
+-      chmod +x resources/app/node_modules/@vscode/ripgrep/bin/rg
+-    '';
++    '' + (let
++      vscodeRipgrep = if stdenv.isDarwin then
++        "Contents/Resources/app/node_modules.asar.unpacked/@vscode/ripgrep/bin/rg"
++      else
++        "resources/app/node_modules/@vscode/ripgrep/bin/rg";
++    in if !useVSCodeRipgrep then ''
++      rm ${vscodeRipgrep}
++      ln -s ${ripgrep}/bin/rg ${vscodeRipgrep}
++    '' else ''
++      chmod +x ${vscodeRipgrep}
++    '');
  
-+  shell2http = callPackage ../servers/misc/shell2http { };
-+
-   shelldap = callPackage ../tools/misc/shelldap { };
+     inherit meta;
+   };
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index d1c851c1c5fc..8baa691b5a30 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -1,6 +1,7 @@
+ { stdenv, lib, callPackage, fetchurl
+ , isInsiders ? false
+ , commandLineArgs ? ""
++, useVSCodeRipgrep ? false
+ }:
  
-   shellspec = callPackage ../tools/misc/shellspec { };
+ let
+@@ -34,7 +35,7 @@ in
+     executableName = "code" + lib.optionalString isInsiders "-insiders";
+     longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
+     shortName = "Code" + lib.optionalString isInsiders " - Insiders";
+-    inherit commandLineArgs;
++    inherit commandLineArgs useVSCodeRipgrep;
+ 
+     src = fetchurl {
+       name = "VSCode_${version}_${plat}.${archive_fmt}";
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index b2cc9d41b15f..1dca2081b0a8 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, callPackage, fetchurl, nixosTests, commandLineArgs ? "" }:
++{ lib, stdenv, callPackage, fetchurl, nixosTests, commandLineArgs ? "", useVSCodeRipgrep ? false }:
+ 
+ let
+   inherit (stdenv.hostPlatform) system;
+@@ -24,7 +24,7 @@ let
+   sourceRoot = if stdenv.isDarwin then "" else ".";
+ in
+   callPackage ./generic.nix rec {
+-    inherit sourceRoot commandLineArgs;
++    inherit sourceRoot commandLineArgs useVSCodeRipgrep;
+ 
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
