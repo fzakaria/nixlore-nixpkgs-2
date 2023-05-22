@@ -1,40 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python311Packages.glyphslib: 6.1.0 -> 6.2.2
-Date: Mon, 22 May 2023 21:59:06 +0000
-Message-ID: <233507.patch.96b18b3ef6e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] mattermost-desktop: 5.1.0 -> 5.3.1
+Date: Mon, 22 May 2023 21:59:07 +0000
+Message-ID: <233507.patch.ae1ce53f74bb@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/96b18b3ef6e4a0152bc63c51daffeaa380f2af02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/ae1ce53f74bb3aa0e6313cbc4423b73b50833592
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/glyphslib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes CVE-2023-2000 / MMSA-2023-00142.
 
-diff --git a/pkgs/development/python-modules/glyphslib/default.nix b/pkgs/development/python-modules/glyphslib/default.nix
-index 445b18dc61b9..7c1aadb6be0a 100644
---- a/pkgs/development/python-modules/glyphslib/default.nix
-+++ b/pkgs/development/python-modules/glyphslib/default.nix
-@@ -16,7 +16,7 @@
+https://docs.mattermost.com/install/desktop-app-changelog.html
+---
+ .../mattermost-desktop/default.nix                   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+index bb900654d1e8..263610b65cb2 100644
+--- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+@@ -14,17 +14,17 @@
+ let
  
- buildPythonPackage rec {
-   pname = "glyphslib";
--  version = "6.1.0";
-+  version = "6.2.2";
+   pname = "mattermost-desktop";
+-  version = "5.1.0";
++  version = "5.3.1";
  
-   format = "pyproject";
+   srcs = {
+     "x86_64-linux" = {
+       url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-x64.tar.gz";
+-      hash = "sha256-KmtQUqg2ODbZ6zJjsnwlvB+vhR1xbK2X9qqmZpyTR78=";
++      hash = "sha256-rw+SYCFmN2W4t5iIWEpV9VHxcvwTLOckMV58WRa5dZE=";
+     };
  
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "googlefonts";
-     repo = "glyphsLib";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TulMOubqY1hI1No0yW4d9Wo5xjqBm0qXqmo17+Fvq0w=";
-+    hash = "sha256-JY1Gs2RTjp7eCwyK9ZI2OpqExxYR8unt4DcjarXWiZk=";
+-    "i686-linux" = {
+-      url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-ia32.tar.gz";
+-      hash = "sha256-X8Zrthw1hZOqmcYidt72l2vonh31iiA3EDGmCQr7e4c=";
++    "aarch64-linux" = {
++      url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-arm64.tar.gz";
++      hash = "sha256-FEIldkb3FbUfVAYRkjs7oPRJDHdsIGDW5iaC2Qz1dpc=";
+     };
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -86,7 +86,7 @@ stdenv.mkDerivation {
+     homepage = "https://about.mattermost.com/";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.asl20;
+-    platforms = [ "x86_64-linux" "i686-linux" ];
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
+     maintainers = [ maintainers.joko ];
+   };
+ }
