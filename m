@@ -1,34 +1,48 @@
-From: "K900" <me@0upti.me>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: fix decrypting credentials after update
-Date: Mon, 22 May 2023 07:27:04 +0000
-Message-ID: <233369.patch.9e87ab200785@nixpkgs.nixlore.dev>
-In-Reply-To: <233369@nixpkgs.nixlore.dev>
-References: <233369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.rdkit: fix python311 & x86_64-darwin
+Date: Mon, 22 May 2023 07:29:30 +0000
+Message-ID: <233370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233369/commits/9e87ab2007852d1d733977a2e3d66658d9392efe
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233370
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/generic.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 8a276833a6cc..649c41dbcad7 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -101,6 +101,11 @@ let
-       # Override the previously determined VSCODE_PATH with the one we know to be correct
-       sed -i "/ELECTRON=/iVSCODE_PATH='$out/lib/vscode'" "$out/bin/${executableName}"
-       grep -q "VSCODE_PATH='$out/lib/vscode'" "$out/bin/${executableName}" # check if sed succeeded
-+
-+      # Remove native encryption code, as it derives the key from the executable path which does not work for us.
-+      # The credentials should be stored in a secure keychain already, so the benefit of this is questionable
-+      # in the first place.
-+      rm -rf $out/lib/vscode/resources/app/node_modules/vscode-encrypt
-     '') + ''
-       runHook postInstall
-     '';
+ZHF: #230712
+
+- replace `boost` with `boost182`
+  - https://hydra.nixos.org/build/219899197
+  - related #227057
+- add `memorymappingHook` for x86_64-darwin buildInputs
+  - https://hydra.nixos.org/build/219958491
+  - related #135525
+- add myself as maintainers
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233370
+base-commit: 6826212ce539d7661261610c39f0de5e0a606bf6
