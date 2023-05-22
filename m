@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] pathvector: 6.2.1 -> 6.3.0
-Date: Mon, 22 May 2023 21:59:22 +0000
-Message-ID: <233507.patch.41142c05d350@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] tvm: 0.11.1 -> 0.12.0
+Date: Mon, 22 May 2023 21:59:23 +0000
+Message-ID: <233507.patch.d8e2957d46a5@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/41142c05d3507a393472dbc5c148f9760efbbe26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/d8e2957d46a59a5260601317bd858ccfe8bf26c2
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/pathvector/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/tvm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/pathvector/default.nix b/pkgs/tools/networking/pathvector/default.nix
-index 164572f3b410..cd4ebaf2b7a8 100644
---- a/pkgs/tools/networking/pathvector/default.nix
-+++ b/pkgs/tools/networking/pathvector/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/compilers/tvm/default.nix b/pkgs/development/compilers/tvm/default.nix
+index fe54571c70d7..a26096b540fc 100644
+--- a/pkgs/development/compilers/tvm/default.nix
++++ b/pkgs/development/compilers/tvm/default.nix
+@@ -2,14 +2,14 @@
  
- buildGoModule rec {
-   pname = "pathvector";
--  version = "6.2.1";
-+  version = "6.3.0";
+ stdenv.mkDerivation rec {
+   pname = "tvm";
+-  version = "0.11.1";
++  version = "0.12.0";
  
    src = fetchFromGitHub {
-     owner = "natesales";
-     repo = "pathvector";
+     owner = "apache";
+     repo = "incubator-tvm";
      rev = "v${version}";
--    sha256 = "sha256-5A5THSBVOAX+VsBbht7HobiHFEdv6dohUwCeegAijYE=";
-+    sha256 = "sha256-N4mlEfJWov1utqv+Dy+I2G1kf8t82hFYn74guzrsKF0=";
+     fetchSubmodules = true;
+-    sha256 = "sha256-D6j5KHx7I9UmcI6SSuDMYQE/4ae9ZfDef1bdIzryefk=";
++    sha256 = "sha256-NHfYx45Zad+jsILR24c2U+Xmb2rKaTyl8xl5uxAFtak=";
    };
  
--  vendorHash = "sha256-2G+RqG2i6APvpbOltQeP/Kt7d/LAwbecaYHOFrdnCQo=";
-+  vendorHash = "sha256-hgUuntT6jMWI14qDE3Yjm5W8UqQ6CcvoILmSDaVEZac=";
- 
-   CGO_ENABLED = 0;
- 
+   nativeBuildInputs = [ cmake ];
