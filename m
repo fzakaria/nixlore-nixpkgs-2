@@ -1,76 +1,38 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxisf: 0.2.3 -> 0.2.8
-Date: Mon, 22 May 2023 08:26:43 +0000
-Message-ID: <233376.patch.07c3776e3fe8@nixpkgs.nixlore.dev>
-In-Reply-To: <233376@nixpkgs.nixlore.dev>
-References: <233376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/syncthing: use rfc42 style settings"
+Date: Mon, 22 May 2023 08:32:45 +0000
+Message-ID: <233377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233376/commits/07c3776e3fe8ed1ab35f4f96d3b07382808e9534
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233377
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libxisf/0001-Fix-pkg-config-paths.patch   | 23 +++++++++++++++++++
- .../science/astronomy/libxisf/default.nix     |  8 +++++--
- 2 files changed, 29 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/libraries/science/astronomy/libxisf/0001-Fix-pkg-config-paths.patch
+Reverts https://github.com/NixOS/nixpkgs/pull/226088 and the [two](https://github.com/NixOS/nixpkgs/pull/232439) [fixups](https://github.com/NixOS/nixpkgs/pull/232582). Branch-off is now and we can't figure out how to unfuck this. See https://github.com/NixOS/nixpkgs/issues/232679
 
-diff --git a/pkgs/development/libraries/science/astronomy/libxisf/0001-Fix-pkg-config-paths.patch b/pkgs/development/libraries/science/astronomy/libxisf/0001-Fix-pkg-config-paths.patch
-new file mode 100644
-index 000000000000..c26a2bbc8814
---- /dev/null
-+++ b/pkgs/development/libraries/science/astronomy/libxisf/0001-Fix-pkg-config-paths.patch
-@@ -0,0 +1,23 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Nicolas Benes <nbenes.gh@xandea.de>
-+Date: Mon, 22 May 2023 09:25:27 +0200
-+Subject: [PATCH] Fix pkg-config paths
-+
-+
-+diff --git a/libxisf.pc.in b/libxisf.pc.in
-+index b0b8b53..944b068 100644
-+--- a/libxisf.pc.in
-++++ b/libxisf.pc.in
-+@@ -1,7 +1,7 @@
-+ prefix="@CMAKE_INSTALL_PREFIX@"
-+ exec_prefix="${prefix}"
-+-libdir="${exec_prefix}/@CMAKE_INSTALL_LIBDIR@"
-+-includedir="${prefix}/@CMAKE_INSTALL_INCLUDEDIR@"
-++libdir="@CMAKE_INSTALL_FULL_LIBDIR@"
-++includedir="@CMAKE_INSTALL_FULL_INCLUDEDIR@"
-+ 
-+ Name: @PROJECT_NAME@
-+ Description: @CMAKE_PROJECT_DESCRIPTION@
-+-- 
-+2.38.5
-+
-diff --git a/pkgs/development/libraries/science/astronomy/libxisf/default.nix b/pkgs/development/libraries/science/astronomy/libxisf/default.nix
-index e7e4bc98b0d8..a1fcd4da7b3d 100644
---- a/pkgs/development/libraries/science/astronomy/libxisf/default.nix
-+++ b/pkgs/development/libraries/science/astronomy/libxisf/default.nix
-@@ -10,16 +10,20 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libxisf";
--  version = "0.2.3";
-+  version = "0.2.8";
- 
-   src = fetchFromGitea {
-     domain = "gitea.nouspiro.space";
-     owner = "nou";
-     repo = "libXISF";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-u5EYnRO2rUV8ofLL9qfACeVvVbWXEXpkqh2Q4OOxpaQ=";
-+    hash = "sha256-YB97vMz2+cFRYq8x2Su3Eh952U6kGIVLYV7kDEd5S8g=";
-   };
- 
-+  patches = [
-+    ./0001-Fix-pkg-config-paths.patch
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233377
+base-commit: 0b3a80b2d750b927be92bffb2543f69cbc33373b
