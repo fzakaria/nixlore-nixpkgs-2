@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.atlassian-python-api: 3.36.0 -> 3.37.0
-Date: Mon, 22 May 2023 05:21:15 +0000
-Message-ID: <233352.patch.aa9455616dc6@nixpkgs.nixlore.dev>
-In-Reply-To: <233352@nixpkgs.nixlore.dev>
-References: <233352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: Backport fixes to fix regression in nautilus, mutter
+Date: Mon, 22 May 2023 05:25:00 +0000
+Message-ID: <233345.c1556558454@nixpkgs.nixlore.dev>
+In-Reply-To: <233345@nixpkgs.nixlore.dev>
+References: <233345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233352/commits/aa9455616dc6c008ddcc2749da24f28a34c81dea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233345#issuecomment-1556558454
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/atlassian-python-api/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Mutter issue
 
-diff --git a/pkgs/development/python-modules/atlassian-python-api/default.nix b/pkgs/development/python-modules/atlassian-python-api/default.nix
-index 1663830fa1f4..47d3741fa618 100755
---- a/pkgs/development/python-modules/atlassian-python-api/default.nix
-+++ b/pkgs/development/python-modules/atlassian-python-api/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "atlassian-python-api";
--  version = "3.36.0";
-+  version = "3.37.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "atlassian-api";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-9xKGA9F3RLijjiEnb01QjmWA9CnN7FZGEEFEWZU4A+A=";
-+    hash = "sha256-+lhDivbw30Oa3aB0TprRhBzv/c72IzNltFZA87LY2nM=";
-   };
- 
-   propagatedBuildInputs = [
+Before this PR:
+
+
+![](https://github.com/NixOS/nixpkgs/assets/20080233/5a1518eb-9fbe-483d-ae01-005b9cb0b3b4)
+
+
+After this PR:
+
+![](https://github.com/NixOS/nixpkgs/assets/20080233/3e5924c3-9658-4f5a-ab60-791c4e153897)
