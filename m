@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python311Packages.basemap: 1.3.6 -> 1.3.7
-Date: Mon, 22 May 2023 21:59:49 +0000
-Message-ID: <233507.patch.4543fbb6f204@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] mercury: 22.01.5 -> 22.01.6
+Date: Mon, 22 May 2023 21:59:50 +0000
+Message-ID: <233507.patch.8ecdde2a5104@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/4543fbb6f2049e8340438d50fd21e16caa2b3a4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/8ecdde2a510487c46c82d3173ec9b5e18c46327a
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/basemap/default.nix | 4 ++--
+ pkgs/development/compilers/mercury/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/basemap/default.nix b/pkgs/development/python-modules/basemap/default.nix
-index 07ebb4ebc475..8db89a43266b 100644
---- a/pkgs/development/python-modules/basemap/default.nix
-+++ b/pkgs/development/python-modules/basemap/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/development/compilers/mercury/default.nix b/pkgs/development/compilers/mercury/default.nix
+index 34c2f6bf6aa9..134c9e114370 100644
+--- a/pkgs/development/compilers/mercury/default.nix
++++ b/pkgs/development/compilers/mercury/default.nix
+@@ -3,11 +3,11 @@
  
- buildPythonPackage rec {
-   pname = "basemap";
--  version = "1.3.6";
-+  version = "1.3.7";
+ stdenv.mkDerivation rec {
+   pname = "mercury";
+-  version = "22.01.5";
++  version = "22.01.6";
  
-   src = fetchFromGitHub {
-     owner = "matplotlib";
-     repo = "basemap";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-BSWifzh+Y1f+x89oNYMBvttWY9qZ0IM5QYqSgyVb1fE=";
-+    hash = "sha256-oWKCUARTMCiXDp4SCOOrOUQLUDU4DIzwsmUXCXoDvx0=";
+   src = fetchurl {
+     url    = "https://dl.mercurylang.org/release/mercury-srcdist-${version}.tar.gz";
+-    sha256 = "sha256-fhstGxMMCvxlVCvjwuSDmc8sJdegStPEJ+AicVsJig8=";
++    sha256 = "sha256-dpRW+DRGJZPIvUv6/y1TLAFjrPOldKBtpwn87nOgIt8=";
    };
  
-   sourceRoot = "source/packages/basemap";
+   nativeBuildInputs = [ makeWrapper ];
