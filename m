@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buzztrax: init at unstable-2022-01-26
+Subject: Re: [PATCH 0/1] vscode: fix decrypting credentials after update
 Date: Mon, 22 May 2023 07:52:56 +0000
-Message-ID: <233364.c1556715864@nixpkgs.nixlore.dev>
-In-Reply-To: <233364@nixpkgs.nixlore.dev>
-References: <233364@nixpkgs.nixlore.dev>
+Message-ID: <233369.c1556715870@nixpkgs.nixlore.dev>
+In-Reply-To: <233369@nixpkgs.nixlore.dev>
+References: <233369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233364#issuecomment-1556715864
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233369#issuecomment-1556715870
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also strongly recommend using a code formatter, such as [nixpkgs-fmt](https://github.com/nix-community/nixpkgs-fmt).
+Undrafting, found another workaround.
