@@ -1,30 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.{ziafont, ziamath, schemdraw}: update origin, ziafont: 0.5 -> 0.6
-Date: Mon, 22 May 2023 13:39:26 +0000
-Message-ID: <233406.c1557240786@nixpkgs.nixlore.dev>
-In-Reply-To: <233406@nixpkgs.nixlore.dev>
-References: <233406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minimal-bootstrap: init `gnutar`, `gzip`, `bzip2`
+Date: Mon, 22 May 2023 13:42:31 +0000
+Message-ID: <233404.rc1200537571@nixpkgs.nixlore.dev>
+In-Reply-To: <233404.patch.d8e94638d108@nixpkgs.nixlore.dev>
+References: <233404@nixpkgs.nixlore.dev> <233404.patch.d8e94638d108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233406#issuecomment-1557240786
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233404#discussion_r1200537571
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233406` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gzip/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gzip/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    tinycc.compiler
+> +    gnumake
+> +    gnused
+> +    gnugrep
+> +  ];
+> +
+> +  passthru.tests.get-version = result:
 
-  12 packages built:
-
-- python310Packages.schemdraw
-- python310Packages.schemdraw.dist
-- python310Packages.ziafont
-- python310Packages.ziafont.dist
-- python310Packages.ziamath
-- python310Packages.ziamath.dist
-- python311Packages.schemdraw
-- python311Packages.schemdraw.dist
-- python311Packages.ziafont
-- python311Packages.ziafont.dist
-- python311Packages.ziamath
-- python311Packages.ziamath.dist
+since these now take a `result` we need to feed that in for the test now right?
