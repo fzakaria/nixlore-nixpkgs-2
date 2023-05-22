@@ -1,40 +1,40 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shairport-sync: 4.1.1 -> 4.2
-Date: Mon, 22 May 2023 13:43:57 +0000
-Message-ID: <233428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shairport-sync: 4.1.1 -> 4.2
+Date: Mon, 22 May 2023 13:43:58 +0000
+Message-ID: <233428.patch.643bcfcfde6a@nixpkgs.nixlore.dev>
+In-Reply-To: <233428@nixpkgs.nixlore.dev>
+References: <233428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233428/commits/643bcfcfde6a68cdd8b00d65e61fc03718f78f9f
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/mikebrady/shairport-sync/blob/4.2/RELEASENOTES.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233428
-base-commit: 207f6b2f0e260a0b21b9c25a1109faa95e6fd738
+ pkgs/servers/shairport-sync/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/shairport-sync/default.nix b/pkgs/servers/shairport-sync/default.nix
+index 40a02c3ce084..0325b350ace7 100644
+--- a/pkgs/servers/shairport-sync/default.nix
++++ b/pkgs/servers/shairport-sync/default.nix
+@@ -39,14 +39,14 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.1.1";
++  version = "4.2";
+   pname = "shairport-sync";
+ 
+   src = fetchFromGitHub {
+-    rev = version;
++    rev = "refs/tags/${version}";
+     repo = "shairport-sync";
+     owner = "mikebrady";
+-    hash = "sha256-EKt5mH9GmzeR4zdPDFOt26T9STpG1khVrY4DFIv5Maw=";
++    hash = "sha256-ru2iaXSgS+w2ktqGLGC9SiYztkmmOQVzHaeLwMqvMzk=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
