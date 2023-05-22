@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmlint: drop unneeded util-linux
-Date: Mon, 22 May 2023 20:46:05 +0000
-Message-ID: <233485.c1557965589@nixpkgs.nixlore.dev>
-In-Reply-To: <233485@nixpkgs.nixlore.dev>
-References: <233485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] mattermost-desktop: 5.1.0 -> 5.3.1
+Date: Mon, 22 May 2023 20:46:51 +0000
+Message-ID: <233496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233485#issuecomment-1557965589
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233496
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I did change the commit message to `rmlint: drop unneeded util-linux`. Do you mean by adding something underneath, so that it becomes multi-line?
+Bot-based backport to `release-23.05`, triggered by a label in #232637.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233496
+base-commit: 8966c43feba2c701ed624302b6a935f97bcbdf88
