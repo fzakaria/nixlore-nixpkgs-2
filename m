@@ -1,43 +1,54 @@
-From: "kilianar" <mail@kilianar.de>
+From: "starquake" <starquake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lean: 3.50.3 -> 3.51.0
-Date: Mon, 22 May 2023 16:15:01 +0000
-Message-ID: <233445.patch.41f1482be7d5@nixpkgs.nixlore.dev>
-In-Reply-To: <233445@nixpkgs.nixlore.dev>
-References: <233445@nixpkgs.nixlore.dev>
+Subject: jetbrains-toolbox: fails to start, appimage-exec.sh -w jetbrains-toolbox-extracted not such file or directory
+Date: Mon, 22 May 2023 16:20:54 +0000
+Message-ID: <233446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233445/commits/41f1482be7d5d012bc9e1a24b30c6d8578908933
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233446
+X-GitHub-Login: starquake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/leanprover-community/lean/releases/tag/v3.51.0
----
- pkgs/applications/science/logic/lean/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+jetbrains-toolbox: fails to start
+```console
+[nix-shell:~/]$ jetbrains-toolbox
 
-diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
-index d3d87be38748..d96bf665f2eb 100644
---- a/pkgs/applications/science/logic/lean/default.nix
-+++ b/pkgs/applications/science/logic/lean/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lean";
--  version = "3.50.3";
-+  version = "3.51.0";
- 
-   src = fetchFromGitHub {
-     owner  = "leanprover-community";
-@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
-     # from. this is then used to check whether an olean file should be
-     # rebuilt. don't use a tag as rev because this will get replaced into
-     # src/githash.h.in in preConfigure.
--    rev    = "855e5b74e3a52a40552e8f067169d747d48743fd";
--    sha256 = "sha256-RH4w7PpzC+fhqCHikXQO2pUUvWD2qrA0mVMUGxpauwE=";
-+    rev    = "9fc1dee97a72a3e34d658aefb4b8a95ecd3d477c";
-+    hash   = "sha256-Vcsph4dTNLafeaTtVwJS8tWoWCgcP6pxF0ssZDE/YfM=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+/nix/store/4s2bb3m6904nxd7l188bva1hdnpnq1qi-jetbrains-toolbox-1.28.1.15219-init: line 19: /home/starquake/Development/nixos-configuration/appimage-exec.sh -w /nix/store/qx9098ximvzqks5nr4z5i6raa24jvl7z-jetbrains-toolbox-extracted --: No such file or directory
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p jetbrains-toolbox`
+2. run `jetbrains-toolbox`
+
+### Expected behavior
+Jetbrains Toolbox window should show up
+
+### Additional context
+Recent install of NixOS. Upgraded to unstable. Trying to install jetbrains toolbox I get this error.
+
+If there is anything else I can do, please let me know!
+
+### Notify maintainers
+@AnatolyPopov 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+starquake@animal:~$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.29, NixOS, 23.05 (Stoat), 23.05pre486734.50a183182d7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(starquake): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/233446
