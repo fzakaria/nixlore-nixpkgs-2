@@ -1,44 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navidrome: Use npmConfigHook and fetchNpmDeps for the UI bits
-Date: Mon, 22 May 2023 20:13:40 +0000
-Message-ID: <233484.patch.9a0a5e68bcb9@nixpkgs.nixlore.dev>
-In-Reply-To: <233484@nixpkgs.nixlore.dev>
-References: <233484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rmlint: drop unneeded util-linux
+Date: Mon, 22 May 2023 20:14:32 +0000
+Message-ID: <233485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233484/commits/9a0a5e68bcb9c4584ec762128672220f370f2d19
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233485
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simplifies the moving parts we need to keep around by a lot.
+###### Description of changes
 
-This also obsoletes the custom update script, because nix-update can
-handle all hashes we use in this package.
+The `util-linux` dependency was required everywhere, including on macOS, while it is not needed at all.
 
-(cherry picked from commit 8dd18f69875f88412105a40279522b110ffe4f5e)
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/misc/navidrome/default.nix       |    51 +-
- pkgs/servers/misc/navidrome/ui/default.nix    |    27 -
- .../misc/navidrome/ui/node-composition.nix    |    17 -
- pkgs/servers/misc/navidrome/ui/node-env.nix   |   686 -
- .../misc/navidrome/ui/node-packages.nix       | 15094 ----------------
- pkgs/servers/misc/navidrome/update.nix        |    28 -
- 6 files changed, 31 insertions(+), 15872 deletions(-)
- delete mode 100644 pkgs/servers/misc/navidrome/ui/default.nix
- delete mode 100644 pkgs/servers/misc/navidrome/ui/node-composition.nix
- delete mode 100644 pkgs/servers/misc/navidrome/ui/node-env.nix
- delete mode 100644 pkgs/servers/misc/navidrome/ui/node-packages.nix
- delete mode 100644 pkgs/servers/misc/navidrome/update.nix
-
-[nixlore: this patch is 646602 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-diff --git a/pkgs/servers/misc/navidrome/ui/default.nix b/pkgs/servers/misc/navidrome/ui/default.nix
-diff --git a/pkgs/servers/misc/navidrome/ui/node-composition.nix b/pkgs/servers/misc/navidrome/ui/node-composition.nix
-diff --git a/pkgs/servers/misc/navidrome/ui/node-env.nix b/pkgs/servers/misc/navidrome/ui/node-env.nix
-diff --git a/pkgs/servers/misc/navidrome/ui/node-packages.nix b/pkgs/servers/misc/navidrome/ui/node-packages.nix
-diff --git a/pkgs/servers/misc/navidrome/update.nix b/pkgs/servers/misc/navidrome/update.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/9a0a5e68bcb9c4584ec762128672220f370f2d19.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/233485
+base-commit: e0a0a0281329c1fc913d80bf4dc8aaf042173df7
