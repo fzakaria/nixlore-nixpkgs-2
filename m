@@ -1,27 +1,40 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "alexbiehl" <alexbiehl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/syncthing: turn into RFC42 style settings
-Date: Mon, 22 May 2023 15:09:20 +0000
-Message-ID: <233386.c1557396243@nixpkgs.nixlore.dev>
-In-Reply-To: <233386@nixpkgs.nixlore.dev>
-References: <233386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open62541: Allow building on any unix platform
+Date: Mon, 22 May 2023 15:10:47 +0000
+Message-ID: <233437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233386#issuecomment-1557396243
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233437
+X-GitHub-Login: alexbiehl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was, and still optimistic we can reach an agreement until the branch off - we are all responsive and engaged. Hence my response is a polite -1.
+###### Description of changes
 
-> Also, there was a lot more to be said. For instance, I think that https://github.com/NixOS/nixpkgs/pull/230196 might have also fixed the issue for @RaitoBezarius - as it makes the script iterate each attribute in settings individually.
+This package is fine to build on both Linux and OSX at the very least.
 
-I apologize for this @doronbehar but we were extremely close to the merge window when those changes got pulled in, with a subpar review, breaking the rule on breaking changes, without proper test coverage for `systemService` and basically with a 48 hours timelimit depending on me (one of the release manager) to test things…
+###### Things done
 
-While I do appreciate your efforts and the fact you were very engaged & responsive. We were not able to get out of the trouble with the multiples opened fixes which takes time to test and for which there is no consensus on what is the right thing.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The most important thing for a release is not to ship things that were tested by one person after breakage saying "it works on my machine" but that we take the time to find the right fix and the right semantics for what we want, especially to avoid over-breakages by piling up on fixes which apparently covers up for the previous issues / cornercases.
-
-Do not put it on @ncfavier ; I would have merged the revert before the branch-off if no reasonable solution was not found at that moment, to be completely fair with you.
-
-And do not put it on yourselves, that's the nixpkgs game, our goal is to stabilize the release, if those fixes would create more issues somehow: you would have been dragged into some unpleasant situation ; now you can take the time to figure out this during unstable, if it fixes new bugs that should be backported according to policies, those changes can end up in stable. I think it's a good thing.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233437
+base-commit: 44b838173ca7bad895de6c00cfe14cb31d9c0ea3
