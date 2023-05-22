@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/61] soft-serve: 0.4.7 -> 0.5.4
-Date: Mon, 22 May 2023 20:29:43 +0000
-Message-ID: <233492.patch.47af6c8215ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/61] trytond: 6.6.7 -> 6.8.1
+Date: Mon, 22 May 2023 20:29:44 +0000
+Message-ID: <233492.patch.041329716f2d@nixpkgs.nixlore.dev>
 In-Reply-To: <233492@nixpkgs.nixlore.dev>
 References: <233492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/47af6c8215ab87fbb2fca2dc24783ae04e6af00d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/041329716f2deed3c3c7fc0cb2a50e45171ffb8b
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/soft-serve/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/trytond/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/soft-serve/default.nix b/pkgs/servers/soft-serve/default.nix
-index 432e2ec2d709..58e35839a562 100644
---- a/pkgs/servers/soft-serve/default.nix
-+++ b/pkgs/servers/soft-serve/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/trytond/default.nix b/pkgs/development/python-modules/trytond/default.nix
+index bc7f94d5b3a7..73fa23157638 100644
+--- a/pkgs/development/python-modules/trytond/default.nix
++++ b/pkgs/development/python-modules/trytond/default.nix
+@@ -25,14 +25,14 @@
  
- buildGoModule rec {
-   pname = "soft-serve";
--  version = "0.4.7";
-+  version = "0.5.4";
+ buildPythonPackage rec {
+   pname = "trytond";
+-  version = "6.6.7";
++  version = "6.8.1";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "charmbracelet";
-     repo = "soft-serve";
-     rev = "v${version}";
--    sha256 = "sha256-Bjb2CC7yWhbVyKAL2+R+qLfkElux7pSgkD/glkv/jVw=";
-+    sha256 = "sha256-pVUkmia6W5CVYLjrE6Ie2OVme3y2pmhMMxCYS5qyhgs=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-pnFsIv7Rl6NHUV0ETqaN7UYQuRlV3G68F5p4gzHzihQ=";
++    hash = "sha256-+G3ELH0KnBGA1YJk67ID7VedmCN0vrhGBN+WA8aEcNg=";
    };
  
--  vendorHash = "sha256-JVEUR05ciD5AX2uhQjWFNVSY2qD2M4kti9ACHyb+UfM=";
-+  vendorHash = "sha256-wf2Dfo4uWHg/h2+EfEW5oGUgqf1kAgiTq7ivczI1w+c=";
- 
-   doCheck = false;
- 
+   propagatedBuildInputs = [
