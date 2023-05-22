@@ -1,29 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buzztrax: init at unstable-2022-01-26
-Date: Mon, 22 May 2023 07:50:11 +0000
-Message-ID: <233364.rc1200099415@nixpkgs.nixlore.dev>
-In-Reply-To: <233364.patch.1aded019cb53@nixpkgs.nixlore.dev>
-References: <233364@nixpkgs.nixlore.dev> <233364.patch.1aded019cb53@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qemu-vm: add option for named network interfaces
+Date: Mon, 22 May 2023 07:50:23 +0000
+Message-ID: <233350.c1556712914@nixpkgs.nixlore.dev>
+In-Reply-To: <233350@nixpkgs.nixlore.dev>
+References: <233350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233364#discussion_r1200099415
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233350#issuecomment-1556712914
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/buzztrax/default.nix b/pkgs/applications/audio/buzztrax/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +    orc
-> +    fluidsynth
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Buzztrax is a modular music composer for Linux.";
-> +    homepage = "https://www.buzztrax.org/";
-> +    license = licenses.lgpl2;
-
-```suggestion
-    license = licenses.lgpl21Plus;
-```
+I will re-evaluate your whole PR over Hydra in https://hydra.nixos.org/jobset/nixos/python-test-refactoring
+This PR has to wait until this evening as we will proceed to branch-off for NixOS 23.05 today.
