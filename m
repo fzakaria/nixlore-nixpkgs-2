@@ -1,80 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] jsonfmt: init at 0.5.0
-Date: Mon, 22 May 2023 21:59:44 +0000
-Message-ID: <233507.patch.b0657b6185e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] srvc: 0.17.1 -> 0.18.0
+Date: Mon, 22 May 2023 21:59:45 +0000
+Message-ID: <233507.patch.8f52b7e13e39@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/b0657b6185e3d45fed9a5d5282f34bd52dbf794c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/8f52b7e13e3903d0260b128dc9d0a8e58c875994
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/caarlos0/jsonfmt
 ---
- .../tools/misc/jsonfmt/default.nix            | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/tools/misc/jsonfmt/default.nix
+ pkgs/applications/version-management/srvc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/jsonfmt/default.nix b/pkgs/development/tools/misc/jsonfmt/default.nix
-new file mode 100644
-index 000000000000..e11828df7f59
---- /dev/null
-+++ b/pkgs/development/tools/misc/jsonfmt/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, testers
-+, jsonfmt
-+}:
-+
-+buildGoModule rec {
-+  pname = "jsonfmt";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "caarlos0";
-+    repo = "jsonfmt";
-+    rev = "v${version}";
-+    hash = "sha256-rVv7Dv4vQmss4eiiy+KaO9tZ5U58WlRlsOz4QO0gdfM=";
-+  };
-+
-+  vendorHash = "sha256-xtwN+TemiiyXOxZ2DNys4G6w4KA3BjLSWAmzox+boMY=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${version}"
-+  ];
-+
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = jsonfmt;
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "Formatter for JSON files";
-+    homepage = "https://github.com/caarlos0/jsonfmt";
-+    changelog = "https://github.com/caarlos0/jsonfmt/releases/tag/${src.rev}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c2a437a0b52..bc0c902401c3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8963,6 +8963,8 @@ with pkgs;
+diff --git a/pkgs/applications/version-management/srvc/default.nix b/pkgs/applications/version-management/srvc/default.nix
+index cb01990b60f9..15e953d1715c 100644
+--- a/pkgs/applications/version-management/srvc/default.nix
++++ b/pkgs/applications/version-management/srvc/default.nix
+@@ -2,16 +2,16 @@
  
-   json-schema-for-humans = with python3Packages; toPythonApplication json-schema-for-humans;
+ rustPlatform.buildRustPackage rec {
+   pname = "srvc";
+-  version = "0.17.1";
++  version = "0.18.0";
  
-+  jsonfmt = callPackage ../development/tools/misc/jsonfmt { };
-+
-   jsonwatch = callPackage ../tools/misc/jsonwatch {
-     inherit (darwin.apple_sdk.frameworks) Security;
+   src = fetchFromGitHub {
+     owner = "insilica";
+     repo = "rs-srvc";
+     rev = "v${version}";
+-    hash = "sha256-WpzJzjGzYX1IxC9Vz//JhRYCPZyLchv+iv+kuKkw2Os=";
++    hash = "sha256-/NLqQcuJML0Yxu08dGma6WjTmuEsf5GbsgjX90f2K5U=";
    };
+ 
+-  cargoHash = "sha256-WhmcJQRh2x6DZRXwzy/KtK81XXIDmNMnUtq7ylCpwTw=";
++  cargoHash = "sha256-OlzMKiibWLmba2MhcUWzvgBDMyTqTBqaXYI2a0Uw7Jw=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.CoreServices
