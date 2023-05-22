@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hadoop, hbase: patch version updates
-Date: Mon, 22 May 2023 10:29:28 +0000
-Message-ID: <233326.c1556970396@nixpkgs.nixlore.dev>
-In-Reply-To: <233326@nixpkgs.nixlore.dev>
-References: <233326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal-bootstrap.gnugrep: init at 2.4
+Date: Mon, 22 May 2023 11:05:33 +0000
+Message-ID: <233323.merged.1684753533@nixpkgs.nixlore.dev>
+In-Reply-To: <233323@nixpkgs.nixlore.dev>
+References: <233323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233326#issuecomment-1556970396
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233323
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2251
+Merged into master as e43073225b308140c0529b7dd16182c8176dad02.
