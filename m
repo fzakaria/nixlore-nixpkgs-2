@@ -1,19 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferretdb: 1.1.0 -> 1.2.0
-Date: Mon, 22 May 2023 21:00:27 +0000
-Message-ID: <233458.c1557987543@nixpkgs.nixlore.dev>
-In-Reply-To: <233458@nixpkgs.nixlore.dev>
-References: <233458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tf-summarize: init at 0.3.2
+Date: Mon, 22 May 2023 21:02:56 +0000
+Message-ID: <233472.merged.1684789376@nixpkgs.nixlore.dev>
+In-Reply-To: <233472@nixpkgs.nixlore.dev>
+References: <233472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233458#issuecomment-1557987543
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233472
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-
-> Smells like sandbox issues again.
-
-It would seem so, do you have pointers on how they could be solved ?
+Merged into master as 351ff5aefca3ad9ed8d8b56e258ffa30de9dc8f6.
