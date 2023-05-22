@@ -1,43 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] postgresqlPackages.timescaledb: 2.10.3 -> 2.11.0
-Date: Mon, 22 May 2023 21:59:47 +0000
-Message-ID: <233507.patch.fe3a69ab0c75@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] doulos-sil: 6.101 -> 6.200
+Date: Mon, 22 May 2023 21:59:48 +0000
+Message-ID: <233507.patch.0e592e45b5dc@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/fe3a69ab0c7557224e610ae225bc95fab4603963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/0e592e45b5dcf63843052a5b8727621807725a3d
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/timescale/timescaledb/compare/2.10.3...2.11.0
-
-Changelog: https://github.com/timescale/timescaledb/raw/2.11.0/CHANGELOG.md
 ---
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
+ pkgs/data/fonts/doulos-sil/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 1422fb3f90c2..73d0e7bb8da5 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/data/fonts/doulos-sil/default.nix b/pkgs/data/fonts/doulos-sil/default.nix
+index 5ffd9da5e03d..5db5e942f6ef 100644
+--- a/pkgs/data/fonts/doulos-sil/default.nix
++++ b/pkgs/data/fonts/doulos-sil/default.nix
+@@ -2,11 +2,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
--  version = "2.10.3";
-+  version = "2.11.0";
+ stdenvNoCC.mkDerivation rec {
+   pname = "doulos-sil";
+-  version = "6.101";
++  version = "6.200";
  
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ postgresql openssl libkrb5 ];
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     owner = "timescale";
-     repo = "timescaledb";
-     rev = version;
--    sha256 = "sha256-gI5zPEg2jKQhK63E2rvPd6laF3dmP52oHg/UMitHifk=";
-+    sha256 = "sha256-CACOd3z3nPlAevtiRsLxBjZcaqygliibBq5Y2+jiuOA=";
+   src = fetchzip {
+     url = "https://software.sil.org/downloads/r/doulos/DoulosSIL-${version}.zip";
+-    hash = "sha256-CPjk6SLgsDYjachZZ1hanp6Q+cxTxfHOkoeU59Om5b8=";
++    hash = "sha256-kpbXJVAEQLr5HMFaE+8OgAYrMGQoetgMi0CcPn4a3Xw=";
    };
  
-   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" "-DTAP_CHECKS=OFF" ]
+   installPhase = ''
