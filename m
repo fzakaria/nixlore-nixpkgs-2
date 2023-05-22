@@ -1,29 +1,29 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/61] wayland: remove useless passthru.version
-Date: Mon, 22 May 2023 20:30:02 +0000
-Message-ID: <233492.patch.90013dee5cff@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/61] sage: add meta.platforms
+Date: Mon, 22 May 2023 20:30:03 +0000
+Message-ID: <233492.patch.c88e99912224@nixpkgs.nixlore.dev>
 In-Reply-To: <233492@nixpkgs.nixlore.dev>
 References: <233492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/90013dee5cffd6bdda7e362127a39f21b7e8bb59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/c88e9991222460bbfab97c2a071a63d77c49fd2e
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wayland/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/applications/science/math/sage/sage.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index 355baa4b8faa..fbed7a3b5206 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -124,6 +124,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ primeos codyopel qyliss ];
+diff --git a/pkgs/applications/science/math/sage/sage.nix b/pkgs/applications/science/math/sage/sage.nix
+index 01184387b4e9..2cd6336675c3 100644
+--- a/pkgs/applications/science/math/sage/sage.nix
++++ b/pkgs/applications/science/math/sage/sage.nix
+@@ -58,5 +58,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.sagemath.org";
+     license = licenses.gpl2Plus;
+     maintainers = teams.sage.members;
++    platforms = platforms.linux;
    };
--
--  passthru.version = version;
  }
