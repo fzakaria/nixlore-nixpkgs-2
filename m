@@ -1,20 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 8.0.1 -> 9.0.0
-Date: Mon, 22 May 2023 17:54:36 +0000
-Message-ID: <233443.c1557651227@nixpkgs.nixlore.dev>
-In-Reply-To: <233443@nixpkgs.nixlore.dev>
-References: <233443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esptool: set meta.mainProgram
+Date: Mon, 22 May 2023 17:56:58 +0000
+Message-ID: <233464.merged.1684778218@nixpkgs.nixlore.dev>
+In-Reply-To: <233464@nixpkgs.nixlore.dev>
+References: <233464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233443#issuecomment-1557651227
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233464
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- wasmtime
-- wasmtime.dev
+Merged into master as 4d924a6b3376c5e3cae3ba8c971007bf736084c5.
