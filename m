@@ -1,65 +1,73 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/61] critcmp: init at 0.1.7
-Date: Mon, 22 May 2023 20:29:47 +0000
-Message-ID: <233492.patch.399793ab53ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/61] kool: init at 2.1.0
+Date: Mon, 22 May 2023 20:29:48 +0000
+Message-ID: <233492.patch.b835e4434122@nixpkgs.nixlore.dev>
 In-Reply-To: <233492@nixpkgs.nixlore.dev>
 References: <233492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/399793ab53ffa5bc2e1a5e58fbfcaa146481e5a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233492/commits/b835e44341228e166d75af728298b24ad13697af
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/BurntSushi/critcmp
+https://kool.dev
+https://github.com/kool-dev/kool
 ---
- .../tools/rust/critcmp/default.nix            | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/tools/rust/critcmp/default.nix
+ pkgs/development/tools/misc/kool/default.nix | 32 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/kool/default.nix
 
-diff --git a/pkgs/development/tools/rust/critcmp/default.nix b/pkgs/development/tools/rust/critcmp/default.nix
+diff --git a/pkgs/development/tools/misc/kool/default.nix b/pkgs/development/tools/misc/kool/default.nix
 new file mode 100644
-index 000000000000..da387daeb950
+index 000000000000..6da5586ca177
 --- /dev/null
-+++ b/pkgs/development/tools/rust/critcmp/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/tools/misc/kool/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
-+, rustPlatform
++, buildGoModule
 +, fetchFromGitHub
 +}:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "critcmp";
-+  version = "0.1.7";
++buildGoModule rec {
++  pname = "kool";
++  version = "2.1.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "BurntSushi";
-+    repo = "critcmp";
++    owner = "kool-dev";
++    repo = "kool";
 +    rev = version;
-+    hash = "sha256-B9unlodAhdmRogHX7tqky320xpaUG2p8nRZS7uGOXGY=";
++    hash = "sha256-dMmokaFPzunpCdkJFVc3422SEKZNIOi8nzRB99Gi5Tg=";
 +  };
 +
-+  cargoHash = "sha256-Y1vfUOwCWAjMnNlm40XM9sQvooVtnGETTpIIsN/HTOU=";
++  vendorHash = "sha256-8t+OZB9jrlOVHLURPmtz0ent6COEOVMFfObe2LH1jRM=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=kool-dev/kool/commands.version=${version}"
++  ];
 +
 +  meta = with lib; {
-+    description = "A command line tool for comparing benchmarks run by Criterion";
-+    homepage = "https://github.com/BurntSushi/critcmp";
-+    license = with licenses; [ mit unlicense ];
++    description = "From local development to the cloud: development workflow made easy";
++    homepage = "https://kool.dev";
++    changelog = "https://github.com/kool-dev/kool/releases/tag/${src.rev}";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ figsoda ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2467c74d2213..7cf2a797b403 100644
+index 2467c74d2213..5acca43a2b4a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16456,6 +16456,8 @@ with pkgs;
+@@ -9078,6 +9078,8 @@ with pkgs;
  
-   crate2nix = callPackage ../development/tools/rust/crate2nix { };
+   knockpy = callPackage ../tools/security/knockpy { };
  
-+  critcmp = callPackage ../development/tools/rust/critcmp { };
++  kool = callPackage ../development/tools/misc/kool { };
 +
-   convco = callPackage ../development/tools/convco {
-     inherit (darwin.apple_sdk.frameworks) Security;
+   kore = callPackage ../development/web/kore {
+     openssl = openssl_1_1;
    };
