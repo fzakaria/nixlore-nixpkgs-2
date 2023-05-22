@@ -1,19 +1,25 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tuxedo-rs: init at 0.2.2
-Date: Mon, 22 May 2023 16:01:11 +0000
-Message-ID: <231384.c1557486281@nixpkgs.nixlore.dev>
-In-Reply-To: <231384@nixpkgs.nixlore.dev>
-References: <231384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] helmfile: set HELM_PLUGINS if pluginsDir is given
+Date: Mon, 22 May 2023 16:57:25 +0000
+Message-ID: <231312.rc1200780721@nixpkgs.nixlore.dev>
+In-Reply-To: <231312.rc1195795721@nixpkgs.nixlore.dev>
+References: <231312@nixpkgs.nixlore.dev> <231312.rc1195795721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231384#issuecomment-1557486281
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231312#discussion_r1200780721
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please rebase and fix merge conflicts.
-> 
-> Also personally I'd prefer to split "init" of the package and module into 2 commits. I am not sure about waht the consensus is on that. Therefore not "demanding" or "requiring" any change on that. Just putting it to the discussion here.
+> diff --git a/pkgs/applications/networking/cluster/helmfile/default.nix b/pkgs/applications/networking/cluster/helmfile/default.nix
+> @@ -19,9 +25,14 @@ buildGoModule rec {
+>  
+>    ldflags = [ "-s" "-w" "-X go.szostok.io/version.version=v${version}" ];
+>  
+> -  nativeBuildInputs = [ installShellFiles ];
+> +  nativeBuildInputs =
+> +    [ installShellFiles ] ++
+> +    lib.optionalString (pluginsDir != null) [ makeWrapper ];
 
-I have rebased and split the tuxedo-rs init commit into separate package init and module init commits.
+Yep... I meant `lib.optionals`. Thanks.
