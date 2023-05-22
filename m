@@ -1,48 +1,72 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] halfempty: fix build on darwin
-Date: Mon, 22 May 2023 13:38:32 +0000
-Message-ID: <233426.patch.1e923ee61f2b@nixpkgs.nixlore.dev>
-In-Reply-To: <233426@nixpkgs.nixlore.dev>
-References: <233426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xmldiff: 2.6.1 -> 2.6.3
+Date: Mon, 22 May 2023 13:38:46 +0000
+Message-ID: <233402.c1557239819@nixpkgs.nixlore.dev>
+In-Reply-To: <233402@nixpkgs.nixlore.dev>
+References: <233402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233426/commits/1e923ee61f2b4f6c821de291f38d187f79b89bab
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233402#issuecomment-1557239819
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/halfempty/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 233402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/halfempty/default.nix b/pkgs/development/tools/halfempty/default.nix
-index 35fdf7702a87..113647da9ff8 100644
---- a/pkgs/development/tools/halfempty/default.nix
-+++ b/pkgs/development/tools/halfempty/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, glib, util-linux, scowl }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, glib, hexdump, scowl }:
- 
- stdenv.mkDerivation rec {
-   pname = "halfempty";
-@@ -11,9 +11,11 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-YGq6fneAMo2jCpLPrjzRJ0eeOsStKaK5L+lwQfqcfpY=";
-   };
- 
--  nativeBuildInputs = [ pkg-config util-linux ];
-+  nativeBuildInputs = [ pkg-config hexdump ];
-   buildInputs = [ glib ];
- 
-+  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
-+
-   enableParallelBuilding = true;
- 
-   patches = [
-@@ -41,5 +43,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/googleprojectzero/halfempty/";
-     maintainers = with lib.maintainers; [ fpletz ];
-     license = with lib.licenses; [ asl20 ];
-+    platforms = lib.platforms.unix;
-   };
- }
+  54 packages built:
+
+- atomic-operator
+- atomic-operator.dist
+- checkov
+- checkov.dist
+- crackmapexec
+- crackmapexec.dist
+- pip-audit
+- pip-audit.dist
+- python310Packages.cyclonedx-python-lib
+- python310Packages.cyclonedx-python-lib.dist
+- python310Packages.fontmake
+- python310Packages.fontmake.dist
+- python310Packages.glyphslib
+- python310Packages.glyphslib.dist
+- python310Packages.psrpcore
+- python310Packages.psrpcore.dist
+- python310Packages.py-serializable
+- python310Packages.py-serializable.dist
+- python310Packages.pypsrp
+- python310Packages.pypsrp.dist
+- python310Packages.skytemple-dtef
+- python310Packages.skytemple-dtef.dist
+- python310Packages.skytemple-files
+- python310Packages.skytemple-files.dist
+- python310Packages.skytemple-ssb-debugger
+- python310Packages.skytemple-ssb-debugger.dist
+- python310Packages.wavedrom
+- python310Packages.wavedrom.dist
+- python310Packages.xmldiff
+- python310Packages.xmldiff.dist
+- python311Packages.cyclonedx-python-lib
+- python311Packages.cyclonedx-python-lib.dist
+- python311Packages.fontmake
+- python311Packages.fontmake.dist
+- python311Packages.glyphslib
+- python311Packages.glyphslib.dist
+- python311Packages.psrpcore
+- python311Packages.psrpcore.dist
+- python311Packages.py-serializable
+- python311Packages.py-serializable.dist
+- python311Packages.pypsrp
+- python311Packages.pypsrp.dist
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.skytemple-ssb-debugger
+- python311Packages.skytemple-ssb-debugger.dist
+- python311Packages.wavedrom
+- python311Packages.wavedrom.dist
+- python311Packages.xmldiff
+- python311Packages.xmldiff.dist
+- skytemple
+- skytemple.dist
