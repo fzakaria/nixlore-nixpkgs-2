@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] srvc: 0.17.1 -> 0.18.0
-Date: Mon, 22 May 2023 02:41:59 +0000
-Message-ID: <233335.patch.8f52b7e13e39@nixpkgs.nixlore.dev>
-In-Reply-To: <233335@nixpkgs.nixlore.dev>
-References: <233335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipe-rename: 1.6.2 -> 1.6.3
+Date: Mon, 22 May 2023 02:42:44 +0000
+Message-ID: <233263.r1435688884@nixpkgs.nixlore.dev>
+In-Reply-To: <233263@nixpkgs.nixlore.dev>
+References: <233263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233335/commits/8f52b7e13e3903d0260b128dc9d0a8e58c875994
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233263#pullrequestreview-1435688884
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/srvc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/version-management/srvc/default.nix b/pkgs/applications/version-management/srvc/default.nix
-index cb01990b60f9..15e953d1715c 100644
---- a/pkgs/applications/version-management/srvc/default.nix
-+++ b/pkgs/applications/version-management/srvc/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "srvc";
--  version = "0.17.1";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "insilica";
-     repo = "rs-srvc";
-     rev = "v${version}";
--    hash = "sha256-WpzJzjGzYX1IxC9Vz//JhRYCPZyLchv+iv+kuKkw2Os=";
-+    hash = "sha256-/NLqQcuJML0Yxu08dGma6WjTmuEsf5GbsgjX90f2K5U=";
-   };
- 
--  cargoHash = "sha256-WhmcJQRh2x6DZRXwzy/KtK81XXIDmNMnUtq7ylCpwTw=";
-+  cargoHash = "sha256-OlzMKiibWLmba2MhcUWzvgBDMyTqTBqaXYI2a0Uw7Jw=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.CoreServices
+Github diff looks way nicer than diff.rs
+
+Changes: https://github.com/marcusbuffett/pipe-rename/compare/1.6.2...1.6.3
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
