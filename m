@@ -1,50 +1,42 @@
-From: "QJoly" <github@thoughtless.eu>
+From: "Mihai Fufezan" <fufexan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] driftctl: 0.38.2 -> 0.39.0
-Date: Mon, 22 May 2023 19:54:03 +0000
-Message-ID: <233477.patch.7c99d4b1dc32@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] regreet: 0.1.0 -> 0.1.1
+Date: Mon, 22 May 2023 19:54:04 +0000
+Message-ID: <233477.patch.081b93ab2e74@nixpkgs.nixlore.dev>
 In-Reply-To: <233477@nixpkgs.nixlore.dev>
 References: <233477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233477/commits/7c99d4b1dc320e0c79bcbe447dbebb086f607989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233477/commits/081b93ab2e742e821f2e8c77a211ff5ba1be2bce
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/driftctl/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/display-managers/greetd/regreet.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/driftctl/default.nix b/pkgs/applications/networking/cluster/driftctl/default.nix
-index c90c93f20624..4104c40bf045 100644
---- a/pkgs/applications/networking/cluster/driftctl/default.nix
-+++ b/pkgs/applications/networking/cluster/driftctl/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/display-managers/greetd/regreet.nix b/pkgs/applications/display-managers/greetd/regreet.nix
+index 9fce7911a36d..a520ad88d6e1 100644
+--- a/pkgs/applications/display-managers/greetd/regreet.nix
++++ b/pkgs/applications/display-managers/greetd/regreet.nix
+@@ -9,16 +9,16 @@
  
- buildGoModule rec {
-   pname = "driftctl";
--  version = "0.38.2";
-+  version = "0.39.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "regreet";
+-  version = "0.1.0";
++  version = "0.1.1";
  
    src = fetchFromGitHub {
-     owner = "snyk";
-     repo = "driftctl";
-     rev = "v${version}";
--    sha256 = "sha256-PPzoZypTP3yrgU50Uv7yBNCc2nAa84quCTWjxyq9h/c=";
-+    sha256 = "sha256-1i5x05q0Mo3E3ExM9qONRtQCH3nO7pXyNqOaAtz7qYE=";
+     owner = "rharish101";
+     repo = "ReGreet";
+     rev = version;
+-    hash = "sha256-9Wae2sYiRpWYXdBKsSNKhG5RhIun/Ro9xIV4yl1/pUc=";
++    hash = "sha256-MPLlHYTfDyL2Uy50A4lVke9SblXCErgJ24SP3kFuIPw=";
    };
  
--  vendorHash = "sha256-XVEXWBVqYoAlK4DP0GdWqJDcLy9WxCaUdNbVESJ9zoM=";
-+  vendorHash = "sha256-H/+LORl7Bjy1NshjtWDzj13YCrlQQgtBr4+Rz/rxQkY=";
+-  cargoHash = "sha256-yDfUD5Uag3UM/2Q7ofvh6iGcB3n21m1gKo7SKqTWamc=";
++  cargoHash = "sha256-dR6veXCGVMr5TbCvP0EqyQKTG2XM65VHF9U2nRWyzfA=";
  
-   nativeBuildInputs = [ installShellFiles ];
+   buildFeatures = [ "gtk4_8" ];
  
-@@ -51,6 +51,6 @@ buildGoModule rec {
-       and fills in the missing piece in your DevSecOps toolbox.
-     '';
-     license = licenses.asl20;
--    maintainers = with maintainers; [ kaction jk ];
-+    maintainers = with maintainers; [ kaction jk qjoly ];
-   };
- }
