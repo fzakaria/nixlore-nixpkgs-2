@@ -1,29 +1,47 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "Julien Malka" <julien@malka.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] sage: add meta.platforms
-Date: Mon, 22 May 2023 21:59:56 +0000
-Message-ID: <233507.patch.c88e99912224@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] ferretdb: 1.1.0 -> 1.2.0
+Date: Mon, 22 May 2023 21:59:57 +0000
+Message-ID: <233507.patch.7ea816fd248e@nixpkgs.nixlore.dev>
 In-Reply-To: <233507@nixpkgs.nixlore.dev>
 References: <233507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/c88e9991222460bbfab97c2a071a63d77c49fd2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233507/commits/7ea816fd248e9115a6cb3b5c1567334fbf475400
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/sage/sage.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/nosql/ferretdb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/math/sage/sage.nix b/pkgs/applications/science/math/sage/sage.nix
-index 01184387b4e9..2cd6336675c3 100644
---- a/pkgs/applications/science/math/sage/sage.nix
-+++ b/pkgs/applications/science/math/sage/sage.nix
-@@ -58,5 +58,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.sagemath.org";
-     license = licenses.gpl2Plus;
-     maintainers = teams.sage.members;
-+    platforms = platforms.linux;
+diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
+index 59680593b360..27dfa3d2ae03 100644
+--- a/pkgs/servers/nosql/ferretdb/default.nix
++++ b/pkgs/servers/nosql/ferretdb/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "ferretdb";
+-  version = "1.1.0";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "FerretDB";
+     repo = "FerretDB";
+     rev = "v${version}";
+-    sha256 = "sha256-V06NIjiT+uxN39vGhwvrU4hbrNezWReEtJdbW6BHIzE=";
++    sha256 = "sha256-m22NoeohM/rb43xOyWaGEc9P32FAhxZ5J2c706qJf4Y=";
    };
- }
+ 
+   postPatch = ''
+@@ -19,7 +19,7 @@ buildGoModule rec {
+     echo nixpkgs     > build/version/package.txt
+   '';
+ 
+-  vendorSha256 = "sha256-/lM98VTQc6glhnpETW9XbxgN2fP6dBexueByFWwv5sk=";
++  vendorSha256 = "sha256-6sddJcNzPxMarP0/QxpeWF0qXR8wT2kU6N6CtGKG1Tk=";
+ 
+   CGO_ENABLED = 0;
+ 
