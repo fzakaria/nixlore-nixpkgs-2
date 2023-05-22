@@ -1,34 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] petsc: 3.17.4 -> 3.19.1, fixed build and quicktests
-Date: Mon, 22 May 2023 16:48:53 +0000
-Message-ID: <233410.c1557562116@nixpkgs.nixlore.dev>
-In-Reply-To: <233410@nixpkgs.nixlore.dev>
-References: <233410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qemu-vm: add option for named network interfaces
+Date: Mon, 22 May 2023 16:52:07 +0000
+Message-ID: <233350.rc1200774722@nixpkgs.nixlore.dev>
+In-Reply-To: <233350.patch.8e58daad0227@nixpkgs.nixlore.dev>
+References: <233350@nixpkgs.nixlore.dev> <233350.patch.8e58daad0227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233410#issuecomment-1557562116
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233350#discussion_r1200774722
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The branch-off didn't happen yet ;)
---
+> diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
+> @@ -18,24 +18,41 @@ let
+> [...]
+>              }];
+>          });
+>  
+> +      qemuOptions = lib.flatten (forEach interfacesNumbered ({ fst, snd }:
+> +        qemu-common.qemuNICFlags snd fst.vlan config.virtualisation.test.nodeNumber));
+> +      udevRules = forEach interfacesNumbered ({ fst, snd }:
+> +        # MAC Addresses for QEMU network devices are lowercase, and udev string comparison is case-sensitive.
+> +        "SUBSYSTEM==\"net\",ACTION==\"add\",ATTR{address}==\"${toLower(qemu-common.qemuNicMac fst.vlan config.virtualisation.test.nodeNumber)}\",NAME=\"${fst.name}\"");
 
-Ryan Lahfa
-
-On Mon, May 22, 2023 at 6:45 PM Alexander Kiselyov ***@***.***>
-wrote:
-
-> @RaitoBezarius <https://github.com/RaitoBezarius> Should I add the
-> backport label? Or the branchoff hasn't happened yet?
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/233410#issuecomment-1557558384>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AACMZRHSPT2Q62NYXLKLPZ3XHOJ4HANCNFSM6AAAAAAYKNXFSQ>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+This is just a nitpick, feel free to ignore, but if using `''strings''` we would have less backslash-noise in this rule.
