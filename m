@@ -1,15 +1,15 @@
 From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shell2http: init at 1.16.0
-Date: Mon, 22 May 2023 18:56:47 +0000
-Message-ID: <233304.merged.1684781807@nixpkgs.nixlore.dev>
-In-Reply-To: <233304@nixpkgs.nixlore.dev>
-References: <233304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lwc: init at unstable-2022-07-26
+Date: Mon, 22 May 2023 18:57:56 +0000
+Message-ID: <233302.merged.1684781876@nixpkgs.nixlore.dev>
+In-Reply-To: <233302@nixpkgs.nixlore.dev>
+References: <233302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233302
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 742752508b07fa584091934697047e110a008e72.
+Merged into master as dae1b32aa16d554d147f811cf379b0d54217fb32.
