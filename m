@@ -1,15 +1,21 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] sage: 9.8 -> 10.0
-Date: Mon, 22 May 2023 10:32:46 +0000
-Message-ID: <218014.c1556974628@nixpkgs.nixlore.dev>
+Date: Mon, 22 May 2023 10:44:37 +0000
+Message-ID: <218014.r1436341167@nixpkgs.nixlore.dev>
 In-Reply-To: <218014@nixpkgs.nixlore.dev>
 References: <218014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218014#issuecomment-1556974628
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218014#pullrequestreview-1436341167
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The aarch64 test timeout does not happen often, is not specific to aarch64 and is preexisting (sagemath/sage#33161).
+Approved.
+
+This contains an update to the latest upstream release, with massive reduction of downstream changes. I found no new issues here while skimming patches, but waiting for additional reviews by someone else for few days may be good.
+
+By the way, I missed the current development status on 23.05. If ZHF is ongoing, we would land this PR on unstable after we finished 23.05 and backport it then to avoid mess?
+
+Reviewed-by: omasanori <omasanori@users.noreply.github.com>
