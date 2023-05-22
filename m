@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minimal-bootstrap: init `gnutar`, `gzip`, `bzip2`
-Date: Mon, 22 May 2023 13:51:57 +0000
-Message-ID: <233404.merged.1684763517@nixpkgs.nixlore.dev>
-In-Reply-To: <233404@nixpkgs.nixlore.dev>
-References: <233404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlxbf-bootimages: init at 4.0.3-12704
+Date: Mon, 22 May 2023 13:52:46 +0000
+Message-ID: <233387.c1557262045@nixpkgs.nixlore.dev>
+In-Reply-To: <233387@nixpkgs.nixlore.dev>
+References: <233387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233404
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233387#issuecomment-1557262045
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12a62c33b74c0aed27117442c18bd151afbeca55.
+After observing, the fun thing is that not only did I mess up the URL but they also yanked the 4.0.2 release. So now we're at 4.0.3.
