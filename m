@@ -1,97 +1,94 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] stdenv: fix meson rust cross compilation
-Date: Tue, 23 May 2023 15:02:46 +0000
-Message-ID: <233628.patch.c258730025f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mesa: fix cross compilation to x86_64
+Date: Tue, 23 May 2023 15:02:47 +0000
+Message-ID: <233628.patch.133dcd502191@nixpkgs.nixlore.dev>
 In-Reply-To: <233628@nixpkgs.nixlore.dev>
 References: <233628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233628/commits/c258730025f64ca61166cb8d4c636767909db34c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233628/commits/133dcd5021916e4f3fb24e01640d71d8e1068ec6
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In particular, fix cross compilation of rusticl.
 ---
- pkgs/desktops/gnome/core/gnome-tour/default.nix     | 11 -----------
- pkgs/development/libraries/gstreamer/rs/default.nix | 10 +---------
- pkgs/stdenv/generic/make-derivation.nix             |  2 ++
- 3 files changed, 3 insertions(+), 20 deletions(-)
+ pkgs/development/libraries/mesa/default.nix | 22 +++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-tour/default.nix b/pkgs/desktops/gnome/core/gnome-tour/default.nix
-index 26ac73f546d5..bb658fcd4489 100644
---- a/pkgs/desktops/gnome/core/gnome-tour/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-tour/default.nix
-@@ -17,7 +17,6 @@
- , libadwaita
- , librsvg
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 3f5b4c779a9e..173cc2016e5d 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, fetchpatch
++{ stdenv, lib, fetchurl, fetchpatch, buildPackages
+ , meson, pkg-config, ninja
+ , intltool, bison, flex, file, python3Packages, wayland-scanner
+ , expat, libdrm, xorg, wayland, wayland-protocols, openssl
+@@ -66,7 +66,6 @@
+ , enablePatentEncumberedCodecs ? true
+ , jdupes
  , rustc
--, writeText
- , cargo
- }:
+-, rust-bindgen
+ , spirv-llvm-translator
+ , zstd
+ , directx-headers
+@@ -98,9 +97,9 @@ let
+   # Align all the Mesa versions used. Required to prevent explosions when
+   # two different LLVMs are loaded in the same process.
+   # FIXME: these should really go into some sort of versioned LLVM package set
+-  rust-bindgen' = rust-bindgen.override {
+-    rust-bindgen-unwrapped = rust-bindgen.unwrapped.override {
+-      clang = llvmPackages.clang;
++  rust-bindgen' = buildPackages.rust-bindgen.override {
++    rust-bindgen-unwrapped = buildPackages.rust-bindgen.unwrapped.override {
++      clang = buildPackages.llvmPackages_15.clang;
+     };
+   };
+   spirv-llvm-translator' = spirv-llvm-translator.override {
+@@ -201,7 +200,8 @@ self = stdenv.mkDerivation {
+     "-Dglvnd=true"
  
-@@ -59,16 +58,6 @@ stdenv.mkDerivation rec {
-     librsvg
-   ];
+     # Enable RT for Intel hardware
+-    "-Dintel-clc=enabled"
++    # https://gitlab.freedesktop.org/mesa/mesa/-/issues/9080
++    (lib.mesonEnable "intel-clc" (stdenv.buildPlatform == stdenv.hostPlatform))
+   ] ++ lib.optionals enableOpenCL [
+     # Clover, old OpenCL frontend
+     "-Dgallium-opencl=icd"
+@@ -217,7 +217,7 @@ self = stdenv.mkDerivation {
+   ++ lib.optional (vulkanLayers != []) "-D vulkan-layers=${builtins.concatStringsSep "," vulkanLayers}";
  
--  mesonFlags =
--    let
--      # ERROR: 'rust' compiler binary not defined in cross or native file
--      crossFile = writeText "cross-file.conf" ''
--        [binaries]
--        rust = [ 'rustc', '--target', '${stdenv.hostPlatform.rust.rustcTargetSpec}' ]
--      '';
--    in
--    lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "--cross-file=${crossFile}" ];
--
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
-diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
-index 1d06f8809597..ee467f965c81 100644
---- a/pkgs/development/libraries/gstreamer/rs/default.nix
-+++ b/pkgs/development/libraries/gstreamer/rs/default.nix
-@@ -2,7 +2,6 @@
- , stdenv
- , fetchFromGitLab
- , fetchpatch
--, writeText
- , rustPlatform
- , meson
- , ninja
-@@ -204,14 +203,7 @@ stdenv.mkDerivation rec {
-   ) ++ [
-     (lib.mesonOption "sodium-source" "system")
-     (lib.mesonEnable "doc" enableDocumentation)
--  ] ++ (let
--    crossFile = writeText "cross-file.conf" ''
--      [binaries]
--      rust = [ 'rustc', '--target', '${stdenv.hostPlatform.rust.rustcTargetSpec}' ]
--    '';
--  in lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
--    "--cross-file=${crossFile}"
--  ]);
-+  ];
+   buildInputs = with xorg; [
+-    expat llvmPackages.libllvm libglvnd xorgproto
++    expat glslang llvmPackages.libllvm libglvnd xorgproto
+     libX11 libXext libxcb libXt libXfixes libxshmfence libXrandr
+     libffi libvdpau libelf libXvMC
+     libpthreadstubs openssl /*or another sha1 provider*/
+@@ -225,19 +225,21 @@ self = stdenv.mkDerivation {
+     python3Packages.python # for shebang
+   ] ++ lib.optionals haveWayland [ wayland wayland-protocols ]
+     ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal udev lm_sensors ]
+-    ++ lib.optionals enableOpenCL [ llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped rustc rust-bindgen' spirv-llvm-translator' ]
++    ++ lib.optionals enableOpenCL [ llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped spirv-llvm-translator' ]
+     ++ lib.optional withValgrind valgrind-light
+     ++ lib.optional haveZink vulkan-loader
+     ++ lib.optional haveDozen directx-headers;
  
-   # turn off all auto plugins since we use a list of plugins we generate
-   mesonAutoFeatures = "disabled";
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index d235ffefaab4..bd0d85fc676a 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -402,6 +402,7 @@ else let
+-  depsBuildBuild = [ pkg-config ];
++  depsBuildBuild = [ pkg-config ]
++    ++ lib.optional enableOpenCL buildPackages.stdenv.cc;
  
-           crossFile = builtins.toFile "cross-file.conf" ''
-             [properties]
-+            bindgen_clang_arguments = ['-target', '${stdenv.targetPlatform.config}']
-             needs_exe_wrapper = ${lib.boolToString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform)}
+   nativeBuildInputs = [
+     meson pkg-config ninja
+     intltool bison flex file
+     python3Packages.python python3Packages.mako python3Packages.ply
+     jdupes glslang
+-  ] ++ lib.optional haveWayland wayland-scanner;
++  ] ++ lib.optionals enableOpenCL [ rust-bindgen' rustc ]
++    ++ lib.optional haveWayland wayland-scanner;
  
-             [host_machine]
-@@ -412,6 +413,7 @@ else let
- 
-             [binaries]
-             llvm-config = 'llvm-config-native'
-+            rust = ['rustc', '--target', '${stdenv.targetPlatform.rust.rustcTargetSpec}']
-           '';
-           crossFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "--cross-file=${crossFile}" ];
-         in crossFlags ++ mesonFlags;
+   propagatedBuildInputs = with xorg; [
+     libXdamage libXxf86vm
