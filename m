@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.83.0 -> 1.84.0
-Date: Tue, 23 May 2023 17:21:40 +0000
-Message-ID: <233635.merged.1684862500@nixpkgs.nixlore.dev>
-In-Reply-To: <233635@nixpkgs.nixlore.dev>
-References: <233635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] matrix-synapse: 1.83.0 -> 1.84.0
+Date: Tue, 23 May 2023 17:22:18 +0000
+Message-ID: <233651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233635
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233651
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79ed00116ba557ec8eb866ea6a5a6a80973ffce4.
+Bot-based backport to `release-22.11`, triggered by a label in #233635.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233651
+base-commit: a17f99dfcb9643200b3884ca195c69ae41d7f059
