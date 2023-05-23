@@ -1,19 +1,15 @@
 From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] loganalyzer: init at 23.5.1
-Date: Tue, 23 May 2023 14:16:38 +0000
-Message-ID: <232631.c1559495118@nixpkgs.nixlore.dev>
+Date: Tue, 23 May 2023 14:17:41 +0000
+Message-ID: <232631.c1559498234@nixpkgs.nixlore.dev>
 In-Reply-To: <232631@nixpkgs.nixlore.dev>
 References: <232631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232631#issuecomment-1559495118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232631#issuecomment-1559498234
 X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232631` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- loganalyzer
+Still works fine.
