@@ -1,27 +1,16 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.xtensor-python: 0.25.1 -> 0.26.1
-Date: Mon, 22 May 2023 17:50:52 +0000
-Message-ID: <225904.rc1200842067@nixpkgs.nixlore.dev>
-In-Reply-To: <225904.rc1200731679@nixpkgs.nixlore.dev>
-References: <225904@nixpkgs.nixlore.dev> <225904.rc1200731679@nixpkgs.nixlore.dev>
+Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
+Date: Tue, 23 May 2023 08:07:09 +0000
+Message-ID: <225743.c1558749458@nixpkgs.nixlore.dev>
+In-Reply-To: <225743@nixpkgs.nixlore.dev>
+References: <225743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225904#discussion_r1200842067
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-1558749458
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xtensor-python/default.nix b/pkgs/development/python-modules/xtensor-python/default.nix
-> @@ -10,26 +10,37 @@
-> [...]
-> -    gtest
-> -  ];
-> +  # NOTE: buildPythonPackage only accounts for preInstallCheck, not for
-> +  # preCheck
-> +  checkTarget = "xtest";
-> +  preInstallCheck = ''
-> +    make $checkTarget
-> +  '';
-
-This hook runs the C++ tests/doctest, not pytest. But you're right they seem to also have python tests, which this derivation currently doesn't seem to run. I should look into this
+the above mentioned update is confirmed to work on my `Lenovo X1 Carbon Gen 10 21CB00B9GE`.
+good news also: privacy led now works without kernel-patches.
