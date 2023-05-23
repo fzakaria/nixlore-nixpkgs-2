@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] util-linux: 2.38.1 -> 2.39, add darwin support
-Date: Tue, 23 May 2023 05:50:26 +0000
-Message-ID: <232713.merged.1684821026@nixpkgs.nixlore.dev>
-In-Reply-To: <232713@nixpkgs.nixlore.dev>
-References: <232713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gotosocial: init
+Date: Tue, 23 May 2023 06:40:29 +0000
+Message-ID: <232862.rc1201611185@nixpkgs.nixlore.dev>
+In-Reply-To: <232862.rc1200937020@nixpkgs.nixlore.dev>
+References: <232862@nixpkgs.nixlore.dev> <232862.rc1200937020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232713
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232862#discussion_r1201611185
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9c777baebf3d84d92983925118185907d25cac64.
+> diff --git a/pkgs/servers/gotosocial/default.nix b/pkgs/servers/gotosocial/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +  version = "0.8.1";
+> +  source-hash = "sha256-nNkcK9MmhL6HbiR8yE2OI/XbBATyJ8qNIUDmJwXxD6I=";
+> +  web-assets-hash = "sha256-PGllF0aGI7fSF0U6MIkgeGc+Oa0eEdiG0OWuHCe67Ko=";
+> +
+> +  web-assets = fetchurl {
+> +    url = "https://github.com/${owner}/${repo}/releases/download/v${version}/${repo}_${version}_web-assets.tar.gz";
+> +    sha256 = web-assets-hash;
+
+Fixed!
