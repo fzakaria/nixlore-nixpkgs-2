@@ -1,85 +1,40 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] gst_all_1.gst-plugins-rs: enable audiofx and hotdoc
-Date: Tue, 23 May 2023 11:47:20 +0000
-Message-ID: <233606.patch.212db0d0dfa4@nixpkgs.nixlore.dev>
-In-Reply-To: <233606@nixpkgs.nixlore.dev>
-References: <233606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pymanopt: fixed tests
+Date: Tue, 23 May 2023 11:47:38 +0000
+Message-ID: <233607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233606/commits/212db0d0dfa4b1a9217d061ea3cd009acf0bcc4a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233607
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also threw in a couple of drive-by nit fixes.
+Added an older (1.9.x) Scipy as a dependency, as pymanopt is still incompatible with >=1.10. Because of that, also dropped tensorflow tests, as it would require a lot of overriding for tensorflow.
 
-(cherry picked from commit 093a5ffd972947fc30601469a73849126e5b9ccd)
+ZHF: https://github.com/NixOS/nixpkgs/issues/230712
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../libraries/gstreamer/rs/default.nix            | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
-index 5ad11cef9dcd..b50d7d45180f 100644
---- a/pkgs/development/libraries/gstreamer/rs/default.nix
-+++ b/pkgs/development/libraries/gstreamer/rs/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitLab
--, fetchpatch
- , writeText
- , rustPlatform
- , meson
-@@ -27,11 +26,14 @@
- , Security
- , gst-plugins-good
- , nix-update-script
-+# specifies a limited subset of plugins to build (the default `null` means all plugins supported on the stdenv platform)
-+, plugins ? null
-+# Checks meson.is_cross_build(), so even canExecute isn't enough.
-+, enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform && plugins == null
-+, hotdoc
- # TODO: required for case-insensitivity hack below
- , yq
- , moreutils
--# specify a limited set of plugins to build if not all supported plugins
--, plugins ? null
- }:
- 
- let
-@@ -94,7 +96,6 @@ let
- 
-   selectedPlugins = if plugins != null then lib.unique (lib.sort lib.lessThan plugins) else lib.subtractLists (
-     [
--      "audiofx" # tests have race-y failure, see https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/337
-       "csound" # tests have weird failure on x86, does not currently work on arm or darwin
-     ] ++ lib.optionals stdenv.isDarwin [
-       "reqwest" # tests hang on darwin
-@@ -161,6 +162,8 @@ stdenv.mkDerivation rec {
-     cargo
-     cargo-c
-     nasm
-+  ] ++ lib.optionals enableDocumentation [
-+    hotdoc
-   ];
- 
-   buildInputs = [
-@@ -177,7 +180,7 @@ stdenv.mkDerivation rec {
-     map (plugin: lib.mesonEnable plugin true) selectedPlugins
-   ) ++ [
-     (lib.mesonOption "sodium-source" "system")
--    (lib.mesonEnable "doc" false) # `hotdoc` not packaged in nixpkgs as of writing
-+    (lib.mesonEnable "doc" enableDocumentation)
-   ] ++ (let
-     crossFile = writeText "cross-file.conf" ''
-       [binaries]
-@@ -187,7 +190,7 @@ stdenv.mkDerivation rec {
-     "--cross-file=${crossFile}"
-   ]);
- 
--  # turn off all auto plugins if a list is specified
-+  # turn off all auto plugins since we use a list of plugins we generate
-   mesonAutoFeatures = "disabled";
- 
-   doCheck = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/233607
+base-commit: 773fa128c1feb45021cc2f06eea5e36e955b4057
