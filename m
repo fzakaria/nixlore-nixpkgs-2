@@ -1,109 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "DenzoNL" <DenzoNL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] atuin-graph: init at 1.1.0
-Date: Tue, 23 May 2023 15:45:34 +0000
-Message-ID: <233636.patch.1111111a7a87@nixpkgs.nixlore.dev>
-In-Reply-To: <233636@nixpkgs.nixlore.dev>
-References: <233636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] colima: 0.5.4 -> 0.5.5
+Date: Tue, 23 May 2023 15:46:59 +0000
+Message-ID: <233637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233636/commits/1111111a7a87cbe83c29b33908b9345fbcb008c5
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233637
+X-GitHub-Login: DenzoNL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/atuin-graph/default.nix | 70 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/tools/misc/atuin-graph/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/atuin-graph/default.nix b/pkgs/tools/misc/atuin-graph/default.nix
-new file mode 100644
-index 000000000000..1247b6b87a77
---- /dev/null
-+++ b/pkgs/tools/misc/atuin-graph/default.nix
-@@ -0,0 +1,70 @@
-+{ lib
-+, python311
-+, fetchFromGitHub
-+}:
-+
-+with python311.pkgs;
-+
-+buildPythonApplication rec {
-+  pname = "atuin-graph";
-+  version = "1.1.0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "tieum";
-+    repo = "atuin-graph";
-+    rev = "v${version}";
-+    hash = "sha256-d+mQHU0EMTxcYuNAxl4hwm8htUCRodjY1U8h5n3Sq30=";
-+  };
-+
-+  postPatch = ''
-+    sed -i pyproject.toml \
-+      -e 's/~=[^"]*//g' \
-+      -e 's/psycopg2-binary/psycopg2/'
-+  '';
-+
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    hatch-vcs
-+    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    blinker
-+    calplot
-+    click
-+    contourpy
-+    cycler
-+    flask
-+    fonttools
-+    greenlet
-+    itsdangerous
-+    jinja2
-+    kiwisolver
-+    markupsafe
-+    matplotlib
-+    numpy
-+    packaging
-+    pandas
-+    pillow
-+    psycopg2
-+    pyparsing
-+    python-dateutil
-+    pytz
-+    six
-+    sqlalchemy
-+    typing-extensions
-+    tzdata
-+    werkzeug
-+  ];
-+
-+  pythonImportsCheck = [ "atuin_graph" ];
-+
-+  meta = with lib; {
-+    description = "Activity graph for atuin";
-+    homepage = "https://github.com/tieum/atuin-graph";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4256e10f7f0..eeea4690f737 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -280,6 +280,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
-   };
- 
-+  atuin-graph = callPackage ../tools/misc/atuin-graph { };
-+
-   automatic-timezoned = callPackage ../tools/system/automatic-timezoned { };
- 
-   cve = with python3Packages; toPythonApplication cvelib;
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233637
+base-commit: dbb3ffd0a826c4abbccb4a69fb5aa1392d16814e
