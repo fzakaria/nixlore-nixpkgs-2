@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/no-x-libs: fix gst_all_1.gst_plugins_good
-Date: Tue, 23 May 2023 13:20:44 +0000
-Message-ID: <231185.c1559336531@nixpkgs.nixlore.dev>
-In-Reply-To: <231185@nixpkgs.nixlore.dev>
-References: <231185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tuxedo-rs: init at 0.2.2
+Date: Tue, 23 May 2023 21:34:47 +0000
+Message-ID: <231384.c1560151770@nixpkgs.nixlore.dev>
+In-Reply-To: <231384@nixpkgs.nixlore.dev>
+References: <231384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231185#issuecomment-1559336531
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231384#issuecomment-1560151770
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be tested by creating a nixosConfiguration which has ``environment.noXLibs = true`` and then by building ``nixosConfiguration.$NAME.pkgs.gst_all_1.gst_plugins_good``
+It seems like it also doesn't like
+```nix
+cargoDeps = rustPlatform.importCargoLock {
+    lockFile = src + "/Cargo.lock";
+};
+```
+
+if `lockFile` is in the source repo.
+
+The latest changes are working on my local machine (tested with `nix-env -qaP --out-path -f default.nix --show-trace`).
