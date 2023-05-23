@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 0.28.3 -> 0.29.0
-Date: Tue, 23 May 2023 19:49:04 +0000
-Message-ID: <233627.merged.1684871344@nixpkgs.nixlore.dev>
-In-Reply-To: <233627@nixpkgs.nixlore.dev>
-References: <233627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-23.05] vulkan-caps-viewer: 3.29 -> 3.30
+Date: Tue, 23 May 2023 19:50:55 +0000
+Message-ID: <233664.closed.1684871455@nixpkgs.nixlore.dev>
+In-Reply-To: <233664@nixpkgs.nixlore.dev>
+References: <233664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233627
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233664
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50c7fbc96c5a4612e829235c419dc663027ba5d3.
+Closed without merging.
