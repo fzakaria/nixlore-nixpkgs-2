@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vdot0x23" <vdot0x23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] esphome: 2023.5.2 -> 2023.5.3
-Date: Tue, 23 May 2023 01:56:38 +0000
-Message-ID: <233522.merged.1684806998@nixpkgs.nixlore.dev>
-In-Reply-To: <233522@nixpkgs.nixlore.dev>
-References: <233522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankendrift: init at 0.6.1
+Date: Tue, 23 May 2023 02:06:34 +0000
+Message-ID: <233486.c1558387551@nixpkgs.nixlore.dev>
+In-Reply-To: <233486@nixpkgs.nixlore.dev>
+References: <233486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233522
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233486#issuecomment-1558387551
+X-GitHub-Login: vdot0x23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as cb9cb51a63a5c38172c5ddfbe580c8d6e1a55ed7.
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on x86_64-linux
+- [x] executables tested on x86_64-linux
