@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coqprime:_8.15_=E2=86=92_8.17?=
-Date: Tue, 23 May 2023 02:27:31 +0000
-Message-ID: <233361.merged.1684808851@nixpkgs.nixlore.dev>
-In-Reply-To: <233361@nixpkgs.nixlore.dev>
-References: <233361@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-23.05]_coqPackages.coqprime:_8.15?= =?utf-8?q?_=E2=86=92_8.17?=
+Date: Tue, 23 May 2023 02:28:10 +0000
+Message-ID: <233526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233361
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233526
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b98bad25ccf9482f5123264ff119ed8981f62ecb.
+Bot-based backport to `release-23.05`, triggered by a label in #233361.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233526
+base-commit: 23b868ac751763fd2d94e1fea458a427707c6567
