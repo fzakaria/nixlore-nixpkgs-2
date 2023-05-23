@@ -1,15 +1,20 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-23.05]_jetbrains:_2023.1.1_?= =?utf-8?q?=E2=86=92_2023.1.2?=
-Date: Tue, 23 May 2023 05:18:46 +0000
-Message-ID: <233547.merged.1684819126@nixpkgs.nixlore.dev>
-In-Reply-To: <233547@nixpkgs.nixlore.dev>
-References: <233547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] grocy, limesurvey: mark as broken due to lack of PHP 8.1 compatibility
+Date: Tue, 23 May 2023 05:19:59 +0000
+Message-ID: <233549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233547
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233549
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 1e78d6d6e015be50818cee5a2d3cb975055ef8c4.
+Bot-based backport to `release-23.05`, triggered by a label in #232276.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233549
+base-commit: 1e78d6d6e015be50818cee5a2d3cb975055ef8c4
