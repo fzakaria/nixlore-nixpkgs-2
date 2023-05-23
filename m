@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asyncinotify: init at 4.0.1
-Date: Tue, 23 May 2023 15:48:51 +0000
-Message-ID: <228295.c1559709357@nixpkgs.nixlore.dev>
-In-Reply-To: <228295@nixpkgs.nixlore.dev>
-References: <228295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/bcg: init module, nixos/mqtt2influxdb: init module
+Date: Tue, 23 May 2023 15:49:49 +0000
+Message-ID: <228288.c1559711857@nixpkgs.nixlore.dev>
+In-Reply-To: <228288@nixpkgs.nixlore.dev>
+References: <228288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228295#issuecomment-1559709357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228288#issuecomment-1559711857
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/959
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2260
