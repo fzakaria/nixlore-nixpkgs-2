@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tensorflow-datasets: fix build
-Date: Tue, 23 May 2023 09:58:51 +0000
-Message-ID: <227127.merged.1684835931@nixpkgs.nixlore.dev>
-In-Reply-To: <227127@nixpkgs.nixlore.dev>
-References: <227127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-cache: init at 2018-06-18
+Date: Tue, 23 May 2023 14:51:11 +0000
+Message-ID: <227295.rc1202479665@nixpkgs.nixlore.dev>
+In-Reply-To: <227295.patch.d251d754dfa6@nixpkgs.nixlore.dev>
+References: <227295@nixpkgs.nixlore.dev> <227295.patch.d251d754dfa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227127
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227295#discussion_r1202479665
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a60ff1bff76385a7f82ccea226e58ef47d4a8042.
+> diff --git a/pkgs/applications/version-management/git-cache/default.nix b/pkgs/applications/version-management/git-cache/default.nix
+> @@ -0,0 +1,27 @@
+> +{fetchFromGitHub, lib, stdenv}:
+> +
+> +stdenv.mkDerivation rec {
+
+There no need for this attrset to be recursive, could please remove the `rec`.
