@@ -1,12 +1,12 @@
 From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ssdfs-utils: init at 4.27
-Date: Tue, 23 May 2023 08:29:48 +0000
-Message-ID: <233413.rc1201789072@nixpkgs.nixlore.dev>
-In-Reply-To: <233413.rc1200749294@nixpkgs.nixlore.dev>
-References: <233413@nixpkgs.nixlore.dev> <233413.rc1200749294@nixpkgs.nixlore.dev>
+Date: Tue, 23 May 2023 08:30:09 +0000
+Message-ID: <233413.rc1201790353@nixpkgs.nixlore.dev>
+In-Reply-To: <233413.rc1200749822@nixpkgs.nixlore.dev>
+References: <233413@nixpkgs.nixlore.dev> <233413.rc1200749822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233413#discussion_r1201789072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233413#discussion_r1201790353
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/filesystems/ssdfs-utils/default.nix b/pkgs/tools/filesystems/ssdfs-utils/default.nix
 > @@ -0,0 +1,40 @@
 > [...]
-> +  pname = "ssdfs-utils";
-> +  version = "4.24";
+> +    autoconf
+> +    automake
+> +    libtool
+> +    libuuid
+> +    zlib
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +      owner = "dubeyko";
-> +      repo = "ssdfs-tools";
-> +      rev = "0a3ca85b454e56cf2422f33663639ad13fc792dd";
-> +      hash = "sha256-pzpwbvo0BR4fG6Cnxb9GdH/UZlJ6C5am7TULSLEzdvI=";
+> +  preConfigure = "./autogen.sh";
 
-Whoops, somehow the autoformatter didn't fire. :sweat_smile:
+It works like a charm, thanks!
