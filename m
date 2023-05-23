@@ -1,42 +1,78 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <k@galkowski.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/lisp: Add clarification about arguments to buildASDFSystem
-Date: Tue, 23 May 2023 20:29:20 +0000
-Message-ID: <233672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/lisp: Add clarification about arguments to buildASDFSystem
+Date: Tue, 23 May 2023 20:29:21 +0000
+Message-ID: <233672.patch.3a8d2cac7520@nixpkgs.nixlore.dev>
+In-Reply-To: <233672@nixpkgs.nixlore.dev>
+References: <233672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233672/commits/3a8d2cac7520fd9c26a936f70440fc74ccea3281
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add clarification about arguments to buildASDFSystem.
-
-Fixes #233465
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233672
-base-commit: 757a0d107c238d031652a8c09d1f6bf1b6f523a3
+ doc/languages-frameworks/lisp.section.md | 22 +++++++++++++++-------
+ pkgs/development/lisp-modules/nix-cl.nix |  4 ++++
+ 2 files changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/doc/languages-frameworks/lisp.section.md b/doc/languages-frameworks/lisp.section.md
+index 3c408eaa09da..350f1903eb62 100644
+--- a/doc/languages-frameworks/lisp.section.md
++++ b/doc/languages-frameworks/lisp.section.md
+@@ -142,17 +142,25 @@ In that file, use the `build-asdf-system` function, which is a wrapper around
+ as `build-with-compile-into-pwd` for systems which create files during
+ compilation.
+ 
+-The `build-asdf-system` function is documented with comments in
+-`nix-cl.nix`. Also, `packages.nix` is full of examples of how to use it.
++`build-asdf-system` takes the following arguments:
++
++- `pname`: The package name
++- `version`: The package version
++- `src`: The package source
++- `patches`: The patches to apply
++- `nativeLibs`: Native libraries, will be appended to the library path
++- `javaLibs`: Java libraries for ABCL, will be appended to the class path
++- `lispLibs`: Lisp dependencies (built with `build-asdf-system`)
++- `systems`: List of ASDF system to compile
++
++Also, `packages.nix` is full of examples of how to use it.
+ 
+ ## Defining packages manually outside Nixpkgs {#lisp-defining-packages-outside}
+ 
+ Lisp derivations (`abcl`, `sbcl` etc.) also export the `buildASDFSystem`
+-function, which is the same as `build-asdf-system`, except for the `lisp`
+-argument which is set to the given CL implementation.
+-
+-It can be used to define packages outside Nixpkgs, and, for example, add them
+-into the package scope with `withOverrides` which will be discussed later on.
++function. It takes the same arguments as `build-asdf-system`. It can be used to
++define packages outside Nixpkgs, and, for example, add them into the package
++scope with `withOverrides` which will be discussed later on.
+ 
+ ### Including an external package in scope {#lisp-including-external-pkg-in-scope}
+ 
+diff --git a/pkgs/development/lisp-modules/nix-cl.nix b/pkgs/development/lisp-modules/nix-cl.nix
+index b8e0af0cc2bd..c90537694c1a 100644
+--- a/pkgs/development/lisp-modules/nix-cl.nix
++++ b/pkgs/development/lisp-modules/nix-cl.nix
+@@ -109,6 +109,8 @@ let
+       # TODO(kasper): use propagatedBuildInputs
+       lispLibs ? [],
+ 
++      ## PRIVATE, don't use
++
+       # Derivation containing the CL implementation package
+       pkg,
+ 
+@@ -125,6 +127,8 @@ let
+       # Created in build/asdf.lisp by `make` in ASDF source tree
+       asdf,
+ 
++      ## end of PRIVATE
++
+       # Some libraries have multiple systems under one project, for
+       # example, cffi has cffi-grovel, cffi-toolchain etc.  By
+       # default, only the `pname` system is build.
