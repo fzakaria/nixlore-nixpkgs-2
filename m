@@ -1,23 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "snaar" <snaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.zwave-me-ws: 0.4.2 -> 0.4.3
-Date: Tue, 23 May 2023 18:59:10 +0000
-Message-ID: <233603.c1559977742@nixpkgs.nixlore.dev>
-In-Reply-To: <233603@nixpkgs.nixlore.dev>
-References: <233603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-ipmi-exporter: allow AF_UNIX address family
+Date: Tue, 23 May 2023 18:59:54 +0000
+Message-ID: <233659.rc1202864192@nixpkgs.nixlore.dev>
+In-Reply-To: <233659.rc1202829670@nixpkgs.nixlore.dev>
+References: <233659@nixpkgs.nixlore.dev> <233659.rc1202829670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233603#issuecomment-1559977742
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233659#discussion_r1202864192
+X-GitHub-Login: snaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233603` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/ipmi.nix b/nixos/modules/services/monitoring/prometheus/exporters/ipmi.nix
+> @@ -37,5 +37,6 @@ in {
+>      ] ++ extraFlags);
+>  
+>      ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+> +    RestrictAddressFamilies = [ "AF_UNIX" ];
 
-  5 packages built:
-
-- home-assistant-component-tests.zwave_me
-- python310Packages.zwave-me-ws
-- python310Packages.zwave-me-ws.dist
-- python311Packages.zwave-me-ws
-- python311Packages.zwave-me-ws.dist
+ah misread docs for none. can you add AF_INET and AF_INET6 to the list as well just in case? so that if upstream changes this still works.
