@@ -1,41 +1,22 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] python310Packages.homeassistant-stubs: 2023.5.3 -> 2023.5.4
-Date: Tue, 23 May 2023 22:17:04 +0000
-Message-ID: <233691.patch.94495fa63c57@nixpkgs.nixlore.dev>
-In-Reply-To: <233691@nixpkgs.nixlore.dev>
-References: <233691@nixpkgs.nixlore.dev>
+Subject: Forgetting about previous chroot mounts leads to obscure issues in systemd-nspawn containers
+Date: Tue, 23 May 2023 22:17:38 +0000
+Message-ID: <233692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233691/commits/94495fa63c5723697702152350b181d68a1435f9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233692
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2023.5.4
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Documenting this here.
+Ran into this while using systemd-nspawn after using a more standard chroot and it's mounts in the same directory. If you forget that sys is still mounted, it can lead to errors like the following, because the host sys is mounted over the virtualized sysem:
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index b558914574eb..2a5a97ac2d59 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2023.5.3";
-+  version = "2023.5.4";
-   format = "pyproject";
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-iT2dDW+Kj/HGcOAFUbnCEYL3PUNN4avs6ALzySzpmRs=";
-+    hash = "sha256-2vexK+b+Zy1hvOgjOnsyUMxn2zdu6Gr3Sdk6XqEQRH4=";
-   };
- 
-   nativeBuildInputs = [
+```
+root@linux0:~# dhclient host0
+cat: /sys/class/net/host0/ifindex: No such file or directory  
+``
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/233692
