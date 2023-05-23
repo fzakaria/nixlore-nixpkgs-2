@@ -1,51 +1,63 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] darwin.apple_sdk_10_12.frameworks.System: init
-Date: Tue, 23 May 2023 18:05:57 +0000
-Message-ID: <233657.patch.ff4881996e58@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] far2l: remove libSystem hack
+Date: Tue, 23 May 2023 18:05:58 +0000
+Message-ID: <233657.patch.135328265246@nixpkgs.nixlore.dev>
 In-Reply-To: <233657@nixpkgs.nixlore.dev>
 References: <233657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233657/commits/ff4881996e584d2b8462bef02f37face63ce75a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233657/commits/13532826524693318930574c2ead977ff66a6a83
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/apple-sdk/default.nix    | 9 +++++++++
- pkgs/os-specific/darwin/apple-sdk/frameworks.nix | 1 +
- 2 files changed, 10 insertions(+)
+ pkgs/applications/misc/far2l/default.nix | 7 ++-----
+ pkgs/top-level/all-packages.nix          | 2 +-
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
-index 5cf37e8f4026..48c423c98929 100644
---- a/pkgs/os-specific/darwin/apple-sdk/default.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
-@@ -320,6 +320,15 @@ in rec {
-       '';
-     });
+diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
+index 2a23aac79f82..ee17568c0118 100644
+--- a/pkgs/applications/misc/far2l/default.nix
++++ b/pkgs/applications/misc/far2l/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, makeWrapper, cmake, ninja, pkg-config, m4, bash
+ , xdg-utils, zip, unzip, gzip, bzip2, gnutar, p7zip, xz
+-, IOKit, Carbon, Cocoa, AudioToolbox, OpenGL
++, IOKit, Carbon, Cocoa, AudioToolbox, OpenGL, System
+ , withTTYX ? true, libX11
+ , withGUI ? true, wxGTK32
+ , withUCD ? true, libuchardet
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals withNetRocks [ openssl libssh libnfs neon ]
+     ++ lib.optional (withNetRocks && !stdenv.isDarwin) samba # broken on darwin
+     ++ lib.optionals withPython (with python3Packages; [ python cffi debugpy pcpp ])
+-    ++ lib.optionals stdenv.isDarwin [ IOKit Carbon Cocoa AudioToolbox OpenGL ];
++    ++ lib.optionals stdenv.isDarwin [ IOKit Carbon Cocoa AudioToolbox OpenGL System ];
  
-+    System = lib.overrideDerivation super.System (drv: {
-+      installPhase = ''
-+        mkdir -p $out/Library/Frameworks/System.framework/Versions/B
-+        ln -s $out/Library/Frameworks/System.framework/Versions/{B,Current}
-+        ln -s ${pkgs.darwin.Libsystem}/lib/libSystem.B.tbd $out/Library/Frameworks/System.framework/Versions/B/System.tbd
-+        ln -s $out/Library/Frameworks/System.framework/{Versions/Current/,}System.tbd
-+      '';
-+    });
-+
-     WebKit = lib.overrideDerivation super.WebKit (drv: {
-       extraTBDFiles = [
-         "Versions/A/Frameworks/WebCore.framework/Versions/A/WebCore.tbd"
-diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-index 0c70d9bc258f..a9fbcc066a3c 100644
---- a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-@@ -104,6 +104,7 @@ with frameworks; with libs; {
-   SpriteKit               = {};
-   StoreKit                = {};
-   SyncServices            = {};
-+  System                  = {};
-   SystemConfiguration     = { inherit Security; };
-   TWAIN                   = { inherit Carbon; };
-   Tcl                     = {};
+   postPatch = ''
+     patchShebangs python/src/prebuild.sh
+@@ -43,9 +43,6 @@ stdenv.mkDerivation rec {
+       --replace '"/bin/bash"' '"${bash}/bin/bash"'
+     substituteInPlace far2l/src/cfg/config.cpp \
+       --replace '"/bin/bash"' '"${bash}/bin/bash"'
+-  '' + lib.optionalString stdenv.isDarwin ''
+-    substituteInPlace WinPort/src/Backend/WX/CMakeLists.txt \
+-      --replace "-framework System" -lSystem
+   '';
+ 
+   cmakeFlags = lib.mapAttrsToList (k: v: "-D${k}=${if v then "yes" else "no"}") {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d97eb416919c..43ca9ca78092 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20221,7 +20221,7 @@ with pkgs;
+ 
+   far2l = callPackage ../applications/misc/far2l {
+     stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
+-    inherit (darwin.apple_sdk.frameworks) IOKit Carbon Cocoa AudioToolbox OpenGL;
++    inherit (darwin.apple_sdk.frameworks) IOKit Carbon Cocoa AudioToolbox OpenGL System;
+   };
+ 
+   farbfeld = callPackage ../development/libraries/farbfeld { };
