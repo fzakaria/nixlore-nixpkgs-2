@@ -1,17 +1,21 @@
-From: "f0x52" <f0x52@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gotosocial: init
-Date: Tue, 23 May 2023 07:45:22 +0000
-Message-ID: <232862.c1558716157@nixpkgs.nixlore.dev>
-In-Reply-To: <232862@nixpkgs.nixlore.dev>
-References: <232862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nut: update forgotten FOD, various cleanups
+Date: Tue, 23 May 2023 08:20:14 +0000
+Message-ID: <233031.rc1201765259@nixpkgs.nixlore.dev>
+In-Reply-To: <233031.patch.a99c630c2762@nixpkgs.nixlore.dev>
+References: <233031@nixpkgs.nixlore.dev> <233031.patch.a99c630c2762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232862#issuecomment-1558716157
-X-GitHub-Login: f0x52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233031#discussion_r1201765259
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice work! Some notes:
-- I think it would be good to explicitly mention that the `host` config cannot be changed after running once, similar to matrix-synapse
-- The package definition could also build the frontend assets with something similar to https://git.pixie.town/f0x/nixos/src/branch/main/nodes/cosmos/services/gotosocial/package.nix
+> diff --git a/pkgs/applications/misc/nut/default.nix b/pkgs/applications/misc/nut/default.nix
+> @@ -1,5 +1,5 @@
+> -{ lib, stdenv, fetchurl, substituteAll, pkg-config, neon, libusb-compat-0_1, openssl, udev, avahi, freeipmi
+> -, libtool, makeWrapper, autoreconfHook, fetchpatch
+> +{ lib, stdenv, fetchurl, substituteAll, pkg-config, neon, libusb, openssl, udev, avahi, freeipmi
+
+This should be `libusb1` (`libusb` does not exist)?
