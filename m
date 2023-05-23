@@ -1,27 +1,19 @@
-From: "andres-nav" <andres-nav@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openbugs: init at 3.2.3
-Date: Tue, 23 May 2023 13:34:54 +0000
-Message-ID: <233506.rc1202345754@nixpkgs.nixlore.dev>
-In-Reply-To: <233506.rc1202317422@nixpkgs.nixlore.dev>
-References: <233506@nixpkgs.nixlore.dev> <233506.rc1202317422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/proxmox-image: fix qemu build failure
+Date: Tue, 23 May 2023 13:37:50 +0000
+Message-ID: <233517.r1439732162@nixpkgs.nixlore.dev>
+In-Reply-To: <233517@nixpkgs.nixlore.dev>
+References: <233517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233506#discussion_r1202345754
-X-GitHub-Login: andres-nav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233517#pullrequestreview-1439732162
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -917,6 +917,12 @@
-> [...]
->      name = "André Silva";
->    };
-> +  andresnav = {
-> +    email = "nix@andresnav.com";
-> +    github = "andres-nav";
-> +    githubId = 118762770;
-> +    name = "Andres Navarro";
-> +  };
+Approved.
 
-Thank you for your recommendations. I will fix them all. I am new to this :)
+Tested using nix-build `nixos/release.nix -A proxmoxImage`
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
