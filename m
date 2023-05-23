@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 1.8.4 -> 1.8.5
-Date: Tue, 23 May 2023 10:01:47 +0000
-Message-ID: <233503.merged.1684836107@nixpkgs.nixlore.dev>
-In-Reply-To: <233503@nixpkgs.nixlore.dev>
-References: <233503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-diff: 3.7.0 -> 3.8.0
+Date: Tue, 23 May 2023 10:06:33 +0000
+Message-ID: <233524.merged.1684836393@nixpkgs.nixlore.dev>
+In-Reply-To: <233524@nixpkgs.nixlore.dev>
+References: <233524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233503
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233524
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b75b96ea3aae346176cc11de24e7fd8ff4d7b1a.
+Merged into master as 0b39dd771477264a773a791fe7da831e6ccdd95e.
