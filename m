@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] media-types: init at 10.1.0
-Date: Mon, 22 May 2023 19:53:31 +0000
-Message-ID: <203433.c1557867813@nixpkgs.nixlore.dev>
-In-Reply-To: <203433@nixpkgs.nixlore.dev>
-References: <203433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nixos/kexec-boot: various improvements
+Date: Tue, 23 May 2023 00:32:48 +0000
+Message-ID: <203415.c1558268197@nixpkgs.nixlore.dev>
+In-Reply-To: <203415@nixpkgs.nixlore.dev>
+References: <203415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#issuecomment-1557867813
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203415#issuecomment-1558268197
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the status here? Should we merge or not?
-
-The manual patching is not very robust and I think it will break unnoticed with the next update.
+(Still working on this intermittently; there are some networking-related issues with GCP that need debugging and I need to adapt my local changes for things like systemd stage-1.)
