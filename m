@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] androidenv: rename android sdk package name
-Date: Tue, 23 May 2023 21:07:15 +0000
-Message-ID: <233656.merged.1684876035@nixpkgs.nixlore.dev>
-In-Reply-To: <233656@nixpkgs.nixlore.dev>
-References: <233656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] fira: Fix permissions of installed files
+Date: Tue, 23 May 2023 21:07:58 +0000
+Message-ID: <233665.merged.1684876078@nixpkgs.nixlore.dev>
+In-Reply-To: <233665@nixpkgs.nixlore.dev>
+References: <233665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233665
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as f6a7c6e773e3b86a249eb43f0800e95c3f1223ba.
+Merged into release-23.05 as cb3978d9a350f64fca5092bc29c723b249aca4fe.
