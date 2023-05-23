@@ -1,26 +1,46 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa: fix cross compilation to x86_64
-Date: Tue, 23 May 2023 18:47:24 +0000
-Message-ID: <233628.c1559964326@nixpkgs.nixlore.dev>
-In-Reply-To: <233628@nixpkgs.nixlore.dev>
-References: <233628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-ipmi-exporter: allow AF_UNIX address family
+Date: Tue, 23 May 2023 18:48:23 +0000
+Message-ID: <233659.rc1202851771@nixpkgs.nixlore.dev>
+In-Reply-To: <233659.rc1202829670@nixpkgs.nixlore.dev>
+References: <233659@nixpkgs.nixlore.dev> <233659.rc1202829670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233628#issuecomment-1559964326
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233659#discussion_r1202851771
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233628` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/ipmi.nix b/nixos/modules/services/monitoring/prometheus/exporters/ipmi.nix
+> @@ -37,5 +37,6 @@ in {
+>      ] ++ extraFlags);
+>  
+>      ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+> +    RestrictAddressFamilies = [ "AF_UNIX" ];
 
-  8 packages failed to build:
+I also use ipmi over network. I am testing it by adding following code to my `configuration.nix`:
 
-- mesa
-- mesa.debug (mesa.debug.debug ,mesa.debug.dev ,mesa.debug.drivers ,mesa.debug.driversdev ,mesa.debug.opencl ,mesa.debug.osmesa ,mesa.debug.spirv2dxil)
-- mesa.dev (mesa.dev.debug ,mesa.dev.dev ,mesa.dev.drivers ,mesa.dev.driversdev ,mesa.dev.opencl ,mesa.dev.osmesa ,mesa.dev.spirv2dxil)
-- mesa.drivers (mesa.drivers.debug ,mesa.drivers.dev ,mesa.drivers.drivers ,mesa.drivers.driversdev ,mesa.drivers.opencl ,mesa.drivers.osmesa ,mesa.drivers.spirv2dxil)
-- mesa.driversdev (mesa.driversdev.debug ,mesa.driversdev.dev ,mesa.driversdev.drivers ,mesa.driversdev.driversdev ,mesa.driversdev.opencl ,mesa.driversdev.osmesa ,mesa.driversdev.spirv2dxil)
-- mesa.opencl (mesa.opencl.debug ,mesa.opencl.dev ,mesa.opencl.drivers ,mesa.opencl.driversdev ,mesa.opencl.opencl ,mesa.opencl.osmesa ,mesa.opencl.spirv2dxil)
-- mesa.osmesa (mesa.osmesa.debug ,mesa.osmesa.dev ,mesa.osmesa.drivers ,mesa.osmesa.driversdev ,mesa.osmesa.opencl ,mesa.osmesa.osmesa ,mesa.osmesa.spirv2dxil)
-- mesa.spirv2dxil (mesa.spirv2dxil.debug ,mesa.spirv2dxil.dev ,mesa.spirv2dxil.drivers ,mesa.spirv2dxil.driversdev ,mesa.spirv2dxil.opencl ,mesa.spirv2dxil.osmesa ,mesa.spirv2dxil.spirv2dxil)
+```
+  systemd.services.prometheus-ipmi-exporter = {
+    serviceConfig.RestrictAddressFamilies = [
+      "AF_UNIX"
+    ];
+  };
+```
+
+When I deploy the service, all the required address families are there and everything works:
+
+```
+$ systemctl cat prometheus-ipmi-exporter.service | grep RestrictAddressFamilies
+RestrictAddressFamilies=AF_INET
+RestrictAddressFamilies=AF_INET6
+RestrictAddressFamilies=AF_UNIX
+```
+
+It seems the `AF_UNIX` family gets merged with other families specified in https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/monitoring/prometheus/exporters.nix#LL213C74-L213C74 . But I am not the expert :).
+
+I don't think we want to use `none` value here:
+> When "none" is specified, then all address families will be denied.
+
+- https://www.freedesktop.org/software/systemd/man/systemd.exec.html#RestrictAddressFamilies=
