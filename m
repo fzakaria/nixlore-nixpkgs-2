@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] add updateScript to various packages
-Date: Tue, 23 May 2023 15:17:28 +0000
-Message-ID: <231747.c1559650121@nixpkgs.nixlore.dev>
-In-Reply-To: <231747@nixpkgs.nixlore.dev>
-References: <231747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rav1e: 0.6.4 -> 0.6.6
+Date: Tue, 23 May 2023 21:58:44 +0000
+Message-ID: <231593.merged.1684879124@nixpkgs.nixlore.dev>
+In-Reply-To: <231593@nixpkgs.nixlore.dev>
+References: <231593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231747#issuecomment-1559650121
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231593
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/958
+Merged into staging as 00b68204b629673eed8df643977ba89a81d08a17.
