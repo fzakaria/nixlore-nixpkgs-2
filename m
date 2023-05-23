@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "andres-nav" <andres-nav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libxfce4ui, xfce4-panel: 4.18.3 -> 4.18.4
-Date: Tue, 23 May 2023 13:34:35 +0000
-Message-ID: <233536.merged.1684848875@nixpkgs.nixlore.dev>
-In-Reply-To: <233536@nixpkgs.nixlore.dev>
-References: <233536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openbugs: init at 3.2.3
+Date: Tue, 23 May 2023 13:34:54 +0000
+Message-ID: <233506.rc1202345754@nixpkgs.nixlore.dev>
+In-Reply-To: <233506.rc1202317422@nixpkgs.nixlore.dev>
+References: <233506@nixpkgs.nixlore.dev> <233506.rc1202317422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233536
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233506#discussion_r1202345754
+X-GitHub-Login: andres-nav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4645ea3569ab7cc4fdc617503f7e54655512a54c.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -917,6 +917,12 @@
+> [...]
+>      name = "André Silva";
+>    };
+> +  andresnav = {
+> +    email = "nix@andresnav.com";
+> +    github = "andres-nav";
+> +    githubId = 118762770;
+> +    name = "Andres Navarro";
+> +  };
+
+Thank you for your recommendations. I will fix them all. I am new to this :)
