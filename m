@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vulkan-caps-viewer: 3.29 -> 3.30
-Date: Tue, 23 May 2023 19:51:30 +0000
-Message-ID: <231838.c1560037375@nixpkgs.nixlore.dev>
-In-Reply-To: <231838@nixpkgs.nixlore.dev>
-References: <231838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: 379 -> 380
+Date: Tue, 23 May 2023 21:34:05 +0000
+Message-ID: <231979.merged.1684877645@nixpkgs.nixlore.dev>
+In-Reply-To: <231979@nixpkgs.nixlore.dev>
+References: <231979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231838#issuecomment-1560037375
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231979
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #233667
+Merged into staging as 7eb8a11448a710644f030c42cbe1b7aeb64f2780.
