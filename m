@@ -1,17 +1,19 @@
-From: "ford-perfect" <ford-perfect@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: evdi with kernel 6.2
-Date: Sun, 21 May 2023 17:56:31 +0000
-Message-ID: <225178.c1556241318@nixpkgs.nixlore.dev>
-In-Reply-To: <225178@nixpkgs.nixlore.dev>
-References: <225178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bring gnat6 back
+Date: Tue, 23 May 2023 02:29:07 +0000
+Message-ID: <225191.c1558409585@nixpkgs.nixlore.dev>
+In-Reply-To: <225191@nixpkgs.nixlore.dev>
+References: <225191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225178#issuecomment-1556241318
-X-GitHub-Login: ford-perfect
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191#issuecomment-1558409585
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's because of wrong CFLAGS:
-`CFLAGS="-isystem./include -isystem./include/uapi -Werror -Wextra -Wall -Wno-error=missing-field-initializers -Werror=sign-compare -Wmissing-prototypes -Wstrict-prototypes -Werror=discarded-qualifiers " ma>`
-in the pkg it's actually `  env.NIX_CFLAGS_COMPILE = "-Wno-error -Wno-error=sign-compare"` and I don't know why it's ignored. I posted in the [forum](https://discourse.nixos.org/t/building-evdi-for-displaylink-cflags-are-not-what-they-should-be/28299), maybe we get a response.
+> I feel like I'm still missing answers to some important questions here.
+> 
+>     1. Would this be a useful step towards obtaining a binary-free bootstrap of modern GNAT?  If so, how far away are we from such a bootstrap?  That would sidestep my concerns about packaging compilers only used by unmaintained software, because it provides another reason to keep it around.
+
+No, this is still using the same gnat4 binary originally from gentoo. If binary free bootstrapping is wanted I'm happy to look into it for gnat.
