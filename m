@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bun: 0.6.2 -> 0.6.3
-Date: Tue, 23 May 2023 09:22:55 +0000
-Message-ID: <233516.c1558892112@nixpkgs.nixlore.dev>
-In-Reply-To: <233516@nixpkgs.nixlore.dev>
-References: <233516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: switch back to release tarball
+Date: Tue, 23 May 2023 09:29:37 +0000
+Message-ID: <233550.c1558902371@nixpkgs.nixlore.dev>
+In-Reply-To: <233550@nixpkgs.nixlore.dev>
+References: <233550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233516#issuecomment-1558892112
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233550#issuecomment-1558902371
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build bun bun.passthru.tests
+> Once it is cached by hydra, you should not need to download all the `source` derivations anymore. unless there are references on them? I don't understand why this is supposed to be "broken".
+> 
+> https://termbin.com/t1gh
+
+See https://github.com/NixOS/nixpkgs/pull/232621#issuecomment-1557309679
