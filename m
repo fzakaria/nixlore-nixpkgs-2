@@ -1,23 +1,32 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ptman" <ptman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patray: fix segfault
-Date: Tue, 23 May 2023 12:29:36 +0000
-Message-ID: <233599.rc1202238977@nixpkgs.nixlore.dev>
-In-Reply-To: <233599.rc1202210324@nixpkgs.nixlore.dev>
-References: <233599@nixpkgs.nixlore.dev> <233599.rc1202210324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/azure-new: Fix small issues with scripts
+Date: Tue, 23 May 2023 12:37:07 +0000
+Message-ID: <233613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233599#discussion_r1202238977
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233613
+X-GitHub-Login: ptman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/patray/default.nix b/pkgs/tools/audio/patray/default.nix
-> @@ -29,11 +29,9 @@ python3.pkgs.buildPythonApplication rec {
->  
->    nativeBuildInputs = [ qt5.wrapQtAppsHook ];
->    postFixup = ''
-> -    wrapQtApp $out/bin/patray
-> +    wrapQtApp $out/bin/patray --prefix QT_PLUGIN_PATH : ${qt5.qtbase}/${qt5.qtbase.qtPluginPrefix}
+###### Description of changes
 
-I tried that but it didn't work.
+I had some problems creating azure vm images using the azure-new scripts. Here are some fixes.
+
+- Fixed #39523
+- Used variable instead of hardcoding in more places
+- Azure wants ssh-rsa format SSH public keys
+- Fixed deprecation
+- Updated system.stateVersion
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested on azure
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233613
+base-commit: 226be8a519e18880e5ddf218368780748f6d6677
