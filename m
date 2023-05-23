@@ -1,82 +1,42 @@
-From: "makuru-org" <makuru-org@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PGP is broken for yubikey
-Date: Tue, 23 May 2023 15:51:06 +0000
-Message-ID: <233638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inkcut: prepare for python 3.11
+Date: Tue, 23 May 2023 15:52:28 +0000
+Message-ID: <233639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233638
-X-GitHub-Login: makuru-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233639
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I use my yubikey and gpg --card-status cant read it, because pkgs.iccs is broken and cant be read, see error log.
+As 'python3' is [scheduled](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#cpython-update-schedule-python-cpython-update-schedule) to start pointing to that somewhere in June.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-programs.gnupg.agent = {
-  enable = true;
-  enableSSHSupport = true;
-};
+###### Description of changes
 
-2. rebuild ....
-3. Profit
+The dependency on 'sip' was changed to 08a26e45796e456278d75201fadb2498fe08dd7d out of caution, but it seems to work fine with the new default sip, so I changed that (`sip_4` does not build on python 3.11, and we probably shouldn't care)
 
-### Expected behavior
-```
-# gpg --card-status            
-Reader ...........:  [REDACTED]
-Application ID ...: [REDACTED]
-Application type .: OpenPGP
-Version ..........: 3.4
-Manufacturer .....: Yubico
-Serial number ....:  [REDACTED]
-Name of cardholder: [not set]
-Language prefs ...: [not set]
-Salutation .......: 
-URL of public key : [not set]
-Login data .......: [not set]
-Signature PIN ....: not forced
-Key attributes ...: rsa2048 rsa2048 rsa2048
-Max. PIN lengths .: 127 127 127
-PIN retry counter : 3 0 3
-Signature counter : 0
-KDF setting ......: off
-UIF setting ......: Sign=off Decrypt=off Auth=off
-Signature key ....: [none]
-Encryption key....: [none]
-Authentication key: [none]
-General key info..: [none]
-```
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+###### Things done
 
-### Additional context
-```
-May 23 17:19:05 nixos systemd[3299]: Started GnuPG cryptographic agent and passphrase cache.
-May 23 17:19:05 nixos gpg-agent[5080]: gpg-agent[5080]: WARNING: "--supervised" is a deprecated option
-May 23 17:19:05 nixos gpg-agent[5080]: gpg-agent (GnuPG) 2.3.7 starting in supervised mode.
-May 23 17:19:05 nixos gpg-agent[5080]: using fd 3 for std socket (/run/user/1000/gnupg/S.gpg-agent)
-May 23 17:19:05 nixos gpg-agent[5080]: listening on: std=3 extra=-1 browser=-1 ssh=-1
-May 23 17:19:05 nixos gpg-agent[5082]: scdaemon[5082]: ccid open error: skip
-May 23 17:19:14 nixos gpg-agent[5082]: scdaemon[5082]: ccid open error: skip
-
-```
-### Notify maintainers
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.112, NixOS, 22.11 (Raccoon), 22.11.4303.b0671cbf1e5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixos-22.11"`
- - channels(testuser): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/233638
+GitHub: https://github.com/NixOS/nixpkgs/pull/233639
+base-commit: 499cad7a722caf0bebb2a382a67fa39c992acebd
