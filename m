@@ -1,27 +1,15 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Add opentelemetry packages to python3Packages
-Date: Tue, 23 May 2023 05:16:08 +0000
-Message-ID: <227333.rc1201530266@nixpkgs.nixlore.dev>
-In-Reply-To: <227333.rc1195069461@nixpkgs.nixlore.dev>
-References: <227333@nixpkgs.nixlore.dev> <227333.rc1195069461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tensorflow-datasets: fix build
+Date: Tue, 23 May 2023 08:24:47 +0000
+Message-ID: <227127.c1558776238@nixpkgs.nixlore.dev>
+In-Reply-To: <227127@nixpkgs.nixlore.dev>
+References: <227127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227333#discussion_r1201530266
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227127#issuecomment-1558776238
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opentelemetry-test-utils/default.nix b/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  # and disable their tests. This prevents the cycle at the cost of building
-> +  # these packages twice, once with tests and once without. The duplication
-> +  # only exists at build-time, however, and is not present in the runtime
-> +  # closure of packages that use this.
-> +  opentelemetry-api = noPythonCheck (callPackage ../opentelemetry-api { });
-> +  opentelemetry-sdk = noPythonCheck (callPackage ../opentelemetry-sdk {
-> +    inherit opentelemetry-api;
-> +  });
-
-Thanks. Fixed!
+@ofborg build python310Packages.tensorflow-datasets
