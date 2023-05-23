@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-review: apply upstream patch
-Date: Tue, 23 May 2023 13:19:32 +0000
-Message-ID: <233468.c1559333446@nixpkgs.nixlore.dev>
-In-Reply-To: <233468@nixpkgs.nixlore.dev>
-References: <233468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/syncthing: turn into RFC42 style settings
+Date: Tue, 23 May 2023 13:22:49 +0000
+Message-ID: <233386.c1559341957@nixpkgs.nixlore.dev>
+In-Reply-To: <233386@nixpkgs.nixlore.dev>
+References: <233386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233468#issuecomment-1559333446
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233386#issuecomment-1559341957
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please give this a day or two, I am sure we can cut a release in that time.
+Correct, please write NixOS tests to figure out the right semantics for the fix if you cannot get someone to test your changes :)
