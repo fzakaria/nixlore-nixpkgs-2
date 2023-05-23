@@ -1,19 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thelounge: fix build
-Date: Tue, 23 May 2023 21:29:26 +0000
-Message-ID: <233511.r1440594192@nixpkgs.nixlore.dev>
-In-Reply-To: <233511@nixpkgs.nixlore.dev>
-References: <233511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aionotion: 2023.05.4 -> 2023.05.5
+Date: Tue, 23 May 2023 21:59:48 +0000
+Message-ID: <233417.merged.1684879188@nixpkgs.nixlore.dev>
+In-Reply-To: <233417@nixpkgs.nixlore.dev>
+References: <233417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233511#pullrequestreview-1440594192
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233417
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Merged into home-assistant as 9918bf29321e6c23fb2a905040db9c9a02dfa715.
