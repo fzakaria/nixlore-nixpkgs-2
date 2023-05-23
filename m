@@ -1,48 +1,19 @@
-From: "Yaya" <mak@nyantec.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-runner: 15.11.0 -> 16.0.1
-Date: Tue, 23 May 2023 09:51:37 +0000
-Message-ID: <233583.patch.f31fa5192bab@nixpkgs.nixlore.dev>
-In-Reply-To: <233583@nixpkgs.nixlore.dev>
-References: <233583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: prevent grammars referencing sources
+Date: Tue, 23 May 2023 09:51:58 +0000
+Message-ID: <233580.r1439202502@nixpkgs.nixlore.dev>
+In-Reply-To: <233580@nixpkgs.nixlore.dev>
+References: <233580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233583/commits/f31fa5192bab2489c458021ee969e8973a7f69c4
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233580#pullrequestreview-1439202502
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/gitlab-runner/-/blob/v16.0.1/CHANGELOG.md
----
- .../tools/continuous-integration/gitlab-runner/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index f38dd58438ba..38079cfb3a7f 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitLab, fetchurl, bash }:
- 
- let
--  version = "15.11.0";
-+  version = "16.0.1";
- in
- buildGoModule rec {
-   inherit version;
-@@ -17,13 +17,13 @@ buildGoModule rec {
-   # For patchShebangs
-   buildInputs = [ bash ];
- 
--  vendorHash = "sha256-4eSfNo5S/eottEN4AptGJq6pBDHkNud0Nj5GrqutADM=";
-+  vendorHash = "sha256-2z9mB/Dd5sLB2OgwfxUJ5Jfk6cWPc7TfS4WLaUeYDUg=";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "sha256-S4KdEepNWv8J5+r/GT8+8kAKU5fq2iwQU+qyoCY1s0o=";
-+    sha256 = "sha256-IGMZKrGtDyXj6SIiuoM7NE5MHfRUeVHI4YUNGVNIXw0=";
-   };
- 
-   patches = [
+Seems to achieve the goal, thank you
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
