@@ -1,40 +1,56 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mindustry: 143.1 -> 144.3
-Date: Tue, 23 May 2023 06:36:27 +0000
-Message-ID: <233553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mindustry: 143.1 -> 144.3
+Date: Tue, 23 May 2023 06:36:28 +0000
+Message-ID: <233553.patch.2e831c6c8a2f@nixpkgs.nixlore.dev>
+In-Reply-To: <233553@nixpkgs.nixlore.dev>
+References: <233553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233553/commits/2e831c6c8a2fac898b0babc8ad00ed7170bd8b2c
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/Anuken/Mindustry/releases/tag/v144.3
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233553
-base-commit: 9f959e71548103122f028a8f3b5fe86dc529dae5
+ pkgs/games/mindustry/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+index ad433de83661..b6d1eff817e4 100644
+--- a/pkgs/games/mindustry/default.nix
++++ b/pkgs/games/mindustry/default.nix
+@@ -37,7 +37,7 @@
+ 
+ let
+   pname = "mindustry";
+-  version = "143.1";
++  version = "144.3";
+   buildVersion = makeBuildVersion version;
+ 
+   selectedGlew = if enableWayland then glew-egl else glew;
+@@ -46,13 +46,13 @@ let
+     owner = "Anuken";
+     repo = "Mindustry";
+     rev = "v${version}";
+-    hash = "sha256-p6HxccLg+sjFW+ZGGTfo5ZvOIs6lKjub88kX/iaBres=";
++    hash = "sha256-IXwrBaj0gweaaHefO/LyqEW4a3fBLfySSYPHBhRMVo8=";
+   };
+   Arc = fetchFromGitHub {
+     owner = "Anuken";
+     repo = "Arc";
+     rev = "v${version}";
+-    hash = "sha256-fbFjelwqBRadcUmbW3/oDnhmNAjTj660qB5WwXugIIU=";
++    hash = "sha256-nH/sHRWMdX6ieh2EWfD0wAn87E2ZkqZX+9zt2vKYPcE=";
+   };
+   soloud = fetchFromGitHub {
+     owner = "Anuken";
+@@ -131,7 +131,7 @@ let
+         | sh
+     '';
+     outputHashMode = "recursive";
+-    outputHash = "sha256-uxnW5AqX6PazqHJYLuF/By5qpev8Se+992jCyacogSY=";
++    outputHash = "sha256-vZc8T7Hk1DLHYgqj8zxKUP2NPXumRxuheMk21Sh2TZY=";
+   };
+ 
+ in
