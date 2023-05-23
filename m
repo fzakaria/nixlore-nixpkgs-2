@@ -1,26 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.requests-pkcs12: 1.15 -> 1.16
-Date: Tue, 23 May 2023 11:15:28 +0000
-Message-ID: <233598.c1559087350@nixpkgs.nixlore.dev>
-In-Reply-To: <233598@nixpkgs.nixlore.dev>
-References: <233598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.glean-sdk: unvendor lmdb
+Date: Tue, 23 May 2023 11:19:00 +0000
+Message-ID: <233593.rc1202113334@nixpkgs.nixlore.dev>
+In-Reply-To: <233593.rc1202106051@nixpkgs.nixlore.dev>
+References: <233593@nixpkgs.nixlore.dev> <233593.rc1202106051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233598#issuecomment-1559087350
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233593#discussion_r1202113334
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233598` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/glean-sdk/default.nix b/pkgs/development/python-modules/glean-sdk/default.nix
+> @@ -57,6 +65,10 @@ buildPythonPackage rec {
+>      "test_flipping_upload_enabled_respects_order_of_events"
+>    ];
+>  
+> +  postInstallCheck = lib.optionalString (stdenv.hostPlatform.parsed.kernel.execFormat == lib.systems.parse.execFormats.elf) ''
+> +    readelf -a $out/${python.sitePackages}/glean/libglean_ffi.so | grep -F 'Shared library: [liblmdb.so'
 
-  8 packages built:
-
-- python310Packages.pytenable
-- python310Packages.pytenable.dist
-- python310Packages.requests-pkcs12
-- python310Packages.requests-pkcs12.dist
-- python311Packages.pytenable
-- python311Packages.pytenable.dist
-- python311Packages.requests-pkcs12
-- python311Packages.requests-pkcs12.dist
+No? -q would just make the result not show up in the output, but I think it's fine if it does — it helps make it clear what's going on.
