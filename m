@@ -1,17 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-2311: Add placeholder entries
-Date: Tue, 23 May 2023 07:32:08 +0000
-Message-ID: <233546.c1558697021@nixpkgs.nixlore.dev>
-In-Reply-To: <233546@nixpkgs.nixlore.dev>
-References: <233546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.151 -> 0.0.154
+Date: Tue, 23 May 2023 07:33:26 +0000
+Message-ID: <233539.c1558699191@nixpkgs.nixlore.dev>
+In-Reply-To: <233539@nixpkgs.nixlore.dev>
+References: <233539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233546#issuecomment-1558697021
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233539#issuecomment-1558699191
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> release instructions
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-Do you mean the [release-wiki](https://github.com/NixOS/release-wiki)? It sounds like the 953b5d1 commit is mentioned [here](https://github.com/NixOS/release-wiki/blob/6c311f468ec338d8cb1e58169b8dff7a1ed97591/src/Branch-Off.md?plain=1#L128) :thinking:
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-233539-to-release-22.11 origin/release-22.11
+cd .worktree/backport-233539-to-release-22.11
+git checkout -b backport-233539-to-release-22.11
+ancref=$(git merge-base b956863fd33aeb2419bc3bc88339c81512653f39 3869deb3ab7e12478e09ddabfda2059684c17249)
+git cherry-pick -x $ancref..3869deb3ab7e12478e09ddabfda2059684c17249
+```
