@@ -1,45 +1,77 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "MaxHearnden" <maxoscarhearnden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] msbuild: always use shared library from dotnet-sdk
-Date: Tue, 23 May 2023 20:45:11 +0000
-Message-ID: <233675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] msbuild: always use shared library from dotnet-sdk
+Date: Tue, 23 May 2023 20:45:12 +0000
+Message-ID: <233675.patch.a3ec8a5128b5@nixpkgs.nixlore.dev>
+In-Reply-To: <233675@nixpkgs.nixlore.dev>
+References: <233675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233675/commits/a3ec8a5128b52a7a5048b97cdcc1106e2e3f8c75
 X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This changes the use of .so to use the more generic stdenv.hostPlatform.extensions.sharedLibrary.
-This also overrides mono/build/extract_and_copy_hostfxr.sh which uses the internet and is x86 specific.
-
-I also changed the platforms for roslyn, I am unsure why it was Linux only to start with
-
-fixes https://github.com/NixOS/nixpkgs/issues/233570
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This changes the use of .so to use the more generic
+stdenv.hostPlatform.extensions.sharedLibrary.
+This also overrides mono/build/extract_and_copy_hostfxr.sh which uses
+the internet and is x86 specific.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233675
-base-commit: b1a6fd2318766fd9b5d48c7b0ba58c7880ab068e
+ pkgs/development/compilers/roslyn/default.nix        |  1 -
+ .../tools/build-managers/msbuild/default.nix         | 12 ++++++++++--
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/roslyn/default.nix b/pkgs/development/compilers/roslyn/default.nix
+index dc98dce8b2b5..4fa028bc00ef 100644
+--- a/pkgs/development/compilers/roslyn/default.nix
++++ b/pkgs/development/compilers/roslyn/default.nix
+@@ -62,7 +62,6 @@ buildDotnetModule rec {
+     description = ".NET C# and Visual Basic compiler";
+     homepage = "https://github.com/dotnet/roslyn";
+     mainProgram = "csc";
+-    platforms = platforms.linux;
+     license = licenses.mit;
+     maintainers = with maintainers; [ corngood ];
+   };
+diff --git a/pkgs/development/tools/build-managers/msbuild/default.nix b/pkgs/development/tools/build-managers/msbuild/default.nix
+index afb07553eb00..83cdcead353f 100644
+--- a/pkgs/development/tools/build-managers/msbuild/default.nix
++++ b/pkgs/development/tools/build-managers/msbuild/default.nix
+@@ -21,6 +21,8 @@ let
+     </configuration>
+   '';
+ 
++  inherit (stdenv.hostPlatform.extensions) sharedLibrary;
++
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -78,12 +80,18 @@ stdenv.mkDerivation rec {
+     mv artifacts/msbuild artifacts/mono-msbuild
+     chmod +x artifacts/mono-msbuild/MSBuild.dll
+ 
+-    ln -s $(find ${dotnet-sdk} -name libhostfxr.so) artifacts/mono-msbuild/SdkResolvers/Microsoft.DotNet.MSBuildSdkResolver/
++    # The provided libhostfxr.dylib is for x86_64-darwin, so we remove it
++    rm artifacts/mono-msbuild/SdkResolvers/Microsoft.DotNet.MSBuildSdkResolver/libhostfxr.dylib
++
++    ln -s $(find ${dotnet-sdk} -name libhostfxr${sharedLibrary}) artifacts/mono-msbuild/SdkResolvers/Microsoft.DotNet.MSBuildSdkResolver/
+ 
+     # overwrite the file
+     echo "#!${stdenv.shell}" > eng/common/dotnet-install.sh
+     echo "#!${stdenv.shell}" > mono/build/get_sdk_files.sh
+ 
++    # Prevent msbuild from downloading a new libhostfxr
++    echo "#!${stdenv.shell}" > mono/build/extract_and_copy_hostfxr.sh
++
+     mkdir -p mono/dotnet-overlay/msbuild-bin
+     cp ${dotnet-sdk}/sdk/*/{Microsoft.NETCoreSdk.BundledVersions.props,RuntimeIdentifierGraph.json} mono/dotnet-overlay/msbuild-bin
+ 
+@@ -102,7 +110,7 @@ stdenv.mkDerivation rec {
+       --set-default MONO_GC_PARAMS "nursery-size=64m" \
+       --add-flags "$out/lib/mono/msbuild/15.0/bin/MSBuild.dll"
+ 
+-    ln -s $(find ${dotnet-sdk} -name libhostfxr.so) $out/lib/mono/msbuild/Current/bin/SdkResolvers/Microsoft.DotNet.MSBuildSdkResolver/
++    ln -s $(find ${dotnet-sdk} -name libhostfxr${sharedLibrary}) $out/lib/mono/msbuild/Current/bin/SdkResolvers/Microsoft.DotNet.MSBuildSdkResolver/
+   '';
+ 
+   doInstallCheck = true;
