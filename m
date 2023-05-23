@@ -1,17 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blahaj: 2.0.1 -> 2.0.2
-Date: Tue, 23 May 2023 14:47:59 +0000
-Message-ID: <233616.r1439896590@nixpkgs.nixlore.dev>
+Date: Tue, 23 May 2023 14:48:00 +0000
+Message-ID: <233616.merged.1684853280@nixpkgs.nixlore.dev>
 In-Reply-To: <233616@nixpkgs.nixlore.dev>
 References: <233616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233616#pullrequestreview-1439896590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233616
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Merged into master as 37c4dbccddfa1a559b5bc10545a86a0fd3b0b316.
