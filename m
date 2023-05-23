@@ -1,17 +1,19 @@
-From: "ErinvanderVeen" <ErinvanderVeen@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] topiary: 0.2.0 -> 0.2.1
-Date: Tue, 23 May 2023 12:18:38 +0000
-Message-ID: <233602.r1439555248@nixpkgs.nixlore.dev>
-In-Reply-To: <233602@nixpkgs.nixlore.dev>
-References: <233602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nym: 0.11.0 -> 1.1.21
+Date: Tue, 23 May 2023 12:19:22 +0000
+Message-ID: <233608.c1559186791@nixpkgs.nixlore.dev>
+In-Reply-To: <233608@nixpkgs.nixlore.dev>
+References: <233608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233602#pullrequestreview-1439555248
-X-GitHub-Login: ErinvanderVeen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233608#issuecomment-1559186791
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 233608` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: ErinvanderVeen <ErinvanderVeen@users.noreply.github.com>
+  1 package failed to build:
+
+- nym
