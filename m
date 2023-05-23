@@ -1,15 +1,25 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx(Mainline|Quic): 1.25.0
-Date: Tue, 23 May 2023 16:42:39 +0000
-Message-ID: <233646.c1559805655@nixpkgs.nixlore.dev>
-In-Reply-To: <233646@nixpkgs.nixlore.dev>
-References: <233646@nixpkgs.nixlore.dev>
+Subject: wakatime recogenize NixOS as Unknown OS
+Date: Tue, 23 May 2023 16:43:10 +0000
+Message-ID: <233647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233646#issuecomment-1559805655
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233647
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-considering it's mainline now and h3 is no longer experimental, would it make sense to build the http3 module by default?
+Comes from <https://github.com/wakatime/wakatime-cli/issues/885>
+
+**Actual behavior (what went wrong)**:
+
+![Screenshot from 2023-05-24 00-35-27](https://github.com/wakatime/wakatime-cli/assets/32936898/6363bca9-1199-48cd-ae80-0cb4d8da0f86)
+
+**Environment**:
+
+- OS: linux (NixOS)
+- Platform: x86_64
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/233647
