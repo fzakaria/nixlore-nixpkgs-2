@@ -1,56 +1,17 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/proxmox-image: fix qemu build failure
-Date: Tue, 23 May 2023 00:43:10 +0000
-Message-ID: <233517.patch.6a20c1325880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/proxmox-image: fix qemu build failure
+Date: Tue, 23 May 2023 00:47:20 +0000
+Message-ID: <233517.c1558285190@nixpkgs.nixlore.dev>
 In-Reply-To: <233517@nixpkgs.nixlore.dev>
 References: <233517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233517/commits/6a20c1325880ff0f4d894fa4d008d901ceac4529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233517#issuecomment-1558285190
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/proxmox-image.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Manual seems to be broken on master. Even AWS images fail to build. This patch applied on top of 7084250df3d7f9735087d3234407f3c1fc2400e3 from yesterday works fine.
 
-diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
-index 82b33a341799..b5d4ecd02683 100644
---- a/nixos/modules/virtualisation/proxmox-image.nix
-+++ b/nixos/modules/virtualisation/proxmox-image.nix
-@@ -187,20 +187,20 @@ with lib;
-           guestAgentSupport = false;
-         }).overrideAttrs ( super: rec {
- 
--          version = "7.0.0";
-+          version = "7.2.1";
-           src = pkgs.fetchurl {
-             url= "https://download.qemu.org/qemu-${version}.tar.xz";
--            sha256 = "sha256-9rN1x5UfcoQCeYsLqrsthkeMpT1Eztvvq74cRr9G+Dk=";
-+            sha256 = "sha256-jIVpms+dekOl/immTN1WNwsMLRrQdLr3CYqCTReq1zs=";
-           };
-           patches = [
-             # Proxmox' VMA tool is published as a particular patch upon QEMU
-             (pkgs.fetchpatch {
-               url =
-                 let
--                  rev = "1976ca460796f28447b41e3618e5c1e234035dd5";
--                  path = "debian/patches/pve/0026-PVE-Backup-add-vma-backup-format-code.patch";
-+                  rev = "abb04bb6272c1202ca9face0827917552b9d06f6";
-+                  path = "debian/patches/pve/0027-PVE-Backup-add-vma-backup-format-code.patch";
-                 in "https://git.proxmox.com/?p=pve-qemu.git;a=blob_plain;hb=${rev};f=${path}";
--              hash = "sha256-2Dz+ceTwrcyYYxi76RtyY3v15/2pwGcDhFuoZWlgbjc=";
-+              hash = "sha256-3d0HHdvaExCry6zcULnziYnWIAnn24vECkI4sjj2BMg=";
-             })
- 
-             # Proxmox' VMA tool uses O_DIRECT which fails on tmpfs
-@@ -220,6 +220,7 @@ with lib;
-           ];
- 
-           buildInputs = super.buildInputs ++ [ pkgs.libuuid ];
-+          nativeBuildInputs = super.nativeBuildInputs ++ [ pkgs.perl ];
- 
-         });
-       in
+Edit(@bobby285271): Hi, manual should be fixed by 44b98d80ea6a56ccc1838aa0ac9e891de9130913, I re-triggered the CI and it should be passing now.
