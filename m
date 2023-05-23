@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frida-tools: init at 12.1.2
-Date: Tue, 23 May 2023 11:50:05 +0000
-Message-ID: <231229.rc1202160945@nixpkgs.nixlore.dev>
-In-Reply-To: <231229.patch.d5994dc91c22@nixpkgs.nixlore.dev>
-References: <231229@nixpkgs.nixlore.dev> <231229.patch.d5994dc91c22@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/no-x-libs: fix gst_all_1.gst_plugins_good
+Date: Tue, 23 May 2023 12:56:25 +0000
+Message-ID: <231185.c1559269839@nixpkgs.nixlore.dev>
+In-Reply-To: <231185@nixpkgs.nixlore.dev>
+References: <231185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231229#discussion_r1202160945
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231185#issuecomment-1559269839
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/frida-python/default.nix b/pkgs/development/python-modules/frida-python/default.nix
-> @@ -0,0 +1,41 @@
-> +{ lib, stdenv, fetchurl, fetchPypi, buildPythonPackage, typing-extensions, }:
-
-```suggestion
-{ lib, stdenv, fetchurl, fetchPypi, buildPythonPackage, typing-extensions }:
-
-```
+I don't really know how to test this, unfortunately
