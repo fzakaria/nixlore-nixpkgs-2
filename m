@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sccache: 0.4.2 -> 0.5.0
-Date: Tue, 23 May 2023 11:41:21 +0000
-Message-ID: <233604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sccache: 0.4.2 -> 0.5.0
+Date: Tue, 23 May 2023 11:41:22 +0000
+Message-ID: <233604.patch.234dc5956c42@nixpkgs.nixlore.dev>
+In-Reply-To: <233604@nixpkgs.nixlore.dev>
+References: <233604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233604/commits/234dc5956c42e9afd5a79638f9b61071f5924391
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,32 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/mozilla/sccache/compare/v0.4.2...v0.5.0
 
 Changelog: https://github.com/mozilla/sccache/releases/tag/v0.5.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233604
-base-commit: 773fa128c1feb45021cc2f06eea5e36e955b4057
+ pkgs/development/tools/misc/sccache/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/sccache/default.nix b/pkgs/development/tools/misc/sccache/default.nix
+index 0a5bcb699ea9..922cc63716c9 100644
+--- a/pkgs/development/tools/misc/sccache/default.nix
++++ b/pkgs/development/tools/misc/sccache/default.nix
+@@ -1,17 +1,17 @@
+ { lib, fetchFromGitHub, rustPlatform, pkg-config, openssl, stdenv, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  version = "0.4.2";
++  version = "0.5.0";
+   pname = "sccache";
+ 
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "sccache";
+     rev = "v${version}";
+-    sha256 = "sha256-OXCR052syGpqeIHviKAqS5LEAt8epdlFFarkVdmfa0I=";
++    sha256 = "sha256-WAIF+X+kwab/my7bineBsWImnHXKne1Suw+b8VM3xUg=";
+   };
+ 
+-  cargoSha256 = "sha256-hYNnzVhw0yCqgRcRJCZusuY+g+MZn1DD5pfDTJlTv+w=";
++  cargoSha256 = "sha256-3+KxoSrZzrn/H4ZWB+jlZTMPo3EkKv/Z/gvBap1sMyg=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
