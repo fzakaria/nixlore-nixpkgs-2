@@ -1,25 +1,17 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluej: 5.0.3 -> 5.1.0
-Date: Tue, 23 May 2023 13:37:12 +0000
-Message-ID: <232391.rc1202349593@nixpkgs.nixlore.dev>
-In-Reply-To: <232391.rc1202343495@nixpkgs.nixlore.dev>
-References: <232391@nixpkgs.nixlore.dev> <232391.rc1202343495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyperscan: init at 0.2.2
+Date: Tue, 23 May 2023 13:47:27 +0000
+Message-ID: <232314.r1439753851@nixpkgs.nixlore.dev>
+In-Reply-To: <232314@nixpkgs.nixlore.dev>
+References: <232314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232391#discussion_r1202349593
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232314#pullrequestreview-1439753851
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/openjfx/17.nix b/pkgs/development/compilers/openjdk/openjfx/17.nix
-> @@ -14,6 +14,18 @@ let
->      java = openjdk17_headless;
->    });
->  
-> +  dashed-icu-version = lib.concatStringsSep "-" (lib.splitString "." (lib.getVersion icu71));
-> +  underscored-icu-version = lib.concatStringsSep "_" (lib.splitString "." (lib.getVersion icu71));
-> +  icu-data = fetchurl {
-> +      url = "https://github.com/unicode-org/icu/releases/download/release-${dashed-icu-version}/icu4c-${underscored-icu-version}-data-bin-l.zip";
+Approved.
 
-Applied, thanks.
+Reviewed-by: vlaci <vlaci@users.noreply.github.com>
