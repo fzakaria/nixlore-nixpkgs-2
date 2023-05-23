@@ -1,38 +1,35 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patray: fix segfault
-Date: Tue, 23 May 2023 11:09:50 +0000
-Message-ID: <233599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patray: fix segfault
+Date: Tue, 23 May 2023 11:09:51 +0000
+Message-ID: <233599.patch.8fbf4aa9bec5@nixpkgs.nixlore.dev>
+In-Reply-To: <233599@nixpkgs.nixlore.dev>
+References: <233599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233599/commits/8fbf4aa9bec5fd2c5545ba1b0e7b1769bd1ed4a9
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233599
-base-commit: 93581dbb574af0b5142638a559aa66db1ddc4042
+ pkgs/tools/audio/patray/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/audio/patray/default.nix b/pkgs/tools/audio/patray/default.nix
+index 5f86f1b88557..eceb8c8b17bc 100644
+--- a/pkgs/tools/audio/patray/default.nix
++++ b/pkgs/tools/audio/patray/default.nix
+@@ -29,11 +29,9 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   nativeBuildInputs = [ qt5.wrapQtAppsHook ];
+   postFixup = ''
+-    wrapQtApp $out/bin/patray
++    wrapQtApp $out/bin/patray --prefix QT_PLUGIN_PATH : ${qt5.qtbase}/${qt5.qtbase.qtPluginPrefix}
+   '';
+ 
+-
+-
+   meta = with lib; {
+     description = "Yet another tray pulseaudio frontend";
+     homepage = "https://github.com/pohmelie/patray";
