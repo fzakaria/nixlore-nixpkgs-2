@@ -1,40 +1,48 @@
-From: "chiroptical" <chiroptical@users.noreply.github.com>
+From: "Barry Moore" <chiroptical@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gleam: 0.28.3 -> 0.29.0
-Date: Tue, 23 May 2023 15:01:15 +0000
-Message-ID: <233627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gleam: 0.28.3 -> 0.29.0
+Date: Tue, 23 May 2023 15:01:16 +0000
+Message-ID: <233627.patch.ae55f321ff8d@nixpkgs.nixlore.dev>
+In-Reply-To: <233627@nixpkgs.nixlore.dev>
+References: <233627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233627/commits/ae55f321ff8d8c536545fe4c1b267df577378cd5
 X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Release notes: https://gleam.run/news/v0.29-gleam-gets-autocompletion
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233627
-base-commit: 37c4dbccddfa1a559b5bc10545a86a0fd3b0b316
+ pkgs/development/compilers/gleam/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
+index c242006467db..58069a4a7939 100644
+--- a/pkgs/development/compilers/gleam/default.nix
++++ b/pkgs/development/compilers/gleam/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gleam";
+-  version = "0.28.3";
++  version = "0.29.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gleam-lang";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-3uHR6W2Vbqen9e6OXEFFl91/LzXCix4alnprFB36yes=";
++    hash = "sha256-qGFF6Q1cY2hDb2TycB39RY7RAIJica0y6ju76NeIplY=";
+   };
+ 
+   nativeBuildInputs = [ git pkg-config ];
+@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [ openssl ] ++
+     lib.optionals stdenv.isDarwin [ Security libiconv ];
+ 
+-  cargoHash = "sha256-3+Jb/POABFIBkKpaTD9JDc1vrDzsJe9mGRBQR3UnDAg=";
++  cargoHash = "sha256-/WIM7DhnfPlo/DGoTSEHON+et55h364V++VHU8Olvuc=";
+ 
+   meta = with lib; {
+     description = "A statically typed language for the Erlang VM";
