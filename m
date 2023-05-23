@@ -1,18 +1,17 @@
-From: "chronicc" <chronicc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode crashes when moving a file via drag & drop
-Date: Tue, 23 May 2023 12:31:22 +0000
-Message-ID: <233576.c1559206774@nixpkgs.nixlore.dev>
-In-Reply-To: <233576@nixpkgs.nixlore.dev>
-References: <233576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.glean-sdk: unvendor lmdb
+Date: Tue, 23 May 2023 12:57:29 +0000
+Message-ID: <233593.r1439641790@nixpkgs.nixlore.dev>
+In-Reply-To: <233593@nixpkgs.nixlore.dev>
+References: <233593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233576#issuecomment-1559206774
-X-GitHub-Login: chronicc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233593#pullrequestreview-1439641790
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vscode also crashes on the nixos-23.05 branch. I have found a situation which always crashes it.
-When I try to move a file via drag&drop into another folder inside of my repository via the vscode gui, the editor crashes immediately with the same errors.
+Approved.
 
-I've updated the issue with the new informations.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
