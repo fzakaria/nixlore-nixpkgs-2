@@ -1,39 +1,17 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-extension-manager: add Meson build flags
-Date: Tue, 23 May 2023 10:53:41 +0000
-Message-ID: <233596.patch.467bc9bee9ce@nixpkgs.nixlore.dev>
-In-Reply-To: <233596@nixpkgs.nixlore.dev>
-References: <233596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pv-migrate: add shell completions
+Date: Tue, 23 May 2023 11:04:28 +0000
+Message-ID: <233586.r1439390856@nixpkgs.nixlore.dev>
+In-Reply-To: <233586@nixpkgs.nixlore.dev>
+References: <233586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233596/commits/467bc9bee9ce72fd639788fa0c6a8f21ff4a6869
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233586#pullrequestreview-1439390856
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The added flags are for more appropriate error messages.
----
- .../misc/gnome-extension-manager/default.nix             | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/misc/gnome-extension-manager/default.nix b/pkgs/applications/misc/gnome-extension-manager/default.nix
-index fd85333ba44d..4b9a5ec50f60 100644
---- a/pkgs/applications/misc/gnome-extension-manager/default.nix
-+++ b/pkgs/applications/misc/gnome-extension-manager/default.nix
-@@ -54,6 +54,15 @@ stdenv.mkDerivation rec {
-     text-engine
-   ];
- 
-+  mesonFlags = let
-+    packageDistributor = lib.head meta.maintainers;
-+  in [
-+    (lib.mesonOption "package" "Nix")
-+
-+    # Just hope the name doesn't come with a space.
-+    (lib.mesonOption "distributor" packageDistributor.github)
-+  ];
-+
-   meta = with lib; {
-     description = "Desktop app for managing GNOME shell extensions";
-     homepage = "https://github.com/mjakeman/extension-manager";
+Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>
