@@ -1,41 +1,43 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] epub2txt2: use makeFlags instead of preConfigure, add mainProgram
-Date: Tue, 23 May 2023 08:19:52 +0000
-Message-ID: <233569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epub2txt2: use makeFlags instead of preConfigure, add mainProgram
+Date: Tue, 23 May 2023 08:19:53 +0000
+Message-ID: <233569.patch.5eb54a1cfbc7@nixpkgs.nixlore.dev>
+In-Reply-To: <233569@nixpkgs.nixlore.dev>
+References: <233569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233569/commits/5eb54a1cfbc7d11ff91f6c4e6e63c0537998884c
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-cc @leonidbelyaev
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233569
-base-commit: c9fb720d6a683fbf800de58cb6c9eee4409b5f95
+ pkgs/tools/text/epub2txt2/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/text/epub2txt2/default.nix b/pkgs/tools/text/epub2txt2/default.nix
+index b648d706e5fa..c8645fc5fe2a 100644
+--- a/pkgs/tools/text/epub2txt2/default.nix
++++ b/pkgs/tools/text/epub2txt2/default.nix
+@@ -11,12 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-zzcig5XNh9TqUHginsfoC47WrKavqi6k6ezir+OOMJk=";
+   };
+ 
+-  preConfigure = ''
+-   sed -i Makefile -e 's!DESTDIR)!out)!'
+-   sed -i Makefile -e 's!/usr!!'
+-  '';
+-
+-  makeFlags = [ "CC:=$(CC)" ];
++  makeFlags = [ "CC:=$(CC)" "PREFIX:=$(out)" ];
+ 
+   meta = {
+     description = "A simple command-line utility for Linux, for extracting text from EPUB documents.";
+@@ -24,5 +19,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl3Only;
+     platforms = lib.platforms.unix;
+     maintainers = [ lib.maintainers.leonid ];
++    mainProgram = "epub2txt";
+   };
+ }
