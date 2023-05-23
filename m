@@ -1,47 +1,174 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "purin" <purin@aurelia.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/jellyfin: add data dir options
-Date: Tue, 23 May 2023 13:04:46 +0000
-Message-ID: <233617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jellyfin: add data dir options
+Date: Tue, 23 May 2023 13:04:47 +0000
+Message-ID: <233617.patch.55a0c2ed0954@nixpkgs.nixlore.dev>
+In-Reply-To: <233617@nixpkgs.nixlore.dev>
+References: <233617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233617/commits/55a0c2ed09549f91f6214192fb420d3ea69abb3d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-add `dataDir` and `cacheDir` as options to the module for jellyfin
-`dataDir` is useful for jellyfin as theres no current way to manage jellyfin config with nix, the management of its state should be easy.
-
-this should close #141367
-
-`cacheDir` is included because it was mentioned in the relavent issue.
-they both default to existing behaviour so this should not impact current users.
-
-systemd tmpfile rules are used to ensure the paths exist with the right permissions so the previously related entries in the service config are removed
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233617
-base-commit: d30264c2691128adc261d7c9388033645f0e742b
+ nixos/modules/services/misc/jellyfin.nix | 138 +++++++++++++----------
+ 1 file changed, 78 insertions(+), 60 deletions(-)
+
+diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+index 2a4483199d7d..3c23892f6cd2 100644
+--- a/nixos/modules/services/misc/jellyfin.nix
++++ b/nixos/modules/services/misc/jellyfin.nix
+@@ -31,6 +31,22 @@ in
+         description = lib.mdDoc "Group under which jellyfin runs.";
+       };
+ 
++      dataDir = mkOption {
++        type = types.path;
++        default = "/var/lib/jellyfin";
++        description = lib.mdDoc ''
++          Jellyfin data directory.
++        '';
++      };
++
++      cacheDir = mkOption {
++        type = types.path;
++        default = "/var/cache/jellyfin";
++        description = lib.mdDoc ''
++          Jellyfin cache data directory.
++        '';
++      };
++
+       openFirewall = mkOption {
+         type = types.bool;
+         default = false;
+@@ -44,66 +60,68 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
+-    systemd.services.jellyfin = {
+-      description = "Jellyfin Media Server";
+-      after = [ "network.target" ];
+-      wantedBy = [ "multi-user.target" ];
+-
+-      # This is mostly follows: https://github.com/jellyfin/jellyfin/blob/master/fedora/jellyfin.service
+-      # Upstream also disable some hardenings when running in LXC, we do the same with the isContainer option
+-      serviceConfig = rec {
+-        Type = "simple";
+-        User = cfg.user;
+-        Group = cfg.group;
+-        StateDirectory = "jellyfin";
+-        StateDirectoryMode = "0700";
+-        CacheDirectory = "jellyfin";
+-        CacheDirectoryMode = "0700";
+-        UMask = "0077";
+-        WorkingDirectory = "/var/lib/jellyfin";
+-        ExecStart = "${cfg.package}/bin/jellyfin --datadir '/var/lib/${StateDirectory}' --cachedir '/var/cache/${CacheDirectory}'";
+-        Restart = "on-failure";
+-        TimeoutSec = 15;
+-        SuccessExitStatus = ["0" "143"];
+-
+-        # Security options:
+-        NoNewPrivileges = true;
+-        SystemCallArchitectures = "native";
+-        # AF_NETLINK needed because Jellyfin monitors the network connection
+-        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" "AF_NETLINK" ];
+-        RestrictNamespaces = !config.boot.isContainer;
+-        RestrictRealtime = true;
+-        RestrictSUIDSGID = true;
+-        ProtectControlGroups = !config.boot.isContainer;
+-        ProtectHostname = true;
+-        ProtectKernelLogs = !config.boot.isContainer;
+-        ProtectKernelModules = !config.boot.isContainer;
+-        ProtectKernelTunables = !config.boot.isContainer;
+-        LockPersonality = true;
+-        PrivateTmp = !config.boot.isContainer;
+-        # needed for hardware acceleration
+-        PrivateDevices = false;
+-        PrivateUsers = true;
+-        RemoveIPC = true;
+-
+-        SystemCallFilter = [
+-          "~@clock"
+-          "~@aio"
+-          "~@chown"
+-          "~@cpu-emulation"
+-          "~@debug"
+-          "~@keyring"
+-          "~@memlock"
+-          "~@module"
+-          "~@mount"
+-          "~@obsolete"
+-          "~@privileged"
+-          "~@raw-io"
+-          "~@reboot"
+-          "~@setuid"
+-          "~@swap"
+-        ];
+-        SystemCallErrorNumber = "EPERM";
++    systemd = {
++      tmpfiles.rules = [
++        "d '${cfg.dataDir}' 0700 ${cfg.user} ${cfg.group} - -"
++        "d '${cfg.cacheDir}' 0700 ${cfg.user} ${cfg.group} - -"
++      ];
++      services.jellyfin = {
++        description = "Jellyfin Media Server";
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++
++        # This is mostly follows: https://github.com/jellyfin/jellyfin/blob/master/fedora/jellyfin.service
++        # Upstream also disable some hardenings when running in LXC, we do the same with the isContainer option
++        serviceConfig = rec {
++          Type = "simple";
++          User = cfg.user;
++          Group = cfg.group;
++          UMask = "0077";
++          WorkingDirectory = cfg.dataDir;
++          ExecStart = "${cfg.package}/bin/jellyfin --datadir '${cfg.dataDir}' --cachedir '${cfg.cacheDir}'";
++          Restart = "on-failure";
++          TimeoutSec = 15;
++          SuccessExitStatus = ["0" "143"];
++
++          # Security options:
++          NoNewPrivileges = true;
++          SystemCallArchitectures = "native";
++          # AF_NETLINK needed because Jellyfin monitors the network connection
++          RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" "AF_NETLINK" ];
++          RestrictNamespaces = !config.boot.isContainer;
++          RestrictRealtime = true;
++          RestrictSUIDSGID = true;
++          ProtectControlGroups = !config.boot.isContainer;
++          ProtectHostname = true;
++          ProtectKernelLogs = !config.boot.isContainer;
++          ProtectKernelModules = !config.boot.isContainer;
++          ProtectKernelTunables = !config.boot.isContainer;
++          LockPersonality = true;
++          PrivateTmp = !config.boot.isContainer;
++          # needed for hardware acceleration
++          PrivateDevices = false;
++          PrivateUsers = true;
++          RemoveIPC = true;
++
++          SystemCallFilter = [
++            "~@clock"
++            "~@aio"
++            "~@chown"
++            "~@cpu-emulation"
++            "~@debug"
++            "~@keyring"
++            "~@memlock"
++            "~@module"
++            "~@mount"
++            "~@obsolete"
++            "~@privileged"
++            "~@raw-io"
++            "~@reboot"
++            "~@setuid"
++            "~@swap"
++          ];
++          SystemCallErrorNumber = "EPERM";
++        };
+       };
+     };
+ 
