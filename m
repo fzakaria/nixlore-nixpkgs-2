@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 4.12.0 -> 4.13.0
-Date: Tue, 23 May 2023 07:27:19 +0000
-Message-ID: <233493.c1558690051@nixpkgs.nixlore.dev>
-In-Reply-To: <233493@nixpkgs.nixlore.dev>
-References: <233493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skorch: 0.12.1 -> 0.13.0
+Date: Tue, 23 May 2023 07:28:55 +0000
+Message-ID: <233405.c1558692183@nixpkgs.nixlore.dev>
+In-Reply-To: <233405@nixpkgs.nixlore.dev>
+References: <233405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233493#issuecomment-1558690051
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233405#issuecomment-1558692183
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's good, it's not building
+It seemed to be caused by a newly added test around "torch.distributed", so I disabled it.
+I don't know if "aarch64-linux" passes the test because I don't have it.
