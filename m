@@ -1,27 +1,15 @@
 From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maubot: init at 0.4.1
-Date: Tue, 23 May 2023 11:15:42 +0000
-Message-ID: <154261.rc1202107076@nixpkgs.nixlore.dev>
-In-Reply-To: <154261.rc1199797824@nixpkgs.nixlore.dev>
-References: <154261@nixpkgs.nixlore.dev> <154261.rc1199797824@nixpkgs.nixlore.dev>
+Date: Tue, 23 May 2023 11:22:07 +0000
+Message-ID: <154261.c1559098338@nixpkgs.nixlore.dev>
+In-Reply-To: <154261@nixpkgs.nixlore.dev>
+References: <154261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154261#discussion_r1202107076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154261#issuecomment-1559098338
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/maubot/default.nix b/pkgs/tools/networking/maubot/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +
-> +    patches = [
-> +      # add entry point
-> +      (fetchpatch {
-> +        url = "https://patch-diff.githubusercontent.com/raw/maubot/maubot/pull/146.patch";
-> +        sha256 = "0yn5357z346qzy5v5g124mgiah1xsi9yyfq42zg028c8paiw8s8x";
-> +      })
-> +      ./allow-building-plugins-from-nix-store.patch
-
-I stand corrected!
+@chayleaf Got it. Then section 17.27.2.3.4 (which I cannot link to directly) seems to apply, i.e. make it a library and use `toPythonApplication` in `all-packages.nix`.
