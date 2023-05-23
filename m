@@ -1,40 +1,56 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/proxmox-image: fix qemu build failure
-Date: Tue, 23 May 2023 00:43:09 +0000
-Message-ID: <233517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/proxmox-image: fix qemu build failure
+Date: Tue, 23 May 2023 00:43:10 +0000
+Message-ID: <233517.patch.6a20c1325880@nixpkgs.nixlore.dev>
+In-Reply-To: <233517@nixpkgs.nixlore.dev>
+References: <233517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233517/commits/6a20c1325880ff0f4d894fa4d008d901ceac4529
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF https://github.com/NixOS/nixpkgs/issues/230712
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233517
-base-commit: 45e2d86970921c880d4820c51bf619370004b965
+ nixos/modules/virtualisation/proxmox-image.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
+index 82b33a341799..b5d4ecd02683 100644
+--- a/nixos/modules/virtualisation/proxmox-image.nix
++++ b/nixos/modules/virtualisation/proxmox-image.nix
+@@ -187,20 +187,20 @@ with lib;
+           guestAgentSupport = false;
+         }).overrideAttrs ( super: rec {
+ 
+-          version = "7.0.0";
++          version = "7.2.1";
+           src = pkgs.fetchurl {
+             url= "https://download.qemu.org/qemu-${version}.tar.xz";
+-            sha256 = "sha256-9rN1x5UfcoQCeYsLqrsthkeMpT1Eztvvq74cRr9G+Dk=";
++            sha256 = "sha256-jIVpms+dekOl/immTN1WNwsMLRrQdLr3CYqCTReq1zs=";
+           };
+           patches = [
+             # Proxmox' VMA tool is published as a particular patch upon QEMU
+             (pkgs.fetchpatch {
+               url =
+                 let
+-                  rev = "1976ca460796f28447b41e3618e5c1e234035dd5";
+-                  path = "debian/patches/pve/0026-PVE-Backup-add-vma-backup-format-code.patch";
++                  rev = "abb04bb6272c1202ca9face0827917552b9d06f6";
++                  path = "debian/patches/pve/0027-PVE-Backup-add-vma-backup-format-code.patch";
+                 in "https://git.proxmox.com/?p=pve-qemu.git;a=blob_plain;hb=${rev};f=${path}";
+-              hash = "sha256-2Dz+ceTwrcyYYxi76RtyY3v15/2pwGcDhFuoZWlgbjc=";
++              hash = "sha256-3d0HHdvaExCry6zcULnziYnWIAnn24vECkI4sjj2BMg=";
+             })
+ 
+             # Proxmox' VMA tool uses O_DIRECT which fails on tmpfs
+@@ -220,6 +220,7 @@ with lib;
+           ];
+ 
+           buildInputs = super.buildInputs ++ [ pkgs.libuuid ];
++          nativeBuildInputs = super.nativeBuildInputs ++ [ pkgs.perl ];
+ 
+         });
+       in
