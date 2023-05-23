@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] discord-canary: 0.0.151 -> 0.0.154
-Date: Tue, 23 May 2023 09:49:38 +0000
-Message-ID: <233561.merged.1684835378@nixpkgs.nixlore.dev>
-In-Reply-To: <233561@nixpkgs.nixlore.dev>
-References: <233561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrdp: 0.9.22 -> 0.9.22.1
+Date: Tue, 23 May 2023 09:50:04 +0000
+Message-ID: <233567.merged.1684835404@nixpkgs.nixlore.dev>
+In-Reply-To: <233567@nixpkgs.nixlore.dev>
+References: <233567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233561
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233567
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 77a0718670086b64119716e01987c86aae0c2d38.
+Merged into master as 2b9137252b911226540e8cde2366390e11c764f9.
