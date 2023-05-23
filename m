@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio: 2023-05-04T21-44-30Z -> 2023-05-18T00-05-36Z
-Date: Tue, 23 May 2023 21:17:39 +0000
-Message-ID: <233680.patch.35273f66f709@nixpkgs.nixlore.dev>
-In-Reply-To: <233680@nixpkgs.nixlore.dev>
-References: <233680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] etcd: use etcd_3_5, etcd_3_3: mark vulnerable to CVE-2023-32082
+Date: Tue, 23 May 2023 21:22:06 +0000
+Message-ID: <233678.c1560138933@nixpkgs.nixlore.dev>
+In-Reply-To: <233678@nixpkgs.nixlore.dev>
+References: <233678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233680/commits/35273f66f709857f0c8f23fac904f8a14de3cb0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233678#issuecomment-1560138933
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/minio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> The etcd-cluster test is failing due to some cert issues (it was also failing with etcd_3_3).
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index b4eb2c57cfac..37fdd28e702b 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -15,16 +15,16 @@ let
- in
- buildGoModule rec {
-   pname = "minio";
--  version = "2023-05-04T21-44-30Z";
-+  version = "2023-05-18T00-05-36Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    sha256 = "sha256-CSB7QFKb96QVgcBlfP+ghVlLlPGkcI0um6hC2rp+CWc=";
-+    sha256 = "sha256-VOv5gYjoHPO4MuiQHN7nX5IghoOeqj3/vu/vILGv/yA=";
-   };
- 
--  vendorHash = "sha256-EthPqudNGnXTixnDRbRXdgOfJHIrIYZ8IHy5BZLSwJQ=";
-+  vendorHash = "sha256-ZwkToIEzbU1PYxxQCGc+Zkiu7SkO83oJFzwi4Qyqzn0=";
- 
-   doCheck = false;
- 
+It was working 10 days ago so this should be addressed. https://hydra.nixos.org/build/219766212
+
+The kubernetes tests need to pass as well.
