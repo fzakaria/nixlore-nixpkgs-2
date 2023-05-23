@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] grocy, limesurvey: mark as broken due to lack of PHP 8.1 compatibility
-Date: Tue, 23 May 2023 10:57:03 +0000
-Message-ID: <233549.closed.1684839423@nixpkgs.nixlore.dev>
-In-Reply-To: <233549@nixpkgs.nixlore.dev>
-References: <233549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-22.11] python310Packages.requests: apply patch for CVE-2023-32681
+Date: Tue, 23 May 2023 11:38:40 +0000
+Message-ID: <233478.r1439460179@nixpkgs.nixlore.dev>
+In-Reply-To: <233478@nixpkgs.nixlore.dev>
+References: <233478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233549
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233478#pullrequestreview-1439460179
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
