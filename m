@@ -1,63 +1,40 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] far2l: remove libSystem hack
-Date: Tue, 23 May 2023 18:05:58 +0000
-Message-ID: <233657.patch.135328265246@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] monit: remove libSystem hack
+Date: Tue, 23 May 2023 18:05:59 +0000
+Message-ID: <233657.patch.35bb9e5ac773@nixpkgs.nixlore.dev>
 In-Reply-To: <233657@nixpkgs.nixlore.dev>
 References: <233657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233657/commits/13532826524693318930574c2ead977ff66a6a83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233657/commits/35bb9e5ac77352bb2c9f7936bfc9a3384f68c2f6
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/far2l/default.nix | 7 ++-----
- pkgs/top-level/all-packages.nix          | 2 +-
- 2 files changed, 3 insertions(+), 6 deletions(-)
+ pkgs/tools/system/monit/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
-index 2a23aac79f82..ee17568c0118 100644
---- a/pkgs/applications/misc/far2l/default.nix
-+++ b/pkgs/applications/misc/far2l/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, makeWrapper, cmake, ninja, pkg-config, m4, bash
- , xdg-utils, zip, unzip, gzip, bzip2, gnutar, p7zip, xz
--, IOKit, Carbon, Cocoa, AudioToolbox, OpenGL
-+, IOKit, Carbon, Cocoa, AudioToolbox, OpenGL, System
- , withTTYX ? true, libX11
- , withGUI ? true, wxGTK32
- , withUCD ? true, libuchardet
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals withNetRocks [ openssl libssh libnfs neon ]
-     ++ lib.optional (withNetRocks && !stdenv.isDarwin) samba # broken on darwin
-     ++ lib.optionals withPython (with python3Packages; [ python cffi debugpy pcpp ])
--    ++ lib.optionals stdenv.isDarwin [ IOKit Carbon Cocoa AudioToolbox OpenGL ];
-+    ++ lib.optionals stdenv.isDarwin [ IOKit Carbon Cocoa AudioToolbox OpenGL System ];
+diff --git a/pkgs/tools/system/monit/default.nix b/pkgs/tools/system/monit/default.nix
+index a5e0a409ffc9..f1ebd6596c5b 100644
+--- a/pkgs/tools/system/monit/default.nix
++++ b/pkgs/tools/system/monit/default.nix
+@@ -24,16 +24,13 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ bison flex ] ++
+     lib.optionals stdenv.hostPlatform.isDarwin [
+       darwin.apple_sdk.frameworks.DiskArbitration
++      darwin.apple_sdk.frameworks.System
+     ];
  
-   postPatch = ''
-     patchShebangs python/src/prebuild.sh
-@@ -43,9 +43,6 @@ stdenv.mkDerivation rec {
-       --replace '"/bin/bash"' '"${bash}/bin/bash"'
-     substituteInPlace far2l/src/cfg/config.cpp \
-       --replace '"/bin/bash"' '"${bash}/bin/bash"'
--  '' + lib.optionalString stdenv.isDarwin ''
--    substituteInPlace WinPort/src/Backend/WX/CMakeLists.txt \
--      --replace "-framework System" -lSystem
-   '';
+   buildInputs = [ zlib.dev libxcrypt ] ++
+     lib.optionals useSSL [ openssl ] ++
+     lib.optionals usePAM [ pam ];
  
-   cmakeFlags = lib.mapAttrsToList (k: v: "-D${k}=${if v then "yes" else "no"}") {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d97eb416919c..43ca9ca78092 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20221,7 +20221,7 @@ with pkgs;
- 
-   far2l = callPackage ../applications/misc/far2l {
-     stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
--    inherit (darwin.apple_sdk.frameworks) IOKit Carbon Cocoa AudioToolbox OpenGL;
-+    inherit (darwin.apple_sdk.frameworks) IOKit Carbon Cocoa AudioToolbox OpenGL System;
-   };
- 
-   farbfeld = callPackage ../development/libraries/farbfeld { };
+-  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace configure --replace "-framework System" "-lSystem"
+-  '';
+-
+   configureFlags = [
+     (lib.withFeature usePAM "pam")
+   ] ++ (if useSSL then [
