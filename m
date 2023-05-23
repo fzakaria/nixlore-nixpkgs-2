@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-session not fully systemd managed
-Date: Mon, 22 May 2023 14:46:27 +0000
-Message-ID: <228946.c1557352695@nixpkgs.nixlore.dev>
-In-Reply-To: <228946@nixpkgs.nixlore.dev>
-References: <228946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] victoriametrics: 1.89.1 -> 1.91.0
+Date: Tue, 23 May 2023 16:40:08 +0000
+Message-ID: <228961.r1440174165@nixpkgs.nixlore.dev>
+In-Reply-To: <228961@nixpkgs.nixlore.dev>
+References: <228961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228946#issuecomment-1557352695
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228961#pullrequestreview-1440174165
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like `--builtin` is now gone in that MR and e.g. Budgie [also uses `--builtin`](https://github.com/BuddiesOfBudgie/budgie-desktop/blob/v10.7.2/src/session/budgie-desktop.in#L16).
+Approved.
+
+PR title should be s/1.90.0/1.91.0/, but otherwise this is working fine with my existing victoriametrics data on x86_64 NixOS 23.05-pre.
+
+Reviewed-by: ivan <ivan@users.noreply.github.com>
