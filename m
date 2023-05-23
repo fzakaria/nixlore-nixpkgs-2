@@ -1,130 +1,56 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] lib.filesystem.pathType and co.: Add tests
-Date: Tue, 23 May 2023 07:32:45 +0000
-Message-ID: <233560.patch.157663393d35@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] lib.filesystem: Minor refactor
+Date: Tue, 23 May 2023 07:32:46 +0000
+Message-ID: <233560.patch.7043f471032d@nixpkgs.nixlore.dev>
 In-Reply-To: <233560@nixpkgs.nixlore.dev>
 References: <233560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233560/commits/157663393d35298dfdd7605a5b637233b9ddd03d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233560/commits/7043f471032d2a75f5789d84b585640784326669
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: Robert Hensing <robert@roberthensing.nl>
-(cherry picked from commit a1dedc908d1d9f7e2b9490dc7b3b3020e8fe7d0b)
+(cherry picked from commit 5346636c20ff57410b25a6a8897d4e95f75e040c)
 ---
- lib/tests/filesystem.sh | 88 +++++++++++++++++++++++++++++++++++++++++
- lib/tests/release.nix   |  3 ++
- 2 files changed, 91 insertions(+)
- create mode 100755 lib/tests/filesystem.sh
+ lib/filesystem.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/lib/tests/filesystem.sh b/lib/tests/filesystem.sh
-new file mode 100755
-index 000000000000..ab1504abb490
---- /dev/null
-+++ b/lib/tests/filesystem.sh
-@@ -0,0 +1,88 @@
-+#!/usr/bin/env bash
-+
-+# Tests lib/filesystem.nix
-+# Run:
-+# [nixpkgs]$ lib/tests/filesystem.sh
-+# or:
-+# [nixpkgs]$ nix-build lib/tests/release.nix
-+
-+set -euo pipefail
-+shopt -s inherit_errexit
-+
-+# Use
-+#     || die
-+die() {
-+  echo >&2 "test case failed: " "$@"
-+  exit 1
-+}
-+
-+if test -n "${TEST_LIB:-}"; then
-+  NIX_PATH=nixpkgs="$(dirname "$TEST_LIB")"
-+else
-+  NIX_PATH=nixpkgs="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.."; pwd)"
-+fi
-+export NIX_PATH
-+
-+work="$(mktemp -d)"
-+clean_up() {
-+  rm -rf "$work"
-+}
-+trap clean_up EXIT
-+cd "$work"
-+
-+mkdir directory
-+touch regular
-+ln -s target symlink
-+mkfifo fifo
-+
-+checkPathType() {
-+    local path=$1
-+    local expectedPathType=$2
-+    local actualPathType=$(nix-instantiate --eval --strict --json 2>&1 \
-+        -E '{ path }: let lib = import <nixpkgs/lib>; in lib.filesystem.pathType path' \
-+        --argstr path "$path")
-+    if [[ "$actualPathType" != "$expectedPathType" ]]; then
-+        die "lib.filesystem.pathType \"$path\" == $actualPathType, but $expectedPathType was expected"
-+    fi
-+}
-+
-+checkPathType "$PWD/directory" '"directory"'
-+checkPathType "$PWD/regular" '"regular"'
-+checkPathType "$PWD/symlink" '"symlink"'
-+checkPathType "$PWD/fifo" '"unknown"'
-+
-+checkPathIsDirectory() {
-+    local path=$1
-+    local expectedIsDirectory=$2
-+    local actualIsDirectory=$(nix-instantiate --eval --strict --json 2>&1 \
-+        -E '{ path }: let lib = import <nixpkgs/lib>; in lib.filesystem.pathIsDirectory path' \
-+        --argstr path "$path")
-+    if [[ "$actualIsDirectory" != "$expectedIsDirectory" ]]; then
-+        die "lib.filesystem.pathIsDirectory \"$path\" == $actualIsDirectory, but $expectedIsDirectory was expected"
-+    fi
-+}
-+
-+checkPathIsDirectory "$PWD/directory" "true"
-+checkPathIsDirectory "$PWD/regular" "false"
-+checkPathIsDirectory "$PWD/symlink" "false"
-+checkPathIsDirectory "$PWD/fifo" "false"
-+checkPathIsDirectory "$PWD/non-existent" "false"
-+
-+checkPathIsRegularFile() {
-+    local path=$1
-+    local expectedIsRegularFile=$2
-+    local actualIsRegularFile=$(nix-instantiate --eval --strict --json 2>&1 \
-+        -E '{ path }: let lib = import <nixpkgs/lib>; in lib.filesystem.pathIsRegularFile path' \
-+        --argstr path "$path")
-+    if [[ "$actualIsRegularFile" != "$expectedIsRegularFile" ]]; then
-+        die "lib.filesystem.pathIsRegularFile \"$path\" == $actualIsRegularFile, but $expectedIsRegularFile was expected"
-+    fi
-+}
-+
-+checkPathIsRegularFile "$PWD/directory" "false"
-+checkPathIsRegularFile "$PWD/regular" "true"
-+checkPathIsRegularFile "$PWD/symlink" "false"
-+checkPathIsRegularFile "$PWD/fifo" "false"
-+checkPathIsRegularFile "$PWD/non-existent" "false"
-+
-+echo >&2 tests ok
-diff --git a/lib/tests/release.nix b/lib/tests/release.nix
-index dbf6683d49a8..f5c6e81030ca 100644
---- a/lib/tests/release.nix
-+++ b/lib/tests/release.nix
-@@ -44,6 +44,9 @@ pkgs.runCommand "nixpkgs-lib-tests" {
-     echo "Running lib/tests/modules.sh"
-     bash lib/tests/modules.sh
+diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+index 2d8a62639ec9..f604eb90434b 100644
+--- a/lib/filesystem.nix
++++ b/lib/filesystem.nix
+@@ -3,7 +3,6 @@
  
-+    echo "Running lib/tests/filesystem.sh"
-+    TEST_LIB=$PWD/lib bash lib/tests/filesystem.sh
-+
-     echo "Running lib/tests/sources.sh"
-     TEST_LIB=$PWD/lib bash lib/tests/sources.sh
+ let
+   inherit (builtins)
+-    getAttr
+     readDir
+     pathExists
+     ;
+@@ -22,17 +21,20 @@ in
+   /*
+     Returns the type of a path: regular (for file), symlink, or directory.
+   */
+-  pathType = path: getAttr (baseNameOf path) (readDir (dirOf path));
++  pathType = path:
++    (readDir (dirOf path)).${baseNameOf path};
  
+   /*
+     Returns true if the path exists and is a directory, false otherwise.
+   */
+-  pathIsDirectory = path: if pathExists path then (pathType path) == "directory" else false;
++  pathIsDirectory = path:
++    pathExists path && pathType path == "directory";
+ 
+   /*
+     Returns true if the path exists and is a regular file, false otherwise.
+   */
+-  pathIsRegularFile = path: if pathExists path then (pathType path) == "regular" else false;
++  pathIsRegularFile = path:
++    pathExists path && pathType path == "regular";
+ 
+   /*
+     A map of all haskell packages defined in the given path,
