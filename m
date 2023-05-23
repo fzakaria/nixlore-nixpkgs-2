@@ -1,17 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: 2.13.3 -> 2.15.1
-Date: Tue, 23 May 2023 12:51:30 +0000
-Message-ID: <233439.c1559256422@nixpkgs.nixlore.dev>
-In-Reply-To: <233439@nixpkgs.nixlore.dev>
-References: <233439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxfce4ui, xfce4-panel: 4.18.3 -> 4.18.4
+Date: Tue, 23 May 2023 12:56:31 +0000
+Message-ID: <233536.r1439639850@nixpkgs.nixlore.dev>
+In-Reply-To: <233536@nixpkgs.nixlore.dev>
+References: <233536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233439#issuecomment-1559256422
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233536#pullrequestreview-1439639850
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Uh indeed, there should be a point release for that one
+Approved.
 
-Seems quite serious. I suppose this is blocked on 2.15.1 release?
+Reviewed-by: romildo <romildo@users.noreply.github.com>
