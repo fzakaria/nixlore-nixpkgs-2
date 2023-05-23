@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gtklock-userinfo-module: 2.0.0 -> 2.1.0
-Date: Tue, 23 May 2023 08:50:13 +0000
-Message-ID: <233574.patch.13fcd1f2e58f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gtklock-userinfo-module: fix homepage
+Date: Tue, 23 May 2023 08:50:14 +0000
+Message-ID: <233574.patch.e27b18a9b72e@nixpkgs.nixlore.dev>
 In-Reply-To: <233574@nixpkgs.nixlore.dev>
 References: <233574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233574/commits/13fcd1f2e58f4e883a90ee36c6b9189ec264230b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233574/commits/e27b18a9b72e0aa0f102fa53dfbcfa31e079096c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/wayland/gtklock/userinfo-module.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/wayland/gtklock/userinfo-module.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/wayland/gtklock/userinfo-module.nix b/pkgs/tools/wayland/gtklock/userinfo-module.nix
-index 46992ed2d97c..36a5ae44b118 100644
+index 36a5ae44b118..0de3f12284af 100644
 --- a/pkgs/tools/wayland/gtklock/userinfo-module.nix
 +++ b/pkgs/tools/wayland/gtklock/userinfo-module.nix
-@@ -9,13 +9,13 @@
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "gtklock-userinfo-module";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "jovanlanik";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-7dtw6GZ7l0fbTxRxMWH4yRj9Zqz9KB3acmwnF/8LALg=";
-+    hash = "sha256-WNUX0wRoh14rZRmiyQEGZPKJRr6oNW8B6LEwhDSPcyY=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+   meta = with lib; {
+     description = "Gtklock module adding user info to the lockscreen";
+-    homepage = "https://github.com/jovanlanik/gtklock-powerbar-module";
++    homepage = "https://github.com/jovanlanik/gtklock-userinfo-module";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ aleksana ];
+     platforms = platforms.linux;
