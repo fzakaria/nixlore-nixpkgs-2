@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] Fix some JUCE packages on Darwin
-Date: Tue, 23 May 2023 16:40:13 +0000
-Message-ID: <233633.merged.1684860013@nixpkgs.nixlore.dev>
-In-Reply-To: <233633@nixpkgs.nixlore.dev>
-References: <233633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx(Mainline|Quic): 1.25.0
+Date: Tue, 23 May 2023 16:42:39 +0000
+Message-ID: <233646.c1559805655@nixpkgs.nixlore.dev>
+In-Reply-To: <233646@nixpkgs.nixlore.dev>
+References: <233646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233633
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233646#issuecomment-1559805655
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 78334a1869f2c43b3c857dd142f284879d84c792.
+considering it's mainline now and h3 is no longer experimental, would it make sense to build the http3 module by default?
