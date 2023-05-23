@@ -1,75 +1,20 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inkcut: prepare for python 3.11
-Date: Tue, 23 May 2023 15:52:29 +0000
-Message-ID: <233639.patch.16d5af58eff7@nixpkgs.nixlore.dev>
-In-Reply-To: <233639@nixpkgs.nixlore.dev>
-References: <233639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-23.05] mathcomp: 1.16.0 -> 1.17.0
+Date: Tue, 23 May 2023 15:52:56 +0000
+Message-ID: <233640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233639/commits/16d5af58eff74fed13cf504ed5c7ad9c5a95bfd4
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233640
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As 'python3' is scheduled to start pointing to that somewhere in June.
+Bot-based backport to `release-23.05`, triggered by a label in #230891.
 
-The dependency on 'sip' was changed to 08a26e45796e456278d75201fadb2498fe08dd7d
-out of caution, but it seems to work fine with the new default sip.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/applications/misc/inkcut/default.nix         | 8 +++-----
- pkgs/development/python-modules/enaml/default.nix | 4 ++--
- 2 files changed, 5 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/misc/inkcut/default.nix b/pkgs/applications/misc/inkcut/default.nix
-index b8833a8e4b1c..ce415b85ce79 100644
---- a/pkgs/applications/misc/inkcut/default.nix
-+++ b/pkgs/applications/misc/inkcut/default.nix
-@@ -1,14 +1,12 @@
- { lib
- , fetchpatch
--, python3Packages
-+, python3
- , fetchFromGitHub
- , wrapQtAppsHook
- , cups
- }:
- 
--with python3Packages;
--
--buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "inkcut";
-   version = "2.1.5";
- 
-@@ -48,7 +46,7 @@ buildPythonApplication rec {
- 
-   nativeBuildInputs = [ wrapQtAppsHook ];
- 
--  propagatedBuildInputs = [
-+  propagatedBuildInputs = with python3.pkgs; [
-     enamlx
-     twisted
-     lxml
-diff --git a/pkgs/development/python-modules/enaml/default.nix b/pkgs/development/python-modules/enaml/default.nix
-index e46361adb1e0..542c4907a1d4 100644
---- a/pkgs/development/python-modules/enaml/default.nix
-+++ b/pkgs/development/python-modules/enaml/default.nix
-@@ -11,7 +11,7 @@
- , setuptools
- , setuptools-scm
- , pythonOlder
--, sip_4
-+, sip
- }:
- 
- buildPythonPackage rec {
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-     pegen
-     ply
-     qtpy
--    sip_4
-+    sip
-   ];
- 
-   # qt bindings cannot be found during tests
+GitHub: https://github.com/NixOS/nixpkgs/pull/233640
+base-commit: daa7efafc2cf6e5efa7ff1c1d24f91127a2d8da4
