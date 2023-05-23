@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtm: 0.9.9h -> 0.9.9i
-Date: Tue, 23 May 2023 10:05:18 +0000
-Message-ID: <233557.merged.1684836318@nixpkgs.nixlore.dev>
-In-Reply-To: <233557@nixpkgs.nixlore.dev>
-References: <233557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: prevent grammars referencing sources
+Date: Tue, 23 May 2023 10:05:58 +0000
+Message-ID: <233580.merged.1684836358@nixpkgs.nixlore.dev>
+In-Reply-To: <233580@nixpkgs.nixlore.dev>
+References: <233580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233557
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233580
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19bb5329f93c0473cb572c2713121b1f421c9e7f.
+Merged into master as c2f0c9e2d08747ac78764ad8754386ad3bd41a35.
