@@ -1,43 +1,70 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] etcd_3_5: 3.5.7 -> 3.5.9
-Date: Tue, 23 May 2023 19:02:26 +0000
-Message-ID: <233663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] etcd_3_5: 3.5.7 -> 3.5.9
+Date: Tue, 23 May 2023 19:02:27 +0000
+Message-ID: <233663.patch.84db3e5c95e7@nixpkgs.nixlore.dev>
+In-Reply-To: <233663@nixpkgs.nixlore.dev>
+References: <233663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233663/commits/84db3e5c95e752d7e53bda6afb635be3615219e4
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Fixes CVE-2023-32082.
 
 Changelog:
-https://github.com/etcd-io/etcd/releases/tag/v3.5.9 https://github.com/etcd-io/etcd/releases/tag/v3.5.8
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/etcd-io/etcd/releases/tag/v3.5.9
+https://github.com/etcd-io/etcd/releases/tag/v3.5.8
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233663
-base-commit: 60756670a8e247029872aea48d3521e0b628c153
+ pkgs/servers/etcd/3.5.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/etcd/3.5.nix b/pkgs/servers/etcd/3.5.nix
+index ede9f78e8d59..17a49b62faf0 100644
+--- a/pkgs/servers/etcd/3.5.nix
++++ b/pkgs/servers/etcd/3.5.nix
+@@ -1,13 +1,13 @@
+ { lib, buildGoModule, fetchFromGitHub, symlinkJoin }:
+ 
+ let
+-  version = "3.5.7";
++  version = "3.5.9";
+ 
+   src = fetchFromGitHub {
+     owner = "etcd-io";
+     repo = "etcd";
+     rev = "v${version}";
+-    hash = "sha256-VgWY622RJ8f4yA6TRC5IvatVFw2CP5lN3QBS3Xaevbc=";
++    hash = "sha256-Vp8U49fp0FowIuSSvbrMWjAKG2oDO1o0qO4izSnTR3U=";
+   };
+ 
+   CGO_ENABLED = 0;
+@@ -25,7 +25,7 @@ let
+ 
+     inherit CGO_ENABLED meta src version;
+ 
+-    vendorHash = "sha256-w/aWrQF/PAWTGMFUcpHiiDef6cvLLdYP06iwBdxrGkQ=";
++    vendorHash = "sha256-vu5VKHnDbvxSd8qpIFy0bA88IIXLaQ5S8dVUJEwnKJA=";
+ 
+     modRoot = "./server";
+ 
+@@ -45,7 +45,7 @@ let
+ 
+     inherit CGO_ENABLED meta src version;
+ 
+-    vendorHash = "sha256-Bq5vOZCflLDAhhmwSww9JCahfL/JHKa3ZT4cwNXzW90=";
++    vendorHash = "sha256-i60rKCmbEXkdFOZk2dTbG5EtYKb5eCBSyMcsTtnvATs=";
+ 
+     modRoot = "./etcdutl";
+   };
+@@ -55,7 +55,7 @@ let
+ 
+     inherit CGO_ENABLED meta src version;
+ 
+-    vendorHash = "sha256-KUr0SrfuE5sh54THdvJwuMO/U6O+civ6onEPzNGqf18=";
++    vendorHash = "sha256-awl/4kuOjspMVEwfANWK0oi3RId6ERsFkdluiRaaXlA=";
+ 
+     modRoot = "./etcdctl";
+   };
