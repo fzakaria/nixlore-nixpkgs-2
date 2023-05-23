@@ -1,41 +1,20 @@
-From: "figsoda" <figsoda@pm.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lua-language-server: 3.6.19 -> 3.6.21
-Date: Tue, 23 May 2023 11:43:14 +0000
-Message-ID: <233605.patch.0324f3690f16@nixpkgs.nixlore.dev>
-In-Reply-To: <233605@nixpkgs.nixlore.dev>
-References: <233605@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] [Backport staging-23.05] gst_all_1.*,python3Packages.gst-python: 1.22.2 -> 1.22.3
+Date: Tue, 23 May 2023 11:47:05 +0000
+Message-ID: <233606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233605/commits/0324f3690f16ab162f522da313234cb18914a4f2
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233606
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/luals/lua-language-server/compare/3.6.19...3.6.21
+Bot-based backport to `staging-23.05`, triggered by a label in #233102.
 
-Changelog: https://github.com/LuaLS/lua-language-server/blob/3.6.21/changelog.md
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- .../tools/language-servers/lua-language-server/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/language-servers/lua-language-server/default.nix b/pkgs/development/tools/language-servers/lua-language-server/default.nix
-index b42682a88a6e..94126d4ca56b 100644
---- a/pkgs/development/tools/language-servers/lua-language-server/default.nix
-+++ b/pkgs/development/tools/language-servers/lua-language-server/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lua-language-server";
--  version = "3.6.19";
-+  version = "3.6.21";
- 
-   src = fetchFromGitHub {
-     owner = "luals";
-     repo = "lua-language-server";
-     rev = version;
--    sha256 = "sha256-AKPCS2w8PAW2jm5pquCouIHHq5PYFtrPWtIM5N6VAwA=";
-+    sha256 = "sha256-db3lNo6aJXU0WaUXlegEK87kuXQUVBrTAFtvCeb7PzY=";
-     fetchSubmodules = true;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/233606
+base-commit: 553b7ebc254ac78700281006ea45a4c94e57d0e6
