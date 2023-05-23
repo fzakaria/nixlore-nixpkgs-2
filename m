@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "dominikh" <dominikh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nut: update forgotten FOD, various cleanups
-Date: Tue, 23 May 2023 08:20:14 +0000
-Message-ID: <233031.rc1201765259@nixpkgs.nixlore.dev>
-In-Reply-To: <233031.patch.a99c630c2762@nixpkgs.nixlore.dev>
-References: <233031@nixpkgs.nixlore.dev> <233031.patch.a99c630c2762@nixpkgs.nixlore.dev>
+Date: Tue, 23 May 2023 08:48:27 +0000
+Message-ID: <233031.rc1201829284@nixpkgs.nixlore.dev>
+In-Reply-To: <233031.rc1201765259@nixpkgs.nixlore.dev>
+References: <233031@nixpkgs.nixlore.dev> <233031.rc1201765259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233031#discussion_r1201765259
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233031#discussion_r1201829284
+X-GitHub-Login: dominikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > -, libtool, makeWrapper, autoreconfHook, fetchpatch
 > +{ lib, stdenv, fetchurl, substituteAll, pkg-config, neon, libusb, openssl, udev, avahi, freeipmi
 
-This should be `libusb1` (`libusb` does not exist)?
+`libusb` seems to be an alias of `libusb1` (https://github.com/NixOS/nixpkgs/blob/8f13c7d6d718e8aa25fef5ba00e901f9c2d6b48f/pkgs/top-level/aliases.nix#L899), but you're right, we should be consistent with every other package that uses libusb1.
