@@ -1,27 +1,30 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loganalyzer: init at 23.5.1
-Date: Tue, 23 May 2023 13:13:42 +0000
-Message-ID: <232631.rc1202309501@nixpkgs.nixlore.dev>
-In-Reply-To: <232631.rc1202288638@nixpkgs.nixlore.dev>
-References: <232631@nixpkgs.nixlore.dev> <232631.rc1202288638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insync: 3.8.5.50499 -> 3.8.6.50504
+Date: Tue, 23 May 2023 13:32:04 +0000
+Message-ID: <233044.rc1202340847@nixpkgs.nixlore.dev>
+In-Reply-To: <233044.patch.00253158de35@nixpkgs.nixlore.dev>
+References: <233044@nixpkgs.nixlore.dev> <233044.patch.00253158de35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232631#discussion_r1202309501
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233044#discussion_r1202340847
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/loganalyzer/default.nix b/pkgs/development/tools/loganalyzer/default.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/applications/networking/insync/default.nix b/pkgs/applications/networking/insync/default.nix
+> @@ -81,30 +82,43 @@ let
 > [...]
+> +  };
 > +
-> +  installFlags = [ "INSTALL_ROOT=$(out)" ];
+> +in stdenvNoCC.mkDerivation {
+> +  inherit pname version meta;
 > +
-> +  postInstall =
-> +  # Create a lowercase symlink for Linux
-> +  lib.optionalString stdenv.isLinux ''
-> +    ln -s $out/bin/${appname} $out/bin/${pname}
-> +  '';
+> +  dontUnpack = true;
+> +  dontConfigure = true;
+> +  dontBuild = true;
 
-I guess it exists...
+```suggestion
+
+```
+isn't this a noop?
