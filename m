@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix: 23.03 -> 23.05
-Date: Tue, 23 May 2023 05:37:42 +0000
-Message-ID: <232621.c1558557308@nixpkgs.nixlore.dev>
-In-Reply-To: <232621@nixpkgs.nixlore.dev>
-References: <232621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] util-linux: 2.38.1 -> 2.39, add darwin support
+Date: Tue, 23 May 2023 05:50:26 +0000
+Message-ID: <232713.merged.1684821026@nixpkgs.nixlore.dev>
+In-Reply-To: <232713@nixpkgs.nixlore.dev>
+References: <232713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232621#issuecomment-1558557308
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232713
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert: https://github.com/NixOS/nixpkgs/pull/233550
+Merged into staging as 9c777baebf3d84d92983925118185907d25cac64.
