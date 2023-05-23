@@ -1,40 +1,51 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord-sh: unstable-2022-05-19 -> 2.0.0
-Date: Tue, 23 May 2023 05:09:53 +0000
-Message-ID: <233548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord-sh: unstable-2022-05-19 -> 2.0.0
+Date: Tue, 23 May 2023 05:09:54 +0000
+Message-ID: <233548.patch.c904468ae495@nixpkgs.nixlore.dev>
+In-Reply-To: <233548@nixpkgs.nixlore.dev>
+References: <233548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233548/commits/c904468ae4950ca68753fa49cb7e9acd02a18c07
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bumps the version of `discord-sh`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233548
-base-commit: cab4887d015ea707e0bd1f479c83599a0111e899
+ pkgs/tools/networking/discord-sh/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/networking/discord-sh/default.nix b/pkgs/tools/networking/discord-sh/default.nix
+index 98696fad0780..50e84034428d 100644
+--- a/pkgs/tools/networking/discord-sh/default.nix
++++ b/pkgs/tools/networking/discord-sh/default.nix
+@@ -1,14 +1,14 @@
+-{ lib, stdenvNoCC, fetchFromGitHub, makeWrapper, curl, jq, coreutils }:
++{ lib, stdenvNoCC, fetchFromGitHub, makeWrapper, curl, jq, coreutils, file }:
+ 
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation rec {
+   pname = "discord-sh";
+-  version = "unstable-2022-05-19";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ChaoticWeg";
+     repo = "discord.sh";
+-    rev = "6aaea548f88eb48b7adeef824fbddac1c4749447";
+-    sha256 = "sha256-RoPhn/Ot4ID1nEbZEz1bd2iq8g7mU2e7kwNRvZOD/pc=";
++    rev = "v${version}";
++    sha256 = "sha256-ZOGhwR9xFzkm+q0Gm8mSXZ9toXG4xGPNwBQMCVanCbY=";
+   };
+ 
+   # ignore Makefile by disabling buildPhase. Upstream Makefile tries to download
+@@ -36,7 +36,7 @@ stdenvNoCC.mkDerivation {
+     runHook preInstall
+     install -Dm555 discord.sh $out/bin/discord.sh
+     wrapProgram $out/bin/discord.sh \
+-      --set PATH "${lib.makeBinPath [ curl jq coreutils ]}"
++      --set PATH "${lib.makeBinPath [ curl jq coreutils file ]}"
+     runHook postInstall
+   '';
+ 
