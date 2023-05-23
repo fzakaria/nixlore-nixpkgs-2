@@ -1,41 +1,15 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vulkan-caps-viewer: replace withX11 with x11Support to match no-x-libs
-Date: Tue, 23 May 2023 19:17:25 +0000
-Message-ID: <233664.patch.036e37fbf5a3@nixpkgs.nixlore.dev>
-In-Reply-To: <233664@nixpkgs.nixlore.dev>
-References: <233664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fira: Fix permissions of installed files
+Date: Tue, 23 May 2023 19:18:55 +0000
+Message-ID: <233622.merged.1684869535@nixpkgs.nixlore.dev>
+In-Reply-To: <233622@nixpkgs.nixlore.dev>
+References: <233622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233664/commits/036e37fbf5a3d3929f919028c947192423e5dc7a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233622
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e3a53e1c973765a8cdac282292894fc14d61f1ed)
----
- pkgs/tools/graphics/vulkan-caps-viewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-index eca370380206..278a606fa19c 100644
---- a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-+++ b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-@@ -5,7 +5,7 @@
- , vulkan-loader
- , wayland
- , wrapQtAppsHook
--, withX11 ? true
-+, x11Support ? true
- , qtx11extras
- }:
- 
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     vulkan-loader
-     wayland
--  ] ++ lib.lists.optionals withX11 [ qtx11extras ];
-+  ] ++ lib.lists.optionals x11Support [ qtx11extras ];
- 
-   patchPhase = ''
-     substituteInPlace vulkanCapsViewer.pro \
+Merged into master as 5bb66abf2babc92151390be8a309640c33173a05.
