@@ -1,43 +1,74 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python310Packages.async-upnp-client: 0.33.1 -> 0.33.2
-Date: Tue, 23 May 2023 22:16:57 +0000
-Message-ID: <233691.patch.399b65d5a94c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python310Packages.home-assistant-chip-core: 2023.4.1 -> 2023.5.2
+Date: Tue, 23 May 2023 22:16:58 +0000
+Message-ID: <233691.patch.fc87002a5000@nixpkgs.nixlore.dev>
 In-Reply-To: <233691@nixpkgs.nixlore.dev>
 References: <233691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233691/commits/399b65d5a94c51c53802c1a0297f055c0cec2155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233691/commits/fc87002a50007414a2ec031d81475e15e12f7b94
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/StevenLooman/async_upnp_client/compare/refs/tags/0.33.1...0.33.2
-
-Changelog: https://github.com/StevenLooman/async_upnp_client/blob/0.33.2/CHANGES.rst
+https://github.com/home-assistant-libs/chip-wheels/releases/tag/2023.5.0
+https://github.com/home-assistant-libs/chip-wheels/releases/tag/2023.5.1
+https://github.com/home-assistant-libs/chip-wheels/releases/tag/2023.5.2
 ---
- pkgs/development/python-modules/async-upnp-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../home-assistant-chip-core/default.nix             | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
-index 112bd15d2ae9..7b0e1903f8b9 100644
---- a/pkgs/development/python-modules/async-upnp-client/default.nix
-+++ b/pkgs/development/python-modules/async-upnp-client/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/home-assistant-chip-core/default.nix b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
+index 470d4c6f3952..35caf1e9d8d4 100644
+--- a/pkgs/development/python-modules/home-assistant-chip-core/default.nix
++++ b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
+@@ -11,9 +11,12 @@
+ , openssl_1_1
+ 
+ # propagates
++, aenum
+ , coloredlogs
+ , construct
++, cryptography
+ , dacite
++, ecdsa
+ , rich
+ , pyyaml
+ , ipdb
+@@ -24,7 +27,7 @@
  
  buildPythonPackage rec {
-   pname = "async-upnp-client";
--  version = "0.33.1";
-+  version = "0.33.2";
-   format = "setuptools";
+   pname = "home-assistant-chip-core";
+-  version = "2023.4.1";
++  version = "2023.5.2";
+   format = "wheel";
  
    disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "StevenLooman";
-     repo = "async_upnp_client";
-     rev = "refs/tags/${version}";
--    hash = "sha256-gXDuStgCBH6YW3SsAjEvQq7l+Vf8+Z8sle1TnLRtNwo=";
-+    hash = "sha256-6bTXKlogciD1iTFbo3Pss3fYnXsg4bc2GvryBvC3CDg=";
-   };
+@@ -33,11 +36,11 @@ buildPythonPackage rec {
+     system = {
+       "aarch64-linux" = {
+         name = "aarch64";
+-        hash = "sha256-Rke4cVHdpJjrqqiNKWFwglerr61VyiTNKj8AhLE0+Xo=";
++        hash = "sha256-25TzM5UMkeGJe4NLUWQXeZ8TQvfdd9NAdsRIw870/0s=";
+       };
+       "x86_64-linux" = {
+         name = "x86_64";
+-        hash = "sha256-ihbbNFuR+3SLzdZgApJawpwnZeo1HPoOBWJXkY+5RSM=";
++        hash = "sha256-KfQ/Ta+BqOHCrB+6ipaPWKkM7fH/ChtkrvtZdVrNpnI=";
+       };
+     }.${stdenv.system} or (throw "Unsupported system");
+   in fetchPypi {
+@@ -59,9 +62,12 @@ buildPythonPackage rec {
+   ];
  
    propagatedBuildInputs = [
++    aenum
+     coloredlogs
+     construct
++    cryptography
+     dacite
++    ecdsa
+     rich
+     pyyaml
+     ipdb
