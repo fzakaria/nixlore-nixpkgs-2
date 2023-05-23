@@ -1,51 +1,40 @@
 From: "Bryton Hall" <email@bryton.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] feedbackd: 0.1.0 -> 0.2.0
-Date: Tue, 23 May 2023 00:52:53 +0000
-Message-ID: <233519.patch.998c9067cfe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] phoc: 0.25.0 -> 0.27.0
+Date: Tue, 23 May 2023 00:52:54 +0000
+Message-ID: <233519.patch.39666bc44976@nixpkgs.nixlore.dev>
 In-Reply-To: <233519@nixpkgs.nixlore.dev>
 References: <233519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233519/commits/998c9067cfe93c84de52cc4e3ff080350ca954b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233519/commits/39666bc44976392ca98e3a924739ae2b0338757d
 X-GitHub-Login: hall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also removed patch from upstream MR 109 as it's now merged.
 ---
- pkgs/applications/misc/feedbackd/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/applications/misc/phoc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/feedbackd/default.nix b/pkgs/applications/misc/feedbackd/default.nix
-index a8345035db07..45da9c1afaa8 100644
---- a/pkgs/applications/misc/feedbackd/default.nix
-+++ b/pkgs/applications/misc/feedbackd/default.nix
-@@ -31,7 +31,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "feedbackd";
--  version = "0.1.0";
-+  version = "0.2.0";
+diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+index 3fedad7478c5..babd3578d25b 100644
+--- a/pkgs/applications/misc/phoc/default.nix
++++ b/pkgs/applications/misc/phoc/default.nix
+@@ -52,7 +52,7 @@ let
+   });
+ in stdenv.mkDerivation rec {
+   pname = "phoc";
+-  version = "0.25.0";
++  version = "0.27.0";
  
-   outputs = [ "out" "dev" "devdoc" ];
- 
-@@ -40,17 +40,10 @@ stdenv.mkDerivation rec {
-     owner = "Librem5";
-     repo = "feedbackd";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+@@ -60,7 +60,7 @@ in stdenv.mkDerivation rec {
+     owner = "Phosh";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-7H5Ah4zo+wLKd0WoKoOgtIm7HcUSw8PTf/KzBlY75oc=";
-+    hash = "sha256-l5rfMx3ElW25A5WVqzfKBp57ebaNC9msqV7mvnwv10s=";
+-    sha256 = "sha256-1cbv4vzQ+RcRoT1pOT8Q0nxuZzKUlec38KCNMYaceeE=";
++    sha256 = "sha256-4/Fxo72KXLy3gxXMS+PrTUbZl0EFt2GPMXg8+/fE7MY=";
      fetchSubmodules = true;
    };
  
--  patches = [
--    (fetchpatch2 {
--      url = "https://source.puri.sm/Librem5/feedbackd/-/merge_requests/109.patch";
--      hash = "sha256-z3Ud6P2GHYOaGA2vJDD3Sz47+M8p0VcYZ5gbYcGydMk=";
--    })
--  ];
--
-   depsBuildBuild = [
-     pkg-config
-   ];
