@@ -1,40 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_firefox:_113.0.1_->_113.0.2_=F0=9F=A6=8A?=
-Date: Tue, 23 May 2023 20:50:29 +0000
-Message-ID: <233676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefox-unwrapped: 113.0.1 -> 113.0.2
+Date: Tue, 23 May 2023 20:50:30 +0000
+Message-ID: <233676.patch.ae0526b224fd@nixpkgs.nixlore.dev>
+In-Reply-To: <233676@nixpkgs.nixlore.dev>
+References: <233676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233676/commits/ae0526b224fdf7dbc5c129e913fefbee4bb2a295
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.mozilla.org/en-US/firefox/113.0.2/releasenotes/
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233676
-base-commit: b1a6fd2318766fd9b5d48c7b0ba58c7880ab068e
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 5e40a7e39d3b..f72af17d5c49 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "113.0.1";
++    version = "113.0.2";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "67d6b777d138ef55dd813a15a483d0588181f3b83ba8da52bf6c1f10a58ab1d907a80afcfc1aa90b65405852b50d083f05032b32d3fdb153317f2df7f1f15db3";
++      sha512 = "7b1ff7d547fda02901f54a2593e03598a830698192003d833e27b85db0e00571ff66e03ebd4089e76fa65b09df000cbb2542450beeabb0b310875910603e6743";
+     };
+ 
+     meta = {
