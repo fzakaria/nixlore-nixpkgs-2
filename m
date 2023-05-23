@@ -1,28 +1,24 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin: add qtimageformats
-Date: Tue, 23 May 2023 10:55:12 +0000
-Message-ID: <233248.r1439370362@nixpkgs.nixlore.dev>
-In-Reply-To: <233248@nixpkgs.nixlore.dev>
-References: <233248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] gst_all_1.*,python3Packages.gst-python: 1.22.2 -> 1.22.3
+Date: Tue, 23 May 2023 11:45:17 +0000
+Message-ID: <233102.rc1202153337@nixpkgs.nixlore.dev>
+In-Reply-To: <233102.patch.3d447156f4ee@nixpkgs.nixlore.dev>
+References: <233102@nixpkgs.nixlore.dev> <233102.patch.3d447156f4ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233248#pullrequestreview-1439370362
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233102#discussion_r1202153337
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+> @@ -190,6 +190,6 @@ stdenv.mkDerivation rec {
+>      '';
+>      license = licenses.lgpl2Plus;
+>      platforms = platforms.linux ++ platforms.darwin;
 
-Tested this on RAW images, and they now have thumbnails in dolphin.
-
-Result of `nixpkgs-review pr 233248` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- libsForQt5.dolphin (plasma5Packages.dolphin)
-- libsForQt5.dolphin-plugins (plasma5Packages.dolphin-plugins)
-- libsForQt5.dolphin-plugins.dev (plasma5Packages.dolphin-plugins.dev)
-- libsForQt5.dolphin.dev (plasma5Packages.dolphin.dev)
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+```suggestion
+    platforms = platforms.unix;
+```
+most others are unix. maybe a separate cleanup PR would be a good idea
