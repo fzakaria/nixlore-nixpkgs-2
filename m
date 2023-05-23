@@ -1,15 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grocy, limesurvey: mark as broken due to lack of PHP 8.1 compatibility
-Date: Tue, 23 May 2023 05:20:15 +0000
-Message-ID: <232276.c1558540137@nixpkgs.nixlore.dev>
-In-Reply-To: <232276@nixpkgs.nixlore.dev>
-References: <232276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] outline: 0.68.1 -> 0.69.2
+Date: Tue, 23 May 2023 06:27:25 +0000
+Message-ID: <232235.c1558611593@nixpkgs.nixlore.dev>
+In-Reply-To: <232235@nixpkgs.nixlore.dev>
+References: <232235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232276#issuecomment-1558540137
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232235#issuecomment-1558611593
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.05 with exitcode 1
+@xanderio can you rebase this, so nixos.tests would run?)
+redistributable tag got merged)
