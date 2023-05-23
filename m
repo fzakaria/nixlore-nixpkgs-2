@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2023.5.2 -> 2023.5.3
-Date: Tue, 23 May 2023 01:52:29 +0000
-Message-ID: <233512.merged.1684806749@nixpkgs.nixlore.dev>
-In-Reply-To: <233512@nixpkgs.nixlore.dev>
-References: <233512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoist-electron: use electron 24
+Date: Tue, 23 May 2023 01:52:59 +0000
+Message-ID: <233514.c1558377198@nixpkgs.nixlore.dev>
+In-Reply-To: <233514@nixpkgs.nixlore.dev>
+References: <233514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233512
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233514#issuecomment-1558377198
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43963dc23d359df942c0dc2a758eb1f20e0a0185.
+@kalbasit have you tried logging in to electron-24-built-Todoist?
+
+https://github.com/NixOS/nixpkgs/issues/231111#issuecomment-1555904249 points out login breaks when moving from electron 21 to 22.
