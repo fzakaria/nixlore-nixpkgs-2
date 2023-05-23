@@ -1,78 +1,109 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.calplot: init at 0.1.7.5
-Date: Tue, 23 May 2023 15:45:33 +0000
-Message-ID: <233636.patch.fcad530465f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] atuin-graph: init at 1.1.0
+Date: Tue, 23 May 2023 15:45:34 +0000
+Message-ID: <233636.patch.1111111a7a87@nixpkgs.nixlore.dev>
 In-Reply-To: <233636@nixpkgs.nixlore.dev>
 References: <233636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233636/commits/fcad530465f52fb58f1fc7ce79c31fe7cc9406b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233636/commits/1111111a7a87cbe83c29b33908b9345fbcb008c5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/calplot/default.nix        | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/calplot/default.nix
+ pkgs/tools/misc/atuin-graph/default.nix | 70 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/tools/misc/atuin-graph/default.nix
 
-diff --git a/pkgs/development/python-modules/calplot/default.nix b/pkgs/development/python-modules/calplot/default.nix
+diff --git a/pkgs/tools/misc/atuin-graph/default.nix b/pkgs/tools/misc/atuin-graph/default.nix
 new file mode 100644
-index 000000000000..097065c5555a
+index 000000000000..1247b6b87a77
 --- /dev/null
-+++ b/pkgs/development/python-modules/calplot/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/tools/misc/atuin-graph/default.nix
+@@ -0,0 +1,70 @@
 +{ lib
-+, buildPythonPackage
++, python311
 +, fetchFromGitHub
-+, matplotlib
-+, numpy
-+, pandas
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "calplot";
-+  version = "0.1.7.5";
-+  format = "setuptools";
++with python311.pkgs;
++
++buildPythonApplication rec {
++  pname = "atuin-graph";
++  version = "1.1.0";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "tomkwok";
-+    repo = "calplot";
-+    rev = version;
-+    hash = "sha256-+S7LwXNSQqpqwsoQ82hX+7ndKqN/ZfYrCOQuCnqmZP0=";
++    owner = "tieum";
++    repo = "atuin-graph";
++    rev = "v${version}";
++    hash = "sha256-d+mQHU0EMTxcYuNAxl4hwm8htUCRodjY1U8h5n3Sq30=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    matplotlib
-+    numpy
-+    pandas
++  postPatch = ''
++    sed -i pyproject.toml \
++      -e 's/~=[^"]*//g' \
++      -e 's/psycopg2-binary/psycopg2/'
++  '';
++
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    hatch-vcs
++    hatchling
 +  ];
 +
-+  # has no tests
-+  doCheck = false;
++  propagatedBuildInputs = [
++    blinker
++    calplot
++    click
++    contourpy
++    cycler
++    flask
++    fonttools
++    greenlet
++    itsdangerous
++    jinja2
++    kiwisolver
++    markupsafe
++    matplotlib
++    numpy
++    packaging
++    pandas
++    pillow
++    psycopg2
++    pyparsing
++    python-dateutil
++    pytz
++    six
++    sqlalchemy
++    typing-extensions
++    tzdata
++    werkzeug
++  ];
 +
-+  pythonImportsCheck = [ "calplot" ];
++  pythonImportsCheck = [ "atuin_graph" ];
 +
 +  meta = with lib; {
-+    description = "Calendar heatmaps from Pandas time series data";
-+    homepage = "https://github.com/tomkwok/calplot";
-+    changelog = "https://github.com/tomkwok/calplot/blob/${src.rev}/CHANGES.rst";
++    description = "Activity graph for atuin";
++    homepage = "https://github.com/tieum/atuin-graph";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7b6c85c209ad..f39eddd8b08c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1605,6 +1605,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c4256e10f7f0..eeea4690f737 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -280,6 +280,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+   };
  
-   calmjs-parse = callPackage ../development/python-modules/calmjs-parse { };
- 
-+  calplot = callPackage ../development/python-modules/calplot { };
++  atuin-graph = callPackage ../tools/misc/atuin-graph { };
 +
-   calysto = callPackage ../development/python-modules/calysto { };
+   automatic-timezoned = callPackage ../tools/system/automatic-timezoned { };
  
-   calysto-scheme = callPackage ../development/python-modules/calysto-scheme { };
+   cve = with python3Packages; toPythonApplication cvelib;
