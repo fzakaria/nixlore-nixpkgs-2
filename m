@@ -1,84 +1,40 @@
-From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymanopt: marked as broken
-Date: Tue, 23 May 2023 14:57:30 +0000
-Message-ID: <233626.patch.17eec7a30dbb@nixpkgs.nixlore.dev>
-In-Reply-To: <233626@nixpkgs.nixlore.dev>
-References: <233626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gleam: 0.28.3 -> 0.29.0
+Date: Tue, 23 May 2023 15:01:15 +0000
+Message-ID: <233627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233626/commits/17eec7a30dbb03e2ca9d1175240e46d81a484288
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233627
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pymanopt/default.nix       | 33 +++++++++----------
- 1 file changed, 15 insertions(+), 18 deletions(-)
+Release notes: https://gleam.run/news/v0.29-gleam-gets-autocompletion
 
-diff --git a/pkgs/development/python-modules/pymanopt/default.nix b/pkgs/development/python-modules/pymanopt/default.nix
-index c976a53d68ff..0ade36294d96 100644
---- a/pkgs/development/python-modules/pymanopt/default.nix
-+++ b/pkgs/development/python-modules/pymanopt/default.nix
-@@ -5,14 +5,14 @@
- , scipy
- , torch
- , autograd
--, nose2
- , matplotlib
--, tensorflow
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "pymanopt";
-   version = "2.1.1";
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-@@ -22,25 +22,21 @@ buildPythonPackage rec {
-   };
- 
-   propagatedBuildInputs = [ numpy scipy torch ];
--  nativeCheckInputs = [ nose2 autograd matplotlib tensorflow ];
-+  nativeCheckInputs = [ autograd matplotlib pytestCheckHook ];
- 
--  checkPhase = ''
--    runHook preCheck
--
--    # upstream themselves seem unsure about the robustness of these
--    # tests - see https://github.com/pymanopt/pymanopt/issues/219
--    grep -lr 'test_second_order_function_approximation' tests/ | while read -r fn ; do
--      substituteInPlace "$fn" \
--        --replace \
--          'test_second_order_function_approximation' \
--          'dont_test_second_order_function_approximation'
--    done
--
--    nose2 tests -v
--
--    runHook postCheck
-+  preCheck = ''
-+    substituteInPlace "tests/conftest.py" \
-+      --replace "import tensorflow as tf" ""
-+    substituteInPlace "tests/conftest.py" \
-+      --replace "tf.random.set_seed(seed)" ""
-   '';
- 
-+  disabledTestPaths = [
-+    "tests/test_examples.py"
-+    "tests/backends/test_tensorflow.py"
-+    "tests/test_problem.py"
-+  ];
-+
-   pythonImportsCheck = [ "pymanopt" ];
- 
-   meta = {
-@@ -48,5 +44,6 @@ buildPythonPackage rec {
-     homepage = "https://www.pymanopt.org/";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ yl3dy ];
-+    broken = lib.versionAtLeast scipy.version "1.10.0";
-   };
- }
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233627
+base-commit: 37c4dbccddfa1a559b5bc10545a86a0fd3b0b316
