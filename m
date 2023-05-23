@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] argc: 1.1.0 -> 1.2.0
-Date: Tue, 23 May 2023 02:37:59 +0000
-Message-ID: <233527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] argc: 1.1.0 -> 1.2.0
+Date: Tue, 23 May 2023 02:38:00 +0000
+Message-ID: <233527.patch.cfae366324b4@nixpkgs.nixlore.dev>
+In-Reply-To: <233527@nixpkgs.nixlore.dev>
+References: <233527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233527/commits/cfae366324b4f322088e8728a1ebd2f374a8554d
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,54 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/sigoden/argc/compare/v1.1.0...v1.2.0
 
 Changelog: https://github.com/sigoden/argc/releases/tag/v1.2.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233527
-base-commit: 3d314e82d048e4a348c9a65f382739871113d5f3
+ pkgs/development/tools/argc/default.nix | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/tools/argc/default.nix b/pkgs/development/tools/argc/default.nix
+index d87863a79b9c..853030a025f8 100644
+--- a/pkgs/development/tools/argc/default.nix
++++ b/pkgs/development/tools/argc/default.nix
+@@ -2,28 +2,33 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , installShellFiles
+-, rust
+-, stdenv
++, fetchpatch
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "argc";
+-  version = "1.1.0";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sigoden";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-db75OoFmsR03lK99vGg8+fHJENOyoDFo+uqQJNYmI9M=";
++    hash = "sha256-sJINgB1cGtqLPl2RmwgChwnSrJL5TWu5AU6hfLhvmE4=";
+   };
+ 
+-  cargoHash = "sha256-6TC4RWDcg4el+jkq8Jal0k+2sdNsjMkMYqP/b9wP5mU=";
++  cargoHash = "sha256-HrmqARhEKlAjrW6QieVEEKkfda6R69oLcG/6fd3rvWM=";
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  patches = [
++    # tests make the assumption that the compiled binary is in target/debug,
++    # which fails since `cargoBuildHook` uses `--release` and `--target`
++    (fetchpatch {
++      name = "fix-tests-with-release-or-target";
++      url = "https://github.com/sigoden/argc/commit/a4f2db46e27cad14d3251ef0b25b6f2ea9e70f0e.patch";
++      hash = "sha256-bsHSo11/RVstyzdg0BKFhjuWUTLdKO4qsWIOjTTi+HQ=";
++    })
++  ];
+ 
+-  preCheck = ''
+-    export PATH=target/${rust.toRustTarget stdenv.hostPlatform}/release:$PATH
+-  '';
++  nativeBuildInputs = [ installShellFiles ];
+ 
+   postInstall = ''
+     installShellCompletion --cmd argc \
