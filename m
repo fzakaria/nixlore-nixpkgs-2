@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faust: 2.54.9 -> 2.59.6
-Date: Mon, 22 May 2023 22:35:40 +0000
-Message-ID: <231700.merged.1684794940@nixpkgs.nixlore.dev>
-In-Reply-To: <231700@nixpkgs.nixlore.dev>
-References: <231700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] add updateScript to various packages
+Date: Tue, 23 May 2023 15:17:28 +0000
+Message-ID: <231747.c1559650121@nixpkgs.nixlore.dev>
+In-Reply-To: <231747@nixpkgs.nixlore.dev>
+References: <231747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231700
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231747#issuecomment-1559650121
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24e44bec6e735b3e59c601748924a26289404fa1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/958
