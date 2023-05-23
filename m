@@ -1,15 +1,27 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: 2.13.3 -> 2.15.1
-Date: Tue, 23 May 2023 13:06:02 +0000
-Message-ID: <233439.c1559297019@nixpkgs.nixlore.dev>
-In-Reply-To: <233439@nixpkgs.nixlore.dev>
-References: <233439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openbugs: init at 3.2.3
+Date: Tue, 23 May 2023 13:06:40 +0000
+Message-ID: <233506.rc1202297884@nixpkgs.nixlore.dev>
+In-Reply-To: <233506.patch.cfbff1faffc9@nixpkgs.nixlore.dev>
+References: <233506@nixpkgs.nixlore.dev> <233506.patch.cfbff1faffc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233439#issuecomment-1559297019
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233506#discussion_r1202297884
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think all the (blocking) issues with https://github.com/NixOS/nix/pull/5588 have been resolved with https://github.com/NixOS/nix/pull/7925 . There's still https://github.com/NixOS/nix/pull/7929 which is a less hacky fix, but it's not required.
+> diff --git a/pkgs/applications/science/machine-learning/openbugs/default.nix b/pkgs/applications/science/machine-learning/openbugs/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  '';
+> +
+> +
+> +  meta = with lib; {
+> +    description = "Open source program for Bayesian modelling based on MCMC";
+> +    homepage = "https://www.mrc-bsu.cam.ac.uk/software/bugs/openbugs/";
+> +    maintainers = with maintainers; [ andresnav ];
+> +    license = licenses.gpl3;
+
+The `gpl3` identifier is deprecated, it should be `gpl3Only` or `gpl3Plus`, depending on whether they allow GPL3 "or later". In this case, I think they do not specify "or later", so it should be `gpl3Only`.
