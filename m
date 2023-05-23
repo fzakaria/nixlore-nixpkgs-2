@@ -1,31 +1,15 @@
-From: "aquifolly" <aquifolly@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_srb2kart_1.3.0_=E2=86=92_1.6?=
-Date: Tue, 23 May 2023 04:36:53 +0000
-Message-ID: <233545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] terraform-providers: update 2023-05-23
+Date: Tue, 23 May 2023 04:44:24 +0000
+Message-ID: <233534.merged.1684817064@nixpkgs.nixlore.dev>
+In-Reply-To: <233534@nixpkgs.nixlore.dev>
+References: <233534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233545
-X-GitHub-Login: aquifolly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233534
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: srb2kart
-- Latest released version: v1.6
-
-- Current version on the unstable channel: 1.3
-- Current version on the stable/release channel: 1.3
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@viric 
-
------
-- [ ] switch from unpacking the installer exe to using the `AssetsLinuxOnly.zip`
------
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/233545
+Merged into master as ad67ba85931322b7eccfc2c148809bf895471767.
