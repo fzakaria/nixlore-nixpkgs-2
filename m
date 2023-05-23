@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 4.12.0 -> 4.13.0
-Date: Tue, 23 May 2023 08:22:36 +0000
-Message-ID: <233493.c1558773140@nixpkgs.nixlore.dev>
-In-Reply-To: <233493@nixpkgs.nixlore.dev>
-References: <233493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ssdfs-utils: init at 4.27
+Date: Tue, 23 May 2023 08:29:48 +0000
+Message-ID: <233413.rc1201789072@nixpkgs.nixlore.dev>
+In-Reply-To: <233413.rc1200749294@nixpkgs.nixlore.dev>
+References: <233413@nixpkgs.nixlore.dev> <233413.rc1200749294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233493#issuecomment-1558773140
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233413#discussion_r1201789072
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build code-server
+> diff --git a/pkgs/tools/filesystems/ssdfs-utils/default.nix b/pkgs/tools/filesystems/ssdfs-utils/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  pname = "ssdfs-utils";
+> +  version = "4.24";
+> +
+> +  src = fetchFromGitHub {
+> +      owner = "dubeyko";
+> +      repo = "ssdfs-tools";
+> +      rev = "0a3ca85b454e56cf2422f33663639ad13fc792dd";
+> +      hash = "sha256-pzpwbvo0BR4fG6Cnxb9GdH/UZlJ6C5am7TULSLEzdvI=";
+
+Whoops, somehow the autoformatter didn't fire. :sweat_smile:
