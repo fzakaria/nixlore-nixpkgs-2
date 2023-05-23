@@ -1,27 +1,19 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insync: 3.8.5.50499 -> 3.8.6.50504
-Date: Tue, 23 May 2023 13:39:43 +0000
-Message-ID: <233044.rc1202353968@nixpkgs.nixlore.dev>
-In-Reply-To: <233044.rc1202340847@nixpkgs.nixlore.dev>
-References: <233044@nixpkgs.nixlore.dev> <233044.rc1202340847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loganalyzer: init at 23.5.1
+Date: Tue, 23 May 2023 14:16:38 +0000
+Message-ID: <232631.c1559495118@nixpkgs.nixlore.dev>
+In-Reply-To: <232631@nixpkgs.nixlore.dev>
+References: <232631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233044#discussion_r1202353968
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232631#issuecomment-1559495118
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/insync/default.nix b/pkgs/applications/networking/insync/default.nix
-> @@ -81,30 +82,43 @@ let
-> [...]
-> +  };
-> +
-> +in stdenvNoCC.mkDerivation {
-> +  inherit pname version meta;
-> +
-> +  dontUnpack = true;
-> +  dontConfigure = true;
-> +  dontBuild = true;
+Result of `nixpkgs-review pr 232631` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Indeed, thanks. Done.
+  1 package built:
+
+- loganalyzer
