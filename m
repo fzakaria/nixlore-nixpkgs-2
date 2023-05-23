@@ -1,41 +1,40 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_jetbrains.jdk:_17.0.6-b829.5_=E2=86=92_17.0.6-b829.?= =?utf-8?q?9?=
-Date: Tue, 23 May 2023 05:09:34 +0000
-Message-ID: <233547.patch.2280d15d30ca@nixpkgs.nixlore.dev>
-In-Reply-To: <233547@nixpkgs.nixlore.dev>
-References: <233547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord-sh: unstable-2022-05-19 -> 2.0.0
+Date: Tue, 23 May 2023 05:09:53 +0000
+Message-ID: <233548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233547/commits/2280d15d30caede72b8222625b98bb377f48084b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233548
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 009626acbc0582eb8edf7fbe057bc135b3f93ce7)
----
- pkgs/development/compilers/jetbrains-jdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index 883b19bb4ed0..f5328e0b9d98 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -30,7 +30,7 @@
- openjdk17.overrideAttrs (oldAttrs: rec {
-   pname = "jetbrains-jdk-jcef";
-   javaVersion = "17.0.6";
--  build = "829.5";
-+  build = "829.9";
-   # To get the new tag:
-   # git clone https://github.com/jetbrains/jetbrainsruntime
-   # cd jetbrainsruntime
-@@ -43,7 +43,7 @@ openjdk17.overrideAttrs (oldAttrs: rec {
-     owner = "JetBrains";
-     repo = "JetBrainsRuntime";
-     rev = "jb${version}";
--    hash = "sha256-LTwmuoKKwkuel0a1qcYNnb0d3HBFoABvmqCcrsPyh2I=";
-+    hash = "sha256-E0pk2dz+iLKuQqMvczWNwy9ifLO8YGKXlKt3MQgiRXo=";
-   };
- 
-   BOOT_JDK = openjdk17-bootstrap.home;
+Bumps the version of `discord-sh`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233548
+base-commit: cab4887d015ea707e0bd1f479c83599a0111e899
