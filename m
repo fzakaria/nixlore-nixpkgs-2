@@ -1,22 +1,43 @@
-From: "snaar" <snaar@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus-ipmi-exporter: allow AF_UNIX address family
-Date: Tue, 23 May 2023 18:59:54 +0000
-Message-ID: <233659.rc1202864192@nixpkgs.nixlore.dev>
-In-Reply-To: <233659.rc1202829670@nixpkgs.nixlore.dev>
-References: <233659@nixpkgs.nixlore.dev> <233659.rc1202829670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] etcd_3_5: 3.5.7 -> 3.5.9
+Date: Tue, 23 May 2023 19:02:26 +0000
+Message-ID: <233663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233659#discussion_r1202864192
-X-GitHub-Login: snaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233663
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/ipmi.nix b/nixos/modules/services/monitoring/prometheus/exporters/ipmi.nix
-> @@ -37,5 +37,6 @@ in {
->      ] ++ extraFlags);
->  
->      ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-> +    RestrictAddressFamilies = [ "AF_UNIX" ];
+###### Description of changes
 
-ah misread docs for none. can you add AF_INET and AF_INET6 to the list as well just in case? so that if upstream changes this still works.
+Fixes CVE-2023-32082.
+
+Changelog:
+https://github.com/etcd-io/etcd/releases/tag/v3.5.9 https://github.com/etcd-io/etcd/releases/tag/v3.5.8
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233663
+base-commit: 60756670a8e247029872aea48d3521e0b628c153
