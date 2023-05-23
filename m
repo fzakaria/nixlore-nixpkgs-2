@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/proxmox-image: fix qemu build failure
-Date: Tue, 23 May 2023 18:51:16 +0000
-Message-ID: <233517.c1559968288@nixpkgs.nixlore.dev>
-In-Reply-To: <233517@nixpkgs.nixlore.dev>
-References: <233517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoist-electron: use electron 24
+Date: Tue, 23 May 2023 19:34:37 +0000
+Message-ID: <233514.c1560018093@nixpkgs.nixlore.dev>
+In-Reply-To: <233514@nixpkgs.nixlore.dev>
+References: <233514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233517#issuecomment-1559968288
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233514#issuecomment-1560018093
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/962
+hmmm it's odd. When logging in, it opens a new window to login but never logs itself back in the main window. I guess we'll have to wait for upstream to fix this.
