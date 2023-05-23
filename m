@@ -1,56 +1,81 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] lib.filesystem: Minor refactor
-Date: Tue, 23 May 2023 07:32:46 +0000
-Message-ID: <233560.patch.7043f471032d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] lib.filesystem.pathType: Fix for filesystem root argument
+Date: Tue, 23 May 2023 07:32:47 +0000
+Message-ID: <233560.patch.d73b4bfb7032@nixpkgs.nixlore.dev>
 In-Reply-To: <233560@nixpkgs.nixlore.dev>
 References: <233560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233560/commits/7043f471032d2a75f5789d84b585640784326669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233560/commits/d73b4bfb7032b89ce6320da71a11fc41ba9b39a5
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Robert Hensing <robert@roberthensing.nl>
-(cherry picked from commit 5346636c20ff57410b25a6a8897d4e95f75e040c)
+Previously this function couldn't handle / being passed, it would throw
+an error:
+
+error: attribute '' missing
+
+       at nixpkgs/lib/filesystem.nix:24:20:
+
+           23|   */
+           24|   pathType = path: (readDir (dirOf path)).${baseNameOf path};
+             |                    ^
+           25|
+
+Consequently this also fixes the
+lib.filesystem.{pathIsDirectory,pathIsRegularFile} functions.
+
+(cherry picked from commit bb6eab0bdbe060cb578fc9be5925a76a1635424f)
 ---
- lib/filesystem.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ lib/filesystem.nix      | 7 ++++++-
+ lib/tests/filesystem.sh | 3 +++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-index 2d8a62639ec9..f604eb90434b 100644
+index f604eb90434b..13f4ebb26402 100644
 --- a/lib/filesystem.nix
 +++ b/lib/filesystem.nix
-@@ -3,7 +3,6 @@
- 
- let
-   inherit (builtins)
--    getAttr
-     readDir
-     pathExists
-     ;
-@@ -22,17 +21,20 @@ in
-   /*
+@@ -22,7 +22,12 @@ in
      Returns the type of a path: regular (for file), symlink, or directory.
    */
--  pathType = path: getAttr (baseNameOf path) (readDir (dirOf path));
-+  pathType = path:
-+    (readDir (dirOf path)).${baseNameOf path};
+   pathType = path:
+-    (readDir (dirOf path)).${baseNameOf path};
++    # The filesystem root is the only path where `dirOf / == /` and
++    # `baseNameOf /` is not valid. We can detect this and directly return
++    # "directory", since we know the filesystem root can't be anything else.
++    if dirOf path == path
++    then "directory"
++    else (readDir (dirOf path)).${baseNameOf path};
  
    /*
      Returns true if the path exists and is a directory, false otherwise.
-   */
--  pathIsDirectory = path: if pathExists path then (pathType path) == "directory" else false;
-+  pathIsDirectory = path:
-+    pathExists path && pathType path == "directory";
+diff --git a/lib/tests/filesystem.sh b/lib/tests/filesystem.sh
+index ab1504abb490..61710da92ba2 100755
+--- a/lib/tests/filesystem.sh
++++ b/lib/tests/filesystem.sh
+@@ -46,6 +46,7 @@ checkPathType() {
+     fi
+ }
  
-   /*
-     Returns true if the path exists and is a regular file, false otherwise.
-   */
--  pathIsRegularFile = path: if pathExists path then (pathType path) == "regular" else false;
-+  pathIsRegularFile = path:
-+    pathExists path && pathType path == "regular";
++checkPathType "/" '"directory"'
+ checkPathType "$PWD/directory" '"directory"'
+ checkPathType "$PWD/regular" '"regular"'
+ checkPathType "$PWD/symlink" '"symlink"'
+@@ -62,6 +63,7 @@ checkPathIsDirectory() {
+     fi
+ }
  
-   /*
-     A map of all haskell packages defined in the given path,
++checkPathIsDirectory "/" "true"
+ checkPathIsDirectory "$PWD/directory" "true"
+ checkPathIsDirectory "$PWD/regular" "false"
+ checkPathIsDirectory "$PWD/symlink" "false"
+@@ -79,6 +81,7 @@ checkPathIsRegularFile() {
+     fi
+ }
+ 
++checkPathIsRegularFile "/" "false"
+ checkPathIsRegularFile "$PWD/directory" "false"
+ checkPathIsRegularFile "$PWD/regular" "true"
+ checkPathIsRegularFile "$PWD/symlink" "false"
