@@ -1,17 +1,17 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotrue-supabase: 2.47.1 -> 2.67.1
-Date: Sun, 21 May 2023 22:03:07 +0000
-Message-ID: <217138.r1435597962@nixpkgs.nixlore.dev>
-In-Reply-To: <217138@nixpkgs.nixlore.dev>
-References: <217138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ppp: 2.4.9 -> 2.5.0
+Date: Tue, 23 May 2023 11:36:43 +0000
+Message-ID: <217132.c1559117434@nixpkgs.nixlore.dev>
+In-Reply-To: <217132@nixpkgs.nixlore.dev>
+References: <217132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217138#pullrequestreview-1435597962
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217132#issuecomment-1559117434
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> unrecognized option 'nomultilink'
 
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+Apparently we're building without multilink support now. Stumbled over this while upgrading my router to 23.05.
