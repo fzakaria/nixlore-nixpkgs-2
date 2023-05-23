@@ -1,63 +1,38 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "rogarb" <rogarb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bespokesynth: Fix build on Darwin
-Date: Tue, 23 May 2023 15:37:16 +0000
-Message-ID: <233633.patch.dbedb3ca6477@nixpkgs.nixlore.dev>
-In-Reply-To: <233633@nixpkgs.nixlore.dev>
-References: <233633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oh-my-zsh: 2023-04-21 -> 2023-05-23
+Date: Tue, 23 May 2023 15:38:55 +0000
+Message-ID: <233634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233633/commits/dbedb3ca64777c937a4af4c943303121e5edb29f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233634
+X-GitHub-Login: rogarb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5b905627180b727fe72ee2fc1bc51dbf199d6a6a)
----
- pkgs/applications/audio/bespokesynth/default.nix | 4 ++++
- pkgs/top-level/all-packages.nix                  | 2 +-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
-index 919768d58ed7..ad19192ce70c 100644
---- a/pkgs/applications/audio/bespokesynth/default.nix
-+++ b/pkgs/applications/audio/bespokesynth/default.nix
-@@ -30,10 +30,12 @@
- , pcre
- , mount
- , gnome
-+, Accelerate
- , Cocoa
- , WebKit
- , CoreServices
- , CoreAudioKit
-+, IOBluetooth
-   # It is not allowed to distribute binaries with the VST2 SDK plugin without a license
-   # (the author of Bespoke has such a licence but not Nix). VST3 should work out of the box.
-   # Read more in https://github.com/NixOS/nixpkgs/issues/145607
-@@ -102,10 +104,12 @@ stdenv.mkDerivation rec {
-     pcre
-     mount
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    Accelerate
-     Cocoa
-     WebKit
-     CoreServices
-     CoreAudioKit
-+    IOBluetooth
-   ];
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin (toString [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc4317b3dbad..093b21d6db56 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29441,7 +29441,7 @@ with pkgs;
-   berry = callPackage ../applications/window-managers/berry { };
- 
-   bespokesynth = callPackage ../applications/audio/bespokesynth {
--    inherit (darwin.apple_sdk.frameworks) Cocoa WebKit CoreServices CoreAudioKit;
-+    inherit (darwin.apple_sdk.frameworks) Accelerate Cocoa WebKit CoreServices CoreAudioKit IOBluetooth;
-   };
- 
-   bespokesynth-with-vst2 = bespokesynth.override {
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233634
+base-commit: dbb3ffd0a826c4abbccb4a69fb5aa1392d16814e
