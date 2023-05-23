@@ -1,45 +1,29 @@
-From: "figsoda" <figsoda@pm.me>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-expand: 1.0.49 -> 1.0.51
-Date: Tue, 23 May 2023 16:08:54 +0000
-Message-ID: <233641.patch.ae282d672e7c@nixpkgs.nixlore.dev>
-In-Reply-To: <233641@nixpkgs.nixlore.dev>
-References: <233641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/legit: init
+Date: Tue, 23 May 2023 16:09:15 +0000
+Message-ID: <233619.rc1202634653@nixpkgs.nixlore.dev>
+In-Reply-To: <233619.patch.8d3370e6cee9@nixpkgs.nixlore.dev>
+References: <233619@nixpkgs.nixlore.dev> <233619.patch.8d3370e6cee9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233641/commits/ae282d672e7c4f9bea3fac8caf6b58bf795a6946
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233619#discussion_r1202634653
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dtolnay/cargo-expand/compare/1.0.49...1.0.51
+> diff --git a/nixos/tests/legit.nix b/nixos/tests/legit.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    ratsclub;
+> +
+> +  port = 5000;
+> +  scanPath = "/var/lib/legit";
+> +in
+> +{
+> +  name = "legit-web";
+> +  meta.maintainers = [ ratsclub ];
 
-Changelog: https://github.com/dtolnay/cargo-expand/releases/tag/1.0.51
----
- pkgs/development/tools/rust/cargo-expand/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-expand/default.nix b/pkgs/development/tools/rust/cargo-expand/default.nix
-index ca3d800f3402..59210ad77237 100644
---- a/pkgs/development/tools/rust/cargo-expand/default.nix
-+++ b/pkgs/development/tools/rust/cargo-expand/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-expand";
--  version = "1.0.49";
-+  version = "1.0.51";
- 
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-bytGq95E8Ku+rF+al8WJdx991qudh3/sC9DxwluwmZc=";
-+    sha256 = "sha256-hVJFVmMfdUNkieN7Xog+UjtcQ7nws0ETipJpeYArTM8=";
-   };
- 
--  cargoHash = "sha256-zIBTgIbUoUtQ4yboiW3jIprfNTOfFdg7sEgrwdMRsX8=";
-+  cargoHash = "sha256-Y1FzWIcHAA0aL4NG2ENVBoNzHcxA40IIA2gdmLKh/o0=";
- 
-   meta = with lib; {
-     description = "A utility and Cargo subcommand designed to let people expand macros in their Rust source code";
+```suggestion
+  meta.maintainers = [ lib.maintainers.ratsclub ];
+```
