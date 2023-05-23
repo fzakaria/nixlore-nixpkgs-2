@@ -1,17 +1,29 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] gst_all_1.*,python3Packages.gst-python: 1.22.2 -> 1.22.3
-Date: Tue, 23 May 2023 13:56:46 +0000
-Message-ID: <233102.c1559436864@nixpkgs.nixlore.dev>
-In-Reply-To: <233102@nixpkgs.nixlore.dev>
-References: <233102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Emacs refactor
+Date: Tue, 23 May 2023 14:04:16 +0000
+Message-ID: <233301.rc1202396266@nixpkgs.nixlore.dev>
+In-Reply-To: <233301.patch.c4e48ded591c@nixpkgs.nixlore.dev>
+References: <233301@nixpkgs.nixlore.dev> <233301.patch.c4e48ded591c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233102#issuecomment-1559436864
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233301#discussion_r1202396266
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about we create a maintainer team as a next step?
+> diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+> @@ -130,81 +191,169 @@ in
+> [...]
+> -    ++ lib.optionals (srcRepo || withMacport) [ texinfo ]
+> -    ++ lib.optionals srcRepo [ autoreconfHook ]
+> -    ++ lib.optional (withPgtk || withX && (withGTK3 || withXwidgets)) wrapGAppsHook;
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    pkg-config
+> +  ]
+> +  ++ lib.optionals withMacport [
 
-We could certainly do this! Are you just thinking of making a team from the existing gst maintainers or including others as well?
+```suggestion
+  ] ++ lib.optionals withMacport [
+```
