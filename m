@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] epgstation: use node18 + other fixes
-Date: Mon, 22 May 2023 23:48:27 +0000
-Message-ID: <233053.merged.1684799307@nixpkgs.nixlore.dev>
-In-Reply-To: <233053@nixpkgs.nixlore.dev>
-References: <233053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: 23.03 -> 23.05
+Date: Tue, 23 May 2023 05:37:42 +0000
+Message-ID: <232621.c1558557308@nixpkgs.nixlore.dev>
+In-Reply-To: <232621@nixpkgs.nixlore.dev>
+References: <232621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233053
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232621#issuecomment-1558557308
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 493c6d8505ac7ef03cf33797017dd1498ecb1e8c.
+Revert: https://github.com/NixOS/nixpkgs/pull/233550
