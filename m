@@ -1,31 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/python-modules/takethetime/default.nix
-Date: Tue, 23 May 2023 23:15:59 +0000
-Message-ID: <233694.patch.6e4c540eeb44@nixpkgs.nixlore.dev>
-In-Reply-To: <233694@nixpkgs.nixlore.dev>
-References: <233694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 86Box: include desktop entry
+Date: Tue, 23 May 2023 23:20:06 +0000
+Message-ID: <233693.c1560248770@nixpkgs.nixlore.dev>
+In-Reply-To: <233693@nixpkgs.nixlore.dev>
+References: <233693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233694/commits/6e4c540eeb449120720c60ad60365eb7a5c214f4
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233693#issuecomment-1560248770
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/takethetime/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/takethetime/default.nix b/pkgs/development/python-modules/takethetime/default.nix
-index 66a9373a6cde..7bc914ed85db 100644
---- a/pkgs/development/python-modules/takethetime/default.nix
-+++ b/pkgs/development/python-modules/takethetime/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.6";
- 
--  # Tests are timing dependent and aren't included with PyPI distribution
-+  # all tests are timing dependent
-   doCheck = false;
- 
-   pythonImportsCheck = [ "takethetime" ];
+Thanks, I'll take a look at this when I am at a computer. I am using SwayWM so I admittedly didn't even realize the desktop file was not being installed. I do wonder why it's not working as expected by default, though. I wonder if maybe I'm missing a CMake flag or something that I should have.
