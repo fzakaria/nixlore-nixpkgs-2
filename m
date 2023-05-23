@@ -1,27 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nut: update forgotten FOD, various cleanups
-Date: Tue, 23 May 2023 09:01:01 +0000
-Message-ID: <233031.rc1201855191@nixpkgs.nixlore.dev>
-In-Reply-To: <233031.patch.eef5476659f1@nixpkgs.nixlore.dev>
-References: <233031@nixpkgs.nixlore.dev> <233031.patch.eef5476659f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insync: 3.8.5.50499 -> 3.8.6.50504
+Date: Tue, 23 May 2023 09:10:07 +0000
+Message-ID: <233044.c1558870376@nixpkgs.nixlore.dev>
+In-Reply-To: <233044@nixpkgs.nixlore.dev>
+References: <233044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233031#discussion_r1201855191
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233044#issuecomment-1558870376
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nut/hardcode-paths.patch b/pkgs/applications/misc/nut/hardcode-paths.patch
-> @@ -1,13 +1,15 @@
-> [...]
->  +	"@neon@",
-> ++	"@libmodbus@",
-> ++	"@netsnmp@",
-> + 	/* Use the library path (and bitness) provided during ./configure first */
->   	LIBDIR,
-> - 	"/usr/lib64",
-> - 	"/lib64",
-> + 	"/usr"LIBDIR,
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-What path does that expand to?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2258
