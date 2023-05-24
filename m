@@ -1,17 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-crt-cpp: 0.19.8 -> 0.20.1
-Date: Wed, 24 May 2023 20:00:17 +0000
-Message-ID: <233742.c1561852324@nixpkgs.nixlore.dev>
-In-Reply-To: <233742@nixpkgs.nixlore.dev>
-References: <233742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: remove dead code
+Date: Wed, 24 May 2023 20:02:12 +0000
+Message-ID: <233845.rc1204699785@nixpkgs.nixlore.dev>
+In-Reply-To: <233845.rc1204686549@nixpkgs.nixlore.dev>
+References: <233845@nixpkgs.nixlore.dev> <233845.rc1204686549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233742#issuecomment-1561852324
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233845#discussion_r1204699785
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe it is still flaky and should be disabled after all.
+> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+> @@ -2,14 +2,10 @@
+> [...]
+>  , src
+> -, buildInputs ? []
+>  , nativeBuildInputs ? []
+>  , passthru ? {}
+>  , patches ? []
+>  
+> -# Go linker flags, passed to go via -ldflags
+> -, ldflags ? []
 
-Indeed. I've filed the PR: #233873.
+oh is that how it works...
