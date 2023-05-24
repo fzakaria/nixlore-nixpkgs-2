@@ -1,96 +1,40 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cudaPackages.cudnn: remove patch version from name to conform with cudaPackages standard
-Date: Wed, 24 May 2023 16:50:45 +0000
-Message-ID: <233851.patch.222d966273a9@nixpkgs.nixlore.dev>
-In-Reply-To: <233851@nixpkgs.nixlore.dev>
-References: <233851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ccache: 4.8 -> 4.8.1
+Date: Wed, 24 May 2023 17:01:37 +0000
+Message-ID: <233852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233851/commits/222d966273a9ce85964bd82ec31c41f12099afa7
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233852
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/cuda.section.md      |  4 ++--
- .../science/math/caffe/default.nix            |  2 +-
- .../science/math/cudnn/extension.nix          | 20 +++++++------------
- 3 files changed, 10 insertions(+), 16 deletions(-)
+###### Description of changes
 
-diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
-index f523a8c88461..6b19e02e74e9 100644
---- a/doc/languages-frameworks/cuda.section.md
-+++ b/doc/languages-frameworks/cuda.section.md
-@@ -8,7 +8,7 @@ A package set is available for each CUDA version, so for example
- `cudaPackages_11_6`. Within each set is a matching version of the above listed
- packages. Additionally, other versions of the packages that are packaged and
- compatible are available as well. For example, there can be a
--`cudaPackages.cudnn_8_3_2` package.
-+`cudaPackages.cudnn_8_3` package.
- 
- To use one or more CUDA packages in an expression, give the expression a `cudaPackages` parameter, and in case CUDA is optional
- ```nix
-@@ -28,7 +28,7 @@ set.
- ```nix
- mypkg = let
-   cudaPackages = cudaPackages_11_5.overrideScope' (final: prev: {
--    cudnn = prev.cudnn_8_3_2;
-+    cudnn = prev.cudnn_8_3;
-   }});
- in callPackage { inherit cudaPackages; };
- ```
-diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
-index a05a49842040..4cd2511786b3 100644
---- a/pkgs/applications/science/math/caffe/default.nix
-+++ b/pkgs/applications/science/math/caffe/default.nix
-@@ -27,7 +27,7 @@ let
-   # Earlier versions of cudatoolkit use pre-8.x CUDNN, so we use the default.
-   cudnn = if lib.versionOlder cudatoolkit.version "10.1"
-     then cudaPackages.cudnn
--    else cudaPackages.cudnn_7_6_5;
-+    else cudaPackages.cudnn_7_6;
- in
- 
- assert leveldbSupport -> (leveldb != null && snappy != null);
-diff --git a/pkgs/development/libraries/science/math/cudnn/extension.nix b/pkgs/development/libraries/science/math/cudnn/extension.nix
-index 10e0a5079983..d4c83428980d 100644
---- a/pkgs/development/libraries/science/math/cudnn/extension.nix
-+++ b/pkgs/development/libraries/science/math/cudnn/extension.nix
-@@ -11,29 +11,23 @@
- final: prev: let
-   inherit (final) callPackage;
-   inherit (prev) cudaVersion;
--  inherit (prev.lib) attrsets lists versions strings trivial;
--
--  # Utilities
--  # majorMinorPatch :: String -> String
--  majorMinorPatch = (trivial.flip trivial.pipe) [
--    (versions.splitVersion)
--    (lists.take 3)
--    (strings.concatStringsSep ".")
--  ];
-+  inherit (prev.lib) attrsets lists versions;
-+  inherit (prev.lib.strings) replaceStrings versionAtLeast versionOlder;
- 
-   # Compute versioned attribute name to be used in this package set
-+  # Patch version changes should not break the build, so we only use major and minor
-   # computeName :: String -> String
--  computeName = version: "cudnn_${strings.replaceStrings ["."] ["_"] (majorMinorPatch version)}";
-+  computeName = version: "cudnn_${replaceStrings ["."] ["_"] (versions.majorMinor version)}";
- 
-   # Check whether a CUDNN release supports our CUDA version
-   # Thankfully we're able to do lexicographic comparison on the version strings
-   # isSupported :: Release -> Bool
-   isSupported = release:
--    strings.versionAtLeast cudaVersion release.minCudaVersion
--    && strings.versionAtLeast release.maxCudaVersion cudaVersion;
-+    versionAtLeast cudaVersion release.minCudaVersion
-+    && versionAtLeast release.maxCudaVersion cudaVersion;
- 
-   # useCudatoolkitRunfile :: Bool
--  useCudatoolkitRunfile = strings.versionOlder cudaVersion "11.3.999";
-+  useCudatoolkitRunfile = versionOlder cudaVersion "11.3.999";
- 
-   # buildCuDnnPackage :: Release -> Derivation
-   buildCuDnnPackage = callPackage ./generic.nix {inherit useCudatoolkitRunfile;};
+Update to the latest version: https://github.com/ccache/ccache/releases/tag/v4.8.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233852
+base-commit: 178b88e3aee997935c6a81a72f2726ae86dffa0d
