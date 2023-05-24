@@ -1,27 +1,28 @@
-From: "mberndt123" <mberndt123@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/stratis: initrd support for stratis root volumes
-Date: Tue, 23 May 2023 14:18:21 +0000
-Message-ID: <229767.rc1202420840@nixpkgs.nixlore.dev>
-In-Reply-To: <229767.rc1200837040@nixpkgs.nixlore.dev>
-References: <229767@nixpkgs.nixlore.dev> <229767.rc1200837040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cage: upgrade to wlroots 0_15
+Date: Wed, 24 May 2023 10:39:03 +0000
+Message-ID: <229711.c1560877502@nixpkgs.nixlore.dev>
+In-Reply-To: <229711@nixpkgs.nixlore.dev>
+References: <229711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229767#discussion_r1202420840
-X-GitHub-Login: mberndt123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229711#issuecomment-1560877502
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -989,4 +989,40 @@ in {
-> [...]
-> +        "mount /dev/stratis/my-pool/nixos /mnt",
-> +        "mkdir -p /mnt/boot",
-> +        "mount /dev/vda1 /mnt/boot"
-> +      )
-> +    '';
-> +    bootLoader = "systemd-boot";
-> +    extraInstallerConfig = { modulesPath, ...}: {
-> +      imports = [ (modulesPath + "/tasks/stratis.nix") ];
+I haven't looked into it but `"-display gtk,gl=on"` is probably not supported for NixOS VM tests. From the man page:
+```
+gtk    Display video output in a GTK window. This interface provides drop-down menus and other UI elements to configure and control the VM during runtime. Valid parameters are:
+[...]
+gl=on|off : Use OpenGL for displaying
+```
 
-I've removed it.
+AFAIK we cannot use those options as NixOS VM tests must be able to run on headless servers.
+
+See also:
+
+https://github.com/NixOS/nixpkgs/blob/8c21138ebea5b1d2abb7230de521c5508724b0cd/nixos/lib/test-driver/test_driver/machine.py#L151-L153
+
+PS: I hope that upstream can release a new version soon, which would be much better for Nixpkgs, but it doesn't look like it... :o
