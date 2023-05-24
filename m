@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.fastnumbers:_disable_timing_s?= =?utf-8?q?ensitive_test,_remove_=E2=80=A6?=
-Date: Wed, 24 May 2023 09:19:45 +0000
-Message-ID: <233670.c1560752841@nixpkgs.nixlore.dev>
-In-Reply-To: <233670@nixpkgs.nixlore.dev>
-References: <233670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] gnomeExtensions.easyeffects-preset-selector: patch EasyEffects schema source
+Date: Wed, 24 May 2023 09:20:29 +0000
+Message-ID: <233689.merged.1684920029@nixpkgs.nixlore.dev>
+In-Reply-To: <233689@nixpkgs.nixlore.dev>
+References: <233689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233670#issuecomment-1560752841
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233689
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm, it passes for me.
+Merged into release-23.05 as 14d705891f219ba2edf3516c584040d4b9a6ee21.
