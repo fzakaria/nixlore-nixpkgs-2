@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "evrim" <evrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalanchego: 1.10.0 -> 1.10.1
-Date: Tue, 23 May 2023 23:43:33 +0000
-Message-ID: <230404.merged.1684885413@nixpkgs.nixlore.dev>
-In-Reply-To: <230404@nixpkgs.nixlore.dev>
-References: <230404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: make kernel packages overridable
+Date: Wed, 24 May 2023 03:39:44 +0000
+Message-ID: <230498.c1560414303@nixpkgs.nixlore.dev>
+In-Reply-To: <230498@nixpkgs.nixlore.dev>
+References: <230498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230404
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230498#issuecomment-1560414303
+X-GitHub-Login: evrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45f20fc49017e03ab406d770c8695cdd3806d05e.
+Basically, I want to override the params in generic.nix but repl says otherwise. Prolly, I'm missing the point.
+
+```
+nix-repl> linuxPackages.zfsUnstable.override.__functionArgs
+{ callPackage = false; kernel = true; linuxKernel = false; stdenv = false; }
+```
