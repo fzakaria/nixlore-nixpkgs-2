@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2023-04-21 -> 2023-05-23
-Date: Wed, 24 May 2023 02:03:18 +0000
-Message-ID: <233634.merged.1684893798@nixpkgs.nixlore.dev>
-In-Reply-To: <233634@nixpkgs.nixlore.dev>
-References: <233634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 86Box: include desktop entry
+Date: Wed, 24 May 2023 02:05:58 +0000
+Message-ID: <233693.c1560357712@nixpkgs.nixlore.dev>
+In-Reply-To: <233693@nixpkgs.nixlore.dev>
+References: <233693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233634
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233693#issuecomment-1560357712
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e454c55d9e4a3f3ad9c1d124e72d5e66f46ccbe.
+Maybe we should see if upstream 86box is interested in fixing that? But either way, LGTM.
