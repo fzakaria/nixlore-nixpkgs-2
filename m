@@ -1,108 +1,40 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "firefly-cpp" <iztok@iztok-jr-fister.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pantheon.pantheon-agent-geoclue2: drop
+Subject: [PATCH 1/1] python311Packages.niaarm: 0.3.1 -> 0.3.2
 Date: Wed, 24 May 2023 09:29:52 +0000
-Message-ID: <233779.patch.37ed799ebe77@nixpkgs.nixlore.dev>
-In-Reply-To: <233779@nixpkgs.nixlore.dev>
-References: <233779@nixpkgs.nixlore.dev>
+Message-ID: <233780.patch.65986637d8c7@nixpkgs.nixlore.dev>
+In-Reply-To: <233780@nixpkgs.nixlore.dev>
+References: <233780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233779/commits/37ed799ebe77430cebee811c7072d2c0e43e8fb0
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233780/commits/65986637d8c71c78d8bef4549601c6b45eca27cc
+X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not maintained.
 ---
- pkgs/desktops/pantheon/default.nix            |  4 +-
- .../pantheon-agent-geoclue2/default.nix       | 61 -------------------
- 2 files changed, 2 insertions(+), 63 deletions(-)
- delete mode 100644 pkgs/desktops/pantheon/services/pantheon-agent-geoclue2/default.nix
+ pkgs/development/python-modules/niaarm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
-index 9ba16c2eb765..284f3932831c 100644
---- a/pkgs/desktops/pantheon/default.nix
-+++ b/pkgs/desktops/pantheon/default.nix
-@@ -135,8 +135,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+diff --git a/pkgs/development/python-modules/niaarm/default.nix b/pkgs/development/python-modules/niaarm/default.nix
+index b9193d138248..fd2d7df76e2d 100644
+--- a/pkgs/development/python-modules/niaarm/default.nix
++++ b/pkgs/development/python-modules/niaarm/default.nix
+@@ -11,7 +11,7 @@
  
-   elementary-settings-daemon = callPackage ./services/elementary-settings-daemon { };
+ buildPythonPackage rec {
+   pname = "niaarm";
+-  version = "0.3.1";
++  version = "0.3.2";
+   format = "pyproject";
  
--  pantheon-agent-geoclue2 = callPackage ./services/pantheon-agent-geoclue2 { };
--
-   pantheon-agent-polkit = callPackage ./services/pantheon-agent-polkit { };
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "firefly-cpp";
+     repo = "NiaARM";
+     rev = version;
+-    hash = "sha256-5XOE3c7amvhw1KrX1hcmTxneYNvAuiHz+OZLb/yhB+I=";
++    hash = "sha256-9/VGr/Ci9f8SiuofX1vWVF/E4eoeQ0ESj9raQk53Zp4=";
+   };
  
-   xdg-desktop-portal-pantheon = callPackage ./services/xdg-desktop-portal-pantheon { };
-@@ -250,4 +248,6 @@ lib.makeScope pkgs.newScope (self: with self; {
- 
-   notes-up = throw "The ‘pantheon.notes-up’ alias was removed on 2022-02-02, please use ‘pkgs.notes-up’ directly."; # added 2021-12-18
- 
-+  pantheon-agent-geoclue2 = throw "pantheon-agent-geoclue2 has been removed, portals are preferred these days."; # added 2023-05-24
-+
- }
-diff --git a/pkgs/desktops/pantheon/services/pantheon-agent-geoclue2/default.nix b/pkgs/desktops/pantheon/services/pantheon-agent-geoclue2/default.nix
-deleted file mode 100644
-index 942e53aaf8a4..000000000000
---- a/pkgs/desktops/pantheon/services/pantheon-agent-geoclue2/default.nix
-+++ /dev/null
-@@ -1,61 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, nix-update-script
--, pkg-config
--, meson
--, ninja
--, vala
--, glib
--, gtk3
--, libgee
--, desktop-file-utils
--, geoclue2
--, granite
--, wrapGAppsHook
--}:
--
--stdenv.mkDerivation rec {
--  pname = "pantheon-agent-geoclue2";
--  version = "1.0.6";
--
--  src = fetchFromGitHub {
--    owner = "elementary";
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-DvE0/bR4mVfqCw/c/1h75M8DfCiNPZ2h6Jl6ySk1qxs=";
--  };
--
--  nativeBuildInputs = [
--    desktop-file-utils
--    meson
--    ninja
--    pkg-config
--    vala
--    wrapGAppsHook
--  ];
--
--  buildInputs = [
--    geoclue2
--    granite
--    gtk3
--    libgee
--  ];
--
--  # This should be provided by a post_install.py script - See -> https://github.com/elementary/pantheon-agent-geoclue2/pull/21
--  postInstall = ''
--    ${glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas
--  '';
--
--  passthru = {
--    updateScript = nix-update-script { };
--  };
--
--  meta = with lib; {
--    description = "Pantheon Geoclue2 Agent";
--    homepage = "https://github.com/elementary/pantheon-agent-geoclue2";
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
--    maintainers = teams.pantheon.members;
--  };
--}
+   nativeBuildInputs = [
