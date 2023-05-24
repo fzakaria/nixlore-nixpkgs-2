@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavpack: 5.5.0 -> 5.6.0
-Date: Tue, 23 May 2023 23:33:48 +0000
-Message-ID: <203748.merged.1684884828@nixpkgs.nixlore.dev>
-In-Reply-To: <203748@nixpkgs.nixlore.dev>
-References: <203748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] qemu-vm: ensure we do not overwrite the partition table when EFI is in use
+Date: Wed, 24 May 2023 23:26:50 +0000
+Message-ID: <203933.c1562050032@nixpkgs.nixlore.dev>
+In-Reply-To: <203933@nixpkgs.nixlore.dev>
+References: <203933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203748
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203933#issuecomment-1562050032
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 71e4f5770151a776bbe679e181d98bad65c120d3.
+Ugh, we never got to it.
