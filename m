@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] diffoscope: move unfree dependencies behind a enableUnfree flag
-Date: Wed, 24 May 2023 11:34:59 +0000
-Message-ID: <221861.rc1203950355@nixpkgs.nixlore.dev>
-In-Reply-To: <221861.rc1203815244@nixpkgs.nixlore.dev>
-References: <221861@nixpkgs.nixlore.dev> <221861.rc1203815244@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2023 11:35:31 +0000
+Message-ID: <221861.rc1203951053@nixpkgs.nixlore.dev>
+In-Reply-To: <221861.rc1203816325@nixpkgs.nixlore.dev>
+References: <221861@nixpkgs.nixlore.dev> <221861.rc1203816325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221861#discussion_r1203950355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221861#discussion_r1203951053
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
 > @@ -54,10 +55,20 @@ python3Packages.buildPythonApplication rec {
 > [...]
+> +      [
+> +        apksigcopier apksigner enjarify ffmpeg fpc ghc ghostscriptX giflib gnupg pdftk
 > +        hdf5 imagemagick libcaca llvm jdk mono ocaml odt2txt openssh
 > +        poppler_utils procyon qemu R tcpdump wabt radare2 xmlbeans
 > +      ]
 > +      ++ (with python3Packages; [ androguard binwalk h5py pdfminer-six ])
 > +      # oggvideotools is broken on Darwin, please put it back when it will be fixed?
 > +      ++ lib.optionals stdenv.isLinux [ abootimg cbfstool colord ubootTools python3Packages.guestfs oggvideotools ]
-> +      # This doesn't work on aarch64-darwin
-> +      ++ lib.optionals (stdenv.isx86_64 || stdenv.isLinux) [ gnumeric ]
 
-Right
+Would you advise to filter the whole list or filter only parts of the list? Would you make this part of this PR or can we revisit this in another PR?
