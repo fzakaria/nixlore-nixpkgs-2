@@ -1,15 +1,25 @@
-From: "dariof4" <dariof4@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lisp-module's build-asdf-system's flags attribute is ignored.
-Date: Wed, 24 May 2023 12:49:36 +0000
-Message-ID: <233465.closed.1684932576@nixpkgs.nixlore.dev>
-In-Reply-To: <233465@nixpkgs.nixlore.dev>
-References: <233465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/self-deploy: set after to requires, type to oneshot and remove wantedBy
+Date: Wed, 24 May 2023 14:22:06 +0000
+Message-ID: <233423.rc1204246887@nixpkgs.nixlore.dev>
+In-Reply-To: <233423.patch.37c95bc86883@nixpkgs.nixlore.dev>
+References: <233423@nixpkgs.nixlore.dev> <233423.patch.37c95bc86883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233465
-X-GitHub-Login: dariof4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233423#discussion_r1204246887
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/system/self-deploy.nix b/nixos/modules/services/system/self-deploy.nix
+> @@ -125,13 +125,15 @@ in
+>    };
+>  
+>    config = lib.mkIf cfg.enable {
+> -    systemd.services.self-deploy = {
+> +    systemd.services.self-deploy = rec {
+
+```suggestion
+    systemd.services.self-deploy = {
+```
