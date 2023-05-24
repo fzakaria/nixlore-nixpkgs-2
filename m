@@ -1,33 +1,20 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clonehero: update src url
-Date: Wed, 24 May 2023 22:01:46 +0000
-Message-ID: <233879.patch.835b88964316@nixpkgs.nixlore.dev>
-In-Reply-To: <233879@nixpkgs.nixlore.dev>
-References: <233879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] modules/sshd: check for duplicate config keys
+Date: Wed, 24 May 2023 22:01:49 +0000
+Message-ID: <233880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233879/commits/835b889643161f12b3f8f5c5ae917a1d35239354
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233880
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/clonehero/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #231467.
 
-diff --git a/pkgs/games/clonehero/default.nix b/pkgs/games/clonehero/default.nix
-index cf1fad8d945b..778734d48261 100644
---- a/pkgs/games/clonehero/default.nix
-+++ b/pkgs/games/clonehero/default.nix
-@@ -18,8 +18,8 @@ stdenv.mkDerivation rec {
-   version = "0.23.2.2";
- 
-   src = fetchurl {
--    url = "http://dl.clonehero.net/${name}-v${lib.removePrefix "0" version}/${name}-linux.tar.gz";
--    sha256 = "0k9jcnd55yhr42gj8cmysd18yldp4k3cpk4z884p2ww03fyfq7mi";
-+    url = "https://pubdl.clonehero.net/clonehero-v${lib.removePrefix "0" version}/clonehero-linux.tar.gz";
-+    hash = "sha256-sR7svBuAc3EJQp/My8Ykt1GPQtO+MiSfIBn6UpplMk0=";
-   };
- 
-   outputs = [ "out" "doc" ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233880
+base-commit: b123ab2d5e48c3cb0389db434b81e97b92735737
