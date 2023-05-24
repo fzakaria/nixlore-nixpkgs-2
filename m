@@ -1,17 +1,29 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "leoluk" <leoluk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.cargoSetupHook: allow all lints
-Date: Wed, 24 May 2023 19:04:33 +0000
-Message-ID: <225938.c1561786012@nixpkgs.nixlore.dev>
-In-Reply-To: <225938@nixpkgs.nixlore.dev>
-References: <225938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] memreserver: init and add module
+Date: Wed, 24 May 2023 19:16:51 +0000
+Message-ID: <225819.rc1204655661@nixpkgs.nixlore.dev>
+In-Reply-To: <225819.patch.ad6fc129406c@nixpkgs.nixlore.dev>
+References: <225819@nixpkgs.nixlore.dev> <225819.patch.ad6fc129406c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225938#issuecomment-1561786012
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225819#discussion_r1204655661
+X-GitHub-Login: leoluk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what would our ideal situation be?
+> diff --git a/nixos/modules/hardware/memreserver.nix b/nixos/modules/hardware/memreserver.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +          Enable memreserver sleep hook.
+> +          Makes sure that GPUs with dedicated VRAM can suspend correctly.
+> +        '';
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf hardware.memreserver.enable {
 
-I'm lean towards not ignoring this globally. When we encountering a `deny(warnings)` bomb, PR the upstream to remove the future-incompatibility friction, by maybe moving it into their CI. If the upstream does not cooperating, we either patch it (just one-line substitution!), or toggle the flag package-wise. In other words, I treat `deny(warnings)` as an upstream issue, not a packaging issue.
+```suggestion
+  config = mkIf config.hardware.memreserver.enable {
+```
