@@ -1,26 +1,17 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/legit: init
-Date: Wed, 24 May 2023 12:58:34 +0000
-Message-ID: <233619.rc1204086793@nixpkgs.nixlore.dev>
-In-Reply-To: <233619.patch.bb74cd2822a7@nixpkgs.nixlore.dev>
-References: <233619@nixpkgs.nixlore.dev> <233619.patch.bb74cd2822a7@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2023 12:59:04 +0000
+Message-ID: <233619.r1441783900@nixpkgs.nixlore.dev>
+In-Reply-To: <233619@nixpkgs.nixlore.dev>
+References: <233619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233619#discussion_r1204086793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233619#pullrequestreview-1441783900
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/legit-web/default.nix b/pkgs/applications/version-management/legit-web/default.nix
-> @@ -0,0 +1,30 @@
-> +{ buildGoModule, fetchFromGitHub, lib, ... }:
+Changes requested.
 
-```suggestion
-{ lib
-, buildGoModule
-, fetchFromGitHub
-}:
-```
-
-Don't use ellipsis in Nixpkgs code.
+Minor fixups; besides, looks good enough.
