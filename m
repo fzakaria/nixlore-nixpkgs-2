@@ -1,46 +1,93 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mindustry-server: Fix
-Date: Wed, 24 May 2023 15:09:29 +0000
-Message-ID: <233837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mindustry-server: Fix
+Date: Wed, 24 May 2023 15:09:30 +0000
+Message-ID: <233837.patch.dfdb06dad356@nixpkgs.nixlore.dev>
+In-Reply-To: <233837@nixpkgs.nixlore.dev>
+References: <233837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233837/commits/dfdb06dad3560358b3517331316e99a904ea69d4
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description
-
-Fix `mindustry-server` build after https://github.com/NixOS/nixpkgs/pull/221396
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-    Can't:
-
-      earlyoom: mem avail:   155 of  7829 MiB ( 1.99%), swap free: 1047 of 10540 MiB ( 9.94%)
-      earlyoom: low memory! at or below SIGTERM limits: mem 10.00%, swap 10.00%
-      earlyoom: sending SIGTERM to process 490532 uid 1000 "nix-env": badness 1093, VmRSS 5789 MiB
-
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233837
-base-commit: 178b88e3aee997935c6a81a72f2726ae86dffa0d
+ pkgs/games/mindustry/default.nix | 63 +++++++++++++++++---------------
+ 1 file changed, 34 insertions(+), 29 deletions(-)
+
+diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+index b6d1eff817e4..b8c661f7f483 100644
+--- a/pkgs/games/mindustry/default.nix
++++ b/pkgs/games/mindustry/default.nix
+@@ -191,36 +191,41 @@ stdenv.mkDerivation rec {
+     gradle --offline --no-daemon server:dist -Pbuildversion=${buildVersion}
+   '';
+ 
+-  installPhase = with lib; ''
++  installPhase = with lib; let
++    installClient = ''
++      install -Dm644 desktop/build/libs/Mindustry.jar $out/share/mindustry.jar
++      mkdir -p $out/bin
++      makeWrapper ${jdk}/bin/java $out/bin/mindustry \
++        --add-flags "-jar $out/share/mindustry.jar" \
++        --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [libpulseaudio alsa-lib libjack2]} \
++        --set ALSA_PLUGIN_DIR ${alsa-plugins}/lib/alsa-lib/'' + optionalString enableWayland '' \
++        --set SDL_VIDEODRIVER wayland \
++        --set SDL_VIDEO_WAYLAND_WMCLASS Mindustry
++      '' + ''
++
++      # Retain runtime depends to prevent them from being cleaned up.
++      # Since a jar is a compressed archive, nix can't figure out that the dependency is actually in there,
++      # and will assume that it's not actually needed.
++      # This can cause issues.
++      # See https://github.com/NixOS/nixpkgs/issues/109798.
++      echo "# Retained runtime dependencies: " >> $out/bin/mindustry
++      for dep in ${SDL2.out} ${alsa-lib.out} ${selectedGlew.out}; do
++        echo "# $dep" >> $out/bin/mindustry
++      done
++
++      install -Dm644 core/assets/icons/icon_64.png $out/share/icons/hicolor/64x64/apps/mindustry.png
++    '';
++    installServer = ''
++      install -Dm644 server/build/libs/server-release.jar $out/share/mindustry-server.jar
++      mkdir -p $out/bin
++      makeWrapper ${jdk}/bin/java $out/bin/mindustry-server \
++        --add-flags "-jar $out/share/mindustry-server.jar"
++    '';
++  in ''
+     runHook preInstall
+-  '' + optionalString enableClient ''
+-    install -Dm644 desktop/build/libs/Mindustry.jar $out/share/mindustry.jar
+-    mkdir -p $out/bin
+-    makeWrapper ${jdk}/bin/java $out/bin/mindustry \
+-      --add-flags "-jar $out/share/mindustry.jar" \
+-      --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [libpulseaudio alsa-lib libjack2]} \
+-      --set ALSA_PLUGIN_DIR ${alsa-plugins}/lib/alsa-lib/'' + optionalString enableWayland '' \
+-      --set SDL_VIDEODRIVER wayland \
+-      --set SDL_VIDEO_WAYLAND_WMCLASS Mindustry
+-    '' + ''
+-
+-    # Retain runtime depends to prevent them from being cleaned up.
+-    # Since a jar is a compressed archive, nix can't figure out that the dependency is actually in there,
+-    # and will assume that it's not actually needed.
+-    # This can cause issues.
+-    # See https://github.com/NixOS/nixpkgs/issues/109798.
+-    echo "# Retained runtime dependencies: " >> $out/bin/mindustry
+-    for dep in ${SDL2.out} ${alsa-lib.out} ${selectedGlew.out}; do
+-      echo "# $dep" >> $out/bin/mindustry
+-    done
+-
+-    install -Dm644 core/assets/icons/icon_64.png $out/share/icons/hicolor/64x64/apps/mindustry.png
+-  '' + optionalString enableServer ''
+-    install -Dm644 server/build/libs/server-release.jar $out/share/mindustry-server.jar
+-    mkdir -p $out/bin
+-    makeWrapper ${jdk}/bin/java $out/bin/mindustry-server \
+-      --add-flags "-jar $out/share/mindustry-server.jar"
+-  '' + ''
++  '' + optionalString enableClient installClient
++     + optionalString enableServer installServer
++     + ''
+     runHook postInstall
+   '';
+ 
