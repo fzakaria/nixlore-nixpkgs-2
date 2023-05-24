@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.122.0 -> 0.122.1
-Date: Wed, 24 May 2023 02:10:58 +0000
-Message-ID: <233686.merged.1684894258@nixpkgs.nixlore.dev>
-In-Reply-To: <233686@nixpkgs.nixlore.dev>
-References: <233686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] etcd_3_5: 3.5.7 -> 3.5.9
+Date: Wed, 24 May 2023 02:11:31 +0000
+Message-ID: <233681.merged.1684894291@nixpkgs.nixlore.dev>
+In-Reply-To: <233681@nixpkgs.nixlore.dev>
+References: <233681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233681
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 600f63ed875d28817ee4dab8e4402e066245b3d2.
+Merged into release-23.05 as 2a71badc263f3e5c7c519b6be621220cd6d3cbf0.
