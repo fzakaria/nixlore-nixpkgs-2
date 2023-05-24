@@ -1,17 +1,17 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miopen: build on big-parallel
-Date: Wed, 24 May 2023 20:08:31 +0000
-Message-ID: <233864.r1442673670@nixpkgs.nixlore.dev>
-In-Reply-To: <233864@nixpkgs.nixlore.dev>
-References: <233864@nixpkgs.nixlore.dev>
+Subject: Re: flyctl hangs on startup when run under github-runner
+Date: Wed, 24 May 2023 20:10:35 +0000
+Message-ID: <233821.c1561864802@nixpkgs.nixlore.dev>
+In-Reply-To: <233821@nixpkgs.nixlore.dev>
+References: <233821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233864#pullrequestreview-1442673670
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233821#issuecomment-1561864802
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Since plain systemd-run works, that means it's likely not the environment itself / app but some specific unit options that break it. Have you tried commenting out every single protect setting / restriction from your runner service and reenabling one by one?
 
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+Also, a basic question, but have you got anything relevant in the journal?
