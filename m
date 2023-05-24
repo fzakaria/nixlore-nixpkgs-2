@@ -1,17 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cachix: build using GHC 9.4 to avoid kernel crash
-Date: Wed, 24 May 2023 16:09:53 +0000
-Message-ID: <233833.c1561486263@nixpkgs.nixlore.dev>
-In-Reply-To: <233833@nixpkgs.nixlore.dev>
-References: <233833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/legit: init
+Date: Wed, 24 May 2023 16:10:14 +0000
+Message-ID: <233619.c1561487392@nixpkgs.nixlore.dev>
+In-Reply-To: <233619@nixpkgs.nixlore.dev>
+References: <233619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233833#issuecomment-1561486263
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233619#issuecomment-1561487392
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, my applications are also regularly crashing with that. But there is also a related kernel bug which produces similar crashes …
-
-Anyway we should consider switching to ghc 9.4 soonish.
+I think we actually need the ellipsis or did I do something wrong here?
