@@ -1,19 +1,17 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ukmm: 0.8.2 -> 0.10.0
-Date: Wed, 24 May 2023 22:22:38 +0000
-Message-ID: <233857.c1562004028@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2023 22:22:44 +0000
+Message-ID: <233857.r1442826843@nixpkgs.nixlore.dev>
 In-Reply-To: <233857@nixpkgs.nixlore.dev>
 References: <233857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233857#issuecomment-1562004028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233857#pullrequestreview-1442826843
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233857` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- ukmm
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
