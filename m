@@ -1,68 +1,46 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zf: install shell files, run tests
-Date: Wed, 24 May 2023 13:38:53 +0000
-Message-ID: <233822.patch.dd3f0ee099fc@nixpkgs.nixlore.dev>
-In-Reply-To: <233822@nixpkgs.nixlore.dev>
-References: <233822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] owncloud-client: mark darwin broken
+Date: Wed, 24 May 2023 13:41:22 +0000
+Message-ID: <233823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233822/commits/dd3f0ee099fc57be74dab478224af30d0521bfff
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233823
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also separate buildPhase to make nix-shell workable.
----
- pkgs/tools/misc/zf/default.nix | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+Missing dependency: Sparkle
 
-diff --git a/pkgs/tools/misc/zf/default.nix b/pkgs/tools/misc/zf/default.nix
-index 98cdae6807fb..a34e85def589 100644
---- a/pkgs/tools/misc/zf/default.nix
-+++ b/pkgs/tools/misc/zf/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   zig,
-   testers,
-+  installShellFiles,
-   zf,
- }:
- stdenv.mkDerivation rec {
-@@ -18,17 +19,33 @@ stdenv.mkDerivation rec {
-     hash = "sha256-MzlSU5x2lb6PJZ/iNAi2aebfuClBprlfHMIG/4OPmuc=";
-   };
- 
--  nativeBuildInputs = [ zig ];
--
--  dontConfigure = true;
-+  nativeBuildInputs = [ zig installShellFiles ];
- 
-   preBuild = ''
-     export HOME=$TMPDIR
-   '';
- 
-+  buildPhase = ''
-+    runHook preBuild
-+    zig build -Drelease-safe -Dcpu=baseline
-+    runHook postBuild
-+  '';
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+    zig build test
-+    runHook postCheck
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
-     zig build -Drelease-safe -Dcpu=baseline --prefix $out install
-+    installManPage doc/zf.1
-+    installShellCompletion \
-+      --bash complete/zf \
-+      --fish complete/zf.fish \
-+      --zsh complete/_zf
-     runHook postInstall
-   '';
- 
+###### Description of changes
+
+Targeting [ZHF](https://github.com/NixOS/nixpkgs/issues/230712).
+
+~~This package failed to build on darwin, adding potential missing dependency and asking the ofborg to test the builds.~~
+
+Darwin build fix seems complicated.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233823
+base-commit: 0a90f51a587a6a53ed5644946eacbe376421de24
