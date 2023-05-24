@@ -1,38 +1,15 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/languages-frameworks/javascript: add npmWorkspace and npmPruneFlags args
-Date: Wed, 24 May 2023 11:17:53 +0000
-Message-ID: <233804.patch.3990bb5b5ee8@nixpkgs.nixlore.dev>
-In-Reply-To: <233804@nixpkgs.nixlore.dev>
-References: <233804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] python312: 3.12.0a7 -> 3.12.0b1
+Date: Wed, 24 May 2023 11:18:07 +0000
+Message-ID: <233802.merged.1684927087@nixpkgs.nixlore.dev>
+In-Reply-To: <233802@nixpkgs.nixlore.dev>
+References: <233802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233804/commits/3990bb5b5ee89fa64a6a6b5a3e486bdabe7290b9
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233802
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/javascript.section.md | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 7fd84ed0e65e..0a2099b0a6b1 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -196,12 +196,14 @@ buildNpmPackage rec {
- * `npmDepsHash`: The output hash of the dependencies for this project. Can be calculated in advance with [`prefetch-npm-deps`](#javascript-buildNpmPackage-prefetch-npm-deps).
- * `makeCacheWritable`: Whether to make the cache writable prior to installing dependencies. Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
- * `npmBuildScript`: The script to run to build the project. Defaults to `"build"`.
-+* `npmWorkspace`: The workspace directory within the project to build and install.
- * `dontNpmBuild`: Option to disable running the build script. Set to `true` if the package does not have a build script. Defaults to `false`. Alternatively, setting `buildPhase` explicitly also disables this.
- * `dontNpmInstall`: Option to disable running `npm install`. Defaults to `false`. Alternatively, setting `installPhase` explicitly also disables this.
- * `npmFlags`: Flags to pass to all npm commands.
--* `npmInstallFlags`: Flags to pass to `npm ci` and `npm prune`.
-+* `npmInstallFlags`: Flags to pass to `npm ci`.
- * `npmBuildFlags`: Flags to pass to `npm run ${npmBuildScript}`.
- * `npmPackFlags`: Flags to pass to `npm pack`.
-+* `npmPruneFlags`: Flags to pass to `npm prune`. Defaults to the value of `npmInstallFlags`.
- 
- #### prefetch-npm-deps {#javascript-buildNpmPackage-prefetch-npm-deps}
- 
+Merged into release-23.05 as 99f643e1e55ae7bafd301cb7999b98083ad5e507.
