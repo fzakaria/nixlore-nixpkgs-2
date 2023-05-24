@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] huggle: 3.4.10 -> 3.4.12
-Date: Wed, 24 May 2023 14:28:17 +0000
-Message-ID: <231460.c1561268229@nixpkgs.nixlore.dev>
-In-Reply-To: <231460@nixpkgs.nixlore.dev>
-References: <231460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tuxedo-rs: init at 0.2.2
+Date: Wed, 24 May 2023 18:02:04 +0000
+Message-ID: <231384.c1561708863@nixpkgs.nixlore.dev>
+In-Reply-To: <231384@nixpkgs.nixlore.dev>
+References: <231384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231460#issuecomment-1561268229
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231384#issuecomment-1561708863
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2264
+It looks good now.
