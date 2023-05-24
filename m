@@ -1,35 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buttercup-desktop: 2.19.1 -> 2.20.2
-Date: Wed, 24 May 2023 06:05:24 +0000
-Message-ID: <233744.patch.43a7b9d6ad07@nixpkgs.nixlore.dev>
-In-Reply-To: <233744@nixpkgs.nixlore.dev>
-References: <233744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: 0.5.4 -> 0.5.5
+Date: Wed, 24 May 2023 06:07:20 +0000
+Message-ID: <233637.r1440993867@nixpkgs.nixlore.dev>
+In-Reply-To: <233637@nixpkgs.nixlore.dev>
+References: <233637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233744/commits/43a7b9d6ad079e9de0750213263eebb69975e74c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233637#pullrequestreview-1440993867
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/buttercup-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/buttercup-desktop/default.nix b/pkgs/tools/security/buttercup-desktop/default.nix
-index bf590f2900a2..f3cb86b6ba7b 100644
---- a/pkgs/tools/security/buttercup-desktop/default.nix
-+++ b/pkgs/tools/security/buttercup-desktop/default.nix
-@@ -2,10 +2,10 @@
- 
- let
-   pname = "buttercup-desktop";
--  version = "2.19.1";
-+  version = "2.20.2";
-   src = fetchurl {
-     url = "https://github.com/buttercup/buttercup-desktop/releases/download/v${version}/Buttercup-linux-x86_64.AppImage";
--    sha256 = "sha256-ELJXPnr5lFHIgDsqjbGbcto0JLsi11sMe7UjOki5yQA=";
-+    sha256 = "sha256-fcWLnJUvsSwDLHL8TiYEGnQQ+KgkmZIGuWG4Xavbx5I=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit pname src version; };
- 
+Lgtm. Package builds and tests succeed on non-NixOS Linux.
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
