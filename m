@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clonehero: update src url
-Date: Wed, 24 May 2023 22:53:24 +0000
-Message-ID: <233879.merged.1684968804@nixpkgs.nixlore.dev>
-In-Reply-To: <233879@nixpkgs.nixlore.dev>
-References: <233879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernelPatches.fix-em-ice-bonding: remove
+Date: Wed, 24 May 2023 22:55:39 +0000
+Message-ID: <233846.c1562027965@nixpkgs.nixlore.dev>
+In-Reply-To: <233846@nixpkgs.nixlore.dev>
+References: <233846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233879
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233846#issuecomment-1562027965
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as f69907854223d6d49f75b1ae52b2f6567f711d90.
+@OfBorg build linux_5_15 linux_6_1 linux_rt_6_1 linux_6_2 linux_6_3
