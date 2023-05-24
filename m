@@ -1,15 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katago: 1.12.4 -> 1.13.1
-Date: Wed, 24 May 2023 21:08:34 +0000
-Message-ID: <233868.merged.1684962514@nixpkgs.nixlore.dev>
-In-Reply-To: <233868@nixpkgs.nixlore.dev>
-References: <233868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfilezilla: fix darwin intel build
+Date: Wed, 24 May 2023 21:12:52 +0000
+Message-ID: <233597.rc1204765193@nixpkgs.nixlore.dev>
+In-Reply-To: <233597.patch.ab391719c222@nixpkgs.nixlore.dev>
+References: <233597@nixpkgs.nixlore.dev> <233597.patch.ab391719c222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233868
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233597#discussion_r1204765193
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9cdadcb30a4c7fc688b5bee7304854778aa2731.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21743,8 +21743,8 @@ with pkgs;
+>      udev = systemdMinimal;
+>    };
+>  
+> -  libfilezilla = callPackage ../development/libraries/libfilezilla {
+> -    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+> +  libfilezilla = darwin.apple_sdk_11_0.callPackage ../development/libraries/libfilezilla {
+
+```suggestion
+  libfilezilla = callPackage ../development/libraries/libfilezilla {
+```
