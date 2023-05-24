@@ -1,15 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontfinder: init at 2.1.0
-Date: Wed, 24 May 2023 02:49:16 +0000
-Message-ID: <233307.merged.1684896556@nixpkgs.nixlore.dev>
-In-Reply-To: <233307@nixpkgs.nixlore.dev>
-References: <233307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] org-stats: init at 1.11.2
+Date: Wed, 24 May 2023 02:49:36 +0000
+Message-ID: <233332.merged.1684896576@nixpkgs.nixlore.dev>
+In-Reply-To: <233332@nixpkgs.nixlore.dev>
+References: <233332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233332
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06cb3f79899754af53fc3b2516b7ca8136fb8bb2.
+Merged into master as 442173ae835f44f7afe71ccfe8821f3405fddf0f.
