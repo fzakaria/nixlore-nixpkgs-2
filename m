@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pytapo: 3.1.7 -> 3.1.13
-Date: Wed, 24 May 2023 07:04:09 +0000
-Message-ID: <233738.r1441072844@nixpkgs.nixlore.dev>
-In-Reply-To: <233738@nixpkgs.nixlore.dev>
-References: <233738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ansible-compat: 4.0.4 -> 4.0.5
+Date: Wed, 24 May 2023 07:04:38 +0000
+Message-ID: <233734.r1441073618@nixpkgs.nixlore.dev>
+In-Reply-To: <233734@nixpkgs.nixlore.dev>
+References: <233734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233738#pullrequestreview-1441072844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233734#pullrequestreview-1441073618
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
