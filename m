@@ -1,86 +1,94 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/qemu-vm: fix diskless VMs (round 2)
-Date: Wed, 24 May 2023 16:06:53 +0000
-Message-ID: <233847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "Revert "nixos/qemu-vm: fix diskless VMs""
+Date: Wed, 24 May 2023 16:06:54 +0000
+Message-ID: <233847.patch.3e5e0884e4f4@nixpkgs.nixlore.dev>
+In-Reply-To: <233847@nixpkgs.nixlore.dev>
+References: <233847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233847/commits/3e5e0884e4f4ab1758835ef8a6031347e0c13355
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a revert of #230386 and reintroduction of #228047.
-
-I spent all the day debugging this with symbols and shit. This is a Nix bug, `renameat2` is called with the wrong arguments and causes a XDEV error, if you patch Nix with:
-```
-From 4886c5db115ac4c8d8a78dbaa62729f070efe6f9 Mon Sep 17 00:00:00 2001
-From: Raito Bezarius <masterancpp@gmail.com>
-Date: Wed, 24 May 2023 21:16:44 +0200
-Subject: [PATCH] localStore: do not cleanup for disk full situations for now
-
+This reverts commit 567490160158d4ffe870a62ae8ed58c271279a67.
 ---
- src/libstore/build/local-derivation-goal.cc | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/virtualisation/qemu-vm.nix | 27 +++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/src/libstore/build/local-derivation-goal.cc b/src/libstore/build/local-derivation-goal.cc
-index 7929cfe35..0c78710db 100644
---- a/src/libstore/build/local-derivation-goal.cc
-+++ b/src/libstore/build/local-derivation-goal.cc
-@@ -315,6 +315,7 @@ void LocalDerivationGoal::cleanupPostChildKill()
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 5f6bf4b39e97..b3f5bc7514c2 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -272,7 +272,7 @@ let
+   suggestedRootDevice = {
+     "efi_bootloading_with_default_fs" = "${cfg.bootLoaderDevice}2";
+     "legacy_bootloading_with_default_fs" = "${cfg.bootLoaderDevice}1";
+-    "direct_boot_with_default_fs" = cfg.bootLoaderDevice;
++    "direct_boot_with_default_fs" = lookupDriveDeviceName "root" cfg.qemu.drives;
+     # This will enforce a NixOS module type checking error
+     # to ask explicitly the user to set a rootDevice.
+     # As it will look like `rootDevice = lib.mkDefault null;` after
+@@ -344,14 +344,14 @@ in
  
- bool LocalDerivationGoal::cleanupDecideWhetherDiskFull()
- {
-+    return false;
-     bool diskFull = false;
+     virtualisation.bootLoaderDevice =
+       mkOption {
+-        type = types.path;
+-        default = lookupDriveDeviceName "root" cfg.qemu.drives;
+-        defaultText = literalExpression ''lookupDriveDeviceName "root" cfg.qemu.drives'';
++        type = types.nullOr types.path;
++        default = if cfg.useBootLoader then lookupDriveDeviceName "root" cfg.qemu.drives else null;
++        defaultText = literalExpression ''if cfg.useBootLoader then lookupDriveDeviceName "root" cfg.qemu.drives else null;'';
+         example = "/dev/vda";
+         description =
+           lib.mdDoc ''
+             The disk to be used for the boot filesystem.
+-            By default, it is the same disk as the root filesystem.
++            By default, it is the same disk as the root filesystem if you use a bootloader, otherwise it's null.
+           '';
+         };
  
-     /* Heuristically check whether the build failure may have
--- 
-2.40.1
-```
-You can discover that the problem is that you never had `kbd.dev` in your closure and no bootstrap seeds stuff, so you cannot rebootstrap everything. :)
-
-So while it's useful to perform the cleanup I am doing, I will remove this and reintroduce diskless VMs without them for now.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Original thoughts
-
-Now I have more time to deal with the cross-device link issues that arised.
-
-**Context**:
-
-Cross-device link errors are: **Hard** links performed across different "filesystems" or "mountpoints".
-
-Source of "different filesystems":
-
-- In a VM context, we mount `/nix/.ro-store` and `/nix/.rw-store`. That's already **2** different filesystems and mountpoints.
-- Then, we tie them together into a `/nix/store` via **overlayfs** (again another filesystem) via `postDeviceCommand`, **but**, an installation CD-DVD profile, will **do it too!** via `mkImageMediaOverride` in its filesystem entries.
-- Then, under `boot.readOnlyNixStore = true;`, we bind mount `/nix/store` on `/nix/store`
-
-As you can see, we have multiple threats from multiple angles.~~~
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/233847
-base-commit: 82c2abdc50e1fae0d7d61c82347cf59abad66655
+@@ -862,6 +862,16 @@ in
+                 Invalid virtualisation.forwardPorts.<entry ${toString i}>.guest.address:
+                   The address must be in the default VLAN (10.0.2.0/24).
+               '';
++            }
++          { assertion = cfg.useBootLoader -> cfg.diskImage != null;
++            message =
++              ''
++                Currently, bootloaders cannot be used with a tmpfs disk image.
++                It would require some rework in the boot configuration mechanism
++                to detect the proper boot partition in UEFI scenarios for example.
++
++                If you are interested into this feature, please open an issue or open a pull request.
++              '';
+           }
+         ]));
+ 
+@@ -889,7 +899,8 @@ in
+     # legacy and UEFI. In order to avoid this, we have to put "nodev" to force UEFI-only installs.
+     # Otherwise, we set the proper bootloader device for this.
+     # FIXME: make a sense of this mess wrt to multiple ESP present in the system, probably use boot.efiSysMountpoint?
+-    boot.loader.grub.device = mkVMOverride (if cfg.useEFIBoot then "nodev" else cfg.bootLoaderDevice);
++    boot.loader.grub.enable = cfg.useBootLoader;
++    boot.loader.grub.device = mkIf cfg.useBootLoader (mkVMOverride (if cfg.useEFIBoot then "nodev" else cfg.bootLoaderDevice));
+     boot.loader.grub.gfxmodeBios = with cfg.resolution; "${toString x}x${toString y}";
+     virtualisation.rootDevice = mkDefault suggestedRootDevice;
+ 
+@@ -897,13 +908,13 @@ in
+ 
+     boot.loader.supportsInitrdSecrets = mkIf (!cfg.useBootLoader) (mkVMOverride false);
+ 
+-    boot.initrd.extraUtilsCommands = lib.mkIf (cfg.useDefaultFilesystems && !config.boot.initrd.systemd.enable)
++    boot.initrd.extraUtilsCommands = lib.mkIf (cfg.useDefaultFilesystems && !config.boot.initrd.systemd.enable && cfg.diskImage != null)
+       ''
+         # We need mke2fs in the initrd.
+         copy_bin_and_libs ${pkgs.e2fsprogs}/bin/mke2fs
+       '';
+ 
+-    boot.initrd.postDeviceCommands = lib.mkIf (cfg.useDefaultFilesystems && !config.boot.initrd.systemd.enable)
++    boot.initrd.postDeviceCommands = lib.mkIf (cfg.useDefaultFilesystems && !config.boot.initrd.systemd.enable && cfg.diskImage != null)
+       ''
+         # If the disk image appears to be empty, run mke2fs to
+         # initialise.
