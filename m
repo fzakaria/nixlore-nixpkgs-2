@@ -1,15 +1,17 @@
-From: "sOfTheApes" <sOfTheApes@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: VGC
-Date: Wed, 24 May 2023 20:23:59 +0000
-Message-ID: <233716.c1561880056@nixpkgs.nixlore.dev>
-In-Reply-To: <233716@nixpkgs.nixlore.dev>
-References: <233716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: Remove myself from some teams
+Date: Wed, 24 May 2023 20:24:39 +0000
+Message-ID: <233839.r1442695365@nixpkgs.nixlore.dev>
+In-Reply-To: <233839@nixpkgs.nixlore.dev>
+References: <233839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233716#issuecomment-1561880056
-X-GitHub-Login: sOfTheApes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233839#pullrequestreview-1442695365
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bug that was blocking @foo-dogsquared 's derivation on the old thread has been closed. Does that mean it works?
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
