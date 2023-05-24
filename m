@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] ucx: 1.14.0 -> 1.14.1
-Date: Wed, 24 May 2023 09:39:50 +0000
-Message-ID: <233766.c1560788089@nixpkgs.nixlore.dev>
-In-Reply-To: <233766@nixpkgs.nixlore.dev>
-References: <233766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.3.251 -> 2.3.257
+Date: Wed, 24 May 2023 09:40:49 +0000
+Message-ID: <233778.c1560789641@nixpkgs.nixlore.dev>
+In-Reply-To: <233778@nixpkgs.nixlore.dev>
+References: <233778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233766#issuecomment-1560788089
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233778#issuecomment-1560789641
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test slurm
+Result of `nixpkgs-review pr 233778` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- checkov
