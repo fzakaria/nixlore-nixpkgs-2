@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] funzzy: 0.6.0 -> 0.6.1
-Date: Wed, 24 May 2023 02:01:55 +0000
-Message-ID: <233624.merged.1684893715@nixpkgs.nixlore.dev>
-In-Reply-To: <233624@nixpkgs.nixlore.dev>
-References: <233624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2023-04-21 -> 2023-05-23
+Date: Wed, 24 May 2023 02:03:08 +0000
+Message-ID: <233634.r1440829476@nixpkgs.nixlore.dev>
+In-Reply-To: <233634@nixpkgs.nixlore.dev>
+References: <233634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233634#pullrequestreview-1440829476
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e8738d5b5a191d23fdd61939d73a2f60c7aa543.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
