@@ -1,27 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloudPackages: update
-Date: Wed, 24 May 2023 12:10:56 +0000
-Message-ID: <232232.rc1204003744@nixpkgs.nixlore.dev>
-In-Reply-To: <232232.rc1195250531@nixpkgs.nixlore.dev>
-References: <232232@nixpkgs.nixlore.dev> <232232.rc1195250531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluej: 5.0.3 -> 5.1.0
+Date: Wed, 24 May 2023 12:26:05 +0000
+Message-ID: <232391.c1561028918@nixpkgs.nixlore.dev>
+In-Reply-To: <232391@nixpkgs.nixlore.dev>
+References: <232391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232232#discussion_r1204003744
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232391#issuecomment-1561028918
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/25.json b/pkgs/servers/nextcloud/packages/25.json
-> @@ -10,29 +10,29 @@
-> [...]
->    },
->    "calendar": {
-> -    "sha256": "0xhrpadzz73rdjyk4y1xm5hwc6k104rlpp9nmw08pq8phpfs12qa",
-> -    "url": "https://github.com/nextcloud-releases/calendar/releases/download/v4.3.3/calendar-v4.3.3.tar.gz",
-> -    "version": "4.3.3",
-> +    "sha256": "154xw925v8wipl472vpksiccf1jnic615add6v1zzaxwqwclhjrv",
-> +    "url": "https://github.com/nextcloud-releases/calendar/releases/download/v4.4.0-beta1/calendar-v4.4.0-beta1.tar.gz",
-> +    "version": "4.4.0-beta.1",
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-They use GitLab, this is a readonly mirror
+https://discourse.nixos.org/t/prs-already-reviewed/2617/963
