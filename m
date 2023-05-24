@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ecr-credential-helper: 0.6.0 -> 0.7.0
-Date: Wed, 24 May 2023 08:41:01 +0000
-Message-ID: <230309.merged.1684917661@nixpkgs.nixlore.dev>
-In-Reply-To: <230309@nixpkgs.nixlore.dev>
-References: <230309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: make kernel packages overridable
+Date: Wed, 24 May 2023 10:50:34 +0000
+Message-ID: <230498.c1560896323@nixpkgs.nixlore.dev>
+In-Reply-To: <230498@nixpkgs.nixlore.dev>
+References: <230498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230309
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230498#issuecomment-1560896323
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5cdb1137972de11eeba27451c419431596fe505.
+I can attest that `linuxPackages_*.zfs*.override{,Attrs}` works flawlessly after this PR. `import`s is another story, but there are no reasons for it to not work.
+
+If you need to override it inside a `linuxPackages_*`, it's an "extendable" attrset, so remember to use `.extend`.
