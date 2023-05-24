@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zk: 0.13.0 -> 0.14.0
-Date: Wed, 24 May 2023 07:34:41 +0000
-Message-ID: <233762.patch.7a95c56cf230@nixpkgs.nixlore.dev>
-In-Reply-To: <233762@nixpkgs.nixlore.dev>
-References: <233762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.51 -> 9.2.52
+Date: Wed, 24 May 2023 07:35:30 +0000
+Message-ID: <233756.c1560601272@nixpkgs.nixlore.dev>
+In-Reply-To: <233756@nixpkgs.nixlore.dev>
+References: <233756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233762/commits/7a95c56cf230b82a8934e81559c7e06924e8c1fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233756#issuecomment-1560601272
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/zk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 233756` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/office/zk/default.nix b/pkgs/applications/office/zk/default.nix
-index d2a49bd578fa..066c2d244b72 100644
---- a/pkgs/applications/office/zk/default.nix
-+++ b/pkgs/applications/office/zk/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "zk";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "mickael-menu";
-     repo = "zk";
-     rev = "v${version}";
--    sha256 = "sha256-Q1MU2NGeVjBNnwoAWuoO18xhtt+bdQ2ms37tHnW+R94=";
-+    sha256 = "sha256-c0Grk5Bs9MOzuvWYbp+Y6cHouljUWoM3i7vFmQRFR18=";
-   };
- 
--  vendorHash = "sha256-11GzI3aEhKKTiULoWq9uIc66E3YCrW/HJQUYXRhCaek=";
-+  vendorHash = "sha256-23m0fHYJl3X2uHCFnMYID9umTjZvGFoOKTtRrerlWKg=";
- 
-   doCheck = false;
- 
+  16 packages built:
+
+- python310Packages.ailment
+- python310Packages.angr
+- python310Packages.angrcli
+- python310Packages.angrop
+- python310Packages.archinfo
+- python310Packages.claripy
+- python310Packages.cle
+- python310Packages.pyvex
+- python311Packages.ailment
+- python311Packages.angr
+- python311Packages.angrcli
+- python311Packages.angrop
+- python311Packages.archinfo
+- python311Packages.claripy
+- python311Packages.cle
+- python311Packages.pyvex
