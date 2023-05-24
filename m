@@ -1,44 +1,45 @@
-From: "rogarb" <rogarb@users.noreply.github.com>
+From: "rogarb" <rogarb@rgarbage.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] inotify-tools: add fanotify support and refactor package expression
-Date: Wed, 24 May 2023 07:55:59 +0000
-Message-ID: <233767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] inotify-tools: add fanotifySupport option
+Date: Wed, 24 May 2023 07:56:00 +0000
+Message-ID: <233767.patch.961aff7c81ba@nixpkgs.nixlore.dev>
+In-Reply-To: <233767@nixpkgs.nixlore.dev>
+References: <233767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233767/commits/961aff7c81ba6437c07f767c8ed4a674d7c9ab2b
 X-GitHub-Login: rogarb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows to build additional utils, fsnotifywait and fsnotifywatch, which use the fanotify kernel API.
+This option allows to build additional utils, fsnotifywait and
+fsnotifywatch, which use the fanotify kernel API.
 
-The fanotify support is enabled by default since the default NixOS kernel supports the fanotify API.
-
-The derivation is now built using the `finalAttrs` syntax (see [documentation](https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes)) and the fetcher uses the `hash` attribute (see [documentation](https://nixos.org/manual/nixpkgs/unstable/#fetchfromgithub)).
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The fanotify support is enabled by default since it depends on
+CONFIG_FANOTIFY which is enabled in the default config of the default
+NixOS kernel.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233767
-base-commit: 3556804b333d0a810e0c99a853bf49dc02c46c5a
+ pkgs/development/tools/misc/inotify-tools/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/inotify-tools/default.nix b/pkgs/development/tools/misc/inotify-tools/default.nix
+index d4e049f1d4e9..6ef730710390 100644
+--- a/pkgs/development/tools/misc/inotify-tools/default.nix
++++ b/pkgs/development/tools/misc/inotify-tools/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, autoreconfHook, fetchFromGitHub, nix-update-script }:
++{ lib, stdenv, autoreconfHook, fetchFromGitHub, nix-update-script, fanotifySupport ? true }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "inotify-tools";
+@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-EYWVSgwoMjAlc/V5kv+2jfxEqWVW/lEoIxVd+ctEMsk=";
+   };
+ 
++  configureFlags = [
++    (lib.enableFeature fanotifySupport "fanotify")
++  ];
++
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   passthru = {
