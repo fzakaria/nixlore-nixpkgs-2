@@ -1,15 +1,17 @@
-From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appmenu-gtk-module: init at 0.7.6
-Date: Thu, 27 Apr 2023 07:47:49 +0000
-Message-ID: <95412.c1525012749@nixpkgs.nixlore.dev>
-In-Reply-To: <95412@nixpkgs.nixlore.dev>
-References: <95412@nixpkgs.nixlore.dev>
+Subject: Re: Parsec
+Date: Wed, 24 May 2023 05:43:47 +0000
+Message-ID: <95160.c1560488052@nixpkgs.nixlore.dev>
+In-Reply-To: <95160@nixpkgs.nixlore.dev>
+References: <95160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95412#issuecomment-1525012749
-X-GitHub-Login: dr460nf1r3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95160#issuecomment-1560488052
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Am I missing something? Which PR are you talking about?
+Closing since it seems like the package request was satisfied by https://github.com/NixOS/nixpkgs/pull/194656
+
+If there are issues with the package, opening a new issue that clearly describes them may help get them resolved.
