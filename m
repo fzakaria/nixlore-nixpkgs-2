@@ -1,22 +1,24 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] diffoscope: move unfree dependencies behind a enableUnfree flag
-Date: Wed, 24 May 2023 15:47:32 +0000
-Message-ID: <221861.rc1204422581@nixpkgs.nixlore.dev>
-In-Reply-To: <221861.rc1204323301@nixpkgs.nixlore.dev>
-References: <221861@nixpkgs.nixlore.dev> <221861.rc1204323301@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2023 15:59:15 +0000
+Message-ID: <221861.c1561459704@nixpkgs.nixlore.dev>
+In-Reply-To: <221861@nixpkgs.nixlore.dev>
+References: <221861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221861#discussion_r1204422581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221861#issuecomment-1561459704
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/oggvideotools/default.nix b/pkgs/tools/misc/oggvideotools/default.nix
-> @@ -43,5 +43,6 @@ stdenv.mkDerivation rec {
->      homepage = "http://www.streamnik.de/oggvideotools.html";
->      license = licenses.gpl2Only;
->      maintainers = with maintainers; [ SuperSandro2000 ];
-> +    broken = stdenv.isDarwin;
+Result of `nixpkgs-review pr 221861` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is done
+  6 packages built:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
