@@ -1,38 +1,39 @@
-From: "Haseeb Majid" <hello@haseebmajid.dev>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add myself to maintainers
-Date: Wed, 24 May 2023 22:23:48 +0000
-Message-ID: <233886.patch.d8762314db78@nixpkgs.nixlore.dev>
-In-Reply-To: <233886@nixpkgs.nixlore.dev>
-References: <233886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: fix diskless VMs (round 2)
+Date: Wed, 24 May 2023 22:28:31 +0000
+Message-ID: <233847.c1562008335@nixpkgs.nixlore.dev>
+In-Reply-To: <233847@nixpkgs.nixlore.dev>
+References: <233847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233886/commits/d8762314db785bcff987d0730bbe320fcfc1533b
-X-GitHub-Login: hmajid2301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233847#issuecomment-1562008335
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> This breaks `virtualisation.mountHostNixStore`:
+> 
+> ```nix
+> nixosTest {
+>   name = "test";
+>   nodes.machine = {
+>     virtualisation.mountHostNixStore = false;
+>   };
+>   testScript = "";
+> }
+> ```
+> 
+> ```
+> error: dynamic attribute '"/nix/store"' already defined at /home/qyliss/src/nixpkgs/nixos/modules/virtualisation/qemu-vm.nix:1099:9
+> 
+>        at /home/qyliss/src/nixpkgs/nixos/modules/virtualisation/qemu-vm.nix:1089:9:
+> 
+>          1088|         };
+>          1089|         "/nix/${if cfg.writableStore then ".ro-store" else "store"}" = lib.mkIf cfg.useNixStoreImage {
+>              |         ^
+>          1090|           device = "${lookupDriveDeviceName "nix-store" cfg.qemu.drives}";
+> (use '--show-trace' to show detailed location information)
+> ```
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ae163ca951fa..1784cfc986a0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6391,6 +6391,15 @@
-     githubId = 6074754;
-     name = "Hlodver Sigurdsson";
-   };
-+  hmajid2301 = {
-+    name = "Haseeb Majid";
-+    email = "hello@haseebmajid.dev";
-+    github = "hmajid2301";
-+    githubId = 998807;
-+    keys = [{
-+      fingerprint = "A236 785D 59F1 9076 1E9C E8EC 7828 3DB3 D233 E1F9";
-+    }];
-+  };
-   hmenke = {
-     name = "Henri Menke";
-     email = "henri@henrimenke.de";
+This is now fixed via "let's not do that overlay cleanup now" because it's not the root cause of the revert which is unrelated to the contents of that PR.
