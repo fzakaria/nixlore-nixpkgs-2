@@ -1,47 +1,30 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xfsprogs: removed unneeded make configure invocation and build inputs
-Date: Wed, 24 May 2023 07:52:52 +0000
-Message-ID: <233765.patch.ee55a7e0b673@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xfsprogs: add liburcu to nativeBuildInputs with is required by crc32selftest, fixing cross compilation
+Date: Wed, 24 May 2023 07:52:53 +0000
+Message-ID: <233765.patch.38c9e2336aff@nixpkgs.nixlore.dev>
 In-Reply-To: <233765@nixpkgs.nixlore.dev>
 References: <233765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233765/commits/ee55a7e0b6739d2f5419d2fd779e442dfad4f02e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233765/commits/38c9e2336affada19048dea68d7e6b014817f632
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build log says `make: 'configure' is up to date.`, meaning that the
-invocation is a nop
 ---
- pkgs/tools/filesystems/xfsprogs/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/tools/filesystems/xfsprogs/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/filesystems/xfsprogs/default.nix b/pkgs/tools/filesystems/xfsprogs/default.nix
-index 8ee420fb5171..52f6101374c7 100644
+index 52f6101374c7..7f14e1b1dc86 100644
 --- a/pkgs/tools/filesystems/xfsprogs/default.nix
 +++ b/pkgs/tools/filesystems/xfsprogs/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildPackages, fetchurl, autoconf, automake, gettext, libtool, pkg-config
-+{ lib, stdenv, buildPackages, fetchurl, gettext, pkg-config
- , icu, libuuid, readline, inih, liburcu
- , nixosTests
- }:
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
    nativeBuildInputs = [
--    autoconf automake libtool gettext pkg-config
-+    gettext pkg-config
+     gettext pkg-config
      libuuid # codegen tool uses libuuid
++    liburcu # required by crc32selftest
    ];
    buildInputs = [ readline icu inih liburcu ];
-@@ -33,7 +33,6 @@ stdenv.mkDerivation rec {
-       substituteInPlace "$file" \
-         --replace '@sbindir@' '/run/current-system/sw/bin'
-     done
--    make configure
-     patchShebangs ./install-sh
-   '';
- 
+   propagatedBuildInputs = [ libuuid ]; # Dev headers include <uuid/uuid.h>
