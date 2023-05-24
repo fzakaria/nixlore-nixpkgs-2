@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-one-mono: init at 1.2.0
-Date: Wed, 24 May 2023 07:42:37 +0000
-Message-ID: <232467.r1441149604@nixpkgs.nixlore.dev>
-In-Reply-To: <232467@nixpkgs.nixlore.dev>
-References: <232467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.aac-tactics: init at 8.17.0
+Date: Wed, 24 May 2023 08:18:44 +0000
+Message-ID: <232388.merged.1684916324@nixpkgs.nixlore.dev>
+In-Reply-To: <232388@nixpkgs.nixlore.dev>
+References: <232388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232467#pullrequestreview-1441149604
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232388
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Merged into master as 217bf86dc01f4b6e407bf7b92a90d3a26455faad.
