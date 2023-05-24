@@ -1,51 +1,42 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlab: 5.5.1 -> 5.6.0
-Date: Wed, 24 May 2023 17:07:48 +0000
-Message-ID: <233853.patch.ba95ae6068fd@nixpkgs.nixlore.dev>
-In-Reply-To: <233853@nixpkgs.nixlore.dev>
-References: <233853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Fix phase name typos in 5 packages' runHook invocations
+Date: Wed, 24 May 2023 17:14:15 +0000
+Message-ID: <233854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233853/commits/ba95ae6068fd2bd39a791c11d8b1aa79d68daef9
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233854
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/texlab/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
-index 52932dfab2a6..9fd676d6fdb5 100644
---- a/pkgs/development/tools/misc/texlab/default.nix
-+++ b/pkgs/development/tools/misc/texlab/default.nix
-@@ -15,16 +15,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "texlab";
--  version = "5.5.1";
-+  version = "5.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "latex-lsp";
-     repo = "texlab";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-8m7GTD4EX7mWe1bYPuz+4g7FaPuW8++Y/fpIRsdxo6g=";
-+    hash = "sha256-3s8Nn3jLj39LWRb3jPbNAx0IcNUxGlvzybm+7+M5FRU=";
-   };
- 
--  cargoHash = "sha256-dcKVhHYODTFw46o3wM8EH0IpT6DkUfOHvdDmbMQmsX0=";
-+  cargoHash = "sha256-fHw8ulW7VsgxexY+hbZ+2MXwrzz77Ku7vQtsFRAO/JA=";
- 
-   outputs = [ "out" ] ++ lib.optional (!isCross) "man";
- 
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
-   # generate the man page
-   postInstall = lib.optionalString (!isCross) ''
-     # TexLab builds man page separately in CI:
--    # https://github.com/latex-lsp/texlab/blob/v5.5.1/.github/workflows/publish.yml#L127-L131
-+    # https://github.com/latex-lsp/texlab/blob/v5.6.0/.github/workflows/publish.yml#L127-L131
-     help2man --no-info "$out/bin/texlab" > texlab.1
-     installManPage texlab.1
-   '';
+Fix typos.
+
+(Noticed while surveying custom hooks during https://github.com/NixOS/nixpkgs/pull/233837 review)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233854
+base-commit: 178b88e3aee997935c6a81a72f2726ae86dffa0d
