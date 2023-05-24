@@ -1,42 +1,28 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] apparmor: 3.1.3 -> 3.1.4
-Date: Wed, 24 May 2023 16:40:15 +0000
-Message-ID: <233850.patch.ab59da89555e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixosTests.apparmor: fix after 5252e855952c555469f081306584dd8a12959ded
+Date: Wed, 24 May 2023 16:40:16 +0000
+Message-ID: <233850.patch.2d63374a2911@nixpkgs.nixlore.dev>
 In-Reply-To: <233850@nixpkgs.nixlore.dev>
 References: <233850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233850/commits/ab59da89555ec615c641e32996452c6c477e258c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233850/commits/2d63374a2911bebbd35f19a0af8aa75615234c23
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/apparmor/apparmor/-/wikis/Release_Notes_3.1.4
-Fixes CVE-2016-1585
 ---
- pkgs/os-specific/linux/apparmor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/apparmor.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index c71980d94373..33cdc0fb8450 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -22,7 +22,7 @@
- }:
+diff --git a/nixos/tests/apparmor.nix b/nixos/tests/apparmor.nix
+index 99a5cd558eb0..8b81c0c841d4 100644
+--- a/nixos/tests/apparmor.nix
++++ b/nixos/tests/apparmor.nix
+@@ -1,4 +1,4 @@
+-import ./make-test-python.nix ({ pkgs, ... } : {
++import ./make-test-python.nix ({ pkgs, lib, ... } : {
+   name = "apparmor";
+   meta.maintainers = with lib.maintainers; [ julm ];
  
- let
--  apparmor-version = "3.1.3";
-+  apparmor-version = "3.1.4";
- 
-   apparmor-meta = component: with lib; {
-     homepage = "https://apparmor.net/";
-@@ -36,7 +36,7 @@ let
-     owner = "apparmor";
-     repo = "apparmor";
-     rev = "v${apparmor-version}";
--    hash = "sha256-6N1BStOXKui6BxSriWVoOkvyGRUJ4btsloHh/SsG/JE=";
-+    hash = "sha256-YWPdIUd+2x74tqiW+YX8NKh3jxSKhD+5zdiDMjhPzpE=";
-   };
- 
-   aa-teardown = writeShellScript "aa-teardown" ''
