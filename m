@@ -1,20 +1,22 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 1.0.0-beta.4 -> 1.0.0-beta.5
-Date: Wed, 24 May 2023 22:07:20 +0000
-Message-ID: <233799.r1442813843@nixpkgs.nixlore.dev>
-In-Reply-To: <233799@nixpkgs.nixlore.dev>
-References: <233799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.niaarm: 0.3.1 -> 0.3.2
+Date: Wed, 24 May 2023 22:07:24 +0000
+Message-ID: <233780.c1561987601@nixpkgs.nixlore.dev>
+In-Reply-To: <233780@nixpkgs.nixlore.dev>
+References: <233780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233799#pullrequestreview-1442813843
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233780#issuecomment-1561987601
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, builds and works:
+Result of `nixpkgs-review pr 233780` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-1 package built:
-pijul
-```
+  4 packages built:
+
+- python310Packages.niaarm
+- python310Packages.niaarm.dist
+- python311Packages.niaarm
+- python311Packages.niaarm.dist
