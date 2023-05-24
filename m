@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] cachix: build using GHC 9.4 to avoid kernel crash
-Date: Wed, 24 May 2023 20:45:05 +0000
-Message-ID: <233848.merged.1684961105@nixpkgs.nixlore.dev>
-In-Reply-To: <233848@nixpkgs.nixlore.dev>
-References: <233848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPlatform.bindgenHook: use the correct Libsystem on the 11.0 SDK
+Date: Wed, 24 May 2023 20:45:24 +0000
+Message-ID: <233815.merged.1684961124@nixpkgs.nixlore.dev>
+In-Reply-To: <233815@nixpkgs.nixlore.dev>
+References: <233815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233848
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233815
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as b123ab2d5e48c3cb0389db434b81e97b92735737.
+Merged into master as db38340b4d9a987db4cd4e46a537851d27bc6f44.
