@@ -1,23 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "tomaskala" <tomaskala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thelounge: fix build
-Date: Wed, 24 May 2023 11:32:36 +0000
-Message-ID: <233511.rc1203947049@nixpkgs.nixlore.dev>
-In-Reply-To: <233511.rc1203793800@nixpkgs.nixlore.dev>
-References: <233511@nixpkgs.nixlore.dev> <233511.rc1203793800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/self-deploy: set after to requires, type to oneshot and remove wantedBy
+Date: Wed, 24 May 2023 12:07:20 +0000
+Message-ID: <233423.rc1203997665@nixpkgs.nixlore.dev>
+In-Reply-To: <233423.rc1200698533@nixpkgs.nixlore.dev>
+References: <233423@nixpkgs.nixlore.dev> <233423.rc1200698533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233511#discussion_r1203947049
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233423#discussion_r1203997665
+X-GitHub-Login: tomaskala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-> @@ -27,7 +27,10 @@ npmInstallHook() {
->      local -r nodeModulesPath="$packageOut/node_modules"
+> diff --git a/nixos/modules/services/system/self-deploy.nix b/nixos/modules/services/system/self-deploy.nix
+> @@ -125,13 +125,15 @@ in
+> [...]
+>        inherit (cfg) startAt;
 >  
->      if [ ! -d "$nodeModulesPath" ]; then
-> -        npm prune --omit dev --no-save $npmInstallFlags "${npmInstallFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
-> +        if [ -z "${dontNpmPrune-}" ]; then
+>        wantedBy = [ "multi-user.target" ];
+>  
+>        requires = lib.mkIf (!(isPathType cfg.repository)) [ "network-online.target" ];
+>  
+> +      after = requires;
+> +
 
-This will be taken care in further PRs.
+Done
