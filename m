@@ -1,45 +1,30 @@
-From: "ajs124" <git@ajs124.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.apparmor: fix expected.rules
-Date: Wed, 24 May 2023 16:40:17 +0000
-Message-ID: <233850.patch.4f64a5c1415d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apparmor: 3.1.3 -> 3.1.4
+Date: Wed, 24 May 2023 16:47:52 +0000
+Message-ID: <233850.c1561578776@nixpkgs.nixlore.dev>
 In-Reply-To: <233850@nixpkgs.nixlore.dev>
 References: <233850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233850/commits/4f64a5c1415dd1f187fa0d19b95f8271e68589f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233850#issuecomment-1561578776
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was probably broken by recent-ish stdenv work
----
- nixos/tests/apparmor.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+test fails with:
+```
+vm-test-run-apparmor> subtest: apparmorRulesFromClosure                                                                                                                               
+vm-test-run-apparmor> machine: must succeed: /nix/store/6bcqajyagcc4s3azx0zqnb3rqxd7gdnv-diffutils-3.9/bin/diff /nix/store/7cl42k07w42r0iid8qkm6kmyrlwfqj3z-expected.rules /nix/store/26ixa6f36289ib35pw03mvxgydazb4mm-actual.rules
+vm-test-run-apparmor> machine: output: 36a37,42                                                                                                                                       
+vm-test-run-apparmor> > mr /nix/store/0fvh2p4irz0lw0cpy2ll1rf2hbhbym3g-xgcc-12.2.0-libgcc/lib/**.so*,                                                                                 
+vm-test-run-apparmor> > r /nix/store/0fvh2p4irz0lw0cpy2ll1rf2hbhbym3g-xgcc-12.2.0-libgcc,                                                                                             
+vm-test-run-apparmor> > r /nix/store/0fvh2p4irz0lw0cpy2ll1rf2hbhbym3g-xgcc-12.2.0-libgcc/etc/**,                                                                                                                                                                                                                                                                             
+vm-test-run-apparmor> > r /nix/store/0fvh2p4irz0lw0cpy2ll1rf2hbhbym3g-xgcc-12.2.0-libgcc/lib/**,                                                                                      
+vm-test-run-apparmor> > r /nix/store/0fvh2p4irz0lw0cpy2ll1rf2hbhbym3g-xgcc-12.2.0-libgcc/share/**,                                                                                    
+vm-test-run-apparmor> > x /nix/store/0fvh2p4irz0lw0cpy2ll1rf2hbhbym3g-xgcc-12.2.0-libgcc/foo/**,                                                                                                                                                                                                                                                                             
+vm-test-run-apparmor>                                                                                                                                                                 
+```
+I don't use that part, though… who came up with all of this again? @ju1m?
 
-diff --git a/nixos/tests/apparmor.nix b/nixos/tests/apparmor.nix
-index 8b81c0c841d4..be91e9632849 100644
---- a/nixos/tests/apparmor.nix
-+++ b/nixos/tests/apparmor.nix
-@@ -27,7 +27,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... } : {
-       # 4. Using `diff` against the expected output.
-       with subtest("apparmorRulesFromClosure"):
-           machine.succeed(
--              "${pkgs.diffutils}/bin/diff ${pkgs.writeText "expected.rules" ''
-+              "${pkgs.diffutils}/bin/diff -u ${pkgs.writeText "expected.rules" ''
-                   mr ${pkgs.bash}/lib/**.so*,
-                   r ${pkgs.bash},
-                   r ${pkgs.bash}/etc/**,
-@@ -64,6 +64,12 @@ import ./make-test-python.nix ({ pkgs, lib, ... } : {
-                   r ${pkgs.libunistring}/lib/**,
-                   r ${pkgs.libunistring}/share/**,
-                   x ${pkgs.libunistring}/foo/**,
-+                  mr ${pkgs.glibc.libgcc}/lib/**.so*,
-+                  r ${pkgs.glibc.libgcc},
-+                  r ${pkgs.glibc.libgcc}/etc/**,
-+                  r ${pkgs.glibc.libgcc}/lib/**,
-+                  r ${pkgs.glibc.libgcc}/share/**,
-+                  x ${pkgs.glibc.libgcc}/foo/**,
-               ''} ${pkgs.runCommand "actual.rules" { preferLocalBuild = true; } ''
-                   ${pkgs.gnused}/bin/sed -e 's:^[^ ]* ${builtins.storeDir}/[^,/-]*-\([^/,]*\):\1 \0:' ${
-                       pkgs.apparmorRulesFromClosure {
+Edit: nevermind, fixed it.
