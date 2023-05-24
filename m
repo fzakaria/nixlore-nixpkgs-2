@@ -1,27 +1,22 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] diffoscope: move unfree dependencies behind a enableUnfree flag
-Date: Wed, 24 May 2023 15:47:25 +0000
-Message-ID: <221861.rc1204422450@nixpkgs.nixlore.dev>
-In-Reply-To: <221861.rc1203815244@nixpkgs.nixlore.dev>
-References: <221861@nixpkgs.nixlore.dev> <221861.rc1203815244@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2023 15:47:32 +0000
+Message-ID: <221861.rc1204422581@nixpkgs.nixlore.dev>
+In-Reply-To: <221861.rc1204323301@nixpkgs.nixlore.dev>
+References: <221861@nixpkgs.nixlore.dev> <221861.rc1204323301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221861#discussion_r1204422450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221861#discussion_r1204422581
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-> @@ -54,10 +55,20 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> +        hdf5 imagemagick libcaca llvm jdk mono ocaml odt2txt openssh
-> +        poppler_utils procyon qemu R tcpdump wabt radare2 xmlbeans
-> +      ]
-> +      ++ (with python3Packages; [ androguard binwalk h5py pdfminer-six ])
-> +      # oggvideotools is broken on Darwin, please put it back when it will be fixed?
-> +      ++ lib.optionals stdenv.isLinux [ abootimg cbfstool colord ubootTools python3Packages.guestfs oggvideotools ]
-> +      # This doesn't work on aarch64-darwin
-> +      ++ lib.optionals (stdenv.isx86_64 || stdenv.isLinux) [ gnumeric ]
+> diff --git a/pkgs/tools/misc/oggvideotools/default.nix b/pkgs/tools/misc/oggvideotools/default.nix
+> @@ -43,5 +43,6 @@ stdenv.mkDerivation rec {
+>      homepage = "http://www.streamnik.de/oggvideotools.html";
+>      license = licenses.gpl2Only;
+>      maintainers = with maintainers; [ SuperSandro2000 ];
+> +    broken = stdenv.isDarwin;
 
-Done
+This is done
