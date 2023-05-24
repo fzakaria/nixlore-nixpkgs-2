@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/river: init module
-Date: Wed, 24 May 2023 15:51:11 +0000
-Message-ID: <232011.rc1204427283@nixpkgs.nixlore.dev>
-In-Reply-To: <232011@nixpkgs.nixlore.dev>
-References: <232011@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2023 15:51:28 +0000
+Message-ID: <232011.rc1204427670@nixpkgs.nixlore.dev>
+In-Reply-To: <232011.rc1204427283@nixpkgs.nixlore.dev>
+References: <232011@nixpkgs.nixlore.dev> <232011.rc1204427283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232011#discussion_r1204427283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232011#discussion_r1204427670
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- [river](https://github.com/riverwm/river), A dynamic tiling wayland compositor. Available as [programs.river](#opt-programs.river.enable).
 
-You have to move this in 2311 now
+We branched off 23.05 2 days ago
