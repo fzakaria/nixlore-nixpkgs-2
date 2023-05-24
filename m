@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeRustPlatform: don't ignore unknown arguments
-Date: Wed, 24 May 2023 14:55:57 +0000
-Message-ID: <233784.rc1204319919@nixpkgs.nixlore.dev>
-In-Reply-To: <233784.rc1204281455@nixpkgs.nixlore.dev>
-References: <233784@nixpkgs.nixlore.dev> <233784.rc1204281455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.dvc-studio-client: 0.9.2 -> 0.10.0, python311Packages.dvc-gs: 2.22.0 -> 2.22.1
+Date: Wed, 24 May 2023 14:57:10 +0000
+Message-ID: <233794.merged.1684940230@nixpkgs.nixlore.dev>
+In-Reply-To: <233794@nixpkgs.nixlore.dev>
+References: <233794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233784#discussion_r1204319919
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233794
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-> @@ -53,12 +53,16 @@ in
-> [...]
-> +      };
->      in {
->        # Packages suitable for build-time, e.g. `build.rs`-type stuff.
->        buildRustPackages = (selectRustPackage buildPackages).packages.stable;
->        # Analogous to stdenv
-> -      rustPlatform = makeRustPlatform self.buildRustPackages;
-> +      rustPlatform = makeRustPlatform {
-> +        inherit (self.buildRustPackages) cargo rustc;
-
-Ah, maybe.  I'll look into it.
+Merged into master as 920917aaa3ba9cba3bc03cc7ad1f386dc8532852.
