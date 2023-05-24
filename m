@@ -1,42 +1,42 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poedit: 3.1.1 -> 3.3.1
-Date: Wed, 24 May 2023 17:47:30 +0000
-Message-ID: <233859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poedit: 3.1.1 -> 3.3.1
+Date: Wed, 24 May 2023 17:47:31 +0000
+Message-ID: <233859.patch.8436d44b57e9@nixpkgs.nixlore.dev>
+In-Reply-To: <233859@nixpkgs.nixlore.dev>
+References: <233859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233859/commits/8436d44b57e9f785717dc9b6d2e20b8c2f4fab19
 X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The old version is really 3.1.1, and not 3.2.2, because the source hash was still referring to the 3.1.1 tarball.
+The old version is really 3.1.1, and not 3.2.2, because the source hash
+was still referring to the 3.1.1 tarball.
 
 Changelog: https://github.com/vslavik/poedit/blob/v3.3.1-oss/NEWS
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233859
-base-commit: 178b88e3aee997935c6a81a72f2726ae86dffa0d
+ pkgs/tools/text/poedit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/poedit/default.nix b/pkgs/tools/text/poedit/default.nix
+index a8bc284ccf00..d8b8bbb22c2e 100644
+--- a/pkgs/tools/text/poedit/default.nix
++++ b/pkgs/tools/text/poedit/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "poedit";
+-  version = "3.2.2";
++  version = "3.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "vslavik";
+     repo = "poedit";
+     rev = "v${version}-oss";
+-    sha256 = "sha256-kun1x1ql8KLS1+nh5+iItxYZnfvFcrx62cvX4OEczG4=";
++    hash = "sha256-xQDmBVALhtjc75JsjgqM5kyPR6UB05FbXnFPKWUY3ug=";
+   };
+ 
+   nativeBuildInputs = [ autoconf automake asciidoc wrapGAppsHook
