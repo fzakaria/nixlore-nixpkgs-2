@@ -1,42 +1,70 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pygls: 1.0.1 -> 1.0.2
-Date: Wed, 24 May 2023 18:33:44 +0000
-Message-ID: <233862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pygls: 1.0.1 -> 1.0.2
+Date: Wed, 24 May 2023 18:33:45 +0000
+Message-ID: <233862.patch.d0b6e9afebef@nixpkgs.nixlore.dev>
+In-Reply-To: <233862@nixpkgs.nixlore.dev>
+References: <233862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233862/commits/d0b6e9afebef4ae0216a6289b540c8996a44460e
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to the latest version: https://github.com/openlawlibrary/pygls/releases/tag/v1.0.2
-
-This is currently marked as a draft PR because it depends on typeguard >= 3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233862
-base-commit: 1eae9f8f1b6a444b15d9037d4b8f2ca7da045a3f
+ pkgs/development/python-modules/pygls/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pygls/default.nix b/pkgs/development/python-modules/pygls/default.nix
+index 7ca6b344c9a2..1c2df7e97e3c 100644
+--- a/pkgs/development/python-modules/pygls/default.nix
++++ b/pkgs/development/python-modules/pygls/default.nix
+@@ -7,14 +7,13 @@
+ , lsprotocol
+ , toml
+ , typeguard
+-, mock
+ , pytest-asyncio
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pygls";
+-  version = "1.0.1";
++  version = "1.0.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -23,10 +22,11 @@ buildPythonPackage rec {
+     owner = "openlawlibrary";
+     repo = "pygls";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ovm897Vu6HRziGee3NioM1BA65mLe3F5Z2k0E+A35Gs=";
++    hash = "sha256-z673NRlnudFyDjKoM+xCbMRTFwh+tjUf4BaNtjwvKx8=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
+   nativeBuildInputs = [
+     setuptools-scm
+     toml
+@@ -38,7 +38,6 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    mock
+     pytest-asyncio
+     pytestCheckHook
+   ];
+@@ -54,9 +53,9 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "pygls" ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/openlawlibrary/pygls/blob/${src.rev}/CHANGELOG.md";
+     description = "Pythonic generic implementation of the Language Server Protocol";
+     homepage = "https://github.com/openlawlibrary/pygls";
++    changelog = "https://github.com/openlawlibrary/pygls/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ kira-bruneau ];
+   };
