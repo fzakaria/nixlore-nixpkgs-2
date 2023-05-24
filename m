@@ -1,64 +1,30 @@
-From: "figsoda" <figsoda@pm.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wasmedge: add version test
-Date: Wed, 24 May 2023 03:10:55 +0000
-Message-ID: <233724.patch.0676d92be8c6@nixpkgs.nixlore.dev>
-In-Reply-To: <233724@nixpkgs.nixlore.dev>
-References: <233724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] terraform-providers: update 2023-05-24
+Date: Wed, 24 May 2023 03:12:42 +0000
+Message-ID: <233725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233724/commits/0676d92be8c68fcb99059b0e8f5a8ac68f4223f6
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233725
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wasmedge/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/development/tools/wasmedge/default.nix b/pkgs/development/tools/wasmedge/default.nix
-index d4f766237fca..0c0e22bf1c79 100644
---- a/pkgs/development/tools/wasmedge/default.nix
-+++ b/pkgs/development/tools/wasmedge/default.nix
-@@ -7,19 +7,20 @@
- , libxml2
- , libffi
- , Foundation
-+, testers
- }:
- 
- let
-   stdenv = llvmPackages.stdenv;
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "wasmedge";
-   version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "WasmEdge";
-     repo = "WasmEdge";
--    rev = version;
-+    rev = finalAttrs.version;
-     sha256 = "sha256-pBaa90jvR4tLgVOBZEJOEUY2+VnBmdSN5kkJMB8wdUA=";
-   };
- 
-@@ -49,6 +50,12 @@ stdenv.mkDerivation rec {
-     echo -n $version > VERSION
-   '';
- 
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+    };
-+  };
-+
-   meta = with lib; {
-     homepage = "https://wasmedge.org/";
-     license = with licenses; [ asl20 ];
-@@ -57,4 +64,4 @@ stdenv.mkDerivation rec {
-     # error: no member named 'utimensat' in the global namespace
-     broken = stdenv.isDarwin && stdenv.isx86_64;
-   };
--}
-+})
+https://github.com/NixOS/nixpkgs/actions/runs/5064250142
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233725
+base-commit: 7c4cb3cf95c510c2ef744131d9a13c778d3d7791
