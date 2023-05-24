@@ -1,202 +1,101 @@
-From: "aadcg" <aadcg@users.noreply.github.com>
+From: "dariof4" <dariof4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_request:_nyxt_2.2.4_=E2=86=92_3-pre-release-3?=
-Date: Wed, 24 May 2023 10:20:23 +0000
-Message-ID: <217888.c1560848377@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2023 22:18:19 +0000
+Message-ID: <217888.c1562000318@nixpkgs.nixlore.dev>
 In-Reply-To: <217888@nixpkgs.nixlore.dev>
 References: <217888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217888#issuecomment-1560848377
-X-GitHub-Login: aadcg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217888#issuecomment-1562000318
+X-GitHub-Login: dariof4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, I don't know much about Nix and its package definitions and, particularly, how it manages CL libraries. Still I may be able to provide some high-level tips, since I've spotted some issues with the definition @dariof4 wrote. @ambrevar may have some clues too.
+> Unfortunately, I don't know much about Nix and its package definitions and, particularly, how it manages CL libraries. Still I may be able to provide some high-level tips, since I've spotted some issues with the definition @dariof4 wrote. @Ambrevar may have some clues too.
+>
+> Find the Guix package definition below. Notice that `libraries/nasdf` is deleted from the Nyxt sources. `nasdf` can be found at `https://github.com/atlas-engineer/ntemplate` and you need to point to the latest commit (not the latest release). I'm also sharing the Guix package definition for `nasdf` below.
+>
+> Nyxt will soon delete `library/nasdf` from its sources.
 
-Find the Guix package definition below. Notice that `libraries/nasdf` is deleted from the Nyxt sources. `nasdf` can be found at `https://github.com/atlas-engineer/ntemplate` and you need to point to the latest commit (not the latest release). I'm also sharing the Guix package definition for `nasdf` below.
-
-Nyxt will soon delete `library/nasdf` from its sources.
-
-```scheme
-(define-public nyxt
-  (package
-    (name "nyxt")
-    (version "3.0.0")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/atlas-engineer/nyxt")
-             (commit version)))
-       (sha256
-        (base32
-         "1jzlpi2iam15f0724nh6pb0zfs8d89mrf3zkvd87g99aq9w2h02a"))
-       (file-name (git-file-name "nyxt" version))
-       (modules '((guix build utils)))
-       (snippet
-        `(begin
-           (delete-file-recursively "libraries/nasdf")
-           #t))))
-    (build-system gnu-build-system)
-    (arguments
-     `(#:make-flags (list "nyxt" "NYXT_SUBMODULES=false"
-                          (string-append "DESTDIR=" (assoc-ref %outputs "out"))
-                          "PREFIX=")
-       #:strip-binaries? #f             ; Stripping breaks SBCL binaries.
-       #:phases
-       (modify-phases %standard-phases
-         (delete 'configure)
-         (add-before 'build 'fix-common-lisp-cache-folder
-           (lambda _
-             (setenv "HOME" "/tmp")
-             #t))
-         (add-before 'check 'configure-tests
-           (lambda _
-             (setenv "NYXT_TESTS_NO_NETWORK" "1")
-             (setenv "NYXT_TESTS_ERROR_ON_FAIL" "1")
-             #t))
-         (add-after 'install 'wrap-program
-           (lambda* (#:key inputs outputs #:allow-other-keys)
-             (let* ((bin (string-append (assoc-ref outputs "out") "/bin/nyxt"))
-                    (glib-networking (assoc-ref inputs "glib-networking"))
-                    (libs '("gsettings-desktop-schemas"))
-                    (path (string-join
-                           (map (lambda (lib)
-                                  (string-append (assoc-ref inputs lib) "/lib"))
-                                libs)
-                           ":"))
-                    (gi-path (getenv "GI_TYPELIB_PATH"))
-                    (xdg-path (string-join
-                               (map (lambda (lib)
-                                      (string-append (assoc-ref inputs lib) "/share"))
-                                    libs)
-                               ":")))
-               (wrap-program bin
-                 `("GIO_EXTRA_MODULES" prefix
-                   (,(string-append glib-networking "/lib/gio/modules")))
-                 `("GI_TYPELIB_PATH" prefix (,gi-path))
-                 `("LD_LIBRARY_PATH" ":" prefix (,path))
-                 `("XDG_DATA_DIRS" ":" prefix (,xdg-path)))
-               #t))))))
-    (native-inputs (list cl-lisp-unit2 sbcl))
-    (inputs (list sbcl-alexandria
-                  sbcl-bordeaux-threads
-                  sbcl-calispel
-                  sbcl-cl-base64
-                  sbcl-cl-colors2
-                  sbcl-cl-containers
-                  sbcl-cl-gopher
-                  sbcl-cl-html-diff
-                  sbcl-cl-json
-                  sbcl-cl-ppcre
-                  sbcl-cl-prevalence
-                  sbcl-cl-qrencode
-                  sbcl-cl-str
-                  sbcl-cl-tld
-                  sbcl-closer-mop
-                  sbcl-clss
-                  sbcl-cluffer
-                  sbcl-custom-hash-table
-                  sbcl-dexador
-                  sbcl-dissect
-                  sbcl-enchant
-                  sbcl-flexi-streams
-                  sbcl-fset
-                  sbcl-history-tree
-                  sbcl-iolib
-                  sbcl-lass
-                  sbcl-local-time
-                  sbcl-log4cl
-                  sbcl-lparallel
-                  sbcl-mk-string-metrics
-                  sbcl-montezuma
-                  sbcl-moptilities
-                  sbcl-named-readtables
-                  sbcl-nasdf
-                  sbcl-nclasses
-                  sbcl-ndebug
-                  sbcl-nfiles
-                  sbcl-nhooks
-                  sbcl-njson
-                  sbcl-nkeymaps
-                  sbcl-nsymbols
-                  sbcl-parenscript
-                  sbcl-phos
-                  sbcl-plump
-                  sbcl-prompter
-                  sbcl-py-configparser
-                  sbcl-quri
-                  sbcl-serapeum
-                  sbcl-slime-swank
-                  sbcl-slynk
-                  sbcl-spinneret
-                  sbcl-trivia
-                  sbcl-trivial-clipboard
-                  sbcl-trivial-custom-debugger
-                  sbcl-trivial-features
-                  sbcl-trivial-garbage
-                  sbcl-trivial-package-local-nicknames
-                  sbcl-trivial-types
-                  sbcl-unix-opts
-                  ;; WebKitGTK deps
-                  sbcl-cl-cffi-gtk
-                  sbcl-cl-webkit
-                  glib-networking
-                  gsettings-desktop-schemas
-                  cl-gobject-introspection
-                  gtk+                  ; For the main loop
-                  webkitgtk             ; Required when we use its typelib
-                  gobject-introspection
-                  pkg-config))
-    (synopsis "Extensible web-browser in Common Lisp")
-    (home-page "https://nyxt.atlas.engineer")
-    (description "Nyxt is a keyboard-oriented, extensible web-browser designed
-for power users.  The application has familiar Emacs and VI key-bindings and
-is fully configurable and extensible in Common Lisp.")
-    (license license:bsd-3)))
+Thanks for the heads-up! I switched out the nasdf source from the nyxt repo to the ntemplate repo.
+That branch is actually slightly out of date, in the end I was successfully able to get 3.0 to compile :-), but unfortunately it crashes on startup without opening any windows with this log:
 ```
+ASDF could not load nasdf because Can't create directory /homeless-shelter.
+While evaluating the form starting at line 10, column 0
+  of #P"/nix/store/y7khybvbxy61jghhzqmqcjgbl7w90nkg-source/nyxt.asd":
+;
+; compilation unit aborted
+;   caught 2 fatal ERROR conditions
+Nyxt version 3.0.0
+ASDF could not load nasdf because Can't create directory /homeless-shelter.
+While evaluating the form starting at line 10, column 0
+  of #P"/nix/store/y7khybvbxy61jghhzqmqcjgbl7w90nkg-source/nyxt.asd":
+;
+; compilation unit aborted
+;   caught 2 fatal ERROR conditions
+ASDF could not load nasdf because Can't create directory /homeless-shelter.
+While evaluating the form starting at line 10, column 0
+  of #P"/nix/store/y7khybvbxy61jghhzqmqcjgbl7w90nkg-source/nyxt.asd":
+;
+; compilation unit aborted
+;   caught 2 fatal ERROR conditions
+<INFO> [23:22:08] Source location: #P""
+<INFO> [23:22:08] Listening to socket: #P"/run/user/1000/nyxt/nyxt.socket"
 
+debugger invoked on a ASDF/PLAN:SYSTEM-OUT-OF-DATE in thread
+#<THREAD tid=170346 "Nyxt finalize-window" RUNNING {1008510003}>:
+  system nyxt is out of date
 
------------- 
-```scheme
-(define-public sbcl-nasdf
-  (let ((commit "c63a6ff12239f132844cc0703e79ea3b33dae630"))
-    (package
-      (name "sbcl-nasdf")
-      (version "0.1.2")
-      (source
-       (origin
-         (method git-fetch)
-         (uri (git-reference
-               (url "https://github.com/atlas-engineer/ntemplate")
-               (commit commit)))
-         (file-name (git-file-name "cl-ntemplate" version))
-         (sha256
-          (base32
-           "1b57jkyrvr3n0c66lih4m34fqzw3s5yqlk91v7hg2gchcn3v9glg"))))
-      (build-system asdf-build-system/sbcl)
-      (arguments
-       `(#:phases
-         (modify-phases %standard-phases
-           (add-after 'unpack 'cd-sdl
-             (lambda _
-               (chdir "nasdf")
-               #t)))))
-      (home-page "https://github.com/atlas-engineer/ntemplate")
-      (synopsis "ASDF helpers for system setup, testing and installation")
-      (description
-       "NASDF is an ASDF extension providing utilities to ease system setup, testing and installation.
-
-@itemize
-@item Simple way to fetch Git submodules and “do the right thing” for
-setup. This may effectively supersede Quicklisp. A benefit of using Git
-submodules over the default Quicklisp distribution is improved
-reproducibility.
-@item Test helpers, like distinction between offline and online tests, or
-continuous integration options, and warning reports.
-@item Installation helpers, for instance to install libraries, icons and
-desktop files to the right directories.
-@end itemize\n")
-      (license license:bsd-3))))
+The current thread is not at the foreground,
+SB-THREAD:RELEASE-FOREGROUND has to be called in #<SB-THREAD:THREAD tid=170331 "main thread" RUNNING {1008510553}>
+for this thread to enter the debugger.
 ```
+But, it works fine if I run it with `--failsafe` or with `--profile nofile`, I wonder if the `SYSTEM-OUT-OF-DATE` error is what's causing it, it seems like it tries to recomplie nyxt, but fails (maybe `<INFO> [23:22:08] Source location: #P""`  is related?).
+Heres the log running with `--profile nofile` for reference:
+
+    Log when running with --profile nofile
+```
+ASDF could not load nasdf because Can't create directory /homeless-shelter.
+While evaluating the form starting at line 10, column 0
+  of #P"/nix/store/y7khybvbxy61jghhzqmqcjgbl7w90nkg-source/nyxt.asd":
+;
+; compilation unit aborted
+;   caught 2 fatal ERROR conditions
+Nyxt version 3.0.0
+ASDF could not load nasdf because Can't create directory /homeless-shelter.
+While evaluating the form starting at line 10, column 0
+  of #P"/nix/store/y7khybvbxy61jghhzqmqcjgbl7w90nkg-source/nyxt.asd":
+;
+; compilation unit aborted
+;   caught 2 fatal ERROR conditions
+ASDF could not load nasdf because Can't create directory /homeless-shelter.
+While evaluating the form starting at line 10, column 0
+  of #P"/nix/store/y7khybvbxy61jghhzqmqcjgbl7w90nkg-source/nyxt.asd":
+;
+; compilation unit aborted
+;   caught 2 fatal ERROR conditions
+<INFO> [00:03:56] Source location: #P""
+<INFO> [00:03:56] Profile: "nofile"
+<INFO> [00:03:56] Listening to socket: #P"/run/user/1000/nyxt/nyxt.socket"
+Could not determine the accessibility bus address
+
+** (process:2): WARNING **: 00:03:56.765: Failed to connect to bus: The given address is empty
+
+** (process:2): WARNING **: 00:03:56.786: Failed to connect to bus: The given address is empty
+
+** (WebKitWebProcess:2): WARNING **: 00:03:56.818: Can't connect to a11y bus: Error sending credentials: Error sending message: Broken pipe
+
+** (WebKitWebProcess:2): WARNING **: 00:03:56.864: Can't connect to a11y bus: Error receiving data: Connection reset by peer
+
+** (process:2): WARNING **: 00:03:56.896: Failed to connect to bus: The given address is empty
+
+** (WebKitWebProcess:2): WARNING **: 00:03:56.980: Can't connect to a11y bus: Error receiving data: Connection reset by peer
+
+** (process:2): WARNING **: 00:03:57.146: Failed to connect to bus: The given address is empty
+
+** (WebKitWebProcess:2): WARNING **: 00:03:57.230: Can't connect to a11y bus: Error receiving data: Connection reset by peer
+```
+I wonder if using `sb-ext:save-lisp-and-die` instead of `asdf:make` is the reason, though I can't get `asdf:make` to work with nix :-(
+Also, forgive if this is a dumb question, but what's the difference between `nyxt/gtk-application` and `nyxt/gi-gtk-application` :sweat_smile: ? I see that in the makefile it's `gi-gtk-application` while the 2.2.4 nyxt nix package used `gtk-application`.
+I updated my branch (https://github.com/dariof4/nixpkgs/tree/nyxt-3 <https://github.com/dariof4/nixpkgs/tree/nyxt-3>) with the changes I made, forgive me if it's a bit messy, I plan on cleaning it up after getting nyxt fully working.
