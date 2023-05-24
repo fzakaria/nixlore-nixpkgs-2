@@ -1,15 +1,42 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flyctl hangs on startup when run under github-runner
-Date: Wed, 24 May 2023 19:36:09 +0000
-Message-ID: <233821.c1561822061@nixpkgs.nixlore.dev>
-In-Reply-To: <233821@nixpkgs.nixlore.dev>
-References: <233821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] katago: 1.12.4 -> 1.13.1
+Date: Wed, 24 May 2023 19:38:26 +0000
+Message-ID: <233868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233821#issuecomment-1561822061
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233868
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating to mention that this also fails with the latest released version of flyctl, 0.1.12: https://github.com/antifuchs/nixpkgs-bug-repro-flyctl/commit/a3eb32abc5d6fb8c04c2d08c5abe7e09d8f5e581 - invoking the `#latest` flake app also hangs indefinitely, without output. My next suspicion would be that it's maybe related to the version of the golang compiler used to build it (in combination with resource limits in place, maybe?), but I haven't been able to replicate this at all using a systemd-run invocation with the given service options in place.
+###### Description of changes
+
+Version bump
+
+###### Things done
+
+Updated package version. Updated githash.  No nix-specific documentation updates necessary.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233868
+base-commit: 1eae9f8f1b6a444b15d9037d4b8f2ca7da045a3f
