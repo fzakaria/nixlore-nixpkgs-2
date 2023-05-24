@@ -1,29 +1,25 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "sOfTheApes" <sOfTheApes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qt5compat: clear up build inputs
-Date: Wed, 24 May 2023 01:47:59 +0000
-Message-ID: <233715.patch.ad617cad83cb@nixpkgs.nixlore.dev>
-In-Reply-To: <233715@nixpkgs.nixlore.dev>
-References: <233715@nixpkgs.nixlore.dev>
+Subject: Package request: VGC
+Date: Wed, 24 May 2023 01:51:05 +0000
+Message-ID: <233716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233715/commits/ad617cad83cbed749f994b109fa46e59cfa5cbb5
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233716
+X-GitHub-Login: sOfTheApes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-6/modules/qt5compat.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qt5compat.nix b/pkgs/development/libraries/qt-6/modules/qt5compat.nix
-index cba0651a2c46..f3a62b7b5ec9 100644
---- a/pkgs/development/libraries/qt-6/modules/qt5compat.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qt5compat.nix
-@@ -9,5 +9,5 @@
- qtModule {
-   pname = "qt5compat";
-   qtInputs = [ qtbase qtdeclarative ];
--  buildInputs = [ libiconv icu openssl openssl ];
-+  buildInputs = [ libiconv icu openssl ];
- }
+VGC is an upcoming suite of applications for graphic design and 2D animation, in which the lines and shapes you draw are connected to each others both in space and time, allowing for faster editing and inbetweening.
+
+**Metadata**
+
+* homepage URL: https://www.vgc.io
+* source URL: https://github.com/vgc/vgc
+* license: apache 2.0
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/233716
