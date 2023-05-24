@@ -1,17 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dlib: 19.24 -> 19.24.2
-Date: Wed, 24 May 2023 09:02:54 +0000
-Message-ID: <233270.r1441308513@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2023 09:04:11 +0000
+Message-ID: <233270.merged.1684919051@nixpkgs.nixlore.dev>
 In-Reply-To: <233270@nixpkgs.nixlore.dev>
 References: <233270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233270#pullrequestreview-1441308513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233270
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as 7ce91059c16d68e674af6fabe6d71a239583a268.
