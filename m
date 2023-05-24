@@ -1,44 +1,46 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cudaPackages.cudnn: version bumps; remove patch from name
-Date: Wed, 24 May 2023 16:50:42 +0000
-Message-ID: <233851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cudaPackages.cudnn_8_8: 8.8.0.121 -> 8.8.1.3
+Date: Wed, 24 May 2023 16:50:43 +0000
+Message-ID: <233851.patch.60fdc732be13@nixpkgs.nixlore.dev>
+In-Reply-To: <233851@nixpkgs.nixlore.dev>
+References: <233851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233851/commits/60fdc732be13c1baf9afce795acc2f46061eb552
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- cudnn_8_8: 8.8.0.121 -> 8.8.1.3
-- cudnn_8_9: init at 8.9.1.23
-- removed the patch version from the package name to conform with the standard followed by other members of `cudaPackages`
-
-Tested to make sure I could still train a model with PyTorch, and it worked without issue.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233851
-base-commit: 5cd9b4264517ffba734556969d9d25ebeea55310
+ .../libraries/science/math/cudnn/releases.nix        | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/cudnn/releases.nix b/pkgs/development/libraries/science/math/cudnn/releases.nix
+index c7947d28ff83..0dfd27d3a9c9 100644
+--- a/pkgs/development/libraries/science/math/cudnn/releases.nix
++++ b/pkgs/development/libraries/science/math/cudnn/releases.nix
+@@ -155,17 +155,17 @@
+     hash = "sha256-l2xMunIzyXrnQAavq1Fyl2MAukD1slCiH4z3H1nJ920=";
+   }
+   {
+-    version = "8.8.0.121";
++    version = "8.8.1.3";
+     minCudaVersion = "11.0";
+     maxCudaVersion = "11.8";
+-    url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-8.8.0.121_cuda11-archive.tar.xz";
+-    hash = "sha256-YgRkdgdtG0VfsT+3izjTSWusr7/bsElPszkiQKBEZuo=";
++    url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-8.8.1.3_cuda11-archive.tar.xz";
++    hash = "sha256-r3WEyuDMVSS1kT7wjCm6YVQRPGDrCjegWQqRtRWoqPk=";
+   }
+   {
+-    version = "8.8.0.121";
++    version = "8.8.1.3";
+     minCudaVersion = "12.0";
+     maxCudaVersion = "12.0";
+-    url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-8.8.0.121_cuda12-archive.tar.xz";
+-    hash = "sha256-oHkrZmyq9ZOp3UEwl5V4/Tp4Iw9EB2RcKVcA7456qvI=";
++    url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-8.8.1.3_cuda12-archive.tar.xz";
++    hash = "sha256-edd6dpx+cXWrx7XC7VxJQUjAYYqGQThyLIh/lcYjd3w=";
+   }
+ ]
