@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portmidi: 2.0.3 -> 2.0.4
-Date: Tue, 23 May 2023 23:35:10 +0000
-Message-ID: <195113.merged.1684884910@nixpkgs.nixlore.dev>
-In-Reply-To: <195113@nixpkgs.nixlore.dev>
-References: <195113@nixpkgs.nixlore.dev>
+Subject: Re: When using pkgs.fetchgit with an SSH URL: "error: cannot run ssh: No such file or directory"
+Date: Wed, 24 May 2023 07:16:46 +0000
+Message-ID: <195117.c1560577873@nixpkgs.nixlore.dev>
+In-Reply-To: <195117@nixpkgs.nixlore.dev>
+References: <195117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195113
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195117#issuecomment-1560577873
+X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cd7391bcca21c01ccbddd6ef4e1ffd79bd46a8b.
+@tie  It doesn't work for private repository.
