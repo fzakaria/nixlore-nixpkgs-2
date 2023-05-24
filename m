@@ -1,33 +1,19 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlive.combine: link TEXMFDIST in $out/share for backward compatibility
-Date: Wed, 24 May 2023 22:08:18 +0000
-Message-ID: <233882.patch.030bb8d3edf5@nixpkgs.nixlore.dev>
-In-Reply-To: <233882@nixpkgs.nixlore.dev>
-References: <233882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terranix: 2.5.5 -> 2.6.0
+Date: Wed, 24 May 2023 22:09:40 +0000
+Message-ID: <233740.c1561990087@nixpkgs.nixlore.dev>
+In-Reply-To: <233740@nixpkgs.nixlore.dev>
+References: <233740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233882/commits/030bb8d3edf5f23222154a7eadb52f30f5de43e7
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233740#issuecomment-1561990087
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/combine.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 233740` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-index 71c81a43ef39..008b519cd830 100644
---- a/pkgs/tools/typesetting/tex/texlive/combine.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
-@@ -339,6 +339,10 @@ in (buildEnv {
-   # and other non-deterministic diagnostics.
-   ''
-     find "$TEXMFSYSVAR"/web2c -name '*.log' -delete
-+  '' +
-+  # link TEXMFDIST in $out/share for backward compatibility
-+  ''
-+    ln -s "$TEXMFDIST" "$out"/share/texmf
-   ''
-   ;
- }).overrideAttrs (_: { allowSubstitutes = true; })
+  1 package built:
+
+- terranix
