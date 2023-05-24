@@ -1,15 +1,20 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patray: fix segfault
-Date: Wed, 24 May 2023 12:13:35 +0000
-Message-ID: <233599.merged.1684930415@nixpkgs.nixlore.dev>
-In-Reply-To: <233599@nixpkgs.nixlore.dev>
-References: <233599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] patray: fix segfault
+Date: Wed, 24 May 2023 12:14:14 +0000
+Message-ID: <233814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233599
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233814
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b87cd6429a2a51af01adbe8f16a0ab4743659601.
+Bot-based backport to `release-23.05`, triggered by a label in #233599.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233814
+base-commit: 99f643e1e55ae7bafd301cb7999b98083ad5e507
