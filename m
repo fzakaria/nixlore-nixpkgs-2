@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: 2.13.3 -> 2.15.1
-Date: Wed, 24 May 2023 03:54:28 +0000
-Message-ID: <233439.c1560422413@nixpkgs.nixlore.dev>
-In-Reply-To: <233439@nixpkgs.nixlore.dev>
-References: <233439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.shodan: 1.29.0 -> 1.29.1
+Date: Wed, 24 May 2023 06:52:22 +0000
+Message-ID: <233515.merged.1684911142@nixpkgs.nixlore.dev>
+In-Reply-To: <233515@nixpkgs.nixlore.dev>
+References: <233515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233439#issuecomment-1560422413
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233515
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine with nix-direnv. nix-eval-jobs on linux works but I have issues with nix headers on darwin.
+Merged into master as 56b9bd02e6e43679d7c12b8a904edff3e6df32f5.
