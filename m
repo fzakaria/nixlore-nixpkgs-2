@@ -1,39 +1,24 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aaaaxy: 1.3.530 -> 1.3.538
-Date: Wed, 24 May 2023 15:50:15 +0000
-Message-ID: <233844.patch.276483b5f63f@nixpkgs.nixlore.dev>
-In-Reply-To: <233844@nixpkgs.nixlore.dev>
-References: <233844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry-server: Fix
+Date: Wed, 24 May 2023 15:56:22 +0000
+Message-ID: <233837.rc1204434459@nixpkgs.nixlore.dev>
+In-Reply-To: <233837.rc1204376483@nixpkgs.nixlore.dev>
+References: <233837@nixpkgs.nixlore.dev> <233837.rc1204376483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233844/commits/276483b5f63f5296974e2b45c4b603ae8f749304
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233837#discussion_r1204434459
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/divVerent/aaaaxy/releases/tag/v1.3.538
----
- pkgs/games/aaaaxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+> @@ -202,7 +202,6 @@ stdenv.mkDerivation rec {
+>        --set ALSA_PLUGIN_DIR ${alsa-plugins}/lib/alsa-lib/'' + optionalString enableWayland '' \
+>        --set SDL_VIDEODRIVER wayland \
+>        --set SDL_VIDEO_WAYLAND_WMCLASS Mindustry
+> -    '' + ''
 
-diff --git a/pkgs/games/aaaaxy/default.nix b/pkgs/games/aaaaxy/default.nix
-index ed3c977ed618..b5f537304b5e 100644
---- a/pkgs/games/aaaaxy/default.nix
-+++ b/pkgs/games/aaaaxy/default.nix
-@@ -17,13 +17,13 @@
- 
- buildGoModule rec {
-   pname = "aaaaxy";
--  version = "1.3.530";
-+  version = "1.3.538";
- 
-   src = fetchFromGitHub {
-     owner = "divVerent";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-jbuBkxd686ky7KFYUaLJ51jon5hwuwkr0QdhMTtZ7eo=";
-+    hash = "sha256-APoU+VlIUSwMai9INSOyqBp8azy970tF5bz8IDr5NiI=";
-     fetchSubmodules = true;
-   };
- 
+Ah, you're right.
+
+Here's lets simplify this by just making separate server & client install hooks.  Then each one is easy to read & maintain, without need for nested conditional string concatenation.
