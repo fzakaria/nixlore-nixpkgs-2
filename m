@@ -1,30 +1,44 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apparmor: 3.1.3 -> 3.1.4
-Date: Wed, 24 May 2023 16:47:52 +0000
-Message-ID: <233850.c1561578776@nixpkgs.nixlore.dev>
-In-Reply-To: <233850@nixpkgs.nixlore.dev>
-References: <233850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cudaPackages.cudnn: version bumps; remove patch from name
+Date: Wed, 24 May 2023 16:50:42 +0000
+Message-ID: <233851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233850#issuecomment-1561578776
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233851
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test fails with:
-```
-vm-test-run-apparmor> subtest: apparmorRulesFromClosure                                                                                                                               
-vm-test-run-apparmor> machine: must succeed: /nix/store/6bcqajyagcc4s3azx0zqnb3rqxd7gdnv-diffutils-3.9/bin/diff /nix/store/7cl42k07w42r0iid8qkm6kmyrlwfqj3z-expected.rules /nix/store/26ixa6f36289ib35pw03mvxgydazb4mm-actual.rules
-vm-test-run-apparmor> machine: output: 36a37,42                                                                                                                                       
-vm-test-run-apparmor> > mr /nix/store/0fvh2p4irz0lw0cpy2ll1rf2hbhbym3g-xgcc-12.2.0-libgcc/lib/**.so*,                                                                                 
-vm-test-run-apparmor> > r /nix/store/0fvh2p4irz0lw0cpy2ll1rf2hbhbym3g-xgcc-12.2.0-libgcc,                                                                                             
-vm-test-run-apparmor> > r /nix/store/0fvh2p4irz0lw0cpy2ll1rf2hbhbym3g-xgcc-12.2.0-libgcc/etc/**,                                                                                                                                                                                                                                                                             
-vm-test-run-apparmor> > r /nix/store/0fvh2p4irz0lw0cpy2ll1rf2hbhbym3g-xgcc-12.2.0-libgcc/lib/**,                                                                                      
-vm-test-run-apparmor> > r /nix/store/0fvh2p4irz0lw0cpy2ll1rf2hbhbym3g-xgcc-12.2.0-libgcc/share/**,                                                                                    
-vm-test-run-apparmor> > x /nix/store/0fvh2p4irz0lw0cpy2ll1rf2hbhbym3g-xgcc-12.2.0-libgcc/foo/**,                                                                                                                                                                                                                                                                             
-vm-test-run-apparmor>                                                                                                                                                                 
-```
-I don't use that part, though… who came up with all of this again? @ju1m?
+###### Description of changes
 
-Edit: nevermind, fixed it.
+- cudnn_8_8: 8.8.0.121 -> 8.8.1.3
+- cudnn_8_9: init at 8.9.1.23
+- removed the patch version from the package name to conform with the standard followed by other members of `cudaPackages`
+
+Tested to make sure I could still train a model with PyTorch, and it worked without issue.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233851
+base-commit: 5cd9b4264517ffba734556969d9d25ebeea55310
