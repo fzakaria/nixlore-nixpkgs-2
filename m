@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-meet-prosody: 1.0.6943 -> 1.0.7235
-Date: Wed, 24 May 2023 13:03:33 +0000
-Message-ID: <222322.closed.1684933413@nixpkgs.nixlore.dev>
-In-Reply-To: <222322@nixpkgs.nixlore.dev>
-References: <222322@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python-ipmi
+Date: Wed, 24 May 2023 16:05:46 +0000
+Message-ID: <222260.c1561475966@nixpkgs.nixlore.dev>
+In-Reply-To: <222260@nixpkgs.nixlore.dev>
+References: <222260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222322
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222260#issuecomment-1561475966
+X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+fixed by https://github.com/NixOS/nixpkgs/pull/227767
