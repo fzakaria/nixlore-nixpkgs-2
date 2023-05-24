@@ -1,93 +1,17 @@
-From: "Scott Worley" <scottworley@scottworley.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mindustry-server: Fix
-Date: Wed, 24 May 2023 15:09:30 +0000
-Message-ID: <233837.patch.dfdb06dad356@nixpkgs.nixlore.dev>
-In-Reply-To: <233837@nixpkgs.nixlore.dev>
-References: <233837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.3.251 -> 2.3.257
+Date: Wed, 24 May 2023 15:10:56 +0000
+Message-ID: <233778.r1442160842@nixpkgs.nixlore.dev>
+In-Reply-To: <233778@nixpkgs.nixlore.dev>
+References: <233778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233837/commits/dfdb06dad3560358b3517331316e99a904ea69d4
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233778#pullrequestreview-1442160842
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/mindustry/default.nix | 63 +++++++++++++++++---------------
- 1 file changed, 34 insertions(+), 29 deletions(-)
+Approved.
 
-diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-index b6d1eff817e4..b8c661f7f483 100644
---- a/pkgs/games/mindustry/default.nix
-+++ b/pkgs/games/mindustry/default.nix
-@@ -191,36 +191,41 @@ stdenv.mkDerivation rec {
-     gradle --offline --no-daemon server:dist -Pbuildversion=${buildVersion}
-   '';
- 
--  installPhase = with lib; ''
-+  installPhase = with lib; let
-+    installClient = ''
-+      install -Dm644 desktop/build/libs/Mindustry.jar $out/share/mindustry.jar
-+      mkdir -p $out/bin
-+      makeWrapper ${jdk}/bin/java $out/bin/mindustry \
-+        --add-flags "-jar $out/share/mindustry.jar" \
-+        --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [libpulseaudio alsa-lib libjack2]} \
-+        --set ALSA_PLUGIN_DIR ${alsa-plugins}/lib/alsa-lib/'' + optionalString enableWayland '' \
-+        --set SDL_VIDEODRIVER wayland \
-+        --set SDL_VIDEO_WAYLAND_WMCLASS Mindustry
-+      '' + ''
-+
-+      # Retain runtime depends to prevent them from being cleaned up.
-+      # Since a jar is a compressed archive, nix can't figure out that the dependency is actually in there,
-+      # and will assume that it's not actually needed.
-+      # This can cause issues.
-+      # See https://github.com/NixOS/nixpkgs/issues/109798.
-+      echo "# Retained runtime dependencies: " >> $out/bin/mindustry
-+      for dep in ${SDL2.out} ${alsa-lib.out} ${selectedGlew.out}; do
-+        echo "# $dep" >> $out/bin/mindustry
-+      done
-+
-+      install -Dm644 core/assets/icons/icon_64.png $out/share/icons/hicolor/64x64/apps/mindustry.png
-+    '';
-+    installServer = ''
-+      install -Dm644 server/build/libs/server-release.jar $out/share/mindustry-server.jar
-+      mkdir -p $out/bin
-+      makeWrapper ${jdk}/bin/java $out/bin/mindustry-server \
-+        --add-flags "-jar $out/share/mindustry-server.jar"
-+    '';
-+  in ''
-     runHook preInstall
--  '' + optionalString enableClient ''
--    install -Dm644 desktop/build/libs/Mindustry.jar $out/share/mindustry.jar
--    mkdir -p $out/bin
--    makeWrapper ${jdk}/bin/java $out/bin/mindustry \
--      --add-flags "-jar $out/share/mindustry.jar" \
--      --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [libpulseaudio alsa-lib libjack2]} \
--      --set ALSA_PLUGIN_DIR ${alsa-plugins}/lib/alsa-lib/'' + optionalString enableWayland '' \
--      --set SDL_VIDEODRIVER wayland \
--      --set SDL_VIDEO_WAYLAND_WMCLASS Mindustry
--    '' + ''
--
--    # Retain runtime depends to prevent them from being cleaned up.
--    # Since a jar is a compressed archive, nix can't figure out that the dependency is actually in there,
--    # and will assume that it's not actually needed.
--    # This can cause issues.
--    # See https://github.com/NixOS/nixpkgs/issues/109798.
--    echo "# Retained runtime dependencies: " >> $out/bin/mindustry
--    for dep in ${SDL2.out} ${alsa-lib.out} ${selectedGlew.out}; do
--      echo "# $dep" >> $out/bin/mindustry
--    done
--
--    install -Dm644 core/assets/icons/icon_64.png $out/share/icons/hicolor/64x64/apps/mindustry.png
--  '' + optionalString enableServer ''
--    install -Dm644 server/build/libs/server-release.jar $out/share/mindustry-server.jar
--    mkdir -p $out/bin
--    makeWrapper ${jdk}/bin/java $out/bin/mindustry-server \
--      --add-flags "-jar $out/share/mindustry-server.jar"
--  '' + ''
-+  '' + optionalString enableClient installClient
-+     + optionalString enableServer installServer
-+     + ''
-     runHook postInstall
-   '';
- 
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
