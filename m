@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyperscan: init at 0.2.2
-Date: Wed, 24 May 2023 15:15:06 +0000
-Message-ID: <232314.merged.1684941306@nixpkgs.nixlore.dev>
-In-Reply-To: <232314@nixpkgs.nixlore.dev>
-References: <232314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fantasia-archive: init at 0.1.10
+Date: Wed, 24 May 2023 17:59:04 +0000
+Message-ID: <232290.c1561704606@nixpkgs.nixlore.dev>
+In-Reply-To: <232290@nixpkgs.nixlore.dev>
+References: <232290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232314
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232290#issuecomment-1561704606
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1761a43dcd47766975d5bd8aa3986b4e32bf46d.
+Try adding [`node-gyp-build`](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=node-gyp-build) to `nativeBuildInputs`.
