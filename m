@@ -1,27 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: remove dead code
-Date: Wed, 24 May 2023 20:02:12 +0000
-Message-ID: <233845.rc1204699785@nixpkgs.nixlore.dev>
-In-Reply-To: <233845.rc1204686549@nixpkgs.nixlore.dev>
-References: <233845@nixpkgs.nixlore.dev> <233845.rc1204686549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miopen: build on big-parallel
+Date: Wed, 24 May 2023 20:05:14 +0000
+Message-ID: <233864.r1442669394@nixpkgs.nixlore.dev>
+In-Reply-To: <233864@nixpkgs.nixlore.dev>
+References: <233864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233845#discussion_r1204699785
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233864#pullrequestreview-1442669394
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -2,14 +2,10 @@
-> [...]
->  , src
-> -, buildInputs ? []
->  , nativeBuildInputs ? []
->  , passthru ? {}
->  , patches ? []
->  
-> -# Go linker flags, passed to go via -ldflags
-> -, ldflags ? []
+Approved.
 
-oh is that how it works...
+Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
