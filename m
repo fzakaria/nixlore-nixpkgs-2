@@ -1,40 +1,15 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pijul: 1.0.0-beta.4 -> 1.0.0-beta.5
-Date: Wed, 24 May 2023 11:13:26 +0000
-Message-ID: <233799.patch.c36dd59ebaeb@nixpkgs.nixlore.dev>
-In-Reply-To: <233799@nixpkgs.nixlore.dev>
-References: <233799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] home-assistant: 2023.5.3 -> 2023.5.4
+Date: Wed, 24 May 2023 11:15:09 +0000
+Message-ID: <233691.merged.1684926909@nixpkgs.nixlore.dev>
+In-Reply-To: <233691@nixpkgs.nixlore.dev>
+References: <233691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233799/commits/c36dd59ebaeb62990b3bf9cad7722d2fb307aada
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233691
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/pijul/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
-index 71adf4804858..ea7458025725 100644
---- a/pkgs/applications/version-management/pijul/default.nix
-+++ b/pkgs/applications/version-management/pijul/default.nix
-@@ -12,14 +12,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pijul";
--  version = "1.0.0-beta.4";
-+  version = "1.0.0-beta.5";
- 
-   src = fetchCrate {
-     inherit version pname;
--    sha256 = "sha256-Sx+ZbT1EONWiQmC/5f4thfE9mmTulhTmUWeqPkQgJh8=";
-+    hash = "sha256-hFNNi5xzH1wQnmy4XkXg07ZbZMlyWR4/GLe/PyJpb20=";
-   };
- 
--  cargoSha256 = "sha256-vc7rkLCy489W7MjJYiN8vg4DNS65/ZSIEAcw0vaQJtU=";
-+  cargoHash = "sha256-gOREd5Z1j+UUJ2NNryoDDsFtP6XYlWQlR/llgqKgy+g=";
- 
-   doCheck = false;
-   nativeBuildInputs = [ pkg-config ];
+Merged into master as 2ef3e723bc6a35762d675872bf6ea519744efc52.
