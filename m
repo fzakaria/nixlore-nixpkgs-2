@@ -1,46 +1,39 @@
 From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hare: unstable-2023-03-15 -> unstable-2023-04-23
-Date: Wed, 24 May 2023 04:26:34 +0000
-Message-ID: <233732.patch.cdea9097fd6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] harec: unstable-2023-02-18 -> unstable-2023-04-25
+Date: Wed, 24 May 2023 04:26:35 +0000
+Message-ID: <233732.patch.5595e88de982@nixpkgs.nixlore.dev>
 In-Reply-To: <233732@nixpkgs.nixlore.dev>
 References: <233732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233732/commits/cdea9097fd6afb43751e42f1cd1b50e2bffb4d58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233732/commits/5595e88de982474ba6cc9c4d7f4a7a246edb4980
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/hare/hare/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/hare/harec/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/hare/hare/default.nix b/pkgs/development/compilers/hare/hare/default.nix
-index 684baf629ef0..40f17993a0d6 100644
---- a/pkgs/development/compilers/hare/hare/default.nix
-+++ b/pkgs/development/compilers/hare/hare/default.nix
-@@ -14,13 +14,13 @@ let
- in
+diff --git a/pkgs/development/compilers/hare/harec/default.nix b/pkgs/development/compilers/hare/harec/default.nix
+index ef5fae31b364..15aff4a7d847 100644
+--- a/pkgs/development/compilers/hare/harec/default.nix
++++ b/pkgs/development/compilers/hare/harec/default.nix
+@@ -6,13 +6,13 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "hare";
--  version = "unstable-2023-03-15";
-+  version = "unstable-2023-04-23";
+   pname = "harec";
+-  version = "unstable-2023-02-18";
++  version = "unstable-2023-04-25";
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "hare";
--    rev = "488771bc8cef15557a44815eb6f7808df40a09f7";
--    hash = "sha256-1cSXWD8jpW1VJZDTDOkIabczqbaDCOWsyaUSGtsKsUM=";
-+    rev = "464ec7a660b12ab1ef8e4dcc9d00604cec996c6e";
-+    hash = "sha256-5/ObckDxosqUkFfDVhGA/0kwjFzDUxu420nkfa97vqM=";
+     repo = "harec";
+-    rev = "dd50ca7740408e3c6e41c0ca48b59b9f7f5911f2";
+-    hash = "sha256-616mPMdy4yHHuwGcq+aDdEOteEiWgufRzreXHGhmHr0=";
++    rev = "068e8da091f9053726251bc221abf40fdea630ff";
++    hash = "sha256-PPR0d+6JJRzPURW7AznloBSrtylMJExNCGCxFMl2LsA=";
    };
  
    nativeBuildInputs = [
-@@ -94,6 +94,5 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl3Only;
-     maintainers = [ lib.maintainers.AndersonTorres ];
-     inherit (harec.meta) platforms badPlatforms;
--    broken = stdenv.isAarch64; # still figuring how to set cross-compiling stuff
-   };
- })
