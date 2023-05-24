@@ -1,27 +1,20 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirakurun: use node 18
-Date: Wed, 24 May 2023 18:45:45 +0000
-Message-ID: <233092.rc1204625474@nixpkgs.nixlore.dev>
-In-Reply-To: <233092.rc1199780639@nixpkgs.nixlore.dev>
-References: <233092@nixpkgs.nixlore.dev> <233092.rc1199780639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ueberzugpp: 2.8.3 -> 2.8.5
+Date: Wed, 24 May 2023 21:48:56 +0000
+Message-ID: <233286.c1561971161@nixpkgs.nixlore.dev>
+In-Reply-To: <233286@nixpkgs.nixlore.dev>
+References: <233286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233092#discussion_r1204625474
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233286#issuecomment-1561971161
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mirakurun/default.nix b/pkgs/applications/video/mirakurun/default.nix
-> @@ -1,96 +1,71 @@
-> [...]
-> +        isMusl = if stdenv.hostPlatform.isMusl then "true" else "false";
-> +      };
->      in
->      ''
-> -      mkdir -p $out/bin
-> +      mkdir -p $out/share/man/man1
-> +      sed 's/@DESCRIPTION@/${meta.description}/g' ${./mirakurun.1} \
-> +        | ${gzip}/bin/gzip > $out/share/man/man1/mirakurun.1.gz
+Result of `nixpkgs-review pr 233286` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks, I pushed a fix.
+  2 packages built:
+
+- ueberzugpp
+- ytfzf
