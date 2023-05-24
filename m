@@ -1,27 +1,15 @@
-From: "tomaskala" <tomaskala@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/self-deploy: set after to requires, type to oneshot and remove wantedBy
-Date: Wed, 24 May 2023 12:07:20 +0000
-Message-ID: <233423.rc1203997665@nixpkgs.nixlore.dev>
-In-Reply-To: <233423.rc1200698533@nixpkgs.nixlore.dev>
-References: <233423@nixpkgs.nixlore.dev> <233423.rc1200698533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 7.8.4 -> 7.8.5
+Date: Wed, 24 May 2023 12:19:02 +0000
+Message-ID: <233497.merged.1684930742@nixpkgs.nixlore.dev>
+In-Reply-To: <233497@nixpkgs.nixlore.dev>
+References: <233497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233423#discussion_r1203997665
-X-GitHub-Login: tomaskala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233497
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/self-deploy.nix b/nixos/modules/services/system/self-deploy.nix
-> @@ -125,13 +125,15 @@ in
-> [...]
->        inherit (cfg) startAt;
->  
->        wantedBy = [ "multi-user.target" ];
->  
->        requires = lib.mkIf (!(isPathType cfg.repository)) [ "network-online.target" ];
->  
-> +      after = requires;
-> +
-
-Done
+Merged into master as 1b8093954cb608d6f88246f90b2c65767149f047.
