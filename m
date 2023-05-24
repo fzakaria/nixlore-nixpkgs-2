@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buttercup-desktop: 2.19.1 -> 2.20.2
-Date: Wed, 24 May 2023 08:01:22 +0000
-Message-ID: <233744.merged.1684915282@nixpkgs.nixlore.dev>
-In-Reply-To: <233744@nixpkgs.nixlore.dev>
-References: <233744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pypinyin: 0.48.0 -> 0.49.0
+Date: Wed, 24 May 2023 08:02:44 +0000
+Message-ID: <233745.r1441185995@nixpkgs.nixlore.dev>
+In-Reply-To: <233745@nixpkgs.nixlore.dev>
+References: <233745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233745#pullrequestreview-1441185995
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5d0e21e87dfffc7055595ea092d003a0ad79467.
+Approved.
+
+reviewed upstream changes.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
