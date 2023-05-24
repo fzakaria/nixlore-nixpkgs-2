@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] diffoscope: move unfree dependencies behind a enableUnfree flag
-Date: Wed, 24 May 2023 14:03:00 +0000
-Message-ID: <221861.rc1204207911@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2023 14:38:56 +0000
+Message-ID: <221861.rc1204283534@nixpkgs.nixlore.dev>
 In-Reply-To: <221861.rc1203816325@nixpkgs.nixlore.dev>
 References: <221861@nixpkgs.nixlore.dev> <221861.rc1203816325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221861#discussion_r1204207911
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221861#discussion_r1204283534
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # oggvideotools is broken on Darwin, please put it back when it will be fixed?
 > +      ++ lib.optionals stdenv.isLinux [ abootimg cbfstool colord ubootTools python3Packages.guestfs oggvideotools ]
 
-I think it should be part of this PR, because you're introducing the `isLinux` condition in this PR, right?
+Correct
