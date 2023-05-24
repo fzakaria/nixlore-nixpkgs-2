@@ -1,15 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: 2.13.3 -> 2.15.1
-Date: Wed, 24 May 2023 17:18:22 +0000
-Message-ID: <233439.c1561647925@nixpkgs.nixlore.dev>
-In-Reply-To: <233439@nixpkgs.nixlore.dev>
-References: <233439@nixpkgs.nixlore.dev>
+Subject: Re: FreeRadius with winbind/mschap for AD auth
+Date: Wed, 24 May 2023 17:46:55 +0000
+Message-ID: <233398.c1561688984@nixpkgs.nixlore.dev>
+In-Reply-To: <233398@nixpkgs.nixlore.dev>
+References: <233398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233439#issuecomment-1561647925
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233398#issuecomment-1561688984
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.15.1+ I do feel like would make for a good 6 month LTS.
+The blame is a bit misleading.
+
+I merely ~~refactored~~ rewrote the code because I did a treewide change - namely, change `finger_bsd` to `bsd-finger`.
+
+The TODO lines were indeed written by @ sheenobu.
+
+Sorry for not being of so much help.
