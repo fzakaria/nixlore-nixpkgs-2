@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.home-assistant-chip-{core,clusters}: 2023.4.1 -> 2023.5.2; python-matter-server: 3.3.1 -> 3.4.1
-Date: Tue, 23 May 2023 22:01:48 +0000
-Message-ID: <232316.merged.1684879308@nixpkgs.nixlore.dev>
-In-Reply-To: <232316@nixpkgs.nixlore.dev>
-References: <232316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: fix check for latestCompatibleLinuxPackages
+Date: Wed, 24 May 2023 03:44:01 +0000
+Message-ID: <232460.c1560416580@nixpkgs.nixlore.dev>
+In-Reply-To: <232460@nixpkgs.nixlore.dev>
+References: <232460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232316
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232460#issuecomment-1560416580
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as f948ec3cde9b7ee08a35461f8c2c6374fcd1c838.
+Thanks!
