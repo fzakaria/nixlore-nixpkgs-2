@@ -1,29 +1,24 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Gaius-lafayette" <Gaius-lafayette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: remove dead code
-Date: Wed, 24 May 2023 19:52:32 +0000
-Message-ID: <233845.rc1204688619@nixpkgs.nixlore.dev>
-In-Reply-To: <233845.rc1204686549@nixpkgs.nixlore.dev>
-References: <233845@nixpkgs.nixlore.dev> <233845.rc1204686549@nixpkgs.nixlore.dev>
+Subject: Re: Can't reach nixos.org over IPv6
+Date: Wed, 24 May 2023 19:55:36 +0000
+Message-ID: <233867.c1561846926@nixpkgs.nixlore.dev>
+In-Reply-To: <233867@nixpkgs.nixlore.dev>
+References: <233867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233845#discussion_r1204688619
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233867#issuecomment-1561846926
+X-GitHub-Login: Gaius-lafayette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -2,14 +2,10 @@
-> [...]
->  , src
-> -, buildInputs ? []
->  , nativeBuildInputs ? []
->  , passthru ? {}
->  , patches ? []
->  
-> -# Go linker flags, passed to go via -ldflags
-> -, ldflags ? []
-
-only at build time
-
-https://github.com/NixOS/nixpkgs/blob/d30264c2691128adc261d7c9388033645f0e742b/pkgs/build-support/go/module.nix#L229
+If anyone else is having this bug and wants a super quick fix, you can add 
+```
+  networking.extraHosts = ''
+   35.231.210.182 nixos.org
+   34.148.97.127  nixos.org
+  '';
+  ```
+  to your configuration.nix
+  
+  when resolving nixos.org, it will prioritize that ipv4 address so you don't need to disable ipv6, as I couldn't. This will probably break really soon but c'est la vie
