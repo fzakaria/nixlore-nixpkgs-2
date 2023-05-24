@@ -1,15 +1,18 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: enable Lua on macOS
-Date: Wed, 24 May 2023 23:38:57 +0000
-Message-ID: <233891.merged.1684971537@nixpkgs.nixlore.dev>
-In-Reply-To: <233891@nixpkgs.nixlore.dev>
-References: <233891@nixpkgs.nixlore.dev>
+Subject: bukut has been archived, remove it ?
+Date: Wed, 24 May 2023 23:56:18 +0000
+Message-ID: <233894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233891
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233894
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 105037c7cfc60c48c075a0ed2ba49597e0e59bcd.
+## Issue description
+
+@tgharib  do you still use bukut ? I just noticed the project was archived https://github.com/peterjschroeder/bukut . If the software is useful I wouldn't mind keeping it but the added value looks think compared to buku or rofi-buku etc. Do you still use it/should we remove it
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/233894
