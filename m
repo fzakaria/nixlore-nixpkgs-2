@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nextcloudPackages: update
-Date: Wed, 24 May 2023 11:59:15 +0000
-Message-ID: <232232.rc1203986460@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2023 12:10:56 +0000
+Message-ID: <232232.rc1204003744@nixpkgs.nixlore.dev>
 In-Reply-To: <232232.rc1195250531@nixpkgs.nixlore.dev>
 References: <232232@nixpkgs.nixlore.dev> <232232.rc1195250531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232232#discussion_r1203986460
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232232#discussion_r1204003744
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "url": "https://github.com/nextcloud-releases/calendar/releases/download/v4.4.0-beta1/calendar-v4.4.0-beta1.tar.gz",
 > +    "version": "4.4.0-beta.1",
 
-Tracked the issue here https://nixos.wiki/wiki/Nextcloud#Known_issues , upstream https://github.com/helsinki-systems/nc4nix/issues/4 and trying to create a PR for it to fix it :)
+They use GitLab, this is a readonly mirror
