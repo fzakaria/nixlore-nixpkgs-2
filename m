@@ -1,15 +1,19 @@
-From: "evrim" <evrim@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: make kernel packages overridable
-Date: Wed, 24 May 2023 17:56:31 +0000
-Message-ID: <230498.c1561701332@nixpkgs.nixlore.dev>
-In-Reply-To: <230498@nixpkgs.nixlore.dev>
-References: <230498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.doc: build offline documentation
+Date: Wed, 24 May 2023 23:40:06 +0000
+Message-ID: <230533.c1562058841@nixpkgs.nixlore.dev>
+In-Reply-To: <230533@nixpkgs.nixlore.dev>
+References: <230533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230498#issuecomment-1561701332
-X-GitHub-Login: evrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230533#issuecomment-1562058841
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I am aware of extend and friends. I wonder if we can find a way to implement a method to override both kernel/user derivations at the same time since one of them is under linuxPackages.
+Mentioning other developers that touched python derivation recently:
+
+@zimbatm @jackyliu16 @mweinelt @minijackson @NickCao
+
+Can somebody please review this PR?
