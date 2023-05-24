@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ekimber" <ekimber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plex-mpv-shim: add shader packs
-Date: Wed, 24 May 2023 09:37:00 +0000
-Message-ID: <231563.c1560784102@nixpkgs.nixlore.dev>
-In-Reply-To: <231563@nixpkgs.nixlore.dev>
-References: <231563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framesh: 0.6.2 -> 0.6.6
+Date: Wed, 24 May 2023 13:29:15 +0000
+Message-ID: <231631.c1561157236@nixpkgs.nixlore.dev>
+In-Reply-To: <231631@nixpkgs.nixlore.dev>
+References: <231631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231563#issuecomment-1560784102
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231631#issuecomment-1561157236
+X-GitHub-Login: ekimber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2263
+Strange that this has stopped working for me now on 22.11, the only notable difference seems to the single quotes in the init file.
