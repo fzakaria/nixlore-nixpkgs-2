@@ -1,17 +1,15 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] msbuild: always use shared library from dotnet-sdk
-Date: Wed, 24 May 2023 13:27:08 +0000
-Message-ID: <233675.rc1204137956@nixpkgs.nixlore.dev>
-In-Reply-To: <233675.rc1203977747@nixpkgs.nixlore.dev>
-References: <233675@nixpkgs.nixlore.dev> <233675.rc1203977747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 113.0.1774.42 -> 113.0.1774.50
+Date: Wed, 24 May 2023 13:37:59 +0000
+Message-ID: <233806.merged.1684935479@nixpkgs.nixlore.dev>
+In-Reply-To: <233806@nixpkgs.nixlore.dev>
+References: <233806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233675#discussion_r1204137956
-X-GitHub-Login: MaxHearnden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233806
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/roslyn/default.nix b/pkgs/development/compilers/roslyn/default.nix
-
-Thank you for the help. If anyone wants to regenerate the dependencies for roslyn in the future, set nugetDeps to be ./deps.nix temporarily, run the script and revert nugetDeps to ./extended-deps.nix
+Merged into master as f91ee3065de91a3531329a674a45ddcb3467a650.
