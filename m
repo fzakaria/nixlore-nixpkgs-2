@@ -1,15 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Intuinewin" <Intuinewin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-review: 2.9.1 -> 2.9.2
-Date: Wed, 24 May 2023 12:06:58 +0000
-Message-ID: <233811.c1560999180@nixpkgs.nixlore.dev>
-In-Reply-To: <233811@nixpkgs.nixlore.dev>
-References: <233811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-linter: 0.6.3 -> 0.6.4
+Date: Wed, 24 May 2023 12:07:06 +0000
+Message-ID: <233807.r1441675516@nixpkgs.nixlore.dev>
+In-Reply-To: <233807@nixpkgs.nixlore.dev>
+References: <233807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233811#issuecomment-1560999180
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233807#pullrequestreview-1441675516
+X-GitHub-Login: Intuinewin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233811` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: Intuinewin <Intuinewin@users.noreply.github.com>
