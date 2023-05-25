@@ -1,15 +1,15 @@
-From: "EmilioPeJu" <EmilioPeJu@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python-ipmi
-Date: Thu, 25 May 2023 09:34:19 +0000
-Message-ID: <222260.c1562591909@nixpkgs.nixlore.dev>
-In-Reply-To: <222260@nixpkgs.nixlore.dev>
-References: <222260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] coreutils: 9.1 -> 9.3 and re-enable hole seeking on Darwin
+Date: Thu, 25 May 2023 14:53:51 +0000
+Message-ID: <222314.c1563052013@nixpkgs.nixlore.dev>
+In-Reply-To: <222314@nixpkgs.nixlore.dev>
+References: <222314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222260#issuecomment-1562591909
-X-GitHub-Login: EmilioPeJu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222314#issuecomment-1563052013
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+Any objections to merging now?
