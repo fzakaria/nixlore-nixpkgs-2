@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hadoop, hbase: patch version updates
-Date: Thu, 25 May 2023 19:34:14 +0000
-Message-ID: <233326.merged.1685043254@nixpkgs.nixlore.dev>
-In-Reply-To: <233326@nixpkgs.nixlore.dev>
-References: <233326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: 5.0-18498 -> 5.0-19368
+Date: Thu, 25 May 2023 19:35:48 +0000
+Message-ID: <233210.rc1205933371@nixpkgs.nixlore.dev>
+In-Reply-To: <233210.rc1205930264@nixpkgs.nixlore.dev>
+References: <233210@nixpkgs.nixlore.dev> <233210.rc1205930264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233326
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233210#discussion_r1205933371
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab7af0e6eddc582de33ab6df3edae35356c54b24.
+> diff --git a/pkgs/applications/emulators/dolphin-emu/default.nix b/pkgs/applications/emulators/dolphin-emu/default.nix
+> @@ -101,7 +101,8 @@ stdenv.mkDerivation rec {
+>      libevdev
+>      libXext
+>      libXrandr
+> -    mgba # Derivation doesn't support Darwin
+> +    # FIXME: Remove comment on next mgba version
+> +    #mgba # Derivation doesn't support Darwin
+
+It already is in a Linux-only block.
