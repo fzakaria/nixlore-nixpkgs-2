@@ -1,26 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "danielgomez3" <danielgomez3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: Add mkPostMerge
-Date: Wed, 17 May 2023 14:29:55 +0000
-Message-ID: <157070.c1551510881@nixpkgs.nixlore.dev>
-In-Reply-To: <157070@nixpkgs.nixlore.dev>
-References: <157070@nixpkgs.nixlore.dev>
+Subject: Re: Waybar "wlr/workspaces" module unknown
+Date: Thu, 25 May 2023 08:02:37 +0000
+Message-ID: <157101.c1562461060@nixpkgs.nixlore.dev>
+In-Reply-To: <157101@nixpkgs.nixlore.dev>
+References: <157101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157070#issuecomment-1551510881
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157101#issuecomment-1562461060
+X-GitHub-Login: danielgomez3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does keep popping up and I'm still ambivalent about `mkPostMerge`.
-If we do end up accepting this feature, we'll probably want to sort them by `mkOrder` order and handle `mkOverride` as well.
-```nix
-lib.mkMerge [
-  (mkPostMerge (mkAfter (x: x + 1)))
-  (mkPostMerge (x: x * 100))
-  3
-]
-# => 301 
-```
+That was
 
-As with anything that supports `mkOrder`, we should check that the definitions are not susceptible to `imports` ordering. (Like we don't for lists, overlays, etc, all of which may be ordered reproducibly but arbitrarily, and unpredictably under superficial changes in configuration; a whole other can of worms)
+> > This issue is happening to me, despiting adding to both my home manager, and configuration.nix! (and done separately). I've tried everything so far in this thread.. I also generally have a lot of output error messages, although this isn't the hard part to debug:
+> > ```
+> >  $ waybar                                                                                                                  [15:26:28]
+> > [2023-04-14 15:27:18.951] [warning] module wrl/workspaces: Unknown module: wrl/workspaces
+> > ```
+> 
+> You made a typo, it's `wlr` not wrl.
+
+That was definintely momentary. I'm still facing this issue! I have no workspaces! The overlay works for now, however.
