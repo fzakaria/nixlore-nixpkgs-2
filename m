@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] slskd: init module
-Date: Thu, 25 May 2023 19:24:00 +0000
-Message-ID: <233648.rc1205923287@nixpkgs.nixlore.dev>
-In-Reply-To: <233648.patch.4240e77d5290@nixpkgs.nixlore.dev>
-References: <233648@nixpkgs.nixlore.dev> <233648.patch.4240e77d5290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] modules/sshd: check for duplicate config keys
+Date: Thu, 25 May 2023 19:24:14 +0000
+Message-ID: <233880.merged.1685042654@nixpkgs.nixlore.dev>
+In-Reply-To: <233880@nixpkgs.nixlore.dev>
+References: <233880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233648#discussion_r1205923287
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233880
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/slskd.nix b/nixos/modules/services/web-apps/slskd.nix
-> @@ -0,0 +1,207 @@
-> [...]
-> +        RestrictSUIDSGID = true;
-> +      };
-> +    };
-> +
-> +    networking.firewall.allowedTCPPorts = lib.optional cfg.openFirewall cfg.settings.soulseek.listen_port;
-> +
-> +    # Enable rotation of log files
-> +    systemd.services.slskd-logrotate = lib.mkIf cfg.enableLogrotate {
-
-This suggests that logrotate is used which should probably be used instead
+Merged into release-23.05 as 36ecfe225b513b64fc811c4372ec8d76fadc095f.
