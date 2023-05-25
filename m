@@ -1,15 +1,15 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.13.0 -> 0.14.5
-Date: Thu, 25 May 2023 11:47:56 +0000
-Message-ID: <229744.c1562763738@nixpkgs.nixlore.dev>
-In-Reply-To: <229744@nixpkgs.nixlore.dev>
-References: <229744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/modules/virtualisation: improve podman systemd units
+Date: Thu, 25 May 2023 13:23:51 +0000
+Message-ID: <229880.c1562903929@nixpkgs.nixlore.dev>
+In-Reply-To: <229880@nixpkgs.nixlore.dev>
+References: <229880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229744#issuecomment-1562763738
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229880#issuecomment-1562903929
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could a committer please merge this?
+@ofborg test oci-containers
