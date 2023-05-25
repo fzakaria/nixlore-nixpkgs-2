@@ -1,41 +1,19 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cinnamon.nemo: add missing xapp icons
-Date: Thu, 25 May 2023 01:47:04 +0000
-Message-ID: <233906.patch.94458ad15405@nixpkgs.nixlore.dev>
-In-Reply-To: <233906@nixpkgs.nixlore.dev>
-References: <233906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2023-05-24 -> 2023-05-25
+Date: Thu, 25 May 2023 01:48:25 +0000
+Message-ID: <233905.c1562144283@nixpkgs.nixlore.dev>
+In-Reply-To: <233905@nixpkgs.nixlore.dev>
+References: <233905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233906/commits/94458ad1540584c8b3824bf27c3d6ac12959433b
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233905#issuecomment-1562144283
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nemo is used outside cinnamon (e.g. budgie) these days.
-Only cinnamon is shipping xapp as environment.systemPackages.
+Result of `nixpkgs-review pr 233905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We probably should do this to (mostly) all mint apps but probably
-when users wish to use them outside cinnamon.
----
- pkgs/desktops/cinnamon/nemo/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+  1 package built:
 
-diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
-index f9f08b35d67d..37da2ab231a0 100644
---- a/pkgs/desktops/cinnamon/nemo/default.nix
-+++ b/pkgs/desktops/cinnamon/nemo/default.nix
-@@ -67,6 +67,13 @@ stdenv.mkDerivation rec {
-     "--localedir=${cinnamon-translations}/share/locale"
-   ];
- 
-+  preFixup = ''
-+    # Used for some non-fd.o icons (e.g. xapp-text-case-symbolic)
-+    gappsWrapperArgs+=(
-+      --prefix XDG_DATA_DIRS : "${xapp}/share"
-+    )
-+  '';
-+
-   # Taken from libnemo-extension.pc.
-   passthru.extensiondir = "lib/nemo/extensions-3.0";
- 
+- exploitdb
