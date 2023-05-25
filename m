@@ -1,40 +1,30 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.typst-vim: init at 2023-05-22
-Date: Thu, 25 May 2023 15:32:41 +0000
-Message-ID: <234012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.typst-vim: init at 2023-05-22
+Date: Thu, 25 May 2023 15:32:42 +0000
+Message-ID: <234012.patch.4a14343e4911@nixpkgs.nixlore.dev>
+In-Reply-To: <234012@nixpkgs.nixlore.dev>
+References: <234012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234012/commits/4a14343e4911b2705585baecf8041cd372367aa9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add the [typst.vim](https://github.com/kaarmu/typst.vim) vim plugin.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234012
-base-commit: 140d4f0b8c4e12b6cd70834a7b98cdb240b5b0c6
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 4b4b1a23a86c..8cc6277d9206 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -799,6 +799,7 @@ https://github.com/Quramy/tsuquyomi/,,
+ https://github.com/folke/twilight.nvim/,,
+ https://github.com/leafgarland/typescript-vim/,,
+ https://github.com/jose-elias-alvarez/typescript.nvim/,,
++https://github.com/kaarmu/typst.vim/,HEAD,
+ https://github.com/nvchad/ui/,HEAD,nvchad-ui
+ https://github.com/SirVer/ultisnips/,,
+ https://github.com/mbbill/undotree/,,
