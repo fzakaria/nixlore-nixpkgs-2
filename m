@@ -1,15 +1,17 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_PCSX2_1.7.0-0_=E2=86=92_1.7.4524?=
-Date: Thu, 25 May 2023 19:44:46 +0000
-Message-ID: <233498.c1563421271@nixpkgs.nixlore.dev>
-In-Reply-To: <233498@nixpkgs.nixlore.dev>
-References: <233498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.hypothesis: move documentation to passthru to reduce dependencies
+Date: Thu, 25 May 2023 19:45:24 +0000
+Message-ID: <233447.c1563421893@nixpkgs.nixlore.dev>
+In-Reply-To: <233447@nixpkgs.nixlore.dev>
+References: <233447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233498#issuecomment-1563421271
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233447#issuecomment-1563421893
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#219156
+You are talking about closure size. I was talking about *build* closure size. As far as I can tell, it is considered okay to use pandoc to convert markdown, although it means ghc and llvm.
+
+Anyway, this is not important. Documentation via pass-thru is definitely more elegant.
