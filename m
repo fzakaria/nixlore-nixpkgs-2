@@ -1,45 +1,32 @@
-From: "henrirosten" <henrirosten@users.noreply.github.com>
+From: "Henri Rosten" <henri.rosten@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg_4: 4.4.3 -> 4.4.4
-Date: Thu, 25 May 2023 11:22:39 +0000
-Message-ID: <233972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg_4: 4.4.3 -> 4.4.4
+Date: Thu, 25 May 2023 11:22:40 +0000
+Message-ID: <233972.patch.ea5c5d44dbe2@nixpkgs.nixlore.dev>
+In-Reply-To: <233972@nixpkgs.nixlore.dev>
+References: <233972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233972/commits/ea5c5d44dbe2a399e8ab6df2d9b8fac3c7f49d6b
 X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-See: https://github.com/FFmpeg/FFmpeg/blob/n4.4.4/Changelog.
-
-ffmpeg 4.4.4 includes fixes for the following CVEs:
-- CVE-2022-3964 (https://github.com/FFmpeg/FFmpeg/commit/ad28b01a141703b831256b712e0613281b15fcf0)
-- CVE-2022-3341 (https://github.com/FFmpeg/FFmpeg/commit/c513bd48039a718dabf6d7a829efb6732693c04b)
-- CVE-2022-3109 (https://github.com/FFmpeg/FFmpeg/commit/4d82b7bac42c9d35d4f9f145a85e6cbc1fe914f2)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233972
-base-commit: 255911fcb9a8709d5e36ea583b460435cd35279c
+ pkgs/development/libraries/ffmpeg/4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg/4.nix b/pkgs/development/libraries/ffmpeg/4.nix
+index 24b7aedb3ec2..905e93de7a7f 100644
+--- a/pkgs/development/libraries/ffmpeg/4.nix
++++ b/pkgs/development/libraries/ffmpeg/4.nix
+@@ -1,6 +1,6 @@
+ import ./generic.nix rec {
+-  version = "4.4.3";
+-  sha256 = "sha256-zZDzG1hD+0AHqElzeGR6OVm+H5wqtdktloSPmEUzT/c=";
++  version = "4.4.4";
++  sha256 = "sha256-Q8bkuF/1uJfqttJJoObnnLX3BEduv+qxsvOrVhMvRjA=";
+   extraPatches = [
+     {
+       name = "libsvtav1-1.5.0-compat-compressed_ten_bit_format.patch";
