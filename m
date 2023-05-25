@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.fetchPypi: deprecate in favor of top-level fetchPypi
-Date: Thu, 25 May 2023 19:05:26 +0000
-Message-ID: <234043.rc1205907309@nixpkgs.nixlore.dev>
+Date: Thu, 25 May 2023 19:07:12 +0000
+Message-ID: <234043.rc1205908664@nixpkgs.nixlore.dev>
 In-Reply-To: <234043.rc1205903336@nixpkgs.nixlore.dev>
 References: <234043@nixpkgs.nixlore.dev> <234043.rc1205903336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234043#discussion_r1205907309
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234043#discussion_r1205908664
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    faulthandler = throw "faulthandler is built into ${python.executable}"; # added 2021-07-12
 > +  inherit fetchPypi;
 
-As in `throw`, I mean.
+I think we might want to wait a little longer before converting this to `throw`
