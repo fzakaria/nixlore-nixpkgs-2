@@ -1,77 +1,46 @@
-From: "Haseeb Majid" <hello@haseebmajid.dev>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] charasay: init at 2.0.0
-Date: Thu, 25 May 2023 17:10:40 +0000
-Message-ID: <234029.patch.44ac2336097f@nixpkgs.nixlore.dev>
-In-Reply-To: <234029@nixpkgs.nixlore.dev>
-References: <234029@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] nixosTests: fix tests that relies on an empty rootfs using a bootloader
+Date: Thu, 25 May 2023 17:13:11 +0000
+Message-ID: <234030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234029/commits/44ac2336097f9ea59d2acdfbe0daa37e042b5b46
-X-GitHub-Login: hmajid2301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234030
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: figsoda <figsoda@pm.me>
----
- pkgs/tools/misc/charasay/default.nix | 39 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/tools/misc/charasay/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/charasay/default.nix b/pkgs/tools/misc/charasay/default.nix
-new file mode 100644
-index 000000000000..3ce3073ecd74
---- /dev/null
-+++ b/pkgs/tools/misc/charasay/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, installShellFiles
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "charasay";
-+  version = "2.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "latipun7";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-99lMXgSHgxKc0GHnRRciMoZ+rQJyMAx+27fj6NkXxds=";
-+  };
-+
-+  cargoHash = "sha256-0la16XinseOXPH2mvdYD7ZquvF2dju4UPBwl5VrTEZA=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postPatch = ''
-+    rm .cargo/config.toml
-+  '';
-+
-+  postInstall = ''
-+    installShellCompletion --cmd himalaya \
-+      --bash <($out/bin/chara completion --shell bash) \
-+      --fish <($out/bin/chara completion --shell fish) \
-+      --zsh <($out/bin/chara completion --shell zsh)
-+  '';
-+
-+  meta = with lib; {
-+    description = "The future of cowsay - Colorful characters saying something";
-+    homepage = "https://github.com/latipun7/charasay";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hmajid2301 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 12d50486e9f6..4537c67fada3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -40624,4 +40624,6 @@ with pkgs;
-   isolate = callPackage ../tools/security/isolate { };
- 
-   reindeer = callPackage ../development/tools/reindeer { };
-+
-+  charasay = callPackage ../tools/misc/charasay { };
- }
+Some tests relies on booting on an empty rootfs to do their verification, this is not supported under `useBootLoader = true;` by default which expect you want a "full system image" with a proper Nix store.
+
+Therefore, to make this work, we re-enable the host nix store.
+
+A cleanup for overlay is included in this change, I will drop it.
+
+Fixes the fallout for #227881.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234030
+base-commit: 63410a777937c467a194e90feb8628fc6ce01564
