@@ -1,15 +1,15 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty fails to launch
-Date: Thu, 25 May 2023 03:49:12 +0000
-Message-ID: <230218.c1562218195@nixpkgs.nixlore.dev>
-In-Reply-To: <230218@nixpkgs.nixlore.dev>
-References: <230218@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.eio:_init_at_0.10;_mtime:_1.4.0_?= =?utf-8?q?=E2=86=92_2.0.0;_iomux_init_at_0.3;_domain-local-await:_init_at?= =?utf-8?q?_0.2.0?=
+Date: Thu, 25 May 2023 04:37:57 +0000
+Message-ID: <230270.c1562255484@nixpkgs.nixlore.dev>
+In-Reply-To: <230270@nixpkgs.nixlore.dev>
+References: <230270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230218#issuecomment-1562218195
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230270#issuecomment-1562255484
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @tex @rvolosatovs @Luflosi
+Yes, you should squash them together.
