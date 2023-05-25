@@ -1,15 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: ghcWithPackages needs buildHaskellPackages scope
-Date: Thu, 25 May 2023 12:37:06 +0000
-Message-ID: <230149.merged.1685018226@nixpkgs.nixlore.dev>
-In-Reply-To: <230149@nixpkgs.nixlore.dev>
-References: <230149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.doc: build offline documentation
+Date: Thu, 25 May 2023 12:49:38 +0000
+Message-ID: <230533.rc1205470835@nixpkgs.nixlore.dev>
+In-Reply-To: <230533.rc1205070988@nixpkgs.nixlore.dev>
+References: <230533@nixpkgs.nixlore.dev> <230533.rc1205070988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230149
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230533#discussion_r1205470835
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5607ad7f96b65a9d0d439bfd7af55d028f0c7fd3.
+> diff --git a/pkgs/development/python-modules/python_docs_theme/default.nix b/pkgs/development/python-modules/python_docs_theme/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [ sphinx ];
+> +
+> +  pythonImportsCheck = [ "python_docs_theme" ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/python/python_docs_theme";
+
+Right. Will fix.
