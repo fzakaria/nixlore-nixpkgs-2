@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.django-formtools: 2.4 -> 2.4.1
-Date: Thu, 25 May 2023 09:37:46 +0000
-Message-ID: <233955.patch.81231e173077@nixpkgs.nixlore.dev>
-In-Reply-To: <233955@nixpkgs.nixlore.dev>
-References: <233955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] ferretdb: 1.1.0 -> 1.2.0
+Date: Thu, 25 May 2023 09:38:31 +0000
+Message-ID: <233956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233955/commits/81231e173077b86e3c85456f06af59d795b6f152
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233956
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-formtools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #233458.
 
-diff --git a/pkgs/development/python-modules/django-formtools/default.nix b/pkgs/development/python-modules/django-formtools/default.nix
-index af6381feef74..975085c8f3ef 100644
---- a/pkgs/development/python-modules/django-formtools/default.nix
-+++ b/pkgs/development/python-modules/django-formtools/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-formtools";
--  version = "2.4";
-+  version = "2.4.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-3rkyvlWx2UGeN9xNZd+/640we3HIwR/VLxWaul/A3u0=";
-+    hash = "sha256-IfjV2sc38eY2+ooKEJacHDL1JabfonwpWSgnunDZZDo=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233956
+base-commit: 3e01645c40b92d29f3ae76344a6d654986a91a91
