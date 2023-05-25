@@ -1,136 +1,41 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] lib/tests: Also run with nixVersions.minimum and nixVersions.unstable
-Date: Thu, 25 May 2023 20:47:05 +0000
-Message-ID: <234070.patch.013acf2396f4@nixpkgs.nixlore.dev>
-In-Reply-To: <234070@nixpkgs.nixlore.dev>
-References: <234070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] gitlab-runner: 15.11.0 -> 16.0.1
+Date: Thu, 25 May 2023 20:52:11 +0000
+Message-ID: <234071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234070/commits/013acf2396f451c73b6cd6b0148df21cbaa4c165
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234071
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous commits ensure that the tests also succeed with those
-versions
----
- lib/tests/release.nix | 106 +++++++++++++++++++++++-------------------
- 1 file changed, 58 insertions(+), 48 deletions(-)
+Manual backport of #233583
 
-diff --git a/lib/tests/release.nix b/lib/tests/release.nix
-index f5c6e81030ca..c3bf58db241f 100644
---- a/lib/tests/release.nix
-+++ b/lib/tests/release.nix
-@@ -2,53 +2,63 @@
-   # Don't test properties of pkgs.lib, but rather the lib in the parent directory
-   pkgs ? import ../.. {} // { lib = throw "pkgs.lib accessed, but the lib tests should use nixpkgs' lib path directly!"; },
-   nix ? pkgs.nix,
-+  nixVersions ? [ pkgs.nixVersions.minimum nix pkgs.nixVersions.unstable ],
- }:
- 
--pkgs.runCommand "nixpkgs-lib-tests" {
--  buildInputs = [
--    (import ./check-eval.nix)
--    (import ./maintainers.nix {
--      inherit pkgs;
--      lib = import ../.;
--    })
--    (import ./teams.nix {
--      inherit pkgs;
--      lib = import ../.;
--    })
--    (import ../path/tests {
--      inherit pkgs;
--    })
--  ];
--  nativeBuildInputs = [
--    nix
--  ];
--  strictDeps = true;
--} ''
--    datadir="${nix}/share"
--    export TEST_ROOT=$(pwd)/test-tmp
--    export NIX_BUILD_HOOK=
--    export NIX_CONF_DIR=$TEST_ROOT/etc
--    export NIX_LOCALSTATE_DIR=$TEST_ROOT/var
--    export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
--    export NIX_STATE_DIR=$TEST_ROOT/var/nix
--    export NIX_STORE_DIR=$TEST_ROOT/store
--    export PAGER=cat
--    cacheDir=$TEST_ROOT/binary-cache
--
--    mkdir -p $NIX_CONF_DIR
--    echo "experimental-features = nix-command" >> $NIX_CONF_DIR/nix.conf
--
--    nix-store --init
--
--    cp -r ${../.} lib
--    echo "Running lib/tests/modules.sh"
--    bash lib/tests/modules.sh
--
--    echo "Running lib/tests/filesystem.sh"
--    TEST_LIB=$PWD/lib bash lib/tests/filesystem.sh
--
--    echo "Running lib/tests/sources.sh"
--    TEST_LIB=$PWD/lib bash lib/tests/sources.sh
--
--    touch $out
--''
-+let
-+  testWithNix = nix:
-+    pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}" {
-+      buildInputs = [
-+        (import ./check-eval.nix)
-+        (import ./maintainers.nix {
-+          inherit pkgs;
-+          lib = import ../.;
-+        })
-+        (import ./teams.nix {
-+          inherit pkgs;
-+          lib = import ../.;
-+        })
-+        (import ../path/tests {
-+          inherit pkgs;
-+        })
-+      ];
-+      nativeBuildInputs = [
-+        nix
-+      ];
-+      strictDeps = true;
-+    } ''
-+      datadir="${nix}/share"
-+      export TEST_ROOT=$(pwd)/test-tmp
-+      export NIX_BUILD_HOOK=
-+      export NIX_CONF_DIR=$TEST_ROOT/etc
-+      export NIX_LOCALSTATE_DIR=$TEST_ROOT/var
-+      export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
-+      export NIX_STATE_DIR=$TEST_ROOT/var/nix
-+      export NIX_STORE_DIR=$TEST_ROOT/store
-+      export PAGER=cat
-+      cacheDir=$TEST_ROOT/binary-cache
-+
-+      mkdir -p $NIX_CONF_DIR
-+      echo "experimental-features = nix-command" >> $NIX_CONF_DIR/nix.conf
-+
-+      nix-store --init
-+
-+      cp -r ${../.} lib
-+      echo "Running lib/tests/modules.sh"
-+      bash lib/tests/modules.sh
-+
-+      echo "Running lib/tests/filesystem.sh"
-+      TEST_LIB=$PWD/lib bash lib/tests/filesystem.sh
-+
-+      echo "Running lib/tests/sources.sh"
-+      TEST_LIB=$PWD/lib bash lib/tests/sources.sh
-+
-+      mkdir $out
-+      echo success > $out/${nix.version}
-+    '';
-+
-+in
-+  pkgs.symlinkJoin {
-+    name = "nixpkgs-lib-tests";
-+    paths = map testWithNix nixVersions;
-+  }
+###### Description of changes
+https://gitlab.com/gitlab-org/gitlab-runner/-/blob/v16.0.1/CHANGELOG.md
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234071
+base-commit: 9886352ec9ab3945896ee8a4185e961fe29df209
