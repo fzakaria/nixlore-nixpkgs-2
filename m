@@ -1,86 +1,40 @@
-From: "pjjonas" <pjjonas@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sssd.service doesn't start anymore
-Date: Thu, 25 May 2023 08:36:34 +0000
-Message-ID: <233948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.bayespy: 0.5.22 -> 0.5.26
+Date: Thu, 25 May 2023 08:41:19 +0000
+Message-ID: <233949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233948
-X-GitHub-Login: pjjonas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233949
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-After recent update the sssd.service doesn't start anymore.
+###### Description of changes
 
-Mai 25 10:21:56 s904 sssd_be[24405]: Starting with debug level = 0x0070
-Mai 25 10:21:56 s904 sssd_be[24405]: Starting up
-Mai 25 10:21:56 s904 sssd_be[24405]: 'files' provider is configured for 'id', but support wasn't built
-Mai 25 10:21:56 s904 sssd_be[24405]: Unsupported provider 'files' is used in SSSD config.
-Mai 25 10:21:56 s904 sssd_be[24405]: Unable to load DP configuration [1432158263]: Invalid SSSD configuration detected
-Mai 25 10:21:56 s904 sssd_be[24405]: Unable to initialize DP targets [1432158263]: Invalid SSSD configuration detected
-Mai 25 10:21:56 s904 sssd[24096]: Child [24405] ('FRITZ.BOX':'%BE_FRITZ.BOX') exited with code [3]
-Mai 25 10:21:59 s904 sssd[24096]: Providers did not start in time, forcing services startup!
-Mai 25 10:21:59 s904 sssd_nss[24406]: Starting with debug level = 0x0070
-Mai 25 10:21:59 s904 sssd_nss[24406]: Starting up
-Mai 25 10:21:59 s904 sssd_nss[24406]: check_file failed for [/var/lib/sss/pipes/private/sbus-dp_FRITZ.BOX].
-Mai 25 10:21:59 s904 sssd_nss[24406]: Failed to connect to backend server.
-Mai 25 10:21:59 s904 sssd_nss[24406]: fatal error setting up backend connector
-Mai 25 10:21:59 s904 sssd_nss[24406]: sss_process_init() failed
-Mai 25 10:21:59 s904 sssd[24096]: Child [24406] ('nss':'nss') exited with code [3]
-Mai 25 10:21:59 s904 sssd_pam[24407]: Starting with debug level = 0x0070
-Mai 25 10:21:59 s904 sssd_pam[24407]: Starting up
-Mai 25 10:21:59 s904 sssd_pam[24407]: check_file failed for [/var/lib/sss/pipes/private/sbus-dp_FRITZ.BOX].
-Mai 25 10:21:59 s904 sssd_pam[24407]: Failed to connect to backend server.
-Mai 25 10:21:59 s904 sssd_pam[24407]: fatal error setting up backend connector
-Mai 25 10:21:59 s904 sssd_pam[24407]: sss_process_init() failed
-Mai 25 10:21:59 s904 sssd[24096]: Child [24407] ('pam':'pam') exited with code [3]
-Mai 25 10:21:59 s904 sssd_nss[24408]: Starting with debug level = 0x0070
-Mai 25 10:21:59 s904 sssd_nss[24408]: Starting up
-Mai 25 10:21:59 s904 sssd_nss[24408]: check_file failed for [/var/lib/sss/pipes/private/sbus-dp_FRITZ.BOX].
-Mai 25 10:21:59 s904 sssd_nss[24408]: Failed to connect to backend server.
-Mai 25 10:21:59 s904 sssd_nss[24408]: fatal error setting up backend connector
-Mai 25 10:21:59 s904 sssd_nss[24408]: sss_process_init() failed
-Mai 25 10:21:59 s904 sssd[24096]: Child [24408] ('nss':'nss') exited with code [3]
-Mai 25 10:21:59 s904 sssd_pam[24409]: Starting with debug level = 0x0070
-Mai 25 10:21:59 s904 sssd_pam[24409]: Starting up
-Mai 25 10:21:59 s904 sssd_pam[24409]: check_file failed for [/var/lib/sss/pipes/private/sbus-dp_FRITZ.BOX].
-Mai 25 10:21:59 s904 sssd_pam[24409]: Failed to connect to backend server.
-Mai 25 10:21:59 s904 sssd_pam[24409]: fatal error setting up backend connector
-Mai 25 10:21:59 s904 sssd_pam[24409]: sss_process_init() failed
-Mai 25 10:21:59 s904 sssd[24096]: Child [24409] ('pam':'pam') exited with code [3]
-Mai 25 10:22:00 s904 sssd_be[24410]: Starting with debug level = 0x0070
-Mai 25 10:22:00 s904 sssd_be[24410]: Starting up
-Mai 25 10:22:00 s904 sssd_be[24410]: 'files' provider is configured for 'id', but support wasn't built
-Mai 25 10:22:00 s904 sssd_be[24410]: Unsupported provider 'files' is used in SSSD config.
-Mai 25 10:22:00 s904 sssd_be[24410]: Unable to load DP configuration [1432158263]: Invalid SSSD configuration detected
-Mai 25 10:22:00 s904 sssd_be[24410]: Unable to initialize DP targets [1432158263]: Invalid SSSD configuration detected
-Mai 25 10:22:00 s904 sssd[24096]: Child [24410] ('FRITZ.BOX':'%BE_FRITZ.BOX') exited with code [3]
-Mai 25 10:22:00 s904 sssd[24096]: Process [FRITZ.BOX], definitely stopped!
-Mai 25 10:22:00 s904 sssd[24096]: Exiting the SSSD. Could not restart critical service [FRITZ.BOX].
-Mai 25 10:22:00 s904 sssd[24096]: Returned with: 1
-Mai 25 10:22:00 s904 sssd[24096]: Terminating [pam][24409]
-Mai 25 10:22:00 s904 sssd[24096]: Terminating [nss][24408]
-Mai 25 10:22:00 s904 sssd[24096]: Error removing pidfile! (2 [No such file or directory])
-Mai 25 10:22:00 s904 systemd[1]: sssd.service: Control process exited, code=exited, status=1/FAILURE
+Updated BayesPy 0.5.22 -> 0.5.26. This removes the need for a few nixpkgs patches.
 
+###### Things done
 
-
-### Steps to reproduce
-
-Update system
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.3, NixOS, 23.11 (Tapir), 23.11.20230524.f91ee30`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(...): `""`
- - channels(root): `"nixos, nixos-unstable"`
- - channels(...): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/233948
+GitHub: https://github.com/NixOS/nixpkgs/pull/233949
+base-commit: 6f6f750d8065473c7d0eeefad414c77e75797513
