@@ -1,46 +1,40 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "netali" <me@netali.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pam_mount: fix mounts without options
-Date: Thu, 25 May 2023 16:48:38 +0000
-Message-ID: <234026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pam_mount: fix mounts without options
+Date: Thu, 25 May 2023 16:48:39 +0000
+Message-ID: <234026.patch.4431a3436982@nixpkgs.nixlore.dev>
+In-Reply-To: <234026@nixpkgs.nixlore.dev>
+References: <234026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234026/commits/4431a343698206425d541cd633d5241bb1fc006f
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds a comma in front of the given options, which makes the mounts still succeed even if no options are given.
-
-Tested with FUSE and crypt mounts, with and without options.
+This commit adds a comma in front of the given options, which makes the
+mounts still succeed even if no options are given.
 
 Fixes #233946
-
-@lourkeur  please check if this fix works for you.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234026
-base-commit: 3d6e2420a257d1f898709ea1cb133377e2d6ec19
+ nixos/modules/security/pam_mount.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/security/pam_mount.nix b/nixos/modules/security/pam_mount.nix
+index a17f38f93325..ad78f38b0866 100644
+--- a/nixos/modules/security/pam_mount.nix
++++ b/nixos/modules/security/pam_mount.nix
+@@ -167,9 +167,11 @@ in
+           <!-- create mount point if not present -->
+           <mkmountpoint enable="${if cfg.createMountPoints then "1" else "0"}" remove="${if cfg.removeCreatedMountPoints then "true" else "false"}" />
+           <!-- specify the binaries to be called -->
+-          <fusemount>${pkgs.fuse}/bin/mount.fuse %(VOLUME) %(MNTPT) -o ${concatStringsSep "," (cfg.fuseMountOptions ++ [ "%(OPTIONS)" ])}</fusemount>
++          <!-- the comma in front of the options is necessary for empty options -->
++          <fusemount>${pkgs.fuse}/bin/mount.fuse %(VOLUME) %(MNTPT) -o ,${concatStringsSep "," (cfg.fuseMountOptions ++ [ "%(OPTIONS)" ])}'</fusemount>
+           <fuseumount>${pkgs.fuse}/bin/fusermount -u %(MNTPT)</fuseumount>
+-          <cryptmount>${pkgs.pam_mount}/bin/mount.crypt -o ${concatStringsSep "," (cfg.cryptMountOptions ++ [ "%(OPTIONS)" ])} %(VOLUME) %(MNTPT)</cryptmount>
++          <!-- the comma in front of the options is necessary for empty options -->
++          <cryptmount>${pkgs.pam_mount}/bin/mount.crypt -o ,${concatStringsSep "," (cfg.cryptMountOptions ++ [ "%(OPTIONS)" ])} %(VOLUME) %(MNTPT)</cryptmount>
+           <cryptumount>${pkgs.pam_mount}/bin/umount.crypt %(MNTPT)</cryptumount>
+           <pmvarrun>${pkgs.pam_mount}/bin/pmvarrun -u %(USER) -o %(OPERATION)</pmvarrun>
+           ${optionalString oflRequired "<ofl>${fake_ofl}/bin/fake_ofl %(SIGNAL) %(MNTPT)</ofl>"}
