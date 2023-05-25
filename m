@@ -1,43 +1,33 @@
 From: "Yaya" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] nixos/gitlab: Warn users who are still using an external registry
-Date: Thu, 25 May 2023 01:28:03 +0000
-Message-ID: <233904.patch.cf438db07aca@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] nixos/doc: Mention container registry deprecation in gitlab
+Date: Thu, 25 May 2023 01:28:04 +0000
+Message-ID: <233904.patch.9b5fefe1decd@nixpkgs.nixlore.dev>
 In-Reply-To: <233904@nixpkgs.nixlore.dev>
 References: <233904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233904/commits/cf438db07aca87613aac1abf5ac6133197141ee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233904/commits/9b5fefe1decd474ed01d1ecf920617e611ce4cb3
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a warning for GitLab >=16.0.0 users who are still using an
-external container registry such as `pkgs.docker-distribution`. Support
-for external container registries has ended in GitLab 16.0 [1] and is
-scheduled for removal in a future release. [2]
-
-[1]: https://gitlab.com/gitlab-org/gitlab/-/issues/376217
-[2]: https://gitlab.com/gitlab-org/gitlab/-/issues/403322
+Support for external container registries has ended in GitLab >=16 and
+module users are therefore advised to switch to gitlab's fork instead.
 ---
- nixos/modules/services/misc/gitlab.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 6bddb3615030..bf0a12007447 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -1081,6 +1081,13 @@ in {
-   };
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index a7af699417b9..9b758adca57a 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -279,6 +279,8 @@ In addition to numerous new and updated packages, this release has the following
  
-   config = mkIf cfg.enable {
-+    warnings = [
-+      (mkIf
-+        (cfg.registry.enable && versionAtLeast (getVersion cfg.packages.gitlab) "16.0.0" && cfg.registry.package == pkgs.docker-distribution)
-+        ''Support for container registries other than gitlab-container-registry has ended since GitLab 16.0.0 and is scheduled for removal in a future release.
-+          Please back up your data and migrate to the gitlab-container-registry package.''
-+      )
-+    ];
+ - `gitlab` has been upgraded from major version 15 to major version 16 and requires at least PostgreSQL 13.6. Check the [upgrade guide](#module-services-postgres-upgrading) in the NixOS manual on how to upgrade your PostgreSQL installation.
  
-     assertions = [
-       {
++- `gitlab` 16 deprecates the use of external container registries, in our case `pkgs.docker-distribution`. Module users who have [`services.gitlab.registry.enable`](#opt-services.gitlab.registry.enable) set to `true` are advised to back up their state and switch to gitlab's fork by setting [`services.gitlab.registry.package`](#opt-services.gitlab.registry.package) to `pkgs.gitlab-container-registry`.
++
+ - `fail2ban` has been updated to 1.0.2, which has a few breaking changes compared to 0.11.2 ([changelog for 1.0.1](https://github.com/fail2ban/fail2ban/blob/1.0.1/ChangeLog), [changelog for 1.0.2](https://github.com/fail2ban/fail2ban/blob/1.0.2/ChangeLog))
+ 
+ - `albert` has been updated from 0.17.6 to 0.20.13, and 0.18.0 changed the config format and many plugins ([changelog for 0.18.0](https://github.com/albertlauncher/albert/blob/v0.18.0/CHANGELOG.md))
