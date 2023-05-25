@@ -1,15 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taco: init at 02-08-2022_unstable
-Date: Thu, 25 May 2023 09:45:36 +0000
-Message-ID: <233834.c1562606839@nixpkgs.nixlore.dev>
-In-Reply-To: <233834@nixpkgs.nixlore.dev>
-References: <233834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.embrace: 4.2.0 -> 4.2.1
+Date: Thu, 25 May 2023 09:47:56 +0000
+Message-ID: <233957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233834#issuecomment-1562606839
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233957
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure what to do with the ofborg eval error, `nix build .#python3.pkgs.taco .#taco` evaluates without errors? :thinking:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233957
+base-commit: e2ec447c57f0ad7c0a649d0d0f194b1f4d314ae1
