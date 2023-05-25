@@ -1,33 +1,38 @@
-From: "Yaya" <mak@nyantec.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] nixos/doc: Mention PostgreSQL requirement for gitlab
-Date: Thu, 25 May 2023 01:27:58 +0000
-Message-ID: <233904.patch.5cbad7f3c4a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] gem-config: patch getconf path in prometheus-client-mmap
+Date: Thu, 25 May 2023 01:27:59 +0000
+Message-ID: <233904.patch.c3e6723dd894@nixpkgs.nixlore.dev>
 In-Reply-To: <233904@nixpkgs.nixlore.dev>
 References: <233904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233904/commits/5cbad7f3c4a950d1c46c7dfef7dcb7607d2dcea9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233904/commits/c3e6723dd8949b0a59d2c6a96d0db10e9a03c7a7
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gitlab` has been upgraded to major version 16 and requires at least
-PostgreSQL 13.6.
 ---
- nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/ruby-modules/gem-config/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 4b34269712f4..a7af699417b9 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -277,6 +277,8 @@ In addition to numerous new and updated packages, this release has the following
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 4e9f663d9ac5..22794da25167 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -283,6 +283,15 @@ in
+     meta.mainProgram = "rbprettier";
+   };
  
- - The EC2 image module previously detected and activated swap-formatted instance store devices and partitions in stage-1 (initramfs). This behaviour has been removed. Users relying on this should provide their own implementation.
- 
-+- `gitlab` has been upgraded from major version 15 to major version 16 and requires at least PostgreSQL 13.6. Check the [upgrade guide](#module-services-postgres-upgrading) in the NixOS manual on how to upgrade your PostgreSQL installation.
++  prometheus-client-mmap = attrs: {
++    dontBuild = false;
++    postPatch = let
++      getconf = if stdenv.hostPlatform.isGnu then stdenv.cc.libc else getconf;
++    in ''
++      substituteInPlace lib/prometheus/client/page_size.rb --replace "getconf" "${lib.getBin getconf}/bin/getconf"
++    '';
++  };
 +
- - `fail2ban` has been updated to 1.0.2, which has a few breaking changes compared to 0.11.2 ([changelog for 1.0.1](https://github.com/fail2ban/fail2ban/blob/1.0.1/ChangeLog), [changelog for 1.0.2](https://github.com/fail2ban/fail2ban/blob/1.0.2/ChangeLog))
- 
- - `albert` has been updated from 0.17.6 to 0.20.13, and 0.18.0 changed the config format and many plugins ([changelog for 0.18.0](https://github.com/albertlauncher/albert/blob/v0.18.0/CHANGELOG.md))
+   glib2 = attrs: {
+     nativeBuildInputs = [ pkg-config ]
+       ++ lib.optionals stdenv.isDarwin [ DarwinTools ];
