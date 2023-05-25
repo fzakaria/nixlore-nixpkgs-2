@@ -1,38 +1,60 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] envconsul: 0.13.1 -> 0.13.2
-Date: Thu, 25 May 2023 02:42:10 +0000
-Message-ID: <233910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] envconsul: 0.13.1 -> 0.13.2
+Date: Thu, 25 May 2023 02:42:11 +0000
+Message-ID: <233910.patch.dc865e3454fc@nixpkgs.nixlore.dev>
+In-Reply-To: <233910@nixpkgs.nixlore.dev>
+References: <233910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233910/commits/dc865e3454fc9c0a17e08ec4485c5714723a63dd
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233910
-base-commit: 82a6d7e31d73fc5386b79e1255a2c2a6af329134
+ pkgs/tools/system/envconsul/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/system/envconsul/default.nix b/pkgs/tools/system/envconsul/default.nix
+index 5d17f07854d8..5f21a0bcafdc 100644
+--- a/pkgs/tools/system/envconsul/default.nix
++++ b/pkgs/tools/system/envconsul/default.nix
+@@ -1,17 +1,17 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, testers, envconsul }:
+ 
+ buildGoModule rec {
+   pname = "envconsul";
+-  version = "0.13.1";
++  version = "0.13.2";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = "envconsul";
+     rev = "v${version}";
+-    sha256 = "sha256-9X0mSEMaLGdchf9g5EyRUsn7z6cvbG4QBPoaris7RwQ=";
++    hash = "sha256-GZU1lEAI3k5EUU/z4gHR8plECudwp+YYyPSk7E0NQtI=";
+   };
+ 
+-  vendorSha256 = "sha256-Vunq3lsM1aSXNIr3ZMqE03f0jEI5BpWwMYhZ41tiB9M=";
++  vendorHash = "sha256-ehxeupO8CrKqkqK11ig7Pj4XTh61VOE4rT2T2SsChxw=";
+ 
+   ldflags = [
+     "-s"
+@@ -19,10 +19,14 @@ buildGoModule rec {
+     "-X github.com/hashicorp/envconsul/version.Name=envconsul"
+   ];
+ 
++  passthru.tests.version = testers.testVersion {
++    package = envconsul;
++    version = "v${version}";
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/hashicorp/envconsul/";
+     description = "Read and set environmental variables for processes from Consul";
+-    platforms = platforms.linux ++ platforms.darwin;
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ pradeepchhetri ];
+   };
