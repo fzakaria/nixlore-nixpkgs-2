@@ -1,41 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frigate: substitute more paths
-Date: Thu, 25 May 2023 00:01:20 +0000
-Message-ID: <233896.patch.d55cec42d12b@nixpkgs.nixlore.dev>
-In-Reply-To: <233896@nixpkgs.nixlore.dev>
-References: <233896@nixpkgs.nixlore.dev>
+Subject: Package request: manga-ocr
+Date: Thu, 25 May 2023 00:11:04 +0000
+Message-ID: <233897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233896/commits/d55cec42d12bec89e5c526b3bccb9dd0a75e8261
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233897
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the error image for unreachable cameras, the idle image for the
-birdseye view and fix cache path in old clip removal function.
----
- pkgs/applications/video/frigate/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+**Project description**
 
-diff --git a/pkgs/applications/video/frigate/default.nix b/pkgs/applications/video/frigate/default.nix
-index 05f4c16a63ad..663d7e769cfe 100644
---- a/pkgs/applications/video/frigate/default.nix
-+++ b/pkgs/applications/video/frigate/default.nix
-@@ -94,6 +94,16 @@ python.pkgs.buildPythonApplication rec {
-       --replace "/media/frigate" "/var/lib/frigate" \
-       --replace "/tmp/cache" "/var/cache/frigate"
- 
-+    substituteInPlace frigate/http.py \
-+      --replace "/opt/frigate" "${placeholder "out"}/${python.sitePackages}" \
-+      --replace "/tmp/cache/" "/var/cache/frigate"
-+
-+    substituteInPlace frigate/output.py \
-+      --replace "/opt/frigate" "${placeholder "out"}/${python.sitePackages}"
-+
-+    substituteInPlace frigate/record.py \
-+      --replace "/tmp/cache" "/var/cache/frigate"
-+
-     substituteInPlace frigate/detectors/detector_config.py \
-       --replace "/labelmap.txt" "${placeholder "out"}/share/frigate/labelmap.txt"
- 
+It is a python library to help decode chinese/japanese characters.
+It's used in 2 software I am interested in 
+- https://github.com/ripose-jp/Memento/ (PR at https://github.com/NixOS/nixpkgs/pull/230786)
+- https://github.com/blueaxis/Poricom a manga reader
+
+There is a demo of its capabilities here https://kha-white.github.io/manga-demo/ and I think it's unique in terms of features and is useful for japanese learners.
+
+Ideally we could convert the project to poetry to help with packaging beforehand
+
+**Metadata**
+
+* homepage URL: https://github.com/kha-white/manga-ocr
+* source URL: https://github.com/kha-white/manga-ocr
+* license: apache 2
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/233897
