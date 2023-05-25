@@ -1,175 +1,40 @@
-From: "Jennifer Graul" <jennifer.graul@wobcom.de>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/librenms: add nixos test
-Date: Thu, 25 May 2023 13:03:24 +0000
-Message-ID: <233991.patch.1f572c65632f@nixpkgs.nixlore.dev>
-In-Reply-To: <233991@nixpkgs.nixlore.dev>
-References: <233991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qogir-theme: 2023-02-27 -> 2023-05-24
+Date: Thu, 25 May 2023 13:06:35 +0000
+Message-ID: <233992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233991/commits/1f572c65632fcf3d0a11cf1ae60df3223d7be2a7
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233992
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                    |   1 +
- nixos/tests/librenms.nix                     | 108 +++++++++++++++++++
- pkgs/servers/monitoring/librenms/default.nix |  13 ++-
- 3 files changed, 120 insertions(+), 2 deletions(-)
- create mode 100644 nixos/tests/librenms.nix
+###### Description of changes
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index c221835f9a6a..b1ea0a69bd04 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -433,6 +433,7 @@ in {
-   lemmy = handleTest ./lemmy.nix {};
-   libinput = handleTest ./libinput.nix {};
-   libreddit = handleTest ./libreddit.nix {};
-+  librenms = handleTest ./librenms.nix {};
-   libresprite = handleTest ./libresprite.nix {};
-   libreswan = handleTest ./libreswan.nix {};
-   librewolf = handleTest ./firefox.nix { firefoxPackage = pkgs.librewolf; };
-diff --git a/nixos/tests/librenms.nix b/nixos/tests/librenms.nix
-new file mode 100644
-index 000000000000..c59f56a32316
---- /dev/null
-+++ b/nixos/tests/librenms.nix
-@@ -0,0 +1,108 @@
-+import ./make-test-python.nix ({ pkgs, lib, ... }:
-+
-+let
-+  api_token = "f87f42114e44b63ad1b9e3c3d33d6fbe"; # random md5 hash
-+  wrong_api_token = "e68ba041fcf1eab923a7a6de3af5f726"; # another random md5 hash
-+in {
-+  name = "librenms";
-+  meta.maintainers = lib.teams.wdz.members;
-+
-+  nodes.librenms = {
-+    time.timeZone = "Europe/Berlin";
-+
-+    environment.systemPackages = with pkgs; [
-+      curl
-+      jq
-+    ];
-+
-+    services.librenms = {
-+      enable = true;
-+      hostname = "librenms";
-+      database = {
-+        createLocally = true;
-+        host = "localhost";
-+        database = "librenms";
-+        username = "librenms";
-+        passwordFile = pkgs.writeText "librenms-db-pass" "librenmsdbpass";
-+      };
-+      nginx = {
-+        default = true;
-+      };
-+      enableOneMinutePolling = true;
-+      settings = {
-+        enable_billing = true;
-+      };
-+    };
-+
-+    # systemd oneshot to create a dummy admin user and a API token for testing
-+    systemd.services.lnms-api-init = {
-+      description = "LibreNMS API init";
-+      after = [ "librenms-setup.service" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        Type = "oneshot";
-+        RemainAfterExit = true;
-+        User = "root";
-+        Group = "root";
-+      };
-+      script = ''
-+        API_USER_NAME=api
-+        API_TOKEN=${api_token} # random md5 hash
-+
-+        # we don't need to know the password, it just has to exist
-+        API_USER_PASS=$(${pkgs.pwgen}/bin/pwgen -s 64 1)
-+        ${pkgs.librenms}/artisan user:add $API_USER_NAME -r admin -p $API_USER_PASS
-+        API_USER_ID=$(${pkgs.mariadb}/bin/mysql -D librenms -N -B -e "SELECT user_id FROM users WHERE username = '$API_USER_NAME';")
-+
-+        ${pkgs.mariadb}/bin/mysql -D librenms -e "INSERT INTO api_tokens (user_id, token_hash, description) VALUES ($API_USER_ID, '$API_TOKEN', 'API User')"
-+      '';
-+    };
-+  };
-+
-+  nodes.snmphost = {
-+    networking.firewall.allowedUDPPorts = [ 161 ];
-+
-+    systemd.services.snmpd = {
-+      description = "snmpd";
-+      after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        Type = "forking";
-+        User = "root";
-+        Group = "root";
-+        ExecStart = let
-+          snmpd-config = pkgs.writeText "snmpd-config" ''
-+            com2sec readonly default public
-+
-+            group MyROGroup v2c        readonly
-+            view all    included  .1                               80
-+            access MyROGroup ""      any       noauth    exact  all    none   none
-+
-+            syslocation Testcity, Testcountry
-+            syscontact Testi mc Test <test@example.com>
-+          '';
-+        in "${pkgs.net-snmp}/bin/snmpd -c ${snmpd-config} -C";
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+
-+    snmphost.wait_until_succeeds("pgrep snmpd")
-+
-+    librenms.wait_for_unit("lnms-api-init.service")
-+    librenms.wait_for_open_port(80)
-+
-+    # Test that we can authenticate against the API
-+    librenms.succeed("curl --fail -H 'X-Auth-Token: ${api_token}' http://localhost/api/v0")
-+    librenms.fail("curl --fail -H 'X-Auth-Token: ${wrong_api_token}' http://localhost/api/v0")
-+
-+    # add snmphost as a device
-+    librenms.succeed("curl --fail -X POST -d '{\"hostname\":\"snmphost\",\"version\":\"v2c\",\"community\":\"public\"}' -H 'X-Auth-Token: ${api_token}' http://localhost/api/v0/devices")
-+
-+    # wait until snmphost gets polled
-+    librenms.wait_until_succeeds("test $(curl -H 'X-Auth-Token: ${api_token}' http://localhost/api/v0/devices/snmphost | jq -Mr .devices[0].last_polled) != 'null'")
-+  '';
-+})
-diff --git a/pkgs/servers/monitoring/librenms/default.nix b/pkgs/servers/monitoring/librenms/default.nix
-index 5d4ff05473b1..79b550e28146 100644
---- a/pkgs/servers/monitoring/librenms/default.nix
-+++ b/pkgs/servers/monitoring/librenms/default.nix
-@@ -1,4 +1,10 @@
--{ pkgs, stdenv, lib, fetchFromGitHub, unixtools, php82, python3, makeWrapper
-+{ lib
-+, fetchFromGitHub
-+, unixtools
-+, php82
-+, python3
-+, makeWrapper
-+, nixosTests
- # run-time dependencies
- , graphviz
- , ipmitool
-@@ -95,7 +101,10 @@ in phpPackage.buildComposerProject rec {
-     runHook postInstall
-   '';
- 
--  passthru = { phpPackage = phpPackage; };
-+  passthru = {
-+    phpPackage = phpPackage;
-+    tests.librenms = nixosTests.librenms;
-+  };
- 
-   meta = with lib; {
-     description = "A auto-discovering PHP/MySQL/SNMP based network monitoring";
+Update to version [2023-05-24](https://github.com/vinceliuice/Qogir-theme/releases/tag/2023-05-24)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233992
+base-commit: a5c7a7392f38fa5a2c2653d103cb3ab78c2b1958
