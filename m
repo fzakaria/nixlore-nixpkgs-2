@@ -1,43 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.trio-asyncio: disable failing test
-Date: Thu, 25 May 2023 21:08:23 +0000
-Message-ID: <234073.patch.d4c62fe65ed0@nixpkgs.nixlore.dev>
-In-Reply-To: <234073@nixpkgs.nixlore.dev>
-References: <234073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeScriptBin, writeShellScriptBin: add meta.mainProgram automatically
+Date: Thu, 25 May 2023 21:08:34 +0000
+Message-ID: <234072.c1563508698@nixpkgs.nixlore.dev>
+In-Reply-To: <234072@nixpkgs.nixlore.dev>
+References: <234072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234073/commits/d4c62fe65ed0fb736009d372dadeb7379bc8a911
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234072#issuecomment-1563508698
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabled a failing test, that has not been updated with Python 3.11 in
-mind.
----
- pkgs/development/python-modules/trio-asyncio/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/trio-asyncio/default.nix b/pkgs/development/python-modules/trio-asyncio/default.nix
-index 127da2d4766f..3585e2519918 100644
---- a/pkgs/development/python-modules/trio-asyncio/default.nix
-+++ b/pkgs/development/python-modules/trio-asyncio/default.nix
-@@ -6,6 +6,7 @@
- , sniffio
- , pytest-trio
- , pytestCheckHook
-+, pythonAtLeast
- , pythonOlder
- }:
- 
-@@ -49,6 +50,10 @@ buildPythonPackage rec {
-     "tests/python" # tries to import internal API test.test_asyncio
-   ];
- 
-+  disabledTests = lib.optionals (pythonAtLeast "3.11") [
-+    "test_run_task"
-+  ];
-+
-   pythonImportsCheck = [
-     "trio_asyncio"
-   ];
+but .. why?
