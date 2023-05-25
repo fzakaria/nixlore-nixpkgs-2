@@ -1,40 +1,20 @@
-From: "DGSZink" <DGSZink@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PPSSPP-Qt missing app icon
-Date: Thu, 25 May 2023 20:03:06 +0000
-Message-ID: <234056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] matrix-hookshot: 3.2.0 -> 4.0.0
+Date: Thu, 25 May 2023 20:05:27 +0000
+Message-ID: <234057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234056
-X-GitHub-Login: DGSZink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234057
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Missing application icon.
-I looked at the ".desktop" file and inside is written "Icon = ppsspp", but I can't find an icon with that name.
+Bot-based backport to `release-23.05`, triggered by a label in #228553.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Search for "ppsspp" in KDE/Gnome or using anything that can show app icons.
-2. Icon isn't shown, for example, on Gnome it just shows the default icon for binaries.
-
-### Expected behavior
-The icon appears when searching for the app.
-
-### Notify maintainers
-@AndersonTorres
-
-### Metadata
-Please run nix-shell -p nix-info --run "nix-info -m" and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.3-xanmod1, NixOS, 23.11 (Tapir), 23.11.20230524.f91ee30`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/store/38rzi6kzh5ilbpdgpvd8aj34vksgkcfa-source`
-```
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/234056
+GitHub: https://github.com/NixOS/nixpkgs/pull/234057
+base-commit: d6b7715a4ef74f838a6093a82c44a315d1215c4c
