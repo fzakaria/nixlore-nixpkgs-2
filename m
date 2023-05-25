@@ -1,38 +1,72 @@
-From: "vamega" <vamega@users.noreply.github.com>
+From: "Varun Madiath" <git@madiathv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pyrosimple: 2.7.0 -> 2.8.0
-Date: Thu, 25 May 2023 13:31:11 +0000
-Message-ID: <233994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pyrosimple: 2.7.0 -> 2.8.0
+Date: Thu, 25 May 2023 13:31:12 +0000
+Message-ID: <233994.patch.6d93518c5f05@nixpkgs.nixlore.dev>
+In-Reply-To: <233994@nixpkgs.nixlore.dev>
+References: <233994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233994/commits/6d93518c5f05716bbbdd37e556eed06c076e54ba
 X-GitHub-Login: vamega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233994
-base-commit: e5c5840bf8f764784877085e750a0513ec44fd91
+ .../networking/p2p/pyrosimple/default.nix     | 24 ++++++++++++++-----
+ 1 file changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/pyrosimple/default.nix b/pkgs/applications/networking/p2p/pyrosimple/default.nix
+index 15a9ce266e00..f8427b9dad6b 100644
+--- a/pkgs/applications/networking/p2p/pyrosimple/default.nix
++++ b/pkgs/applications/networking/p2p/pyrosimple/default.nix
+@@ -6,6 +6,8 @@
+ , testers
+ , fetchPypi
+ , buildPythonPackage
++, pythonRelaxDepsHook
++, poetry-core
+ , bencode-py
+ , apscheduler
+ , jinja2
+@@ -24,14 +26,27 @@
+ }:
+ 
+ let
+-  pname = "pyrosimple";
+-  version = "2.7.0";
++ pname = "pyrosimple";
++ version = "2.8.0";
++in buildPythonPackage {
++  inherit pname version;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-SMqzvTbWFHwnbMQ+6K0m1v+PybceQK5EHEuN8FB6SaU=";
++    hash = "sha256-K0QjEcGzROlSWuUHWqUbcOdKccrHex2SlwPAmsmIbaQ=";
+   };
+ 
++  format = "pyproject";
++
++  nativeBuildInputs = [
++    poetry-core
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    "python-daemon"
++  ];
++
+   propagatedBuildInputs = [
+     bencode-py
+     apscheduler
+@@ -48,9 +63,6 @@ let
+     tomli-w
+   ] ++ lib.optional withInotify inotify;
+ 
+-in buildPythonPackage {
+-  inherit pname version src propagatedBuildInputs;
+-
+   passthru = {
+     updateScript = nix-update-script { };
+     tests = testers.testVersion {
