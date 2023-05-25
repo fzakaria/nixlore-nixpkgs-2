@@ -1,62 +1,172 @@
 From: "Jennifer Graul" <jennifer.graul@wobcom.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.command_runner: init at 1.5.0
-Date: Thu, 25 May 2023 13:03:21 +0000
-Message-ID: <233991.patch.ba05643d56cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] librenms: init at 23.9.1
+Date: Thu, 25 May 2023 13:03:22 +0000
+Message-ID: <233991.patch.05bef6cff4f6@nixpkgs.nixlore.dev>
 In-Reply-To: <233991@nixpkgs.nixlore.dev>
 References: <233991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233991/commits/ba05643d56cf86782de8647b32e6e9f78d47f1f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233991/commits/05bef6cff4f61fa31327cf9728bdef65575dfe42
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/command_runner/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/command_runner/default.nix
+ .../librenms/broken-binary-paths.diff         |  18 +++
+ pkgs/servers/monitoring/librenms/default.nix  | 107 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 3 files changed, 127 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/librenms/broken-binary-paths.diff
+ create mode 100644 pkgs/servers/monitoring/librenms/default.nix
 
-diff --git a/pkgs/development/python-modules/command_runner/default.nix b/pkgs/development/python-modules/command_runner/default.nix
+diff --git a/pkgs/servers/monitoring/librenms/broken-binary-paths.diff b/pkgs/servers/monitoring/librenms/broken-binary-paths.diff
 new file mode 100644
-index 000000000000..f5f8586d1319
+index 000000000000..158ef779b10a
 --- /dev/null
-+++ b/pkgs/development/python-modules/command_runner/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, psutil }:
++++ b/pkgs/servers/monitoring/librenms/broken-binary-paths.diff
+@@ -0,0 +1,18 @@
++diff --git a/LibreNMS/Config.php b/LibreNMS/Config.php
++index 5ed6b71..de7718a 100644
++--- a/LibreNMS/Config.php
+++++ b/LibreNMS/Config.php
++@@ -460,13 +460,6 @@ class Config
++             self::persist('device_display_default', $display_value);
++         }
++ 
++-        // make sure we have full path to binaries in case PATH isn't set
++-        foreach (['fping', 'fping6', 'snmpgetnext', 'rrdtool', 'traceroute'] as $bin) {
++-            if (! is_executable(self::get($bin))) {
++-                self::persist($bin, self::locateBinary($bin));
++-            }
++-        }
++-
++         if (! self::has('rrdtool_version')) {
++             self::persist('rrdtool_version', Rrd::version());
++         }
+diff --git a/pkgs/servers/monitoring/librenms/default.nix b/pkgs/servers/monitoring/librenms/default.nix
+new file mode 100644
+index 000000000000..5d4ff05473b1
+--- /dev/null
++++ b/pkgs/servers/monitoring/librenms/default.nix
+@@ -0,0 +1,107 @@
++{ pkgs, stdenv, lib, fetchFromGitHub, unixtools, php82, python3, makeWrapper
++# run-time dependencies
++, graphviz
++, ipmitool
++, libvirt
++, monitoring-plugins
++, mtr
++, net-snmp
++, nfdump
++, nmap
++, rrdtool
++, system-sendmail
++, whois
++, dataDir ? "/var/lib/librenms", logDir ? "/var/log/librenms" }:
 +
-+buildPythonPackage rec {
-+  pname = "command_runner";
-+  version = "1.5.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-UIDzLLIm69W53jvS9M2LVclM+OqRYmLtvuXVAv54ltg=";
++let
++  phpPackage = php82.withExtensions ({ enabled, all }: enabled ++ [ all.memcached ]);
++in phpPackage.buildComposerProject rec {
++  name = pname + "-" + version;
++  pname = "librenms";
++  version = "23.9.1";
++
++  src = fetchFromGitHub {
++    owner = "librenms";
++    repo = pname;
++    rev = "${version}";
++    sha256 = "sha256-glcD9AhxkvMmGo/7/RhQFeOtvHJ4pSiEFxaAjeVrTaI=";
 +  };
 +
-+  propagatedBuildInputs = [ psutil ];
++  vendorHash = "sha256-s6vdGfM7Ehy1bbkB44EQaHBBvTkpVw9yxhVsc/O8dHc=";
++
++  php = phpPackage;
++
++  buildInputs = [
++    unixtools.whereis
++    (python3.withPackages (ps: with ps; [
++      pymysql
++      python-dotenv
++      redis
++      setuptools
++      psutil
++      command_runner
++    ]))
++  ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mv $out/share/php/librenms/* $out
++    rm -r $out/share
++
++    # This broken logic leads to bad settings being persisted in the database
++    patch -p1 -d $out -i ${./broken-binary-paths.diff}
++
++    substituteInPlace \
++      $out/misc/config_definitions.json \
++      --replace '"default": "/bin/ping",' '"default": "/run/wrappers/bin/ping",' \
++      --replace '"default": "fping",' '"default": "/run/wrappers/bin/fping",' \
++      --replace '"default": "fping6",' '"default": "/run/wrappers/bin/fping6",' \
++      --replace '"default": "rrdtool",' '"default": "${rrdtool}/bin/rrdtool",' \
++      --replace '"default": "snmpgetnext",' '"default": "${net-snmp}/bin/snmpgetnext",' \
++      --replace '"default": "traceroute",' '"default": "/run/wrappers/bin/traceroute",' \
++      --replace '"default": "/usr/bin/dot",' '"default": "${graphviz}/bin/dot",' \
++      --replace '"default": "/usr/bin/ipmitool",' '"default": "${ipmitool}/bin/ipmitool",' \
++      --replace '"default": "/usr/bin/mtr",' '"default": "${mtr}/bin/mtr",' \
++      --replace '"default": "/usr/bin/nfdump",' '"default": "${nfdump}/bin/nfdump",' \
++      --replace '"default": "/usr/bin/nmap",' '"default": "${nmap}/bin/nmap",' \
++      --replace '"default": "/usr/bin/sfdp",' '"default": "${graphviz}/bin/sfdp",' \
++      --replace '"default": "/usr/bin/snmpbulkwalk",' '"default": "${net-snmp}/bin/snmpbulkwalk",' \
++      --replace '"default": "/usr/bin/snmpget",' '"default": "${net-snmp}/bin/snmpget",' \
++      --replace '"default": "/usr/bin/snmptranslate",' '"default": "${net-snmp}/bin/snmptranslate",' \
++      --replace '"default": "/usr/bin/snmpwalk",' '"default": "${net-snmp}/bin/snmpwalk",' \
++      --replace '"default": "/usr/bin/virsh",' '"default": "${libvirt}/bin/virsh",' \
++      --replace '"default": "/usr/bin/whois",' '"default": "${whois}/bin/whois",' \
++      --replace '"default": "/usr/lib/nagios/plugins",' '"default": "${monitoring-plugins}/libexec",' \
++      --replace '"default": "/usr/sbin/sendmail",' '"default": "${system-sendmail}/bin/sendmail",'
++
++    substituteInPlace $out/LibreNMS/wrapper.py --replace '/usr/bin/env php' '${phpPackage}/bin/php'
++    substituteInPlace $out/LibreNMS/__init__.py --replace '"/usr/bin/env", "php"' '"${phpPackage}/bin/php"'
++    substituteInPlace $out/snmp-scan.py --replace '"/usr/bin/env", "php"' '"${phpPackage}/bin/php"'
++
++    wrapProgram $out/daily.sh --prefix PATH : ${phpPackage}/bin
++
++    rm -rf $out/logs $out/rrd $out/bootstrap/cache $out/storage $out/.env
++    ln -s ${logDir} $out/logs
++    ln -s ${dataDir}/config.php $out/config.php
++    ln -s ${dataDir}/.env $out/.env
++    ln -s ${dataDir}/rrd $out/rrd
++    ln -s ${dataDir}/storage $out/storage
++    ln -s ${dataDir}/cache $out/bootstrap/cache
++
++    runHook postInstall
++  '';
++
++  passthru = { phpPackage = phpPackage; };
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/netinvent/command_runner";
-+    description = ''
-+      Platform agnostic command execution, timed background jobs with live
-+      stdout/stderr output capture, and UAC/sudo elevation
-+    '';
-+    license = licenses.bsd3;
++    description = "A auto-discovering PHP/MySQL/SNMP based network monitoring";
++    homepage    = "https://www.librenms.org/";
++    license     = licenses.gpl3Only;
 +    maintainers = teams.wdz.members;
++    platforms   = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a3e8bb1255b9..e18baf5cac61 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1837,6 +1837,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2465258dea29..34ef34729ae1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5864,6 +5864,8 @@ with pkgs;
  
-   comicon = callPackage ../development/python-modules/comicon { };
+   libnvme = callPackage ../os-specific/linux/libnvme { };
  
-+  command_runner = callPackage ../development/python-modules/command_runner { };
++  librenms = callPackage ../servers/monitoring/librenms { };
 +
-   connect-box = callPackage ../development/python-modules/connect_box { };
+   libxnd = callPackage ../development/libraries/libxnd { };
  
-   connection-pool = callPackage ../development/python-modules/connection-pool { };
+   libz = callPackage ../development/libraries/libz { };
