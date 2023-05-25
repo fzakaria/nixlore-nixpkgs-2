@@ -1,72 +1,39 @@
 From: "Varun Madiath" <git@madiathv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pyrosimple: 2.7.0 -> 2.8.0
-Date: Thu, 25 May 2023 13:31:12 +0000
-Message-ID: <233994.patch.6d93518c5f05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pyrosimple: Add vamega as maintainer
+Date: Thu, 25 May 2023 13:31:13 +0000
+Message-ID: <233994.patch.16fc230080db@nixpkgs.nixlore.dev>
 In-Reply-To: <233994@nixpkgs.nixlore.dev>
 References: <233994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233994/commits/6d93518c5f05716bbbdd37e556eed06c076e54ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233994/commits/16fc230080db71e9c39f303e1de42edfc9a19dbf
 X-GitHub-Login: vamega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/p2p/pyrosimple/default.nix     | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ pkgs/applications/networking/p2p/pyrosimple/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/p2p/pyrosimple/default.nix b/pkgs/applications/networking/p2p/pyrosimple/default.nix
-index 15a9ce266e00..f8427b9dad6b 100644
+index f8427b9dad6b..c735057e4573 100644
 --- a/pkgs/applications/networking/p2p/pyrosimple/default.nix
 +++ b/pkgs/applications/networking/p2p/pyrosimple/default.nix
-@@ -6,6 +6,8 @@
- , testers
- , fetchPypi
- , buildPythonPackage
-+, pythonRelaxDepsHook
-+, poetry-core
- , bencode-py
- , apscheduler
- , jinja2
-@@ -24,14 +26,27 @@
- }:
- 
- let
--  pname = "pyrosimple";
--  version = "2.7.0";
-+ pname = "pyrosimple";
-+ version = "2.8.0";
-+in buildPythonPackage {
-+  inherit pname version;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-SMqzvTbWFHwnbMQ+6K0m1v+PybceQK5EHEuN8FB6SaU=";
-+    hash = "sha256-K0QjEcGzROlSWuUHWqUbcOdKccrHex2SlwPAmsmIbaQ=";
+@@ -71,14 +71,13 @@ in buildPythonPackage {
+     };
    };
  
-+  format = "pyproject";
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "python-daemon"
-+  ];
-+
-   propagatedBuildInputs = [
-     bencode-py
-     apscheduler
-@@ -48,9 +63,6 @@ let
-     tomli-w
-   ] ++ lib.optional withInotify inotify;
+-  meta = let inherit (lib) licenses platforms maintainers;
+-  in {
++  meta = with lib; {
+     homepage = "https://kannibalox.github.io/pyrosimple/";
+     description = "A rTorrent client and Python 3 fork of the pyrocore tools";
+     license = licenses.gpl3Plus;
+     changelog = "https://github.com/kannibalox/pyrosimple/blob/v${version}/CHANGELOG.md";
+     platforms = platforms.all;
+-    maintainers = builtins.attrValues { inherit (maintainers) ne9z; };
++    maintainers = with maintainers; [ ne9z vamega ];
+   };
  
--in buildPythonPackage {
--  inherit pname version src propagatedBuildInputs;
--
-   passthru = {
-     updateScript = nix-update-script { };
-     tests = testers.testVersion {
+ }
