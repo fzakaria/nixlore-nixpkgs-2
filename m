@@ -1,19 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-23.05] python310Packages.requests: apply patch for CVE-2023-32681
-Date: Thu, 25 May 2023 22:51:36 +0000
-Message-ID: <233479.r1444750359@nixpkgs.nixlore.dev>
-In-Reply-To: <233479@nixpkgs.nixlore.dev>
-References: <233479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thelounge: fix build
+Date: Thu, 25 May 2023 23:29:13 +0000
+Message-ID: <233511.r1444773265@nixpkgs.nixlore.dev>
+In-Reply-To: <233511@nixpkgs.nixlore.dev>
+References: <233511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233479#pullrequestreview-1444750359
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233511#pullrequestreview-1444773265
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Successfully built `cachecontrol`, `httmock`, `msrest`, `openapi-core`, `pysaml2`, `requests-file`, `requests-hawk`, `requests-mock`, `requests-oauthlib`, `requests-toolbelt`, `requestsexceptions`, `responses`, `treq` for python 3.9 & 3.10, macos 10.15 & nixos x86_64.
+This looks good to me too. I'll second Sandro's minor lexicographical ordering nit, but the `dontNpmPrune` install hook change looks fine enough for me
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+(I wish it were reasonable to separate prune/install into separate hooks entirely, but it really sorta has to happen in the middle there, so this is acceptable for now)
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
