@@ -1,27 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taco: init at 02-08-2022_unstable
-Date: Thu, 25 May 2023 20:00:54 +0000
-Message-ID: <233834.rc1205953068@nixpkgs.nixlore.dev>
-In-Reply-To: <233834.patch.a615eb5a75f5@nixpkgs.nixlore.dev>
-References: <233834@nixpkgs.nixlore.dev> <233834.patch.a615eb5a75f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] msbuild: always use shared library from dotnet-sdk
+Date: Thu, 25 May 2023 20:01:36 +0000
+Message-ID: <233675.merged.1685044896@nixpkgs.nixlore.dev>
+In-Reply-To: <233675@nixpkgs.nixlore.dev>
+References: <233675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233834#discussion_r1205953068
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233675
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/taco/default.nix b/pkgs/development/libraries/taco/default.nix
-> @@ -0,0 +1,51 @@
-> +{ stdenv
-> +, lib
-> +, fetchgit
-> +, cmake
-> +, enablePython ? false
-> +, python
-
-```suggestion
-, python ? null
-```
-This could be the solution to the ofBorg error.
+Merged into master as 3f6415c11f95643be245a3c95c56b983b16b701f.
