@@ -1,23 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.twilio: 7.17.0 -> 8.2.1
-Date: Thu, 25 May 2023 10:12:04 +0000
-Message-ID: <233962.c1562643839@nixpkgs.nixlore.dev>
-In-Reply-To: <233962@nixpkgs.nixlore.dev>
-References: <233962@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sddm-unstable
+Date: Thu, 25 May 2023 10:19:36 +0000
+Message-ID: <233965.c1562653655@nixpkgs.nixlore.dev>
+In-Reply-To: <233965@nixpkgs.nixlore.dev>
+References: <233965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233962#issuecomment-1562643839
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233965#issuecomment-1562653655
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+FYI, here is the override I currently use for it to work:
 
-  5 packages built:
+```nix
+pkgs.sddm.overrideAttrs (old: rec {
+    pname = old.pname + "-unstable";
+    version = "2023-05-12";
+    src = pkgs.fetchFromGitHub {
+      owner = "sddm";
+      repo = "sddm"; 
+      rev = "58a35178b75aada974088350f9b89db45f5c3800";
+      sha256 = "sha256-lTfsMUnYu3E2L25FSrMDkh9gB5X2fC0a5rvpMnPph4k=";
+    };
 
-- home-assistant-component-tests.twilio
-- python310Packages.twilio
-- python310Packages.twilio.dist
-- python311Packages.twilio
-- python311Packages.twilio.dist
+    patches = filter (x: hasSuffix "sddm-ignore-config-mtime.patch" x) old.patches;
+
+    nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.docutils ];
+
+    cmakeFlags = old.cmakeFlags ++ [
+      "-DBUILD_MAN_PAGES=ON"   
+      "-DSYSTEMD_TMPFILES_DIR=${placeholder "out"}/etc/tmpfiles.d"
+      "-DSYSTEMD_SYSUSERS_DIR=${placeholder "out"}/lib/sysusers.d"
+    ];
+
+    outputs = (old.outputs or [ "out" ]) ++ [ "man" ];  
+  })
+  ```
