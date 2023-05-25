@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libguestfs: 1.40.2 -> 1.44.1
-Date: Thu, 11 May 2023 14:25:02 +0000
-Message-ID: <135900.c1544082696@nixpkgs.nixlore.dev>
-In-Reply-To: <135900@nixpkgs.nixlore.dev>
-References: <135900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnum4: build html and plain text documentation
+Date: Thu, 25 May 2023 00:43:11 +0000
+Message-ID: <136042.closed.1684975391@nixpkgs.nixlore.dev>
+In-Reply-To: <136042@nixpkgs.nixlore.dev>
+References: <136042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135900#issuecomment-1544082696
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136042
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, this upgrade effectively removed `virt-v2v, virt-p2v and the boot analysis tools`, because upstream factored those out to separate repos since libguestfs-1.42.1, ref https://www.libguestfs.org/guestfs-release-notes-1.42.1.html.
+Closed without merging.
