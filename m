@@ -1,119 +1,85 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] lib/tests/filesystem.sh: Check success and failure separately
-Date: Thu, 25 May 2023 20:47:03 +0000
-Message-ID: <234070.patch.de0c11241f8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] lib/tests: Fix when run with Nix 2.3
+Date: Thu, 25 May 2023 20:47:04 +0000
+Message-ID: <234070.patch.0b6021ee53eb@nixpkgs.nixlore.dev>
 In-Reply-To: <234070@nixpkgs.nixlore.dev>
 References: <234070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234070/commits/de0c11241f8a2e72c2cd02b86fedaaeb30292e97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234070/commits/0b6021ee53eb4677e96f28a260db9157b4f19c7a
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/filesystem.sh | 83 ++++++++++++++++++-----------------------
- 1 file changed, 37 insertions(+), 46 deletions(-)
+ lib/tests/modules.sh |  2 +-
+ lib/tests/sources.sh | 23 ++++++++++++++---------
+ 2 files changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/lib/tests/filesystem.sh b/lib/tests/filesystem.sh
-index 1e33174429b8..cfd333d0001b 100755
---- a/lib/tests/filesystem.sh
-+++ b/lib/tests/filesystem.sh
-@@ -35,59 +35,50 @@ touch regular
- ln -s target symlink
- mkfifo fifo
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 7fdc3d3d81aa..7aebba6b589e 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -378,7 +378,7 @@ checkConfigOutput '^{ }$' config.sub.nixosOk ./class-check.nix
+ checkConfigError 'The module .*/module-class-is-darwin.nix was imported into nixos instead of darwin.' config.sub.nixosFail.config ./class-check.nix
  
--checkPathType() {
--    local path=$1
--    local expectedPathType=$2
--    local actualPathType=$(nix-instantiate --eval --strict --json 2>&1 \
--        -E '{ path }: let lib = import <nixpkgs/lib>; in lib.filesystem.pathType path' \
--        --argstr path "$path")
--    if [[ ! "$actualPathType" =~ $expectedPathType ]]; then
--        die "lib.filesystem.pathType \"$path\" == $actualPathType, but $expectedPathType was expected"
-+expectSuccess() {
-+    local expr=$1
-+    local expectedResultRegex=$2
-+    if ! result=$(nix-instantiate --eval --strict --json \
-+        --expr "with (import <nixpkgs/lib>).filesystem; $expr"); then
-+        die "$expr failed to evaluate, but it was expected to succeed"
-+    fi
-+    if [[ ! "$result" =~ $expectedResultRegex ]]; then
-+        die "$expr == $result, but $expectedResultRegex was expected"
-     fi
- }
+ # submoduleWith type merge with different class
+-checkConfigError 'error: A submoduleWith option is declared multiple times with conflicting class values "darwin" and "nixos".' config.sub.mergeFail.config ./class-check.nix
++checkConfigError 'A submoduleWith option is declared multiple times with conflicting class values "darwin" and "nixos".' config.sub.mergeFail.config ./class-check.nix
  
--checkPathType "/" '"directory"'
--checkPathType "$PWD/directory" '"directory"'
--checkPathType "$PWD/regular" '"regular"'
--checkPathType "$PWD/symlink" '"symlink"'
--checkPathType "$PWD/fifo" '"unknown"'
--# Different errors depending on whether the builtins.readFilePath primop is available or not
--checkPathType "$PWD/non-existent" "error: (evaluation aborted with the following error message: 'lib.filesystem.pathType: Path $PWD/non-existent does not exist.'|getting status of '$PWD/non-existent': No such file or directory)"
--
--checkPathIsDirectory() {
--    local path=$1
--    local expectedIsDirectory=$2
--    local actualIsDirectory=$(nix-instantiate --eval --strict --json 2>&1 \
--        -E '{ path }: let lib = import <nixpkgs/lib>; in lib.filesystem.pathIsDirectory path' \
--        --argstr path "$path")
--    if [[ "$actualIsDirectory" != "$expectedIsDirectory" ]]; then
--        die "lib.filesystem.pathIsDirectory \"$path\" == $actualIsDirectory, but $expectedIsDirectory was expected"
-+expectFailure() {
-+    local expr=$1
-+    local expectedErrorRegex=$2
-+    if result=$(nix-instantiate --eval --strict --json 2>"$work/stderr" \
-+        --expr "with (import <nixpkgs/lib>).filesystem; $expr"); then
-+        die "$expr evaluated successfully to $result, but it was expected to fail"
-+    fi
-+    if [[ ! "$(<"$work/stderr")" =~ $expectedErrorRegex ]]; then
-+        die "Error was $(<"$work/stderr"), but $expectedErrorRegex was expected"
-     fi
- }
+ # _type check
+ checkConfigError 'Could not load a value as a module, because it is of type "flake", in file .*/module-imports-_type-check.nix' config.ok.config ./module-imports-_type-check.nix
+diff --git a/lib/tests/sources.sh b/lib/tests/sources.sh
+index a7f490a79d74..cda77aa96b28 100755
+--- a/lib/tests/sources.sh
++++ b/lib/tests/sources.sh
+@@ -23,14 +23,19 @@ clean_up() {
+ trap clean_up EXIT
+ cd "$work"
  
--checkPathIsDirectory "/" "true"
--checkPathIsDirectory "$PWD/directory" "true"
--checkPathIsDirectory "$PWD/regular" "false"
--checkPathIsDirectory "$PWD/symlink" "false"
--checkPathIsDirectory "$PWD/fifo" "false"
--checkPathIsDirectory "$PWD/non-existent" "false"
-+expectSuccess "pathType /." '"directory"'
-+expectSuccess "pathType $PWD/directory" '"directory"'
-+expectSuccess "pathType $PWD/regular" '"regular"'
-+expectSuccess "pathType $PWD/symlink" '"symlink"'
-+expectSuccess "pathType $PWD/fifo" '"unknown"'
-+# Different errors depending on whether the builtins.readFilePath primop is available or not
-+expectFailure "pathType $PWD/non-existent" "error: (evaluation aborted with the following error message: 'lib.filesystem.pathType: Path $PWD/non-existent does not exist.'|getting status of '$PWD/non-existent': No such file or directory)"
+-touch {README.md,module.o,foo.bar}
++# Crudely unquotes a JSON string by just taking everything between the first and the second quote.
++# We're only using this for resulting /nix/store paths, which can't contain " anyways,
++# nor can they contain any other characters that would need to be escaped specially in JSON
++# This way we don't need to add a dependency on e.g. jq
++crudeUnquoteJSON() {
++    cut -d \" -f2
++}
  
--checkPathIsRegularFile() {
--    local path=$1
--    local expectedIsRegularFile=$2
--    local actualIsRegularFile=$(nix-instantiate --eval --strict --json 2>&1 \
--        -E '{ path }: let lib = import <nixpkgs/lib>; in lib.filesystem.pathIsRegularFile path' \
--        --argstr path "$path")
--    if [[ "$actualIsRegularFile" != "$expectedIsRegularFile" ]]; then
--        die "lib.filesystem.pathIsRegularFile \"$path\" == $actualIsRegularFile, but $expectedIsRegularFile was expected"
--    fi
--}
-+expectSuccess "pathIsDirectory /." "true"
-+expectSuccess "pathIsDirectory $PWD/directory" "true"
-+expectSuccess "pathIsDirectory $PWD/regular" "false"
-+expectSuccess "pathIsDirectory $PWD/symlink" "false"
-+expectSuccess "pathIsDirectory $PWD/fifo" "false"
-+expectSuccess "pathIsDirectory $PWD/non-existent" "false"
+-# nix-instantiate doesn't write out the source, only computing the hash, so
+-# this uses the experimental nix command instead.
++touch {README.md,module.o,foo.bar}
  
--checkPathIsRegularFile "/" "false"
--checkPathIsRegularFile "$PWD/directory" "false"
--checkPathIsRegularFile "$PWD/regular" "true"
--checkPathIsRegularFile "$PWD/symlink" "false"
--checkPathIsRegularFile "$PWD/fifo" "false"
--checkPathIsRegularFile "$PWD/non-existent" "false"
-+expectSuccess "pathIsRegularFile /." "false"
-+expectSuccess "pathIsRegularFile $PWD/directory" "false"
-+expectSuccess "pathIsRegularFile $PWD/regular" "true"
-+expectSuccess "pathIsRegularFile $PWD/symlink" "false"
-+expectSuccess "pathIsRegularFile $PWD/fifo" "false"
-+expectSuccess "pathIsRegularFile $PWD/non-existent" "false"
+-dir="$(nix eval --impure --raw --expr '(with import <nixpkgs/lib>; "${
++dir="$(nix-instantiate --eval --strict --read-write-mode --json --expr '(with import <nixpkgs/lib>; "${
+   cleanSource ./.
+-}")')"
++}")' | crudeUnquoteJSON)"
+ (cd "$dir"; find) | sort -f | diff -U10 - <(cat <<EOF
+ .
+ ./foo.bar
+@@ -39,9 +44,9 @@ EOF
+ ) || die "cleanSource 1"
  
- echo >&2 tests ok
+ 
+-dir="$(nix eval --impure --raw --expr '(with import <nixpkgs/lib>; "${
++dir="$(nix-instantiate --eval --strict --read-write-mode --json --expr '(with import <nixpkgs/lib>; "${
+   cleanSourceWith { src = '"$work"'; filter = path: type: ! hasSuffix ".bar" path; }
+-}")')"
++}")' | crudeUnquoteJSON)"
+ (cd "$dir"; find) | sort -f | diff -U10 - <(cat <<EOF
+ .
+ ./module.o
+@@ -49,9 +54,9 @@ dir="$(nix eval --impure --raw --expr '(with import <nixpkgs/lib>; "${
+ EOF
+ ) || die "cleanSourceWith 1"
+ 
+-dir="$(nix eval --impure --raw --expr '(with import <nixpkgs/lib>; "${
++dir="$(nix-instantiate --eval --strict --read-write-mode --json --expr '(with import <nixpkgs/lib>; "${
+   cleanSourceWith { src = cleanSource '"$work"'; filter = path: type: ! hasSuffix ".bar" path; }
+-}")')"
++}")' | crudeUnquoteJSON)"
+ (cd "$dir"; find) | sort -f | diff -U10 - <(cat <<EOF
+ .
+ ./README.md
