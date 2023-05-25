@@ -1,91 +1,39 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] libclc: fix cross
-Date: Thu, 25 May 2023 07:57:48 +0000
-Message-ID: <233944.patch.ab036e45ac19@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] fribidi: 1.0.12 -> 1.0.13
+Date: Thu, 25 May 2023 07:57:49 +0000
+Message-ID: <233944.patch.2dde3712ed64@nixpkgs.nixlore.dev>
 In-Reply-To: <233944@nixpkgs.nixlore.dev>
 References: <233944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233944/commits/ab036e45ac19e29b2fa914bc04e1e7318a3f8861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233944/commits/2dde3712ed6466c3444cd50d218c3ddfcf0ee99b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libclc/default.nix | 30 ++++++++++++-------
- pkgs/top-level/all-packages.nix               |  4 +--
- 2 files changed, 21 insertions(+), 13 deletions(-)
+ pkgs/development/libraries/fribidi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libclc/default.nix b/pkgs/development/libraries/libclc/default.nix
-index 7f1580bd1074..1db2819a57b5 100644
---- a/pkgs/development/libraries/libclc/default.nix
-+++ b/pkgs/development/libraries/libclc/default.nix
-@@ -1,9 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, ninja, cmake, python3, llvmPackages, spirv-llvm-translator }:
--
--let
--  llvm = llvmPackages.llvm;
--  clang-unwrapped = llvmPackages.clang-unwrapped;
--in
-+{ lib, stdenv, fetchFromGitHub, buildPackages, ninja, cmake, python3, llvm_14 }:
+diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
+index 0c8c4c23be5a..613725a2672e 100644
+--- a/pkgs/development/libraries/fribidi/default.nix
++++ b/pkgs/development/libraries/fribidi/default.nix
+@@ -10,14 +10,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "libclc";
-@@ -17,22 +12,37 @@ stdenv.mkDerivation rec {
+   pname = "fribidi";
+-  version = "1.0.12";
++  version = "1.0.13";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   # NOTE: Only URL tarball has "Have pre-generated man pages: true", which works-around upstream usage of some rare ancient `c2man` fossil application.
+   src = fetchurl {
+     url = "https://github.com/fribidi/fribidi/releases/download/v${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-DNIz+X/IxnuzrCfOhEDe9dP/rPUWdluRwsxlRJgpNJU=";
++    sha256 = "sha256-f6FsgMgb1iL3sZjTE1baE5zDGKY/x3YSF69BMJA/VKI=";
    };
-   sourceRoot = "source/libclc";
  
-+  outputs = [ "out" "dev" ];
-+
-   # cmake expects all required binaries to be in the same place, so it will not be able to find clang without the patch
    postPatch = ''
-     substituteInPlace CMakeLists.txt \
-       --replace 'find_program( LLVM_CLANG clang PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
--                'find_program( LLVM_CLANG clang PATHS "${clang-unwrapped}/bin" NO_DEFAULT_PATH )' \
-+                'find_program( LLVM_CLANG clang PATHS "${buildPackages.clang_14.cc}/bin" NO_DEFAULT_PATH )' \
-+      --replace 'find_program( LLVM_AS llvm-as PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
-+                'find_program( LLVM_AS llvm-as PATHS "${buildPackages.llvm_14}/bin" NO_DEFAULT_PATH )' \
-+      --replace 'find_program( LLVM_LINK llvm-link PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
-+                'find_program( LLVM_LINK llvm-link PATHS "${buildPackages.llvm_14}/bin" NO_DEFAULT_PATH )' \
-+      --replace 'find_program( LLVM_OPT opt PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
-+                'find_program( LLVM_OPT opt PATHS "${buildPackages.llvm_14}/bin" NO_DEFAULT_PATH )' \
-       --replace 'find_program( LLVM_SPIRV llvm-spirv PATHS ''${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH )' \
--                'find_program( LLVM_SPIRV llvm-spirv PATHS "${spirv-llvm-translator}/bin" NO_DEFAULT_PATH )'
-+                'find_program( LLVM_SPIRV llvm-spirv PATHS "${buildPackages.spirv-llvm-translator}/bin" NO_DEFAULT_PATH )'
-+  '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace 'COMMAND prepare_builtins' 'COMMAND ${buildPackages.libclc.dev}/bin/prepare_builtins'
-   '';
- 
--  nativeBuildInputs = [ cmake ninja python3 spirv-llvm-translator ];
--  buildInputs = [ llvm clang-unwrapped ];
-+  nativeBuildInputs = [ cmake ninja python3 ];
-+  buildInputs = [ llvm_14 ];
-   strictDeps = true;
-   cmakeFlags = [
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
-   ];
- 
-+  postInstall = ''
-+    install -Dt $dev/bin prepare_builtins
-+  '';
-+
-   meta = with lib; {
-     broken = stdenv.isDarwin;
-     homepage = "http://libclc.llvm.org/";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ef40c1232340..f9cab4987546 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21501,9 +21501,7 @@ with pkgs;
- 
-   libcint = callPackage ../development/libraries/libcint { };
- 
--  libclc = callPackage ../development/libraries/libclc {
--    llvmPackages = llvmPackages_14;
--  };
-+  libclc = callPackage ../development/libraries/libclc { };
- 
-   libcli = callPackage ../development/libraries/libcli { };
- 
