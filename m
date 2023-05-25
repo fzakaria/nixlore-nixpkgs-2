@@ -1,17 +1,15 @@
-From: "Laurent2916" <Laurent2916@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: init at 2023.16.0
-Date: Thu, 25 May 2023 17:52:57 +0000
-Message-ID: <232223.r1444396032@nixpkgs.nixlore.dev>
-In-Reply-To: <232223@nixpkgs.nixlore.dev>
-References: <232223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerc: 0.14.0 -> 0.15.2
+Date: Thu, 25 May 2023 18:22:06 +0000
+Message-ID: <232312.merged.1685038926@nixpkgs.nixlore.dev>
+In-Reply-To: <232312@nixpkgs.nixlore.dev>
+References: <232312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232223#pullrequestreview-1444396032
-X-GitHub-Login: Laurent2916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232312
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Laurent2916 <Laurent2916@users.noreply.github.com>
+Merged into master as 22e3f1ba213c0f9983a8fe1bf282351d884a4bde.
