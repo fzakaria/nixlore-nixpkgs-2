@@ -1,42 +1,39 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] writeScriptBin, writeShellScriptBin: add meta.mainProgram automatically
-Date: Thu, 25 May 2023 20:58:24 +0000
-Message-ID: <234072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] writeScriptBin, writeShellScriptBin: add meta.mainProgram automatically
+Date: Thu, 25 May 2023 20:58:25 +0000
+Message-ID: <234072.patch.b29d5f60b870@nixpkgs.nixlore.dev>
+In-Reply-To: <234072@nixpkgs.nixlore.dev>
+References: <234072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234072/commits/b29d5f60b8706d86b5410008c9e91447fbf8fea4
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Specify `meta.mainProgram` automatically for derivations build with `writeScriptBin` and `writeShellScriptBin`.
-
-The script `$out/bin/$name` is the sole executable in the package. It makes perfect sense to specify `meta.mainProgram` with `name`.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234072
-base-commit: 45ed0820a4604e699667ceb16ed188ce279cfa45
+ pkgs/build-support/trivial-builders/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index e90d0a6d2022..255a873e4cc5 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -230,7 +230,7 @@ rec {
+ 
+ 
+   */
+-  writeScriptBin = name: text: writeTextFile {inherit name text; executable = true; destination = "/bin/${name}";};
++  writeScriptBin = name: text: writeTextFile {inherit name text; executable = true; destination = "/bin/${name}"; meta.mainProgram = name;};
+ 
+   /*
+     Similar to writeScript. Writes a Shell script and checks its syntax.
+@@ -288,6 +288,7 @@ rec {
+       checkPhase = ''
+         ${stdenv.shellDryRun} "$target"
+       '';
++      meta.mainProgram = name;
+     };
+ 
+   /*
