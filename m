@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mupdf: 1.21.1 -> 1.22.1
-Date: Thu, 25 May 2023 12:07:50 +0000
-Message-ID: <233961.c1562790604@nixpkgs.nixlore.dev>
-In-Reply-To: <233961@nixpkgs.nixlore.dev>
-References: <233961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] release notes: Mention the Nix update in 23.05
+Date: Thu, 25 May 2023 12:11:10 +0000
+Message-ID: <233975.r1443744946@nixpkgs.nixlore.dev>
+In-Reply-To: <233975@nixpkgs.nixlore.dev>
+References: <233975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233961#issuecomment-1562790604
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233975#pullrequestreview-1443744946
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase on staging, thanks.
+Approved.
+
+Thank you!
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
