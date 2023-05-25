@@ -1,15 +1,17 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 7.0.6 -> 7.0.8; fix kernel 6.3 module
-Date: Thu, 25 May 2023 18:22:52 +0000
-Message-ID: <232770.c1563325237@nixpkgs.nixlore.dev>
-In-Reply-To: <232770@nixpkgs.nixlore.dev>
-References: <232770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] papirus-nord: init at 3.2.0
+Date: Thu, 25 May 2023 18:48:48 +0000
+Message-ID: <232965.c1563360156@nixpkgs.nixlore.dev>
+In-Reply-To: <232965@nixpkgs.nixlore.dev>
+References: <232965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232770#issuecomment-1563325237
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232965#issuecomment-1563360156
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erdnaxe I was just writing the same patch. Thanks ;)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2267
