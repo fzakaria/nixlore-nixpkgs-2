@@ -1,22 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.fetchPypi: deprecate in favor of top-level fetchPypi
-Date: Thu, 25 May 2023 19:03:16 +0000
-Message-ID: <234043.rc1205905559@nixpkgs.nixlore.dev>
-In-Reply-To: <234043.rc1205903336@nixpkgs.nixlore.dev>
-References: <234043@nixpkgs.nixlore.dev> <234043.rc1205903336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxidized: 0.26.3 -> 0.29.1
+Date: Thu, 25 May 2023 19:05:12 +0000
+Message-ID: <234001.r1444493886@nixpkgs.nixlore.dev>
+In-Reply-To: <234001@nixpkgs.nixlore.dev>
+References: <234001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234043#discussion_r1205905559
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234001#pullrequestreview-1444493886
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -104,6 +104,7 @@ mapAliases ({
->    face_recognition_models = face-recognition-models; # added 2022-10-15
->    fake_factory = throw "fake_factory has been removed because it is unused and deprecated by upstream since 2016."; # added 2022-05-30
->    faulthandler = throw "faulthandler is built into ${python.executable}"; # added 2021-07-12
-> +  inherit fetchPypi;
+Approved.
 
-as in `throw` or `warn`? I think adding a warning here makes sense
+This seems fine. Maybe modify the descriptions of the new packages to explain their purposes more clearly? I can't tell what I would do with the "oxidized" binary and what i would do with "oxidized-cli".
+
+Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>
