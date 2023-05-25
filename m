@@ -1,45 +1,15 @@
-From: =?utf-8?q?Laure=CE=B7t?= <laurent@fainsin.bzh>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.seatonjiang.gitmoji-vscode: init at 1.2.2
-Date: Thu, 25 May 2023 17:35:34 +0000
-Message-ID: <234036.patch.926bb3cae9f9@nixpkgs.nixlore.dev>
-In-Reply-To: <234036@nixpkgs.nixlore.dev>
-References: <234036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mesa: fix cross compilation to x86_64
+Date: Thu, 25 May 2023 17:38:27 +0000
+Message-ID: <233628.c1563274260@nixpkgs.nixlore.dev>
+In-Reply-To: <233628@nixpkgs.nixlore.dev>
+References: <233628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234036/commits/926bb3cae9f93eac34a39907f10a9fb744a7bdd0
-X-GitHub-Login: Laurent2916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233628#issuecomment-1563274260
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index bf44745d1c2b..a35e2d5ac7ca 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2628,6 +2628,22 @@ let
-         };
-       };
- 
-+      seatonjiang.gitmoji-vscode = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          publisher = "seatonjiang";
-+          name = "gitmoji-vscode";
-+          version = "1.2.2";
-+          sha256 = "sha256-+lwbCLV62y1IHrjCygBphQZJUu+ZApYTwBQld5uu12w=";
-+        };
-+        meta = {
-+          description = "Gitmoji tool for git commit messages in VSCode";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=seatonjiang.gitmoji-vscode";
-+          homepage = "https://github.com/seatonjiang/gitmoji-vscode/";
-+          license = lib.licenses.mit;
-+          maintainers = [ lib.maintainers.laurent-f1z1 ];
-+        };
-+      };
-+
-       serayuzgur.crates = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "crates";
+Confirmed `/nix/store/h5kraiprihi263lbsl19n6ssy1bl8ynp-mesa-x86_64-unknown-linux-gnu-23.0.3` built from i686-linux to x86_64-linux (I didn't have fast aarch64-linux but I can setup a M1 if this is needed).
