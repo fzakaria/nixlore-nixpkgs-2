@@ -1,25 +1,15 @@
-From: "hab25" <hab25@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: xremap
-Date: Thu, 25 May 2023 21:26:55 +0000
-Message-ID: <234076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeScriptBin, writeShellScriptBin: add meta.mainProgram automatically
+Date: Thu, 25 May 2023 21:28:15 +0000
+Message-ID: <234072.c1563527029@nixpkgs.nixlore.dev>
+In-Reply-To: <234072@nixpkgs.nixlore.dev>
+References: <234072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234076
-X-GitHub-Login: hab25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234072#issuecomment-1563527029
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-> Key remapper for X11 and Wayland
-
-**Metadata**
-
-* homepage URL: https://github.com/k0kubun/xremap
-* source URL: https://github.com/k0kubun/xremap
-* license: mit
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/234076
+Doesn't `nix run` already work since it uses `name`? same for [bundlers](https://github.com/NixOS/bundlers/blob/3476034902f2d1dbf3021acd6d883fb39b217697/flake.nix#L27) it seems
