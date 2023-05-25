@@ -1,38 +1,68 @@
-From: "hervyqa" <hervyqa@users.noreply.github.com>
+From: "Hervy Qurrotul Ainur Rozi" <hervyqa@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.reditorsupport.r: init at 2.8.0
-Date: Thu, 25 May 2023 13:57:05 +0000
-Message-ID: <233997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.reditorsupport.r: init at 2.8.0
+Date: Thu, 25 May 2023 13:57:06 +0000
+Message-ID: <233997.patch.64a1f0c01950@nixpkgs.nixlore.dev>
+In-Reply-To: <233997@nixpkgs.nixlore.dev>
+References: <233997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233997/commits/64a1f0c019501a9caa5550601fa579a3f76f2c71
 X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233997
-base-commit: 342c730a0cfaf2f6fe4c9765dd1812be25c3f315
+ maintainers/maintainer-list.nix                 | 10 ++++++++++
+ .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
+ 2 files changed, 27 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ae163ca951fa..43594a23ec00 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6276,6 +6276,16 @@
+     githubId = 1401179;
+     name = "Guanpeng Xu";
+   };
++  hervyqa = {
++    email = "hervyqa@proton.me";
++    matrix = "@hervyqa:matrix.org";
++    github = "hervyqa";
++    githubId = 45872139;
++    name = "Hervy Qurrotul Ainur Rozi";
++    keys = [{
++      fingerprint = "BD76 C87F BB70 F811 F3AB  6E15 65AA 5771 8516 1EB8";
++    }];
++  };
+   hexa = {
+     email = "hexa@darmstadt.ccc.de";
+     matrix = "@hexa:lossy.network";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index f356047b7489..37272d27baf5 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2498,6 +2498,23 @@ let
+         };
+       };
+ 
++      reditorsupport.r = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "r";
++          publisher = "REditorSupport";
++          version = "2.8.0";
++          sha246 = "sha256-vapZKVBoDln12aBTUG9ipW425FXTWBqhjX2mQf+BAZw=";
++        };
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/REditorSupport.r/changelog";
++          description = "R Extension for Visual Studio Code";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=REditorSupport.r";
++          homepage = "https://github.com/REditorSupport/vscode-R";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.hervyqa ];
++        };
++      };
++
+       richie5um2.snake-trail = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "snake-trail";
