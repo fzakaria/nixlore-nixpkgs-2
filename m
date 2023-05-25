@@ -1,38 +1,15 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deepin.deepin-compressor: 5.12.14 -> 5.12.15
-Date: Thu, 25 May 2023 15:40:16 +0000
-Message-ID: <234013.patch.36bd8166ce42@nixpkgs.nixlore.dev>
-In-Reply-To: <234013@nixpkgs.nixlore.dev>
-References: <234013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] hledger_1_29_2: fix dependency toward hledger-lib
+Date: Thu, 25 May 2023 15:43:25 +0000
+Message-ID: <233986.c1563127557@nixpkgs.nixlore.dev>
+In-Reply-To: <233986@nixpkgs.nixlore.dev>
+References: <233986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234013/commits/36bd8166ce42700727fa3563a1ffbb1baef02f52
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233986#issuecomment-1563127557
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/deepin/apps/deepin-compressor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/deepin/apps/deepin-compressor/default.nix b/pkgs/desktops/deepin/apps/deepin-compressor/default.nix
-index 4aa3612b2ea3..55c1f4d4f293 100644
---- a/pkgs/desktops/deepin/apps/deepin-compressor/default.nix
-+++ b/pkgs/desktops/deepin/apps/deepin-compressor/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "deepin-compressor";
--  version = "5.12.14";
-+  version = "5.12.15";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-0F1LdoeGtIKOVepifwdNMohbEb9fakpQLiNHg5H9Nlw=";
-+    sha256 = "sha256-6grnbv9hMKntOmpVcmU5IpAbHM7r0dQWb+SoQYtc5YY=";
-   };
- 
-   postPatch = ''
+Wait, can Haskell packages go directly to `release-23.05`?
