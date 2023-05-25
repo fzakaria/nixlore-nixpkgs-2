@@ -1,27 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.33.3 -> 1.34.0
-Date: Thu, 25 May 2023 13:57:16 +0000
-Message-ID: <233989.rc1205561856@nixpkgs.nixlore.dev>
-In-Reply-To: <233989.rc1205554926@nixpkgs.nixlore.dev>
-References: <233989@nixpkgs.nixlore.dev> <233989.rc1205554926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsperf: 2.11.2 -> 2.12.0
+Date: Thu, 25 May 2023 13:59:48 +0000
+Message-ID: <233914.r1443967294@nixpkgs.nixlore.dev>
+In-Reply-To: <233914@nixpkgs.nixlore.dev>
+References: <233914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233989#discussion_r1205561856
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233914#pullrequestreview-1443967294
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-> @@ -12,23 +13,18 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "denoland";
->      repo = pname;
->      rev = "v${version}";
-> -    hash = "sha256-E1Usmj4f3jvzllKIrItzOIe4kf0DRQWwobVGuN291Ys=";
-> +    hash = "sha256-B9YzJsnbohzQQQj2Ec1szh/aY2zoYFOoEXTShwOzMlE=";
->    };
->    cargoHash = "sha256-8L9UrFQTpwG2Gw4V72NvqdqQicG0HPRdmNJPhkWqj4s=";
+Approved.
 
-hmmm, not sure why the update script was busted
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
