@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qemu-vm: introduce `virtualisation.mountHostNixStore` option
-Date: Thu, 25 May 2023 16:32:08 +0000
-Message-ID: <227881.c1563194856@nixpkgs.nixlore.dev>
+Date: Thu, 25 May 2023 16:35:18 +0000
+Message-ID: <227881.c1563198727@nixpkgs.nixlore.dev>
 In-Reply-To: <227881@nixpkgs.nixlore.dev>
 References: <227881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227881#issuecomment-1563194856
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227881#issuecomment-1563198727
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(But I think we should test re-encryption, this is neat.)
+cc @lheckemann @therishidesai who have worked on the initrd tests
