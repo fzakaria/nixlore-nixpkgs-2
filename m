@@ -1,22 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsxiv: 30 -> 31
-Date: Thu, 25 May 2023 11:13:14 +0000
-Message-ID: <233968.rc1205361331@nixpkgs.nixlore.dev>
-In-Reply-To: <233968.rc1205359147@nixpkgs.nixlore.dev>
-References: <233968@nixpkgs.nixlore.dev> <233968.rc1205359147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bukut: remove
+Date: Thu, 25 May 2023 11:16:03 +0000
+Message-ID: <233912.merged.1685013363@nixpkgs.nixlore.dev>
+In-Reply-To: <233912@nixpkgs.nixlore.dev>
+References: <233912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233968#discussion_r1205361331
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233912
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/nsxiv/default.nix b/pkgs/applications/graphics/nsxiv/default.nix
-> @@ -71,5 +62,6 @@ stdenv.mkDerivation rec {
->      license = licenses.gpl2Plus;
->      maintainers = with maintainers; [ AndersonTorres sikmir ];
->      platforms = platforms.unix;
-> +    change = "https://codeberg.org/nsxiv/nsxiv/src/tag/${src.rev}/etc/CHANGELOG.md";
-
-Oh, right. My bad.
+Merged into master as 6a065184a0314a156ff97668f35ddfd6f9c0e3eb.
