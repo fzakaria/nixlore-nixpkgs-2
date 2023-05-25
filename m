@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ppsspp-qt: 1.15.3 -> 1.15.4
-Date: Thu, 25 May 2023 19:40:58 +0000
-Message-ID: <233928.merged.1685043658@nixpkgs.nixlore.dev>
-In-Reply-To: <233928@nixpkgs.nixlore.dev>
-References: <233928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] mir: Pull patch to fix evdev device misses
+Date: Thu, 25 May 2023 19:41:27 +0000
+Message-ID: <234052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233928
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234052
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7239455a1e272c7509909116bb73aad3d1330f89.
+Bot-based backport to `release-23.05`, triggered by a label in #231630.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234052
+base-commit: d6b7715a4ef74f838a6093a82c44a315d1215c4c
