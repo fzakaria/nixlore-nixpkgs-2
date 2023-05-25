@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-crt-cpp: 0.19.8 -> 0.20.1
-Date: Thu, 25 May 2023 08:03:05 +0000
-Message-ID: <233742.merged.1685001785@nixpkgs.nixlore.dev>
-In-Reply-To: <233742@nixpkgs.nixlore.dev>
-References: <233742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] gitlab-container-registry: init at 3.74.0
+Date: Thu, 25 May 2023 08:09:29 +0000
+Message-ID: <233945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233742
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233945
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1656cbd78914de8a5ea5dc7796dd6ee02bd68cd.
+Bot-based backport to `release-23.05`, triggered by a label in #233266.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233945
+base-commit: 74e6f7f561be7c82b2177425d0f0404bc91eddf5
