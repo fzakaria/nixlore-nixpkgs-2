@@ -1,43 +1,33 @@
 From: "Yaya" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] nixos/gitlab: Require at least postgresql 13.6
-Date: Thu, 25 May 2023 01:27:57 +0000
-Message-ID: <233904.patch.753fd892b992@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] nixos/doc: Mention PostgreSQL requirement for gitlab
+Date: Thu, 25 May 2023 01:27:58 +0000
+Message-ID: <233904.patch.5cbad7f3c4a9@nixpkgs.nixlore.dev>
 In-Reply-To: <233904@nixpkgs.nixlore.dev>
 References: <233904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233904/commits/753fd892b992a706b93f86ef1e00d8b28c983e02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233904/commits/5cbad7f3c4a950d1c46c7dfef7dcb7607d2dcea9
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.gitlab.com/16.0/ee/install/requirements.html#postgresql-requirements
+`gitlab` has been upgraded to major version 16 and requires at least
+PostgreSQL 13.6.
 ---
- nixos/modules/services/misc/gitlab.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 998bf8074730..ef1c9cea0476 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -12,7 +12,7 @@ let
-   postgresqlPackage = if config.services.postgresql.enable then
-                         config.services.postgresql.package
-                       else
--                        pkgs.postgresql_12;
-+                        pkgs.postgresql_13;
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 4b34269712f4..a7af699417b9 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -277,6 +277,8 @@ In addition to numerous new and updated packages, this release has the following
  
-   gitlabSocket = "${cfg.statePath}/tmp/sockets/gitlab.socket";
-   gitalySocket = "${cfg.statePath}/tmp/sockets/gitaly.socket";
-@@ -1098,8 +1098,8 @@ in {
-         message = "services.gitlab.secrets.jwsFile must be set!";
-       }
-       {
--        assertion = versionAtLeast postgresqlPackage.version "12.0.0";
--        message = "PostgreSQL >=12 is required to run GitLab 14. Follow the instructions in the manual section for upgrading PostgreSQL here: https://nixos.org/manual/nixos/stable/index.html#module-services-postgres-upgrading";
-+        assertion = versionAtLeast postgresqlPackage.version "13.6.0";
-+        message = "PostgreSQL >=13.6 is required to run GitLab 16. Follow the instructions in the manual section for upgrading PostgreSQL here: https://nixos.org/manual/nixos/stable/index.html#module-services-postgres-upgrading";
-       }
-     ];
+ - The EC2 image module previously detected and activated swap-formatted instance store devices and partitions in stage-1 (initramfs). This behaviour has been removed. Users relying on this should provide their own implementation.
  
++- `gitlab` has been upgraded from major version 15 to major version 16 and requires at least PostgreSQL 13.6. Check the [upgrade guide](#module-services-postgres-upgrading) in the NixOS manual on how to upgrade your PostgreSQL installation.
++
+ - `fail2ban` has been updated to 1.0.2, which has a few breaking changes compared to 0.11.2 ([changelog for 1.0.1](https://github.com/fail2ban/fail2ban/blob/1.0.1/ChangeLog), [changelog for 1.0.2](https://github.com/fail2ban/fail2ban/blob/1.0.2/ChangeLog))
+ 
+ - `albert` has been updated from 0.17.6 to 0.20.13, and 0.18.0 changed the config format and many plugins ([changelog for 0.18.0](https://github.com/albertlauncher/albert/blob/v0.18.0/CHANGELOG.md))
