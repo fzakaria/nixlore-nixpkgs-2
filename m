@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Reduce netboot image
-Date: Thu, 25 May 2023 10:53:40 +0000
-Message-ID: <171666.c1562696556@nixpkgs.nixlore.dev>
+Date: Thu, 25 May 2023 19:26:22 +0000
+Message-ID: <171666.c1563402784@nixpkgs.nixlore.dev>
 In-Reply-To: <171666@nixpkgs.nixlore.dev>
 References: <171666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171666#issuecomment-1562696556
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171666#issuecomment-1563402784
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would require https://github.com/NixOS/nix/pull/4702
+Rebased PR.
+
+> man should not be split from binaries unless it's been tested that `man $command` still works in `nix-shell`. 
+
+I'll try to check later.
