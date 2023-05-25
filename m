@@ -1,15 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.xserver.libinput configuration never written in /etc/X11/xorg.conf.d/40-libinput.conf
-Date: Thu, 25 May 2023 12:42:45 +0000
-Message-ID: <230581.c1562840572@nixpkgs.nixlore.dev>
-In-Reply-To: <230581@nixpkgs.nixlore.dev>
-References: <230581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memento: init at v1.1.0
+Date: Thu, 25 May 2023 19:32:33 +0000
+Message-ID: <230786.merged.1685043153@nixpkgs.nixlore.dev>
+In-Reply-To: <230786@nixpkgs.nixlore.dev>
+References: <230786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230581#issuecomment-1562840572
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230786
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, nevermind! I actually had closed the bottom of my laptop chassis poorly and that messed up the touchpad. I had updated nixpkgs at the same time so I thought that was causing the behavior, but it wasn't. Touchpad working now as expected. So, I have no comments about the topic of this GitHub issue itself.
+Merged into master as ef1e697b5509d0e78e922bfa8401ba953ae5152b.
