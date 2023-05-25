@@ -1,31 +1,30 @@
-From: "MyBeansAreBaked" <MyBeansAreBaked@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: BeatSaberModManager: xdg-utils required for OneClick support
-Date: Thu, 25 May 2023 17:49:24 +0000
-Message-ID: <234039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam_mount: fix mounts without options
+Date: Thu, 25 May 2023 17:58:16 +0000
+Message-ID: <234026.c1563296114@nixpkgs.nixlore.dev>
+In-Reply-To: <234026@nixpkgs.nixlore.dev>
+References: <234026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234039
-X-GitHub-Login: MyBeansAreBaked
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234026#issuecomment-1563296114
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-BeatSaberModManager does not launch without having xdg-utils installed.
+No problem :)
 
+Le jeu. 25 mai 2023 à 19:48, Jenny ***@***.***> a écrit :
 
-### Steps to reproduce
-Add BeatSaberModManager to package list, but not xdg-utils, try to run it. It exits with error code 255.
-A log file is created containing:
-`An error occurred trying to start process 'xdg-mime'`
-
-run in `nix-shell -p xdg-utils`, and it runs with no issue.
-
-I would make a PR, but when I tried to build the package, I got `error: attribute 'systemToDotnetRid' missing` and do not have time right now to debug.
-
-ping maintainer: @Atemu 
-
-Thanks.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/234039
+> I had the same idea and I will, but not in this PR, because it should be
+> merged quickly for the bugfix since it currently may break many user setups.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/234026#issuecomment-1563284734>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AACMZRF6ZFYNJXRTE2P5OD3XH6LPJANCNFSM6AAAAAAYPDNG7Y>
+> .
+> You are receiving this because you commented.Message ID:
+> ***@***.***>
+>
