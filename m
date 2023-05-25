@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/sshd: check for duplicate config keys
-Date: Wed, 24 May 2023 22:01:50 +0000
-Message-ID: <231467.c1561982969@nixpkgs.nixlore.dev>
-In-Reply-To: <231467@nixpkgs.nixlore.dev>
-References: <231467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [22.11] mariadb: 10.4.29, 10.5.20, 10.6.13, 10.8.8, 10.9.6
+Date: Thu, 25 May 2023 07:25:11 +0000
+Message-ID: <231109.c1562411078@nixpkgs.nixlore.dev>
+In-Reply-To: <231109@nixpkgs.nixlore.dev>
+References: <231109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231467#issuecomment-1561982969
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231109#issuecomment-1562411078
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #233880
+@ajs124: I can reproduce this breaking `mariadb.tests.mariadb-galera-rsync`, so I don't feel confident to merge.
