@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abuild: 3.11.0 -> 3.11.1
-Date: Thu, 25 May 2023 10:09:57 +0000
-Message-ID: <233963.patch.8bfc2d9f6745@nixpkgs.nixlore.dev>
-In-Reply-To: <233963@nixpkgs.nixlore.dev>
-References: <233963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] ferretdb: 1.2.0 -> 1.2.1
+Date: Thu, 25 May 2023 10:10:33 +0000
+Message-ID: <233964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233963/commits/8bfc2d9f67455fc81275244e15af31b302fb95f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233964
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/abuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #233950.
 
-diff --git a/pkgs/development/tools/abuild/default.nix b/pkgs/development/tools/abuild/default.nix
-index f39a47ef0ab9..56c2422bdcf7 100644
---- a/pkgs/development/tools/abuild/default.nix
-+++ b/pkgs/development/tools/abuild/default.nix
-@@ -14,14 +14,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abuild";
--  version = "3.11.0";
-+  version = "3.11.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.alpinelinux.org";
-     owner = "alpine";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-8vQZgSsOGdO03thK+aKItGEMAJxcEYuH1BVDqmOEyak=";
-+    sha256 = "sha256-hxk3EsoY6qvHsIyNv2qbttWYAvn0qNojSi8Y3pXl/p4=";
-   };
- 
-   buildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233964
+base-commit: 6497f21147c5098e2c4934d4e81cd726e2fb829c
