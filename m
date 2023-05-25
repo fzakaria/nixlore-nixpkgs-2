@@ -1,20 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cudaPackages.cudnn: version bumps; remove patch from name
-Date: Thu, 25 May 2023 18:36:10 +0000
-Message-ID: <233851.r1444453833@nixpkgs.nixlore.dev>
-In-Reply-To: <233851@nixpkgs.nixlore.dev>
-References: <233851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin-compressor: 5.12.14 -> 5.12.15
+Date: Thu, 25 May 2023 18:41:39 +0000
+Message-ID: <234013.c1563345049@nixpkgs.nixlore.dev>
+In-Reply-To: <234013@nixpkgs.nixlore.dev>
+References: <234013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233851#pullrequestreview-1444453833
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234013#issuecomment-1563345049
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @ConnorBaker ! OOC what was your motivation to drop the patch version from the attr names? I'm not opposed to the change necessarily, but also not sure what the drawback is with including the patch version.
+Result of `nixpkgs-review pr 234013` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-EDIT: saw
-> removed the patch version from the package name to conform with the standard followed by other members of cudaPackages
+  1 package built:
 
-makes sense
+- deepin.deepin-compressor
