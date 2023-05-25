@@ -1,64 +1,86 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "pjjonas" <pjjonas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] furnace: 0.6pre4-hotfix -> 0.6pre5
-Date: Thu, 25 May 2023 08:33:39 +0000
-Message-ID: <233947.patch.d200470be831@nixpkgs.nixlore.dev>
-In-Reply-To: <233947@nixpkgs.nixlore.dev>
-References: <233947@nixpkgs.nixlore.dev>
+Subject: sssd.service doesn't start anymore
+Date: Thu, 25 May 2023 08:36:34 +0000
+Message-ID: <233948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233947/commits/d200470be831e4c99609a19b3d1ab97cfa260025
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233948
+X-GitHub-Login: pjjonas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/furnace/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+## Issue description
+After recent update the sssd.service doesn't start anymore.
 
-diff --git a/pkgs/applications/audio/furnace/default.nix b/pkgs/applications/audio/furnace/default.nix
-index 372a873ca580..d916e68292e2 100644
---- a/pkgs/applications/audio/furnace/default.nix
-+++ b/pkgs/applications/audio/furnace/default.nix
-@@ -10,6 +10,7 @@
- , fftw
- , fmt_8
- , libsndfile
-+, libX11
- , rtmidi
- , SDL2
- , zlib
-@@ -21,16 +22,23 @@
- 
- stdenv.mkDerivation rec {
-   pname = "furnace";
--  version = "0.6pre4-hotfix";
-+  version = "0.6pre5";
- 
-   src = fetchFromGitHub {
-     owner = "tildearrow";
-     repo = "furnace";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-lJtV/0GnWN5mSjv2LaPEMnkuThaNeijBMjLGFPOJX4k=";
-+    sha256 = "sha256-6KiG7nfQUdPW+EkBW3PPM141kOmolAgrrqhEGH/Azg4=";
-   };
- 
-+  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    # To offer scaling detection on X11, furnace checks if libX11.so is available via dlopen and uses some of its functions
-+    # But it's being linked against a versioned libX11.so.VERSION via SDL, so the unversioned one is not on the rpath
-+    substituteInPlace src/gui/scaling.cpp \
-+      --replace 'libX11.so' '${lib.getLib libX11}/lib/libX11.so'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -97,6 +105,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Multi-system chiptune tracker compatible with DefleMask modules";
-     homepage = "https://github.com/tildearrow/furnace";
-+    changelog = "https://github.com/tildearrow/furnace/releases/tag/v${version}";
-     license = with licenses; [ gpl2Plus ];
-     maintainers = with maintainers; [ OPNA2608 ];
-     platforms = platforms.all;
+Mai 25 10:21:56 s904 sssd_be[24405]: Starting with debug level = 0x0070
+Mai 25 10:21:56 s904 sssd_be[24405]: Starting up
+Mai 25 10:21:56 s904 sssd_be[24405]: 'files' provider is configured for 'id', but support wasn't built
+Mai 25 10:21:56 s904 sssd_be[24405]: Unsupported provider 'files' is used in SSSD config.
+Mai 25 10:21:56 s904 sssd_be[24405]: Unable to load DP configuration [1432158263]: Invalid SSSD configuration detected
+Mai 25 10:21:56 s904 sssd_be[24405]: Unable to initialize DP targets [1432158263]: Invalid SSSD configuration detected
+Mai 25 10:21:56 s904 sssd[24096]: Child [24405] ('FRITZ.BOX':'%BE_FRITZ.BOX') exited with code [3]
+Mai 25 10:21:59 s904 sssd[24096]: Providers did not start in time, forcing services startup!
+Mai 25 10:21:59 s904 sssd_nss[24406]: Starting with debug level = 0x0070
+Mai 25 10:21:59 s904 sssd_nss[24406]: Starting up
+Mai 25 10:21:59 s904 sssd_nss[24406]: check_file failed for [/var/lib/sss/pipes/private/sbus-dp_FRITZ.BOX].
+Mai 25 10:21:59 s904 sssd_nss[24406]: Failed to connect to backend server.
+Mai 25 10:21:59 s904 sssd_nss[24406]: fatal error setting up backend connector
+Mai 25 10:21:59 s904 sssd_nss[24406]: sss_process_init() failed
+Mai 25 10:21:59 s904 sssd[24096]: Child [24406] ('nss':'nss') exited with code [3]
+Mai 25 10:21:59 s904 sssd_pam[24407]: Starting with debug level = 0x0070
+Mai 25 10:21:59 s904 sssd_pam[24407]: Starting up
+Mai 25 10:21:59 s904 sssd_pam[24407]: check_file failed for [/var/lib/sss/pipes/private/sbus-dp_FRITZ.BOX].
+Mai 25 10:21:59 s904 sssd_pam[24407]: Failed to connect to backend server.
+Mai 25 10:21:59 s904 sssd_pam[24407]: fatal error setting up backend connector
+Mai 25 10:21:59 s904 sssd_pam[24407]: sss_process_init() failed
+Mai 25 10:21:59 s904 sssd[24096]: Child [24407] ('pam':'pam') exited with code [3]
+Mai 25 10:21:59 s904 sssd_nss[24408]: Starting with debug level = 0x0070
+Mai 25 10:21:59 s904 sssd_nss[24408]: Starting up
+Mai 25 10:21:59 s904 sssd_nss[24408]: check_file failed for [/var/lib/sss/pipes/private/sbus-dp_FRITZ.BOX].
+Mai 25 10:21:59 s904 sssd_nss[24408]: Failed to connect to backend server.
+Mai 25 10:21:59 s904 sssd_nss[24408]: fatal error setting up backend connector
+Mai 25 10:21:59 s904 sssd_nss[24408]: sss_process_init() failed
+Mai 25 10:21:59 s904 sssd[24096]: Child [24408] ('nss':'nss') exited with code [3]
+Mai 25 10:21:59 s904 sssd_pam[24409]: Starting with debug level = 0x0070
+Mai 25 10:21:59 s904 sssd_pam[24409]: Starting up
+Mai 25 10:21:59 s904 sssd_pam[24409]: check_file failed for [/var/lib/sss/pipes/private/sbus-dp_FRITZ.BOX].
+Mai 25 10:21:59 s904 sssd_pam[24409]: Failed to connect to backend server.
+Mai 25 10:21:59 s904 sssd_pam[24409]: fatal error setting up backend connector
+Mai 25 10:21:59 s904 sssd_pam[24409]: sss_process_init() failed
+Mai 25 10:21:59 s904 sssd[24096]: Child [24409] ('pam':'pam') exited with code [3]
+Mai 25 10:22:00 s904 sssd_be[24410]: Starting with debug level = 0x0070
+Mai 25 10:22:00 s904 sssd_be[24410]: Starting up
+Mai 25 10:22:00 s904 sssd_be[24410]: 'files' provider is configured for 'id', but support wasn't built
+Mai 25 10:22:00 s904 sssd_be[24410]: Unsupported provider 'files' is used in SSSD config.
+Mai 25 10:22:00 s904 sssd_be[24410]: Unable to load DP configuration [1432158263]: Invalid SSSD configuration detected
+Mai 25 10:22:00 s904 sssd_be[24410]: Unable to initialize DP targets [1432158263]: Invalid SSSD configuration detected
+Mai 25 10:22:00 s904 sssd[24096]: Child [24410] ('FRITZ.BOX':'%BE_FRITZ.BOX') exited with code [3]
+Mai 25 10:22:00 s904 sssd[24096]: Process [FRITZ.BOX], definitely stopped!
+Mai 25 10:22:00 s904 sssd[24096]: Exiting the SSSD. Could not restart critical service [FRITZ.BOX].
+Mai 25 10:22:00 s904 sssd[24096]: Returned with: 1
+Mai 25 10:22:00 s904 sssd[24096]: Terminating [pam][24409]
+Mai 25 10:22:00 s904 sssd[24096]: Terminating [nss][24408]
+Mai 25 10:22:00 s904 sssd[24096]: Error removing pidfile! (2 [No such file or directory])
+Mai 25 10:22:00 s904 systemd[1]: sssd.service: Control process exited, code=exited, status=1/FAILURE
+
+
+
+### Steps to reproduce
+
+Update system
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.3.3, NixOS, 23.11 (Tapir), 23.11.20230524.f91ee30`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(...): `""`
+ - channels(root): `"nixos, nixos-unstable"`
+ - channels(...): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/233948
