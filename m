@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.05] mathcomp: 1.16.0 -> 1.17.0
-Date: Thu, 25 May 2023 14:13:00 +0000
-Message-ID: <233640.r1443996611@nixpkgs.nixlore.dev>
-In-Reply-To: <233640@nixpkgs.nixlore.dev>
-References: <233640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nc4nix: add patch to fix unstable package updates
+Date: Thu, 25 May 2023 14:16:41 +0000
+Message-ID: <233974.r1444004435@nixpkgs.nixlore.dev>
+In-Reply-To: <233974@nixpkgs.nixlore.dev>
+References: <233974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233640#pullrequestreview-1443996611
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233974#pullrequestreview-1444004435
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+Reviewed-by: wegank <wegank@users.noreply.github.com>
