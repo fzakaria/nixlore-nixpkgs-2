@@ -1,85 +1,136 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lib/tests: Fix when run with Nix 2.3
-Date: Thu, 25 May 2023 20:47:04 +0000
-Message-ID: <234070.patch.0b6021ee53eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lib/tests: Also run with nixVersions.minimum and nixVersions.unstable
+Date: Thu, 25 May 2023 20:47:05 +0000
+Message-ID: <234070.patch.013acf2396f4@nixpkgs.nixlore.dev>
 In-Reply-To: <234070@nixpkgs.nixlore.dev>
 References: <234070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234070/commits/0b6021ee53eb4677e96f28a260db9157b4f19c7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234070/commits/013acf2396f451c73b6cd6b0148df21cbaa4c165
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The previous commits ensure that the tests also succeed with those
+versions
 ---
- lib/tests/modules.sh |  2 +-
- lib/tests/sources.sh | 23 ++++++++++++++---------
- 2 files changed, 15 insertions(+), 10 deletions(-)
+ lib/tests/release.nix | 106 +++++++++++++++++++++++-------------------
+ 1 file changed, 58 insertions(+), 48 deletions(-)
 
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 7fdc3d3d81aa..7aebba6b589e 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -378,7 +378,7 @@ checkConfigOutput '^{ }$' config.sub.nixosOk ./class-check.nix
- checkConfigError 'The module .*/module-class-is-darwin.nix was imported into nixos instead of darwin.' config.sub.nixosFail.config ./class-check.nix
+diff --git a/lib/tests/release.nix b/lib/tests/release.nix
+index f5c6e81030ca..c3bf58db241f 100644
+--- a/lib/tests/release.nix
++++ b/lib/tests/release.nix
+@@ -2,53 +2,63 @@
+   # Don't test properties of pkgs.lib, but rather the lib in the parent directory
+   pkgs ? import ../.. {} // { lib = throw "pkgs.lib accessed, but the lib tests should use nixpkgs' lib path directly!"; },
+   nix ? pkgs.nix,
++  nixVersions ? [ pkgs.nixVersions.minimum nix pkgs.nixVersions.unstable ],
+ }:
  
- # submoduleWith type merge with different class
--checkConfigError 'error: A submoduleWith option is declared multiple times with conflicting class values "darwin" and "nixos".' config.sub.mergeFail.config ./class-check.nix
-+checkConfigError 'A submoduleWith option is declared multiple times with conflicting class values "darwin" and "nixos".' config.sub.mergeFail.config ./class-check.nix
- 
- # _type check
- checkConfigError 'Could not load a value as a module, because it is of type "flake", in file .*/module-imports-_type-check.nix' config.ok.config ./module-imports-_type-check.nix
-diff --git a/lib/tests/sources.sh b/lib/tests/sources.sh
-index a7f490a79d74..cda77aa96b28 100755
---- a/lib/tests/sources.sh
-+++ b/lib/tests/sources.sh
-@@ -23,14 +23,19 @@ clean_up() {
- trap clean_up EXIT
- cd "$work"
- 
--touch {README.md,module.o,foo.bar}
-+# Crudely unquotes a JSON string by just taking everything between the first and the second quote.
-+# We're only using this for resulting /nix/store paths, which can't contain " anyways,
-+# nor can they contain any other characters that would need to be escaped specially in JSON
-+# This way we don't need to add a dependency on e.g. jq
-+crudeUnquoteJSON() {
-+    cut -d \" -f2
-+}
- 
--# nix-instantiate doesn't write out the source, only computing the hash, so
--# this uses the experimental nix command instead.
-+touch {README.md,module.o,foo.bar}
- 
--dir="$(nix eval --impure --raw --expr '(with import <nixpkgs/lib>; "${
-+dir="$(nix-instantiate --eval --strict --read-write-mode --json --expr '(with import <nixpkgs/lib>; "${
-   cleanSource ./.
--}")')"
-+}")' | crudeUnquoteJSON)"
- (cd "$dir"; find) | sort -f | diff -U10 - <(cat <<EOF
- .
- ./foo.bar
-@@ -39,9 +44,9 @@ EOF
- ) || die "cleanSource 1"
- 
- 
--dir="$(nix eval --impure --raw --expr '(with import <nixpkgs/lib>; "${
-+dir="$(nix-instantiate --eval --strict --read-write-mode --json --expr '(with import <nixpkgs/lib>; "${
-   cleanSourceWith { src = '"$work"'; filter = path: type: ! hasSuffix ".bar" path; }
--}")')"
-+}")' | crudeUnquoteJSON)"
- (cd "$dir"; find) | sort -f | diff -U10 - <(cat <<EOF
- .
- ./module.o
-@@ -49,9 +54,9 @@ dir="$(nix eval --impure --raw --expr '(with import <nixpkgs/lib>; "${
- EOF
- ) || die "cleanSourceWith 1"
- 
--dir="$(nix eval --impure --raw --expr '(with import <nixpkgs/lib>; "${
-+dir="$(nix-instantiate --eval --strict --read-write-mode --json --expr '(with import <nixpkgs/lib>; "${
-   cleanSourceWith { src = cleanSource '"$work"'; filter = path: type: ! hasSuffix ".bar" path; }
--}")')"
-+}")' | crudeUnquoteJSON)"
- (cd "$dir"; find) | sort -f | diff -U10 - <(cat <<EOF
- .
- ./README.md
+-pkgs.runCommand "nixpkgs-lib-tests" {
+-  buildInputs = [
+-    (import ./check-eval.nix)
+-    (import ./maintainers.nix {
+-      inherit pkgs;
+-      lib = import ../.;
+-    })
+-    (import ./teams.nix {
+-      inherit pkgs;
+-      lib = import ../.;
+-    })
+-    (import ../path/tests {
+-      inherit pkgs;
+-    })
+-  ];
+-  nativeBuildInputs = [
+-    nix
+-  ];
+-  strictDeps = true;
+-} ''
+-    datadir="${nix}/share"
+-    export TEST_ROOT=$(pwd)/test-tmp
+-    export NIX_BUILD_HOOK=
+-    export NIX_CONF_DIR=$TEST_ROOT/etc
+-    export NIX_LOCALSTATE_DIR=$TEST_ROOT/var
+-    export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
+-    export NIX_STATE_DIR=$TEST_ROOT/var/nix
+-    export NIX_STORE_DIR=$TEST_ROOT/store
+-    export PAGER=cat
+-    cacheDir=$TEST_ROOT/binary-cache
+-
+-    mkdir -p $NIX_CONF_DIR
+-    echo "experimental-features = nix-command" >> $NIX_CONF_DIR/nix.conf
+-
+-    nix-store --init
+-
+-    cp -r ${../.} lib
+-    echo "Running lib/tests/modules.sh"
+-    bash lib/tests/modules.sh
+-
+-    echo "Running lib/tests/filesystem.sh"
+-    TEST_LIB=$PWD/lib bash lib/tests/filesystem.sh
+-
+-    echo "Running lib/tests/sources.sh"
+-    TEST_LIB=$PWD/lib bash lib/tests/sources.sh
+-
+-    touch $out
+-''
++let
++  testWithNix = nix:
++    pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}" {
++      buildInputs = [
++        (import ./check-eval.nix)
++        (import ./maintainers.nix {
++          inherit pkgs;
++          lib = import ../.;
++        })
++        (import ./teams.nix {
++          inherit pkgs;
++          lib = import ../.;
++        })
++        (import ../path/tests {
++          inherit pkgs;
++        })
++      ];
++      nativeBuildInputs = [
++        nix
++      ];
++      strictDeps = true;
++    } ''
++      datadir="${nix}/share"
++      export TEST_ROOT=$(pwd)/test-tmp
++      export NIX_BUILD_HOOK=
++      export NIX_CONF_DIR=$TEST_ROOT/etc
++      export NIX_LOCALSTATE_DIR=$TEST_ROOT/var
++      export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
++      export NIX_STATE_DIR=$TEST_ROOT/var/nix
++      export NIX_STORE_DIR=$TEST_ROOT/store
++      export PAGER=cat
++      cacheDir=$TEST_ROOT/binary-cache
++
++      mkdir -p $NIX_CONF_DIR
++      echo "experimental-features = nix-command" >> $NIX_CONF_DIR/nix.conf
++
++      nix-store --init
++
++      cp -r ${../.} lib
++      echo "Running lib/tests/modules.sh"
++      bash lib/tests/modules.sh
++
++      echo "Running lib/tests/filesystem.sh"
++      TEST_LIB=$PWD/lib bash lib/tests/filesystem.sh
++
++      echo "Running lib/tests/sources.sh"
++      TEST_LIB=$PWD/lib bash lib/tests/sources.sh
++
++      mkdir $out
++      echo success > $out/${nix.version}
++    '';
++
++in
++  pkgs.symlinkJoin {
++    name = "nixpkgs-lib-tests";
++    paths = map testWithNix nixVersions;
++  }
