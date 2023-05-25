@@ -1,15 +1,15 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flyctl hangs on startup when run under github-runner
+Subject: Re: [PATCH 0/1] python310Packages.mizani: 0.9.0 -> 0.9.1
 Date: Thu, 25 May 2023 15:30:58 +0000
-Message-ID: <233821.c1563109836@nixpkgs.nixlore.dev>
-In-Reply-To: <233821@nixpkgs.nixlore.dev>
-References: <233821@nixpkgs.nixlore.dev>
+Message-ID: <233973.merged.1685028658@nixpkgs.nixlore.dev>
+In-Reply-To: <233973@nixpkgs.nixlore.dev>
+References: <233973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233821#issuecomment-1563109836
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233973
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so *that* is interesting. I have disabled all the restrictions on the github-runner unit, and it doesn't affect the behavior at all: The process still crashes. Since I'm running github-runner in an fhs user env, next I'm going to test whether flyctl survives being launched in one (which should also allow for much faster iteration times, if it fails there).
+Merged into master as 140d4f0b8c4e12b6cd70834a7b98cdb240b5b0c6.
