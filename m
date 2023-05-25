@@ -1,32 +1,23 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: sddm-unstable
-Date: Thu, 25 May 2023 10:10:37 +0000
-Message-ID: <233965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.twilio: 7.17.0 -> 8.2.1
+Date: Thu, 25 May 2023 10:12:04 +0000
+Message-ID: <233962.c1562643839@nixpkgs.nixlore.dev>
+In-Reply-To: <233962@nixpkgs.nixlore.dev>
+References: <233962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233965
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233962#issuecomment-1562643839
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 233962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-SDDM has not been updated in more than 3 years.
-Wayland or even even non-root X11 hasn't landed in any release yet.
+  5 packages built:
 
-This causes issues with some setups, and I currently have to maintain my own SDDM-unstable package.
-
-I thus suggest that a new, `sddm-unstable` package be created, following the project's master or even develop branch.
-
-A new module option could then be created at `services.xserver.displayManager.sddm.package` to use the unstable package instead of the default one if the user so-chooses.
-
-**Metadata**
-
-* homepage URL: https://github.com/sddm/sddm
-* source URL: https://github.com/sddm/sddm
-* license: gpl2
-* platforms: unix, linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/233965
+- home-assistant-component-tests.twilio
+- python310Packages.twilio
+- python310Packages.twilio.dist
+- python311Packages.twilio
+- python311Packages.twilio.dist
