@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jf: 0.2.2 -> 0.3.3
-Date: Thu, 25 May 2023 14:56:58 +0000
-Message-ID: <234005.rc1205645739@nixpkgs.nixlore.dev>
-In-Reply-To: <234005.patch.acb67f20f76a@nixpkgs.nixlore.dev>
-References: <234005@nixpkgs.nixlore.dev> <234005.patch.acb67f20f76a@nixpkgs.nixlore.dev>
+Date: Thu, 25 May 2023 14:57:52 +0000
+Message-ID: <234005.rc1205646968@nixpkgs.nixlore.dev>
+In-Reply-To: <234005.rc1205645739@nixpkgs.nixlore.dev>
+References: <234005@nixpkgs.nixlore.dev> <234005.rc1205645739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234005#discussion_r1205645739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234005#discussion_r1205646968
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  checkFlags = [
 > +    "--skip tests::update_manpage"
 
-```suggestion
-    "--skip=tests::update_manpage"
-```
+alternatively you can use `buildNoDefaultFeatures = true;`, which should disable the manpage feature and skip this test
