@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linux (powerpc)
-Date: Tue, 23 May 2023 18:11:09 +0000
-Message-ID: <224694.c1559919474@nixpkgs.nixlore.dev>
-In-Reply-To: <224694@nixpkgs.nixlore.dev>
-References: <224694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: Fix overriding with overlay-style stdenv
+Date: Thu, 25 May 2023 17:10:00 +0000
+Message-ID: <225051.c1563241100@nixpkgs.nixlore.dev>
+In-Reply-To: <225051@nixpkgs.nixlore.dev>
+References: <225051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224694#issuecomment-1559919474
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225051#issuecomment-1563241100
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*Edit: I meant to post this [here](https://github.com/NixOS/nixpkgs/pull/228018#issuecomment-1559940422).*
+I found a way to preserve the input arguments. This should make reviewing easier.
+
+I manually outdent the input argument set to make the diff cleaner, and then format it back in the following commit.
