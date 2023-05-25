@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framesh: 0.6.2 -> 0.6.6
-Date: Wed, 24 May 2023 13:32:03 +0000
-Message-ID: <231631.c1561161659@nixpkgs.nixlore.dev>
-In-Reply-To: <231631@nixpkgs.nixlore.dev>
-References: <231631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mir: Pull patch to fix evdev device misses
+Date: Thu, 25 May 2023 05:18:47 +0000
+Message-ID: <231630.r1443098380@nixpkgs.nixlore.dev>
+In-Reply-To: <231630@nixpkgs.nixlore.dev>
+References: <231630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231631#issuecomment-1561161659
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231630#pullrequestreview-1443098380
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could it be related to https://github.com/NixOS/nixpkgs/pull/233209
+Approved.
+
+Lgtm. Package builds on non-NixOS Linux.
+
+(N.b. you might want to make the `P` in the title lowercase, but I don't think it matters...)
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
