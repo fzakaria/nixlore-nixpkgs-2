@@ -1,15 +1,15 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dune_3: 3.7.1 -> 3.8.1
-Date: Wed, 24 May 2023 17:12:02 +0000
-Message-ID: <233595.c1561637709@nixpkgs.nixlore.dev>
-In-Reply-To: <233595@nixpkgs.nixlore.dev>
-References: <233595@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: msbuild
+Date: Thu, 25 May 2023 20:01:38 +0000
+Message-ID: <233570.closed.1685044898@nixpkgs.nixlore.dev>
+In-Reply-To: <233570@nixpkgs.nixlore.dev>
+References: <233570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233595#issuecomment-1561637709
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233570
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should probably expose `codesign` in PATH on darwin e.g. https://github.com/nix-ocaml/nix-overlays/blob/master/ocaml/default.nix#L639-L643
+Closed.
