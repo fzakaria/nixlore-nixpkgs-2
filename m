@@ -1,19 +1,18 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] memento: init at v1.1.0
-Date: Thu, 25 May 2023 19:51:54 +0000
-Message-ID: <234051.c1563428069@nixpkgs.nixlore.dev>
-In-Reply-To: <234051@nixpkgs.nixlore.dev>
-References: <234051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] takethetime: fetch from PyPI and disable checks
+Date: Thu, 25 May 2023 19:52:14 +0000
+Message-ID: <233694.rc1205946295@nixpkgs.nixlore.dev>
+In-Reply-To: <233694.rc1205942792@nixpkgs.nixlore.dev>
+References: <233694@nixpkgs.nixlore.dev> <233694.rc1205942792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234051#issuecomment-1563428069
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233694#discussion_r1205946295
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234051` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/takethetime/default.nix b/pkgs/development/python-modules/takethetime/default.nix
+> @@ -25,13 +25,6 @@ buildPythonPackage {
 
-  1 package built:
-
-- memento
+Those are the only two tests, so I think we could remove `pytestCheckHook` entirely and just rely on `pythonImportsCheck`? Although, in that case, we may just go back to fetching from PyPI?
