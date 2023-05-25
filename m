@@ -1,46 +1,40 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] nixosTests: fix tests that relies on an empty rootfs using a bootloader
-Date: Thu, 25 May 2023 17:13:11 +0000
-Message-ID: <234030@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] nixosTests.initrd-luks-empty-passphrase: mount the host nix store
+Date: Thu, 25 May 2023 17:13:12 +0000
+Message-ID: <234030.patch.caf6f41e2e1b@nixpkgs.nixlore.dev>
+In-Reply-To: <234030@nixpkgs.nixlore.dev>
+References: <234030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234030/commits/caf6f41e2e1b05525e127f5ab5eb2c335ae40a91
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This is necessary because this test relies on switching the root fs to an empty one which
+does not have a Nix store available in stage 1, therefore, we have to make this test
+host-store only.
 
-Some tests relies on booting on an empty rootfs to do their verification, this is not supported under `useBootLoader = true;` by default which expect you want a "full system image" with a proper Nix store.
-
-Therefore, to make this work, we re-enable the host nix store.
-
-A cleanup for overlay is included in this change, I will drop it.
-
-Fixes the fallout for #227881.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A better fix in the long term is to evaluate whether this is worth to enable a proper
+Nix store image for it with EROFS?
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234030
-base-commit: 63410a777937c467a194e90feb8628fc6ce01564
+ nixos/tests/initrd-luks-empty-passphrase.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/tests/initrd-luks-empty-passphrase.nix b/nixos/tests/initrd-luks-empty-passphrase.nix
+index d2805f2f1734..521456e7e0b2 100644
+--- a/nixos/tests/initrd-luks-empty-passphrase.nix
++++ b/nixos/tests/initrd-luks-empty-passphrase.nix
+@@ -18,6 +18,11 @@ in {
+       emptyDiskImages = [ 512 ];
+       useBootLoader = true;
+       useEFIBoot = true;
++      # This requires to have access
++      # to a host Nix store as
++      # the new root device is /dev/vdb
++      # an empty 512MiB drive, containing no Nix store.
++      mountHostNixStore = true;
+     };
+ 
+     boot.loader.systemd-boot.enable = true;
