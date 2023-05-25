@@ -1,38 +1,19 @@
-From: "noisersup" <patryk@kwiatek.xyz>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferretdb: 1.2.0 -> 1.2.1
-Date: Thu, 25 May 2023 08:49:01 +0000
-Message-ID: <233950.patch.22224846c428@nixpkgs.nixlore.dev>
-In-Reply-To: <233950@nixpkgs.nixlore.dev>
-References: <233950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onmetal-image: unstable-2022-09-28 -> 0.1.1
+Date: Thu, 25 May 2023 08:49:41 +0000
+Message-ID: <233722.c1562526501@nixpkgs.nixlore.dev>
+In-Reply-To: <233722@nixpkgs.nixlore.dev>
+References: <233722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233950/commits/22224846c42811fc67509e95acf47e4f5b51a76c
-X-GitHub-Login: noisersup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233722#issuecomment-1562526501
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/ferretdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 233722` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
-index 27dfa3d2ae03..c7c0bdfe8704 100644
---- a/pkgs/servers/nosql/ferretdb/default.nix
-+++ b/pkgs/servers/nosql/ferretdb/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "ferretdb";
--  version = "1.2.0";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "FerretDB";
-     repo = "FerretDB";
-     rev = "v${version}";
--    sha256 = "sha256-m22NoeohM/rb43xOyWaGEc9P32FAhxZ5J2c706qJf4Y=";
-+    sha256 = "sha256-j3gEC4/i+C35P8wf/A9lA5rnUB669/J+GpN/iiyjSlU=";
-   };
- 
-   postPatch = ''
+  1 package built:
+
+- onmetal-image
