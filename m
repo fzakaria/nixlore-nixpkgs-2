@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] aflplusplus: 2.64c -> 4.05c
-Date: Thu, 25 May 2023 03:52:46 +0000
-Message-ID: <211189.c1562219991@nixpkgs.nixlore.dev>
-In-Reply-To: <211189@nixpkgs.nixlore.dev>
-References: <211189@nixpkgs.nixlore.dev>
+Subject: Re: gnushogi build failed silently, leaving an empty output directory
+Date: Thu, 25 May 2023 12:42:20 +0000
+Message-ID: <211433.closed.1685018540@nixpkgs.nixlore.dev>
+In-Reply-To: <211433@nixpkgs.nixlore.dev>
+References: <211433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211189#issuecomment-1562219991
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211433
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested @Mindavi's version (updated to 4.06c) and it works correctly for my basic use case (using `afl-clang-lto`).
+Closed.
