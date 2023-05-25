@@ -1,18 +1,17 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] telegram-desktop.tg_owt: unpin openssl_1_1
-Date: Thu, 25 May 2023 15:15:02 +0000
-Message-ID: <229392.c1563085762@nixpkgs.nixlore.dev>
+Date: Thu, 25 May 2023 15:24:34 +0000
+Message-ID: <229392.c1563099772@nixpkgs.nixlore.dev>
 In-Reply-To: <229392@nixpkgs.nixlore.dev>
 References: <229392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229392#issuecomment-1563085762
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229392#issuecomment-1563099772
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This doesn't apply to kotatogram as there were no releases in a year and you can't use newer webrtc with older software as it has no API stability guarantees.
+> it seems fine for voice chat (tested with my contacts, not groups).
 
-I replace `openssl_1_1` -> `openssl` in `tg_owt.nix` on current master nixpkgs,  
-it seems fine for voice chat (tested with my contacts, not groups).
+The problem is exactly in group voice chats.
