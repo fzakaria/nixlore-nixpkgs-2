@@ -1,46 +1,15 @@
-From: "Hervy Qurrotul Ainur Rozi" <hervyqa@proton.me>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.quarto.quarto: init at 1.85.0
-Date: Thu, 25 May 2023 14:59:59 +0000
-Message-ID: <234009.patch.032f262315df@nixpkgs.nixlore.dev>
-In-Reply-To: <234009@nixpkgs.nixlore.dev>
-References: <234009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.esbenp.prettier-vscode: 9.12.0 -> 9.13.0
+Date: Thu, 25 May 2023 15:03:23 +0000
+Message-ID: <233980.merged.1685027003@nixpkgs.nixlore.dev>
+In-Reply-To: <233980@nixpkgs.nixlore.dev>
+References: <233980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234009/commits/032f262315dfdc253f490ad13f9d369d4d278ea8
-X-GitHub-Login: hervyqa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233980
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index f356047b7489..a177486a0ffa 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2451,6 +2451,23 @@ let
-         };
-       };
- 
-+      quarto.quarto = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "quarto";
-+          publisher = "quarto";
-+          version = "1.85.0";
-+          sha246 = "sha256-VnEqqS/2eQxdvq1DzOylNpb3fo2lmAcBJ8BxDj1JArs=";
-+        };
-+        meta = {
-+          changelog = "https://marketplace.visualstudio.com/items/quarto.quarto/changelog";
-+          description = "Extension for the Quarto scientific and technical publishing system";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=quarto.quarto";
-+          homepage = "https://github.com/quarto-dev/quarto/tree/main/apps/vscode";
-+          license = lib.licenses.agpl3Only;
-+          maintainers = [ lib.maintainers.hervyqa ];
-+        };
-+      };
-+
-       rebornix.ruby = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "ruby";
+Merged into master as d9ce883862d198923bc880198ae060a54c673a76.
