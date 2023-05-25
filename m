@@ -1,40 +1,51 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma5Packages.plasmatube: add missing runtime dependency
-Date: Thu, 25 May 2023 14:10:11 +0000
-Message-ID: <233999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma5Packages.plasmatube: add missing runtime dependency
+Date: Thu, 25 May 2023 14:10:12 +0000
+Message-ID: <233999.patch.b4c13b01bac2@nixpkgs.nixlore.dev>
+In-Reply-To: <233999@nixpkgs.nixlore.dev>
+References: <233999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233999/commits/b4c13b01bac20b048f9b9219a01551634e340edd
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-closes #233925
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233999
-base-commit: fac6564fca5de9d4e5dc010bb310dfb2398fb74b
+ pkgs/applications/kde/plasmatube/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/kde/plasmatube/default.nix b/pkgs/applications/kde/plasmatube/default.nix
+index 555b9f801c22..d7f0e337e509 100644
+--- a/pkgs/applications/kde/plasmatube/default.nix
++++ b/pkgs/applications/kde/plasmatube/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , mkDerivation
+-, cmake
+ , extra-cmake-modules
+ , wrapGAppsHook
+ , gst_all_1
+@@ -11,6 +10,7 @@
+ , mpv
+ , qtmultimedia
+ , qtquickcontrols2
++, yt-dlp
+ }:
+ 
+ mkDerivation {
+@@ -36,6 +36,13 @@ mkDerivation {
+     gstreamer
+   ]);
+ 
++  qtWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [ yt-dlp ])
++  ];
++
+   preFixup = ''
+     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   '';
