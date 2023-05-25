@@ -1,41 +1,36 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_coqPackages.deriving:_0.1.0_=E2=86=92_0.1.1?=
-Date: Thu, 25 May 2023 04:13:06 +0000
-Message-ID: <233917@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_coqPackages.deriving:_0.1.0_=E2=86=92_0.1.1?=
+Date: Thu, 25 May 2023 04:13:07 +0000
+Message-ID: <233917.patch.8384f971878d@nixpkgs.nixlore.dev>
+In-Reply-To: <233917@nixpkgs.nixlore.dev>
+References: <233917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233917/commits/8384f971878d5f2700cf8bc6b60470f88c2a6395
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Support for recent versions of Coq:
-https://github.com/arthuraa/deriving/blob/v0.1.1/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233917
-base-commit: 0da3412c910bd2b77257c94e4674cfec8667deab
+ pkgs/development/coq-modules/deriving/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/coq-modules/deriving/default.nix b/pkgs/development/coq-modules/deriving/default.nix
+index 06e80f118bc0..b13b14a5703c 100644
+--- a/pkgs/development/coq-modules/deriving/default.nix
++++ b/pkgs/development/coq-modules/deriving/default.nix
+@@ -8,11 +8,12 @@ mkCoqDerivation {
+ 
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
+-    { case = range "8.11" "8.16"; out = "0.1.0"; }
++    { case = range "8.11" "8.17"; out = "0.1.1"; }
+   ] null;
+ 
+   releaseRev = v: "v${v}";
+ 
++  release."0.1.1".sha256 = "sha256-Gu8aInLxTXfAFE0/gWRYI046Dx3Gv1j1+gx92v/UnPI=";
+   release."0.1.0".sha256 = "sha256:11crnjm8hyis1qllkks3d7r07s1rfzwvyvpijya3s6iqfh8c7xwh";
+ 
+   propagatedBuildInputs = [ ssreflect ];
