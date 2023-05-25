@@ -1,172 +1,676 @@
 From: "Jennifer Graul" <jennifer.graul@wobcom.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] librenms: init at 23.9.1
-Date: Thu, 25 May 2023 13:03:22 +0000
-Message-ID: <233991.patch.05bef6cff4f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/librenms: init
+Date: Thu, 25 May 2023 13:03:23 +0000
+Message-ID: <233991.patch.fb4ea32e60ef@nixpkgs.nixlore.dev>
 In-Reply-To: <233991@nixpkgs.nixlore.dev>
 References: <233991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233991/commits/05bef6cff4f61fa31327cf9728bdef65575dfe42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233991/commits/fb4ea32e60efe8173dd2337459c1b2be48c9e058
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../librenms/broken-binary-paths.diff         |  18 +++
- pkgs/servers/monitoring/librenms/default.nix  | 107 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 3 files changed, 127 insertions(+)
- create mode 100644 pkgs/servers/monitoring/librenms/broken-binary-paths.diff
- create mode 100644 pkgs/servers/monitoring/librenms/default.nix
+ .../manual/release-notes/rl-2311.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ .../modules/services/monitoring/librenms.nix  | 624 ++++++++++++++++++
+ 3 files changed, 627 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/librenms.nix
 
-diff --git a/pkgs/servers/monitoring/librenms/broken-binary-paths.diff b/pkgs/servers/monitoring/librenms/broken-binary-paths.diff
-new file mode 100644
-index 000000000000..158ef779b10a
---- /dev/null
-+++ b/pkgs/servers/monitoring/librenms/broken-binary-paths.diff
-@@ -0,0 +1,18 @@
-+diff --git a/LibreNMS/Config.php b/LibreNMS/Config.php
-+index 5ed6b71..de7718a 100644
-+--- a/LibreNMS/Config.php
-++++ b/LibreNMS/Config.php
-+@@ -460,13 +460,6 @@ class Config
-+             self::persist('device_display_default', $display_value);
-+         }
-+ 
-+-        // make sure we have full path to binaries in case PATH isn't set
-+-        foreach (['fping', 'fping6', 'snmpgetnext', 'rrdtool', 'traceroute'] as $bin) {
-+-            if (! is_executable(self::get($bin))) {
-+-                self::persist($bin, self::locateBinary($bin));
-+-            }
-+-        }
-+-
-+         if (! self::has('rrdtool_version')) {
-+             self::persist('rrdtool_version', Rrd::version());
-+         }
-diff --git a/pkgs/servers/monitoring/librenms/default.nix b/pkgs/servers/monitoring/librenms/default.nix
-new file mode 100644
-index 000000000000..5d4ff05473b1
---- /dev/null
-+++ b/pkgs/servers/monitoring/librenms/default.nix
-@@ -0,0 +1,107 @@
-+{ pkgs, stdenv, lib, fetchFromGitHub, unixtools, php82, python3, makeWrapper
-+# run-time dependencies
-+, graphviz
-+, ipmitool
-+, libvirt
-+, monitoring-plugins
-+, mtr
-+, net-snmp
-+, nfdump
-+, nmap
-+, rrdtool
-+, system-sendmail
-+, whois
-+, dataDir ? "/var/lib/librenms", logDir ? "/var/log/librenms" }:
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index ce77ae2dd38b..c5e63e5d0fb9 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -58,6 +58,8 @@
+ 
+ - [Prometheus MySQL exporter](https://github.com/prometheus/mysqld_exporter), a MySQL server exporter for Prometheus. Available as [services.prometheus.exporters.mysqld](#opt-services.prometheus.exporters.mysqld.enable).
+ 
++- [LibreNMS](https://www.librenms.org), a auto-discovering PHP/MySQL/SNMP based network monitoring. Available as [services.librenms](#opt-services.librenms.enable).
 +
+ - [sitespeed-io](https://sitespeed.io), a tool that can generate metrics (timings, diagnostics) for websites. Available as [services.sitespeed-io](#opt-services.sitespeed-io.enable).
+ 
+ - [stalwart-mail](https://stalw.art), an all-in-one email server (SMTP, IMAP, JMAP). Available as [services.stalwart-mail](#opt-services.stalwart-mail.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 4e2275cc661d..dbca3f005dd0 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -775,6 +775,7 @@
+   ./services/monitoring/kapacitor.nix
+   ./services/monitoring/karma.nix
+   ./services/monitoring/kthxbye.nix
++  ./services/monitoring/librenms.nix
+   ./services/monitoring/loki.nix
+   ./services/monitoring/longview.nix
+   ./services/monitoring/mackerel-agent.nix
+diff --git a/nixos/modules/services/monitoring/librenms.nix b/nixos/modules/services/monitoring/librenms.nix
+new file mode 100644
+index 000000000000..08a46754e0e8
+--- /dev/null
++++ b/nixos/modules/services/monitoring/librenms.nix
+@@ -0,0 +1,624 @@
++{ config, lib, pkgs, ... }:
 +
 +let
-+  phpPackage = php82.withExtensions ({ enabled, all }: enabled ++ [ all.memcached ]);
-+in phpPackage.buildComposerProject rec {
-+  name = pname + "-" + version;
-+  pname = "librenms";
-+  version = "23.9.1";
++  cfg = config.services.librenms;
++  settingsFormat = pkgs.formats.json {};
++  configJson = settingsFormat.generate "librenms-config.json" cfg.settings;
 +
-+  src = fetchFromGitHub {
-+    owner = "librenms";
-+    repo = pname;
-+    rev = "${version}";
-+    sha256 = "sha256-glcD9AhxkvMmGo/7/RhQFeOtvHJ4pSiEFxaAjeVrTaI=";
++  package = pkgs.librenms.override {
++    logDir = cfg.logDir;
++    dataDir = cfg.dataDir;
 +  };
 +
-+  vendorHash = "sha256-s6vdGfM7Ehy1bbkB44EQaHBBvTkpVw9yxhVsc/O8dHc=";
-+
-+  php = phpPackage;
-+
-+  buildInputs = [
-+    unixtools.whereis
-+    (python3.withPackages (ps: with ps; [
-+      pymysql
-+      python-dotenv
-+      redis
-+      setuptools
-+      psutil
-+      command_runner
-+    ]))
-+  ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mv $out/share/php/librenms/* $out
-+    rm -r $out/share
-+
-+    # This broken logic leads to bad settings being persisted in the database
-+    patch -p1 -d $out -i ${./broken-binary-paths.diff}
-+
-+    substituteInPlace \
-+      $out/misc/config_definitions.json \
-+      --replace '"default": "/bin/ping",' '"default": "/run/wrappers/bin/ping",' \
-+      --replace '"default": "fping",' '"default": "/run/wrappers/bin/fping",' \
-+      --replace '"default": "fping6",' '"default": "/run/wrappers/bin/fping6",' \
-+      --replace '"default": "rrdtool",' '"default": "${rrdtool}/bin/rrdtool",' \
-+      --replace '"default": "snmpgetnext",' '"default": "${net-snmp}/bin/snmpgetnext",' \
-+      --replace '"default": "traceroute",' '"default": "/run/wrappers/bin/traceroute",' \
-+      --replace '"default": "/usr/bin/dot",' '"default": "${graphviz}/bin/dot",' \
-+      --replace '"default": "/usr/bin/ipmitool",' '"default": "${ipmitool}/bin/ipmitool",' \
-+      --replace '"default": "/usr/bin/mtr",' '"default": "${mtr}/bin/mtr",' \
-+      --replace '"default": "/usr/bin/nfdump",' '"default": "${nfdump}/bin/nfdump",' \
-+      --replace '"default": "/usr/bin/nmap",' '"default": "${nmap}/bin/nmap",' \
-+      --replace '"default": "/usr/bin/sfdp",' '"default": "${graphviz}/bin/sfdp",' \
-+      --replace '"default": "/usr/bin/snmpbulkwalk",' '"default": "${net-snmp}/bin/snmpbulkwalk",' \
-+      --replace '"default": "/usr/bin/snmpget",' '"default": "${net-snmp}/bin/snmpget",' \
-+      --replace '"default": "/usr/bin/snmptranslate",' '"default": "${net-snmp}/bin/snmptranslate",' \
-+      --replace '"default": "/usr/bin/snmpwalk",' '"default": "${net-snmp}/bin/snmpwalk",' \
-+      --replace '"default": "/usr/bin/virsh",' '"default": "${libvirt}/bin/virsh",' \
-+      --replace '"default": "/usr/bin/whois",' '"default": "${whois}/bin/whois",' \
-+      --replace '"default": "/usr/lib/nagios/plugins",' '"default": "${monitoring-plugins}/libexec",' \
-+      --replace '"default": "/usr/sbin/sendmail",' '"default": "${system-sendmail}/bin/sendmail",'
-+
-+    substituteInPlace $out/LibreNMS/wrapper.py --replace '/usr/bin/env php' '${phpPackage}/bin/php'
-+    substituteInPlace $out/LibreNMS/__init__.py --replace '"/usr/bin/env", "php"' '"${phpPackage}/bin/php"'
-+    substituteInPlace $out/snmp-scan.py --replace '"/usr/bin/env", "php"' '"${phpPackage}/bin/php"'
-+
-+    wrapProgram $out/daily.sh --prefix PATH : ${phpPackage}/bin
-+
-+    rm -rf $out/logs $out/rrd $out/bootstrap/cache $out/storage $out/.env
-+    ln -s ${logDir} $out/logs
-+    ln -s ${dataDir}/config.php $out/config.php
-+    ln -s ${dataDir}/.env $out/.env
-+    ln -s ${dataDir}/rrd $out/rrd
-+    ln -s ${dataDir}/storage $out/storage
-+    ln -s ${dataDir}/cache $out/bootstrap/cache
-+
-+    runHook postInstall
++  phpOptions = ''
++    log_errors = on
++    post_max_size = 100M
++    upload_max_filesize = 100M
++    date.timezone = "${config.time.timeZone}"
++  '';
++  phpIni = pkgs.runCommand "php.ini" {
++    inherit (package) phpPackage;
++    inherit phpOptions;
++    preferLocalBuild = true;
++    passAsFile = [ "phpOptions" ];
++  } ''
++    cat $phpPackage/etc/php.ini $phpOptionsPath > $out
 +  '';
 +
-+  passthru = { phpPackage = phpPackage; };
++  artisanWrapper = pkgs.writeShellScriptBin "librenms-artisan" ''
++    cd ${package}
++    sudo=exec
++    if [[ "$USER" != ${cfg.user} ]]; then
++      sudo='exec /run/wrappers/bin/sudo -u ${cfg.user}'
++    fi
++    $sudo ${package}/artisan $*
++  '';
 +
-+  meta = with lib; {
-+    description = "A auto-discovering PHP/MySQL/SNMP based network monitoring";
-+    homepage    = "https://www.librenms.org/";
-+    license     = licenses.gpl3Only;
-+    maintainers = teams.wdz.members;
-+    platforms   = platforms.linux;
++  lnmsWrapper = pkgs.writeShellScriptBin "lnms" ''
++    cd ${package}
++    exec ${package}/lnms $*
++  '';
++
++  configFile = pkgs.writeText "config.php" ''
++    <?php
++    $new_config = json_decode(file_get_contents("${cfg.dataDir}/config.json"), true);
++    $config = ($config == null) ? $new_config : array_merge($config, $new_config);
++
++    ${lib.optionalString (cfg.extraConfig != null) cfg.extraConfig}
++  '';
++
++in {
++  options.services.librenms = with lib; {
++    enable = mkEnableOption "LibreNMS network monitoring system";
++
++    user = mkOption {
++      type = types.str;
++      default = "librenms";
++      description = ''
++        Name of the LibreNMS user.
++      '';
++    };
++
++    group = mkOption {
++      type = types.str;
++      default = "librenms";
++      description = ''
++        Name of the LibreNMS group.
++      '';
++    };
++
++    hostname = mkOption {
++      type = types.str;
++      default = config.networking.fqdnOrHostName;
++      defaultText = literalExpression "config.networking.fqdnOrHostName";
++      description = ''
++        The hostname to serve LibreNMS on.
++      '';
++    };
++
++    pollerThreads = mkOption {
++      type = types.int;
++      default = 16;
++      description = ''
++        Amount of threads of the cron-poller.
++      '';
++    };
++
++    enableOneMinutePolling = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Enables the [1-Minute Polling](https://docs.librenms.org/Support/1-Minute-Polling/).
++        Changing this option will automatically convert your existing rrd files.
++      '';
++    };
++
++    useDistributedPollers = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Enables (distributed pollers)[https://docs.librenms.org/Extensions/Distributed-Poller/]
++        for this LibreNMS instance. This will enable a local `rrdcached` and `memcached` server.
++
++        To use this feature, make sure to configure your firewall that the distributed pollers
++        can reach the local `mysql`, `rrdcached` and `memcached` ports.
++      '';
++    };
++
++    distributedPoller = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Configure this LibreNMS instance as a (distributed poller)[https://docs.librenms.org/Extensions/Distributed-Poller/].
++          This will disable all web features and just configure the poller features.
++          Use the `mysql` database of your main LibreNMS instance in the database settings.
++        '';
++      };
++
++      name = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          Custom name of this poller.
++        '';
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "0";
++        example = "1,2";
++        description = ''
++          Group(s) of this poller.
++        '';
++      };
++
++      distributedBilling = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Enable distributed billing on this poller.
++        '';
++      };
++
++      memcachedHost = mkOption {
++        type = types.str;
++        description = ''
++          Hostname or IP of the `memcached` server.
++        '';
++      };
++
++      memcachedPort = mkOption {
++        type = types.port;
++        default = 11211;
++        description = ''
++          Port of the `memcached` server.
++        '';
++      };
++
++      rrdcachedHost = mkOption {
++        type = types.str;
++        description = ''
++          Hostname or IP of the `rrdcached` server.
++        '';
++      };
++
++      rrdcachedPort = mkOption {
++        type = types.port;
++        default = 42217;
++        description = ''
++          Port of the `memcached` server.
++        '';
++      };
++    };
++
++    poolConfig = mkOption {
++      type = with types; attrsOf (oneOf [ str int bool ]);
++      default = {
++        "pm" = "dynamic";
++        "pm.max_children" = 32;
++        "pm.start_servers" = 2;
++        "pm.min_spare_servers" = 2;
++        "pm.max_spare_servers" = 4;
++        "pm.max_requests" = 500;
++      };
++      description = ''
++        Options for the LibreNMS PHP pool. See the documentation on `php-fpm.conf`
++        for details on configuration directives.
++      '';
++    };
++
++    nginx = mkOption {
++      type = types.submodule (
++        recursiveUpdate
++          (import ../web-servers/nginx/vhost-options.nix { inherit config lib; }) {}
++      );
++      default = { };
++      example = literalExpression ''
++        {
++          serverAliases = [
++            "librenms.''${config.networking.domain}"
++          ];
++          # To enable encryption and let let's encrypt take care of certificate
++          forceSSL = true;
++          enableACME = true;
++          # To set the LibreNMS virtualHost as the default virtualHost;
++          default = true;
++        }
++      '';
++      description = ''
++        With this option, you can customize the nginx virtualHost settings.
++      '';
++    };
++
++    dataDir = mkOption {
++      type = types.path;
++      default = "/var/lib/librenms";
++      description = ''
++        Path of the LibreNMS state directory.
++      '';
++    };
++
++    logDir = mkOption {
++      type = types.path;
++      default = "/var/log/librenms";
++      description = ''
++        Path of the LibreNMS logging directory.
++      '';
++    };
++
++    database = {
++      createLocally = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to create a local database automatically.
++        '';
++      };
++
++      host = mkOption {
++        default = "localhost";
++        description = ''
++          Hostname or IP of the MySQL/MariaDB server.
++        '';
++      };
++
++      port = mkOption {
++        type = types.port;
++        default = 3306;
++        description = ''
++          Port of the MySQL/MariaDB server.
++        '';
++      };
++
++      database = mkOption {
++        type = types.str;
++        default = "librenms";
++        description = ''
++          Name of the database on the MySQL/MariaDB server.
++        '';
++      };
++
++      username = mkOption {
++        type = types.str;
++        default = "librenms";
++        description = ''
++          Name of the user on the MySQL/MariaDB server.
++        '';
++      };
++
++      passwordFile = mkOption {
++        type = types.path;
++        example = "/run/secrets/mysql.pass";
++        description = ''
++          A file containing the password for the user of the MySQL/MariaDB server.
++          Must be readable for the LibreNMS user.
++        '';
++      };
++    };
++
++    environmentFile = mkOption {
++      type = types.nullOr types.str;
++      default = null;
++      description = ''
++        File containing env-vars to be substituted into the final config. Useful for secrets.
++        Does not apply to settings defined in `extraConfig`.
++      '';
++    };
++
++    settings = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
++        options = {};
++      };
++      description = ''
++        Attrset of the LibreNMS configuration.
++        See https://docs.librenms.org/Support/Configuration/ for reference.
++        All possible options are listed [here](https://github.com/librenms/librenms/blob/master/misc/config_definitions.json).
++        See https://docs.librenms.org/Extensions/Authentication/ for setting other authentication methods.
++      '';
++      default = { };
++      example = {
++        base_url = "/librenms/";
++        top_devices = true;
++        top_ports = false;
++      };
++    };
++
++    extraConfig = mkOption {
++      type = types.nullOr types.str;
++      default = null;
++      description = ''
++        Additional config for LibreNMS that will be appended to the `config.php`. See
++        https://github.com/librenms/librenms/blob/master/misc/config_definitions.json
++        for possible options. Useful if you want to use PHP-Functions in your config.
++      '';
++    };
 +  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2465258dea29..34ef34729ae1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5864,6 +5864,8 @@ with pkgs;
- 
-   libnvme = callPackage ../os-specific/linux/libnvme { };
- 
-+  librenms = callPackage ../servers/monitoring/librenms { };
 +
-   libxnd = callPackage ../development/libraries/libxnd { };
- 
-   libz = callPackage ../development/libraries/libz { };
++  config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = config.time.timeZone != null;
++        message = "You must set `time.timeZone` to use the LibreNMS module.";
++      }
++      {
++        assertion = cfg.database.createLocally -> cfg.database.host == "localhost";
++        message = "The database host must be \"localhost\" if services.librenms.database.createLocally is set to true.";
++      }
++      {
++        assertion = !(cfg.useDistributedPollers && cfg.distributedPoller.enable);
++        message = "The LibreNMS instance can't be a distributed poller and a full instance at the same time.";
++      }
++    ];
++
++    users.users.${cfg.user} = {
++      group = "${cfg.group}";
++      isSystemUser = true;
++    };
++
++    users.groups.${cfg.group} = { };
++
++    services.librenms.settings = {
++      # basic configs
++      "user" = cfg.user;
++      "own_hostname" = cfg.hostname;
++      "base_url" = lib.mkDefault "/";
++      "auth_mechanism" = lib.mkDefault "mysql";
++
++      # disable auto update function (won't work with NixOS)
++      "update" = false;
++
++      # enable fast ping by default
++      "ping_rrd_step" = 60;
++
++      # one minute polling
++      "rrd.step" = if cfg.enableOneMinutePolling then 60 else 300;
++      "rrd.heartbeat" = if cfg.enableOneMinutePolling then 120 else 600;
++    } // (lib.optionalAttrs cfg.distributedPoller.enable {
++      "distributed_poller" = true;
++      "distributed_poller_name" = lib.mkIf (cfg.distributedPoller.name != null) cfg.distributedPoller.name;
++      "distributed_poller_group" = cfg.distributedPoller.group;
++      "distributed_billing" = cfg.distributedPoller.distributedBilling;
++      "distributed_poller_memcached_host" = cfg.distributedPoller.memcachedHost;
++      "distributed_poller_memcached_port" = cfg.distributedPoller.memcachedPort;
++      "rrdcached" = "${cfg.distributedPoller.rrdcachedHost}:${toString cfg.distributedPoller.rrdcachedPort}";
++    }) // (lib.optionalAttrs cfg.useDistributedPollers {
++      "distributed_poller" = true;
++      # still enable a local poller with distributed polling
++      "distributed_poller_group" = lib.mkDefault "0";
++      "distributed_billing" = lib.mkDefault true;
++      "distributed_poller_memcached_host" = "localhost";
++      "distributed_poller_memcached_port" = 11211;
++      "rrdcached" = "localhost:42217";
++    });
++
++    services.memcached = lib.mkIf cfg.useDistributedPollers {
++      enable = true;
++      listen = "0.0.0.0";
++    };
++
++    systemd.services.rrdcached = lib.mkIf cfg.useDistributedPollers {
++      description = "rrdcached";
++      after = [ "librenms-setup.service" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Type = "forking";
++        User = cfg.user;
++        Group = cfg.group;
++        LimitNOFILE = 16384;
++        RuntimeDirectory = "rrdcached";
++        PidFile = "/run/rrdcached/rrdcached.pid";
++        # rrdcached params from https://docs.librenms.org/Extensions/Distributed-Poller/#config-sample
++        ExecStart = "${pkgs.rrdtool}/bin/rrdcached -l 0:42217 -R -j ${cfg.dataDir}/rrdcached-journal/ -F -b ${cfg.dataDir}/rrd -B -w 1800 -z 900 -p /run/rrdcached/rrdcached.pid";
++      };
++    };
++
++    services.mysql = lib.mkIf cfg.database.createLocally {
++      enable = true;
++      package = lib.mkDefault pkgs.mariadb;
++      settings.mysqld = {
++        innodb_file_per_table = 1;
++        lower_case_table_names = 0;
++      } // (lib.optionalAttrs cfg.useDistributedPollers {
++        bind-address = "0.0.0.0";
++      });
++      ensureDatabases = [ cfg.database.database ];
++      ensureUsers = [
++        {
++          name = cfg.database.username;
++          ensurePermissions = {
++            "${cfg.database.database}.*" = "ALL PRIVILEGES";
++          };
++        }
++      ];
++      initialScript = lib.mkIf cfg.useDistributedPollers (pkgs.writeText "mysql-librenms-init" ''
++        CREATE USER IF NOT EXISTS '${cfg.database.username}'@'%';
++        GRANT ALL PRIVILEGES ON ${cfg.database.database}.* TO '${cfg.database.username}'@'%';
++      '');
++    };
++
++    services.nginx = lib.mkIf (!cfg.distributedPoller.enable) {
++      enable = true;
++      virtualHosts."${cfg.hostname}" = lib.mkMerge [
++        cfg.nginx
++        {
++          root = lib.mkForce "${package}/html";
++          locations."/" = {
++            index = "index.php";
++            tryFiles = "$uri $uri/ /index.php?$query_string";
++          };
++          locations."~ .php$".extraConfig = ''
++            fastcgi_pass unix:${config.services.phpfpm.pools."librenms".socket};
++            fastcgi_split_path_info ^(.+\.php)(/.+)$;
++          '';
++        }
++      ];
++    };
++
++    services.phpfpm.pools.librenms = lib.mkIf (!cfg.distributedPoller.enable) {
++      user = cfg.user;
++      group = cfg.group;
++      inherit (package) phpPackage;
++      inherit phpOptions;
++      settings = {
++        "listen.mode" = "0660";
++        "listen.owner" = config.services.nginx.user;
++        "listen.group" = config.services.nginx.group;
++      } // cfg.poolConfig;
++    };
++
++    systemd.services.librenms-scheduler = {
++      description = "LibreNMS Scheduler";
++      path = [ pkgs.unixtools.whereis ];
++      serviceConfig = {
++        Type = "oneshot";
++        WorkingDirectory = package;
++        User = cfg.user;
++        Group = cfg.group;
++        ExecStart = "${artisanWrapper}/bin/librenms-artisan schedule:run";
++      };
++    };
++
++    systemd.timers.librenms-scheduler = {
++      description = "LibreNMS Scheduler";
++      wantedBy = [ "timers.target" ];
++      timerConfig = {
++        OnCalendar = "minutely";
++        AccuracySec = "1second";
++      };
++    };
++
++    systemd.services.librenms-setup = {
++      description = "Preparation tasks for LibreNMS";
++      before = [ "phpfpm-librenms.service" ];
++      after = [ "systemd-tmpfiles-setup.service" ]
++        ++ (lib.optional (cfg.database.host == "localhost") "mysql.service");
++      wantedBy = [ "multi-user.target" ];
++      restartTriggers = [ package configFile ];
++      path = [ pkgs.mariadb pkgs.unixtools.whereis pkgs.gnused ];
++      serviceConfig = {
++        Type = "oneshot";
++        RemainAfterExit = true;
++        EnvironmentFile = lib.mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
++        User = cfg.user;
++        Group = cfg.group;
++        ExecStartPre = lib.mkIf cfg.database.createLocally [ "!${pkgs.writeShellScript "librenms-db-init" ''
++          DB_PASSWORD=$(cat ${cfg.database.passwordFile} | tr -d '\n')
++          echo "ALTER USER '${cfg.database.username}'@'localhost' IDENTIFIED BY '$DB_PASSWORD';" | ${pkgs.mariadb}/bin/mysql
++          ${lib.optionalString cfg.useDistributedPollers ''
++            echo "ALTER USER '${cfg.database.username}'@'%' IDENTIFIED BY '$DB_PASSWORD';" | ${pkgs.mariadb}/bin/mysql
++          ''}
++        ''}"];
++      };
++      script = ''
++        set -euo pipefail
++
++        # config setup
++        ln -sf ${configFile} ${cfg.dataDir}/config.php
++        ${pkgs.envsubst}/bin/envsubst -i ${configJson} -o ${cfg.dataDir}/config.json
++        export PHPRC=${phpIni}
++
++        if [[ ! -s ${cfg.dataDir}/.env ]]; then
++          # init .env file
++          echo "APP_KEY=" > ${cfg.dataDir}/.env
++          ${artisanWrapper}/bin/librenms-artisan key:generate --ansi
++          ${artisanWrapper}/bin/librenms-artisan webpush:vapid
++          echo "" >> ${cfg.dataDir}/.env
++          echo -n "NODE_ID=" >> ${cfg.dataDir}/.env
++          ${package.phpPackage}/bin/php -r "echo uniqid();" >> ${cfg.dataDir}/.env
++          echo "" >> ${cfg.dataDir}/.env
++        else
++          # .env file already exists --> only update database and cache config
++          ${pkgs.gnused}/bin/sed -i /^DB_/d ${cfg.dataDir}/.env
++          ${pkgs.gnused}/bin/sed -i /^CACHE_DRIVER/d ${cfg.dataDir}/.env
++        fi
++        ${lib.optionalString (cfg.useDistributedPollers || cfg.distributedPoller.enable) ''
++          echo "CACHE_DRIVER=memcached" >> ${cfg.dataDir}/.env
++        ''}
++        echo "DB_HOST=${cfg.database.host}" >> ${cfg.dataDir}/.env
++        echo "DB_PORT=${toString cfg.database.port}" >> ${cfg.dataDir}/.env
++        echo "DB_DATABASE=${cfg.database.database}" >> ${cfg.dataDir}/.env
++        echo "DB_USERNAME=${cfg.database.username}" >> ${cfg.dataDir}/.env
++        echo -n "DB_PASSWORD=" >> ${cfg.dataDir}/.env
++        cat ${cfg.database.passwordFile} >> ${cfg.dataDir}/.env
++
++        # clear cache after update
++        OLD_VERSION=$(cat ${cfg.dataDir}/version)
++        if [[ $OLD_VERSION != "${package.version}" ]]; then
++          rm -r ${cfg.dataDir}/cache/*
++          echo "${package.version}" > ${cfg.dataDir}/version
++        fi
++
++        # convert rrd files when the oneMinutePolling option is changed
++        OLD_ENABLED=$(cat ${cfg.dataDir}/one_minute_enabled)
++        if [[ $OLD_ENABLED != "${lib.boolToString cfg.enableOneMinutePolling}" ]]; then
++          ${package}/scripts/rrdstep.php -h all
++          echo "${lib.boolToString cfg.enableOneMinutePolling}" > ${cfg.dataDir}/one_minute_enabled
++        fi
++
++        # migrate db
++        ${artisanWrapper}/bin/librenms-artisan migrate --force --no-interaction
++      '';
++    };
++
++    programs.mtr.enable = true;
++
++    services.logrotate = {
++      enable = true;
++      settings."${cfg.logDir}/librenms.log" = {
++        su = "${cfg.user} ${cfg.group}";
++        create = "0640 ${cfg.user} ${cfg.group}";
++        rotate = 6;
++        frequency = "weekly";
++        compress = true;
++        delaycompress = true;
++        missingok = true;
++        notifempty = true;
++      };
++    };
++
++    services.cron = {
++      enable = true;
++      systemCronJobs = let
++        env = "PHPRC=${phpIni}";
++      in [
++        # based on crontab provided by LibreNMS
++        "33 */6 * * * ${cfg.user} ${env} ${package}/cronic ${package}/discovery-wrapper.py 1"
++        "*/5 * * * * ${cfg.user} ${env} ${package}/discovery.php -h new >> /dev/null 2>&1"
++
++        "${if cfg.enableOneMinutePolling then "*" else "*/5"} * * * * ${cfg.user} ${env} ${package}/cronic ${package}/poller-wrapper.py ${toString cfg.pollerThreads}"
++        "* * * * * ${cfg.user} ${env} ${package}/alerts.php >> /dev/null 2>&1"
++
++        "*/5 * * * * ${cfg.user} ${env} ${package}/poll-billing.php >> /dev/null 2>&1"
++        "01 * * * * ${cfg.user} ${env} ${package}/billing-calculate.php >> /dev/null 2>&1"
++        "*/5 * * * * ${cfg.user} ${env} ${package}/check-services.php >> /dev/null 2>&1"
++
++        # extra: fast ping
++        "* * * * * ${cfg.user} ${env} ${package}/ping.php >> /dev/null 2>&1"
++
++        # daily.sh tasks are split to exclude update
++        "19 0 * * * ${cfg.user} ${env} ${package}/daily.sh cleanup >> /dev/null 2>&1"
++        "19 0 * * * ${cfg.user} ${env} ${package}/daily.sh notifications >> /dev/null 2>&1"
++        "19 0 * * * ${cfg.user} ${env} ${package}/daily.sh peeringdb >> /dev/null 2>&1"
++        "19 0 * * * ${cfg.user} ${env} ${package}/daily.sh mac_oui >> /dev/null 2>&1"
++      ];
++    };
++
++    security.wrappers = {
++      fping = {
++        setuid = true;
++        owner = "root";
++        group = "root";
++        source = "${pkgs.fping}/bin/fping";
++      };
++    };
++
++    environment.systemPackages = [ artisanWrapper lnmsWrapper ];
++
++    systemd.tmpfiles.rules = [
++      "d ${cfg.logDir}                               0750 ${cfg.user} ${cfg.group} - -"
++      "f ${cfg.logDir}/librenms.log                  0640 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}                              0750 ${cfg.user} ${cfg.group} - -"
++      "f ${cfg.dataDir}/.env                         0600 ${cfg.user} ${cfg.group} - -"
++      "f ${cfg.dataDir}/version                      0600 ${cfg.user} ${cfg.group} - -"
++      "f ${cfg.dataDir}/one_minute_enabled           0600 ${cfg.user} ${cfg.group} - -"
++      "f ${cfg.dataDir}/config.json                  0600 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage                      0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/app                  0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/debugbar             0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/framework            0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/framework/cache      0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/framework/sessions   0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/framework/views      0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/logs                 0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/rrd                          0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/cache                        0700 ${cfg.user} ${cfg.group} - -"
++    ] ++ lib.optionals cfg.useDistributedPollers [
++      "d ${cfg.dataDir}/rrdcached-journal            0700 ${cfg.user} ${cfg.group} - -"
++    ];
++
++  };
++
++  meta.maintainers = lib.teams.wdz.members;
++}
