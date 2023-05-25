@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snac2: build on darwin
-Date: Thu, 25 May 2023 22:12:40 +0000
-Message-ID: <231811.merged.1685052760@nixpkgs.nixlore.dev>
-In-Reply-To: <231811@nixpkgs.nixlore.dev>
-References: <231811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/no-x-libs: add gst-plugins-bad, gst-plugins-rs
+Date: Thu, 25 May 2023 23:24:52 +0000
+Message-ID: <231891.r1444770832@nixpkgs.nixlore.dev>
+In-Reply-To: <231891@nixpkgs.nixlore.dev>
+References: <231891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231811
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231891#pullrequestreview-1444770832
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8de9fea9eac1b5d710e58a5d0ee5380005d70fe5.
+Approved.
+
+Looks great now, thank you!
+
+I tested build of gst-plugins-bad and gst-plugins-rs with and without xlibs successfully on x86_64-linux
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
