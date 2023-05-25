@@ -1,17 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemdMinimal: explicitly disable ukify
-Date: Thu, 25 May 2023 22:18:01 +0000
-Message-ID: <234063.c1563577227@nixpkgs.nixlore.dev>
-In-Reply-To: <234063@nixpkgs.nixlore.dev>
-References: <234063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.05] matrix-hookshot: 3.2.0 -> 4.0.0
+Date: Thu, 25 May 2023 22:19:55 +0000
+Message-ID: <234057.r1444727119@nixpkgs.nixlore.dev>
+In-Reply-To: <234057@nixpkgs.nixlore.dev>
+References: <234057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234063#issuecomment-1563577227
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234057#pullrequestreview-1444727119
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm do we need to target this to staging?
+Approved.
 
-It's a zero rebuild change, so no
+Reviewed-by: chvp <chvp@users.noreply.github.com>
