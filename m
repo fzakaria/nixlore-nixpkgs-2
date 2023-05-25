@@ -1,24 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vokoscreen: use ffmpeg full variant
-Date: Thu, 25 May 2023 19:48:36 +0000
-Message-ID: <233825.rc1205943394@nixpkgs.nixlore.dev>
-In-Reply-To: <233825.patch.aae46b3b3437@nixpkgs.nixlore.dev>
-References: <233825@nixpkgs.nixlore.dev> <233825.patch.aae46b3b3437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: introduce `virtualisation.directBoot`
+Date: Thu, 25 May 2023 19:49:08 +0000
+Message-ID: <234034.rc1205943844@nixpkgs.nixlore.dev>
+In-Reply-To: <234034.rc1205939995@nixpkgs.nixlore.dev>
+References: <234034@nixpkgs.nixlore.dev> <234034.rc1205939995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233825#discussion_r1205943394
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234034#discussion_r1205943844
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -39895,7 +39895,9 @@ with pkgs;
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -883,6 +929,11 @@ in
+>            Otherwise, we recommend
 >  
->    vivisect = with python3Packages; toPythonApplication (vivisect.override { withGui = true; });
->  
-> -  vokoscreen = libsForQt5.callPackage ../applications/video/vokoscreen { };
-> +  vokoscreen = libsForQt5.callPackage ../applications/video/vokoscreen {
-> +    ffmpeg = ffmpeg_4-full;
+>              ${opt.writableStore} = false;
+> +            ''
+> +      ++ optional (cfg.directBoot.enable && cfg.useBootLoader)
 
-Is it really requiring `ffmpeg_4-full` instead of `ffmpeg-full`?
+Technically you could want to direct boot then reboot using the bootloader. But we don't have a test driver that can dynamically offer the right API for that yet.
