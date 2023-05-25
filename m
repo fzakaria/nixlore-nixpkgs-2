@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: 1.36.0 -> 1.36.1
-Date: Thu, 25 May 2023 09:54:03 +0000
-Message-ID: <233930.merged.1685008443@nixpkgs.nixlore.dev>
-In-Reply-To: <233930@nixpkgs.nixlore.dev>
-References: <233930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] busybox: 1.36.0 -> 1.36.1
+Date: Thu, 25 May 2023 09:54:37 +0000
+Message-ID: <233960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233930
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233960
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c15b21b27c0254f1174ef36122ab27cb0493bcf.
+Bot-based backport to `release-23.05`, triggered by a label in #233930.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233960
+base-commit: 3e01645c40b92d29f3ae76344a6d654986a91a91
