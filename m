@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Spoonbaker" <Spoonbaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jitsi-meet: 1.0.6943 -> 1.0.7235
-Date: Thu, 25 May 2023 01:58:58 +0000
-Message-ID: <233908.patch.354600acec89@nixpkgs.nixlore.dev>
-In-Reply-To: <233908@nixpkgs.nixlore.dev>
-References: <233908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minecraft: 2.2.1441 -> 1.2.4
+Date: Thu, 25 May 2023 02:01:37 +0000
+Message-ID: <233909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233908/commits/354600acec89da417358c4226d0616c156cb7456
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233909
+X-GitHub-Login: Spoonbaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/jitsi-meet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There doesn't seem to be any easy way to get the updated launcher, so this commit instead builds an FHSEnv for the launcher bootstrap. This does mean slightly less reproducibility, but provided new versions don't add any new dependencies, it should be fine.
 
-diff --git a/pkgs/servers/web-apps/jitsi-meet/default.nix b/pkgs/servers/web-apps/jitsi-meet/default.nix
-index c67a639b9d8b..f3ed321714d1 100644
---- a/pkgs/servers/web-apps/jitsi-meet/default.nix
-+++ b/pkgs/servers/web-apps/jitsi-meet/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jitsi-meet";
--  version = "1.0.6943";
-+  version = "1.0.7235";
- 
-   src = fetchurl {
-     url = "https://download.jitsi.org/jitsi-meet/src/jitsi-meet-${version}.tar.bz2";
--    sha256 = "4swWsCo6PmMzvSVY6vS5n2HH8o6pU+Ak37ng18BLqIk=";
-+    sha256 = "OlAInpGl6I5rKgIsO3nXUQfksU326lsSDdiZdCYM3NU=";
-   };
- 
-   dontBuild = true;
+###### Description of changes
+
+Ship launcher bootstrap version 1.2.4 instead of launcher version 2.2.1441. Use FHSEnv instead of executable patching, because the bootstrap downloads other files.
+
+###### TODO:
+
+- Consider using wrapper that sets `LD_LIBRARY_PATH` instead of building an FHSEnv
+- Only depend on the necessary libraries
+- Test login & launch on GNOME
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233909
+base-commit: 8dd2bd3f76597da5f56112b0484366dc89fca339
