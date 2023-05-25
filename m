@@ -1,22 +1,26 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] NixOS Module: Emptty Display Manager
-Date: Thu, 25 May 2023 13:59:55 +0000
-Message-ID: <224378.rc1205565609@nixpkgs.nixlore.dev>
-In-Reply-To: <224378.rc1205565233@nixpkgs.nixlore.dev>
-References: <224378@nixpkgs.nixlore.dev> <224378.rc1205565233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lua: split manual into separate output
+Date: Thu, 25 May 2023 16:58:27 +0000
+Message-ID: <224295.rc1205794903@nixpkgs.nixlore.dev>
+In-Reply-To: <224295.rc1204912483@nixpkgs.nixlore.dev>
+References: <224295@nixpkgs.nixlore.dev> <224295.rc1204912483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224378#discussion_r1205565609
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224295#discussion_r1205794903
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -80,6 +80,8 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - [imaginary](https://github.com/h2non/imaginary), a microservice for high-level image processing that Nextcloud can use to generate previews. Available as [services.imaginary](#opt-services.imaginary.enable).
->  
-> +- [emptty](https://github.com/tvrzna/emptty), a dead-simple CLI display manager. Available as [services.xserver.displayManager.emptty](#options.html#ept-services.xserver.displayManager.emptty.enable)
+> diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
+> @@ -132,6 +133,9 @@ stdenv.mkDerivation rec {
+>      ln -s "$out/lib/pkgconfig/lua.pc" "$out/lib/pkgconfig/lua-${luaversion}.pc"
+>      ln -s "$out/lib/pkgconfig/lua.pc" "$out/lib/pkgconfig/lua${luaversion}.pc"
+>      ln -s "$out/lib/pkgconfig/lua.pc" "$out/lib/pkgconfig/lua${lib.replaceStrings [ "." ] [ "" ] luaversion}.pc"
+> +
+> +    # Make documentation outputs of different versions co-installable.
+> +    mv $out/share/doc/lua $out/share/doc/lua-$version
 
-Unfortunately, we branched-off
+Linking to both is desirable if anything already depends on it existing at the lua/ path.
+
+I'm not sure how to check if anything does.
