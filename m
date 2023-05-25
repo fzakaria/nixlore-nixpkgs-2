@@ -1,46 +1,16 @@
-From: "K900" <me@0upti.me>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux: drop merged patch
-Date: Thu, 25 May 2023 06:07:33 +0000
-Message-ID: <233927.patch.d64a44465772@nixpkgs.nixlore.dev>
-In-Reply-To: <233927@nixpkgs.nixlore.dev>
-References: <233927@nixpkgs.nixlore.dev>
+Subject: Re: PlasmaTube can't play video
+Date: Thu, 25 May 2023 06:14:10 +0000
+Message-ID: <233925.c1562336127@nixpkgs.nixlore.dev>
+In-Reply-To: <233925@nixpkgs.nixlore.dev>
+References: <233925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233927/commits/d64a44465772dfad7bce53cab03872609d4fb456
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233925#issuecomment-1562336127
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/linux-kernels.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index bbaf6f183f69..f12228b2933d 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -170,7 +170,6 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
--        kernelPatches.make-maple-state-reusable-after-mas_empty_area
-         kernelPatches.fix-em-ice-bonding
-       ];
-     };
-@@ -179,7 +178,6 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
--        kernelPatches.make-maple-state-reusable-after-mas_empty_area
-         kernelPatches.fix-em-ice-bonding
-         kernelPatches.export-rt-sched-migrate
-       ];
-@@ -198,7 +196,6 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
--        kernelPatches.make-maple-state-reusable-after-mas_empty_area
-         kernelPatches.fix-em-ice-bonding
-       ];
-     };
+solved, need install `youtube-dl`.
+![Screenshot_20230525_130944](https://github.com/NixOS/nixpkgs/assets/45872139/10ab292e-4cd9-4de7-a562-e8511d1621b4)
