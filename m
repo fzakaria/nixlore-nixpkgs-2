@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pythonefl: broken only with python 3.11
-Date: Thu, 25 May 2023 19:16:37 +0000
-Message-ID: <231956.rc1205917246@nixpkgs.nixlore.dev>
-In-Reply-To: <231956.patch.20a65903132c@nixpkgs.nixlore.dev>
-References: <231956@nixpkgs.nixlore.dev> <231956.patch.20a65903132c@nixpkgs.nixlore.dev>
+Date: Thu, 25 May 2023 21:54:39 +0000
+Message-ID: <231956.rc1206039588@nixpkgs.nixlore.dev>
+In-Reply-To: <231956.rc1205917246@nixpkgs.nixlore.dev>
+References: <231956@nixpkgs.nixlore.dev> <231956.rc1205917246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231956#discussion_r1205917246
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231956#discussion_r1206039588
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # See https://sourceforge.net/p/enlightenment/mailman/message/37794291/
 > +    broken = python.pythonAtLeast "3.11";
 
-This should have been disabled using disable
+Any documentation or example on how to do it with disable?
