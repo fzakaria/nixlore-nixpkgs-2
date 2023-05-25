@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpkg: add setup-hook for unpacking .deb files
-Date: Thu, 25 May 2023 08:26:19 +0000
-Message-ID: <225504.c1562494734@nixpkgs.nixlore.dev>
-In-Reply-To: <225504@nixpkgs.nixlore.dev>
-References: <225504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: alias vendorSha256 to vendorHash
+Date: Thu, 25 May 2023 22:12:37 +0000
+Message-ID: <225371.c1563569967@nixpkgs.nixlore.dev>
+In-Reply-To: <225371@nixpkgs.nixlore.dev>
+References: <225371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225504#issuecomment-1562494734
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225371#issuecomment-1563569967
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't think of one right now and since it changes the hash, I would avoid it unless necessary.
+@ShamrockLee I'd like to merge this first as it'll make the subsequent PRs simpler if we don't need to handle _unset and only need vendorSha256 in a couple of places.
