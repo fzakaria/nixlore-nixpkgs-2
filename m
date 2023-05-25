@@ -1,23 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Draupnir: init at 1.85.1
-Date: Tue, 23 May 2023 09:30:23 +0000
-Message-ID: <222939.rc1201907459@nixpkgs.nixlore.dev>
-In-Reply-To: <222939.rc1148476947@nixpkgs.nixlore.dev>
-References: <222939@nixpkgs.nixlore.dev> <222939.rc1148476947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] granted: init at 0.11.1
+Date: Thu, 25 May 2023 19:42:09 +0000
+Message-ID: <222748.rc1205938261@nixpkgs.nixlore.dev>
+In-Reply-To: <222748.patch.e4cf34add09b@nixpkgs.nixlore.dev>
+References: <222748@nixpkgs.nixlore.dev> <222748.patch.e4cf34add09b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222939#discussion_r1201907459
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222748#discussion_r1205938261
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -332,6 +332,11 @@ in mkLicense lset) ({
->      fullName = "Common Public License 1.0";
->    };
->  
-> +  csl = {
-> +    fullName = "Cooperative Software License";
+> diff --git a/pkgs/tools/admin/granted/default.nix b/pkgs/tools/admin/granted/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    owner = "common-fate";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-m6cFAX8FMyv9H1IKm6meWu2yNEZz4g1Q+h2rRijYJsc=";
+> +  };
+> +
+> +  vendorSha256 =
+> +    "sha256-8BPntTgd7QqO2T3vyWXC1z5yE/ovg3D3iilnislqV30=";
 
-That sounds right to me as well.  It should be `free = false; redistributable = true;`.
+```suggestion
+  vendorSha256 = "sha256-8BPntTgd7QqO2T3vyWXC1z5yE/ovg3D3iilnislqV30=";
+```
