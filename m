@@ -1,61 +1,36 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] m17n_lib: 1.8.0 -> 1.8.2
-Date: Thu, 25 May 2023 07:56:37 +0000
-Message-ID: <233944.patch.05c60fe999c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] pciutils: 3.9.0 -> 3.10.0
+Date: Thu, 25 May 2023 07:56:38 +0000
+Message-ID: <233944.patch.8e4743570899@nixpkgs.nixlore.dev>
 In-Reply-To: <233944@nixpkgs.nixlore.dev>
 References: <233944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233944/commits/05c60fe999c518912b1cd4d635ec3a14a4194ce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233944/commits/8e474357089900bc1126fd1bb0ccc7379fcaf297
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main change is drop of the upstream patch that fixes parallel build
-failures.
-
-Changes: https://lists.nongnu.org/archive/html/m17n-list/2023-05/msg00002.html
 ---
- pkgs/tools/inputmethods/m17n-lib/default.nix | 24 ++++++++------------
- 1 file changed, 10 insertions(+), 14 deletions(-)
+ pkgs/tools/system/pciutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/m17n-lib/default.nix b/pkgs/tools/inputmethods/m17n-lib/default.nix
-index ff3b0afad25d..73d7353894fe 100644
---- a/pkgs/tools/inputmethods/m17n-lib/default.nix
-+++ b/pkgs/tools/inputmethods/m17n-lib/default.nix
-@@ -1,24 +1,20 @@
--{ lib, stdenv, fetchurl, fetchpatch, m17n_db, autoreconfHook, pkg-config }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, m17n_db
-+, autoreconfHook
-+, pkg-config
-+}:
+diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
+index 9b0b09066438..2dd628f99e94 100644
+--- a/pkgs/tools/system/pciutils/default.nix
++++ b/pkgs/tools/system/pciutils/default.nix
+@@ -7,11 +7,11 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "m17n-lib";
--  version = "1.8.0";
-+  version = "1.8.2";
+   pname = "pciutils";
+-  version = "3.9.0"; # with release-date database
++  version = "3.10.0"; # with release-date database
  
    src = fetchurl {
-     url = "https://download.savannah.gnu.org/releases/m17n/m17n-lib-${version}.tar.gz";
--    sha256 = "0jp61y09xqj10mclpip48qlfhniw8gwy8b28cbzxy8hq8pkwmfkq";
-+    hash = "sha256-5bA0SvnxFdlJV6P5ud68T45nG2n4wf1eC2iKeU16J/I=";
+     url = "mirror://kernel/software/utils/pciutils/pciutils-${version}.tar.xz";
+-    sha256 = "sha256-zep66XI53uIySaCcaKGaKHo/EJ++ssIy67YWyzhZkBI=";
++    sha256 = "sha256-I4ouJxZnMOU6F/4Hv60ingf6ObYYEX5ZRLbX7an7sOk=";
    };
  
--  patches = [
--    (fetchpatch {
--      # Patch pending upstream inclusion:
--      #   https://savannah.nongnu.org/bugs/index.php?61377
--      name = "parallel-build.patch";
--      url = "https://savannah.nongnu.org/bugs/download.php?file_id=53704";
--      hash = "sha256-1smKSIFVRJZSwCv0NiUsnndxKcPnJ/wqzH8+ka6nfNM=";
--      excludes = [ "src/ChangeLog" ];
--    })
--  ];
--
-   strictDeps = true;
- 
-   # reconf needed to sucesfully cross-compile
+   nativeBuildInputs = [ pkg-config ];
