@@ -1,37 +1,38 @@
-From: "Dilip" <igoldlip@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mupdf: 1.21.1 -> 1.22.1
-Date: Thu, 25 May 2023 13:54:12 +0000
-Message-ID: <233995.patch.719a4274e8dc@nixpkgs.nixlore.dev>
-In-Reply-To: <233995@nixpkgs.nixlore.dev>
-References: <233995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddnet: 16.9 -> 17.0
+Date: Thu, 25 May 2023 13:54:13 +0000
+Message-ID: <233996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233995/commits/719a4274e8dc5c52113912a89f9df11d1b001c17
-X-GitHub-Login: idlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233996
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mupdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://ddnet.org/downloads/#17.0
 
-diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
-index 812bc9a5d76d..c9523581b0a9 100644
---- a/pkgs/applications/misc/mupdf/default.nix
-+++ b/pkgs/applications/misc/mupdf/default.nix
-@@ -47,12 +47,12 @@ let
- 
- in
- stdenv.mkDerivation rec {
--  version = "1.21.1";
-+  version = "1.22.1";
-   pname = "mupdf";
- 
-   src = fetchurl {
-     url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
--    sha256 = "sha256-sk3b4SUGzILeCNXNSUYUugg0b4F12x2YvPk4/5SSWlQ=";
-+    sha256 = "sha256-1i88DkVuu8QucfWkfw+M0SzsK/Co1yt541+jWmU4slo=";
-   };
- 
-   patches = [ ./0001-Use-command-v-in-favor-of-which.patch
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/233996
+base-commit: 73a022687c4f0206628ac39f42374c0836d67467
