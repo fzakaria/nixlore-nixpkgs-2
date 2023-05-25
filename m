@@ -1,32 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2023-05-25
-Date: Thu, 25 May 2023 07:56:18 +0000
-Message-ID: <233944@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] removeReferencesTo: correct region reference in fixupHook
+Date: Thu, 25 May 2023 07:56:19 +0000
+Message-ID: <233944.patch.44886930e213@nixpkgs.nixlore.dev>
+In-Reply-To: <233944@nixpkgs.nixlore.dev>
+References: <233944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233944/commits/44886930e2133a655eca87c11e4a00ac37d0847f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the first `staging-next` that will _not_ be present in 23.05.
-
-##### Helpful links
-
-- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/232237
-- - - 
-##### Mass breakages
-(will be edited based on progress)
-
+This was causing some regions to escape the fixupHook. As a concrete
+example, pkgconf's signature on aarch64-darwin was not valid because
+the library was not fixed up.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/233944
-base-commit: 0b00177a300d609ade88da72b99a08a53ebfc1c3
+ pkgs/build-support/remove-references-to/remove-references-to.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/remove-references-to/remove-references-to.sh b/pkgs/build-support/remove-references-to/remove-references-to.sh
+index d8d38dbd80a9..d8175f9e1ecb 100644
+--- a/pkgs/build-support/remove-references-to/remove-references-to.sh
++++ b/pkgs/build-support/remove-references-to/remove-references-to.sh
+@@ -32,6 +32,6 @@ done
+ 
+ for region in "${regions[@]}"; do
+     for hook in "${fixupHooks[@]}"; do
+-        eval "$hook" "$i"
++        eval "$hook" "$region"
+     done
+ done
