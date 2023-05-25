@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferretdb: 1.1.0 -> 1.2.0
-Date: Thu, 25 May 2023 09:38:32 +0000
-Message-ID: <233458.c1562597361@nixpkgs.nixlore.dev>
-In-Reply-To: <233458@nixpkgs.nixlore.dev>
-References: <233458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qemu-vm: add option for named network interfaces
+Date: Thu, 25 May 2023 10:04:23 +0000
+Message-ID: <233350.c1562633516@nixpkgs.nixlore.dev>
+In-Reply-To: <233350@nixpkgs.nixlore.dev>
+References: <233350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233458#issuecomment-1562597361
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233350#issuecomment-1562633516
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #233956
+Please review the 4 new failures here: https://hydra.nixos.org/eval/1795393
+
+I think aarch64 are classical spurious failures, please double check the x86_64 one.
+
+If we are good, I think this is good to go.
