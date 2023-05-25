@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nsxiv: 30 -> 31
-Date: Thu, 25 May 2023 11:10:47 +0000
-Message-ID: <233968.rc1205359147@nixpkgs.nixlore.dev>
-In-Reply-To: <233968.patch.802798a5604f@nixpkgs.nixlore.dev>
-References: <233968@nixpkgs.nixlore.dev> <233968.patch.802798a5604f@nixpkgs.nixlore.dev>
+Date: Thu, 25 May 2023 11:13:14 +0000
+Message-ID: <233968.rc1205361331@nixpkgs.nixlore.dev>
+In-Reply-To: <233968.rc1205359147@nixpkgs.nixlore.dev>
+References: <233968@nixpkgs.nixlore.dev> <233968.rc1205359147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233968#discussion_r1205359147
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233968#discussion_r1205361331
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      platforms = platforms.unix;
 > +    change = "https://codeberg.org/nsxiv/nsxiv/src/tag/${src.rev}/etc/CHANGELOG.md";
 
-```suggestion
-    changelog = "https://codeberg.org/nsxiv/nsxiv/src/tag/${src.rev}/etc/CHANGELOG.md";
-```
+Oh, right. My bad.
