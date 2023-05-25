@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: 7.0.2 -> 7.0.4
-Date: Thu, 25 May 2023 12:18:05 +0000
-Message-ID: <233893.c1562808022@nixpkgs.nixlore.dev>
-In-Reply-To: <233893@nixpkgs.nixlore.dev>
-References: <233893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/x11/display-managers: don't touch graphical-session.target in xsession-wrapper
+Date: Thu, 25 May 2023 12:19:11 +0000
+Message-ID: <233981.c1562809367@nixpkgs.nixlore.dev>
+In-Reply-To: <233981@nixpkgs.nixlore.dev>
+References: <233981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233893#issuecomment-1562808022
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233981#issuecomment-1562809367
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build kicad kicad.passthru.tests
+Looks like this should fix #225605.
