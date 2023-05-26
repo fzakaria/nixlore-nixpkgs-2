@@ -1,30 +1,27 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnu-efi: add nickcao to maintainers
-Date: Fri, 26 May 2023 03:31:39 +0000
-Message-ID: <234128.patch.6a6598d5be4c@nixpkgs.nixlore.dev>
-In-Reply-To: <234128@nixpkgs.nixlore.dev>
-References: <234128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] weston: 11.0.2 -> 12.0.1; clean up; adopt
+Date: Fri, 26 May 2023 03:33:04 +0000
+Message-ID: <234061.rc1206205493@nixpkgs.nixlore.dev>
+In-Reply-To: <234061.patch.d4ef336af46a@nixpkgs.nixlore.dev>
+References: <234061@nixpkgs.nixlore.dev> <234061.patch.d4ef336af46a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234128/commits/6a6598d5be4c395a75c391362581c3921a311289
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234061#discussion_r1206205493
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gnu-efi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+> @@ -1,47 +1,58 @@
+> [...]
+> +    (lib.mesonBool "image-webp" webpSupport)
+> +    (lib.mesonBool "pipewire" pipewireSupport)
+> +    (lib.mesonBool "remoting" remotingSupport)
+> +    (lib.mesonOption "simple-clients" "")
+> +    (lib.mesonBool "test-junit-xml" false)
+> +    (lib.mesonBool "xwayland" xwaylandSupport)
+> +  ] ++ lib.optionals xwaylandSupport [
+> +    (lib.mesonOption "xwayland-path" "${xwayland.out}/bin/Xwayland")
 
-diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
-index 6a7ee0a5fb7f..340bc7d7dcd8 100644
---- a/pkgs/development/libraries/gnu-efi/default.nix
-+++ b/pkgs/development/libraries/gnu-efi/default.nix
-@@ -45,6 +45,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://sourceforge.net/projects/gnu-efi/";
-     license = licenses.bsd3;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ nickcao ];
-   };
- }
+we can set `meta.mainProgram` for `xwayland`， then use `lib.getExe xwayland `
