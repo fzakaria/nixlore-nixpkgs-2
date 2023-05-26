@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6: 6.5.0 -> 6.5.1
-Date: Fri, 26 May 2023 08:59:10 +0000
-Message-ID: <234010.r1445682731@nixpkgs.nixlore.dev>
-In-Reply-To: <234010@nixpkgs.nixlore.dev>
-References: <234010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Kernel updates for 2023-05-25
+Date: Fri, 26 May 2023 09:06:46 +0000
+Message-ID: <233927.merged.1685092006@nixpkgs.nixlore.dev>
+In-Reply-To: <233927@nixpkgs.nixlore.dev>
+References: <233927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234010#pullrequestreview-1445682731
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233927
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Merged into master as 1848a45ab93a5593d723cf66f36eeaf5c8d1b99e.
