@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arkade: 0.9.16 -> 0.9.17
-Date: Fri, 26 May 2023 08:16:31 +0000
-Message-ID: <234138.c1563994408@nixpkgs.nixlore.dev>
-In-Reply-To: <234138@nixpkgs.nixlore.dev>
-References: <234138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bearer: 1.7.0 -> 1.8.0
+Date: Fri, 26 May 2023 08:19:56 +0000
+Message-ID: <234140.merged.1685089196@nixpkgs.nixlore.dev>
+In-Reply-To: <234140@nixpkgs.nixlore.dev>
+References: <234140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234138#issuecomment-1563994408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234140
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build arkade arkade.passthru.tests
+Merged into master as cba5ecfe5b1c25b1750e67b4eda57067271bfa65.
