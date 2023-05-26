@@ -1,15 +1,15 @@
-From: "matt-snider" <matt-snider@users.noreply.github.com>
+From: "WhiteBlackGoose" <WhiteBlackGoose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: jdt-language-server crashes on startup
-Date: Fri, 26 May 2023 11:24:36 +0000
-Message-ID: <232822.c1564245750@nixpkgs.nixlore.dev>
+Date: Fri, 26 May 2023 11:37:29 +0000
+Message-ID: <232822.c1564259371@nixpkgs.nixlore.dev>
 In-Reply-To: <232822@nixpkgs.nixlore.dev>
 References: <232822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232822#issuecomment-1564245750
-X-GitHub-Login: matt-snider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232822#issuecomment-1564259371
+X-GitHub-Login: WhiteBlackGoose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can probably close this, as the issue seems to be that both @WhiteBlackGoose and @kylechui did not specify a value for `-data`, but please confirm
+Thanks, indeed. I didn't see it in the default config of the plugin, and the error wasn't very helpful. Thanks again
