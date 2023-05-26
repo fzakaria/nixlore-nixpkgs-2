@@ -1,20 +1,28 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Resend missed Nixpkgs Maintainers organization invites
-Date: Fri, 26 May 2023 20:22:11 +0000
-Message-ID: <234293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Init `nixVersions.minimum` and fix `lib` tests for all Nix versions
+Date: Fri, 26 May 2023 20:24:58 +0000
+Message-ID: <234070.rc1207306393@nixpkgs.nixlore.dev>
+In-Reply-To: <234070.rc1207246685@nixpkgs.nixlore.dev>
+References: <234070@nixpkgs.nixlore.dev> <234070.rc1207246685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234293
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234070#discussion_r1207306393
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The automated NixOS organization invites set up after https://github.com/NixOS/rfcs/pull/39 do not allow eligible users to request an invite again in case they missed it. Ideally there should be automation to allow such users to request another invite, but alternatively a manual solution works too.
+> diff --git a/lib/tests/filesystem.sh b/lib/tests/filesystem.sh
+> @@ -38,11 +38,15 @@ mkfifo fifo
+> [...]
+> +    stderr=$(mktemp)
+> +    if ! result=$(nix-instantiate --eval --strict --json 2>"$stderr" \
+>          -E '{ path }: let lib = import <nixpkgs/lib>; in lib.filesystem.pathType path' \
+> -        --argstr path "$path")
+> -    if [[ "$actualPathType" != "$expectedPathType" ]]; then
+> -        die "lib.filesystem.pathType \"$path\" == $actualPathType, but $expectedPathType was expected"
+> +        --argstr path "$path"); then
+> +        result=$(<"$stderr")
 
-This is now the case for at least two users, @ners (who asked me personally) and @hellwolf (see [here](https://discourse.nixos.org/t/join-the-package-maintainer-team/3751/63)). If you're also affected by this issue, please leave a comment.
-
-Due to the fact that the implementation for these automatic invites appears to be [entirely closed-source](https://github.com/NixOS/nixos-org-configurations/blob/f27bdec45066d828dba681cc0d2655a4ad8edb0e/modules/rfc39.nix#L4) (Edit: Turns out some version of the source is at least [here](https://github.com/NixOS/rfc39)), there's no way for anybody to fix this themselves. It also appears that @grahamc is the sole person responsible for maintaining this, but I haven't gotten a response for 2 weeks now after asking to re-invite a user manually.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/234293
+The caller would have to be explicit about expecting a failure, which is good. This could be done by having two functions (eg `expectValue` vs `expectFailure`) or an argument for the expected exit code. `expectFailure` should probably have that as a parameter anyway; might as well use `0` to represent the `expectValue` case.
+To be fair conflating errors and values is unlikely to lead to actual problems, but code that's explicit about its single intent is easier to understand. I also think most people would expect failures to be tested differently compared to "return values", so this clever solution is a bit surprising.
