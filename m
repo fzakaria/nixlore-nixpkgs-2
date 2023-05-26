@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3fs: 1.91 -> 1.92
-Date: Fri, 26 May 2023 18:13:34 +0000
-Message-ID: <234239.merged.1685124814@nixpkgs.nixlore.dev>
-In-Reply-To: <234239@nixpkgs.nixlore.dev>
-References: <234239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] gitlab: 15.11.5 -> 15.11.6
+Date: Fri, 26 May 2023 18:14:45 +0000
+Message-ID: <234213.merged.1685124885@nixpkgs.nixlore.dev>
+In-Reply-To: <234213@nixpkgs.nixlore.dev>
+References: <234213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234213
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01b453a5c8d02b04a07f732f1030a97c62ba8422.
+Merged into release-23.05 as 64ed370bfc1c08915b26cec8503cd4a492d81ef6.
