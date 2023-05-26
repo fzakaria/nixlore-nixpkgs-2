@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustypaste: 0.9.0 -> 0.9.1
-Date: Fri, 26 May 2023 02:39:16 +0000
-Message-ID: <234112.merged.1685068756@nixpkgs.nixlore.dev>
-In-Reply-To: <234112@nixpkgs.nixlore.dev>
-References: <234112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.80.0 -> 0.82.0
+Date: Fri, 26 May 2023 02:50:43 +0000
+Message-ID: <234114.r1444908505@nixpkgs.nixlore.dev>
+In-Reply-To: <234114@nixpkgs.nixlore.dev>
+References: <234114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234114#pullrequestreview-1444908505
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84443f97656ab4abeed2baf5976094df9af0eb40.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
