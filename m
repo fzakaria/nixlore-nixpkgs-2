@@ -1,42 +1,19 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mkNugetSource: Also copy .nupkg files from subdirectories
-Date: Fri, 26 May 2023 15:16:17 +0000
-Message-ID: <234235.patch.0d2981488007@nixpkgs.nixlore.dev>
-In-Reply-To: <234235@nixpkgs.nixlore.dev>
-References: <234235@nixpkgs.nixlore.dev>
+Subject: Re: system76-scheduler breaks suspend and is unable to be stopped
+Date: Fri, 26 May 2023 15:17:13 +0000
+Message-ID: <234232.c1564547569@nixpkgs.nixlore.dev>
+In-Reply-To: <234232@nixpkgs.nixlore.dev>
+References: <234232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234235/commits/0d2981488007617e666959b55e43fb1b2c2409f8
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234232#issuecomment-1564547569
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously only .nupkg files directly in the deps directory were copied.
-This is a regression because it breaks `projectReferences = [ ... ];` in
-buildDotnetModule.
----
- .../build-support/dotnet/make-nuget-source/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+Interesting!  I definitely see no such behavior.
 
-diff --git a/pkgs/build-support/dotnet/make-nuget-source/default.nix b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-index 6bda65f18d58..a23a143ab246 100644
---- a/pkgs/build-support/dotnet/make-nuget-source/default.nix
-+++ b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-@@ -15,12 +15,10 @@ let
-     buildCommand = ''
-       mkdir -p $out/{lib,share}
- 
--      (
--        shopt -s nullglob
--        for nupkg in ${lib.concatMapStringsSep " " (dep: "\"${dep}\"/*.nupkg") deps}; do
--          cp --no-clobber "$nupkg" $out/lib
--        done
--      )
-+      # use -L to follow symbolic links. When `projectReferences` is used in
-+      # buildDotnetModule, one of the deps will be a symlink farm.
-+      find -L ${lib.concatStringsSep " " deps} -type f -name '*.nupkg' -exec \
-+        cp --no-clobber '{}' $out/lib ';'
- 
-       # Generates a list of all licenses' spdx ids, if available.
-       # Note that this currently ignores any license provided in plain text (e.g. "LICENSE.txt")
+modprobe/rmmod of `kheaders` is indirectly caused by the `execsnoop` tool, that's just how BCC (BPF Compiler Collection) works (every tool compiles an injector program when started, and the injector source needs the headers of the running kernel to do its thing).
+
+The only suspicious part of your setup that I can see is the Zen kernel.  I wonder if there are known problems with the Zen kernels and BPF in general or BCC in particular?  Could you try a vanilla kernel?
