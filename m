@@ -1,17 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/syncthing: turn into RFC42 style settings
-Date: Fri, 26 May 2023 12:00:49 +0000
-Message-ID: <233386.c1564284892@nixpkgs.nixlore.dev>
-In-Reply-To: <233386@nixpkgs.nixlore.dev>
-References: <233386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 15.11.3 -> 15.11.5
+Date: Fri, 26 May 2023 12:17:02 +0000
+Message-ID: <233373.c1564305645@nixpkgs.nixlore.dev>
+In-Reply-To: <233373@nixpkgs.nixlore.dev>
+References: <233373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233386#issuecomment-1564284892
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233373#issuecomment-1564305645
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want this to go anywhere, please bring this PR down to the bare minimum needed to support arbitrary settings. A couple `freeformType`s should do, we can think about reorganising the module and when exactly `syncthing-init` should be enabled later.
-
-`converge (filterAttrsRecursive ...` is an abomination and I'm a bit worried that everyone seems fine with it.
+15.11.5 is present in `release-23.05` because it got merged just before the branch-off.
