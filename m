@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 15.11.3 -> 15.11.5
-Date: Fri, 26 May 2023 07:01:31 +0000
-Message-ID: <233373.c1563900330@nixpkgs.nixlore.dev>
-In-Reply-To: <233373@nixpkgs.nixlore.dev>
-References: <233373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: fix decrypting credentials after update
+Date: Fri, 26 May 2023 09:14:53 +0000
+Message-ID: <233369.c1564077235@nixpkgs.nixlore.dev>
+In-Reply-To: <233369@nixpkgs.nixlore.dev>
+References: <233369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233373#issuecomment-1563900330
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233369#issuecomment-1564077235
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still needs a backport for 23.05, and ideally also backport whatever is causing the conflict.
+Any comments? Anyone? I'm inclined to merge this unless there are objections.
