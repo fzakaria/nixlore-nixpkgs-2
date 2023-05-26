@@ -1,44 +1,131 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svp-bin: init at 4.5.210-2
-Date: Fri, 26 May 2023 19:16:54 +0000
-Message-ID: <234281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svp-bin: init at 4.5.210-2
+Date: Fri, 26 May 2023 19:16:55 +0000
+Message-ID: <234281.patch.cd6c229aa38a@nixpkgs.nixlore.dev>
+In-Reply-To: <234281@nixpkgs.nixlore.dev>
+References: <234281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234281/commits/cd6c229aa38a997ecb4317c2566d5b364c2db099
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-> SVP converts any video to 60 fps (and even higher) and performs this in real time right in your favorite video player.
-
-https://www.svp-team.com/
-
-Currently `SVPManager` segfaults, but opening this PR so maybe someone can figure out what is happening.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234281
-base-commit: 623ad1f64fd9a71d4f79a2ea506bb01c80d216c5
+ pkgs/applications/video/svp-bin/default.nix | 92 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 94 insertions(+)
+ create mode 100644 pkgs/applications/video/svp-bin/default.nix
+
+diff --git a/pkgs/applications/video/svp-bin/default.nix b/pkgs/applications/video/svp-bin/default.nix
+new file mode 100644
+index 000000000000..83fd32a2d9a1
+--- /dev/null
++++ b/pkgs/applications/video/svp-bin/default.nix
+@@ -0,0 +1,92 @@
++{ lib
++, stdenvNoCC
++, autoPatchelfHook
++, avahi
++, fetchurl
++, libusb
++, ocl-icd
++, p7zip
++, python38
++, qtbase
++, vapoursynth
++, wrapQtAppsHook
++, xorg
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "svp-bin";
++  version = "4.5.210";
++  versionSuffix = "-2";
++
++  src = fetchurl {
++    url = "https://www.svp-team.com/files/svp4-linux.${version}${versionSuffix}.tar.bz2";
++    hash = "sha256-dY9uQ9jzTHiN2XSnOrXtHD11IIJW6t9BUzGGQFfZ+yg=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    wrapQtAppsHook
++    p7zip
++  ];
++
++  buildInputs = [
++    avahi
++    libusb
++    ocl-icd
++    python38
++    qtbase
++    vapoursynth
++    xorg.libX11
++  ];
++
++  dontStrip = true;
++
++  # Work around the "unpacker appears to have produced no directories"
++  sourceRoot = ".";
++
++  postUnpack = ''
++    echo "Finding 7z archives in installer..."
++    grep --only-matching --byte-offset --binary --text  $'7z\xBC\xAF\x27\x1C' "svp4-linux-64.run" |
++      cut -f1 -d: |
++      while read ofs; do dd if="svp4-linux-64.run" bs=1M iflag=skip_bytes status=none skip=$ofs of="bin-$ofs.7z"; done
++
++    echo "Extracting 7z archives from installer..."
++    for f in *.7z; do
++      7z -bd -bb0 -y x -o"extracted/" "$f" || true
++    done
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out"/{opt/svp,/bin,/share/licenses/svp}
++    mv "extracted/licenses" "$out/share/licenses/"
++    mv "extracted/"* "$out/opt/"
++    ln -s "$out/opt/SVPManager" "$out/bin/SVPManager"
++
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    patchelf \
++      --replace-needed "libQtWebApp.so.1" \
++      "$out/opt/extensions/libQtWebApp.so" \
++      "$out/opt/extensions/libsvpcast.so"
++    patchelf \
++      --replace-needed "libQtZeroConf.so.1" \
++      "$out/opt/extensions/libQtZeroConf.so" \
++      "$out/opt/extensions/libsvpcast.so"
++    patchelf \
++      --replace-needed "libPythonQt.so.1" \
++      "$out/opt/extensions/libPythonQt.so" \
++      "$out/opt/extensions/libsvptube.so"
++  '';
++
++  meta = with lib; {
++    description = "SmoothVideo Project converts any video to 60 fps (and even higher) in real time";
++    homepage = "https://www.svp-team.com/";
++    license = licenses.unfree;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ thiagokokada ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d54dd0a911f3..6100ea5d5a98 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1721,6 +1721,8 @@ with pkgs;
+ 
+   supermin = callPackage ../tools/virtualization/supermin { };
+ 
++  svp-bin = libsForQt5.callPackage ../applications/video/svp-bin { };
++
+   sx-go = callPackage ../tools/security/sx-go { };
+ 
+   systeroid = callPackage ../tools/system/systeroid { };
