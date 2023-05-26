@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pot: init at 0.5.0
-Date: Fri, 26 May 2023 15:53:05 +0000
-Message-ID: <232836.c1564596371@nixpkgs.nixlore.dev>
-In-Reply-To: <232836@nixpkgs.nixlore.dev>
-References: <232836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-broker: Fetch dependencies from tags instead of branches
+Date: Fri, 26 May 2023 18:07:11 +0000
+Message-ID: <232809.c1564746205@nixpkgs.nixlore.dev>
+In-Reply-To: <232809@nixpkgs.nixlore.dev>
+References: <232809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232836#issuecomment-1564596371
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232809#issuecomment-1564746205
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2269
+version should not contain a prefix. Fixed that in #234268
