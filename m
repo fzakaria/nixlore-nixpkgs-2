@@ -1,47 +1,33 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vector: enable sources-dnstap feature
-Date: Fri, 26 May 2023 22:09:28 +0000
-Message-ID: <234310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vector: enable sources-dnstap feature
+Date: Fri, 26 May 2023 22:09:29 +0000
+Message-ID: <234310.patch.fc9211ea940a@nixpkgs.nixlore.dev>
+In-Reply-To: <234310@nixpkgs.nixlore.dev>
+References: <234310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234310/commits/fc9211ea940a2444a647324b74f42f52826853bc
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 This feature is enabled in the official build:
 https://github.com/vectordotdev/vector/blob/v0.30.0/Cargo.toml#L376
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vector
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234310
-base-commit: 3eb0cc7c0b7ecfd5e3ba1c14e148664977759f90
+ pkgs/tools/misc/vector/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
+index 1bf5b6595118..87a1710882f1 100644
+--- a/pkgs/tools/misc/vector/default.nix
++++ b/pkgs/tools/misc/vector/default.nix
+@@ -24,7 +24,7 @@
+   # TODO investigate adding "vrl-cli" and various "vendor-*"
+   # "disk-buffer" is using leveldb TODO: investigate how useful
+   # it would be, perhaps only for massive scale?
+-, features ? ([ "api" "api-client" "enrichment-tables" "sinks" "sources" "transforms" "vrl-cli" ]
++, features ? ([ "api" "api-client" "enrichment-tables" "sinks" "sources" "sources-dnstap" "transforms" "vrl-cli" ]
+     # the second feature flag is passed to the rdkafka dependency
+     # building on linux fails without this feature flag (both x86_64 and AArch64)
+     ++ lib.optionals enableKafka [ "rdkafka?/gssapi-vendored" ]
