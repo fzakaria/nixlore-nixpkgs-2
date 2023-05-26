@@ -1,17 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-utils: 4.19 -> 4.20
-Date: Fri, 26 May 2023 00:15:42 +0000
-Message-ID: <234054.r1444798621@nixpkgs.nixlore.dev>
-In-Reply-To: <234054@nixpkgs.nixlore.dev>
-References: <234054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: replace libxcrypt with libxcrypt-legacy
+Date: Fri, 26 May 2023 00:47:04 +0000
+Message-ID: <233654.c1563670804@nixpkgs.nixlore.dev>
+In-Reply-To: <233654@nixpkgs.nixlore.dev>
+References: <233654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234054#pullrequestreview-1444798621
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233654#issuecomment-1563670804
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/964
