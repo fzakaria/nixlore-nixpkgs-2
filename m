@@ -1,69 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnushogi: refactor, unbreak on darwin
-Date: Fri, 26 May 2023 09:40:14 +0000
-Message-ID: <234184.patch.60849da99ace@nixpkgs.nixlore.dev>
-In-Reply-To: <234184@nixpkgs.nixlore.dev>
-References: <234184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] weston: 11.0.2 -> 12.0.1; clean up; adopt
+Date: Fri, 26 May 2023 09:40:37 +0000
+Message-ID: <234061.rc1206505081@nixpkgs.nixlore.dev>
+In-Reply-To: <234061.rc1206210655@nixpkgs.nixlore.dev>
+References: <234061@nixpkgs.nixlore.dev> <234061.rc1206210655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234184/commits/60849da99ace9040f454eb616488293a63f6b0ab
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234061#discussion_r1206505081
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/gnushogi/default.nix | 27 ++++++++++++++++++---------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+> @@ -1,47 +1,58 @@
+> [...]
+> +, pangoSupport ? true, pango
+> +, pipewireSupport ? true, pipewire
+> +, rdpSupport ? true, freerdp
+> +, remotingSupport ? true, gst_all_1
+> +, vaapiSupport ? true, libva
+> +, vncSupport ? true, aml, neatvnc, pam
+> +, webpSupport ? true, libwebp
+> +, xwaylandSupport ? true, libXcursor, xwayland
 
-diff --git a/pkgs/games/gnushogi/default.nix b/pkgs/games/gnushogi/default.nix
-index ee23585cf645..2557b0571ea9 100644
---- a/pkgs/games/gnushogi/default.nix
-+++ b/pkgs/games/gnushogi/default.nix
-@@ -1,21 +1,31 @@
--{ lib, stdenv, fetchurl, zlib }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, zlib
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "gnushogi";
-   version = "1.4.2";
--  buildInputs = [ zlib ];
- 
-   src = fetchurl {
-     url = "mirror://gnu/gnushogi/${pname}-${version}.tar.gz";
--    sha256 = "0a9bsl2nbnb138lq0h14jfc5xvz7hpb2bcsj4mjn6g1hcsl4ik0y";
-+    hash = "sha256-HsxIqGYwPGNlJVKzJdaF5+9emJMkQIApGmHZZQXVKyk=";
-   };
- 
--  env.LDFLAGS = lib.optionalString (!stdenv.isDarwin) "-Wl,-z,muldefs";
-+  patches = [
-+    (fetchpatch {
-+      url = "https://sources.debian.org/data/main/g/gnushogi/1.4.2-7/debian/patches/01-make-dont-ignore";
-+      hash = "sha256-Aw0zfH+wkj+rQQzKIn6bSilP76YIO27FwJ8n1UzG6ow=";
-+    })
-+    (fetchpatch {
-+      url = "https://sources.debian.org/data/main/g/gnushogi/1.4.2-7/debian/patches/globals";
-+      hash = "sha256-wZJBPMYSz4n1kOyLmR9QOp70650R9xXQUWD5hvaMRok=";
-+    })
-+  ];
- 
--  # Makefile ignores errors, so the build may silently succeed erroneously
--  postBuild = ''
--    test -e gnushogi/gnushogi || { echo "ERROR: no binary produced"; exit 1; }
--  '';
-+  buildInputs = [ zlib ];
- 
-   meta = with lib; {
-     description = "GNU implementation of Shogi, also known as Japanese Chess";
-@@ -23,6 +33,5 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3;
-     maintainers = [ maintainers.ciil ];
-     platforms = platforms.unix;
--    broken = stdenv.isDarwin; # darwin does not support -z muldefs
-   };
- }
+There was no such option before，we never build doc
