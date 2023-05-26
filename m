@@ -1,15 +1,27 @@
-From: "ehllie" <ehllie@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint_d: repackage using buildNpmPackage
-Date: Fri, 26 May 2023 08:01:41 +0000
-Message-ID: <234166.c1563972415@nixpkgs.nixlore.dev>
-In-Reply-To: <234166@nixpkgs.nixlore.dev>
-References: <234166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: update CUDA capabilities for v2.0.1 release
+Date: Fri, 26 May 2023 08:02:42 +0000
+Message-ID: <234085.rc1206381135@nixpkgs.nixlore.dev>
+In-Reply-To: <234085.rc1206375955@nixpkgs.nixlore.dev>
+References: <234085@nixpkgs.nixlore.dev> <234085.rc1206375955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234166#issuecomment-1563972415
-X-GitHub-Login: ehllie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234085#discussion_r1206381135
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed the aliases have a comment next to them indicating when they were added. Are they supposed to be the time the change gets merged into nixpkgs, in which case I can't tell make that comment when creating the PR, or just when the PR gets submitted?
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -65,10 +65,10 @@ assert !cudaSupport || magma.cudaPackages.cudatoolkit == cudatoolkit;
+> [...]
+>    setBool = v: if v then "1" else "0";
+>  
+> -  # https://github.com/pytorch/pytorch/blob/v1.13.1/torch/utils/cpp_extension.py#L1751
+> +  # https://github.com/pytorch/pytorch/blob/v2.0.1/torch/utils/cpp_extension.py#L1744
+>    supportedTorchCudaCapabilities =
+>      let
+> -      real = ["3.5" "3.7" "5.0" "5.2" "5.3" "6.0" "6.1" "6.2" "7.0" "7.2" "7.5" "8.0" "8.6"];
+> +      real = ["3.5" "3.7" "5.0" "5.2" "5.3" "6.0" "6.1" "6.2" "7.0" "7.2" "7.5" "8.0" "8.6" "8.9" "9.0"];
+
+Oh right, I forget, we do use defaults from `cudaFlags`, it's a question of whether to respect upstream's `supported_arches` list (whose purpose is unclear to me)
