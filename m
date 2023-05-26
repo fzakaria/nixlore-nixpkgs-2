@@ -1,40 +1,84 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "Moritz 'e1mo' Fromm" <git@e1mo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] privatebin: init at 1.5.2; nixos/privatebin: init, nixosTests.privatebin: init, pbincli: init at 0.3.5
-Date: Fri, 26 May 2023 19:41:28 +0000
-Message-ID: <234287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pbincli: Init at 0.3.5
+Date: Fri, 26 May 2023 19:41:29 +0000
+Message-ID: <234287.patch.987595f86be7@nixpkgs.nixlore.dev>
+In-Reply-To: <234287@nixpkgs.nixlore.dev>
+References: <234287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234287/commits/987595f86be7e9f0ecbdb88871843a9b347c2031
 X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-PrivateBin is an end to end encrypted, zero knoweledge, pastebin service. This PR also adds a module and tests. PBinCLI is a third party client to work with PrivateBin, which is used in tests (I am not motivated to implement the clientside crypto by hand in the tests).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234287
-base-commit: 553f543815a1f58b0f7d40917c930ab82e372117
+ pkgs/tools/misc/pbincli/default.nix | 45 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/tools/misc/pbincli/default.nix
+
+diff --git a/pkgs/tools/misc/pbincli/default.nix b/pkgs/tools/misc/pbincli/default.nix
+new file mode 100644
+index 000000000000..254bf033d71b
+--- /dev/null
++++ b/pkgs/tools/misc/pbincli/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, fetchPypi
++, python3
++, runCommand
++, pbincli
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "PBinCLI";
++  version = "0.3.5";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-z9l4/4GV9/WGoTCVvCy7xD02n9dIjZUbMr/2t8xwa+Q=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pycryptodome
++    sjcl
++    base58
++    requests
++  ];
++
++  pythonImportsCheck = [ "pbincli" ];
++
++  passthru.tests = {
++    binaryWorks = runCommand "${pname}-binary-test" {} ''
++      export PATH=${pbincli}/bin:$PATH
++      pbincli send --help | grep "Send data to PrivateBin instance"
++      pbincli get --help | grep "Get data from PrivateBin instance"
++      pbincli delete --help | grep "Delete paste from PrivateBin instance"
++
++      touch $out
++    '';
++  };
++
++  meta = with lib; {
++    description = "Command line client for PrivateBin";
++    homepage = "https://github.com/r4sas/PBinCLI/";
++    changelog = "https://github.com/r4sas/PBinCLI/releases/tag/${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ e1mo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e332ce77927..600ac8e050b2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34290,6 +34290,8 @@ with pkgs;
+ 
+   pb_cli = callPackage ../tools/misc/pb_cli { };
+ 
++  pbincli = callPackage ../tools/misc/pbincli { };
++
+   capture = callPackage ../tools/misc/capture { };
+ 
+   pbrt = callPackage ../applications/graphics/pbrt { };
