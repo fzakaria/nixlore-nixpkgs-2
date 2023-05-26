@@ -1,43 +1,70 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] acme-dns: init at 1.0; nixos/acme-dns: init; nixos/acme-dns: init
-Date: Fri, 26 May 2023 11:28:32 +0000
-Message-ID: <234207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] acme-dns: init at 1.0
+Date: Fri, 26 May 2023 11:28:33 +0000
+Message-ID: <234207.patch.85f1e0c0402d@nixpkgs.nixlore.dev>
+In-Reply-To: <234207@nixpkgs.nixlore.dev>
+References: <234207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234207/commits/85f1e0c0402d9c16a04f7f12d66e6baafd08a967
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Previously (2020): #83474
-
-https://github.com/joohoi/acme-dns
-> A simplified DNS server with a RESTful HTTP API to provide a simple way to automate ACME DNS challenges.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234207
-base-commit: 8f9c0b433f408857004f67b97b23312779ea521d
+ pkgs/servers/dns/acme-dns/default.nix | 31 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/servers/dns/acme-dns/default.nix
+
+diff --git a/pkgs/servers/dns/acme-dns/default.nix b/pkgs/servers/dns/acme-dns/default.nix
+new file mode 100644
+index 000000000000..d0e146e80fd2
+--- /dev/null
++++ b/pkgs/servers/dns/acme-dns/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "acme-dns";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "joohoi";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-qQwvhouqzkChWeu65epgoeMNqZyAD18T+xqEMgdMbhA=";
++  };
++
++  vendorHash = "sha256-q/P+cH2OihvPxPj2XWeLsTBHzQQABp0zjnof+Ys/qKo=";
++
++  postInstall = ''
++    install -D -m0444 -t $out/lib/systemd/system ./acme-dns.service
++    substituteInPlace $out/lib/systemd/system/acme-dns.service --replace "/usr/local/bin/acme-dns" "$out/bin/acme-dns"
++  '';
++
++  meta = {
++    description = "Limited DNS server to handle ACME DNS challenges easily and securely";
++    homepage = "https://github.com/joohoi/acme-dns";
++    changelog = "https://github.com/joohoi/acme-dns/releases/tag/${src.rev}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ emilylange ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac3acd1fd63b..7015e67a16f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1303,6 +1303,8 @@ with pkgs;
+ 
+   accuraterip-checksum = callPackage ../tools/audio/accuraterip-checksum { };
+ 
++  acme-dns = callPackage ../servers/dns/acme-dns/default.nix { };
++
+   acme-sh = callPackage ../tools/admin/acme-sh { };
+ 
+   acousticbrainz-client = callPackage ../tools/audio/acousticbrainz-client { };
