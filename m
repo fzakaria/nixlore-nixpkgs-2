@@ -1,40 +1,33 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "Victor Freire" <victor@freire.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.ionide.ionide-fsharp: 7.5.2 -> 7.5.4
-Date: Fri, 26 May 2023 15:26:31 +0000
-Message-ID: <234238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.ionide.ionide-fsharp: 7.5.2 -> 7.5.4
+Date: Fri, 26 May 2023 15:26:32 +0000
+Message-ID: <234238.patch.c4433d4ae0ca@nixpkgs.nixlore.dev>
+In-Reply-To: <234238@nixpkgs.nixlore.dev>
+References: <234238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234238/commits/c4433d4ae0cab318d8c02ee7c906863d67eee169
 X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bumps the ionide VS Code extension. I'm running this version daily.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234238
-base-commit: c9bcecf0abb486220c3556b4a0f38aefbbb967b4
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index f252e39a3ee9..f9b7182356fd 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1581,8 +1581,8 @@ let
+         mktplcRef = {
+           name = "Ionide-fsharp";
+           publisher = "Ionide";
+-          version = "7.5.2";
+-          sha256 = "sha256-v2fd2vGaGwRnebKiyjyd/2pgWit0H5lhJT+PXWQq0h4=";
++          version = "7.5.4";
++          sha256 = "sha256-cM3ssUzQnqt5WL8UaLYkrmfHscVa2sGa7/UWLXMIHGg=";
+         };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/Ionide.Ionide-fsharp/changelog";
