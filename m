@@ -1,17 +1,44 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc{6..11}: import a patch into nixpkgs
-Date: Fri, 26 May 2023 11:10:00 +0000
-Message-ID: <234204.c1564229036@nixpkgs.nixlore.dev>
-In-Reply-To: <234204@nixpkgs.nixlore.dev>
-References: <234204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fenics: fixed tests for FIAT
+Date: Fri, 26 May 2023 11:11:43 +0000
+Message-ID: <234205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234204#issuecomment-1564229036
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234205
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was discussed [in #dev chat](https://matrix.to/#/!kjdutkOsheZdjqYmqp:nixos.org/$PZ3vTKt7lUiE4AjBWR94kGkWwTQrASAS5m0_8EYaTQE?via=nixos.org&via=matrix.org&via=nixos.dev).
+###### Description of changes
 
-On 22.11 this would be a huge rebuild, so I guess we can just leave it be.  You only encounter this error if you disable using cache.nixos.org
+Fixed `np.float` deprecation error in the tests of python3.10-fiat.
+
+Hydra: https://hydra.nixos.org/build/220354976
+
+ZHF: https://github.com/NixOS/nixpkgs/issues/230712
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234205
+base-commit: 671cb8e663d83dc38cd275afac60a5eb0449838a
