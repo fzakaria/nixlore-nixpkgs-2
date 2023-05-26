@@ -1,19 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxidized: 0.26.3 -> 0.29.1
-Date: Fri, 26 May 2023 07:21:34 +0000
-Message-ID: <234001.c1563923971@nixpkgs.nixlore.dev>
-In-Reply-To: <234001@nixpkgs.nixlore.dev>
-References: <234001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.33.3 -> 1.34.0
+Date: Fri, 26 May 2023 07:43:00 +0000
+Message-ID: <233989.rc1206357868@nixpkgs.nixlore.dev>
+In-Reply-To: <233989.patch.bf12e00bac0a@nixpkgs.nixlore.dev>
+References: <233989@nixpkgs.nixlore.dev> <233989.patch.bf12e00bac0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234001#issuecomment-1563923971
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233989#discussion_r1206357868
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some notes:
+> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+> @@ -12,23 +13,18 @@
+> [...]
+> -    # upstream uses lld on aarch64-darwin for faster builds
+> -    # within nix lld looks for CoreFoundation rather than CoreFoundation.tbd and fails
+> -    substituteInPlace .cargo/config.toml --replace '"-C", "link-arg=-fuse-ld=lld"' ""
+> -  '';
+> -
+> -  nativeBuildInputs = [ installShellFiles ];
+> +  nativeBuildInputs = [ installShellFiles ] ++
+> +    lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [ rustc.llvmPackages.lld ];
 
-- as it is this is a breaking change and can not be backported
-
-- it would be possible to create a `buildEnv` to continue providing all binaries under the `oxidized` attribute
+Looks like it's breaking the aarch64-darwin build? #234135 doesn't have the issue.
