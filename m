@@ -1,22 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pydeps: 1.12.7 -> 1.12.8
-Date: Fri, 26 May 2023 18:23:11 +0000
-Message-ID: <234257.c1564762222@nixpkgs.nixlore.dev>
-In-Reply-To: <234257@nixpkgs.nixlore.dev>
-References: <234257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] bitcoin: 24.0.1 -> 24.1
+Date: Fri, 26 May 2023 18:23:18 +0000
+Message-ID: <234270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234257#issuecomment-1564762222
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234270
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #232851.
 
-  4 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- pydeps (python310Packages.pydeps)
-- pydeps.dist (python310Packages.pydeps.dist)
-- python311Packages.pydeps
-- python311Packages.pydeps.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234270
+base-commit: 41aabfb21cb6b675d4510da198965e4f5028defe
