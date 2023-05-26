@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 1.8.0 -> 1.9.1
-Date: Fri, 26 May 2023 07:57:37 +0000
-Message-ID: <232778.merged.1685087857@nixpkgs.nixlore.dev>
-In-Reply-To: <232778@nixpkgs.nixlore.dev>
-References: <232778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-touch-detector: add icon
+Date: Fri, 26 May 2023 10:26:27 +0000
+Message-ID: <232889.c1564174731@nixpkgs.nixlore.dev>
+In-Reply-To: <232889@nixpkgs.nixlore.dev>
+References: <232889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232778
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232889#issuecomment-1564174731
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5cde7bfe8c0c6a39e31a4c9cca07e98b100fe80.
+Yup, that looks good.
