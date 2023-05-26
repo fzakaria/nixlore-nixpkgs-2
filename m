@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_6_2: drop
-Date: Fri, 26 May 2023 10:02:13 +0000
-Message-ID: <234188.c1564138439@nixpkgs.nixlore.dev>
-In-Reply-To: <234188@nixpkgs.nixlore.dev>
-References: <234188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] qt6: 6.5.0 -> 6.5.1
+Date: Fri, 26 May 2023 10:03:04 +0000
+Message-ID: <234189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234188#issuecomment-1564138439
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234189
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `zfs/zfsUnstable.latestCompatibleLinuxPackages` attribute still points at 6.2.
+Bot-based backport to `release-23.05`, triggered by a label in #234010.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234189
+base-commit: 551a52bfdd02e7b75be5faf9b42f864112d88654
