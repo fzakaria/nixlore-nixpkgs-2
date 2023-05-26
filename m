@@ -1,39 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux: drop merged patch
-Date: Fri, 26 May 2023 09:10:44 +0000
-Message-ID: <234177.patch.b5236858533b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Backport 233927 to release 22.11
+Date: Fri, 26 May 2023 09:10:56 +0000
+Message-ID: <234177.merged.1685092256@nixpkgs.nixlore.dev>
 In-Reply-To: <234177@nixpkgs.nixlore.dev>
 References: <234177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234177/commits/b5236858533b9b3515028fd0591e18b6189127a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234177
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d64a44465772dfad7bce53cab03872609d4fb456)
----
- pkgs/top-level/linux-kernels.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index ff3639664c61..2ceafbf5e39f 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -164,7 +164,6 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
--        kernelPatches.make-maple-state-reusable-after-mas_empty_area
-         kernelPatches.fix-em-ice-bonding
-       ];
-     };
-@@ -182,7 +181,6 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
--        kernelPatches.make-maple-state-reusable-after-mas_empty_area
-         kernelPatches.fix-em-ice-bonding
-       ];
-     };
+Merged into release-22.11 as 30597543a681b33d124a0ccf98a8ca81e0a4376a.
