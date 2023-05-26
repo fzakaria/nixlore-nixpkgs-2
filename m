@@ -1,42 +1,39 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl8189fs: 2022-10-30 -> 2023-03-27; fix kernel 6.3
-Date: Fri, 26 May 2023 08:49:18 +0000
-Message-ID: <234170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl8189fs: 2022-10-30 -> 2023-03-27
+Date: Fri, 26 May 2023 08:49:19 +0000
+Message-ID: <234170.patch.79ac113a2cff@nixpkgs.nixlore.dev>
+In-Reply-To: <234170@nixpkgs.nixlore.dev>
+References: <234170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234170/commits/79ac113a2cff33d4f3a8f2a04443bfe4449c3f2a
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF: #230712
-
-This should get backported to release-23.05, but I am unsure how to apply the backport label.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234170
-base-commit: 9b6c12635517c9b1040d2bbaf32ca506eda1a62b
+ pkgs/os-specific/linux/rtl8189fs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtl8189fs/default.nix b/pkgs/os-specific/linux/rtl8189fs/default.nix
+index 589408a302b3..67642f11d322 100644
+--- a/pkgs/os-specific/linux/rtl8189fs/default.nix
++++ b/pkgs/os-specific/linux/rtl8189fs/default.nix
+@@ -3,13 +3,13 @@
+ # rtl8189fs is a branch of the rtl8189es driver
+ rtl8189es.overrideAttrs (drv: rec {
+   name = "rtl8189fs-${kernel.version}-${version}";
+-  version = "2022-10-30";
++  version = "2023-03-27";
+ 
+   src = fetchFromGitHub {
+     owner = "jwrdegoede";
+     repo = "rtl8189ES_linux";
+-    rev = "e58bd86c9d9408c648b1246a0dd76b16856ec172";
+-    sha256 = "sha256-KKly72N6ACBTB4CSBM6Q/S1wGMTg5NZA3QYslYPNUr8=";
++    rev = "c223a25b1000d64432eca4201a8f012414dfc7ce";
++    sha256 = "sha256-5b5IshLbWxvmzcKy/xLsqKa3kZpwDQXTQtjqZLHyOCo=";
+   };
+ 
+   meta = with lib; {
