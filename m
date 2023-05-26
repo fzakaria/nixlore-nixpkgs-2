@@ -1,17 +1,20 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flyctl hangs on startup when run under github-runner
-Date: Fri, 26 May 2023 01:27:16 +0000
-Message-ID: <233821.c1563696035@nixpkgs.nixlore.dev>
-In-Reply-To: <233821@nixpkgs.nixlore.dev>
-References: <233821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.langchain: 0.0.179 -> 0.0.180
+Date: Fri, 26 May 2023 01:53:21 +0000
+Message-ID: <234022.r1444863959@nixpkgs.nixlore.dev>
+In-Reply-To: <234022@nixpkgs.nixlore.dev>
+References: <234022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233821#issuecomment-1563696035
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234022#pullrequestreview-1444863959
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<s>Your suggestion brought an idea up - since the github runner is running in an FHS userenv, which includes a chroot-like env, and the program is loading dynamic libraries, might having mismatched libraries cause issues? Concretely, this is an FHS userenv built by nixpkgs release-22.11, used by a dynamically-linked program built with a nixpkgs-unstable toolchain. I believe the versions match up, but that seems like a factor I hadn't tested yet.</s>
+Approved.
 
-Update: Nope, I had tried that, and it didn't trigger the bug. Back to the drawing board!
+@wegank san, thanks for checking "wandb".
+On both of my aarch64/x86-64-darwin, this PR works fine.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
