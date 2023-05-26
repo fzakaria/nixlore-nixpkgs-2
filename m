@@ -1,15 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-touch-detector: add icon
-Date: Fri, 26 May 2023 14:08:07 +0000
-Message-ID: <232889.merged.1685110087@nixpkgs.nixlore.dev>
-In-Reply-To: <232889@nixpkgs.nixlore.dev>
-References: <232889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pot: init at 0.5.0
+Date: Fri, 26 May 2023 15:53:05 +0000
+Message-ID: <232836.c1564596371@nixpkgs.nixlore.dev>
+In-Reply-To: <232836@nixpkgs.nixlore.dev>
+References: <232836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232889
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232836#issuecomment-1564596371
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67a0cb50514676dc6c592d44a324d32edd7302c1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2269
