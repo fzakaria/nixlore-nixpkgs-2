@@ -1,39 +1,40 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nfs-ganesha: 5.1 -> 5.2
-Date: Fri, 26 May 2023 18:31:17 +0000
-Message-ID: <234275.patch.9b7fe8be9e5f@nixpkgs.nixlore.dev>
-In-Reply-To: <234275@nixpkgs.nixlore.dev>
-References: <234275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.faraday-plugins: 1.11.0 -> 1.12.0
+Date: Fri, 26 May 2023 18:32:05 +0000
+Message-ID: <234276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234275/commits/9b7fe8be9e5f8851a4c1d1b220206c44bdfb3fa3
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234276
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04f05e328dbba916b23604eaa59dc9341ad6d2f5)
----
- pkgs/servers/nfs-ganesha/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/infobyte/faraday_plugins/releases/tag/1.12.0
 
-diff --git a/pkgs/servers/nfs-ganesha/default.nix b/pkgs/servers/nfs-ganesha/default.nix
-index 248ad4da1427..87b03a9c5a36 100644
---- a/pkgs/servers/nfs-ganesha/default.nix
-+++ b/pkgs/servers/nfs-ganesha/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nfs-ganesha";
--  version = "5.1";
-+  version = "5.2";
- 
-   src = fetchFromGitHub {
-     owner = "nfs-ganesha";
-     repo = "nfs-ganesha";
-     rev = "V${version}";
--    sha256 = "sha256-yB8DyEWZVcdPMIVpTl687S1WuyBqAt7hszqVrJ9Kraw=";
-+    sha256 = "sha256-xUZ8HZb+QEw1t72dyE8rfp666w6rh8yMGYL4H2vJIwE=";
-   };
- 
-   preConfigure = "cd src";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234276
+base-commit: a367e2ba0a341862db5d3eb9b15206d768fb87bb
