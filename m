@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] emscripten: 3.1.24 -> 3.1.39, binaryen: 112 -> 113
-Date: Fri, 26 May 2023 14:05:41 +0000
-Message-ID: <229718.merged.1685109941@nixpkgs.nixlore.dev>
+Date: Fri, 26 May 2023 14:17:17 +0000
+Message-ID: <229718.c1564466586@nixpkgs.nixlore.dev>
 In-Reply-To: <229718@nixpkgs.nixlore.dev>
 References: <229718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229718
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229718#issuecomment-1564466586
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4890a4a42c2d8c8583e817f50e610999246348cf.
+Many thanks!
