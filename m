@@ -1,85 +1,71 @@
 From: "Tungsten842" <886724vf@anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openrgb: format
-Date: Fri, 26 May 2023 09:45:07 +0000
-Message-ID: <234185.patch.cb4b1fee72e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openrgb: build with qt6
+Date: Fri, 26 May 2023 09:45:08 +0000
+Message-ID: <234185.patch.a5050297fb7b@nixpkgs.nixlore.dev>
 In-Reply-To: <234185@nixpkgs.nixlore.dev>
 References: <234185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234185/commits/cb4b1fee72e6499f16c10034b96dca4f6d1dddb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234185/commits/a5050297fb7bfb153dd97b2187a04f0b261706f9
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/openrgb/default.nix | 52 ++++++++++++++--------
- 1 file changed, 34 insertions(+), 18 deletions(-)
+ pkgs/applications/misc/openrgb/default.nix | 5 ++++-
+ pkgs/top-level/all-packages.nix            | 6 +++---
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
-index bd1664e85ff5..88b1d65aca81 100644
+index 88b1d65aca81..a26b5e03efe7 100644
 --- a/pkgs/applications/misc/openrgb/default.nix
 +++ b/pkgs/applications/misc/openrgb/default.nix
-@@ -1,4 +1,18 @@
--{ lib, stdenv, fetchFromGitLab, qmake, wrapQtAppsHook, libusb1, hidapi, pkg-config, coreutils, mbedtls_2, qtbase, qttools, symlinkJoin, openrgb }:
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, qmake
-+, wrapQtAppsHook
-+, libusb1
-+, hidapi
-+, pkg-config
-+, coreutils
-+, mbedtls_2
-+, qtbase
-+, qttools
-+, symlinkJoin
-+, openrgb
-+}:
+@@ -10,6 +10,7 @@
+ , mbedtls_2
+ , qtbase
+ , qttools
++, qtwayland
+ , symlinkJoin
+ , openrgb
+ }:
+@@ -26,12 +27,14 @@ stdenv.mkDerivation rec {
+   };
  
- stdenv.mkDerivation rec {
-   pname = "openrgb";
-@@ -26,23 +40,25 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ qmake pkg-config wrapQtAppsHook ];
+-  buildInputs = [ libusb1 hidapi mbedtls_2 qtbase qttools ];
++  buildInputs = [ libusb1 hidapi mbedtls_2 qtbase qttools qtwayland ];
+ 
+   postPatch = ''
+     patchShebangs scripts/build-udev-rules.sh
+     substituteInPlace scripts/build-udev-rules.sh \
+       --replace /bin/chmod "${coreutils}/bin/chmod"
++    substituteInPlace OpenRGB.pro \
++      --replace "lrelease" "${qttools.dev}/bin/lrelease"
    '';
  
-   passthru.withPlugins = plugins:
--    let pluginsDir = symlinkJoin {
--      name = "openrgb-plugins";
--      paths = plugins;
--      # Remove all library version symlinks except one,
--      # or they will result in duplicates in the UI.
--      # We leave the one pointing to the actual library, usually the most
--      # qualified one (eg. libOpenRGBHardwareSyncPlugin.so.1.0.0).
--      postBuild = ''
--        for f in $out/lib/*; do
--          if [ "$(dirname $(readlink "$f"))" == "." ]; then
--            rm "$f"
--          fi
--        done
--      '';
--    };
--    in openrgb.overrideAttrs (old: {
--      qmakeFlags = old.qmakeFlags or [] ++ [
-+    let
-+      pluginsDir = symlinkJoin {
-+        name = "openrgb-plugins";
-+        paths = plugins;
-+        # Remove all library version symlinks except one,
-+        # or they will result in duplicates in the UI.
-+        # We leave the one pointing to the actual library, usually the most
-+        # qualified one (eg. libOpenRGBHardwareSyncPlugin.so.1.0.0).
-+        postBuild = ''
-+          for f in $out/lib/*; do
-+            if [ "$(dirname $(readlink "$f"))" == "." ]; then
-+              rm "$f"
-+            fi
-+          done
-+        '';
-+      };
-+    in
-+    openrgb.overrideAttrs (old: {
-+      qmakeFlags = old.qmakeFlags or [ ] ++ [
-         # Welcome to Escape Hell, we have backslashes
-         ''DEFINES+=OPENRGB_EXTRA_PLUGIN_DIRECTORY=\\\""${lib.escape ["\\" "\"" " "] (toString pluginsDir)}/lib\\\""''
-       ];
+   doInstallCheck = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 26e08cfb6996..d43fd0e21973 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10830,16 +10830,16 @@ with pkgs;
+ 
+   openresolv = callPackage ../tools/networking/openresolv { };
+ 
+-  openrgb = libsForQt5.callPackage ../applications/misc/openrgb { };
++  openrgb = qt6Packages.callPackage ../applications/misc/openrgb { };
+ 
+   openrgb-with-all-plugins = openrgb.withPlugins [
+     openrgb-plugin-effects
+     openrgb-plugin-hardwaresync
+   ];
+ 
+-  openrgb-plugin-effects = libsForQt5.callPackage ../applications/misc/openrgb-plugins/effects { };
++  openrgb-plugin-effects = qt6Packages.callPackage ../applications/misc/openrgb-plugins/effects { };
+ 
+-  openrgb-plugin-hardwaresync = libsForQt5.callPackage ../applications/misc/openrgb-plugins/hardwaresync { };
++  openrgb-plugin-hardwaresync = qt6Packages.callPackage ../applications/misc/openrgb-plugins/hardwaresync { };
+ 
+   openrussian-cli = callPackage ../misc/openrussian-cli {
+     lua = lua5_3;
