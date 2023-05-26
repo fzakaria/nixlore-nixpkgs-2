@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreth: 0.12.1 -> 0.12.2
-Date: Fri, 26 May 2023 23:43:09 +0000
-Message-ID: <234325.patch.81c82de9fa0a@nixpkgs.nixlore.dev>
-In-Reply-To: <234325@nixpkgs.nixlore.dev>
-References: <234325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aflplusplus: 2.64c -> 4.06c
+Date: Fri, 26 May 2023 23:43:46 +0000
+Message-ID: <234326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234325/commits/81c82de9fa0a37e966e6a41c567288ca027c0af3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234326
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/coreth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/coreth/default.nix b/pkgs/applications/networking/coreth/default.nix
-index c45ca464a177..f5c00a2257e6 100644
---- a/pkgs/applications/networking/coreth/default.nix
-+++ b/pkgs/applications/networking/coreth/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "coreth";
--  version = "0.12.1";
-+  version = "0.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "ava-labs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Wf4abvBOX98A2IjALkMMOAqDvEtXtLddxhrV2LQM1dU=";
-+    hash = "sha256-WkSZ+7ygg2dkotv3vwTrWaVsSQvgmPJ0xhPCqZdQit8=";
-   };
- 
-   # go mod vendor has a bug, see: golang/go#57529
+https://github.com/AFLplusplus/AFLplusplus/releases/tag/4.06c
+
+Lots of changes between the versions.
+
+Based on work started here: https://github.com/NixOS/nixpkgs/pull/211189
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234326
+base-commit: c3e70a4225e3cf8b528bd11d30c3cfe8e742ce45
