@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: appimageTools.wrapType2 produces bad executable (appimage-exec.sh: No such file or directory)
-Date: Fri, 26 May 2023 06:43:24 +0000
-Message-ID: <234078.c1563883769@nixpkgs.nixlore.dev>
-In-Reply-To: <234078@nixpkgs.nixlore.dev>
-References: <234078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.16.3 -> 0.16.4
+Date: Fri, 26 May 2023 06:51:42 +0000
+Message-ID: <234126.r1445302358@nixpkgs.nixlore.dev>
+In-Reply-To: <234126@nixpkgs.nixlore.dev>
+References: <234126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234078#issuecomment-1563883769
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234126#pullrequestreview-1445302358
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should have already been fixed by https://github.com/NixOS/nixpkgs/pull/233209 which is in unstable. Please update your channels.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
