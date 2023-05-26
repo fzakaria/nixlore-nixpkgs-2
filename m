@@ -1,19 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Reduce netboot image
-Date: Thu, 25 May 2023 19:26:22 +0000
-Message-ID: <171666.c1563402784@nixpkgs.nixlore.dev>
-In-Reply-To: <171666@nixpkgs.nixlore.dev>
-References: <171666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: introduce option to control hibernation
+Date: Fri, 26 May 2023 21:21:15 +0000
+Message-ID: <171680.c1564969970@nixpkgs.nixlore.dev>
+In-Reply-To: <171680@nixpkgs.nixlore.dev>
+References: <171680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171666#issuecomment-1563402784
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171680#issuecomment-1564969970
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased PR.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> man should not be split from binaries unless it's been tested that `man $command` still works in `nix-shell`. 
-
-I'll try to check later.
+https://discourse.nixos.org/t/hibernate-doesnt-work-anymore/24673/12
