@@ -1,46 +1,27 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: cudaPackages: GPU-enabled tests
-Date: Fri, 26 May 2023 18:02:33 +0000
-Message-ID: <225912.c1564739123@nixpkgs.nixlore.dev>
+Date: Fri, 26 May 2023 18:33:02 +0000
+Message-ID: <225912.c1564777188@nixpkgs.nixlore.dev>
 In-Reply-To: <225912@nixpkgs.nixlore.dev>
 References: <225912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225912#issuecomment-1564739123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225912#issuecomment-1564777188
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this works! Cf. https://gist.github.com/SomeoneSerge/4832997ab09e4e71301e5469eec3066a
+The next step could be to prepare a PR, introducing
 
-On a correctly configured builder, declaring an `expose-cuda` feature:
+- [ ] A NixOS module that adds the required `nix.settings.system-features` and adds/extends the `nix.settings.pre-build-hook`
+- [ ] The very basic "GPU can be detected" passthru tests:
+  - [ ] `nvmlInit()`
+  - [ ] `torch.cuda.is_available()`
+  - [ ] `tf.config.list_physical_devices('GPU')`
+  - [ ] ...
+  - [ ] [Optional] Just to make the case more appealing to people and to test how far we can go: it would be really nice to code up a NixOS test that runs blender in a virtual machine, goes `Edit -> Preferences -> System -> CUDA` and confirms that there's a GPU in the list 🙃
 
-```console
-❯ nix build --file with-cuda.nix python3Packages.pynvml.tests.testNvmlInit  -L
-...
-python3.10-pynvml> running install tests
-python3.10-pynvml> enter: nvmlInit
-python3.10-pynvml> pynvml.nvmlInit()=None
-python3.10-pynvml> exit: nvmlInit
-...
-python3.10-pynvml> Check whether the following modules can be imported: pynvml pynvml.smi
-```
-
-A builder doesn't declare `expose-cuda`:
-
-```console
-❯ nix build --file with-my-cuda.nix python3Packages.pynvml.tests.testNvmlInit  -L --rebuild
-error: a 'x86_64-linux' with features {expose-cuda} is required to build '/nix/store/94vw78sgh3y92bx3rmk62cdgg9nakkrx-python3.10-pynvml-11.5.0.drv', but I am a 'x86_64-linux' with features {benchmark, big-parallel, ca-derivations, kvm, nixos-test}
-```
-
-Behaviour when `expose-cuda` is set but `/dev` mounts are misconfigured:
-
-```console
-❯ nix build --file with-cuda.nix python3Packages.pynvml.tests.testNvmlInit  -L
-python3.10-pynvml> enter: nvmlInit
-python3.10-pynvml> Driver Not Loaded
-python3.10-pynvml> exit: nvmlInit
-...
-python3.10-pynvml> pynvml.nvml.NVMLError_Uninitialized: Uninitialized
-```
+We should expect a "why don't you do it in a flake" response, among other things.
+Personally, I think it's very interesting to have everything set in nixpkgs and to benefit from its monorepo structure.
+Without it the effort gets sparse
