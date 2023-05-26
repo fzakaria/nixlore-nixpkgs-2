@@ -1,53 +1,22 @@
-From: "Patrizio Bekerle" <patrizio@bekerle.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes: use system botan
-Date: Fri, 26 May 2023 12:39:16 +0000
-Message-ID: <234220.patch.14df2b8df8fc@nixpkgs.nixlore.dev>
-In-Reply-To: <234220@nixpkgs.nixlore.dev>
-References: <234220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fenics: fixed tests for FIAT
+Date: Fri, 26 May 2023 12:41:06 +0000
+Message-ID: <234205.c1564333080@nixpkgs.nixlore.dev>
+In-Reply-To: <234205@nixpkgs.nixlore.dev>
+References: <234205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234220/commits/14df2b8df8fcf0c95d7ece2ef7e988eb0b429661
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234205#issuecomment-1564333080
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/qownnotes/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Result of `nixpkgs-review pr 234205` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-index 298809903fb0..4b0e16591a2f 100644
---- a/pkgs/applications/office/qownnotes/default.nix
-+++ b/pkgs/applications/office/qownnotes/default.nix
-@@ -11,6 +11,8 @@
- , qt5compat
- , makeWrapper
- , wrapQtAppsHook
-+, botan2
-+, pkg-config
- }:
- 
- let
-@@ -30,6 +32,7 @@ stdenv.mkDerivation {
-     qmake
-     qttools
-     wrapQtAppsHook
-+    pkg-config
-   ] ++ lib.optionals stdenv.isDarwin [ makeWrapper ];
- 
-   buildInputs = [
-@@ -38,8 +41,13 @@ stdenv.mkDerivation {
-     qtsvg
-     qtwebsockets
-     qt5compat
-+    botan2
-   ] ++ lib.optionals stdenv.isLinux [ qtwayland ];
- 
-+  qmakeFlags = [
-+    "USE_SYSTEM_BOTAN=1"
-+  ];
-+
-   postInstall =
-   # Create a lowercase symlink for Linux
-   lib.optionalString stdenv.isLinux ''
+  4 packages built:
+
+- python310Packages.fenics
+- python310Packages.fenics.dist
+- python311Packages.fenics
+- python311Packages.fenics.dist
