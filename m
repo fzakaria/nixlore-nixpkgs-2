@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatcam: fix build
-Date: Fri, 26 May 2023 21:00:27 +0000
-Message-ID: <234283.merged.1685134827@nixpkgs.nixlore.dev>
-In-Reply-To: <234283@nixpkgs.nixlore.dev>
-References: <234283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] flatcam: fix build
+Date: Fri, 26 May 2023 21:01:04 +0000
+Message-ID: <234300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234283
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234300
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22f90176dc834b45768a5afe16c00aced4241758.
+Bot-based backport to `release-23.05`, triggered by a label in #234283.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234300
+base-commit: e996ea9d5d7085cedddf76136963ccf8af55bfc0
