@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_epiphany:_44.2_=E2=86=92_44.3?=
-Date: Fri, 26 May 2023 14:18:37 +0000
-Message-ID: <234118.r1446341022@nixpkgs.nixlore.dev>
-In-Reply-To: <234118@nixpkgs.nixlore.dev>
-References: <234118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: fix build with Darwin sandbox enabled
+Date: Fri, 26 May 2023 14:21:50 +0000
+Message-ID: <234106.merged.1685110910@nixpkgs.nixlore.dev>
+In-Reply-To: <234106@nixpkgs.nixlore.dev>
+References: <234106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234118#pullrequestreview-1446341022
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234106
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changelog looks okay. Thanks.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Merged into staging as 64991e597b9a8a5acbbfefa57621512cb2230f45.
