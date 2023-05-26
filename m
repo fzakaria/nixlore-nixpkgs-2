@@ -1,15 +1,30 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "alexjp" <alexjp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.virtual=5Fdom:_0.15.0_=E2=86=92_0?= =?utf-8?q?.15.1?=
-Date: Fri, 26 May 2023 16:49:01 +0000
-Message-ID: <234049.c1564660511@nixpkgs.nixlore.dev>
-In-Reply-To: <234049@nixpkgs.nixlore.dev>
-References: <234049@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sddm-unstable
+Date: Fri, 26 May 2023 17:10:21 +0000
+Message-ID: <233965.c1564686282@nixpkgs.nixlore.dev>
+In-Reply-To: <233965@nixpkgs.nixlore.dev>
+References: <233965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234049#issuecomment-1564660511
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233965#issuecomment-1564686282
+X-GitHub-Login: alexjp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was getting weird output when building with 4.14, I have however not had the time to investigate it further
+nice :)
+
+may I add a request also for a sddm.wayland module option that adds to the sddm.conf: 
+
+```
+[General]
+DisplayServer=wayland
+GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell
+
+[Wayland]
+CompositorCommand=kwin_wayland_wrapper --no-kactivities --no-lockscreen --locale1
+```
+
+or similar (this is just what I am using).
+
+sddm wayland has been working fine for the past few months or so, even with multiple monitors.
