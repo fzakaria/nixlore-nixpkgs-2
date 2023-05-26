@@ -1,48 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] innernet: migrate to bindgenHook
-Date: Fri, 26 May 2023 19:38:17 +0000
-Message-ID: <234286.patch.86cd1b3f6f2d@nixpkgs.nixlore.dev>
-In-Reply-To: <234286@nixpkgs.nixlore.dev>
-References: <234286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] privatebin: init at 1.5.2; nixos/privatebin: init, nixosTests.privatebin: init, pbincli: init at 0.3.5
+Date: Fri, 26 May 2023 19:41:28 +0000
+Message-ID: <234287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234286/commits/86cd1b3f6f2dd147235510b1e53579698e3198a1
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234287
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/innernet/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/innernet/default.nix b/pkgs/tools/networking/innernet/default.nix
-index 8c7660f695f6..0c705725d678 100644
---- a/pkgs/tools/networking/innernet/default.nix
-+++ b/pkgs/tools/networking/innernet/default.nix
-@@ -2,7 +2,6 @@
- , stdenv
- , rustPlatform
- , fetchFromGitHub
--, llvmPackages
- , sqlite
- , installShellFiles
- , Security
-@@ -23,15 +22,12 @@ rustPlatform.buildRustPackage rec {
-   };
-   cargoSha256 = "sha256-qQ6yRI0rNxV/TRZHCR69h6kx6L2Wp75ziw+B2P8LZmE=";
- 
--  nativeBuildInputs = with llvmPackages; [
--    llvm
--    clang
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-     installShellFiles
-   ];
-   buildInputs = [ sqlite ] ++ lib.optionals stdenv.isDarwin [ Security libiconv ];
- 
--  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
--
-   postInstall = ''
-     installManPage doc/innernet-server.8.gz
-     installManPage doc/innernet.8.gz
+PrivateBin is an end to end encrypted, zero knoweledge, pastebin service. This PR also adds a module and tests. PBinCLI is a third party client to work with PrivateBin, which is used in tests (I am not motivated to implement the clientside crypto by hand in the tests).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234287
+base-commit: 553f543815a1f58b0f7d40917c930ab82e372117
