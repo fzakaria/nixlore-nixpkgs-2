@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensmt: 2.5.0 -> 2.5.1
-Date: Fri, 26 May 2023 22:31:12 +0000
-Message-ID: <234313.patch.b954ef286d27@nixpkgs.nixlore.dev>
-In-Reply-To: <234313@nixpkgs.nixlore.dev>
-References: <234313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_6_3: build with rust support
+Date: Fri, 26 May 2023 22:38:10 +0000
+Message-ID: <234311.rc1207441438@nixpkgs.nixlore.dev>
+In-Reply-To: <234311.patch.439b801c272f@nixpkgs.nixlore.dev>
+References: <234311@nixpkgs.nixlore.dev> <234311.patch.439b801c272f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234313/commits/b954ef286d275c6720874f62380e0922a8fc5bd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234311#discussion_r1207441438
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/opensmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+> @@ -71,4 +71,17 @@
+>        hash = "sha256-DYPWgraXPNeFkjtuDYkFXHnCJ4yDewrukM2CCAqC2BE=";
+>      };
+>    };
+> +
+> +  rust-bindgen-version = rec {
 
-diff --git a/pkgs/applications/science/logic/opensmt/default.nix b/pkgs/applications/science/logic/opensmt/default.nix
-index 4bc98d5cacdf..28fd83236845 100644
---- a/pkgs/applications/science/logic/opensmt/default.nix
-+++ b/pkgs/applications/science/logic/opensmt/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opensmt";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "usi-verification-and-security";
-     repo = "opensmt";
-     rev = "v${version}";
--    sha256 = "sha256-+u0Go+QU56mmV1G+m+sDOhi3QaWveZILS9fWv8THoWc=";
-+    sha256 = "sha256-XwrhqxDunao4uyUyBhDgGdMjRlmetke77Zmb7za+Aes=";
-   };
- 
-   nativeBuildInputs = [ cmake bison flex ];
+Can you add a comment where a good source for these patches is for posterity?
+
+nit: The `rec` seems to be a copy'n'paste issue.
