@@ -1,15 +1,37 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update yayayayaka
+Subject: =?utf-8?q?[PATCH_3/3]_evolution-ews:_3.48.1_=E2=86=92_3.48.2?=
 Date: Fri, 26 May 2023 13:42:29 +0000
-Message-ID: <234209.merged.1685108549@nixpkgs.nixlore.dev>
-In-Reply-To: <234209@nixpkgs.nixlore.dev>
-References: <234209@nixpkgs.nixlore.dev>
+Message-ID: <234226.patch.c3ec28037009@nixpkgs.nixlore.dev>
+In-Reply-To: <234226@nixpkgs.nixlore.dev>
+References: <234226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234209
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234226/commits/c3ec28037009adef0074d25961672dcd77b04863
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1aca05b5e347fb456173d35d39fe131deef9ac23.
+https://gitlab.gnome.org/GNOME/evolution-ews/-/compare/3.48.1...3.48.2
+---
+ .../mailreaders/evolution/evolution-ews/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
+index 57596342e22f..ca565423530a 100644
+--- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
++++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
+@@ -22,11 +22,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "evolution-ews";
+-  version = "3.48.1";
++  version = "3.48.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "vqakEdZAHXOqTh3oHUN5LwPAQ54DBZxVSn+YTEptmtg=";
++    sha256 = "UE2YAPW6vMXBcO9QxUZOTrwSAOQZAs2mn+j6v/L7cMA=";
+   };
+ 
+   patches = [
