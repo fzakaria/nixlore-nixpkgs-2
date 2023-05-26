@@ -1,42 +1,41 @@
-From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
+From: "cameronfyfe" <cameron.j.fyfe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protoc-gen-rust: 3.1.0 -> 3.2.0
-Date: Fri, 26 May 2023 14:54:48 +0000
-Message-ID: <234233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protoc-gen-rust: 3.1.0 -> 3.2.0
+Date: Fri, 26 May 2023 14:54:49 +0000
+Message-ID: <234233.patch.362e356c7156@nixpkgs.nixlore.dev>
+In-Reply-To: <234233@nixpkgs.nixlore.dev>
+References: <234233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234233/commits/362e356c71564883ffaa94c49a97be5d6a10bac7
 X-GitHub-Login: cameronfyfe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to latest version.
-
-https://github.com/stepancheg/rust-protobuf/releases/tag/v3.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234233
-base-commit: 0d497d938046dce607171838fbad8170c8a514f9
+ pkgs/development/tools/protoc-gen-rust/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/protoc-gen-rust/default.nix b/pkgs/development/tools/protoc-gen-rust/default.nix
+index 4ddc2fdb8c65..7a1dcb4b3e48 100644
+--- a/pkgs/development/tools/protoc-gen-rust/default.nix
++++ b/pkgs/development/tools/protoc-gen-rust/default.nix
+@@ -6,15 +6,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "protoc-gen-rust";
+-  version = "3.1.0";
++  version = "3.2.0";
+ 
+   src = fetchCrate {
+     inherit version;
+     pname = "protobuf-codegen";
+-    sha256 = "sha256-DaydUuENqmN812BgQmpewRPhkq9lT6+g+VPuytLc25Y=";
++    sha256 = "sha256-9Rf7GI/qxoqlISD169TJwUVAdJn8TpxTXDNxiQra2UY=";
+   };
+ 
+-  cargoSha256 = "sha256-kzc2Wd+Y3mNmOHxRj5R1LIbvXz5NyGcRnz2e0jdfdPg=";
++  cargoSha256 = "sha256-i1ZIEbU6tw7xA1w+ffD/h1HIkOwVep9wQJys9Bydvv0=";
+ 
+   cargoBuildFlags = ["--bin" pname];
+ 
