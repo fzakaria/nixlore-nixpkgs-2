@@ -1,17 +1,17 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] python3Packages.pymanopt: marked as broken
-Date: Fri, 26 May 2023 09:19:46 +0000
-Message-ID: <234080.r1445759901@nixpkgs.nixlore.dev>
-In-Reply-To: <234080@nixpkgs.nixlore.dev>
-References: <234080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: fix CVE-2023-1972
+Date: Fri, 26 May 2023 09:20:05 +0000
+Message-ID: <234152.c1564084843@nixpkgs.nixlore.dev>
+In-Reply-To: <234152@nixpkgs.nixlore.dev>
+References: <234152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234080#pullrequestreview-1445759901
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234152#issuecomment-1564084843
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I'd like to make sure ofborg tests pass before setting this ready for review.
 
-Reviewed-by: yl3dy <yl3dy@users.noreply.github.com>
+Aha, makes sense. A word of caution: given that it's a stdenv package the chance is high that tests will timeout.
