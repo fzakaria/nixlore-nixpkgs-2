@@ -1,27 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cudaPackages.cudnn: version bumps; remove patch from name
-Date: Fri, 26 May 2023 14:49:49 +0000
-Message-ID: <233851.rc1206903944@nixpkgs.nixlore.dev>
-In-Reply-To: <233851.rc1206407725@nixpkgs.nixlore.dev>
-References: <233851@nixpkgs.nixlore.dev> <233851.rc1206407725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctest: 2.4.9 -> 2.4.11
+Date: Fri, 26 May 2023 14:56:18 +0000
+Message-ID: <233741.c1564517342@nixpkgs.nixlore.dev>
+In-Reply-To: <233741@nixpkgs.nixlore.dev>
+References: <233741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233851#discussion_r1206903944
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233741#issuecomment-1564517342
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/extension.nix b/pkgs/development/libraries/science/math/cudnn/extension.nix
-> @@ -11,29 +11,23 @@
-> [...]
-> -  # majorMinorPatch :: String -> String
-> -  majorMinorPatch = (trivial.flip trivial.pipe) [
-> -    (versions.splitVersion)
-> -    (lists.take 3)
-> -    (strings.concatStringsSep ".")
-> -  ];
-> +  inherit (prev.lib) attrsets lists versions;
-> +  inherit (prev.lib.strings) replaceStrings versionAtLeast versionOlder;
+```
+14 packages failed to build:
+paperwork paperwork.dist python310Packages.paperwork-backend python310Packages.paperwork-backend.dist python310Packages.paperwork-shell python310Packages.paperwork-shell.dist python310Packages.xtensor-python python310Packages.xtensor-python.dist python311Packages.paperwork-backend python311Packages.paperwork-backend.dist python311Packages.paperwork-shell python311Packages.paperwork-shell.dist python311Packages.xtensor-python python311Packages.xtensor-python.dist
 
-(Happily using the top-level attribute and not looking inside the Pandora box 😆)
+86 packages built:
+adl anime-downloader anime-downloader.dist apostrophe atomic-operator atomic-operator.dist doctest ibus-engines.uniemoji ledger-autosync ledger-autosync.dist paperless-ngx poetry poetry.dist poetryPlugins.poetry-audit-plugin poetryPlugins.poetry-audit-plugin.dist poetryPlugins.poetry-plugin-up poetryPlugins.poetry-plugin-up.dist puddletag puddletag.dist pynitrokey pynitrokey.dist python310Packages.autofaiss python310Packages.autofaiss.dist python310Packages.cleo python310Packages.cleo.dist python310Packages.fire python310Packages.fire.dist python310Packages.fuzzywuzzy python310Packages.fuzzywuzzy.dist python310Packages.jiwer python310Packages.jiwer.dist python310Packages.levenshtein python310Packages.levenshtein.dist python310Packages.nkdfu python310Packages.nkdfu.dist python310Packages.rapidfuzz python310Packages.rapidfuzz.dist python310Packages.syncedlyrics python310Packages.syncedlyrics.dist python310Packages.thefuzz python310Packages.thefuzz.dist trytond trytond.dist python310Packages.videocr python310Packages.videocr.dist python311Packages.autofaiss python311Packages.autofaiss.dist python311Packages.cleo python311Packages.cleo.dist python311Packages.fire python311Packages.fire.dist python311Packages.fuzzywuzzy python311Packages.fuzzywuzzy.dist python311Packages.jiwer python311Packages.jiwer.dist python311Packages.levenshtein python311Packages.levenshtein.dist python311Packages.nkdfu python311Packages.nkdfu.dist python311Packages.rapidfuzz python311Packages.rapidfuzz.dist python311Packages.syncedlyrics python311Packages.syncedlyrics.dist python311Packages.thefuzz python311Packages.thefuzz.dist python311Packages.trytond python311Packages.trytond.dist python311Packages.videocr python311Packages.videocr.dist spotdl spotdl.dist sublime-music sublime-music.dist sycl-info taskflow ulauncher ulauncher.dist wayfire wayfirePlugins.wayfire wayfirePlugins.wf-shell wayfireApplications-unwrapped.wcm wcm wf-config xeus xtensor xtl
+```
