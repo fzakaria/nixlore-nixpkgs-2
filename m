@@ -1,23 +1,24 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woob: 3.5 -> 3.6
-Date: Fri, 26 May 2023 17:01:54 +0000
-Message-ID: <234251.c1564676253@nixpkgs.nixlore.dev>
-In-Reply-To: <234251@nixpkgs.nixlore.dev>
-References: <234251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pysigma-backend-insightidr: 0.1.8 -> 0.1.9
+Date: Fri, 26 May 2023 17:04:04 +0000
+Message-ID: <234261.c1564678897@nixpkgs.nixlore.dev>
+In-Reply-To: <234261@nixpkgs.nixlore.dev>
+References: <234261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234251#issuecomment-1564676253
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234261#issuecomment-1564678897
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234251` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 234261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built:
+  6 packages built:
 
-- kmymoney
-- python310Packages.woob
-- python310Packages.woob.dist
-- python311Packages.woob
-- python311Packages.woob.dist
+- python310Packages.pysigma-backend-insightidr
+- python310Packages.pysigma-backend-insightidr.dist
+- python311Packages.pysigma-backend-insightidr
+- python311Packages.pysigma-backend-insightidr.dist
+- sigma-cli
+- sigma-cli.dist
