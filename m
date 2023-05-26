@@ -1,90 +1,46 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fiona: 1.9.1 -> 1.9.4
-Date: Fri, 26 May 2023 15:11:49 +0000
-Message-ID: <234234.patch.3b3e8d90e1fb@nixpkgs.nixlore.dev>
-In-Reply-To: <234234@nixpkgs.nixlore.dev>
-References: <234234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildDotnetModule: fix `projectReferences = [ ... ]`
+Date: Fri, 26 May 2023 15:16:15 +0000
+Message-ID: <234235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234234/commits/3b3e8d90e1fb9915b0762d7572680e85dc9c1590
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234235
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* setuptools is removed from propagatedBuildInputs due to Fiona 1.9.2
-dropping runtime dependency on setuptools.
-See: https://github.com/Toblerity/Fiona/releases/tag/1.9.2
+###### Description of changes
 
-* broken "test_append_memoryfile_drivers" test is disabled.
-See: https://github.com/Toblerity/Fiona/issues/1273
+#229851 broke the projectReferences feature of buildDotnetModule. The new `mkNugetSource` only considers *.nupkg files in the base directory of each dependency, but `nuget init` also considered subdirectories.
 
-* tests with 'gdal' marker are disabled, because they don't test Fiona
-  functionality. They are used to check GDAL driver capabilities.
+When setting `projectReferences` the *.nupkg files of the referenced project will be [placed in the `/share` subdirectory](https://github.com/NixOS/nixpkgs/blob/0d497d938046dce607171838fbad8170c8a514f9/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh#L33-L36). Therefore `mkNugetSource` must also search for *.nupkg files in subdirectories.
+
+This PR also adds a test for the projectReferecenes feature, since it's otherwise unused in nixpkgs.
+
+cc: @imsofi
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable: (`tests.dotnet`)
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/fiona/default.nix          | 27 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fiona/default.nix b/pkgs/development/python-modules/fiona/default.nix
-index 3e9430ef318b..7ce0623e91dd 100644
---- a/pkgs/development/python-modules/fiona/default.nix
-+++ b/pkgs/development/python-modules/fiona/default.nix
-@@ -19,17 +19,16 @@
- 
- buildPythonPackage rec {
-   pname = "fiona";
--  version = "1.9.1";
-+  version = "1.9.4";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
--  format = "pyproject";
--
-   src = fetchFromGitHub {
-     owner = "Toblerity";
-     repo = "Fiona";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2CGLkgnpCAh9G+ILol5tmRj9S6/XeKk8eLzGEODiyP8=";
-+    hash = "sha256-v4kTjoGu4AiEepBrGyY1e1OFC1eCk/U6f8XA/vtfY0E=";
-   };
- 
-   nativeBuildInputs = [
-@@ -49,7 +48,6 @@ buildPythonPackage rec {
-     cligj
-     click-plugins
-     munch
--    setuptools
-   ];
- 
-   passthru.optional-dependencies = {
-@@ -66,12 +64,27 @@ buildPythonPackage rec {
-     rm -r fiona # prevent importing local fiona
-   '';
- 
-+  pytestFlagsArray = [
-+    # Tests with gdal marker do not test the functionality of Fiona,
-+    # but they are used to check GDAL driver capabilities.
-+    "-m 'not gdal'"
-+  ];
-+
-   disabledTests = [
-     # Some tests access network, others test packaging
--    "http" "https" "wheel"
-+    "http"
-+    "https"
-+    "wheel"
-+
-+    # see: https://github.com/Toblerity/Fiona/issues/1273
-+    "test_append_memoryfile_drivers"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "fiona"
-   ];
- 
--  pythonImportsCheck = [ "fiona" ];
-+  doInstallCheck = true;
- 
-   meta = with lib; {
-     changelog = "https://github.com/Toblerity/Fiona/blob/${src.rev}/CHANGES.txt";
+GitHub: https://github.com/NixOS/nixpkgs/pull/234235
+base-commit: bb37145bf7f96af24008ddc4ebde9c5f97349a35
