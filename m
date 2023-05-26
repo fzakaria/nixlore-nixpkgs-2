@@ -1,34 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyrosimple: 2.7.0 -> 2.8.0
-Date: Fri, 26 May 2023 09:21:37 +0000
-Message-ID: <233994.c1564086654@nixpkgs.nixlore.dev>
-In-Reply-To: <233994@nixpkgs.nixlore.dev>
-References: <233994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.33.3 -> 1.34.0
+Date: Fri, 26 May 2023 09:22:11 +0000
+Message-ID: <233989.rc1206484685@nixpkgs.nixlore.dev>
+In-Reply-To: <233989.rc1206472995@nixpkgs.nixlore.dev>
+References: <233989@nixpkgs.nixlore.dev> <233989.rc1206472995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233994#issuecomment-1564086654
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233989#discussion_r1206484685
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.  However "with" statements are considered ambiguous by some,
-and I think it's better to use the alternatives as stated in the
-following pages:
+> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+> @@ -3,6 +3,7 @@
+>  , callPackage
+>  , fetchFromGitHub
+>  , rustPlatform
+> +, rustc
+>  , installShellFiles
+>  , tinycc
 
-https://web.archive.org/web/20221113170255/https://nix.dev/anti-patterns/language
-https://toraritte.github.io/posts/2020-08-15-with-considered-harmful.html
-https://github.com/NixOS/nix/issues/490
-
-What do you think?
-
-"ofborg[bot]" ***@***.***> writes:
-
-> @ofborg[bot] requested your review on: NixOS/nixpkgs#233994 pyrosimple: 2.7.0 -&gt; 2.8.0.
->
-> -- 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/233994#event-9347369609
-> You are receiving this because your review was requested.
->
-> Message ID: ***@***.***>
+thanks
