@@ -1,37 +1,55 @@
-From: "evilmav" <evilmav@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.qcodes: init at 0.38.1 and added dependencies
-Date: Fri, 26 May 2023 13:21:10 +0000
-Message-ID: <231548.rc1206775363@nixpkgs.nixlore.dev>
-In-Reply-To: <231548.rc1206735744@nixpkgs.nixlore.dev>
-References: <231548@nixpkgs.nixlore.dev> <231548.rc1206735744@nixpkgs.nixlore.dev>
+Date: Fri, 26 May 2023 14:10:25 +0000
+Message-ID: <231548.c1564454145@nixpkgs.nixlore.dev>
+In-Reply-To: <231548@nixpkgs.nixlore.dev>
+References: <231548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231548#discussion_r1206775363
-X-GitHub-Login: evilmav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231548#issuecomment-1564454145
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hickle/default.nix b/pkgs/development/python-modules/hickle/default.nix
-> @@ -28,11 +30,20 @@ buildPythonPackage rec {
-> [...]
->    ];
->  
->    pythonImportsCheck = [ "hickle" ];
->  
-> +  disabledTests = [
-> +    # broken in 5.0.2 with recent NumPy
-> +    # see https://github.com/telegraphic/hickle/issues/174
-> +    "test_scalar_compression"
+Result of `nixpkgs-review pr 231548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is weird, I don't have this error as is on any of my two systems:
-```
-$ nix-build ~/nix/nixpkgs -A python3Packages.hickle   
-...
-hickle/tests/test_01_hickle_helpers.py ......                            [  5%]
-...
-================ 101 passed, 1 deselected, 23 warnings in 7.39s ================
-```
-no F in test_01 without changes... Warnings in 06 due to deprecations.
+  6 packages failed to build:
 
-Have you rebased it on a current master or something?
+- python310Packages.pywick
+- python310Packages.pywick.dist
+- python311Packages.hickle
+- python311Packages.hickle.dist
+- python311Packages.qcodes-loop
+- python311Packages.qcodes-loop.dist
+
+  28 packages built:
+
+- python310Packages.broadbean
+- python310Packages.broadbean.dist
+- python310Packages.hickle
+- python310Packages.hickle.dist
+- python310Packages.opencensus-ext-azure
+- python310Packages.opencensus-ext-azure.dist
+- python310Packages.pyvisa-sim
+- python310Packages.pyvisa-sim.dist
+- python310Packages.qcodes
+- python310Packages.qcodes-contrib-drivers
+- python310Packages.qcodes-contrib-drivers.dist
+- python310Packages.qcodes-loop
+- python310Packages.qcodes-loop.dist
+- python310Packages.qcodes.dist
+- python310Packages.stringparser
+- python310Packages.stringparser.dist
+- python311Packages.broadbean
+- python311Packages.broadbean.dist
+- python311Packages.opencensus-ext-azure
+- python311Packages.opencensus-ext-azure.dist
+- python311Packages.pyvisa-sim
+- python311Packages.pyvisa-sim.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes.dist
+- python311Packages.stringparser
+- python311Packages.stringparser.dist
