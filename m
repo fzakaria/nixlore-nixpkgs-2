@@ -1,47 +1,97 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "3JlOy_PYCCKUI" <3jl0y_pycckui@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urlwatch: add dependencies
-Date: Fri, 26 May 2023 23:08:13 +0000
-Message-ID: <234318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urlwatch: add dependencies these are needed for filters and reporters
+Date: Fri, 26 May 2023 23:08:14 +0000
+Message-ID: <234318.patch.885e601e67f6@nixpkgs.nixlore.dev>
+In-Reply-To: <234318@nixpkgs.nixlore.dev>
+References: <234318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234318/commits/885e601e67f61e8c1f633070975f2a09af315a59
 X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-these are needed for filters and reporters
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- urlwatch
-- urlwatch.dist
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234318
-base-commit: 939ba40498564c0bd6fc54fe43b9181a0c3627b7
+ pkgs/tools/networking/urlwatch/default.nix | 35 +++++++++++++++++-----
+ pkgs/top-level/all-packages.nix            |  4 +++
+ 2 files changed, 32 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/networking/urlwatch/default.nix b/pkgs/tools/networking/urlwatch/default.nix
+index 885304d9fdb1..21f4314509a4 100644
+--- a/pkgs/tools/networking/urlwatch/default.nix
++++ b/pkgs/tools/networking/urlwatch/default.nix
+@@ -1,8 +1,24 @@
+ { lib
+ , fetchFromGitHub
+ , python3Packages
++, tesseract
++
++, variant ? "small"
++
++, withPushbulletReporter ? variant == "full"
++, withMatrixReporter ? variant == "full"
++, withColoredStdoutReporter ? variant == "full"
++, withXMPPReporter ? variant == "full"
++
++, withOCRFilter ? variant == "full"
++, withPdf2textFilter ? variant == "full"
++, withHtml2textFilter ? variant == "full"
++, withBeautifyFilter ? variant == "full"
++, withJqFilter ? variant == "full"
+ }:
+ 
++assert lib.elem variant [ "full" "small" ];
++
+ python3Packages.buildPythonApplication rec {
+   pname = "urlwatch";
+   version = "2.28";
+@@ -14,21 +30,26 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-dGohG2+HrsuKegPAn1fmpLYPpovEEUsx+C/0sp2/cX0=";
+   };
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  buildInputs = lib.optional withOCRFilter tesseract;
++
++  propagatedBuildInputs = (with python3Packages; [
+     appdirs
+     cssselect
+-    jq
+     keyring
+     lxml
+-    markdown2
+-    matrix-client
+     minidb
+-    pushbullet-py
+-    pycodestyle
+     pyppeteer
+     pyyaml
+     requests
+-  ];
++  ] ++ lib.optionals withOCRFilter [ pytesseract pillow ]
++    ++ lib.optional withPdf2textFilter pdftotext
++    ++ lib.optional (withHtml2textFilter || withBeautifyFilter) beautifulsoup4
++    ++ lib.optional withJqFilter jq
++    ++ lib.optional withPushbulletReporter pushbullet-py
++    ++ lib.optionals withMatrixReporter [ markdown2 matrix-client ]
++    ++ lib.optional withColoredStdoutReporter colorama
++    ++ lib.optional withXMPPReporter aioxmpp
++  );
+ 
+   # no tests
+   doCheck = false;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 373e4f383ed3..cc746b33f543 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13922,6 +13922,10 @@ with pkgs;
+ 
+   urlwatch = callPackage ../tools/networking/urlwatch { };
+ 
++  urlwatch-full = callPackage ../tools/networking/urlwatch {
++    variant = "full";
++  };
++
+   vals = callPackage ../tools/security/vals { };
+ 
+   valum = callPackage ../development/web/valum { };
