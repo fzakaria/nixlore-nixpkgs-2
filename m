@@ -1,43 +1,39 @@
-From: "Harsh Shandilya" <me@msfjarvis.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.1.8 -> 0.1.18
+Subject: [PATCH 1/1] jackett: 0.21.17 -> 0.21.34
 Date: Fri, 26 May 2023 08:28:50 +0000
-Message-ID: <234167.patch.55ccaf28475c@nixpkgs.nixlore.dev>
-In-Reply-To: <234167@nixpkgs.nixlore.dev>
-References: <234167@nixpkgs.nixlore.dev>
+Message-ID: <234168.patch.c9b70da3ade7@nixpkgs.nixlore.dev>
+In-Reply-To: <234168@nixpkgs.nixlore.dev>
+References: <234168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234167/commits/55ccaf28475c0852f62e3aac0efb37aae8c2a6b6
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234168/commits/c9b70da3ade7b07fd3f6c9367cab407497bbf92a
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/superfly/flyctl/compare/v0.1.8...v0.1.18
+(cherry picked from commit df85fc53a33775735f87c32ea9204bfe792805b9)
 ---
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/jackett/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index cb9d18b877d8..3d9199a951c5 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index d0f80bcc9ec7..4b14b02bdf91 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -9,13 +9,13 @@
  
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.1.8";
-+  version = "0.1.18";
+ buildDotnetModule rec {
+   pname = "jackett";
+-  version = "0.21.17";
++  version = "0.21.34";
  
    src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
+     owner = pname;
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-2OqJK+oGGZ4YiCJErFIh7laq4iLPZ8uA/SIYOVPxYuw=";
-+    hash = "sha256-ZRLkqymNeSIHfMYqT6T4YzkOuHCrUWRiJHFN1bWbzmk=";
+-    hash = "sha512-gluKr43vWSPrkescl0+PW+Iz83mJ5/sQQXL8Ga1DcXkDa8dUHNpvEyPYhok/4yZh5QPXFSB84EXj2DMr9GGMGg==";
++    hash = "sha512-h+40x/D0qWTa3pRnieE+UQr78iPntR/rn0+HivSv1ZZkSdOZbq4M3CAeDbBEh8xCuaNiR1DOQLONl2zOE1ZASQ==";
    };
  
--  vendorHash = "sha256-YMj4iRSXfQYCheGHQeJMd5PFDRlXGIVme0Y2heJMm3Y=";
-+  vendorHash = "sha256-UCP73yAeT3JO7fhpshTpbhmB2wLGc26GiLY/DkBAgTg=";
- 
-   subPackages = [ "." ];
- 
+   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
