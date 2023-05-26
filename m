@@ -1,29 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: use system botan
-Date: Fri, 26 May 2023 19:13:55 +0000
-Message-ID: <234220.rc1207224885@nixpkgs.nixlore.dev>
-In-Reply-To: <234220.patch.14df2b8df8fc@nixpkgs.nixlore.dev>
-References: <234220@nixpkgs.nixlore.dev> <234220.patch.14df2b8df8fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.faraday-plugins: 1.11.0 -> 1.12.0
+Date: Fri, 26 May 2023 19:14:59 +0000
+Message-ID: <234276.c1564820389@nixpkgs.nixlore.dev>
+In-Reply-To: <234276@nixpkgs.nixlore.dev>
+References: <234276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234220#discussion_r1207224885
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234276#issuecomment-1564820389
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-> @@ -38,8 +39,20 @@ stdenv.mkDerivation {
-> [...]
-> +    substituteInPlace ./libraries/botan/botan.pri \
-> +      --replace "PKGCONFIG += botan-2" ""
-> +  '';
-> +
-> +  qmakeFlags = [
-> +    "USE_SYSTEM_BOTAN=1"
-> +    "INCLUDEPATH+=${botan2}/include/botan-2"
-> +    "LIBS+=${botan2}/lib/libbotan-2.so"
+Result of `nixpkgs-review pr 234276` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    "LIBS+=${botan2}/lib/libbotan-2${stdenv.hostPlatform.extensions.sharedLibrary}"
-```
+  4 packages built:
+
+- faraday-agent-dispatcher
+- faraday-cli
+- python310Packages.faraday-plugins
+- python311Packages.faraday-plugins
