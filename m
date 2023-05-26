@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wootility: 3.5.12 -> 4.5.0
-Date: Thu, 25 May 2023 19:14:39 +0000
-Message-ID: <225053.merged.1685042079@nixpkgs.nixlore.dev>
-In-Reply-To: <225053@nixpkgs.nixlore.dev>
-References: <225053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfaview: 8.65.0 -> 8.67.1
+Date: Fri, 26 May 2023 00:47:05 +0000
+Message-ID: <224618.c1563670810@nixpkgs.nixlore.dev>
+In-Reply-To: <224618@nixpkgs.nixlore.dev>
+References: <224618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225053
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224618#issuecomment-1563670810
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30ece54a4ec0f0b4b62d09c0f7fe93cbb8d1cff8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/964
