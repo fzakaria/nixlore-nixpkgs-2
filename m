@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 4.12.0 -> 4.13.0
-Date: Fri, 26 May 2023 19:48:57 +0000
-Message-ID: <233493.closed.1685130537@nixpkgs.nixlore.dev>
-In-Reply-To: <233493@nixpkgs.nixlore.dev>
-References: <233493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shell-mommy: init at unstable-2023-03-08
+Date: Fri, 26 May 2023 21:10:43 +0000
+Message-ID: <233415.rc1207356038@nixpkgs.nixlore.dev>
+In-Reply-To: <233415.rc1200667193@nixpkgs.nixlore.dev>
+References: <233415@nixpkgs.nixlore.dev> <233415.rc1200667193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233493
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233415#discussion_r1207356038
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/misc/shell-mommy/default.nix b/pkgs/tools/misc/shell-mommy/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  installPhase = ''
+> +    install -Dt $out/bin shell-mommy.sh
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/sudofox/shell-mommy/commit/";
+
+Meh. Did it anyway.
