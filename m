@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ehllie" <ehllie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kord: 0.4.2 -> 0.5.16
-Date: Thu, 25 May 2023 19:32:56 +0000
-Message-ID: <229516.merged.1685043176@nixpkgs.nixlore.dev>
-In-Reply-To: <229516@nixpkgs.nixlore.dev>
-References: <229516@nixpkgs.nixlore.dev>
+Subject: Re: Repackage node2nix generated packages using buildNpmPackage
+Date: Fri, 26 May 2023 06:41:58 +0000
+Message-ID: <229475.c1563882622@nixpkgs.nixlore.dev>
+In-Reply-To: <229475@nixpkgs.nixlore.dev>
+References: <229475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229516
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229475#issuecomment-1563882622
+X-GitHub-Login: ehllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b829c42fa57589d7e6da983a1cdd78def89f3da.
+> We can also upload the package-lock.json to somewhere with buildNpmPackage.
+
+That's definitely one way to do it, but we'd need to decide on a hosting platform for said lock files. It's probably better not to leave the choice up to the individual contributor as that would possibly make maintenance even harder than it is now, with the upstream fetcher endpoints going offline and needing to be updated. I'm also not sure if we wouldn't run into IFD issues by doing that.
+
+But that seems to be a general issue with monorepo approach that Nixpkgs has. Any user of the repository needs to clone the entire repository regardless of how much of it they will actually use. It's obviously not cloning the binaries, but Nixpkgs is continuously growing, and I don't know if that approach is sustainable long term. However that question is beyond the scope of this issue and should probably be addressed in an RFC. 
+
+I feel like sticking to packages with pre-existing `package-lock.json` files and making `node2nix` make requests in a concurrent manner like @Mic92 suggested is the best course of action we can take atm.
+
+As a side note, I apologise for starting the issue and then disappearing out of the blue. I had just undergone surgery and didn't have much time in the days leading up to it. I should be able to contribute a bit more now that I'm stuck in a hospital bed however ^^
