@@ -1,15 +1,17 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: use system botan
-Date: Fri, 26 May 2023 12:52:05 +0000
-Message-ID: <234220.c1564348387@nixpkgs.nixlore.dev>
-In-Reply-To: <234220@nixpkgs.nixlore.dev>
-References: <234220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.owslib: 0.28.1 -> 0.29.2
+Date: Fri, 26 May 2023 12:54:46 +0000
+Message-ID: <234208.r1446172678@nixpkgs.nixlore.dev>
+In-Reply-To: <234208@nixpkgs.nixlore.dev>
+References: <234208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234220#issuecomment-1564348387
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234208#pullrequestreview-1446172678
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to decrypt and encrypt notes of the QOwnNotes build with the internal Botan library. I was also able to read those notes again in the QOwnNotes build with the internal Botan library.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
