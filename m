@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] martin: 0.8.2 -> 0.8.3
-Date: Fri, 26 May 2023 08:27:39 +0000
-Message-ID: <234155.merged.1685089659@nixpkgs.nixlore.dev>
-In-Reply-To: <234155@nixpkgs.nixlore.dev>
-References: <234155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.21.17 -> 0.21.34
+Date: Fri, 26 May 2023 08:28:12 +0000
+Message-ID: <234121.merged.1685089692@nixpkgs.nixlore.dev>
+In-Reply-To: <234121@nixpkgs.nixlore.dev>
+References: <234121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234121
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7f164903c8cfad13502da2dd5625e9554d8bad1.
+Merged into master as 98fff47d56d19f96187958589fa60794ec3251a9.
