@@ -1,38 +1,20 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nfs-ganesha: 5.1 -> 5.2
-Date: Fri, 26 May 2023 09:05:13 +0000
-Message-ID: <234174.patch.04f05e328dbb@nixpkgs.nixlore.dev>
-In-Reply-To: <234174@nixpkgs.nixlore.dev>
-References: <234174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-23.05] Kernel updates for 2023-05-25
+Date: Fri, 26 May 2023 09:07:32 +0000
+Message-ID: <234175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234174/commits/04f05e328dbba916b23604eaa59dc9341ad6d2f5
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234175
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nfs-ganesha/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #233927.
 
-diff --git a/pkgs/servers/nfs-ganesha/default.nix b/pkgs/servers/nfs-ganesha/default.nix
-index 248ad4da1427..87b03a9c5a36 100644
---- a/pkgs/servers/nfs-ganesha/default.nix
-+++ b/pkgs/servers/nfs-ganesha/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nfs-ganesha";
--  version = "5.1";
-+  version = "5.2";
- 
-   src = fetchFromGitHub {
-     owner = "nfs-ganesha";
-     repo = "nfs-ganesha";
-     rev = "V${version}";
--    sha256 = "sha256-yB8DyEWZVcdPMIVpTl687S1WuyBqAt7hszqVrJ9Kraw=";
-+    sha256 = "sha256-xUZ8HZb+QEw1t72dyE8rfp666w6rh8yMGYL4H2vJIwE=";
-   };
- 
-   preConfigure = "cd src";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234175
+base-commit: 174545d89c8fe9a236601258e11e1f0757f41484
