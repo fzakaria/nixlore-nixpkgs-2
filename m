@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] syncplay: fix `TypeError` on Linux
-Date: Fri, 26 May 2023 06:11:02 +0000
-Message-ID: <234148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncplay: fix `TypeError` on Linux
+Date: Fri, 26 May 2023 06:11:03 +0000
+Message-ID: <234094.c1563857846@nixpkgs.nixlore.dev>
+In-Reply-To: <234094@nixpkgs.nixlore.dev>
+References: <234094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234094#issuecomment-1563857846
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #234094.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/234148
-base-commit: a0135679f44ac38551b89e800eadf93360319efc
+Successfully created backport PR for `release-23.05`:
+- #234148
