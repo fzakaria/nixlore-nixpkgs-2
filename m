@@ -1,38 +1,68 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "Tungsten842" <886724vf@anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdrangel: 7.13.0 -> 7.14.1
-Date: Fri, 26 May 2023 09:21:41 +0000
-Message-ID: <234179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdrangel: 7.13.0 -> 7.14.1
+Date: Fri, 26 May 2023 09:21:42 +0000
+Message-ID: <234179.patch.a73769cc5b52@nixpkgs.nixlore.dev>
+In-Reply-To: <234179@nixpkgs.nixlore.dev>
+References: <234179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234179/commits/a73769cc5b524b1a9156258cecc8273446ac7d35
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234179
-base-commit: 1848a45ab93a5593d723cf66f36eeaf5c8d1b99e
+ pkgs/applications/radio/sdrangel/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
+index 52cdc4ccd260..e203f219bb4d 100644
+--- a/pkgs/applications/radio/sdrangel/default.nix
++++ b/pkgs/applications/radio/sdrangel/default.nix
+@@ -24,11 +24,11 @@
+ , libbladeRF
+ , mbelib
+ , ninja
+-, ocl-icd
+ , opencv3
+ , pkg-config
+ , qtcharts
+ , qtdeclarative
++, qtgamepad
+ , qtgraphicaleffects
+ , qtlocation
+ , qtmultimedia
+@@ -50,13 +50,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sdrangel";
+-  version = "7.13.0";
++  version = "7.14.1";
+ 
+   src = fetchFromGitHub {
+     owner = "f4exb";
+     repo = "sdrangel";
+     rev = "v${version}";
+-    hash = "sha256-xG41FNlMfqH5MaGVFFENP0UFEkZYiWhtpNSPh2s4Irk=";
++    hash = "sha256-AsKjsoIyGjGpRGA+pYQsO4x2C5Rb7xaG+Q0cS3xANcM=";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja pkg-config wrapQtAppsHook ];
+@@ -86,6 +86,7 @@ stdenv.mkDerivation rec {
+     opencv3
+     qtcharts
+     qtdeclarative
++    qtgamepad
+     qtgraphicaleffects
+     qtlocation
+     qtmultimedia
+@@ -112,8 +113,6 @@ stdenv.mkDerivation rec {
+     "-Wno-dev"
+   ];
+ 
+-  LD_LIBRARY_PATH = "${ocl-icd}/lib";
+-
+   meta = with lib; {
+     description = "Software defined radio (SDR) software";
+     longDescription = ''
