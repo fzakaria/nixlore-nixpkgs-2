@@ -1,126 +1,38 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.yesod-core: fix build with Darwin sandbox enabled
-Date: Fri, 26 May 2023 09:39:10 +0000
-Message-ID: <234129.c1564109629@nixpkgs.nixlore.dev>
-In-Reply-To: <234129@nixpkgs.nixlore.dev>
-References: <234129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnushogi: refactor, unbreak on darwin
+Date: Fri, 26 May 2023 09:40:13 +0000
+Message-ID: <234184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234129#issuecomment-1564109629
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234184
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234129` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  2 packages marked as broken and skipped:
+###### Things done
 
-- datalad
-- datalad.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  8 packages failed to build:
-
-- git-annex (haskellPackages.git-annex)
-- git-annex.doc (haskellPackages.git-annex.doc)
-- haskellPackages.yesod-auth-hashdb
-- haskellPackages.yesod-auth-hashdb.doc
-- python310Packages.git-annex-adapter
-- python310Packages.git-annex-adapter.dist
-- python311Packages.git-annex-adapter
-- python311Packages.git-annex-adapter.dist
-
-  90 packages built:
-
-- haskellPackages.bugsnag-yesod
-- haskellPackages.bugsnag-yesod.doc
-- haskellPackages.classy-prelude-yesod
-- haskellPackages.classy-prelude-yesod.doc
-- haskellPackages.espial
-- haskellPackages.espial.doc
-- haskellPackages.fluffy
-- haskellPackages.fluffy.data
-- haskellPackages.fluffy.doc
-- haskellPackages.hledger-web
-- haskellPackages.hledger-web.doc
-- haskellPackages.hs-opentelemetry-instrumentation-yesod
-- haskellPackages.hs-opentelemetry-instrumentation-yesod.doc
-- haskellPackages.rowdy-yesod
-- haskellPackages.rowdy-yesod.doc
-- haskellPackages.serversession-frontend-yesod
-- haskellPackages.serversession-frontend-yesod.doc
-- haskellPackages.yesod
-- haskellPackages.yesod-alerts
-- haskellPackages.yesod-alerts.doc
-- haskellPackages.yesod-auth
-- haskellPackages.yesod-auth-basic
-- haskellPackages.yesod-auth-basic.doc
-- haskellPackages.yesod-auth-lti13
-- haskellPackages.yesod-auth-lti13.doc
-- haskellPackages.yesod-auth-oauth
-- haskellPackages.yesod-auth-oauth.doc
-- haskellPackages.yesod-auth-oauth2
-- haskellPackages.yesod-auth-oauth2.doc
-- haskellPackages.yesod-auth.doc
-- haskellPackages.yesod-autoreload
-- haskellPackages.yesod-autoreload.doc
-- haskellPackages.yesod-core
-- haskellPackages.yesod-core.doc
-- haskellPackages.yesod-default
-- haskellPackages.yesod-default.doc
-- haskellPackages.yesod-elements
-- haskellPackages.yesod-elements.doc
-- haskellPackages.yesod-eventsource
-- haskellPackages.yesod-eventsource.doc
-- haskellPackages.yesod-fb
-- haskellPackages.yesod-fb.doc
-- haskellPackages.yesod-form
-- haskellPackages.yesod-form-bootstrap4
-- haskellPackages.yesod-form-bootstrap4.doc
-- haskellPackages.yesod-form-bulma
-- haskellPackages.yesod-form-bulma.doc
-- haskellPackages.yesod-form-multi
-- haskellPackages.yesod-form-multi.doc
-- haskellPackages.yesod-form.doc
-- haskellPackages.yesod-gitrepo
-- haskellPackages.yesod-gitrepo.doc
-- haskellPackages.yesod-json
-- haskellPackages.yesod-json.doc
-- haskellPackages.yesod-markdown
-- haskellPackages.yesod-markdown.doc
-- haskellPackages.yesod-media-simple
-- haskellPackages.yesod-media-simple.doc
-- haskellPackages.yesod-newsfeed
-- haskellPackages.yesod-newsfeed.doc
-- haskellPackages.yesod-page-cursor
-- haskellPackages.yesod-page-cursor.doc
-- haskellPackages.yesod-paginator
-- haskellPackages.yesod-paginator.doc
-- haskellPackages.yesod-persistent
-- haskellPackages.yesod-persistent.doc
-- haskellPackages.yesod-recaptcha2
-- haskellPackages.yesod-recaptcha2.doc
-- haskellPackages.yesod-routes-flow
-- haskellPackages.yesod-routes-flow.doc
-- haskellPackages.yesod-sitemap
-- haskellPackages.yesod-sitemap.doc
-- haskellPackages.yesod-static
-- haskellPackages.yesod-static.doc
-- haskellPackages.yesod-table
-- haskellPackages.yesod-table.doc
-- haskellPackages.yesod-tableview
-- haskellPackages.yesod-tableview.doc
-- haskellPackages.yesod-test
-- haskellPackages.yesod-test.doc
-- haskellPackages.yesod-websockets
-- haskellPackages.yesod-websockets-extra
-- haskellPackages.yesod-websockets-extra.doc
-- haskellPackages.yesod-websockets.doc
-- haskellPackages.yesod.doc
-- haskellPackages.ytl
-- haskellPackages.ytl.doc
-- haskellPackages.yu-utils
-- haskellPackages.yu-utils.doc
-- hledger-web
-
-`nix run nixpkgs#nixpkgs-review -- pr 234129 --build-args '--relaxed-sandbox'`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234184
+base-commit: 1848a45ab93a5593d723cf66f36eeaf5c8d1b99e
