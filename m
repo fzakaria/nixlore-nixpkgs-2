@@ -1,45 +1,50 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.sourceSubdirs: init
-Date: Fri, 26 May 2023 20:43:16 +0000
-Message-ID: <234297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.path.hasPrefix: init
+Date: Fri, 26 May 2023 20:43:17 +0000
+Message-ID: <234297.patch.34eca45be59b@nixpkgs.nixlore.dev>
+In-Reply-To: <234297@nixpkgs.nixlore.dev>
+References: <234297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234297/commits/34eca45be59b43a3b98cf64e672d7c1f1574631a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-This is really useful for using Nix in monorepo layouts, where you
-might have a component build that needs access to multiple
-subdirectories of the repository.  Compared to settings "srcs", it's
-more convenient, because it preserves the relative
-structure (including parent directories), and it avoids unnecessary
-rebuilds compared to not filtering for subdirectories.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The name is borrowed from the lib.strings function, in the spirit of
+Rust's std::path library reusing names from std::string methods, but
+for more path-appropriate behaviour.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234297
-base-commit: 51120fc6e776a7253961ba49fab0a69be208905f
+ lib/path/default.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/lib/path/default.nix b/lib/path/default.nix
+index a4a08668ae62..bdcc4760798f 100644
+--- a/lib/path/default.nix
++++ b/lib/path/default.nix
+@@ -149,6 +149,24 @@ in /* No rec! Add dependencies on this file at the top. */ {
+           ${subpathInvalidReason subpath}'';
+     path + ("/" + subpath);
+ 
++  /*
++    Test whether one path is a child of another.
++    This is just based on the string values of the provided paths.
++    It does not access the filesystem.
++
++    Type: sourceLike -> Path|String -> Path|String -> bool
++
++    Examples:
++      path.hasPrefix "foo" "foo/bar" # => true
++      path.hasPrefix "foo" "foo" # => true
++      path.hasPrefix "food" "foo" => false
++      path.hasPrefix "foo/bar" "foo" # => false
++   */
++  hasPrefix = parent: child:
++    assert lib.isPath parent;
++    assert lib.isPath child;
++    lib.hasPrefix "${toString parent}/" "${toString child}/";
++
+   /* Whether a value is a valid subpath string.
+ 
+   - The value is a string
