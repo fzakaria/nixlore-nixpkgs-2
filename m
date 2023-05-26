@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pods: 1.2.0 -> 1.2.1
-Date: Fri, 26 May 2023 22:45:15 +0000
-Message-ID: <234302.merged.1685141115@nixpkgs.nixlore.dev>
-In-Reply-To: <234302@nixpkgs.nixlore.dev>
-References: <234302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_6_3: build with rust support
+Date: Fri, 26 May 2023 22:45:21 +0000
+Message-ID: <234311.rc1207446966@nixpkgs.nixlore.dev>
+In-Reply-To: <234311.patch.439b801c272f@nixpkgs.nixlore.dev>
+References: <234311@nixpkgs.nixlore.dev> <234311.patch.439b801c272f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234302
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234311#discussion_r1207446966
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff8e8c3a3d2776bbc8044ccc805afc9f19632b6e.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -1039,6 +1039,13 @@ let
+> [...]
+>        CHROMEOS_PSTORE = module;
+> +    } // optionalAttrs (versionAtLeast version "6.3" && (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux")) {
+> +      GCC_PLUGINS = no;
+> +      RUST = yes;
+> +      SAMPLES = yes;
+> +      SAMPLES_RUST = yes;
+> +      SAMPLE_RUST_MINIMAL = module;
+> +      SAMPLE_RUST_PRINT = module;
+
+Why build samples?
