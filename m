@@ -1,38 +1,33 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] qt5.qtbase: fix build with Darwin sandbox enabled
-Date: Fri, 26 May 2023 02:38:05 +0000
-Message-ID: <234122.patch.9065884299b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] qtpass: fix build with Darwin sandbox enabled
+Date: Fri, 26 May 2023 02:38:06 +0000
+Message-ID: <234122.patch.d014e56db450@nixpkgs.nixlore.dev>
 In-Reply-To: <234122@nixpkgs.nixlore.dev>
 References: <234122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234122/commits/9065884299b6ab835f72198c85a3d7ffb4a58407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234122/commits/d014e56db45098706d770f402abde2c66cfe0b07
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Qt requires access to the system ICU data due to its linking against
-the system CoreFoundation and invoking CF APIs that tries to access it.
-This manifests as a crash during build when it fails to access the data.
+Co-authored-by: toonn <toonn@toonn.io>
 ---
- pkgs/development/libraries/qt-5/modules/qtbase.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/misc/qtpass/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index 8b5d497c5e9a..de73bcbe2772 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -84,6 +84,12 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/applications/misc/qtpass/default.nix b/pkgs/applications/misc/qtpass/default.nix
+index 37fab1403219..ad940a77f99a 100644
+--- a/pkgs/applications/misc/qtpass/default.nix
++++ b/pkgs/applications/misc/qtpass/default.nix
+@@ -34,6 +34,9 @@ mkDerivation rec {
+     })
+   ];
  
-   propagatedNativeBuildInputs = [ lndir ];
- 
-+  # libQt5Core links calls CoreFoundation APIs that call into the system ICU. Binaries linked
-+  # against it will crash during build unless they can access `/usr/share/icu/icudtXXl.dat`.
-+  propagatedSandboxProfile = lib.optionalString stdenv.isDarwin ''
-+    (allow file-read* (subpath "/usr/share/icu"))
-+  '';
++  # HACK `propagatedSandboxProfile` does not appear to actually propagate the sandbox profile from `qt5.qtbase`
++  sandboxProfile = toString qtbase.__propagatedSandboxProfile;
 +
-   enableParallelBuilding = true;
- 
-   outputs = [ "bin" "dev" "out" ];
+   qmakeFlags = [
+     # setup hook only sets QMAKE_LRELEASE, set QMAKE_LUPDATE too:
+     "QMAKE_LUPDATE=${qttools.dev}/bin/lupdate"
