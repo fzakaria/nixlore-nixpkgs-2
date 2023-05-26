@@ -1,43 +1,30 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/shadowsocks: wait for nginx to prevent race condition
-Date: Fri, 26 May 2023 09:48:27 +0000
-Message-ID: <234186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/shadowsocks: wait for nginx to prevent race condition
+Date: Fri, 26 May 2023 09:48:28 +0000
+Message-ID: <234186.patch.7d621d6be533@nixpkgs.nixlore.dev>
+In-Reply-To: <234186@nixpkgs.nixlore.dev>
+References: <234186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234186/commits/7d621d6be533025270fcb59fd65445a789233648
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/230712
-
-Attempt to fix https://hydra.nixos.org/build/221437141 and https://hydra.nixos.org/build/221419299
-Looks like this is simply a race condition between shadowsocks and nginx.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234186
-base-commit: 1848a45ab93a5593d723cf66f36eeaf5c8d1b99e
+ nixos/tests/shadowsocks/common.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/tests/shadowsocks/common.nix b/nixos/tests/shadowsocks/common.nix
+index 8cbbc3f20684..82a63771b03a 100644
+--- a/nixos/tests/shadowsocks/common.nix
++++ b/nixos/tests/shadowsocks/common.nix
+@@ -69,6 +69,7 @@ import ../make-test-python.nix ({ pkgs, lib, ... }: {
+       start_all()
+ 
+       server.wait_for_unit("shadowsocks-libev.service")
++      server.wait_for_unit("nginx.service")
+       client.wait_for_unit("shadowsocks-client.service")
+ 
+       client.fail(
