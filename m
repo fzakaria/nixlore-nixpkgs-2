@@ -1,99 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/stage-1: support bind mounts of files
-Date: Fri, 26 May 2023 13:28:59 +0000
-Message-ID: <234223.patch.a92bc576b12c@nixpkgs.nixlore.dev>
-In-Reply-To: <234223@nixpkgs.nixlore.dev>
-References: <234223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stopit: added setuptools dependency
+Date: Fri, 26 May 2023 13:32:48 +0000
+Message-ID: <234153.merged.1685107968@nixpkgs.nixlore.dev>
+In-Reply-To: <234153@nixpkgs.nixlore.dev>
+References: <234153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234223/commits/a92bc576b12c47e5f4e765b3ff9ee3545905ebbc
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234153
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my system, / is tmpfs, and /etc/machine-id is bind mounted from
-/persist.
----
- nixos/modules/system/boot/stage-1-init.sh | 24 +++++++++++++++++++++-
- nixos/tests/non-default-filesystems.nix   | 25 +++++++++++++++++++++++
- 2 files changed, 48 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-index f72342429a6d..a429cd40c761 100644
---- a/nixos/modules/system/boot/stage-1-init.sh
-+++ b/nixos/modules/system/boot/stage-1-init.sh
-@@ -114,6 +114,28 @@ waitDevice() {
-     done
- }
- 
-+# Create the mount point if required.
-+makeMountPoint() {
-+    local device="$1"
-+    local mountPoint="$2"
-+    local options="$3"
-+
-+    local IFS=,
-+
-+    # If we're bind mounting a file, the mount point should also be a file.
-+    if ! [ -d "$device" ]; then
-+        for opt in $options; do
-+            if [ "$opt" = bind ] || [ "$opt" = rbind ]; then
-+                mkdir -p "$(dirname "/mnt-root$mountPoint")"
-+                touch "/mnt-root$mountPoint"
-+                return
-+            fi
-+        done
-+    fi
-+
-+    mkdir -m 0755 -p "/mnt-root$mountPoint"
-+}
-+
- # Mount special file systems.
- specialMount() {
-   local device="$1"
-@@ -400,7 +422,7 @@ mountFS() {
- 
-     info "mounting $device on $mountPoint..."
- 
--    mkdir -p "/mnt-root$mountPoint"
-+    makeMountPoint "$device" "$mountPoint" "$optionsPrefixed"
- 
-     # For ZFS and CIFS mounts, retry a few times before giving up.
-     # We do this for ZFS as a workaround for issue NixOS/nixpkgs#25383.
-diff --git a/nixos/tests/non-default-filesystems.nix b/nixos/tests/non-default-filesystems.nix
-index 03cc5bf709a4..6233e8d265d0 100644
---- a/nixos/tests/non-default-filesystems.nix
-+++ b/nixos/tests/non-default-filesystems.nix
-@@ -6,6 +6,31 @@
- with import ../lib/testing-python.nix { inherit system pkgs; };
- with pkgs.lib;
- {
-+  bind = makeTest {
-+    name = "non-default-filesystem-bind";
-+
-+    nodes.machine = { ... }: {
-+      virtualisation.writableStore = false;
-+
-+      virtualisation.fileSystems."/test-bind-dir/bind" = {
-+        device = "/";
-+        neededForBoot = true;
-+        options = [ "bind" ];
-+      };
-+
-+      virtualisation.fileSystems."/test-bind-file/bind" = {
-+        depends = [ "/nix/store" ];
-+        device = builtins.toFile "empty" "";
-+        neededForBoot = true;
-+        options = [ "bind" ];
-+      };
-+    };
-+
-+    testScript = ''
-+      machine.wait_for_unit("multi-user.target")
-+    '';
-+  };
-+
-   btrfs = makeTest
-     {
-       name = "non-default-filesystems-btrfs";
+Merged into master as dd6d95536c97aa40d139f69e47a3854ef76c76f5.
