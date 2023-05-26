@@ -1,74 +1,70 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-acp: 0.0.35 -> 0.0.36
-Date: Sat, 12 Dec 2026 23:56:06 +0000
-Message-ID: <601597.c7662372866@nixpkgs.nixlore.dev>
-In-Reply-To: <601597@nixpkgs.nixlore.dev>
-References: <601597@nixpkgs.nixlore.dev>
+Subject: `fetchurl` doesn't strip url anchors from the file name of the resulting downloaded file
+Date: Fri, 26 May 2023 14:09:40 +0000
+Message-ID: <235340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601597#issuecomment-7662372866
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235340
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+**Describe the bug**
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`9836441`](https://github.com/Defelo/nixpkgs-review-gha/commit/98364414f134a272db65a6347e646c8afd1573ee))
+Using a URL like 
 
-Command: `nixpkgs-review pr 601597`
-Commit: [`4116db8be71c6f1fd07727500da352d8dde7e993`](https://github.com/NixOS/nixpkgs/commit/4116db8be71c6f1fd07727500da352d8dde7e993) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4116db8be71c6f1fd07727500da352d8dde7e993..pull/601597/head))
-Merge: [`a14827af28030fd346e1ec8131cefc2d26efe72a`](https://github.com/NixOS/nixpkgs/commit/a14827af28030fd346e1ec8131cefc2d26efe72a)
+`https://example.com/downloads/source.whl#sha256=badc383c686b37b794c493e5d43ea94e056f63849f471ac904f394f19526e693` 
 
-Triggered by @kleinbem (1173376)
-Logs: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/49042253306/attempts/1
+that has a URL-anchor in the URL, results in a downloaded file named 
 
-Download packages from cache:
+`source.whl-sha256-badc383c686b37b794c493e5d43ea94e056f63849f471ac904f394f19526e693`
 
-- `x86_64-linux`
+In the build directory, when it should just be
+
+`source.whl`
+
+I.e. `fetchurl` should actually strip the URL parameters.
+
+**Steps To Reproduce**
+
 ```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
-  ' \
-  /nix/store/85nr2050z0vnwx3ay48drkxhsm35wc40-pi-acp-0.0.36
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
-  ' \
-  /nix/store/zsaxq3jzp9hgpvp6jc2djcj97zhxcnzs-pi-acp-0.0.36
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
-  ' \
-  /nix/store/q56hxdkvhahcjayxbl20rd3wdxf1wib6-pi-acp-0.0.36
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+$ cat mypypack.nix
+{ lib , buildPythonPackage , fetchurl }:
+buildPythonPackage {
+  pname = "mypypack";
+  version = "0.10";
+  format = "wheel";
 
-- pi-acp
+  src = fetchurl rec {
+    url = "http://some.host/downloads/mypypack-0.10-py2.py3-none-any.whl#sha256=badc383c686b37b794c493e5d43ea94e056f63849f471ac904f394f19526e693";
+    hash = "sha256:" + builtins.head (builtins.match ".*sha256=([a-fA-F0-9]+).*" url);
+  };
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+  doChecks = false;
+}
 
-- pi-acp
+
+$ nix shell "./#mypypack" --keep-failed
+note: keeping build directory '/tmp/nix-build-python3.10-mypypack-0.10.drv-0'
+error: builder for '/nix/store/zh6rhns3n13wkwz2q54ravmp9r1ckip8-python3.10-mypypack-0.10.drv' failed with exit code 1;
+       last 10 log lines:
+       > patching sources
+       > configuring
+       > no configure script, doing nothing
+       > building
+       > no Makefile or custom buildPhase, doing nothing
+       > installing
+       > Executing pipInstallPhase
+       > /build/dist /build
+       > ERROR: You must give at least one requirement to install (see "pip help install")
+       > 
+       For full logs, run 'nix log /nix/store/zh6rhns3n13wkwz2q54ravmp9r1ckip8-python3.10-mypypack-0.10.drv'.
+
+
+$ ll /tmp/nix-build-python3.10-mypypack-0.10.drv-0/dist/
+-r--r--r-- 1 nixbld1 nixbld 42K May 26 15:54 'mypypack-0.10-py2.py3-none-any.whl-sha256=badc383c686b37b794c493e5d43ea94e056f63849f471ac904f394f19526e693'
+```
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- pi-acp
+GitHub: https://github.com/NixOS/nixpkgs/issues/235340
