@@ -1,22 +1,15 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fenics: fixed tests for FIAT
-Date: Fri, 26 May 2023 11:16:33 +0000
-Message-ID: <234205.c1564236411@nixpkgs.nixlore.dev>
-In-Reply-To: <234205@nixpkgs.nixlore.dev>
-References: <234205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apko: use checkflags and minor cleanup
+Date: Fri, 26 May 2023 11:17:00 +0000
+Message-ID: <234192.merged.1685099820@nixpkgs.nixlore.dev>
+In-Reply-To: <234192@nixpkgs.nixlore.dev>
+References: <234192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234205#issuecomment-1564236411
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234192
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234205` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.fenics
-- python310Packages.fenics.dist
-- python311Packages.fenics
-- python311Packages.fenics.dist
+Merged into master as 240d8405b142d56873408f31f526bc82d4f98e3b.
