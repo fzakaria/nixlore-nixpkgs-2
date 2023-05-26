@@ -1,15 +1,19 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "alexjp" <alexjp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emscripten: 3.1.24 -> 3.1.39, binaryen: 112 -> 113
-Date: Fri, 26 May 2023 14:17:17 +0000
-Message-ID: <229718.c1564466586@nixpkgs.nixlore.dev>
-In-Reply-To: <229718@nixpkgs.nixlore.dev>
-References: <229718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.13.0 -> 0.14.5
+Date: Fri, 26 May 2023 17:31:30 +0000
+Message-ID: <229744.c1564708262@nixpkgs.nixlore.dev>
+In-Reply-To: <229744@nixpkgs.nixlore.dev>
+References: <229744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229718#issuecomment-1564466586
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229744#issuecomment-1564708262
+X-GitHub-Login: alexjp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many thanks!
+> Could a committer please merge this?
+
+hum... sorry, you mean me ? I don't think I can merge things :)
+
+Was there anything I could have done better ? I now noticed that I didnt check the "things done" section properly, sorry! :(
