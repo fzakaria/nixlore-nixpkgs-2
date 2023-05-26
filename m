@@ -1,84 +1,73 @@
 From: "Moritz 'e1mo' Fromm" <git@e1mo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pbincli: Init at 0.3.5
-Date: Fri, 26 May 2023 19:41:29 +0000
-Message-ID: <234287.patch.987595f86be7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] privatebin: init at 1.5.2
+Date: Fri, 26 May 2023 19:41:30 +0000
+Message-ID: <234287.patch.8944afbcca85@nixpkgs.nixlore.dev>
 In-Reply-To: <234287@nixpkgs.nixlore.dev>
 References: <234287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234287/commits/987595f86be7e9f0ecbdb88871843a9b347c2031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234287/commits/8944afbcca8531c970ec3014f17c39cda275168c
 X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/pbincli/default.nix | 45 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/tools/misc/pbincli/default.nix
+ pkgs/servers/web-apps/privatebin/default.nix | 34 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/privatebin/default.nix
 
-diff --git a/pkgs/tools/misc/pbincli/default.nix b/pkgs/tools/misc/pbincli/default.nix
+diff --git a/pkgs/servers/web-apps/privatebin/default.nix b/pkgs/servers/web-apps/privatebin/default.nix
 new file mode 100644
-index 000000000000..254bf033d71b
+index 000000000000..cb25fe13759f
 --- /dev/null
-+++ b/pkgs/tools/misc/pbincli/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/servers/web-apps/privatebin/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
-+, fetchPypi
-+, python3
-+, runCommand
-+, pbincli
++, stdenv
++, fetchFromGitHub
 +}:
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "PBinCLI";
-+  version = "0.3.5";
-+  format = "setuptools";
++stdenv.mkDerivation rec {
++  pname = "privatebin";
++  version = "1.5.2";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-z9l4/4GV9/WGoTCVvCy7xD02n9dIjZUbMr/2t8xwa+Q=";
++  src = fetchFromGitHub {
++    owner = "PrivateBin";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-DyVZPn10aisrZ42uVnfzJI05r5NS/ueUR/kWOid87RU=";
 +  };
 +
-+  propagatedBuildInputs = with python3.pkgs; [
-+    pycryptodome
-+    sjcl
-+    base58
-+    requests
-+  ];
++  installPhase = ''
++    runHook preInstall
 +
-+  pythonImportsCheck = [ "pbincli" ];
++    mkdir -p $out/share/privatebin
++    cp -ar * $out/share/privatebin
 +
-+  passthru.tests = {
-+    binaryWorks = runCommand "${pname}-binary-test" {} ''
-+      export PATH=${pbincli}/bin:$PATH
-+      pbincli send --help | grep "Send data to PrivateBin instance"
-+      pbincli get --help | grep "Get data from PrivateBin instance"
-+      pbincli delete --help | grep "Delete paste from PrivateBin instance"
-+
-+      touch $out
-+    '';
-+  };
++    runHook postInstall
++  '';
 +
 +  meta = with lib; {
-+    description = "Command line client for PrivateBin";
-+    homepage = "https://github.com/r4sas/PBinCLI/";
-+    changelog = "https://github.com/r4sas/PBinCLI/releases/tag/${version}";
-+    license = licenses.mit;
++    description = "Minimalist, open source online pastebin where the server has zero knowledge of pasted data";
++    changelog = "https://github.com/PrivateBin/PrivateBin/blob/${version}/CHANGELOG.md";
++    license = with licenses; [ libpng gpl2 bsd3 mit cc-by-40 ];
++    homepage = "https://privatebin.info/";
++    platforms = platforms.all;
 +    maintainers = with maintainers; [ e1mo ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9e332ce77927..600ac8e050b2 100644
+index 600ac8e050b2..d59f3fa6f64e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -34290,6 +34290,8 @@ with pkgs;
+@@ -3968,6 +3968,8 @@ with pkgs;
  
-   pb_cli = callPackage ../tools/misc/pb_cli { };
+   plausible = callPackage ../servers/web-apps/plausible { };
  
-+  pbincli = callPackage ../tools/misc/pbincli { };
++  privatebin = callPackage ../servers/web-apps/privatebin { };
 +
-   capture = callPackage ../tools/misc/capture { };
+   pam-reattach = callPackage ../os-specific/darwin/pam-reattach { };
  
-   pbrt = callPackage ../applications/graphics/pbrt { };
+   reattach-to-user-namespace = callPackage ../os-specific/darwin/reattach-to-user-namespace { };
