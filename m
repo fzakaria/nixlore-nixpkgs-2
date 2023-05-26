@@ -1,19 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "antifuchs" <antifuchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixosTests: fix tests that relies on an empty rootfs using a bootloader
-Date: Fri, 26 May 2023 20:20:29 +0000
-Message-ID: <234030.r1446904705@nixpkgs.nixlore.dev>
-In-Reply-To: <234030@nixpkgs.nixlore.dev>
-References: <234030@nixpkgs.nixlore.dev>
+Subject: Re: flyctl hangs on startup when run under github-runner
+Date: Fri, 26 May 2023 20:23:02 +0000
+Message-ID: <233821.c1564905199@nixpkgs.nixlore.dev>
+In-Reply-To: <233821@nixpkgs.nixlore.dev>
+References: <233821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234030#pullrequestreview-1446904705
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233821#issuecomment-1564905199
+X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Some updates: I used `nsenter` to run the programs in the github-runner's namespaces (validated with the diagnostics tool that they're all the same), and could not repro the hang. Next up would be the process environment and mayyyyybeee the file descriptor configuration.
