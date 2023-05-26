@@ -1,46 +1,161 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildDotnetModule: fix `projectReferences = [ ... ]`
-Date: Fri, 26 May 2023 15:16:15 +0000
-Message-ID: <234235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tests.dotnet: init with test for projectReferences
+Date: Fri, 26 May 2023 15:16:16 +0000
+Message-ID: <234235.patch.256c3a7a5341@nixpkgs.nixlore.dev>
+In-Reply-To: <234235@nixpkgs.nixlore.dev>
+References: <234235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234235/commits/256c3a7a534106cfc441c88b97c4514793bccda3
 X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#229851 broke the projectReferences feature of buildDotnetModule. The new `mkNugetSource` only considers *.nupkg files in the base directory of each dependency, but `nuget init` also considered subdirectories.
-
-When setting `projectReferences` the *.nupkg files of the referenced project will be [placed in the `/share` subdirectory](https://github.com/NixOS/nixpkgs/blob/0d497d938046dce607171838fbad8170c8a514f9/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh#L33-L36). Therefore `mkNugetSource` must also search for *.nupkg files in subdirectories.
-
-This PR also adds a test for the projectReferecenes feature, since it's otherwise unused in nixpkgs.
-
-cc: @imsofi
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable: (`tests.dotnet`)
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add a test for buildDotnetModule's `projectReferences = [ ... ];`
+feature, which is currently unused and therefore untested in nixpkgs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234235
-base-commit: bb37145bf7f96af24008ddc4ebde9c5f97349a35
+ pkgs/test/default.nix                         |  2 +
+ pkgs/test/dotnet/default.nix                  |  5 +++
+ .../application/Application.cs                |  1 +
+ .../application/Application.csproj            | 10 +++++
+ .../dotnet/project-references/default.nix     | 38 +++++++++++++++++++
+ .../project-references/library/Library.cs     |  8 ++++
+ .../project-references/library/Library.csproj |  5 +++
+ .../dotnet/project-references/nuget-deps.nix  |  5 +++
+ 8 files changed, 74 insertions(+)
+ create mode 100644 pkgs/test/dotnet/default.nix
+ create mode 100644 pkgs/test/dotnet/project-references/application/Application.cs
+ create mode 100644 pkgs/test/dotnet/project-references/application/Application.csproj
+ create mode 100644 pkgs/test/dotnet/project-references/default.nix
+ create mode 100644 pkgs/test/dotnet/project-references/library/Library.cs
+ create mode 100644 pkgs/test/dotnet/project-references/library/Library.csproj
+ create mode 100644 pkgs/test/dotnet/project-references/nuget-deps.nix
+
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index 9f684dcea72f..b6793d25b6e2 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -86,6 +86,8 @@ with pkgs;
+ 
+   coq = callPackage ./coq {};
+ 
++  dotnet = recurseIntoAttrs (callPackages ./dotnet { });
++
+   makeHardcodeGsettingsPatch = callPackage ./make-hardcode-gsettings-patch { };
+ 
+   makeWrapper = callPackage ./make-wrapper { };
+diff --git a/pkgs/test/dotnet/default.nix b/pkgs/test/dotnet/default.nix
+new file mode 100644
+index 000000000000..7592b09d76e3
+--- /dev/null
++++ b/pkgs/test/dotnet/default.nix
+@@ -0,0 +1,5 @@
++{ callPackage }:
++
++{
++  project-references = callPackage ./project-references { };
++}
+diff --git a/pkgs/test/dotnet/project-references/application/Application.cs b/pkgs/test/dotnet/project-references/application/Application.cs
+new file mode 100644
+index 000000000000..ae2c956a4df7
+--- /dev/null
++++ b/pkgs/test/dotnet/project-references/application/Application.cs
+@@ -0,0 +1 @@
++ProjectReferencesTest.Library.Hello();
+diff --git a/pkgs/test/dotnet/project-references/application/Application.csproj b/pkgs/test/dotnet/project-references/application/Application.csproj
+new file mode 100644
+index 000000000000..6507637a5535
+--- /dev/null
++++ b/pkgs/test/dotnet/project-references/application/Application.csproj
+@@ -0,0 +1,10 @@
++<Project Sdk="Microsoft.NET.Sdk">
++    <PropertyGroup>
++        <OutputType>exe</OutputType>
++    </PropertyGroup>
++
++    <ItemGroup>
++        <ProjectReference Include="../library/Library.csproj" />
++        <PackageReference Include="ProjectReferencesTest.Library" Version="*" Condition=" '$(ContinuousIntegrationBuild)'=='true' " />
++    </ItemGroup>
++</Project>
+diff --git a/pkgs/test/dotnet/project-references/default.nix b/pkgs/test/dotnet/project-references/default.nix
+new file mode 100644
+index 000000000000..f40b9196c209
+--- /dev/null
++++ b/pkgs/test/dotnet/project-references/default.nix
+@@ -0,0 +1,38 @@
++# Tests the `projectReferences = [ ... ];` feature of buildDotnetModule.
++# The `library` derivation exposes a .nupkg, which is then consumed by the `application` derivation.
++# https://nixos.org/manual/nixpkgs/unstable/index.html#packaging-a-dotnet-application
++
++{ lib
++, dotnet-sdk
++, buildDotnetModule
++, runCommand
++}:
++
++let
++  nugetDeps = ./nuget-deps.nix;
++
++  # Specify the TargetFramework via an environment variable so that we don't
++  # have to update the .csproj files when updating dotnet-sdk
++  TargetFramework = "net${lib.versions.majorMinor (lib.getVersion dotnet-sdk)}";
++
++  library = buildDotnetModule {
++    name = "project-references-test-library";
++    src = ./library;
++    inherit nugetDeps TargetFramework;
++
++    packNupkg = true;
++  };
++
++  application = buildDotnetModule {
++    name = "project-references-test-application";
++    src = ./application;
++    inherit nugetDeps TargetFramework;
++
++    projectReferences = [ library ];
++  };
++in
++
++runCommand "project-references-test" { } ''
++  ${application}/bin/Application
++  touch $out
++''
+diff --git a/pkgs/test/dotnet/project-references/library/Library.cs b/pkgs/test/dotnet/project-references/library/Library.cs
+new file mode 100644
+index 000000000000..a4af4a0fea2d
+--- /dev/null
++++ b/pkgs/test/dotnet/project-references/library/Library.cs
+@@ -0,0 +1,8 @@
++namespace ProjectReferencesTest;
++public static class Library
++{
++    public static void Hello()
++    {
++        System.Console.WriteLine("Hello, World!");
++    }
++}
+diff --git a/pkgs/test/dotnet/project-references/library/Library.csproj b/pkgs/test/dotnet/project-references/library/Library.csproj
+new file mode 100644
+index 000000000000..b9a71276d24a
+--- /dev/null
++++ b/pkgs/test/dotnet/project-references/library/Library.csproj
+@@ -0,0 +1,5 @@
++<Project Sdk="Microsoft.NET.Sdk">
++    <PropertyGroup>
++        <PackageId>ProjectReferencesTest.Library</PackageId>
++    </PropertyGroup>
++</Project>
+diff --git a/pkgs/test/dotnet/project-references/nuget-deps.nix b/pkgs/test/dotnet/project-references/nuget-deps.nix
+new file mode 100644
+index 000000000000..f3a17967e25c
+--- /dev/null
++++ b/pkgs/test/dotnet/project-references/nuget-deps.nix
+@@ -0,0 +1,5 @@
++# This file was automatically generated by passthru.fetch-deps.
++# Please dont edit it manually, your changes might get overwritten!
++
++{ fetchNuGet }: [
++]
