@@ -1,100 +1,50 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xdg-desktop-portal-xapp: init at 1.0.0
-Date: Fri, 26 May 2023 14:23:28 +0000
-Message-ID: <234231.patch.2f232b2c4022@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/cinnamon: enable portals by default
+Date: Fri, 26 May 2023 14:23:29 +0000
+Message-ID: <234231.patch.36abd7c9f87f@nixpkgs.nixlore.dev>
 In-Reply-To: <234231@nixpkgs.nixlore.dev>
 References: <234231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234231/commits/2f232b2c402244298db48a3a860ffdc62443f0c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234231/commits/36abd7c9f87fd213a3e0c9e788b5c443e018ed06
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xdg-desktop-portal-xapp/default.nix       | 61 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
+ nixos/doc/manual/release-notes/rl-2311.section.md        | 2 ++
+ nixos/modules/services/x11/desktop-managers/cinnamon.nix | 9 +++++++++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
-new file mode 100644
-index 000000000000..80d409c080cb
---- /dev/null
-+++ b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
-@@ -0,0 +1,61 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, pkg-config
-+, python3
-+, wrapGAppsHook
-+, cinnamon
-+, glib
-+, gsettings-desktop-schemas
-+, gtk3
-+, mate
-+, xdg-desktop-portal
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "xdg-desktop-portal-xapp";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "linuxmint";
-+    repo = "xdg-desktop-portal-xapp";
-+    rev = version;
-+    hash = "sha256-oXV4u/w4MWhKHf5vNbUNcyEJpKVFWcyEs1HEqo6eCyU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    python3
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    cinnamon.cinnamon-desktop # org.cinnamon.desktop.background
-+    glib
-+    gsettings-desktop-schemas # org.gnome.system.location
-+    gtk3
-+    mate.mate-desktop # org.mate.background
-+    xdg-desktop-portal
-+  ];
-+
-+  mesonFlags = [
-+    "-Dsystemduserunitdir=${placeholder "out"}/lib/systemd/user"
-+  ];
-+
-+  postPatch = ''
-+    chmod +x data/meson_install_schemas.py
-+    patchShebangs data/meson_install_schemas.py
-+  '';
-+
-+  meta = with lib; {
-+    description = "Backend implementation for xdg-desktop-portal for Cinnamon, MATE, Xfce";
-+    homepage = "https://github.com/linuxmint/xdg-desktop-portal-xapp";
-+    maintainers = teams.cinnamon.members;
-+    platforms = platforms.linux;
-+    license = licenses.lgpl21Plus;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a4844c78b3e4..4f5110db2c1b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35406,6 +35406,8 @@ with pkgs;
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 972a3777bb79..eb28007c3a3c 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -16,4 +16,6 @@
  
-   xdg-desktop-portal-wlr = callPackage ../development/libraries/xdg-desktop-portal-wlr { };
+ ## Other Notable Changes {#sec-release-23.11-notable-changes}
  
-+  xdg-desktop-portal-xapp = callPackage ../development/libraries/xdg-desktop-portal-xapp { };
++- The Cinnamon module now enables XDG desktop integration by default. If you are experiencing collisions related to xdg-desktop-portal-gtk you can safely remove `xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];` from your NixOS configuration.
 +
-   xdg-user-dirs = callPackage ../tools/X11/xdg-user-dirs { };
+ - A new option was added to the virtualisation module that enables specifying explicitly named network interfaces in QEMU VMs. The existing `virtualisation.vlans` is still supported for cases where the name of the network interface is irrelevant.
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index 2d8addb0f10e..9adbcec7f2f0 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -187,6 +187,15 @@ in
+       xdg.mime.enable = true;
+       xdg.icons.enable = true;
  
-   xdg-utils = callPackage ../tools/X11/xdg-utils {
++      xdg.portal.enable = true;
++      xdg.portal.extraPortals = [
++        pkgs.xdg-desktop-portal-xapp
++        (pkgs.xdg-desktop-portal-gtk.override {
++          # Do not build portals that we already have.
++          buildPortalsInGnome = false;
++        })
++      ];
++
+       # Override GSettings schemas
+       environment.sessionVariables.NIX_GSETTINGS_OVERRIDES_DIR = "${nixos-gsettings-overrides}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas";
+ 
