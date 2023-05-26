@@ -1,35 +1,26 @@
-From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fenics: fixed tests for FIAT
-Date: Fri, 26 May 2023 11:11:44 +0000
-Message-ID: <234205.patch.3579ce8c72be@nixpkgs.nixlore.dev>
-In-Reply-To: <234205@nixpkgs.nixlore.dev>
-References: <234205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meson: fix build with case-sensitive store on Darwin
+Date: Fri, 26 May 2023 11:14:19 +0000
+Message-ID: <234105.rc1206618205@nixpkgs.nixlore.dev>
+In-Reply-To: <234105.patch.6f02d8f9d099@nixpkgs.nixlore.dev>
+References: <234105@nixpkgs.nixlore.dev> <234105.patch.6f02d8f9d099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234205/commits/3579ce8c72be41faf0dff2282d8274d3c1143eb2
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234105#discussion_r1206618205
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fenics/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+> @@ -26,6 +26,12 @@ python3.pkgs.buildPythonApplication rec {
+>    };
+>  
+>    patches = [
+> +    # Fix Meson tests that fail when the Nix store is case-sensitive APFS.
+> +    (fetchpatch {
+> +      url = "https://patch-diff.githubusercontent.com/raw/mesonbuild/meson/pull/11820.patch";
 
-diff --git a/pkgs/development/python-modules/fenics/default.nix b/pkgs/development/python-modules/fenics/default.nix
-index 277d28997e6e..edb726a0997e 100644
---- a/pkgs/development/python-modules/fenics/default.nix
-+++ b/pkgs/development/python-modules/fenics/default.nix
-@@ -73,6 +73,12 @@ let
-       rm test/unit/test_quadrature.py
-       rm test/unit/test_reference_element.py
-       rm test/unit/test_fiat.py
-+
-+      # Fix `np.float` deprecation in Numpy 1.20
-+      grep -lr 'np.float(' test/ | while read -r fn; do
-+        substituteInPlace "$fn" \
-+          --replace "np.float(" "np.float64("
-+      done
-     '';
-     checkPhase = ''
-       runHook preCheck
+```suggestion
+      url = "https://github.com/mesonbuild/meson/pull/11820.patch";
+```
