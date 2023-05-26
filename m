@@ -1,40 +1,42 @@
-From: "Kevin Cox" <kevincox@kevincox.ca>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos.mautrix-facebook: Fix appservice name
-Date: Fri, 26 May 2023 16:44:19 +0000
-Message-ID: <234254.patch.5242aea64f68@nixpkgs.nixlore.dev>
-In-Reply-To: <234254@nixpkgs.nixlore.dev>
-References: <234254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.reolink-aio: 0.5.15 -> 0.5.16
+Date: Fri, 26 May 2023 16:44:27 +0000
+Message-ID: <234255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234254/commits/5242aea64f6820d615b406c69f5f2c6ba0ca732b
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234255
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that newer mautrix-facebook versions default to the appservice name `facebook`. This was breaking our registration and causing mautrix-facebook to fail to start. This changes the name back and makes the registration generated match whatever the setting in the app is.
----
- nixos/modules/services/matrix/mautrix-facebook.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Diff: https://github.com/starkillerOG/reolink_aio/compare/refs/tags/0.5.15...0.5.16
 
-diff --git a/nixos/modules/services/matrix/mautrix-facebook.nix b/nixos/modules/services/matrix/mautrix-facebook.nix
-index e995f1aecf27..bab6865496dd 100644
---- a/nixos/modules/services/matrix/mautrix-facebook.nix
-+++ b/nixos/modules/services/matrix/mautrix-facebook.nix
-@@ -29,6 +29,7 @@ in {
-           };
- 
-           appservice = rec {
-+            id = "facebook";
-             address = "http://${hostname}:${toString port}";
-             hostname = "localhost";
-             port = 29319;
-@@ -171,7 +172,7 @@ in {
- 
-     services.mautrix-facebook = {
-       registrationData = {
--        id = "mautrix-facebook";
-+        id = cfg.settings.appservice.id;
- 
-         namespaces = {
-           users = [
+Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.5.16
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234255
+base-commit: 757a0d107c238d031652a8c09d1f6bf1b6f523a3
