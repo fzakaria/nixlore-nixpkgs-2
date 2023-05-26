@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.esbenp.prettier-vscode: 9.12.0 -> 9.13.0
-Date: Fri, 26 May 2023 05:56:49 +0000
-Message-ID: <233980.c1563846485@nixpkgs.nixlore.dev>
-In-Reply-To: <233980@nixpkgs.nixlore.dev>
-References: <233980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxidized: 0.26.3 -> 0.29.1
+Date: Fri, 26 May 2023 05:59:22 +0000
+Message-ID: <234001.c1563848345@nixpkgs.nixlore.dev>
+In-Reply-To: <234001@nixpkgs.nixlore.dev>
+References: <234001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233980#issuecomment-1563846485
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234001#issuecomment-1563848345
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.05 with exitcode 1
+Now each package has its own description
