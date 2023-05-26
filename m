@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq-go: 4.33.3 -> 4.34.1
-Date: Fri, 26 May 2023 06:41:28 +0000
-Message-ID: <234142.merged.1685083288@nixpkgs.nixlore.dev>
-In-Reply-To: <234142@nixpkgs.nixlore.dev>
-References: <234142@nixpkgs.nixlore.dev>
+Subject: Re: appimageTools.wrapType2 produces bad executable (appimage-exec.sh: No such file or directory)
+Date: Fri, 26 May 2023 06:43:24 +0000
+Message-ID: <234078.c1563883769@nixpkgs.nixlore.dev>
+In-Reply-To: <234078@nixpkgs.nixlore.dev>
+References: <234078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234142
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234078#issuecomment-1563883769
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5c5840bf8f764784877085e750a0513ec44fd91.
+Should have already been fixed by https://github.com/NixOS/nixpkgs/pull/233209 which is in unstable. Please update your channels.
