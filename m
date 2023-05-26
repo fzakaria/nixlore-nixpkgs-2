@@ -1,33 +1,35 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/below: Add service module
-Date: Fri, 26 May 2023 16:13:26 +0000
-Message-ID: <234245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] below: Ship systemd service unit
+Date: Fri, 26 May 2023 16:13:27 +0000
+Message-ID: <234245.patch.e6e5e634c770@nixpkgs.nixlore.dev>
+In-Reply-To: <234245@nixpkgs.nixlore.dev>
+References: <234245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234245/commits/e6e5e634c770ec1b64e1906e52c292bc1dc8f1e8
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Ship systemd service unit in derivation `below`.
-- Add a new NixOS module to enable & configure said service.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234245
-base-commit: 2d895ae34c70bb2f09769d02e50b76dd7bdc70da
+ pkgs/os-specific/linux/below/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/below/default.nix b/pkgs/os-specific/linux/below/default.nix
+index 53791e1a59ad..2bdca0805a22 100644
+--- a/pkgs/os-specific/linux/below/default.nix
++++ b/pkgs/os-specific/linux/below/default.nix
+@@ -22,6 +22,12 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "sha256-EoRCmEe9SAySZCm+QhaR4ngik4Arnm4SZjgDM5fSRmk=";
+ 
++  prePatch = ''sed -i "s,ExecStart=.*/bin,ExecStart=$out/bin," etc/below.service'';
++  postInstall = ''
++    install -d $out/lib/systemd/system
++    install -t $out/lib/systemd/system etc/below.service
++  '';
++
+   # bpf code compilation
+   hardeningDisable = [ "stackprotector" ];
+ 
