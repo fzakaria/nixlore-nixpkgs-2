@@ -1,38 +1,21 @@
-From: "Zaechus" <zaechus@pm.me>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rbdoom-3-bfg: 1.5.0 -> 1.5.1
-Date: Fri, 26 May 2023 22:39:35 +0000
-Message-ID: <234314.patch.06fec0cfe79b@nixpkgs.nixlore.dev>
-In-Reply-To: <234314@nixpkgs.nixlore.dev>
-References: <234314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_6_3: build with rust support
+Date: Fri, 26 May 2023 22:40:37 +0000
+Message-ID: <234311.r1447030429@nixpkgs.nixlore.dev>
+In-Reply-To: <234311@nixpkgs.nixlore.dev>
+References: <234311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234314/commits/06fec0cfe79b5e0559402a6422c70d2b746d1826
-X-GitHub-Login: Zaechus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234311#pullrequestreview-1447030429
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/doom-ports/rbdoom-3-bfg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/games/doom-ports/rbdoom-3-bfg/default.nix b/pkgs/games/doom-ports/rbdoom-3-bfg/default.nix
-index 6fcfb84a689d..a6588ef4cc64 100644
---- a/pkgs/games/doom-ports/rbdoom-3-bfg/default.nix
-+++ b/pkgs/games/doom-ports/rbdoom-3-bfg/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rbdoom-3-bfg";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "RobertBeckebans";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-jO1+Evk17JUjvYl6QOVAn+pWwr/G8gWMae5CwMhgYZI=";
-+    hash = "sha256-bjjeTdbQDWTibSrIWhCnr6F0Ef17efLgWGQAAwezjUw=";
-     fetchSubmodules = true;
-   };
- 
+Looks pretty good to me!
+
+How is the error behavior in case the Linux build system doesn't like the provided Rust toolchain? Does it error out or does it silently drop the Rust options?
+
+Reviewed-by: blitz <blitz@users.noreply.github.com>
