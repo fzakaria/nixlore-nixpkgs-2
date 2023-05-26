@@ -1,29 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Init `nixVersions.minimum` and fix `lib` tests for all Nix versions
-Date: Fri, 26 May 2023 20:00:39 +0000
-Message-ID: <234070.rc1207279370@nixpkgs.nixlore.dev>
-In-Reply-To: <234070.rc1207246685@nixpkgs.nixlore.dev>
-References: <234070@nixpkgs.nixlore.dev> <234070.rc1207246685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: use system botan
+Date: Fri, 26 May 2023 20:01:19 +0000
+Message-ID: <234220.rc1207280032@nixpkgs.nixlore.dev>
+In-Reply-To: <234220.rc1207224885@nixpkgs.nixlore.dev>
+References: <234220@nixpkgs.nixlore.dev> <234220.rc1207224885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234070#discussion_r1207279370
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234220#discussion_r1207280032
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/filesystem.sh b/lib/tests/filesystem.sh
-> @@ -38,11 +38,15 @@ mkfifo fifo
+> diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
+> @@ -38,8 +39,20 @@ stdenv.mkDerivation {
 > [...]
-> +    stderr=$(mktemp)
-> +    if ! result=$(nix-instantiate --eval --strict --json 2>"$stderr" \
->          -E '{ path }: let lib = import <nixpkgs/lib>; in lib.filesystem.pathType path' \
-> -        --argstr path "$path")
-> -    if [[ "$actualPathType" != "$expectedPathType" ]]; then
-> -        die "lib.filesystem.pathType \"$path\" == $actualPathType, but $expectedPathType was expected"
-> +        --argstr path "$path"); then
-> +        result=$(<"$stderr")
+> +    substituteInPlace ./libraries/botan/botan.pri \
+> +      --replace "PKGCONFIG += botan-2" ""
+> +  '';
+> +
+> +  qmakeFlags = [
+> +    "USE_SYSTEM_BOTAN=1"
+> +    "INCLUDEPATH+=${botan2}/include/botan-2"
+> +    "LIBS+=${botan2}/lib/libbotan-2.so"
 
-I think this code here is fairly neat, because it concisely implements checking stdout when the exit code was 0, but stderr when it was non-0, without conflating the two. And this works in all the cases in this file, there's never a need to check stderr for exit code 0 or the other way around.
-
-I can't quite see how `expectStderr` would work here.
+Thank you!
