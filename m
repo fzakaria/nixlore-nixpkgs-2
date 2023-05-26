@@ -1,15 +1,20 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfs-ganesha: 5.1 -> 5.2
-Date: Fri, 26 May 2023 18:30:38 +0000
-Message-ID: <234174.merged.1685125838@nixpkgs.nixlore.dev>
-In-Reply-To: <234174@nixpkgs.nixlore.dev>
-References: <234174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nfs-ganesha: 5.1 -> 5.2
+Date: Fri, 26 May 2023 18:31:16 +0000
+Message-ID: <234275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234174
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234275
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a367e2ba0a341862db5d3eb9b15206d768fb87bb.
+Bot-based backport to `release-23.05`, triggered by a label in #234174.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234275
+base-commit: 02d4e45afaabd97273d31d99d83181d006391fbd
