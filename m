@@ -1,38 +1,59 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coreboot-utils: support subset on aarch64-linux
-Date: Fri, 26 May 2023 20:31:06 +0000
-Message-ID: <234295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreboot-utils: support subset on aarch64-linux
+Date: Fri, 26 May 2023 20:31:07 +0000
+Message-ID: <234295.patch.45b47f0c99f1@nixpkgs.nixlore.dev>
+In-Reply-To: <234295@nixpkgs.nixlore.dev>
+References: <234295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234295/commits/45b47f0c99f1211522b6aa77f607ae0ab7734b08
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234295
-base-commit: 51120fc6e776a7253961ba49fab0a69be208905f
+ pkgs/tools/misc/coreboot-utils/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/coreboot-utils/default.nix b/pkgs/tools/misc/coreboot-utils/default.nix
+index 029880de2cb6..252d3e6d4f04 100644
+--- a/pkgs/tools/misc/coreboot-utils/default.nix
++++ b/pkgs/tools/misc/coreboot-utils/default.nix
+@@ -54,8 +54,8 @@ let
+     intelmetool = generic {
+       pname = "intelmetool";
+       meta.description = "Dump interesting things about Management Engine";
+-      buildInputs = [ pciutils zlib ];
+       meta.platforms = [ "x86_64-linux" "i686-linux" ];
++      buildInputs = [ pciutils zlib ];
+     };
+     cbfstool = generic {
+       pname = "cbfstool";
+@@ -68,6 +68,7 @@ let
+     superiotool = generic {
+       pname = "superiotool";
+       meta.description = "User-space utility to detect Super I/O of a mainboard and provide detailed information about the register contents of the Super I/O";
++      meta.platforms = [ "x86_64-linux" "i686-linux" ];
+       buildInputs = [ pciutils zlib ];
+     };
+     ectool = generic {
+@@ -79,8 +80,8 @@ let
+     inteltool = generic {
+       pname = "inteltool";
+       meta.description = "Provides information about Intel CPU/chipset hardware configuration (register contents, MSRs, etc)";
+-      buildInputs = [ pciutils zlib ];
+       meta.platforms = [ "x86_64-linux" "i686-linux" ];
++      buildInputs = [ pciutils zlib ];
+     };
+     amdfwtool = generic {
+       pname = "amdfwtool";
+@@ -119,7 +120,7 @@ in
+ utils // {
+   coreboot-utils = (buildEnv {
+     name = "coreboot-utils-${version}";
+-    paths = lib.attrValues utils;
++    paths = lib.filter (lib.meta.availableOn stdenv.hostPlatform) (lib.attrValues utils);
+     postBuild = "rm -rf $out/sbin";
+   }) // {
+     inherit version;
