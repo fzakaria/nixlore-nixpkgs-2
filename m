@@ -1,16 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: introduce `virtualisation.directBoot`
-Date: Fri, 26 May 2023 20:55:43 +0000
-Message-ID: <234034.c1564940904@nixpkgs.nixlore.dev>
-In-Reply-To: <234034@nixpkgs.nixlore.dev>
-References: <234034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avrdude: always build documentation on Linux
+Date: Fri, 26 May 2023 21:02:19 +0000
+Message-ID: <233836.c1564948358@nixpkgs.nixlore.dev>
+In-Reply-To: <233836@nixpkgs.nixlore.dev>
+References: <233836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234034#issuecomment-1564940904
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233836#issuecomment-1564948358
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is directBoot not a trivial `boot.loader` implementation? Shouldn't it be under `boot.loader` instead of `virtualisation`?
-I'll happily accept a clear answer, and I think the answer would be worth documenting.
+So with the problems on darwin, I have now reverted most of this PR and now it is just about repairing and enabling the docs on linux by default.
