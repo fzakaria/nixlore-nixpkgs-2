@@ -1,39 +1,39 @@
-From: "sfyatee" <sfyatee@users.noreply.github.com>
+From: "Demian Garcia" <sfyatee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plan9port: 2022-09-12 -> 2023-03-31
-Date: Fri, 26 May 2023 03:55:42 +0000
-Message-ID: <234133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plan9port: 2022-09-12 -> 2023-03-31
+Date: Fri, 26 May 2023 03:55:43 +0000
+Message-ID: <234133.patch.e82d13fa07c3@nixpkgs.nixlore.dev>
+In-Reply-To: <234133@nixpkgs.nixlore.dev>
+References: <234133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234133/commits/e82d13fa07c3e33810b99798dafd3f8d24a1bdea
 X-GitHub-Login: sfyatee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-updates plan9port from 2022-09-12 -> 2023-03-31
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234133
-base-commit: 794a24afefde85c3e9b533443c4c73cd871f9e3a
+ pkgs/tools/system/plan9port/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/plan9port/default.nix b/pkgs/tools/system/plan9port/default.nix
+index 2aab36372715..56e191232452 100644
+--- a/pkgs/tools/system/plan9port/default.nix
++++ b/pkgs/tools/system/plan9port/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "plan9port";
+-  version = "2022-09-12";
++  version = "2023-03-31";
+ 
+   src = fetchFromGitHub {
+     owner = "9fans";
+     repo = pname;
+-    rev = "ffbdd1aa20c8a20a8e9dcd3cec644b6dfa3c6acb";
+-    hash = "sha256-Lq5B4VYUetkHwhFX2EaLr33wR1aLIiVn8OBobxjFt7I=";
++    rev = "cc4571fec67407652b03d6603ada6580de2194dc";
++    hash = "sha256-PZWjf0DJCNs5mjxtXgK4/BcstaOqG2WBKRo+Bh/9U7w=";
+   };
+ 
+   postPatch = ''
