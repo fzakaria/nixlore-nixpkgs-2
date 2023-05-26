@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.mkl: change tools dir to lib
-Date: Fri, 26 May 2023 14:59:17 +0000
-Message-ID: <234211.merged.1685113157@nixpkgs.nixlore.dev>
-In-Reply-To: <234211@nixpkgs.nixlore.dev>
-References: <234211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] linux_6_2: drop
+Date: Fri, 26 May 2023 15:05:27 +0000
+Message-ID: <234222.merged.1685113527@nixpkgs.nixlore.dev>
+In-Reply-To: <234222@nixpkgs.nixlore.dev>
+References: <234222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234211
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234222
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 294f443aa3cca783a8eb5b39c966e5d7ee3dd396.
+Merged into release-23.05 as e7c76f733ab578400a46a51885e57590d2fbe9e9.
