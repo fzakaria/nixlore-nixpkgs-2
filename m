@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Resend missed Nixpkgs Maintainers organization invites
-Date: Fri, 26 May 2023 20:29:46 +0000
-Message-ID: <234293.c1564912271@nixpkgs.nixlore.dev>
-In-Reply-To: <234293@nixpkgs.nixlore.dev>
-References: <234293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmfile: 0.153.1 -> 0.154.0
+Date: Fri, 26 May 2023 20:30:21 +0000
+Message-ID: <234282.r1446914785@nixpkgs.nixlore.dev>
+In-Reply-To: <234282@nixpkgs.nixlore.dev>
+References: <234282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234293#issuecomment-1564912271
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234282#pullrequestreview-1446914785
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/join-the-package-maintainer-team/3751/66
+lgtm
+
+Reviewed-by: yurrriq <yurrriq@users.noreply.github.com>
