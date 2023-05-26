@@ -1,40 +1,65 @@
-From: "henrirosten" <henrirosten@users.noreply.github.com>
+From: "Henri Rosten" <henri.rosten@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils: fix CVE-2023-1972
-Date: Fri, 26 May 2023 06:30:22 +0000
-Message-ID: <234152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils: fix CVE-2023-1972
+Date: Fri, 26 May 2023 06:30:23 +0000
+Message-ID: <234152.patch.6c71202df2ee@nixpkgs.nixlore.dev>
+In-Reply-To: <234152@nixpkgs.nixlore.dev>
+References: <234152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234152/commits/6c71202df2eecd15d2b34b2f4f399a9c411bcc58
 X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Apply a patch for binutils CVE-2023-1972.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234152
-base-commit: 59b8a4fae6d95217690ba049f8f562c24a95b7c7
+ .../tools/misc/binutils/CVE-2023-1972.patch   | 23 +++++++++++++++++++
+ .../tools/misc/binutils/default.nix           |  4 ++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/binutils/CVE-2023-1972.patch
+
+diff --git a/pkgs/development/tools/misc/binutils/CVE-2023-1972.patch b/pkgs/development/tools/misc/binutils/CVE-2023-1972.patch
+new file mode 100644
+index 000000000000..838fbf722761
+--- /dev/null
++++ b/pkgs/development/tools/misc/binutils/CVE-2023-1972.patch
+@@ -0,0 +1,23 @@
++diff --git a/bfd/elf.c b/bfd/elf.c
++index 027d0143735..185028cbd97 100644
++--- a/bfd/elf.c
+++++ b/bfd/elf.c
++@@ -9030,6 +9030,9 @@ _bfd_elf_slurp_version_tables (bfd *abfd, bool default_imported_symver)
++ 	  bfd_set_error (bfd_error_file_too_big);
++ 	  goto error_return_verdef;
++ 	}
+++
+++      if (amt == 0)
+++	goto error_return_verdef;
++       elf_tdata (abfd)->verdef = (Elf_Internal_Verdef *) bfd_zalloc (abfd, amt);
++       if (elf_tdata (abfd)->verdef == NULL)
++ 	goto error_return_verdef;
++@@ -9133,6 +9136,8 @@ _bfd_elf_slurp_version_tables (bfd *abfd, bool default_imported_symver)
++ 	  bfd_set_error (bfd_error_file_too_big);
++ 	  goto error_return;
++ 	}
+++      if (amt == 0)
+++	goto error_return;
++       elf_tdata (abfd)->verdef = (Elf_Internal_Verdef *) bfd_zalloc (abfd, amt);
++       if (elf_tdata (abfd)->verdef == NULL)
++ 	goto error_return;
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 0db491f225c1..0a2610ffd2e7 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -88,6 +88,10 @@ stdenv.mkDerivation (finalAttrs: {
+     # not need to know binutils' BINDIR at all. It's an absolute path
+     # where libraries are stored.
+     ./plugins-no-BINDIR.patch
++
++    # CVE-2023-1972 fix to bfd/elf.c from:
++    # https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=c22d38baefc5a7a1e1f5cdc9dbb556b1f0ec5c57
++    ./CVE-2023-1972.patch
+   ]
+   ++ lib.optional targetPlatform.isiOS ./support-ios.patch
+   # Adds AVR-specific options to "size" for compatibility with Atmel's downstream distribution
