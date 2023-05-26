@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.adafruit-pureio: 1.1.10 -> 1.1.11
-Date: Fri, 26 May 2023 16:40:21 +0000
-Message-ID: <234246.c1564651623@nixpkgs.nixlore.dev>
-In-Reply-To: <234246@nixpkgs.nixlore.dev>
-References: <234246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinentry-mac: fix build with Darwin sandbox enabled
+Date: Fri, 26 May 2023 16:40:29 +0000
+Message-ID: <234111.rc1207056211@nixpkgs.nixlore.dev>
+In-Reply-To: <234111.rc1206867852@nixpkgs.nixlore.dev>
+References: <234111@nixpkgs.nixlore.dev> <234111.rc1206867852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234246#issuecomment-1564651623
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234111#discussion_r1207056211
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234246` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
+> @@ -32,6 +32,17 @@ stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+> +  sandboxProfile = lib.optionalString stdenv.isDarwin ''
+> +    (allow process-exec
+> +      (literal "/usr/bin/ibtool")
+> +      (literal "/usr/libexec/PlistBuddy")
+> +      (regex "/Xcode.app/Contents/Developer/usr/bin/ibtool")
+> +      (regex "/Xcode.app/Contents/Developer/usr/bin/xcodebuild"))
 
-  2 packages built:
-
-- python310Packages.adafruit-pureio
-- python311Packages.adafruit-pureio
+I thought I pushed an update, but apparently it didn’t get pushed. Only PlistBuddy is required.
