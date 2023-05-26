@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow setting `gnome-keyring` components
-Date: Sun, 14 May 2023 22:46:07 +0000
-Message-ID: <166887.c1547018313@nixpkgs.nixlore.dev>
-In-Reply-To: <166887@nixpkgs.nixlore.dev>
-References: <166887@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages_{15,16,17}.lldb: broken, "ModuleNotFoundError: No module named 'lldb'"
+Date: Fri, 26 May 2023 22:43:31 +0000
+Message-ID: <166604.c1565039174@nixpkgs.nixlore.dev>
+In-Reply-To: <166604@nixpkgs.nixlore.dev>
+References: <166604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166887#issuecomment-1547018313
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166604#issuecomment-1565039174
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/disable-ssh-agent-from-gnome-keyring-on-gnome/28176/3
+Is there a workaround?
