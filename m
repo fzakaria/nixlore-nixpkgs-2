@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnu-efi: patch to fix build for riscv64
-Date: Fri, 26 May 2023 05:57:00 +0000
-Message-ID: <234128.c1563846616@nixpkgs.nixlore.dev>
-In-Reply-To: <234128@nixpkgs.nixlore.dev>
-References: <234128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/pam_mount: fix mounts without options
+Date: Fri, 26 May 2023 06:07:00 +0000
+Message-ID: <234147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234128#issuecomment-1563846616
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234147
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not urgent, is hydra being really fast these days? Didn't realize it has gone that far.
+Bot-based backport to `release-23.05`, triggered by a label in #234026.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234147
+base-commit: a0135679f44ac38551b89e800eadf93360319efc
