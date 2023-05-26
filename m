@@ -1,26 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meson: fix build with case-sensitive store on Darwin
-Date: Fri, 26 May 2023 11:14:19 +0000
-Message-ID: <234105.rc1206618205@nixpkgs.nixlore.dev>
-In-Reply-To: <234105.patch.6f02d8f9d099@nixpkgs.nixlore.dev>
-References: <234105@nixpkgs.nixlore.dev> <234105.patch.6f02d8f9d099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fenics: fixed tests for FIAT
+Date: Fri, 26 May 2023 11:16:33 +0000
+Message-ID: <234205.c1564236411@nixpkgs.nixlore.dev>
+In-Reply-To: <234205@nixpkgs.nixlore.dev>
+References: <234205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234105#discussion_r1206618205
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234205#issuecomment-1564236411
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-> @@ -26,6 +26,12 @@ python3.pkgs.buildPythonApplication rec {
->    };
->  
->    patches = [
-> +    # Fix Meson tests that fail when the Nix store is case-sensitive APFS.
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/mesonbuild/meson/pull/11820.patch";
+Result of `nixpkgs-review pr 234205` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-      url = "https://github.com/mesonbuild/meson/pull/11820.patch";
-```
+  4 packages built:
+
+- python310Packages.fenics
+- python310Packages.fenics.dist
+- python311Packages.fenics
+- python311Packages.fenics.dist
