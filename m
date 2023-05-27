@@ -1,43 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/30] python311Packages.dissect-vmfs: 3.4 -> 3.5
-Date: Sat, 27 May 2023 20:19:59 +0000
-Message-ID: <234492.patch.9ca8ba652fd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/30] python311Packages.dissect-util: 3.7 -> 3.8
+Date: Sat, 27 May 2023 20:20:00 +0000
+Message-ID: <234492.patch.1615025a939b@nixpkgs.nixlore.dev>
 In-Reply-To: <234492@nixpkgs.nixlore.dev>
 References: <234492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234492/commits/9ca8ba652fd036ca863068f43caac53367305b56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234492/commits/1615025a939bf90530d728118476e1aedc065669
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.vmfs/compare/refs/tags/3.4...3.5
+Diff: https://github.com/fox-it/dissect.util/compare/refs/tags/3.7...3.8
 
-Changelog: https://github.com/fox-it/dissect.vmfs/releases/tag/3.5
+Changelog: https://github.com/fox-it/dissect.util/releases/tag/3.8
 ---
- pkgs/development/python-modules/dissect-vmfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dissect-util/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-vmfs/default.nix b/pkgs/development/python-modules/dissect-vmfs/default.nix
-index 020c9e0d2970..8ea98013e05b 100644
---- a/pkgs/development/python-modules/dissect-vmfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-vmfs/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/dissect-util/default.nix b/pkgs/development/python-modules/dissect-util/default.nix
+index a89e53e86890..000ac19ecc80 100644
+--- a/pkgs/development/python-modules/dissect-util/default.nix
++++ b/pkgs/development/python-modules/dissect-util/default.nix
+@@ -9,16 +9,16 @@
  
  buildPythonPackage rec {
-   pname = "dissect-vmfs";
--  version = "3.4";
-+  version = "3.5";
+   pname = "dissect-util";
+-  version = "3.7";
++  version = "3.8";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.vmfs";
+     repo = "dissect.util";
      rev = "refs/tags/${version}";
--    hash = "sha256-zLQzUSJnm5DOhKKCEWX1kVEmJK0oBGKHaWucVn1HOjg=";
-+    hash = "sha256-diCJfaR5Q3s44ZJpxZv5R0rx8aThpZzyyLn/4dqJERQ=";
+-    hash = "sha256-uITIEiy4U2B0AQobvQIG/bYjelPmM8fyQduDhtC29QI=";
++    hash = "sha256-w2RT3tInp30IWk3CY02coJtSHdgWMravWwTK69GgSHc=";
    };
  
    SETUPTOOLS_SCM_PRETEND_VERSION = version;
