@@ -1,38 +1,41 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mdbook-katex: remove unused dependencies
-Date: Sat, 27 May 2023 19:17:52 +0000
-Message-ID: <234482.patch.6d6a709a50db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mdbook-katex: 0.5.0 -> 0.5.1
+Date: Sat, 27 May 2023 19:17:53 +0000
+Message-ID: <234482.patch.7997e72cd9e8@nixpkgs.nixlore.dev>
 In-Reply-To: <234482@nixpkgs.nixlore.dev>
 References: <234482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234482/commits/6d6a709a50dbf40654a6aa53b5fa679e167e27b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234482/commits/7997e72cd9e80ba973cb8350451e0cfd0fe20d8f
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://diff.rs/mdbook-katex/0.5.0/0.5.1
 ---
- pkgs/tools/text/mdbook-katex/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/tools/text/mdbook-katex/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/text/mdbook-katex/default.nix b/pkgs/tools/text/mdbook-katex/default.nix
-index c5cf1db068f7..b465dd5560b3 100644
+index b465dd5560b3..a1314d2ccd13 100644
 --- a/pkgs/tools/text/mdbook-katex/default.nix
 +++ b/pkgs/tools/text/mdbook-katex/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchCrate, rustPlatform, openssl, CoreServices }:
-+{ lib, rustPlatform, fetchCrate, stdenv, CoreServices }:
+@@ -2,14 +2,14 @@
  
  rustPlatform.buildRustPackage rec {
    pname = "mdbook-katex";
-@@ -11,9 +11,6 @@ rustPlatform.buildRustPackage rec {
+-  version = "0.5.0";
++  version = "0.5.1";
  
-   cargoHash = "sha256-KHC37LNnc789anxJBADgj97tw5TwR/5ksxP3X/9pHlo=";
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-6gZTJrjr3cO7f6XBrQrBKe62UsnPxGo1eXX/+ICdJfk=";
++    hash = "sha256-RDNZ6+d+UbiQ/Eb2+YbhPyGVcM8079UFsnNvch/1oAs=";
+   };
  
--  OPENSSL_DIR = "${lib.getDev openssl}";
--  OPENSSL_LIB_DIR = "${lib.getLib openssl}/lib";
--
+-  cargoHash = "sha256-KHC37LNnc789anxJBADgj97tw5TwR/5ksxP3X/9pHlo=";
++  cargoHash = "sha256-An2mQ4kWGF3qk2v9VeQh700n7n/+3ShPqMfCnZmiIuc=";
+ 
    buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
  
-   meta = with lib; {
