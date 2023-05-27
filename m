@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {xmake-core-sv,tbox,xmake}: init
-Date: Sat, 27 May 2023 19:22:18 +0000
-Message-ID: <233523.c1565657180@nixpkgs.nixlore.dev>
-In-Reply-To: <233523@nixpkgs.nixlore.dev>
-References: <233523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.textual: 0.24.1 -> 0.26.0
+Date: Sat, 27 May 2023 22:40:18 +0000
+Message-ID: <233544.c1565719001@nixpkgs.nixlore.dev>
+In-Reply-To: <233544@nixpkgs.nixlore.dev>
+References: <233544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233523#issuecomment-1565657180
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233544#issuecomment-1565719001
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2274
+@ofborg build frogmouth
