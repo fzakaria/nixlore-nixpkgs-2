@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] mir: Pull patch to fix evdev device misses
-Date: Sat, 27 May 2023 11:20:47 +0000
-Message-ID: <234052.r1447322167@nixpkgs.nixlore.dev>
-In-Reply-To: <234052@nixpkgs.nixlore.dev>
-References: <234052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_4: 4.4.3 -> 4.4.4
+Date: Sat, 27 May 2023 11:50:02 +0000
+Message-ID: <233972.c1565369340@nixpkgs.nixlore.dev>
+In-Reply-To: <233972@nixpkgs.nixlore.dev>
+References: <233972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234052#pullrequestreview-1447322167
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233972#issuecomment-1565369340
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Also needs backport to 22.11 presumably but auto-backport might not work.
