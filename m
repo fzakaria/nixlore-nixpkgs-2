@@ -1,17 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome SIGTRAP when a window is moved in the activities view
-Date: Sat, 27 May 2023 11:54:49 +0000
-Message-ID: <234408.c1565370446@nixpkgs.nixlore.dev>
-In-Reply-To: <234408@nixpkgs.nixlore.dev>
-References: <234408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ena: 2.8.3 -> 2.8.6 and fix build against Linux 6.3
+Date: Sat, 27 May 2023 11:54:52 +0000
+Message-ID: <234388.rc1207910751@nixpkgs.nixlore.dev>
+In-Reply-To: <234388.patch.d915eb8adfee@nixpkgs.nixlore.dev>
+References: <234388@nixpkgs.nixlore.dev> <234388.patch.d915eb8adfee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234408#issuecomment-1565370446
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234388#discussion_r1207910751
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, the aforementioned issue was already fixed [four years ago](https://gitlab.gnome.org/GNOME/mutter/-/commit/e741adb82e18fff557cb95185756f56ca7afcf3d). Hoping this is another instance of it, you could try patching mutter similarly for the three other occurrences of `XFreeCursor`:
+> diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
+> @@ -1,16 +1,33 @@
+> [...]
+> +      # https://github.com/amzn/amzn-drivers/issues/270#issuecomment-1561924754
+> +      (fetchpatch {
+> +        url = "https://github.com/amzn/amzn-drivers/files/11559312/devlink_6_2_fix.patch";
+> +        hash = "sha256-J7CnW3d2w3qFTH9jPBsOszOuBB2AWLyvKruLhO+YiWA=";
+> +      })
+> +      (fetchpatch {
+> +        url = "https://github.com/amzn/amzn-drivers/files/11559314/devlink_6_3_fix.patch";
+> +        hash = "sha256-1ArmJyotZQm+9fLdiQcT+3oCmjzUfJn2saWVU0vA/pg=";
 
-https://gitlab.gnome.org/search?search=XFreeCursor&nav_source=navbar&project_id=547&group_id=8&search_code=true
+```suggestion
+        hash = "sha256-aEQTbwHC1DcDrtj188eoGzi3GU9MXnwIxuJW4L7qb/I=";
+```
