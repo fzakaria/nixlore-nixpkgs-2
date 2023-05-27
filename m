@@ -1,42 +1,55 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphviz: drop libdevil backend
-Date: Sat, 27 May 2023 18:56:38 +0000
-Message-ID: <234481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphviz: drop libdevil backend
+Date: Sat, 27 May 2023 18:56:39 +0000
+Message-ID: <234481.patch.dc6fd4b5e7e6@nixpkgs.nixlore.dev>
+In-Reply-To: <234481@nixpkgs.nixlore.dev>
+References: <234481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234481/commits/dc6fd4b5e7e6e0788448f2e8f7370aa2a163838f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Seems unmaintained upstream, both the backend and the library, and the feature set is already covered by other backends.
+Seems unmaintained upstream, both the backend and the library, and
+the feature set is already covered by other backends.
 
 Removes a Mesa dependency, which is especially relevant in light of #233265.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234481
-base-commit: 003f914d04fc49a7c3a00b64be99e51f133a64b0
+ pkgs/tools/graphics/graphviz/default.nix | 2 --
+ pkgs/top-level/all-packages.nix          | 1 -
+ 2 files changed, 3 deletions(-)
+
+diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
+index ee7350fbc9db..5ecb8642c5b0 100644
+--- a/pkgs/tools/graphics/graphviz/default.nix
++++ b/pkgs/tools/graphics/graphviz/default.nix
+@@ -10,7 +10,6 @@
+ , fontconfig
+ , gd
+ , gts
+-, libdevil
+ , libjpeg
+ , libpng
+ , libtool
+@@ -54,7 +53,6 @@ stdenv.mkDerivation rec {
+     fontconfig
+     gd
+     gts
+-    libdevil
+     pango
+     bash
+   ] ++ optionals withXorg (with xorg; [ libXrender libXaw libXpm ])
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0a798093ad86..94d0ed34a853 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8206,7 +8206,6 @@ with pkgs;
+   graphviz-nox = callPackage ../tools/graphics/graphviz {
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+     withXorg = false;
+-    libdevil = libdevil-nox;
+   };
+ 
+   grass-sass = callPackage ../tools/misc/grass-sass { };
