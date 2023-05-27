@@ -1,34 +1,21 @@
-From: "Lorenz Brun" <lorenz@brun.one>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus: skip tests on 32-bit platforms
-Date: Sat, 27 May 2023 15:04:23 +0000
-Message-ID: <234453.patch.556740604e44@nixpkgs.nixlore.dev>
-In-Reply-To: <234453@nixpkgs.nixlore.dev>
-References: <234453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metabase: 0.46.2 -> 0.46.4
+Date: Sat, 27 May 2023 15:07:08 +0000
+Message-ID: <234399.c1565478096@nixpkgs.nixlore.dev>
+In-Reply-To: <234399@nixpkgs.nixlore.dev>
+References: <234399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234453/commits/556740604e44e080fe86993b5159a2dd814098dd
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234399#issuecomment-1565478096
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e1a0a7aa7610f0a4f11d1444cf77d06d7bf24cd9)
----
- pkgs/servers/monitoring/prometheus/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+`nixosTests.metabase`:
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index 1724c0f53faa..0abdb97a5421 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -120,7 +120,9 @@ buildGoModule rec {
-     moveToOutput bin/promtool $cli
-   '';
- 
--  doCheck = !stdenv.isDarwin; # https://hydra.nixos.org/build/130673870/nixlog/1
-+  # https://hydra.nixos.org/build/130673870/nixlog/1
-+  # Test mock data uses 64 bit data without an explicit (u)int64
-+  doCheck = !(stdenv.isDarwin || stdenv.hostPlatform.parsed.cpu.bits < 64);
- 
-   passthru.tests = { inherit (nixosTests) prometheus; };
- 
+```
+virtualisation.memorySize is above 2047, but qemu is only able to allocate 2047MB RAM on 32bit max.
+```
+
+:confused: this is not a 32bit machine
