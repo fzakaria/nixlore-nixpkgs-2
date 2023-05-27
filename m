@@ -1,45 +1,46 @@
-From: "figsoda" <figsoda@pm.me>
+From: "ivanbakel" <ivanbakel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-zigbuild: 0.16.9 -> 0.16.10
-Date: Sat, 27 May 2023 13:25:06 +0000
-Message-ID: <234432.patch.25e796bd9ed7@nixpkgs.nixlore.dev>
-In-Reply-To: <234432@nixpkgs.nixlore.dev>
-References: <234432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] `haskellPackages.basement`: fix build on `i686-linux`
+Date: Sat, 27 May 2023 13:25:59 +0000
+Message-ID: <234433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234432/commits/25e796bd9ed75adb83bc39a83afbe771261a298b
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234433
+X-GitHub-Login: ivanbakel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/messense/cargo-zigbuild/compare/v0.16.9...v0.16.10
 
-Changelog: https://github.com/messense/cargo-zigbuild/releases/tag/v0.16.10
+###### Description of changes
+
+This package was broken on GHC 9.2+ on 32-bit Linux, because of a known issue with modules no longer exposed by GHC. The patch is taken from [here](https://github.com/haskell-foundation/foundation/pull/573) but adapted according to the comments to also support GHC 9.2 (the original PR only supports GHC 9.4)
+
+For ZHF #230712 at the #ZurichZHF hackathon.
+
+###### Things done
+
+ * Added a patch to the `basement` Haskell package which fixes a build error on 32-bit Linux systems - see [this Hydra failure](https://hydra.nixos.org/build/220721222)
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] i686-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/rust/cargo-zigbuild/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-zigbuild/default.nix b/pkgs/development/tools/rust/cargo-zigbuild/default.nix
-index 9dfcfc363533..f424a713723f 100644
---- a/pkgs/development/tools/rust/cargo-zigbuild/default.nix
-+++ b/pkgs/development/tools/rust/cargo-zigbuild/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-zigbuild";
--  version = "0.16.9";
-+  version = "0.16.10";
- 
-   src = fetchFromGitHub {
-     owner = "messense";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-AimdMEdqNbcNE47mHb4KOYQBtZqtpxFDHCnMbheynFU=";
-+    sha256 = "sha256-d7RA6sOM5zHAhM51pBc0ahblVaT/+fzLUPtbGcxIqfA=";
-   };
- 
--  cargoSha256 = "sha256-k403T+31dwjEkdXEvAiwrguSUBksXGZz+pCu2BiJbsQ=";
-+  cargoSha256 = "sha256-Frs4BvD562RUSwyjlmJIihqFTtPjYTdpUlDGXKkg/9U=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/234433
+base-commit: 5ed1a9b311c22b971ae17a96853340b8e5be8914
