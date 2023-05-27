@@ -1,40 +1,95 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cartridges: init at 2.0.4
-Date: Sat, 27 May 2023 19:55:11 +0000
-Message-ID: <234486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cartridges: init at 2.0.4
+Date: Sat, 27 May 2023 19:55:12 +0000
+Message-ID: <234486.patch.15259fffeb0c@nixpkgs.nixlore.dev>
+In-Reply-To: <234486@nixpkgs.nixlore.dev>
+References: <234486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234486/commits/15259fffeb0cee7e67c3cd87185fc4c24a13d3c0
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[cartridges](https://github.com/kra-mo/cartridges) is a simple game launcher written in python using libadwaita. it supports managing games from platforms/programs such as steam, lutris, heroic, bottles, and itch.io
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234486
-base-commit: ab7b093937035ec80899c35955d37d6b46f68af9
+ pkgs/applications/misc/cartridges/default.nix | 56 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/applications/misc/cartridges/default.nix
+
+diff --git a/pkgs/applications/misc/cartridges/default.nix b/pkgs/applications/misc/cartridges/default.nix
+new file mode 100644
+index 000000000000..1c7afb548319
+--- /dev/null
++++ b/pkgs/applications/misc/cartridges/default.nix
+@@ -0,0 +1,56 @@
++{ blueprint-compiler
++, desktop-file-utils
++, fetchFromGitHub
++, gobject-introspection
++, lib
++, libadwaita
++, meson
++, ninja
++, python3
++, stdenv
++, wrapGAppsHook4
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cartridges";
++  version = "2.0.4";
++
++  src = fetchFromGitHub {
++    owner = "kra-mo";
++    repo = "cartridges";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-DaeAdxgp6/a3H2ppgVxRjYUbHGZcyIeREVPX6FxE7bc=";
++  };
++
++  buildInputs = [
++    libadwaita
++    (python3.withPackages (p: with p; [
++      pillow
++      pygobject3
++      pyyaml
++      requests
++    ]))
++  ];
++
++  nativeBuildInputs = [
++    blueprint-compiler
++    desktop-file-utils
++    gobject-introspection
++    meson
++    ninja
++    wrapGAppsHook4
++  ];
++
++  meta = with lib; {
++    description = "A GTK4 + Libadwaita game launcher";
++    longDescription = ''
++      A simple game launcher for all of your games.
++      It has support for importing games from Steam, Lutris, Heroic
++      and more with no login necessary.
++      You can sort and hide games or download cover art from SteamGridDB.
++    '';
++    homepage = "https://apps.gnome.org/app/hu.kramo.Cartridges/";
++    license = licenses.gpl3Plus;
++    maintainers = [ maintainers.getchoo ];
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 96bfabf69acf..65d1a4b99b7d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -395,6 +395,8 @@ with pkgs;
+ 
+   caroline = callPackage ../development/libraries/caroline { };
+ 
++  cartridges = callPackage ../applications/misc/cartridges { };
++
+   castget = callPackage ../applications/networking/feedreaders/castget { };
+ 
+   castxml = callPackage ../development/tools/castxml { };
