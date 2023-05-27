@@ -1,40 +1,77 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] westonLite: disable JPEG and LCMS2 support
-Date: Sat, 27 May 2023 13:31:23 +0000
-Message-ID: <234436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] westonLite: disable JPEG and LCMS2 support
+Date: Sat, 27 May 2023 13:31:24 +0000
+Message-ID: <234436.patch.463a4c7aa094@nixpkgs.nixlore.dev>
+In-Reply-To: <234436@nixpkgs.nixlore.dev>
+References: <234436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234436/commits/463a4c7aa09403e6290f6357c1000164089af060
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Neither of these features are so critical that the lite variant of the package requires them.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Neither of these features are so critical that the lite variant of the
+package requires them.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234436
-base-commit: 537c6ede55e634ebcdcd18dbbccaee2d6250f1e8
+ .../window-managers/weston/default.nix             | 14 ++++++++++----
+ pkgs/top-level/all-packages.nix                    |  2 ++
+ 2 files changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+index e410453055c9..172034e21588 100644
+--- a/pkgs/applications/window-managers/weston/default.nix
++++ b/pkgs/applications/window-managers/weston/default.nix
+@@ -1,10 +1,12 @@
+ { lib, stdenv, fetchurl
+ , meson, ninja, pkg-config, python3, wayland-scanner
+-, cairo, dbus, lcms2, libdrm, libevdev, libinput, libjpeg, libxkbcommon, mesa
+-, seatd, wayland, wayland-protocols, xcbutilcursor
++, cairo, dbus, libdrm, libevdev, libinput, libxkbcommon, mesa, seatd, wayland
++, wayland-protocols, xcbutilcursor
+ 
+ , demoSupport ? true
+ , hdrSupport ? true, libdisplay-info
++, jpegSupport ? true, libjpeg
++, lcmsSupport ? true, lcms2
+ , pangoSupport ? true, pango
+ , pipewireSupport ? true, pipewire
+ , rdpSupport ? true, freerdp
+@@ -27,9 +29,11 @@ stdenv.mkDerivation rec {
+   depsBuildBuild = [ pkg-config ];
+   nativeBuildInputs = [ meson ninja pkg-config python3 wayland-scanner ];
+   buildInputs = [
+-    cairo lcms2 libdrm libevdev libinput libjpeg libxkbcommon mesa seatd
+-    wayland wayland-protocols
++    cairo libdrm libevdev libinput libxkbcommon mesa seatd wayland
++    wayland-protocols
+   ] ++ lib.optional hdrSupport libdisplay-info
++    ++ lib.optional jpegSupport libjpeg
++    ++ lib.optional lcmsSupport lcms2
+     ++ lib.optional pangoSupport pango
+     ++ lib.optional pipewireSupport pipewire
+     ++ lib.optional rdpSupport freerdp
+@@ -44,7 +48,9 @@ stdenv.mkDerivation rec {
+     (lib.mesonBool "backend-pipewire" pipewireSupport)
+     (lib.mesonBool "backend-rdp" rdpSupport)
+     (lib.mesonBool "backend-vnc" vncSupport)
++    (lib.mesonBool "color-management-lcms" lcmsSupport)
+     (lib.mesonBool "demo-clients" demoSupport)
++    (lib.mesonBool "image-jpeg" jpegSupport)
+     (lib.mesonBool "image-webp" webpSupport)
+     (lib.mesonBool "pipewire" pipewireSupport)
+     (lib.mesonBool "remoting" remotingSupport)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fab30f3590d2..ec127c5ef1a6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35212,6 +35212,8 @@ with pkgs;
+   westonLite = weston.override {
+     demoSupport = false;
+     hdrSupport = false;
++    jpegSupport = false;
++    lcmsSupport = false;
+     pangoSupport = false;
+     pipewireSupport = false;
+     rdpSupport = false;
