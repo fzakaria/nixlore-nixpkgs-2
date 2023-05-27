@@ -1,51 +1,149 @@
-From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add vscode-extensions.RoweWilsonFrederiskHolme.wikitext
-Date: Sat, 27 May 2023 21:20:47 +0000
-Message-ID: <234505.patch.8890bf2a730f@nixpkgs.nixlore.dev>
-In-Reply-To: <234505@nixpkgs.nixlore.dev>
-References: <234505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] python311Packages.dissect: 3.5 -> 3.6
+Date: Sat, 27 May 2023 21:22:06 +0000
+Message-ID: <234492.c1565687761@nixpkgs.nixlore.dev>
+In-Reply-To: <234492@nixpkgs.nixlore.dev>
+References: <234492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234505/commits/8890bf2a730f24b945c003477fabe9a17bb86082
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234492#issuecomment-1565687761
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This extension is really useful when writting WikiMedia documents.
----
- .../editors/vscode/extensions/default.nix     | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+Result of `nixpkgs-review pr 234492` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index cd7c0922df55..56b95cc3d9b7 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2546,6 +2546,27 @@ let
-         };
-       };
- 
-+      RoweWilsonFrederiskHolme.wikitext = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "wikitext";
-+          publisher = "RoweWilsonFrederiskHolme";
-+          version = "3.8.0";
-+          sha256 = "30540a85163e797028eec9bc3db1866bbf473e98615bf6ade6d1d672017ebe52";
-+        };
-+        meta = {
-+          description = "Extension that helps users view and write MediaWiki's Wikitext files";
-+          longDescription = ''
-+            With this extension, you can more easily discover your grammatical problems
-+            through the marked and styled text. The plugin is based on MediaWiki's
-+            Wikitext standard, but the rules are somewhat stricter, which helps users
-+            write text that is easier to read and maintain.
-+          '';
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=RoweWilsonFrederiskHolme.wikitext";
-+          homepage = "https://github.com/Frederisk/Wikitext-VSCode-Extension";
-+          license = lib.licenses.mit;
-+        };
-+      };
-+
-       rubbersheep.gi = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "gi";
+  2 packages failed to build:
+
+- python311Packages.apache-beam
+- python311Packages.apache-beam.dist
+
+  126 packages built:
+
+- acquire (python310Packages.acquire)
+- acquire.dist (python310Packages.acquire.dist)
+- python310Packages.apache-beam
+- python310Packages.apache-beam.dist
+- python310Packages.dissect
+- python310Packages.dissect-cim
+- python310Packages.dissect-cim.dist
+- python310Packages.dissect-clfs
+- python310Packages.dissect-clfs.dist
+- python310Packages.dissect-cobaltstrike
+- python310Packages.dissect-cobaltstrike.dist
+- python310Packages.dissect-cstruct
+- python310Packages.dissect-cstruct.dist
+- python310Packages.dissect-esedb
+- python310Packages.dissect-esedb.dist
+- python310Packages.dissect-etl
+- python310Packages.dissect-etl.dist
+- python310Packages.dissect-eventlog
+- python310Packages.dissect-eventlog.dist
+- python310Packages.dissect-evidence
+- python310Packages.dissect-evidence.dist
+- python310Packages.dissect-executable
+- python310Packages.dissect-executable.dist
+- python310Packages.dissect-extfs
+- python310Packages.dissect-extfs.dist
+- python310Packages.dissect-fat
+- python310Packages.dissect-fat.dist
+- python310Packages.dissect-ffs
+- python310Packages.dissect-ffs.dist
+- python310Packages.dissect-hypervisor
+- python310Packages.dissect-hypervisor.dist
+- python310Packages.dissect-ntfs
+- python310Packages.dissect-ntfs.dist
+- python310Packages.dissect-ole
+- python310Packages.dissect-ole.dist
+- python310Packages.dissect-regf
+- python310Packages.dissect-regf.dist
+- python310Packages.dissect-shellitem
+- python310Packages.dissect-shellitem.dist
+- python310Packages.dissect-sql
+- python310Packages.dissect-sql.dist
+- python310Packages.dissect-squashfs
+- python310Packages.dissect-squashfs.dist
+- python310Packages.dissect-target
+- python310Packages.dissect-target.dist
+- python310Packages.dissect-thumbcache
+- python310Packages.dissect-thumbcache.dist
+- python310Packages.dissect-util
+- python310Packages.dissect-util.dist
+- python310Packages.dissect-vmfs
+- python310Packages.dissect-vmfs.dist
+- python310Packages.dissect-volume
+- python310Packages.dissect-volume.dist
+- python310Packages.dissect-xfs
+- python310Packages.dissect-xfs.dist
+- python310Packages.dissect.dist
+- python310Packages.dm-sonnet
+- python310Packages.dm-sonnet.dist
+- python310Packages.fastavro
+- python310Packages.fastavro.dist
+- python310Packages.flow-record
+- python310Packages.flow-record.dist
+- python310Packages.hdfs
+- python310Packages.hdfs.dist
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-datasets.dist
+- python311Packages.acquire
+- python311Packages.acquire.dist
+- python311Packages.dissect
+- python311Packages.dissect-cim
+- python311Packages.dissect-cim.dist
+- python311Packages.dissect-clfs
+- python311Packages.dissect-clfs.dist
+- python311Packages.dissect-cobaltstrike
+- python311Packages.dissect-cobaltstrike.dist
+- python311Packages.dissect-cstruct
+- python311Packages.dissect-cstruct.dist
+- python311Packages.dissect-esedb
+- python311Packages.dissect-esedb.dist
+- python311Packages.dissect-etl
+- python311Packages.dissect-etl.dist
+- python311Packages.dissect-eventlog
+- python311Packages.dissect-eventlog.dist
+- python311Packages.dissect-evidence
+- python311Packages.dissect-evidence.dist
+- python311Packages.dissect-executable
+- python311Packages.dissect-executable.dist
+- python311Packages.dissect-extfs
+- python311Packages.dissect-extfs.dist
+- python311Packages.dissect-fat
+- python311Packages.dissect-fat.dist
+- python311Packages.dissect-ffs
+- python311Packages.dissect-ffs.dist
+- python311Packages.dissect-hypervisor
+- python311Packages.dissect-hypervisor.dist
+- python311Packages.dissect-ntfs
+- python311Packages.dissect-ntfs.dist
+- python311Packages.dissect-ole
+- python311Packages.dissect-ole.dist
+- python311Packages.dissect-regf
+- python311Packages.dissect-regf.dist
+- python311Packages.dissect-shellitem
+- python311Packages.dissect-shellitem.dist
+- python311Packages.dissect-sql
+- python311Packages.dissect-sql.dist
+- python311Packages.dissect-squashfs
+- python311Packages.dissect-squashfs.dist
+- python311Packages.dissect-target
+- python311Packages.dissect-target.dist
+- python311Packages.dissect-thumbcache
+- python311Packages.dissect-thumbcache.dist
+- python311Packages.dissect-util
+- python311Packages.dissect-util.dist
+- python311Packages.dissect-vmfs
+- python311Packages.dissect-vmfs.dist
+- python311Packages.dissect-volume
+- python311Packages.dissect-volume.dist
+- python311Packages.dissect-xfs
+- python311Packages.dissect-xfs.dist
+- python311Packages.dissect.dist
+- python311Packages.fastavro
+- python311Packages.fastavro.dist
+- python311Packages.flow-record
+- python311Packages.flow-record.dist
+- python311Packages.hdfs
+- python311Packages.hdfs.dist
