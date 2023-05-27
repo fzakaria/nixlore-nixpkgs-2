@@ -1,51 +1,98 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pkgsCross.mingwW64.haskellPackages.hakyll: Fix build
-Date: Sat, 27 May 2023 10:22:00 +0000
-Message-ID: <234403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pkgsCross.mingwW64.lua5_4: Fix build
+Date: Sat, 27 May 2023 10:22:01 +0000
+Message-ID: <234403.patch.e184600c6503@nixpkgs.nixlore.dev>
+In-Reply-To: <234403@nixpkgs.nixlore.dev>
+References: <234403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234403/commits/e184600c650357c9dd83ad4971039d94473e84ae
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Currently stuck on building GHC.
-
-`pkgsCross.mingwW64.haskellPackages.hakyll` fails due to the build system enabling terminfo in stage1 for some reason.
-
-`pkgsCross.mingwW64.haskell.packages.ghcHEAD.hakyll` fails with:
-
-> Command line: _build/stage0/bin/x86_64-w64-mingw32-ghc -Wall -Wcompat -hisuf p_hi -osuf p_o -hcsuf p_hc -static -prof -hide-all-packages -no-user-package-db '-package-env -' '-package-db _build/stage1/inplace/package.conf.d' '-this-unit-id template-haskell-2.20.0.0-inplace' '-package-id base-4.18.0.0-inplace' '-package-id ghc-boot-th-9.7-inplace' '-package-id ghc-prim-0.10.0-inplace' '-package-id pretty-1.1.3.6-inplace' -i -i/build/ghc-983ce55/_build/stage1/libraries/template-haskell/build -i/build/ghc-983ce55/_build/stage1/libraries/template-haskell/build/autogen -i/build/ghc-983ce55/libraries/template-haskell/vendored-filepath -i/build/ghc-983ce55/libraries/template-haskell -Irts/include -I_build/stage1/libraries/template-haskell/build -I/build/ghc-983ce55/libraries/base/include -I/build/ghc-983ce55/_build/stage1/libraries/base/build/include -I/build/ghc-983ce55/libraries/ghc-bignum/include/ -I/build/ghc-983ce55/_build/stage1/libraries/ghc-bignum/build/include/ -I/nix/store/b50ksnrv3j62i8l6im7ylpzmks87399i-libffi-x86_64-w64-mingw32-3.4.4-dev/include -I/build/ghc-983ce55/rts/include -I/build/ghc-983ce55/_build/stage1/rts/build/include -optP-include -optP_build/stage1/libraries/template-haskell/build/autogen/cabal_macros.h -outputdir _build/stage1/libraries/template-haskell/build -fdiagnostics-color=always -Wall -this-unit-id template-haskell -XHaskell2010 -XImplicitPrelude -no-global-package-db -package-db=/build/ghc-983ce55/_build/stage1/inplace/package.conf.d -ghcversion-file=rts/include/ghcversion.h -ghcversion-file=rts/include/ghcversion.h -Wnoncanonical-monad-instances -optc-Wno-error=inline -optP-Wno-nonportable-include-path -c libraries/template-haskell/Language/Haskell/TH/Syntax.hs -o _build/stage1/libraries/template-haskell/build/Language/Haskell/TH/Syntax.p_o -fsplit-sections -O -H64m -O2 -haddock -fPIC -fexternal-dynamic-refs -Wno-deprecated-flags
-> ===> Command failed with error code: 1
-> /nix/store/rnzfw6dkx6nkrfdd2l3hxa223dxbv1c0-x86_64-w64-mingw32-binutils-2.40/bin/x86_64-w64-mingw32-ld: _build/stage1/libraries/template-haskell/build/Language/Haskell/TH/Syntax.p_o: too many sections (41875)
-> /nix/store/rnzfw6dkx6nkrfdd2l3hxa223dxbv1c0-x86_64-w64-mingw32-binutils-2.40/bin/x86_64-w64-mingw32-ld: final link failed: file too big
-> `x86_64-w64-mingw32-ld' failed in phase `Merge objects'. (Exit code: 1)
-> 0;Finished in 32m34sCommand failed
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Readline is not supported on Mingw and files to install need different names.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234403
-base-commit: 631bba9bb043bd0b6e56c94b04a728c7845c7588
+ .../interpreters/lua-5/interpreter.nix        | 33 ++++++++++++++++---
+ 1 file changed, 29 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
+index 4d05a2490e9e..e90e4e79b9dc 100644
+--- a/pkgs/development/interpreters/lua-5/interpreter.nix
++++ b/pkgs/development/interpreters/lua-5/interpreter.nix
+@@ -22,6 +22,7 @@ let
+   luaPackages = self.pkgs;
+ 
+   luaversion = lib.versions.majorMinor version;
++  luaversionDotless = lib.versions.major version + lib.versions.minor version;
+ 
+ plat = if (stdenv.isLinux && lib.versionOlder self.luaversion "5.4") then "linux"
+        else if (stdenv.isLinux && lib.versionAtLeast self.luaversion "5.4") then "linux-readline"
+@@ -33,6 +34,8 @@ plat = if (stdenv.isLinux && lib.versionOlder self.luaversion "5.4") then "linux
+        else if stdenv.hostPlatform.isUnix then "posix"
+        else "generic";
+ 
++  withReadline = builtins.elem plat [ "macos" "freebsd" "linux${lib.optionalString (lib.versionAtLeast self.luaversion "5.4") "-readline"}" ];
++
+ compatFlags = if (lib.versionOlder self.luaversion "5.3") then " -DLUA_COMPAT_ALL"
+               else if (lib.versionOlder self.luaversion "5.4") then " -DLUA_COMPAT_5_1 -DLUA_COMPAT_5_2"
+               else " -DLUA_COMPAT_5_3";
+@@ -52,7 +55,9 @@ stdenv.mkDerivation rec {
+   setupHook = luaPackages.lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
+ 
+   nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ readline ];
++  buildInputs = lib.optionals withReadline [
++    readline
++  ];
+ 
+   inherit patches;
+ 
+@@ -72,6 +77,9 @@ stdenv.mkDerivation rec {
+         -e 's/ALL_T *= */&$(LUA_SO) /' \
+         -i src/Makefile
+     cat ${./lua-dso.make} >> src/Makefile
++  '' + lib.optionalString stdenv.hostPlatform.isMinGW ''
++    substituteInPlace src/Makefile \
++      --replace "RANLIB=strip" "RANLIB=${stdenv.cc.targetPrefix}strip"
+   '' ;
+ 
+   # see configurePhase for additional flags (with space)
+@@ -84,6 +92,7 @@ stdenv.mkDerivation rec {
+     "PLAT=${plat}"
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "RANLIB=${stdenv.cc.targetPrefix}ranlib"
++  ] ++ lib.optionals withReadline [
+     # Lua links with readline wich depends on ncurses. For some reason when
+     # building pkgsStatic.lua it fails because symbols from ncurses are not
+     # found. Adding ncurses here fixes the problem.
+@@ -97,9 +106,25 @@ stdenv.mkDerivation rec {
+       if lib.versionAtLeast luaversion "5.2" then "SYSCFLAGS" else "MYCFLAGS"})' )
+     makeFlagsArray+=(${lib.optionalString stdenv.isDarwin "CC=\"$CC\""}${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " 'AR=${stdenv.cc.targetPrefix}ar rcu'"})
+ 
+-    installFlagsArray=( TO_BIN="lua luac" INSTALL_DATA='cp -d' \
+-      TO_LIB="${if stdenv.isDarwin then "liblua.${version}.dylib"
+-                else ("liblua.a" + lib.optionalString (!staticOnly) " liblua.so liblua.so.${luaversion} liblua.so.${version}" )}" )
++    installFlagsArray=(
++      INSTALL_DATA='cp -d'
++      TO_BIN="${
++        if stdenv.hostPlatform.isMinGW then
++          "lua.exe luac.exe"
++        else
++          "lua luac"
++      }"
++      TO_LIB="${
++        if stdenv.isDarwin then
++          "liblua.${version}.dylib"
++        else if stdenv.hostPlatform.isMinGW then
++          "liblua.a"
++          + lib.optionalString (!staticOnly) " lua${luaversionDotless}.dll"
++        else
++          "liblua.a"
++          + lib.optionalString (!staticOnly) " liblua.so liblua.so.${luaversion} liblua.so.${version}"
++      }"
++    )
+ 
+     runHook postConfigure
+   '';
