@@ -1,27 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pot: init at 0.5.0
-Date: Sat, 27 May 2023 11:02:44 +0000
-Message-ID: <232836.rc1207880229@nixpkgs.nixlore.dev>
-In-Reply-To: <232836.rc1207229898@nixpkgs.nixlore.dev>
-References: <232836@nixpkgs.nixlore.dev> <232836.rc1207229898@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains intellij does not automatically restart if there is no python in path
+Date: Sat, 27 May 2023 14:20:26 +0000
+Message-ID: <232654.closed.1685197226@nixpkgs.nixlore.dev>
+In-Reply-To: <232654@nixpkgs.nixlore.dev>
+References: <232654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232836#discussion_r1207880229
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232654
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pot/default.nix b/pkgs/applications/misc/pot/default.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +
-> +  preInstall = ''
-> +    mv target/release/bundle/deb/*/data/usr/ $out
-> +  '';
-> +
-> +  preFixup = ''
-> +    gappsWrapperArgs+=(
-> +      --prefix LD_LIBRARY_PATH ':' ${lib.makeLibraryPath [ libayatana-appindicator ]}
-
-Fixed.
+Closed.
