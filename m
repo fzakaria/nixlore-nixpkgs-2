@@ -1,44 +1,40 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "8-bit-fox" <8-bit-fox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test-driver: undeprecate create_machine
-Date: Sat, 27 May 2023 13:02:33 +0000
-Message-ID: <234427.patch.845576aac4c0@nixpkgs.nixlore.dev>
-In-Reply-To: <234427@nixpkgs.nixlore.dev>
-References: <234427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] please-cli: init at 0.3.0
+Date: Sat, 27 May 2023 13:03:19 +0000
+Message-ID: <234428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234427/commits/845576aac4c067b816886d5ef55aaec82ea37c17
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234428
+X-GitHub-Login: 8-bit-fox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This warning was added a year and a half ago, but still no test in
-NixOS directly instantiates the machine class, presumably because it's
-not actually possible for a test to do so without losing
-functionality.  For example, there's no way for a NixOS test to access
-the output directory that create_machine passes to the Machine
-constructor.
+###### Description of changes
 
-This warning is therefore just contributing to alert fatigue for
-users, who are unable to follow its advice.  Once it's actually
-possible to do what it suggests, the warning can be reintroduced.
+[please-cli](https://github.com/TNG/please-cli) calls  GPT to generate a Linux command based on your input.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/lib/test-driver/test_driver/driver.py | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
-index ea6ba4b65b56..835d60ec3b4f 100644
---- a/nixos/lib/test-driver/test_driver/driver.py
-+++ b/nixos/lib/test-driver/test_driver/driver.py
-@@ -163,11 +163,6 @@ class Driver:
-                 machine.wait_for_shutdown()
- 
-     def create_machine(self, args: Dict[str, Any]) -> Machine:
--        rootlog.warning(
--            "Using legacy create_machine(), please instantiate the"
--            "Machine class directly, instead"
--        )
--
-         tmp_dir = get_tmp_dir()
- 
-         if args.get("startCommand"):
+GitHub: https://github.com/NixOS/nixpkgs/pull/234428
+base-commit: 99d37f54f002290eb32c5a06451d05572af8ee45
