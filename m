@@ -1,47 +1,96 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentry-cli: 2.18.0 -> 2.18.1
-Date: Sat, 27 May 2023 00:39:34 +0000
-Message-ID: <234334.patch.5685291a7b5a@nixpkgs.nixlore.dev>
-In-Reply-To: <234334@nixpkgs.nixlore.dev>
-References: <234334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update to latest
+Date: Sat, 27 May 2023 00:46:12 +0000
+Message-ID: <234332.c1565117236@nixpkgs.nixlore.dev>
+In-Reply-To: <234332@nixpkgs.nixlore.dev>
+References: <234332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234334/commits/5685291a7b5a9968f7e79e25cccce89e8670bb99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234332#issuecomment-1565117236
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sentry-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 234332` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/sentry-cli/default.nix b/pkgs/development/tools/sentry-cli/default.nix
-index a4cf6984e4b3..519aefd496d8 100644
---- a/pkgs/development/tools/sentry-cli/default.nix
-+++ b/pkgs/development/tools/sentry-cli/default.nix
-@@ -9,13 +9,13 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "sentry-cli";
--  version = "2.18.0";
-+  version = "2.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-cli";
-     rev = version;
--    sha256 = "sha256-ZHhx31V67cZEusbOKFfgNWxXlriS9brlExYG6Z3JjlE=";
-+    sha256 = "sha256-RIZLXJIc5a8jgJ2snos6AOqnWmbiKiRlFomvsKg/9rw=";
-   };
-   doCheck = false;
- 
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
-   nativeBuildInputs = [ pkg-config ];
- 
--  cargoHash = "sha256-ovRdso1ke4e4rQijORxMixSDdjns6tEIK+SLjLv+AV4=";
-+  cargoHash = "sha256-b4WKszoxBlm0fZzK4YkwwY3+Jff8mXxxoyqwepg1MLo=";
- 
-   meta = with lib; {
-     homepage = "https://docs.sentry.io/cli/";
+  29 packages failed to build:
+
+- python310Packages.batchspawner
+- python310Packages.batchspawner.dist
+- python310Packages.dockerspawner
+- python310Packages.dockerspawner.dist
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-ldapauthenticator.dist
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-systemdspawner.dist
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterhub-tmpauthenticator.dist
+- python310Packages.jupyterhub.dist
+- python310Packages.oauthenticator
+- python310Packages.oauthenticator.dist
+- python311Packages.batchspawner
+- python311Packages.batchspawner.dist
+- python311Packages.dockerspawner
+- python311Packages.dockerspawner.dist
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-ldapauthenticator.dist
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-systemdspawner.dist
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterhub-tmpauthenticator.dist
+- python311Packages.jupyterhub.dist
+- python311Packages.oauthenticator
+- python311Packages.oauthenticator.dist
+- thelounge
+
+  46 packages built:
+
+- balanceofsatoshis
+- bitwarden-cli
+- castnow
+- commitlint
+- concurrently
+- create-cycle-app
+- emacsPackages.lsp-bridge
+- emanote
+- emanote.data
+- fast-cli
+- flexoptix-app
+- gtop
+- joplin
+- lighthouse
+- lv_img_conv
+- morgen
+- openmoji-black
+- openmoji-color
+- pm2
+- postcss-cli
+- pulsar
+- pyright
+- redoc-cli
+- slack
+- teams
+- theLoungePlugins.plugins.closepms
+- theLoungePlugins.plugins.giphy
+- theLoungePlugins.themes.abyss
+- theLoungePlugins.themes.flat-blue
+- theLoungePlugins.themes.flat-dark
+- uppy-companion
+- vimPlugins.coc-metals
+- vimPlugins.coc-pyright
+- vimPlugins.coc-stylelint
+- vimPlugins.markdown-preview-nvim
+- vscode
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.rust-lang.rust-analyzer
+- vscode-fhs
+- vscode-with-extensions
+- vscodium
+- vscodium-fhs
+- wasm-text-gen
+- wrangler
+- yaml-language-server
+- zx
