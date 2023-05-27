@@ -1,31 +1,27 @@
-From: "fehrenbach" <fehrenbach@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frink: 2023-01-31 -> 2023-05-22
-Date: Sat, 27 May 2023 12:14:57 +0000
-Message-ID: <234221.rc1207923591@nixpkgs.nixlore.dev>
-In-Reply-To: <234221.patch.b6d13a0d7fce@nixpkgs.nixlore.dev>
-References: <234221@nixpkgs.nixlore.dev> <234221.patch.b6d13a0d7fce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkshell: amend MANPATH and INFOPATH according to inputs
+Date: Sat, 27 May 2023 12:15:46 +0000
+Message-ID: <234367.rc1207924478@nixpkgs.nixlore.dev>
+In-Reply-To: <234367.rc1207807897@nixpkgs.nixlore.dev>
+References: <234367@nixpkgs.nixlore.dev> <234367.rc1207807897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234221#discussion_r1207923591
-X-GitHub-Login: fehrenbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234367#discussion_r1207924478
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/frink/default.nix b/pkgs/development/tools/frink/default.nix
-> @@ -8,12 +8,12 @@
+> diff --git a/pkgs/build-support/mkshell/default.nix b/pkgs/build-support/mkshell/default.nix
+> @@ -28,6 +28,49 @@ let
 > [...]
->      # Upstream does not provide versioned download links
-> -    url = "https://web.archive.org/web/20230202134810/https://frinklang.org/frinkjar/frink.jar";
-> -    sha256 = "sha256-xs1FQvFPgeAxscAiwBBP8N8aYe0OlsYbH/vbzzCbYZc=";
-> +    url = "https://web.archive.org/web/20230526123219/https://frinklang.org/frinkjar/frink.jar";
-> +    sha256 = "sha256-IgINJvt9G5f1HELKhV5BHIu9NoA8STDqNg/dVTFzK0Y=";
->    };
->  
->    dontUnpack = true;
+> +      inherit (stdenv) system;
+> +      name = "${name}-info-dir-addenda";
+> +      passAsFile = ["buildCommand"];
+> +      buildCommand = ''
+> +        shopt -s nullglob
+> +        mkdir -p $out/share/info
+> +        for pkg in ${builtins.concatStringsSep " " infoPaths}; do
+> +          [[ -s $pks/share/info/dir ]] && continue || :
 
-```suggestion
-  dontUnpack = true;
-  
-  nativeBuildInputs = [ jdk ];
-```
+oh, oops, thank you.
