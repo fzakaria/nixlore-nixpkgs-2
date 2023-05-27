@@ -1,17 +1,23 @@
-From: "rytec-nl" <rytec-nl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: Added nomachine server and rename to nomachine
-Date: Sat, 22 Apr 2023 11:53:45 +0000
-Message-ID: <153072.c1518625343@nixpkgs.nixlore.dev>
-In-Reply-To: <153072@nixpkgs.nixlore.dev>
-References: <153072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add AutoComplPop plugin
+Date: Sat, 27 May 2023 13:34:26 +0000
+Message-ID: <153099.c1565422580@nixpkgs.nixlore.dev>
+In-Reply-To: <153099@nixpkgs.nixlore.dev>
+References: <153099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153072#issuecomment-1518625343
-X-GitHub-Login: rytec-nl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153099#issuecomment-1565422580
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like you are trying to start the server manually without using the provided nix service, is that correct? This pull requests adds a service that prepares required stuff when started, stuff like the missing config files. You can checkout `nixos/modules/services/admin/nomachine.nix` to see what is setup. 
+Hey, please read:
 
-Also your ping reminded me that the systemd prestart script was broken, that should be fixed now :)
+https://github.com/NixOS/nixpkgs/blob/217bf86dc01f4b6e407bf7b92a90d3a26455faad/doc/languages-frameworks/vim.section.md?plain=1#L213-L231
+
+Or here:
+
+https://nixos.org/manual/nixpkgs/unstable/#adding-new-plugins-to-nixpkgs
+
+I'll close this as there are merge conflicts and it needs a rewriting.
