@@ -1,20 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tremor-*: build on more platforms
-Date: Sat, 27 May 2023 14:38:38 +0000
-Message-ID: <234425.c1565456168@nixpkgs.nixlore.dev>
-In-Reply-To: <234425@nixpkgs.nixlore.dev>
-References: <234425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: undeprecate create_machine
+Date: Sat, 27 May 2023 14:40:33 +0000
+Message-ID: <234427.r1447414811@nixpkgs.nixlore.dev>
+In-Reply-To: <234427@nixpkgs.nixlore.dev>
+References: <234427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234425#issuecomment-1565456168
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234427#pullrequestreview-1447414811
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234425` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+I agree with the rationale, we should deprecate only when we introduce a full replacement.
 
-- tremor-language-server
-- tremor-rs
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
