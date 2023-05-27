@@ -1,27 +1,26 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "NateEag" <NateEag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: use system botan
-Date: Sat, 27 May 2023 14:23:41 +0000
-Message-ID: <234220.rc1208013807@nixpkgs.nixlore.dev>
-In-Reply-To: <234220.rc1207248423@nixpkgs.nixlore.dev>
-References: <234220@nixpkgs.nixlore.dev> <234220.rc1207248423@nixpkgs.nixlore.dev>
+Subject: Package request: fdroidcl
+Date: Sat, 27 May 2023 14:31:58 +0000
+Message-ID: <234443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234220#discussion_r1208013807
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234443
+X-GitHub-Login: NateEag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-> @@ -38,8 +39,20 @@ stdenv.mkDerivation {
-> [...]
->      qtwebsockets
->      qt5compat
-> +    botan2
->    ] ++ lib.optionals stdenv.isLinux [ qtwayland ];
->  
-> +  postPatch = ''
-> +    substituteInPlace ./libraries/botan/botan.pri \
-> +      --replace "PKGCONFIG += botan-2" ""
+**Project description**
 
-`pkg-config` is provided by default in stdenv，You need add `pkg-config` to `nativeBuildInputs`
+Command-line tool for managing and installing F-Droid APKs on an Android device via ADB.
+
+**Metadata**
+
+* homepage URL: https://github.com/mvdan/fdroidcl
+* source URL: https://github.com/mvdan/fdroidcl
+* license: BSD 3-Clause
+* platforms: unix,
+* linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/234443
