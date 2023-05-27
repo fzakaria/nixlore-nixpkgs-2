@@ -1,43 +1,15 @@
-From: "lunik1" <ch.gpg@themaw.xyz>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka: 23.0.0 -> 24.0.0
-Date: Sat, 27 May 2023 16:49:18 +0000
-Message-ID: <234464.patch.f02740daecdc@nixpkgs.nixlore.dev>
-In-Reply-To: <234464@nixpkgs.nixlore.dev>
-References: <234464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-decoder: migrate to bindgenHook
+Date: Sat, 27 May 2023 16:58:51 +0000
+Message-ID: <234457.merged.1685206731@nixpkgs.nixlore.dev>
+In-Reply-To: <234457@nixpkgs.nixlore.dev>
+References: <234457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234464/commits/f02740daecdc8dde885c54035a5f37d9cb2a67d3
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234457
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/be5invis/iosevka/compare/v23.0.0...v24.0.0
----
- pkgs/data/fonts/iosevka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index 4c954a61e27c..e4df522fc872 100644
---- a/pkgs/data/fonts/iosevka/default.nix
-+++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -55,16 +55,16 @@ assert (extraParameters != null) -> set != null;
- 
- buildNpmPackage rec {
-   pname = if set != null then "iosevka-${set}" else "iosevka";
--  version = "23.0.0";
-+  version = "24.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "be5invis";
-     repo = "iosevka";
-     rev = "v${version}";
--    hash = "sha256-j7JE9UHG4xho0a4TqG5rpCJkYyVxgoLxBuRtNMGfkrw=";
-+    hash = "sha256-M0olHHr3DiIlKwsPe97Oh6eRM9uTk7235MZwZN9c0NY=";
-   };
- 
--  npmDepsHash = "sha256-/zutJ4kwGqBe3snMxyvReJdvlcsm+02ZZyFMdNN6gmc=";
-+  npmDepsHash = "sha256-W4a7uPBvQ+tcZ3nkGEKE8uW/5wsGVUxah+VQPyYerhQ=";
- 
-   nativeBuildInputs = [
-     remarshal
+Merged into master as 500b40a755ac8141565baf56b52fe40fbd39bb58.
