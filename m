@@ -1,27 +1,26 @@
-From: "SeTSeR" <SeTSeR@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] languagetool-rust: init at 2.1.1
-Date: Sat, 27 May 2023 18:44:44 +0000
-Message-ID: <234458.rc1208100713@nixpkgs.nixlore.dev>
-In-Reply-To: <234458.rc1208099063@nixpkgs.nixlore.dev>
-References: <234458@nixpkgs.nixlore.dev> <234458.rc1208099063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lz4: fix cross compilation to linux
+Date: Sat, 27 May 2023 18:49:18 +0000
+Message-ID: <234402.rc1208103725@nixpkgs.nixlore.dev>
+In-Reply-To: <234402.patch.f3cca25ce54b@nixpkgs.nixlore.dev>
+References: <234402@nixpkgs.nixlore.dev> <234402.patch.f3cca25ce54b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234458#discussion_r1208100713
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234402#discussion_r1208103725
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/languagetool-rust/default.nix b/pkgs/tools/text/languagetool-rust/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-8Q+Li4wLkS9/HlSdtfOFnojtUBojO3oUpNHkyOu5clA=";
-> +
-> +  buildFeatures = [ "full" ];
-> +
-> +  nativeBuildInputs = [ installShellFiles pkg-config ];
-> +  buildInputs = [ openssl ];
+> diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
+> @@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
+>    ]
+>      # TODO make full dictionary
+>      ++ lib.optional stdenv.hostPlatform.isMinGW "TARGET_OS=MINGW"
+> +    ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform && stdenv.hostPlatform.isLinux) "TARGET_OS=Linux"
 
-Is there any documentation entry on this `Security` on Darwin and why is it needed? Or could you provide some clarification please?
+Why special case cross compilation, instead of this simpler version?
+
+```suggestion
+    ++ lib.optional stdenv.hostPlatform.isLinux "TARGET_OS=Linux"
+```
