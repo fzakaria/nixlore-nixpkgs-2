@@ -1,15 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: disable response files for ccache
-Date: Sat, 15 Apr 2023 12:44:28 +0000
-Message-ID: <178280.c1509773263@nixpkgs.nixlore.dev>
-In-Reply-To: <178280@nixpkgs.nixlore.dev>
-References: <178280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sharpsat-td: init at unstable-2021-09-05
+Date: Sat, 27 May 2023 14:00:23 +0000
+Message-ID: <178159.r1447394406@nixpkgs.nixlore.dev>
+In-Reply-To: <178159@nixpkgs.nixlore.dev>
+References: <178159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178280#issuecomment-1509773263
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178159#pullrequestreview-1447394406
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh it was `Fixed parsing of MSVC response files.` - but I'm assuming that would be different than the clang response files.
+Approved.
+
+Looks good though I guess it could get updated.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
