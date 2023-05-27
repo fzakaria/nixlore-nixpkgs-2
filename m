@@ -1,40 +1,51 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add vscode-extensions.RoweWilsonFrederiskHolme.wikitext
-Date: Sat, 27 May 2023 21:20:46 +0000
-Message-ID: <234505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add vscode-extensions.RoweWilsonFrederiskHolme.wikitext
+Date: Sat, 27 May 2023 21:20:47 +0000
+Message-ID: <234505.patch.8890bf2a730f@nixpkgs.nixlore.dev>
+In-Reply-To: <234505@nixpkgs.nixlore.dev>
+References: <234505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234505/commits/8890bf2a730f24b945c003477fabe9a17bb86082
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This extension is really useful when writing WikiMedia documents when using VS Code compatible applications.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This extension is really useful when writting WikiMedia documents.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234505
-base-commit: bc3ec5eaa759d58e9fb1bdc9cfe94f74d0331b31
+ .../editors/vscode/extensions/default.nix     | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index cd7c0922df55..56b95cc3d9b7 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2546,6 +2546,27 @@ let
+         };
+       };
+ 
++      RoweWilsonFrederiskHolme.wikitext = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "wikitext";
++          publisher = "RoweWilsonFrederiskHolme";
++          version = "3.8.0";
++          sha256 = "30540a85163e797028eec9bc3db1866bbf473e98615bf6ade6d1d672017ebe52";
++        };
++        meta = {
++          description = "Extension that helps users view and write MediaWiki's Wikitext files";
++          longDescription = ''
++            With this extension, you can more easily discover your grammatical problems
++            through the marked and styled text. The plugin is based on MediaWiki's
++            Wikitext standard, but the rules are somewhat stricter, which helps users
++            write text that is easier to read and maintain.
++          '';
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=RoweWilsonFrederiskHolme.wikitext";
++          homepage = "https://github.com/Frederisk/Wikitext-VSCode-Extension";
++          license = lib.licenses.mit;
++        };
++      };
++
+       rubbersheep.gi = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "gi";
