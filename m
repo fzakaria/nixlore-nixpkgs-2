@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: skip tests on 32-bit platforms
-Date: Sat, 27 May 2023 12:41:49 +0000
-Message-ID: <234398.c1565395593@nixpkgs.nixlore.dev>
-In-Reply-To: <234398@nixpkgs.nixlore.dev>
-References: <234398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbspy: fix build on aarch64-linux
+Date: Sat, 27 May 2023 12:42:32 +0000
+Message-ID: <234414.merged.1685191352@nixpkgs.nixlore.dev>
+In-Reply-To: <234414@nixpkgs.nixlore.dev>
+References: <234414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234398#issuecomment-1565395593
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234414
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds for me, `pkgsi686Linux`, but you've included the commit for `teleport` too.
+Merged into master as 107c3239e15994deca0b152e9b7fe79bd94d80c3.
