@@ -1,81 +1,70 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pdfhummus: init at 4.5.6
-Date: Sat, 27 May 2023 18:44:29 +0000
-Message-ID: <234478.patch.dc190f969f11@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pdfhummus: 4.5.6 -> 4.5.8
+Date: Sat, 27 May 2023 18:44:30 +0000
+Message-ID: <234478.patch.3afd8e03e585@nixpkgs.nixlore.dev>
 In-Reply-To: <234478@nixpkgs.nixlore.dev>
 References: <234478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234478/commits/dc190f969f1138f3053037340880eadb7f130846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234478/commits/3afd8e03e5858ad60355174c1939dee1d6cee9db
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/pdfhummus/default.nix           | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  6 ++-
- 2 files changed, 41 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/libraries/pdfhummus/default.nix
+ .../libraries/pdfhummus/default.nix           | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/pdfhummus/default.nix b/pkgs/development/libraries/pdfhummus/default.nix
-new file mode 100644
-index 000000000000..9c19e544c919
---- /dev/null
+index 9c19e544c919..61c4d7b134c2 100644
+--- a/pkgs/development/libraries/pdfhummus/default.nix
 +++ b/pkgs/development/libraries/pdfhummus/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, qtbase
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pdfhummus";
-+  version = "4.5.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "galkahana";
-+    repo = "PDF-Writer";
-+    rev = "v${version}";
-+    hash = "sha256-F195hyUia6o+7PKPqNANf/Ixr8OYpj1HMaB0dqxyMBI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
+@@ -3,17 +3,22 @@
+ , fetchFromGitHub
+ , cmake
+ , qtbase
++, zlib
++, freetype
++, libjpeg
++, libtiff
++, libpng
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pdfhummus";
+-  version = "4.5.6";
++  version = "4.5.8";
+ 
+   src = fetchFromGitHub {
+     owner = "galkahana";
+     repo = "PDF-Writer";
+     rev = "v${version}";
+-    hash = "sha256-F195hyUia6o+7PKPqNANf/Ixr8OYpj1HMaB0dqxyMBI=";
++    hash = "sha256-aL/icjoP0SQIWXiR0pCrSevkQYDdzPfZGx4xjmPr0AU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -24,8 +29,22 @@ stdenv.mkDerivation rec {
+     qtbase
+   ];
+ 
++  propagatedBuildInputs = [
++    zlib
++    freetype
++    libjpeg
++    libtiff
++    libpng
 +  ];
 +
-+  buildInputs = [
-+    qtbase
+   dontWrapQtApps = true;
+ 
++  cmakeFlags = [
++    "-DUSE_BUNDLED=OFF"
++    # Use bundled LibAesgm
++    "-DUSE_UNBUNDLED_FALLBACK_BUNDLED=ON"
 +  ];
 +
-+  dontWrapQtApps = true;
-+
-+  meta = with lib; {
-+    description = "A Fast and Free C++ Library for Creating, Parsing an Manipulating PDF Files and Streams";
-+    homepage = "https://www.pdfhummus.com";
-+    license = licenses.asl20;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ rewine ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 862c6bca7e3e..097e94680c4c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23949,9 +23949,11 @@ with pkgs;
- 
-   pcre2 = callPackage ../development/libraries/pcre2 { };
- 
--  pdal = callPackage ../development/libraries/pdal { } ;
-+  pdal = callPackage ../development/libraries/pdal { };
- 
--  pdf2xml = callPackage ../development/libraries/pdf2xml {} ;
-+  pdf2xml = callPackage ../development/libraries/pdf2xml { };
-+
-+  pdfhummus = libsForQt5.callPackage ../development/libraries/pdfhummus { };
- 
-   pe-parse = callPackage ../development/libraries/pe-parse { };
- 
+   meta = with lib; {
+     description = "A Fast and Free C++ Library for Creating, Parsing an Manipulating PDF Files and Streams";
+     homepage = "https://www.pdfhummus.com";
