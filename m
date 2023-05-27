@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: migrate to bindgenHook
-Date: Sat, 27 May 2023 21:45:07 +0000
-Message-ID: <234487.merged.1685223907@nixpkgs.nixlore.dev>
-In-Reply-To: <234487@nixpkgs.nixlore.dev>
-References: <234487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 12.55 -> 12.62
+Date: Sat, 27 May 2023 21:46:40 +0000
+Message-ID: <234089.merged.1685224000@nixpkgs.nixlore.dev>
+In-Reply-To: <234089@nixpkgs.nixlore.dev>
+References: <234089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234487
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234089
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe1bb502a32f194a969bd33d6e75008567f2db9a.
+Merged into master as 3f4c658942f87c4c563c8ac568a53079e12dc024.
