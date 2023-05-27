@@ -1,19 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-code-analysis: 0.0.23 -> 0.0.25
-Date: Sat, 27 May 2023 22:46:14 +0000
-Message-ID: <234507.c1565720798@nixpkgs.nixlore.dev>
-In-Reply-To: <234507@nixpkgs.nixlore.dev>
-References: <234507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] wasmtime: 9.0.1 -> 9.0.2
+Date: Sat, 27 May 2023 22:46:38 +0000
+Message-ID: <234517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234507#issuecomment-1565720798
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234517
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234507` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.05`, triggered by a label in #234499.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- rust-code-analysis
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234517
+base-commit: 090f9827caef8682e40e894471e86025560b4d81
