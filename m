@@ -1,39 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/30] python311Packages.dissect: 3.5 -> 3.6
-Date: Sat, 27 May 2023 20:19:48 +0000
-Message-ID: <234492@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/30] python311Packages.flow-record: 3.9 -> 3.10
+Date: Sat, 27 May 2023 20:19:49 +0000
+Message-ID: <234492.patch.761b942d440d@nixpkgs.nixlore.dev>
+In-Reply-To: <234492@nixpkgs.nixlore.dev>
+References: <234492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234492/commits/761b942d440d0fbffb533eb2d5adbe329359a054
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Bump dissect stack.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/fox-it/flow.record/releases/tag/3.10
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234492
-base-commit: 4c042866938cfef3dfb2b58e21319874cdeb8f4d
+ .../python-modules/flow-record/default.nix          | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flow-record/default.nix b/pkgs/development/python-modules/flow-record/default.nix
+index 825c7f19436b..bd21e113f75b 100644
+--- a/pkgs/development/python-modules/flow-record/default.nix
++++ b/pkgs/development/python-modules/flow-record/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , elasticsearch
++, fastavro
+ , fetchFromGitHub
+ , lz4
+ , msgpack
+@@ -14,16 +15,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "flow-record";
+-  version = "3.9";
++  version = "3.10";
+   format = "pyproject";
+ 
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
+     owner = "fox-it";
+     repo = "flow.record";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-hvd5I1n3lOuP9sUtVO69yGCVOVEWYKKfFf7OjAJCXIg=";
++    hash = "sha256-pOEK53+rIwzTxDEla1xoWo/xgy+eN0nxR0MeW7VQFds=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -46,11 +47,14 @@ buildPythonPackage rec {
+     elastic = [
+       elasticsearch
+     ];
++    avro = [
++      fastavro
++    ] ++ fastavro.optional-dependencies.snappy;
+   };
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+   pythonImportsCheck = [
+     "flow.record"
+@@ -61,7 +65,6 @@ buildPythonPackage rec {
+     "tests/test_rdump.py"
+   ];
+ 
+-
+   disabledTests = [
+     "test_rdump_fieldtype_path_json"
+   ];
