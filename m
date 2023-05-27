@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ls-lint: 1.11.2 -> 2.0.0
-Date: Sat, 27 May 2023 11:24:58 +0000
-Message-ID: <234400.merged.1685186698@nixpkgs.nixlore.dev>
-In-Reply-To: <234400@nixpkgs.nixlore.dev>
-References: <234400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] python3Packages.uptime-kuma-api: 0.13.0 -> 1.0.1
+Date: Sat, 27 May 2023 11:26:13 +0000
+Message-ID: <234390.r1447323494@nixpkgs.nixlore.dev>
+In-Reply-To: <234390@nixpkgs.nixlore.dev>
+References: <234390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234400
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234390#pullrequestreview-1447323494
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce5a0350221a98594b21877279d2c6f52842cfe4.
+Approved.
+
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>
