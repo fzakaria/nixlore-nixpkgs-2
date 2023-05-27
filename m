@@ -1,27 +1,23 @@
 From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/binfmt: Add support for using statically-linked QEMU
-Date: Sat, 27 May 2023 17:37:53 +0000
-Message-ID: <160802.rc1208075976@nixpkgs.nixlore.dev>
-In-Reply-To: <160802.rc1205755891@nixpkgs.nixlore.dev>
-References: <160802@nixpkgs.nixlore.dev> <160802.rc1205755891@nixpkgs.nixlore.dev>
+Date: Sat, 27 May 2023 17:40:00 +0000
+Message-ID: <160802.rc1208076446@nixpkgs.nixlore.dev>
+In-Reply-To: <160802.rc1208073679@nixpkgs.nixlore.dev>
+References: <160802@nixpkgs.nixlore.dev> <160802.rc1208073679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160802#discussion_r1208075976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160802#discussion_r1208076446
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/user-static.nix b/pkgs/applications/virtualization/qemu/user-static.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    "powerpc64-linux"
-> +    "powerpc64le-linux"
-> +    "riscv32-linux"
-> +    "riscv64-linux"
-> +    "x86_64-linux"
-> +  ];
-> +
-> +  qemuTargets = map (system: (lib.systems.elaborate { inherit system; }).qemuArch + "-linux-user") qemuUserPlatforms;
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -213,6 +213,10 @@ rec {
+>            then selectEmulator pkgs
+>            else throw "Don't know how to run ${final.config} executables.";
+>  
+> +        staticEmulator = pkgs:
+> +          if builtins.elem final.system pkgs.qemu-user-static.passthru.qemuUserPlatforms then
 
-Oops sorry, I thought I took care of everything but I forgot about this.
+This is to check whether the emulated platform is supported instead of the host platform. Could you elaborate on what the change would look like?
