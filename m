@@ -1,65 +1,40 @@
-From: "mangoiv" <mail@mangoiv.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bkt: init at version 0.6.1 - packages https://github.com/dimo414/bkt - release notes for version 0.6.1 can be found at https://github.com/dimo414/bkt/releases/tag/0.6.1
-Date: Sat, 27 May 2023 09:01:03 +0000
-Message-ID: <234385.patch.d0d8540dba33@nixpkgs.nixlore.dev>
-In-Reply-To: <234385@nixpkgs.nixlore.dev>
-References: <234385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] advi: use ghostscriptX instead of gs discovered at build time
+Date: Sat, 27 May 2023 09:01:57 +0000
+Message-ID: <234386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234385/commits/d0d8540dba3377a5104525ad0239a5d6bed62cf9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234386
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f5c317d5ac5e1c992c84e8956994e63f78997854)
----
- pkgs/tools/misc/bkt/default.nix | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/misc/bkt/default.nix
+###### Description of changes
+advi hardcodes the path of `gs` found at build time, thus creating an unwanted dependency on `texlive.combined.scheme-medium`, moreover on a ghostscript version without X11 support.
 
-diff --git a/pkgs/tools/misc/bkt/default.nix b/pkgs/tools/misc/bkt/default.nix
-new file mode 100644
-index 000000000000..e359ab2fd332
---- /dev/null
-+++ b/pkgs/tools/misc/bkt/default.nix
-@@ -0,0 +1,25 @@
-+{ rustPlatform
-+, fetchFromGitHub
-+, lib
-+}: rustPlatform.buildRustPackage rec {
-+
-+  pname = "bkt";
-+  version = "0.6.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "dimo414";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-NgNXuTpI1EzgmxKRsqzxTOlQi75BHCcbjFnouhnfDDM=";
-+  };
-+
-+  cargoSha256 = "sha256-PvcKviyXtiHQCHgJLGR2Mr+mPpTd06eKWQ5h6eGdl40=";
-+
-+  meta = {
-+    description = "A subprocess caching utility";
-+    homepage = "https://github.com/dimo414/bkt";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.mangoiv ];
-+    mainProgram = "bkt";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba75ab46aaa0..9c7bf1c21355 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3158,6 +3158,8 @@ with pkgs;
- 
-   bklk = callPackage ../applications/misc/bklk { };
- 
-+  bkt = callPackage ../tools/misc/bkt {  };
-+
-   bkyml = callPackage ../tools/misc/bkyml { };
- 
-   blockbench-electron = callPackage ../applications/graphics/blockbench-electron { };
+This PR ensures that advi relies on `ghostscriptX` instead.
+
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234386
+base-commit: 4f8d9de9a6e03196a739cc42e373d2824fe664e7
