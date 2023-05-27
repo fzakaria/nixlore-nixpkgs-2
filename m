@@ -1,27 +1,27 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: add `timeout` option for `wait_for_console_text`
-Date: Sat, 27 May 2023 22:07:55 +0000
-Message-ID: <234513.rc1208159139@nixpkgs.nixlore.dev>
-In-Reply-To: <234513.rc1208156643@nixpkgs.nixlore.dev>
-References: <234513@nixpkgs.nixlore.dev> <234513.rc1208156643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filebrowser: init at 2.23.0
+Date: Sat, 27 May 2023 22:10:20 +0000
+Message-ID: <234506.rc1208159434@nixpkgs.nixlore.dev>
+In-Reply-To: <234506.patch.11f7b66fdf3a@nixpkgs.nixlore.dev>
+References: <234506@nixpkgs.nixlore.dev> <234506.patch.11f7b66fdf3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234513#discussion_r1208159139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234506#discussion_r1208159434
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
-> @@ -855,17 +855,30 @@ def screen_matches(last: bool) -> bool:
+> diff --git a/pkgs/applications/networking/filebrowser/default.nix b/pkgs/applications/networking/filebrowser/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +            `timeout` is in seconds.
-> +        """
->          with self.nested(f"waiting for {regex} to appear on console"):
->              # Buffer the console output, this is needed
->              # to match multiline regexes.
->              console = io.StringIO()
-> +            start = time.time()
->              while True:
+> +    version = "2.23.0";
+> +
+> +    src = fetchFromGitHub {
+> +        owner = "filebrowser";
+> +        repo = "filebrowser";
+> +        rev = "v${version}";
+> +        sha256 = "sha256-xhBIJcEtxDdMXSgQtLAV0UWzPtrvKEil0WV76K5ycBc=";
+> +    } + "/frontend";
 
-Added a variant that reuses `retry`.
+Please use `sourceRoot = "source/frontend";` rather
