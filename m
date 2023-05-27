@@ -1,16 +1,15 @@
-From: "tuliolima" <tuliolima@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cloudflare-warp: init
-Date: Wed, 10 May 2023 14:21:55 +0000
-Message-ID: <168092.c1542302057@nixpkgs.nixlore.dev>
-In-Reply-To: <168092@nixpkgs.nixlore.dev>
-References: <168092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuit-pro: init at 2022.3.4
+Date: Sat, 27 May 2023 13:36:38 +0000
+Message-ID: <168491.r1447383678@nixpkgs.nixlore.dev>
+In-Reply-To: <168491@nixpkgs.nixlore.dev>
+References: <168491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168092#issuecomment-1542302057
-X-GitHub-Login: tuliolima
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168491#pullrequestreview-1447383678
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @tshakah! It worked to me.
-But I am still looking for a way to give this permission with the service configuration.
+The free version uses `buildFHSEnv`. I'm surprised you didn't use it here as well. If such a difference was to exist, I'd expect the free version to not require `buildFHSEnv`, and not vice versa.
