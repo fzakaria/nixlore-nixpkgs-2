@@ -1,102 +1,38 @@
-From: "Sebastian Marquardt" <sebastian.marquardt@tngtech.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] please-cli: init at version 0.3.0
-Date: Sat, 27 May 2023 13:03:20 +0000
-Message-ID: <234428.patch.f29a714fa632@nixpkgs.nixlore.dev>
-In-Reply-To: <234428@nixpkgs.nixlore.dev>
-References: <234428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/test-driver: add missing spaces to warning
+Date: Sat, 27 May 2023 13:04:55 +0000
+Message-ID: <234429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234428/commits/f29a714fa632dd9317a80a824a304c9a9d03ed22
-X-GitHub-Login: 8-bit-fox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234429
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  6 +++
- pkgs/applications/misc/please-cli/default.nix | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 53 insertions(+)
- create mode 100644 pkgs/applications/misc/please-cli/default.nix
+###### Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c4df505876fd..8a696426a7c2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -177,6 +177,12 @@
-     githubId = 12578560;
-     name = "Quinn Bohner";
-   };
-+  _8-bit-fox = {
-+    email = "sebastian@markwaerter.de";
-+    github = "8-bit-fox";
-+    githubId = 43320117;
-+    name = "Sebastian Marquardt";
-+  };
-   _9999years = {
-     email = "rbt@fastmail.com";
-     github = "9999years";
-diff --git a/pkgs/applications/misc/please-cli/default.nix b/pkgs/applications/misc/please-cli/default.nix
-new file mode 100644
-index 000000000000..f21ef4203831
---- /dev/null
-+++ b/pkgs/applications/misc/please-cli/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, curl
-+, fetchFromGitHub
-+, jq
-+, makeBinaryWrapper
-+, please-cli
-+, stdenv
-+, testers
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "please-cli";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "TNG";
-+    repo = "please-cli";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-rJIR4eMhXL4K9iO7JxnkgWNsICV3hPQb0aobWNuHAG0=";
-+  };
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm555 please.sh "$out/bin/please"
-+    wrapProgram $out/bin/please \
-+      --prefix PATH : ${lib.makeBinPath [ curl jq ]}
-+    runHook postInstall
-+  '';
-+
-+  passthru.tests = testers.testVersion {
-+    package = please-cli;
-+    version = "v${finalAttrs.version}";
-+  };
-+
-+  meta = with lib; {
-+    description = "An AI helper script to create CLI commands based on GPT prompts";
-+    homepage = "https://github.com/TNG/please-cli";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ _8-bit-fox ];
-+    mainProgram = "please";
-+    platforms = platforms.all;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 73ff9f5e1089..48049aa335c6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31426,6 +31426,8 @@ with pkgs;
- 
-   pixinsight = libsForQt5.callPackage ../applications/graphics/pixinsight { };
- 
-+  please-cli = callPackage ../applications/misc/please-cli { };
-+
-   protonup-qt = python3Packages.callPackage ../applications/misc/protonup-qt { };
- 
-   pmbootstrap = python3Packages.callPackage ../tools/misc/pmbootstrap { };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234429
+base-commit: a619e7a40abb82b3c02e2e5a1014e2c72854aca8
