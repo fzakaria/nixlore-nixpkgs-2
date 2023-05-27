@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/binfmt: Add support for using statically-linked QEMU
-Date: Thu, 25 May 2023 16:29:41 +0000
-Message-ID: <160802.rc1205763226@nixpkgs.nixlore.dev>
-In-Reply-To: <160802.patch.ca5b9dc54a99@nixpkgs.nixlore.dev>
-References: <160802@nixpkgs.nixlore.dev> <160802.patch.ca5b9dc54a99@nixpkgs.nixlore.dev>
+Date: Sat, 27 May 2023 05:19:04 +0000
+Message-ID: <160802.rc1207684127@nixpkgs.nixlore.dev>
+In-Reply-To: <160802.rc1205763226@nixpkgs.nixlore.dev>
+References: <160802@nixpkgs.nixlore.dev> <160802.rc1205763226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160802#discussion_r1205763226
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160802#discussion_r1207684127
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ++ lib.optional nixosTestRunner ./force-uid0-on-9p.patch
 > +  ++ lib.optional stdenv.hostPlatform.isStatic ./aio-find-static-library.patch;
 
-What would it take for this to be upstreamable?
+This seems to be [already gone](https://github.com/qemu/qemu/blob/ac84b57b4d74606f7f83667a0606deef32b2049d/meson.build#L856) since https://github.com/qemu/qemu/commit/063d5119c18af76b9e3303856dd114b36a8e1a43 and should land in QEMU 8.1. I'll add a comment about this.
