@@ -1,60 +1,38 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libglvnd: fix build with newer clang
-Date: Sat, 27 May 2023 12:44:56 +0000
-Message-ID: <234117.c1565396515@nixpkgs.nixlore.dev>
-In-Reply-To: <234117@nixpkgs.nixlore.dev>
-References: <234117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tremor-*: build on more platforms
+Date: Sat, 27 May 2023 12:46:17 +0000
+Message-ID: <234425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234117#issuecomment-1565396515
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234425
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would've been lovely to have that information in the Git commit message as well (so that it's properly documented in the Git history).
+###### Description of changes
 
-I’ll keep that in mind for the next round of PRs fixing other breakage, but shouldn’t the commit be linked back to the PR by GitHub?
+###### Things done
 
-> Is the Git commit message subject correct? Does this really fix the build or does it only silence some noisy warnings (as I'd expect from the diff)?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-It fails with the following errors, which the additional flag suppresses.
-
-```
-libegl.c:257:38: error: incompatible integer to pointer conversion passing 'EGLNativeDisplayType' (aka 'int') to parameter of type 'void *' [-Wint-conversion]
-    if (gbmSupported && IsGbmDisplay(display_id)) {
-                                     ^~~~~~~~~~
-libegl.c:161:38: note: passing argument to parameter 'native_display' here
-static EGLBoolean IsGbmDisplay(void *native_display)
-                                     ^
-libegl.c:260:46: error: incompatible integer to pointer conversion passing 'EGLNativeDisplayType' (aka 'int') to parameter of type 'void *' [-Wint-conversion]
-    if (waylandSupported && IsWaylandDisplay(display_id)) {
-                                             ^~~~~~~~~~
-libegl.c:201:42: note: passing argument to parameter 'native_display' here
-static EGLBoolean IsWaylandDisplay(void *native_display)
-                                         ^
-libegl.c:263:38: error: incompatible integer to pointer conversion passing 'EGLNativeDisplayType' (aka 'int') to parameter of type 'void *' [-Wint-conversion]
-    if (x11Supported && IsX11Display(display_id)) {
-                                     ^~~~~~~~~~
-libegl.c:177:38: note: passing argument to parameter 'dpy' here
-static EGLBoolean IsX11Display(void *dpy)
-                                     ^
-libegl.c:389:55: error: incompatible integer to pointer conversion passing 'EGLNativeDisplayType' (aka 'int') to parameter of type 'void *' [-Wint-conversion]
-            return GetPlatformDisplayCommon(platform, display_id, NULL, "eglGetDisplay");
-                                                      ^~~~~~~~~~
-libegl.c:271:15: note: passing argument to parameter 'native_display' here
-        void *native_display, const EGLAttrib *attrib_list,
-              ^
-libegl.c:396:51: error: incompatible integer to pointer conversion passing 'EGLNativeDisplayType' (aka 'int') to parameter of type 'void *' [-Wint-conversion]
-        return GetPlatformDisplayCommon(EGL_NONE, display_id, NULL, "eglGetDisplay");
-                                                  ^~~~~~~~~~
-libegl.c:271:15: note: passing argument to parameter 'native_display' here
-        void *native_display, const EGLAttrib *attrib_list,
-              ^
-libegl.c:405:47: error: incompatible integer to pointer conversion passing 'EGLNativeDisplayType' (aka 'int') to parameter of type 'void *' [-Wint-conversion]
-    return GetPlatformDisplayCommon(platform, display_id, NULL, "eglGetDisplay");
-                                              ^~~~~~~~~~
-libegl.c:271:15: note: passing argument to parameter 'native_display' here
-        void *native_display, const EGLAttrib *attrib_list,
-              ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234425
+base-commit: a619e7a40abb82b3c02e2e5a1014e2c72854aca8
