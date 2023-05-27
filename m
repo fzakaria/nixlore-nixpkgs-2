@@ -1,38 +1,47 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tremor-*: build on more platforms
-Date: Sat, 27 May 2023 12:46:17 +0000
-Message-ID: <234425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tremor-language-server: build on more platforms
+Date: Sat, 27 May 2023 12:46:18 +0000
+Message-ID: <234425.patch.1a67b29431d5@nixpkgs.nixlore.dev>
+In-Reply-To: <234425@nixpkgs.nixlore.dev>
+References: <234425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234425/commits/1a67b29431d5e263ddba278e3265d5fd0c39457a
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234425
-base-commit: a619e7a40abb82b3c02e2e5a1014e2c72854aca8
+ pkgs/tools/misc/tremor-rs/ls.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/tremor-rs/ls.nix b/pkgs/tools/misc/tremor-rs/ls.nix
+index 90fe5686f814..ea1b30b07e81 100644
+--- a/pkgs/tools/misc/tremor-rs/ls.nix
++++ b/pkgs/tools/misc/tremor-rs/ls.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
+-, llvmPackages
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -15,7 +14,7 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "sha256-odYhpb3FkbIF1dc2DSpz3Lg+r39lhDKml9KGmbqJAtA=";
+   };
+ 
+-  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
++  nativeBuildInputs = [ rustPlatform.bindgenHook ];
+ 
+   cargoSha256 = "sha256-/RKwmslhMm30QxviVV7HthDHSmTmaGZn1hdt6bNF3d4=";
+ 
+@@ -23,7 +22,6 @@ rustPlatform.buildRustPackage rec {
+     description = "Tremor Language Server (Trill)";
+     homepage = "https://www.tremor.rs/docs/next/getting-started/tooling";
+     license = licenses.asl20;
+-    platforms = platforms.x86_64;
+     maintainers = with maintainers; [ happysalada ];
+   };
+ }
