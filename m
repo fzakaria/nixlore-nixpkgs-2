@@ -1,31 +1,15 @@
-From: "Henri Rosten" <henri.rosten@unikie.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg_4: 4.4.3 -> 4.4.4
-Date: Sat, 27 May 2023 15:24:49 +0000
-Message-ID: <234456.patch.4830d03753a1@nixpkgs.nixlore.dev>
-In-Reply-To: <234456@nixpkgs.nixlore.dev>
-References: <234456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] sharpsat-td: init at unstable-2021-09-05
+Date: Sat, 27 May 2023 15:29:33 +0000
+Message-ID: <234447.c1565504508@nixpkgs.nixlore.dev>
+In-Reply-To: <234447@nixpkgs.nixlore.dev>
+References: <234447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234456/commits/4830d03753a17f2194b4e842c730eb77128464d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234447#issuecomment-1565504508
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
-(cherry picked from commit ea5c5d44dbe2a399e8ab6df2d9b8fac3c7f49d6b)
----
- pkgs/development/libraries/ffmpeg/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/ffmpeg/4.nix b/pkgs/development/libraries/ffmpeg/4.nix
-index 7882c19da8f3..50298267ad5b 100644
---- a/pkgs/development/libraries/ffmpeg/4.nix
-+++ b/pkgs/development/libraries/ffmpeg/4.nix
-@@ -1,4 +1,4 @@
- import ./generic.nix rec {
--  version = "4.4.3";
--  sha256 = "sha256-zZDzG1hD+0AHqElzeGR6OVm+H5wqtdktloSPmEUzT/c=";
-+  version = "4.4.4";
-+  sha256 = "sha256-Q8bkuF/1uJfqttJJoObnnLX3BEduv+qxsvOrVhMvRjA=";
- }
+Hmm something wrong here
