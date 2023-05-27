@@ -1,34 +1,27 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud26: 26.0.1 -> 26.0.2
-Date: Sat, 27 May 2023 16:04:27 +0000
-Message-ID: <234461.patch.2ede3cb62147@nixpkgs.nixlore.dev>
-In-Reply-To: <234461@nixpkgs.nixlore.dev>
-References: <234461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: use system botan
+Date: Sat, 27 May 2023 16:07:33 +0000
+Message-ID: <234220.rc1208050103@nixpkgs.nixlore.dev>
+In-Reply-To: <234220.rc1207248423@nixpkgs.nixlore.dev>
+References: <234220@nixpkgs.nixlore.dev> <234220.rc1207248423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234461/commits/2ede3cb62147cc3a6b46d143187610a8eab59dcb
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234220#discussion_r1208050103
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nextcloud.com/changelog/#26-0-2
----
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
+> @@ -38,8 +39,20 @@ stdenv.mkDerivation {
+> [...]
+>      qtwebsockets
+>      qt5compat
+> +    botan2
+>    ] ++ lib.optionals stdenv.isLinux [ qtwayland ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace ./libraries/botan/botan.pri \
+> +      --replace "PKGCONFIG += botan-2" ""
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 7c22008e8dbc..44b1083400f5 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -57,8 +57,8 @@ in {
-   };
- 
-   nextcloud26 = generic {
--    version = "26.0.1";
--    sha256 = "sha256-b5xqEkjXyK9K1HPXOkJWX2rautRTHFz6V7w0l7K2T0g=";
-+    version = "26.0.2";
-+    sha256 = "sha256-89sOxeCq/3wIjrNPdS1315kTvGeE4PxHqEzaoo5WejM=";
-   };
- 
-   # tip: get the sha with:
+I did not reproduce this problem when testing，can you give more details
