@@ -1,27 +1,30 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_6_3: build with rust support
-Date: Sat, 27 May 2023 11:03:23 +0000
-Message-ID: <234311.rc1207880576@nixpkgs.nixlore.dev>
-In-Reply-To: <234311.rc1207446966@nixpkgs.nixlore.dev>
-References: <234311@nixpkgs.nixlore.dev> <234311.rc1207446966@nixpkgs.nixlore.dev>
+Subject: Re: Gnome SIGTRAP when a window is moved in the activities view
+Date: Sat, 27 May 2023 11:03:40 +0000
+Message-ID: <234408.c1565352026@nixpkgs.nixlore.dev>
+In-Reply-To: <234408@nixpkgs.nixlore.dev>
+References: <234408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234311#discussion_r1207880576
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234408#issuecomment-1565352026
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -1039,6 +1039,13 @@ let
-> [...]
->        CHROMEOS_PSTORE = module;
-> +    } // optionalAttrs (versionAtLeast version "6.3" && (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux")) {
-> +      GCC_PLUGINS = no;
-> +      RUST = yes;
-> +      SAMPLES = yes;
-> +      SAMPLES_RUST = yes;
-> +      SAMPLE_RUST_MINIMAL = module;
-> +      SAMPLE_RUST_PRINT = module;
+Do you have any extensions enabled? Is that on X11 or Wayland? Could you please get the output of `bt full` in `coredumpctl gdb $pid` with the following installed (where `pid` is from the output of `coredumpctl`)?
 
-Have you checked whether this actually builds the samples? I don't see any Rust code being built?
+```nix
+environment.enableDebugInfo = true;
+environment.systemPackages = [
+  # Explicitly install to get debug symbols.
+  pkgs.gnome.gnome-shell
+  pkgs.gnome.mutter
+  pkgs.gnome.gnome-session
+  pkgs.glib
+  pkgs.gjs
+  pkgs.spidermonkey_102
+];
+```
+
+Do not forget to re-login after switching to that configuration or run `coredumpctl` with `NIX_DEBUG_INFO_DIRS=/run/current-system/sw/lib/debug` environment variable, since `nixos-rebuild switch` cannot update environment variables for running programs.
