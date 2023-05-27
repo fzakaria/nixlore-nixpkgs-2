@@ -1,16 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "stepech" <29132060+stepech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libb64: Fix i686-linux build failure
+Subject: [PATCH 1/1] burpsuite: 2023.4.4 -> 2023.5.2
 Date: Sat, 27 May 2023 11:47:15 +0000
-Message-ID: <234406.c1565368088@nixpkgs.nixlore.dev>
-In-Reply-To: <234406@nixpkgs.nixlore.dev>
-References: <234406@nixpkgs.nixlore.dev>
+Message-ID: <234412.patch.5fe6c175f758@nixpkgs.nixlore.dev>
+In-Reply-To: <234412@nixpkgs.nixlore.dev>
+References: <234412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234406#issuecomment-1565368088
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234412/commits/5fe6c175f758d5fb03c20f790883e97d1d3f6212
+X-GitHub-Login: stepech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #234413
+https://portswigger.net/burp/releases/professional-community-2023-5-2
+---
+ pkgs/tools/networking/burpsuite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/burpsuite/default.nix b/pkgs/tools/networking/burpsuite/default.nix
+index 53ed53c0089b..922133daa814 100644
+--- a/pkgs/tools/networking/burpsuite/default.nix
++++ b/pkgs/tools/networking/burpsuite/default.nix
+@@ -1,6 +1,6 @@
+ { lib, fetchurl, jdk, buildFHSEnv, unzip, makeDesktopItem }:
+ let
+-  version = "2023.4.4";
++  version = "2023.5.2";
+ 
+   src = fetchurl {
+     name = "burpsuite.jar";
+@@ -8,7 +8,7 @@ let
+       "https://portswigger.net/burp/releases/download?productId=100&version=${version}&type=Jar"
+       "https://web.archive.org/web/https://portswigger.net/burp/releases/download?productId=100&version=${version}&type=Jar"
+     ];
+-    sha256 = "fac29bfd58be87b3c77091befede82b417aca3145e66c5d9ff02ca4939f420a3";
++    sha256 = "0afcea8603a57e531792764a37e16e7c90634cca06eb51e6e8b031f0283d84ce";
+   };
+ 
+   name = "burpsuite-${version}";
