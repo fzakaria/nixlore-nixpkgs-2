@@ -1,22 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] filebrowser: init at 2.23.0
-Date: Sat, 27 May 2023 22:12:25 +0000
-Message-ID: <234506.rc1208160336@nixpkgs.nixlore.dev>
-In-Reply-To: <234506.patch.11f7b66fdf3a@nixpkgs.nixlore.dev>
-References: <234506@nixpkgs.nixlore.dev> <234506.patch.11f7b66fdf3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-show-asm: 0.2.0 -> 0.2.18
+Date: Sat, 27 May 2023 22:17:42 +0000
+Message-ID: <234502.r1447629927@nixpkgs.nixlore.dev>
+In-Reply-To: <234502@nixpkgs.nixlore.dev>
+References: <234502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234506#discussion_r1208160336
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234502#pullrequestreview-1447629927
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/filebrowser/default.nix b/pkgs/applications/networking/filebrowser/default.nix
-> @@ -0,0 +1,55 @@
-> +{ buildGoModule, buildNpmPackage, fetchFromGitHub, lib }:
-> +
-> +let
-> +  frontend = buildNpmPackage rec {
+Approved.
 
-This derivation should be part of the internal one as a `passthru` for example so you can do `filebrowser.frontend` or `filebrowser.ui`, look nixpkgs for existing examples.
+WFM.
+
+---
+
+Result of `nixpkgs-review pr 234502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cargo-show-asm
+
+Reviewed-by: oxalica <oxalica@users.noreply.github.com>
