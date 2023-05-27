@@ -1,38 +1,39 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] orchis-theme: 2023-04-08 -> 2023-05-27
-Date: Sat, 27 May 2023 10:49:30 +0000
-Message-ID: <234407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] orchis-theme: 2023-04-08 -> 2023-05-27
+Date: Sat, 27 May 2023 10:49:31 +0000
+Message-ID: <234407.patch.ae9ce7f2e301@nixpkgs.nixlore.dev>
+In-Reply-To: <234407@nixpkgs.nixlore.dev>
+References: <234407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234407/commits/ae9ce7f2e301ba8647c897c2e8914b789081b445
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/vinceliuice/Orchis-theme/releases/tag/2023-05-27
-
-###### Things done
-Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234407
-base-commit: 5c51b96f52c07fdafd3bb50fa2d3157b94bb242e
+ pkgs/data/themes/orchis-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/orchis-theme/default.nix b/pkgs/data/themes/orchis-theme/default.nix
+index de628bbe74a7..2d07ac3ae380 100644
+--- a/pkgs/data/themes/orchis-theme/default.nix
++++ b/pkgs/data/themes/orchis-theme/default.nix
+@@ -26,13 +26,13 @@ lib.checkListOfEnum "${pname}: theme tweaks" validTweaks tweaks
+ stdenvNoCC.mkDerivation
+ rec {
+   inherit pname;
+-  version = "2023-04-08";
++  version = "2023-05-27";
+ 
+   src = fetchFromGitHub {
+     repo = "Orchis-theme";
+     owner = "vinceliuice";
+     rev = version;
+-    hash = "sha256-/X4Hr2M/7pf6JxTUvPoG5VkQd+rweEPeTNe9glSLh78=";
++    hash = "sha256-I1a8y9dAJqFgnhyMqfupSdGvbbScf6tSYKlAhAzY4Dk=";
+   };
+ 
+   nativeBuildInputs = [ gtk3 sassc ];
