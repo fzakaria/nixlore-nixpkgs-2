@@ -1,17 +1,15 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome SIGTRAP when a window is moved in the activities view
-Date: Sat, 27 May 2023 11:50:49 +0000
-Message-ID: <234408.c1565369480@nixpkgs.nixlore.dev>
-In-Reply-To: <234408@nixpkgs.nixlore.dev>
-References: <234408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ena: 2.8.3 -> 2.8.6; fix kernel 6.2 and 6.3
+Date: Sat, 27 May 2023 11:51:29 +0000
+Message-ID: <234396.c1565369623@nixpkgs.nixlore.dev>
+In-Reply-To: <234396@nixpkgs.nixlore.dev>
+References: <234396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234408#issuecomment-1565369480
-X-GitHub-Login: Sciencentistguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234396#issuecomment-1565369623
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use the `paper` icon theme, and the `MacOSMonterey` cursor theme (https://github.com/ful1e5/apple_cursor) (https://github.com/Sciencentistguy/nixfiles/blob/master/packages/apple-cursor-theme/default.nix).
-
-Is that icon a new one for gnome 44?
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/234388
