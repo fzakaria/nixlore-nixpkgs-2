@@ -1,48 +1,59 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lowdown: 1.0.1 -> 1.0.2
-Date: Sat, 27 May 2023 09:10:50 +0000
-Message-ID: <234389.patch.a6549ea283b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lowdown: make assertions in postInstall prettier
+Date: Sat, 27 May 2023 09:10:51 +0000
+Message-ID: <234389.patch.e0057e72fc40@nixpkgs.nixlore.dev>
 In-Reply-To: <234389@nixpkgs.nixlore.dev>
 References: <234389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234389/commits/a6549ea283b805bf6bd6950854efd4d8f395e1a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234389/commits/e0057e72fc40700d06f62421fff133d712edf05d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kristapsdz/lowdown/releases/tag/VERSION_1_0_2
 ---
- pkgs/tools/typesetting/lowdown/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/typesetting/lowdown/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/tools/typesetting/lowdown/default.nix b/pkgs/tools/typesetting/lowdown/default.nix
-index 8dd9a1fd7cd0..dde9e5ac9ce6 100644
+index dde9e5ac9ce6..e4c904fffbc6 100644
 --- a/pkgs/tools/typesetting/lowdown/default.nix
 +++ b/pkgs/tools/typesetting/lowdown/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lowdown";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   outputs = [ "out" "lib" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
--    sha512 = "2jsskdrx035vy5kyb371swcn23vj7ww1fmrsalmyp1jc3459vgh2lk4nlvrw74r93z9yyzsq9vra2sspx173cpjlr8lyyqdw5h91lms";
-+    sha512 = "1cizrzmldi7lrgdkpn4b6skp1b5hz2jskkbcbv9k6lmz08clm02gyifh7fgd8j2rklqsim34n5ifyg83xhsjzd57xqjys1ccjdn3a5m";
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fixDarwinDylibNames, which
++{ lib, stdenv, fetchurl, fixDarwinDylibNames, which, dieHook
+ , enableShared ? !(stdenv.hostPlatform.isStatic)
+ , enableStatic ? stdenv.hostPlatform.isStatic
+ # for passthru.tests
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     sha512 = "1cizrzmldi7lrgdkpn4b6skp1b5hz2jskkbcbv9k6lmz08clm02gyifh7fgd8j2rklqsim34n5ifyg83xhsjzd57xqjys1ccjdn3a5m";
    };
  
-   nativeBuildInputs = [ which ]
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-   postInstall =
-     let
-       inherit (stdenv.hostPlatform.extensions) sharedLibrary;
--      soVersion = "2";
-+      soVersion = "3";
-     in
+-  nativeBuildInputs = [ which ]
++  nativeBuildInputs = [ which dieHook ]
+     ++ lib.optionals stdenv.isDarwin [ fixDarwinDylibNames ];
+ 
+   preConfigure = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
+@@ -52,9 +52,8 @@ stdenv.mkDerivation rec {
  
      # Check that soVersion is up to date even if we are not on darwin
+     lib.optionalString (enableShared && !stdenv.isDarwin) ''
+-      set -x
+-      test -f $lib/lib/liblowdown.so.${soVersion}
+-      set +x
++      test -f $lib/lib/liblowdown.so.${soVersion} || \
++        die "postInstall: expected $lib/lib/liblowdown.so.${soVersion} is missing"
+     ''
+     # Fix lib extension so that fixDarwinDylibNames detects it, see
+     # <https://github.com/kristapsdz/lowdown/issues/87#issuecomment-1532243650>.
+@@ -63,7 +62,8 @@ stdenv.mkDerivation rec {
+       mv "$lib/lib/liblowdown.so.${soVersion}" "$darwinDylib"
+ 
+       # Make sure we are re-creating a symbolic link here
+-      test -L "$lib/lib/liblowdown.so"
++      test -L "$lib/lib/liblowdown.so" || \
++        die "postInstall: expected $lib/lib/liblowdown.so to be a symlink"
+       ln -s "$darwinDylib" "$lib/lib/liblowdown.dylib"
+       rm "$lib/lib/liblowdown.so"
+     '';
