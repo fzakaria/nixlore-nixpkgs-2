@@ -1,40 +1,97 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "name_snrl" <Demogorgon-74@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] languagetool-rust: init at 2.1.1
-Date: Sat, 27 May 2023 15:47:39 +0000
-Message-ID: <234458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] languagetool-rust: init at 2.1.1
+Date: Sat, 27 May 2023 15:47:40 +0000
+Message-ID: <234458.patch.ac7c0ee7e1ad@nixpkgs.nixlore.dev>
+In-Reply-To: <234458@nixpkgs.nixlore.dev>
+References: <234458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234458/commits/ac7c0ee7e1ad86e8dc85c8c83be069c9443edcd2
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/jeertmans/languagetool-rust
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234458
-base-commit: 901f3e3cad20f978275415173e8015c007786efa
+ pkgs/tools/text/languagetool-rust/default.nix | 56 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/tools/text/languagetool-rust/default.nix
+
+diff --git a/pkgs/tools/text/languagetool-rust/default.nix b/pkgs/tools/text/languagetool-rust/default.nix
+new file mode 100644
+index 000000000000..159b696c657f
+--- /dev/null
++++ b/pkgs/tools/text/languagetool-rust/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, installShellFiles
++, pkg-config
++, openssl
++, Security
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "languagetool-rust";
++  version = "2.1.1";
++
++  src = fetchFromGitHub {
++    owner = "jeertmans";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-tgx1LcVAlBcgYAdtn4n5TiLzinmOImLoatGowUFHpUM=";
++  };
++
++  cargoHash = "sha256-8Q+Li4wLkS9/HlSdtfOFnojtUBojO3oUpNHkyOu5clA=";
++
++  buildFeatures = [ "full" ];
++
++  nativeBuildInputs = [ installShellFiles pkg-config ];
++  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
++
++  checkFlags = [
++    # requires network access
++    "--skip=server::tests::test_server_check_data"
++    "--skip=server::tests::test_server_check_text"
++    "--skip=server::tests::test_server_languages"
++    "--skip=server::tests::test_server_ping"
++    "--skip=test_match_positions_1"
++    "--skip=test_match_positions_2"
++    "--skip=test_match_positions_3"
++    "--skip=test_match_positions_4"
++    "--skip=src/lib/lib.rs"
++  ];
++
++  postInstall = ''
++    installShellCompletion --cmd ltrs \
++      --bash <($out/bin/ltrs completions bash) \
++      --fish <($out/bin/ltrs completions fish) \
++      --zsh <($out/bin/ltrs completions zsh)
++  '';
++
++  meta = with lib; {
++    description = "LanguageTool API in Rust";
++    homepage = "https://github.com/jeertmans/languagetool-rust";
++    license = licenses.mit;
++    maintainers = with maintainers; [ name-snrl ];
++    mainProgram = "ltrs";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fab30f3590d2..8b6b6d08209e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5311,6 +5311,10 @@ with pkgs;
+ 
+   languagetool = callPackage ../tools/text/languagetool {  };
+ 
++  languagetool-rust = callPackage ../tools/text/languagetool-rust {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   ldtk = callPackage ../applications/editors/ldtk { };
+ 
+   lepton = callPackage ../tools/graphics/lepton { };
