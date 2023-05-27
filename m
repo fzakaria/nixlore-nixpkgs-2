@@ -1,29 +1,24 @@
 From: "FPtje" <FPtje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.glualint: init at 1.24.3
-Date: Sat, 27 May 2023 10:10:11 +0000
-Message-ID: <233112.rc1207847220@nixpkgs.nixlore.dev>
+Date: Sat, 27 May 2023 10:14:39 +0000
+Message-ID: <233112.rc1207851416@nixpkgs.nixlore.dev>
 In-Reply-To: <233112.patch.40d608b3eb12@nixpkgs.nixlore.dev>
 References: <233112@nixpkgs.nixlore.dev> <233112.patch.40d608b3eb12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233112#discussion_r1207847220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233112#discussion_r1207851416
 X-GitHub-Login: FPtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/glualint/default.nix b/pkgs/development/tools/glualint/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    filepath
-> +    optparse-applicative
-> +    signal
-> +  ];
-> +
-> +  preBuild = ''
-> +    echo "Generating attribute grammar haskell files"
-> +    uuagc --haskellsyntax --data src/GLua/AG/AST.ag
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18391,6 +18391,8 @@ with pkgs;
+>  
+>    global = callPackage ../development/tools/misc/global { };
+>  
+> +  glualint = haskell.lib.compose.justStaticExecutables haskell.packages.ghc90.glualint;
 
-It appears that the `cabal sdist` command I'll use to upload glualint will already turn the UUAGC `.ag` files into `.hs` files. 
+The static build of glualint is there for distributing glualint to non-NixOS Linux distributions. For NixOS I think it should be fine to use the regular dynamically linked version.
 
-When `glualint` is uploaded to hackage, I'm hoping that the Nixpkgs hackage script will automatically pick it up and add it to `pkgs/development/haskell-modules/hackage-packages.nix`, making this entire file no longer needed.
+As for the GHC version, glualint currently builds against 9.4. GHC 9.0 should also work, but I think it might be best to use Nixpkgs' default GHC version. At this moment I believe that's 9.2.
