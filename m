@@ -1,99 +1,63 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.mike: init at 2023-05-06
-Date: Sat, 27 May 2023 21:54:43 +0000
-Message-ID: <234512.patch.f6209b444401@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.pydantic: 1.10.7 -> 1.10.8
+Date: Sat, 27 May 2023 21:54:44 +0000
+Message-ID: <234512.patch.8939bd589313@nixpkgs.nixlore.dev>
 In-Reply-To: <234512@nixpkgs.nixlore.dev>
 References: <234512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234512/commits/f6209b44440106d8df224ba3a051e3a0be778e8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234512/commits/8939bd58931385dbfe586810a19205e9a967f45f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mike/default.nix           | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/mike/default.nix
+Diff: https://github.com/samuelcolvin/pydantic/compare/refs/tags/v1.10.7...v1.10.8
 
-diff --git a/pkgs/development/python-modules/mike/default.nix b/pkgs/development/python-modules/mike/default.nix
-new file mode 100644
-index 000000000000..f107d8e632bd
---- /dev/null
-+++ b/pkgs/development/python-modules/mike/default.nix
-@@ -0,0 +1,60 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, git
-+, importlib-metadata
-+, importlib-resources
-+, jinja2
-+, mkdocs
-+, pythonOlder
-+, pyyaml
-+, unittestCheckHook
-+, verspec
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mike";
-+  version = "unstable-2023-05-06";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "jimporter";
-+    repo = pname;
-+    rev = "300593c338b18f61f604d18457c351e166318020";
-+    hash = "sha256-Sjj2275IJDtLjG6uO9h4FbgxXTMgqD8c/rJj6iOxfuI=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    importlib-metadata
-+    importlib-resources
-+    jinja2
-+    mkdocs
-+    pyyaml
-+    verspec
-+  ];
-+
-+  nativeCheckInputs = [
-+    git
-+    unittestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    export PATH=$out/bin:$PATH
-+  '';
-+
-+  # Difficult to setup
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "mike"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Manage multiple versions of your MkDocs-powered documentation";
-+    homepage = "https://github.com/jimporter/mike";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ marsam ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4423b45336ef..863c2324bcfc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6218,6 +6218,8 @@ self: super: with self; {
+Changelog: https://github.com/pydantic/pydantic/releases/tag/v1.10.8
+---
+ pkgs/development/python-modules/pydantic/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+index 3674c0d74974..4047335a975d 100644
+--- a/pkgs/development/python-modules/pydantic/default.nix
++++ b/pkgs/development/python-modules/pydantic/default.nix
+@@ -18,6 +18,7 @@
+ , withDocs ? (stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.isDarwin && pythonAtLeast "3.10")
+ , ansi2html
+ , markdown-include
++, mike
+ , mkdocs
+ , mkdocs-exclude
+ , mkdocs-material
+@@ -31,7 +32,7 @@
  
-   migen = callPackage ../development/python-modules/migen { };
+ buildPythonPackage rec {
+   pname = "pydantic";
+-  version = "1.10.7";
++  version = "1.10.8";
+   format = "setuptools";
  
-+  mike = callPackage ../development/python-modules/mike { };
-+
-   milc = callPackage ../development/python-modules/milc { };
+   outputs = [
+@@ -43,10 +44,10 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
  
-   milksnake = callPackage ../development/python-modules/milksnake { };
+   src = fetchFromGitHub {
+-    owner = "samuelcolvin";
++    owner = "pydantic";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7X7rlHJ5Q01CuB9FZzoUfyfwx6AMXtE1BV5t+LnZKIM=";
++    hash = "sha256-4oJoDlP1grLblF0ppqYM1GYEyNMEM9FssFQjacipmms=";
+   };
+ 
+   postPatch = ''
+@@ -65,6 +66,7 @@ buildPythonPackage rec {
+     ansi2html
+     markdown-include
+     mdx-truly-sane-lists
++    mike
+     mkdocs
+     mkdocs-exclude
+     mkdocs-material
