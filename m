@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bkt: init at version 0.6.1
-Date: Fri, 26 May 2023 21:18:03 +0000
-Message-ID: <218803.c1564966769@nixpkgs.nixlore.dev>
-In-Reply-To: <218803@nixpkgs.nixlore.dev>
-References: <218803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: enable more features
+Date: Sat, 27 May 2023 07:30:48 +0000
+Message-ID: <218934.c1565251755@nixpkgs.nixlore.dev>
+In-Reply-To: <218934@nixpkgs.nixlore.dev>
+References: <218934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218803#issuecomment-1564966769
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218934#issuecomment-1565251755
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/965
+jit support has been merged as part of https://github.com/NixOS/nixpkgs/pull/221851
