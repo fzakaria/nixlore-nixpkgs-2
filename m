@@ -1,17 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/s3fs-fuse: init
-Date: Mon, 22 May 2023 23:37:43 +0000
-Message-ID: <194034.c1558193497@nixpkgs.nixlore.dev>
-In-Reply-To: <194034@nixpkgs.nixlore.dev>
-References: <194034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init livekit and livekit-cli
+Date: Sat, 27 May 2023 13:46:00 +0000
+Message-ID: <193736.rc1207984611@nixpkgs.nixlore.dev>
+In-Reply-To: <193736.patch.df2e3c13590c@nixpkgs.nixlore.dev>
+References: <193736@nixpkgs.nixlore.dev> <193736.patch.df2e3c13590c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194034#issuecomment-1558193497
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193736#discussion_r1207984611
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
+> diff --git a/pkgs/servers/livekit/default.nix b/pkgs/servers/livekit/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  subPackages = [ "cmd/server" ];
+> +
+> +  postInstall = ''
+> +    mv "$out/bin/server" "$out/bin/livekit"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Scalable, high-performance WebRTC SFU";
 
-Especially this should be a PR with one commit.
+Current description from GitHub is:
+
+> Real-time video, audio and data for developers
