@@ -1,41 +1,77 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] network-interfaces-scripted: fix interface cleanup
-Date: Sat, 27 May 2023 14:16:35 +0000
-Message-ID: <234442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] network-interfaces-scripted: fix interface cleanup
+Date: Sat, 27 May 2023 14:16:36 +0000
+Message-ID: <234442.patch.6732106210fe@nixpkgs.nixlore.dev>
+In-Reply-To: <234442@nixpkgs.nixlore.dev>
+References: <234442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234442/commits/6732106210fe87ecb497b86dfa7a451ead65cdb4
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+There is apparently a bug in the parser of iproute2 where the command
+`ip link show <devname>` will not show the device but list all
+interfaces (equivalent to `ip link show`) if devname is equal to one of
+the flags of `ip-address(8)`. For example, `home`, or `optimistic`.
 
-There is apparently a bug in the parser of iproute2 where the command `ip link show <devname>` will not show the device but list all interfaces (equivalent to `ip link show`) if devname is equal to one of the flags of `ip-address(8)`. For example, `home`, or `optimistic`.
-
-This bug causes a false positive in the clean up command of the <devname>-netdev.service, the service fails and the interface is never configured.
+This bug causes a false positive in the clean up command of the
+<devname>-netdev.service, the service fails and the interface is never
+configured.
 
 To avoid the bug we can simply use `ip link show dev <devname>`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - nixosTests.networking.scripted (all are passing except caseSensitiveRenaming which has a syntax error, sigh)
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234442
-base-commit: 500b40a755ac8141565baf56b52fe40fbd39bb58
+ nixos/modules/tasks/network-interfaces-scripted.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+index 843082ab858e..24f0c37acf90 100644
+--- a/nixos/modules/tasks/network-interfaces-scripted.nix
++++ b/nixos/modules/tasks/network-interfaces-scripted.nix
+@@ -293,7 +293,7 @@ let
+             script = ''
+               # Remove Dead Interfaces
+               echo "Removing old bridge ${n}..."
+-              ip link show "${n}" >/dev/null 2>&1 && ip link del "${n}"
++              ip link show dev "${n}" >/dev/null 2>&1 && ip link del "${n}"
+ 
+               echo "Adding bridge ${n}..."
+               ip link add name "${n}" type bridge
+@@ -459,7 +459,7 @@ let
+             path = [ pkgs.iproute2 ];
+             script = ''
+               # Remove Dead Interfaces
+-              ip link show "${n}" >/dev/null 2>&1 && ip link delete "${n}"
++              ip link show dev "${n}" >/dev/null 2>&1 && ip link delete "${n}"
+               ip link add link "${v.interface}" name "${n}" type macvlan \
+                 ${optionalString (v.mode != null) "mode ${v.mode}"}
+               ip link set "${n}" up
+@@ -517,7 +517,7 @@ let
+             path = [ pkgs.iproute2 ];
+             script = ''
+               # Remove Dead Interfaces
+-              ip link show "${n}" >/dev/null 2>&1 && ip link delete "${n}"
++              ip link show dev "${n}" >/dev/null 2>&1 && ip link delete "${n}"
+               ip link add name "${n}" type sit \
+                 ${optionalString (v.remote != null) "remote \"${v.remote}\""} \
+                 ${optionalString (v.local != null) "local \"${v.local}\""} \
+@@ -551,7 +551,7 @@ let
+             path = [ pkgs.iproute2 ];
+             script = ''
+               # Remove Dead Interfaces
+-              ip link show "${n}" >/dev/null 2>&1 && ip link delete "${n}"
++              ip link show dev "${n}" >/dev/null 2>&1 && ip link delete "${n}"
+               ip link add name "${n}" type ${v.type} \
+                 ${optionalString (v.remote != null) "remote \"${v.remote}\""} \
+                 ${optionalString (v.local != null) "local \"${v.local}\""} \
+@@ -579,7 +579,7 @@ let
+             path = [ pkgs.iproute2 ];
+             script = ''
+               # Remove Dead Interfaces
+-              ip link show "${n}" >/dev/null 2>&1 && ip link delete "${n}"
++              ip link show dev "${n}" >/dev/null 2>&1 && ip link delete "${n}"
+               ip link add link "${v.interface}" name "${n}" type vlan id "${toString v.id}"
+ 
+               # We try to bring up the logical VLAN interface. If the master
