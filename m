@@ -1,56 +1,39 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lib.platforms.mesaPlatforms: remove
-Date: Sat, 27 May 2023 20:16:05 +0000
-Message-ID: <234491.patch.b6ccf13bbd6a@nixpkgs.nixlore.dev>
-In-Reply-To: <234491@nixpkgs.nixlore.dev>
-References: <234491@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/30] python311Packages.dissect: 3.5 -> 3.6
+Date: Sat, 27 May 2023 20:19:48 +0000
+Message-ID: <234492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234491/commits/b6ccf13bbd6ae40b751884179952659723fb3bb7
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234492
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/doubles.nix          | 2 --
- pkgs/top-level/release-lib.nix   | 2 +-
- pkgs/top-level/release-small.nix | 2 +-
- 3 files changed, 2 insertions(+), 4 deletions(-)
+###### Description of changes
+Bump dissect stack.
 
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index 6d2f015674e0..af8068d8d475 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -114,6 +114,4 @@ in {
-   genode        = filterDoubles predicates.isGenode;
- 
-   embedded      = filterDoubles predicates.isNone;
--
--  mesaPlatforms = ["i686-linux" "x86_64-linux" "x86_64-darwin" "armv5tel-linux" "armv6l-linux" "armv7l-linux" "armv7a-linux" "aarch64-linux" "powerpc64-linux" "powerpc64le-linux" "aarch64-darwin" "riscv64-linux"];
- }
-diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-index 38e6f8072776..6d88365fb3f1 100644
---- a/pkgs/top-level/release-lib.nix
-+++ b/pkgs/top-level/release-lib.nix
-@@ -158,6 +158,6 @@ rec {
- 
- 
-   /* Common platform groups on which to test packages. */
--  inherit (platforms) unix linux darwin cygwin all mesaPlatforms;
-+  inherit (platforms) unix linux darwin cygwin all;
- 
- }
-diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
-index 333e285cef0a..f2cc7ae471a4 100644
---- a/pkgs/top-level/release-small.nix
-+++ b/pkgs/top-level/release-small.nix
-@@ -89,7 +89,7 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
-   man-pages = linux;
-   mc = all;
-   mdadm = linux;
--  mesa = mesaPlatforms;
-+  mesa = linux;
-   mingetty = linux;
-   mktemp = all;
-   monotone = linux;
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234492
+base-commit: 4c042866938cfef3dfb2b58e21319874cdeb8f4d
