@@ -1,35 +1,40 @@
-From: "Isabelle" <hi@f2k1.de>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ffmpeg_5: 5.1.2 -> 5.1.3
-Date: Sat, 27 May 2023 20:06:38 +0000
-Message-ID: <234490.patch.6fec7c8ec950@nixpkgs.nixlore.dev>
-In-Reply-To: <234490@nixpkgs.nixlore.dev>
-References: <234490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] tree-wide: drop lib.platforms.mesaPlatforms
+Date: Sat, 27 May 2023 20:16:02 +0000
+Message-ID: <234491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234490/commits/6fec7c8ec950cdd6742577820b195e719195d93a
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234491
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e7276cc600d8dfe5e97482b48b8a8b619852f6f, different
-src hash because 22.11 still fetches the bz2 file))
----
- pkgs/development/libraries/ffmpeg/5.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/ffmpeg/5.nix b/pkgs/development/libraries/ffmpeg/5.nix
-index b19c22a55f3a..efb466f65423 100644
---- a/pkgs/development/libraries/ffmpeg/5.nix
-+++ b/pkgs/development/libraries/ffmpeg/5.nix
-@@ -1,7 +1,8 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix (rec {
--  version = "5.1.2";
-+  version = "5.1.3";
-   branch = version;
--  sha256 = "sha256-OaC8yNmFSfFsVwYkZ4JGpqxzbAZs69tAn5UC6RWyLys=";
-+  sha256 = "sha256-XVvvahHwxQBYj5hw7JZaMKzA1U2LHlNdplVKMpAtI20=";
- } // args)
-+
+In most places the use of `platforms = platforms.mesaPlatforms` was complete bogus (e.g. the mesa/libGL dependency was already gated behind a !isDarwin). Tried to choose a sensible value in each case, but should generally also be no-op.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234491
+base-commit: d69f1dc05145fdd70fd772f0862e521f588e4710
