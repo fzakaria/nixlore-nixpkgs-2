@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sem: init at 0.28.1
-Date: Tue, 23 May 2023 13:28:51 +0000
-Message-ID: <176928.merged.1684848531@nixpkgs.nixlore.dev>
-In-Reply-To: <176928@nixpkgs.nixlore.dev>
-References: <176928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apitrace: 7.1-git -> 11.1
+Date: Sat, 27 May 2023 14:12:28 +0000
+Message-ID: <176923.c1565441723@nixpkgs.nixlore.dev>
+In-Reply-To: <176923@nixpkgs.nixlore.dev>
+References: <176923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176928
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176923#issuecomment-1565441723
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eafce3118276e45c57bb145eacf9cb1de702445a.
+Updated in branch master. Closing.
