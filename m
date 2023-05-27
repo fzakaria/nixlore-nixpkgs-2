@@ -1,70 +1,27 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pdfhummus: 4.5.6 -> 4.5.8
-Date: Sat, 27 May 2023 18:44:30 +0000
-Message-ID: <234478.patch.3afd8e03e585@nixpkgs.nixlore.dev>
-In-Reply-To: <234478@nixpkgs.nixlore.dev>
-References: <234478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] languagetool-rust: init at 2.1.1
+Date: Sat, 27 May 2023 18:44:44 +0000
+Message-ID: <234458.rc1208100713@nixpkgs.nixlore.dev>
+In-Reply-To: <234458.rc1208099063@nixpkgs.nixlore.dev>
+References: <234458@nixpkgs.nixlore.dev> <234458.rc1208099063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234478/commits/3afd8e03e5858ad60355174c1939dee1d6cee9db
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234458#discussion_r1208100713
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/pdfhummus/default.nix           | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/text/languagetool-rust/default.nix b/pkgs/tools/text/languagetool-rust/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-8Q+Li4wLkS9/HlSdtfOFnojtUBojO3oUpNHkyOu5clA=";
+> +
+> +  buildFeatures = [ "full" ];
+> +
+> +  nativeBuildInputs = [ installShellFiles pkg-config ];
+> +  buildInputs = [ openssl ];
 
-diff --git a/pkgs/development/libraries/pdfhummus/default.nix b/pkgs/development/libraries/pdfhummus/default.nix
-index 9c19e544c919..61c4d7b134c2 100644
---- a/pkgs/development/libraries/pdfhummus/default.nix
-+++ b/pkgs/development/libraries/pdfhummus/default.nix
-@@ -3,17 +3,22 @@
- , fetchFromGitHub
- , cmake
- , qtbase
-+, zlib
-+, freetype
-+, libjpeg
-+, libtiff
-+, libpng
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "pdfhummus";
--  version = "4.5.6";
-+  version = "4.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "galkahana";
-     repo = "PDF-Writer";
-     rev = "v${version}";
--    hash = "sha256-F195hyUia6o+7PKPqNANf/Ixr8OYpj1HMaB0dqxyMBI=";
-+    hash = "sha256-aL/icjoP0SQIWXiR0pCrSevkQYDdzPfZGx4xjmPr0AU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -24,8 +29,22 @@ stdenv.mkDerivation rec {
-     qtbase
-   ];
- 
-+  propagatedBuildInputs = [
-+    zlib
-+    freetype
-+    libjpeg
-+    libtiff
-+    libpng
-+  ];
-+
-   dontWrapQtApps = true;
- 
-+  cmakeFlags = [
-+    "-DUSE_BUNDLED=OFF"
-+    # Use bundled LibAesgm
-+    "-DUSE_UNBUNDLED_FALLBACK_BUNDLED=ON"
-+  ];
-+
-   meta = with lib; {
-     description = "A Fast and Free C++ Library for Creating, Parsing an Manipulating PDF Files and Streams";
-     homepage = "https://www.pdfhummus.com";
+Is there any documentation entry on this `Security` on Darwin and why is it needed? Or could you provide some clarification please?
