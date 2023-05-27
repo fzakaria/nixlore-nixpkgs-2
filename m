@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ActivityWatch
-Date: Thu, 11 May 2023 09:46:26 +0000
-Message-ID: <97379.closed.1683798386@nixpkgs.nixlore.dev>
-In-Reply-To: <97379@nixpkgs.nixlore.dev>
-References: <97379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rainloop service: init
+Date: Sat, 27 May 2023 14:05:33 +0000
+Message-ID: <97272.c1565434281@nixpkgs.nixlore.dev>
+In-Reply-To: <97272@nixpkgs.nixlore.dev>
+References: <97272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97379
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97272#issuecomment-1565434281
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing due to OP not responding.
