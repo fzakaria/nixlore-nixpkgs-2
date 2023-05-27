@@ -1,41 +1,17 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metabase: 0.46.2 -> 0.46.4
-Date: Sat, 27 May 2023 10:02:33 +0000
-Message-ID: <234399.patch.55a963275353@nixpkgs.nixlore.dev>
-In-Reply-To: <234399@nixpkgs.nixlore.dev>
-References: <234399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopware-cli: 0.1.71 -> 0.1.73
+Date: Sat, 27 May 2023 10:02:43 +0000
+Message-ID: <234394.r1447293230@nixpkgs.nixlore.dev>
+In-Reply-To: <234394@nixpkgs.nixlore.dev>
+References: <234394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234399/commits/55a963275353f246551cbe3cb622ec30b0030833
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234394#pullrequestreview-1447293230
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-32680.
+Approved.
 
-Changelogs:
-https://github.com/metabase/metabase/releases/tag/v0.46.4
-https://github.com/metabase/metabase/releases/tag/v0.46.3
----
- pkgs/servers/metabase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
-index 2685444361e6..f6866a805d4f 100644
---- a/pkgs/servers/metabase/default.nix
-+++ b/pkgs/servers/metabase/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metabase";
--  version = "0.46.2";
-+  version = "0.46.4";
- 
-   src = fetchurl {
-     url = "https://downloads.metabase.com/v${version}/metabase.jar";
--    hash = "sha256-FHI8QUZIPMhBNOd0RfdSKGkILaRlS4he8EVSrQxjD0s=";
-+    hash = "sha256-sWmX1k581t7Owjt2ksE0xno0q8sDW9WgSLmjjadf5QY=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Reviewed-by: shyim <shyim@users.noreply.github.com>
