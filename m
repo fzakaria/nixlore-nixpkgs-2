@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc928: init at 9.2.8
-Date: Sat, 27 May 2023 13:46:21 +0000
-Message-ID: <234377.merged.1685195181@nixpkgs.nixlore.dev>
-In-Reply-To: <234377@nixpkgs.nixlore.dev>
-References: <234377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubiomes-viewer: 3.2.1 -> 3.3.0
+Date: Sat, 27 May 2023 13:47:08 +0000
+Message-ID: <234340.merged.1685195228@nixpkgs.nixlore.dev>
+In-Reply-To: <234340@nixpkgs.nixlore.dev>
+References: <234340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234377
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234340
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 33dfdef1d3893a49c28247a5b2104b2257056f87.
+Merged into master as 772f180cf0b4599e29dc6d6998e0cc1021ad52d3.
