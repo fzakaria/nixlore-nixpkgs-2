@@ -1,79 +1,40 @@
-From: "Janik H" <janik@aq0.de>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rinetd: init at 0.73
-Date: Sat, 27 May 2023 22:59:48 +0000
-Message-ID: <234520.patch.ab5623a718f7@nixpkgs.nixlore.dev>
-In-Reply-To: <234520@nixpkgs.nixlore.dev>
-References: <234520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] encpipe: init at 0.5
+Date: Sat, 27 May 2023 23:05:33 +0000
+Message-ID: <234521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234520/commits/ab5623a718f7b6dd582e1c0fe4a590a5783a299e
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234521
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/rinetd/default.nix | 40 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/servers/rinetd/default.nix
+https://github.com/jedisct1/encpipe
 
-diff --git a/pkgs/servers/rinetd/default.nix b/pkgs/servers/rinetd/default.nix
-new file mode 100644
-index 000000000000..07611bba54a5
---- /dev/null
-+++ b/pkgs/servers/rinetd/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, autoreconfHook
-+, fetchFromGitHub
-+, rinetd
-+, stdenv
-+, testers
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "rinetd";
-+  version = "0.73";
-+
-+  src = fetchFromGitHub {
-+    owner = "samhocevar";
-+    repo = "rinetd";
-+    rev = "v${version}";
-+    hash = "sha256-W8PLGd3RwmBTh1kw3k8+ZfP6AzRhZORCkxZzQ9ZbPN4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
-+
-+  preConfigure = ''
-+    ./bootstrap
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = rinetd;
-+    command = "rinetd --version";
-+  };
-+
-+  meta = with lib; {
-+    description = "TCP/UDP port redirector";
-+    homepage = "https://github.com/samhocevar/rinetd";
-+    changelog = "https://github.com/samhocevar/rinetd/blob/${src.rev}/CHANGES.md";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ janik ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 51898095899d..334b9fcb3eda 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -38652,6 +38652,8 @@ with pkgs;
-     stdenv = if stdenv.cc.isClang then llvmPackages_5.stdenv else stdenv;
-   });
- 
-+  rinetd = callPackage ../servers/rinetd { };
-+
-   rink = callPackage ../applications/science/misc/rink {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234521
+base-commit: 5f0596616af1ee8d9548d0f290b225be2381c1ae
