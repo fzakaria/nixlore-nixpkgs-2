@@ -1,27 +1,29 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "nielsegberts" <nielsegberts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-show-asm: 0.2.0 -> 0.2.18
-Date: Sat, 27 May 2023 22:17:42 +0000
-Message-ID: <234502.r1447629927@nixpkgs.nixlore.dev>
-In-Reply-To: <234502@nixpkgs.nixlore.dev>
-References: <234502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filebrowser: init at 2.23.0
+Date: Sat, 27 May 2023 22:24:43 +0000
+Message-ID: <234506.rc1208166525@nixpkgs.nixlore.dev>
+In-Reply-To: <234506.rc1208159571@nixpkgs.nixlore.dev>
+References: <234506@nixpkgs.nixlore.dev> <234506.rc1208159571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234502#pullrequestreview-1447629927
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234506#discussion_r1208166525
+X-GitHub-Login: nielsegberts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/filebrowser/default.nix b/pkgs/applications/networking/filebrowser/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    };
+> +
+> +    vendorHash = "sha256-MR0ju2Nomb3j78Z+1YcJY+jPd40MZpuOTuQJM94AM8A=";
+> +
+> +    excludedPackages = [ "tools" ];
+> +
+> +    preBuild = ''
+> +      cp -r ${frontend}/dist/* frontend/dist
 
-WFM.
+Doesn't work unfortunately, the files in dist are picked up by go's embed, and it doesn't work with symlinks
 
----
-
-Result of `nixpkgs-review pr 234502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cargo-show-asm
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+https://github.com/golang/go/issues/44507
