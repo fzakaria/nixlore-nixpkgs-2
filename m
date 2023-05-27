@@ -1,15 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fenics: fixed tests for FIAT
-Date: Sat, 27 May 2023 12:01:25 +0000
-Message-ID: <234205.merged.1685188885@nixpkgs.nixlore.dev>
-In-Reply-To: <234205@nixpkgs.nixlore.dev>
-References: <234205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] python3Packages.fenics: fixed tests for FIAT
+Date: Sat, 27 May 2023 12:02:04 +0000
+Message-ID: <234419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234205
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234419
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0b553b619058a92aec8628a20695fc1f59b8c83.
+Bot-based backport to `release-23.05`, triggered by a label in #234205.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234419
+base-commit: 5d0a53f1d5f9863ed73656026b4d6fa87819a8ea
