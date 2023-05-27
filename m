@@ -1,40 +1,53 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tree-wide: drop lib.platforms.mesaPlatforms
-Date: Sat, 27 May 2023 20:16:02 +0000
-Message-ID: <234491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3.pkgs.pyopengl: do not use pkgs
+Date: Sat, 27 May 2023 20:16:03 +0000
+Message-ID: <234491.patch.8b116a1fe8e3@nixpkgs.nixlore.dev>
+In-Reply-To: <234491@nixpkgs.nixlore.dev>
+References: <234491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234491/commits/8b116a1fe8e302c8a966d7143f00f8ac90ef9b04
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-In most places the use of `platforms = platforms.mesaPlatforms` was complete bogus (e.g. the mesa/libGL dependency was already gated behind a !isDarwin). Tried to choose a sensible value in each case, but should generally also be no-op.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+afaik this breaks splicing, and is not good practise
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234491
-base-commit: d69f1dc05145fdd70fd772f0862e521f588e4710
+ .../python-modules/pyopengl/default.nix            | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyopengl/default.nix b/pkgs/development/python-modules/pyopengl/default.nix
+index ecc0e307e7f3..66f2bada16e2 100644
+--- a/pkgs/development/python-modules/pyopengl/default.nix
++++ b/pkgs/development/python-modules/pyopengl/default.nix
+@@ -1,8 +1,10 @@
+ { lib, stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, pkgs
+ , pillow
++, libGL
++, libGLU
++, freeglut
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,12 +24,12 @@ buildPythonPackage rec {
+     # Theses lines are patching the name of dynamic libraries
+     # so pyopengl can find them at runtime.
+     substituteInPlace OpenGL/platform/glx.py \
+-      --replace "'GL'" "'${pkgs.libGL}/lib/libGL${ext}'" \
+-      --replace "'GLU'" "'${pkgs.libGLU}/lib/libGLU${ext}'" \
+-      --replace "'glut'" "'${pkgs.freeglut}/lib/libglut${ext}'"
++      --replace "'GL'" "'${libGL}/lib/libGL${ext}'" \
++      --replace "'GLU'" "'${libGLU}/lib/libGLU${ext}'" \
++      --replace "'glut'" "'${freeglut}/lib/libglut${ext}'"
+     substituteInPlace OpenGL/platform/darwin.py \
+-      --replace "'OpenGL'" "'${pkgs.libGL}/lib/libGL${ext}'" \
+-      --replace "'GLUT'" "'${pkgs.freeglut}/lib/libglut${ext}'"
++      --replace "'OpenGL'" "'${libGL}/lib/libGL${ext}'" \
++      --replace "'GLUT'" "'${freeglut}/lib/libglut${ext}'"
+ 
+     # https://github.com/NixOS/nixpkgs/issues/76822
+     # pyopengl introduced a new "robust" way of loading libraries in 3.1.4.
