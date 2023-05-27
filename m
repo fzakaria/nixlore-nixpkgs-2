@@ -1,27 +1,25 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] filebrowser: init at 2.23.0
-Date: Sat, 27 May 2023 22:11:43 +0000
-Message-ID: <234506.rc1208159571@nixpkgs.nixlore.dev>
-In-Reply-To: <234506.patch.11f7b66fdf3a@nixpkgs.nixlore.dev>
-References: <234506@nixpkgs.nixlore.dev> <234506.patch.11f7b66fdf3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwacom: disable tests on risc-v
+Date: Sat, 27 May 2023 22:11:51 +0000
+Message-ID: <234472.c1565706691@nixpkgs.nixlore.dev>
+In-Reply-To: <234472@nixpkgs.nixlore.dev>
+References: <234472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234506#discussion_r1208159571
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234472#issuecomment-1565706691
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/filebrowser/default.nix b/pkgs/applications/networking/filebrowser/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    };
-> +
-> +    vendorHash = "sha256-MR0ju2Nomb3j78Z+1YcJY+jPd40MZpuOTuQJM94AM8A=";
-> +
-> +    excludedPackages = [ "tools" ];
-> +
-> +    preBuild = ''
-> +      cp -r ${frontend}/dist/* frontend/dist
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-Maybe do a symlink?
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-234472-to-release-22.11 origin/release-22.11
+cd .worktree/backport-234472-to-release-22.11
+git checkout -b backport-234472-to-release-22.11
+ancref=$(git merge-base b65bce55a204339460d6b582eb870e883db31ec3 0f7191d6d96238f7dc1d6ceb2f21495b9d3e3767)
+git cherry-pick -x $ancref..0f7191d6d96238f7dc1d6ceb2f21495b9d3e3767
+```
