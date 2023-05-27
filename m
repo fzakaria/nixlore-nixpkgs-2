@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wine: tweak update script; winePackages.stable: 8.0 -> 8.0.1, winePackages.{unstable,staging}: 8.5 -> 8.7
-Date: Sat, 27 May 2023 09:53:30 +0000
-Message-ID: <227785.c1565310850@nixpkgs.nixlore.dev>
-In-Reply-To: <227785@nixpkgs.nixlore.dev>
-References: <227785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages.mkDerivation: New `intermediates` output
+Date: Sat, 27 May 2023 11:07:55 +0000
+Message-ID: <227985.c1565352892@nixpkgs.nixlore.dev>
+In-Reply-To: <227985@nixpkgs.nixlore.dev>
+References: <227985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227785#issuecomment-1565310850
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227985#issuecomment-1565352892
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wine 8.9 released (with a Mono update).
+Please remember to make to rebase the branch to have conforming commit messages next time!
