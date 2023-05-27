@@ -1,27 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkshell: amend MANPATH and INFOPATH according to inputs
-Date: Sat, 27 May 2023 09:08:33 +0000
-Message-ID: <234367.rc1207807897@nixpkgs.nixlore.dev>
-In-Reply-To: <234367.patch.07c91341fd6e@nixpkgs.nixlore.dev>
-References: <234367@nixpkgs.nixlore.dev> <234367.patch.07c91341fd6e@nixpkgs.nixlore.dev>
+Subject: Re: Resend missed Nixpkgs Maintainers organization invites
+Date: Sat, 27 May 2023 09:10:08 +0000
+Message-ID: <234293.c1565298732@nixpkgs.nixlore.dev>
+In-Reply-To: <234293@nixpkgs.nixlore.dev>
+References: <234293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234367#discussion_r1207807897
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234293#issuecomment-1565298732
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/mkshell/default.nix b/pkgs/build-support/mkshell/default.nix
-> @@ -28,6 +28,49 @@ let
-> [...]
-> +      inherit (stdenv) system;
-> +      name = "${name}-info-dir-addenda";
-> +      passAsFile = ["buildCommand"];
-> +      buildCommand = ''
-> +        shopt -s nullglob
-> +        mkdir -p $out/share/info
-> +        for pkg in ${builtins.concatStringsSep " " infoPaths}; do
-> +          [[ -s $pks/share/info/dir ]] && continue || :
+> alternatively a manual solution works too.
 
-Typo?
+The manual solution is to ask any other org owner to issue an invite, no?
