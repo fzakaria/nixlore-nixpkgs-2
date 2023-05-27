@@ -1,98 +1,233 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pkgsCross.mingwW64.lua5_4: Fix build
-Date: Sat, 27 May 2023 10:22:01 +0000
-Message-ID: <234403.patch.e184600c6503@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ghc: Fix build for mingw cross target
+Date: Sat, 27 May 2023 10:22:02 +0000
+Message-ID: <234403.patch.79ffe7c2a457@nixpkgs.nixlore.dev>
 In-Reply-To: <234403@nixpkgs.nixlore.dev>
 References: <234403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234403/commits/e184600c650357c9dd83ad4971039d94473e84ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234403/commits/79ffe7c2a4577cecc569ce46d31e13bbb4942a86
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Readline is not supported on Mingw and files to install need different names.
----
- .../interpreters/lua-5/interpreter.nix        | 33 ++++++++++++++++---
- 1 file changed, 29 insertions(+), 4 deletions(-)
+Trying to build `pkgsCross.mingwW64.haskellPackages.hakyll`,
+the `terminfo` package within `ghc` would fail to build with:
 
-diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
-index 4d05a2490e9e..e90e4e79b9dc 100644
---- a/pkgs/development/interpreters/lua-5/interpreter.nix
-+++ b/pkgs/development/interpreters/lua-5/interpreter.nix
-@@ -22,6 +22,7 @@ let
-   luaPackages = self.pkgs;
- 
-   luaversion = lib.versions.majorMinor version;
-+  luaversionDotless = lib.versions.major version + lib.versions.minor version;
- 
- plat = if (stdenv.isLinux && lib.versionOlder self.luaversion "5.4") then "linux"
-        else if (stdenv.isLinux && lib.versionAtLeast self.luaversion "5.4") then "linux-readline"
-@@ -33,6 +34,8 @@ plat = if (stdenv.isLinux && lib.versionOlder self.luaversion "5.4") then "linux
-        else if stdenv.hostPlatform.isUnix then "posix"
-        else "generic";
- 
-+  withReadline = builtins.elem plat [ "macos" "freebsd" "linux${lib.optionalString (lib.versionAtLeast self.luaversion "5.4") "-readline"}" ];
-+
- compatFlags = if (lib.versionOlder self.luaversion "5.3") then " -DLUA_COMPAT_ALL"
-               else if (lib.versionOlder self.luaversion "5.4") then " -DLUA_COMPAT_5_1 -DLUA_COMPAT_5_2"
-               else " -DLUA_COMPAT_5_3";
-@@ -52,7 +55,9 @@ stdenv.mkDerivation rec {
-   setupHook = luaPackages.lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
- 
-   nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ readline ];
-+  buildInputs = lib.optionals withReadline [
-+    readline
-+  ];
- 
-   inherit patches;
- 
-@@ -72,6 +77,9 @@ stdenv.mkDerivation rec {
-         -e 's/ALL_T *= */&$(LUA_SO) /' \
-         -i src/Makefile
-     cat ${./lua-dso.make} >> src/Makefile
-+  '' + lib.optionalString stdenv.hostPlatform.isMinGW ''
-+    substituteInPlace src/Makefile \
-+      --replace "RANLIB=strip" "RANLIB=${stdenv.cc.targetPrefix}strip"
-   '' ;
- 
-   # see configurePhase for additional flags (with space)
-@@ -84,6 +92,7 @@ stdenv.mkDerivation rec {
-     "PLAT=${plat}"
-     "CC=${stdenv.cc.targetPrefix}cc"
-     "RANLIB=${stdenv.cc.targetPrefix}ranlib"
-+  ] ++ lib.optionals withReadline [
-     # Lua links with readline wich depends on ncurses. For some reason when
-     # building pkgsStatic.lua it fails because symbols from ncurses are not
-     # found. Adding ncurses here fixes the problem.
-@@ -97,9 +106,25 @@ stdenv.mkDerivation rec {
-       if lib.versionAtLeast luaversion "5.2" then "SYSCFLAGS" else "MYCFLAGS"})' )
-     makeFlagsArray+=(${lib.optionalString stdenv.isDarwin "CC=\"$CC\""}${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " 'AR=${stdenv.cc.targetPrefix}ar rcu'"})
- 
--    installFlagsArray=( TO_BIN="lua luac" INSTALL_DATA='cp -d' \
--      TO_LIB="${if stdenv.isDarwin then "liblua.${version}.dylib"
--                else ("liblua.a" + lib.optionalString (!staticOnly) " liblua.so liblua.so.${luaversion} liblua.so.${version}" )}" )
-+    installFlagsArray=(
-+      INSTALL_DATA='cp -d'
-+      TO_BIN="${
-+        if stdenv.hostPlatform.isMinGW then
-+          "lua.exe luac.exe"
-+        else
-+          "lua luac"
-+      }"
-+      TO_LIB="${
-+        if stdenv.isDarwin then
-+          "liblua.${version}.dylib"
-+        else if stdenv.hostPlatform.isMinGW then
-+          "liblua.a"
-+          + lib.optionalString (!staticOnly) " lua${luaversionDotless}.dll"
-+        else
-+          "liblua.a"
-+          + lib.optionalString (!staticOnly) " liblua.so liblua.so.${luaversion} liblua.so.${version}"
-+      }"
-+    )
- 
-     runHook postConfigure
-   '';
+    fatal error: term.h: No such file or directory
+    #include "term.h"
+
+But after making the `--with-curses-libraries` configure flag
+conditional on `enableTerminfo`, it would fail with in stage1:
+
+    configure: error: in `/build/ghc-9.2.7/libraries/terminfo/dist-boot/build':
+    configure: error: curses library not found, so this package cannot be built
+
+I thought it is because GHC will build `terminfo` for stage0 when host is not windows
+https://github.com/ghc/ghc/blob/ghc-9.4.5-release/ghc.mk#L430-L432
+and it is actually `linux` here:
+
+    GHC build  : x86_64-unknown-linux
+    GHC host   : x86_64-unknown-linux
+    GHC target : x86_64-unknown-mingw32
+    LLVM target: x86_64-unknown-windows
+
+but it looks like it the condition is on target for stage1
+https://github.com/ghc/ghc/blob/ghc-9.4.5-release/ghc.mk#L473-L475
+https://github.com/ghc/ghc/blob/ghc-9.4.5-release/mk/config.mk.in#L102-L103
+---
+ pkgs/development/compilers/ghc/8.10.7.nix         | 4 +++-
+ pkgs/development/compilers/ghc/8.8.4.nix          | 4 +++-
+ pkgs/development/compilers/ghc/9.0.2.nix          | 4 +++-
+ pkgs/development/compilers/ghc/9.2.4.nix          | 4 +++-
+ pkgs/development/compilers/ghc/9.2.5.nix          | 4 +++-
+ pkgs/development/compilers/ghc/9.2.6.nix          | 4 +++-
+ pkgs/development/compilers/ghc/9.2.7.nix          | 4 +++-
+ pkgs/development/compilers/ghc/9.4.2.nix          | 4 +++-
+ pkgs/development/compilers/ghc/9.4.3.nix          | 4 +++-
+ pkgs/development/compilers/ghc/9.4.4.nix          | 4 +++-
+ pkgs/development/compilers/ghc/9.4.5.nix          | 4 +++-
+ pkgs/development/compilers/ghc/common-hadrian.nix | 4 +++-
+ 12 files changed, 36 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index a7fdf026f152..0e7345b8f52c 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -310,7 +310,9 @@ stdenv.mkDerivation (rec {
+   # `--with` flags for libraries needed for RTS linker
+   configureFlags = [
+     "--datadir=$doc/share/doc/ghc"
+-    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
++  ] ++ lib.optionals enableTerminfo [
++    "--with-curses-includes=${ncurses.dev}/include"
++    "--with-curses-libraries=${ncurses.out}/lib"
+   ] ++ lib.optionals (libffi != null) [
+     "--with-system-libffi"
+     "--with-ffi-includes=${targetPackages.libffi.dev}/include"
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index d6a8d9adde34..25e3eb5301c0 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -271,7 +271,9 @@ stdenv.mkDerivation (rec {
+   # `--with` flags for libraries needed for RTS linker
+   configureFlags = [
+     "--datadir=$doc/share/doc/ghc"
+-    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
++  ] ++ lib.optionals enableTerminfo [
++    "--with-curses-includes=${ncurses.dev}/include"
++    "--with-curses-libraries=${ncurses.out}/lib"
+   ] ++ lib.optionals (libffi != null) [
+     "--with-system-libffi"
+     "--with-ffi-includes=${targetPackages.libffi.dev}/include"
+diff --git a/pkgs/development/compilers/ghc/9.0.2.nix b/pkgs/development/compilers/ghc/9.0.2.nix
+index 2404363b8b5b..2cc1353da821 100644
+--- a/pkgs/development/compilers/ghc/9.0.2.nix
++++ b/pkgs/development/compilers/ghc/9.0.2.nix
+@@ -290,7 +290,9 @@ stdenv.mkDerivation (rec {
+   # `--with` flags for libraries needed for RTS linker
+   configureFlags = [
+     "--datadir=$doc/share/doc/ghc"
+-    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
++  ] ++ lib.optionals enableTerminfo [
++    "--with-curses-includes=${ncurses.dev}/include"
++    "--with-curses-libraries=${ncurses.out}/lib"
+   ] ++ lib.optionals (libffi != null) [
+     "--with-system-libffi"
+     "--with-ffi-includes=${targetPackages.libffi.dev}/include"
+diff --git a/pkgs/development/compilers/ghc/9.2.4.nix b/pkgs/development/compilers/ghc/9.2.4.nix
+index 75265f8edff0..4f5e3ebba7e3 100644
+--- a/pkgs/development/compilers/ghc/9.2.4.nix
++++ b/pkgs/development/compilers/ghc/9.2.4.nix
+@@ -290,7 +290,9 @@ stdenv.mkDerivation (rec {
+   # `--with` flags for libraries needed for RTS linker
+   configureFlags = [
+     "--datadir=$doc/share/doc/ghc"
+-    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
++  ] ++ lib.optionals enableTerminfo [
++    "--with-curses-includes=${ncurses.dev}/include"
++    "--with-curses-libraries=${ncurses.out}/lib"
+   ] ++ lib.optionals (libffi != null) [
+     "--with-system-libffi"
+     "--with-ffi-includes=${targetPackages.libffi.dev}/include"
+diff --git a/pkgs/development/compilers/ghc/9.2.5.nix b/pkgs/development/compilers/ghc/9.2.5.nix
+index a157705bde9a..faf754d85f0a 100644
+--- a/pkgs/development/compilers/ghc/9.2.5.nix
++++ b/pkgs/development/compilers/ghc/9.2.5.nix
+@@ -290,7 +290,9 @@ stdenv.mkDerivation (rec {
+   # `--with` flags for libraries needed for RTS linker
+   configureFlags = [
+     "--datadir=$doc/share/doc/ghc"
+-    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
++  ] ++ lib.optionals enableTerminfo [
++    "--with-curses-includes=${ncurses.dev}/include"
++    "--with-curses-libraries=${ncurses.out}/lib"
+   ] ++ lib.optionals (libffi != null) [
+     "--with-system-libffi"
+     "--with-ffi-includes=${targetPackages.libffi.dev}/include"
+diff --git a/pkgs/development/compilers/ghc/9.2.6.nix b/pkgs/development/compilers/ghc/9.2.6.nix
+index ad6352425bcc..937c4dee6c30 100644
+--- a/pkgs/development/compilers/ghc/9.2.6.nix
++++ b/pkgs/development/compilers/ghc/9.2.6.nix
+@@ -290,7 +290,9 @@ stdenv.mkDerivation (rec {
+   # `--with` flags for libraries needed for RTS linker
+   configureFlags = [
+     "--datadir=$doc/share/doc/ghc"
+-    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
++  ] ++ lib.optionals enableTerminfo [
++    "--with-curses-includes=${ncurses.dev}/include"
++    "--with-curses-libraries=${ncurses.out}/lib"
+   ] ++ lib.optionals (libffi != null) [
+     "--with-system-libffi"
+     "--with-ffi-includes=${targetPackages.libffi.dev}/include"
+diff --git a/pkgs/development/compilers/ghc/9.2.7.nix b/pkgs/development/compilers/ghc/9.2.7.nix
+index e7957e3fe34e..2ba49a9e22e4 100644
+--- a/pkgs/development/compilers/ghc/9.2.7.nix
++++ b/pkgs/development/compilers/ghc/9.2.7.nix
+@@ -290,7 +290,9 @@ stdenv.mkDerivation (rec {
+   # `--with` flags for libraries needed for RTS linker
+   configureFlags = [
+     "--datadir=$doc/share/doc/ghc"
+-    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
++  ] ++ lib.optionals enableTerminfo [
++    "--with-curses-includes=${ncurses.dev}/include"
++    "--with-curses-libraries=${ncurses.out}/lib"
+   ] ++ lib.optionals (libffi != null) [
+     "--with-system-libffi"
+     "--with-ffi-includes=${targetPackages.libffi.dev}/include"
+diff --git a/pkgs/development/compilers/ghc/9.4.2.nix b/pkgs/development/compilers/ghc/9.4.2.nix
+index eef9f06a0a8d..66a95f95e0fd 100644
+--- a/pkgs/development/compilers/ghc/9.4.2.nix
++++ b/pkgs/development/compilers/ghc/9.4.2.nix
+@@ -279,7 +279,9 @@ stdenv.mkDerivation (rec {
+   # `--with` flags for libraries needed for RTS linker
+   configureFlags = [
+     "--datadir=$doc/share/doc/ghc"
+-    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
++  ] ++ lib.optionals enableTerminfo [
++    "--with-curses-includes=${ncurses.dev}/include"
++    "--with-curses-libraries=${ncurses.out}/lib"
+   ] ++ lib.optionals (libffi != null) [
+     "--with-system-libffi"
+     "--with-ffi-includes=${targetPackages.libffi.dev}/include"
+diff --git a/pkgs/development/compilers/ghc/9.4.3.nix b/pkgs/development/compilers/ghc/9.4.3.nix
+index 9d6bfed13e0c..dc1de3d424f2 100644
+--- a/pkgs/development/compilers/ghc/9.4.3.nix
++++ b/pkgs/development/compilers/ghc/9.4.3.nix
+@@ -279,7 +279,9 @@ stdenv.mkDerivation (rec {
+   # `--with` flags for libraries needed for RTS linker
+   configureFlags = [
+     "--datadir=$doc/share/doc/ghc"
+-    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
++  ] ++ lib.optionals enableTerminfo [
++    "--with-curses-includes=${ncurses.dev}/include"
++    "--with-curses-libraries=${ncurses.out}/lib"
+   ] ++ lib.optionals (libffi != null) [
+     "--with-system-libffi"
+     "--with-ffi-includes=${targetPackages.libffi.dev}/include"
+diff --git a/pkgs/development/compilers/ghc/9.4.4.nix b/pkgs/development/compilers/ghc/9.4.4.nix
+index 1c63c1c23080..7f819729f361 100644
+--- a/pkgs/development/compilers/ghc/9.4.4.nix
++++ b/pkgs/development/compilers/ghc/9.4.4.nix
+@@ -288,7 +288,9 @@ stdenv.mkDerivation (rec {
+   # `--with` flags for libraries needed for RTS linker
+   configureFlags = [
+     "--datadir=$doc/share/doc/ghc"
+-    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
++  ] ++ lib.optionals enableTerminfo [
++    "--with-curses-includes=${ncurses.dev}/include"
++    "--with-curses-libraries=${ncurses.out}/lib"
+   ] ++ lib.optionals (libffi != null) [
+     "--with-system-libffi"
+     "--with-ffi-includes=${targetPackages.libffi.dev}/include"
+diff --git a/pkgs/development/compilers/ghc/9.4.5.nix b/pkgs/development/compilers/ghc/9.4.5.nix
+index 19af148c9c88..a27265bb9831 100644
+--- a/pkgs/development/compilers/ghc/9.4.5.nix
++++ b/pkgs/development/compilers/ghc/9.4.5.nix
+@@ -288,7 +288,9 @@ stdenv.mkDerivation (rec {
+   # `--with` flags for libraries needed for RTS linker
+   configureFlags = [
+     "--datadir=$doc/share/doc/ghc"
+-    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
++  ] ++ lib.optionals enableTerminfo [
++    "--with-curses-includes=${ncurses.dev}/include"
++    "--with-curses-libraries=${ncurses.out}/lib"
+   ] ++ lib.optionals (libffi != null) [
+     "--with-system-libffi"
+     "--with-ffi-includes=${targetPackages.libffi.dev}/include"
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 1494b6b9ed40..852e5fd50e24 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -362,7 +362,9 @@ stdenv.mkDerivation ({
+   # `--with` flags for libraries needed for RTS linker
+   configureFlags = [
+     "--datadir=$doc/share/doc/ghc"
+-    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
++  ] ++ lib.optionals enableTerminfo [
++    "--with-curses-includes=${ncurses.dev}/include"
++    "--with-curses-libraries=${ncurses.out}/lib"
+   ] ++ lib.optionals (libffi != null && !targetPlatform.isGhcjs) [
+     "--with-system-libffi"
+     "--with-ffi-includes=${targetPackages.libffi.dev}/include"
