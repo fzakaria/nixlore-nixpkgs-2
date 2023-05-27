@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_mutter,_gnome-shell:_44.0_=E2=86=92_44.1?=
-Date: Sat, 27 May 2023 08:32:49 +0000
-Message-ID: <228836.c1565269859@nixpkgs.nixlore.dev>
-In-Reply-To: <228836@nixpkgs.nixlore.dev>
-References: <228836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] victoriametrics: 1.89.1 -> 1.91.0
+Date: Sat, 27 May 2023 17:50:37 +0000
+Message-ID: <228961.c1565616058@nixpkgs.nixlore.dev>
+In-Reply-To: <228961@nixpkgs.nixlore.dev>
+References: <228961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228836#issuecomment-1565269859
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228961#issuecomment-1565616058
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/applying-a-patch-to-gnome-mutter-via-a-nixos-option/28499/1
+I think the other test is failing possibly because we didn't include a patch for https://github.com/VictoriaMetrics/VictoriaMetrics/commit/4060f3f261cb41d97df719e6c60b71be19829301? We might as well wait for the next release because they come pretty frequently.
