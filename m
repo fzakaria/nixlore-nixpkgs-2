@@ -1,15 +1,24 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mesa: 23.0.3 -> 23.1.1
-Date: Sat, 27 May 2023 11:53:40 +0000
-Message-ID: <233220.c1565370190@nixpkgs.nixlore.dev>
-In-Reply-To: <233220@nixpkgs.nixlore.dev>
-References: <233220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Emacs refactor
+Date: Sat, 27 May 2023 14:49:55 +0000
+Message-ID: <233301.rc1208027126@nixpkgs.nixlore.dev>
+In-Reply-To: <233301.patch.3d43f48a93c0@nixpkgs.nixlore.dev>
+References: <233301@nixpkgs.nixlore.dev> <233301.patch.3d43f48a93c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233220#issuecomment-1565370190
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233301#discussion_r1208027126
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-disabling `glx` means no `libGL` is produced
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -30157,8 +30155,7 @@ with pkgs;
+>  
+>    emacsMacport = callPackage ../applications/editors/emacs/macport.nix {
+>      withMacport = true;
+> -
+> -    gconf = null;
+> +    gconf = gnome2.GConf;
+
+Do we really need gconf on Darwin?
