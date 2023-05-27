@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphviz: drop libdevil backend
-Date: Sat, 27 May 2023 22:37:06 +0000
-Message-ID: <234481.r1447643193@nixpkgs.nixlore.dev>
-In-Reply-To: <234481@nixpkgs.nixlore.dev>
-References: <234481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm-ostree: 2023.3 -> 2023.4
+Date: Sat, 27 May 2023 22:37:12 +0000
+Message-ID: <234496.merged.1685227032@nixpkgs.nixlore.dev>
+In-Reply-To: <234496@nixpkgs.nixlore.dev>
+References: <234496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234481#pullrequestreview-1447643193
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234496
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-LGTM, but should target the staging branch.
+Merged into master as 8d2dfec79019e8e760b632ad666453a30fa38b2c.
