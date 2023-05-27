@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport: mark as broken on <64 bit platforms
-Date: Sat, 27 May 2023 11:48:47 +0000
-Message-ID: <234392.c1565369131@nixpkgs.nixlore.dev>
-In-Reply-To: <234392@nixpkgs.nixlore.dev>
-References: <234392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchis-theme: 2023-04-08 -> 2023-05-27
+Date: Sat, 27 May 2023 11:49:14 +0000
+Message-ID: <234407.r1447331762@nixpkgs.nixlore.dev>
+In-Reply-To: <234407@nixpkgs.nixlore.dev>
+References: <234407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234392#issuecomment-1565369131
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234407#pullrequestreview-1447331762
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.05`:
-- #234416
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
