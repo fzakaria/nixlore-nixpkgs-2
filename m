@@ -1,55 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphviz: drop libdevil backend
-Date: Sat, 27 May 2023 18:56:39 +0000
-Message-ID: <234481.patch.dc6fd4b5e7e6@nixpkgs.nixlore.dev>
-In-Reply-To: <234481@nixpkgs.nixlore.dev>
-References: <234481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-musicfox: 4.0.6 -> 4.1.1
+Date: Sat, 27 May 2023 18:57:08 +0000
+Message-ID: <234480.r1447546020@nixpkgs.nixlore.dev>
+In-Reply-To: <234480@nixpkgs.nixlore.dev>
+References: <234480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234481/commits/dc6fd4b5e7e6e0788448f2e8f7370aa2a163838f
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234480#pullrequestreview-1447546020
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems unmaintained upstream, both the backend and the library, and
-the feature set is already covered by other backends.
+Approved.
 
-Removes a Mesa dependency, which is especially relevant in light of #233265.
----
- pkgs/tools/graphics/graphviz/default.nix | 2 --
- pkgs/top-level/all-packages.nix          | 1 -
- 2 files changed, 3 deletions(-)
+Tested, lgtm
 
-diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-index ee7350fbc9db..5ecb8642c5b0 100644
---- a/pkgs/tools/graphics/graphviz/default.nix
-+++ b/pkgs/tools/graphics/graphviz/default.nix
-@@ -10,7 +10,6 @@
- , fontconfig
- , gd
- , gts
--, libdevil
- , libjpeg
- , libpng
- , libtool
-@@ -54,7 +53,6 @@ stdenv.mkDerivation rec {
-     fontconfig
-     gd
-     gts
--    libdevil
-     pango
-     bash
-   ] ++ optionals withXorg (with xorg; [ libXrender libXaw libXpm ])
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0a798093ad86..94d0ed34a853 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8206,7 +8206,6 @@ with pkgs;
-   graphviz-nox = callPackage ../tools/graphics/graphviz {
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-     withXorg = false;
--    libdevil = libdevil-nox;
-   };
- 
-   grass-sass = callPackage ../tools/misc/grass-sass { };
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
