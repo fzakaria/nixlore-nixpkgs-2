@@ -1,122 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/30] python311Packages.dissect-cobaltstrike: init at 1.0.0
-Date: Sat, 27 May 2023 20:19:51 +0000
-Message-ID: <234492.patch.3a3987ea7a80@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/30] python311Packages.dissect-squashfs: 1.1 -> 1.2
+Date: Sat, 27 May 2023 20:19:52 +0000
+Message-ID: <234492.patch.307563b5adcc@nixpkgs.nixlore.dev>
 In-Reply-To: <234492@nixpkgs.nixlore.dev>
 References: <234492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234492/commits/3a3987ea7a8051dec3317e23c3fcbb05305a8470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234492/commits/307563b5adccfe560798c53dba39de1c276ba612
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../dissect-cobaltstrike/default.nix          | 83 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 85 insertions(+)
- create mode 100644 pkgs/development/python-modules/dissect-cobaltstrike/default.nix
+Diff: https://github.com/fox-it/dissect.squashfs/compare/refs/tags/1.1...1.2
 
-diff --git a/pkgs/development/python-modules/dissect-cobaltstrike/default.nix b/pkgs/development/python-modules/dissect-cobaltstrike/default.nix
-new file mode 100644
-index 000000000000..494273003642
---- /dev/null
-+++ b/pkgs/development/python-modules/dissect-cobaltstrike/default.nix
-@@ -0,0 +1,83 @@
-+{ lib
-+, buildPythonPackage
-+, dissect-cstruct
-+, dissect-util
-+, fetchFromGitHub
-+, flow-record
-+, httpx
-+, lark
-+, pycryptodome
-+, pyshark
-+, pytest-httpserver
-+, pytestCheckHook
-+, pythonOlder
-+, rich
-+, setuptools
-+, setuptools-scm
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dissect-cobaltstrike";
-+  version = "1.0.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "fox-it";
-+    repo = "dissect.cobaltstrike";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-CS50c3r7sdxp3CRS6XJ4QUmUFtmhFg6rSdKfYzJSOV4=";
-+  };
-+
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    dissect-cstruct
-+    dissect-util
-+    lark
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    c2 = [
-+      flow-record
-+      httpx
-+      pycryptodome
-+    ];
-+    pcap = [
-+      flow-record
-+      httpx
-+      pycryptodome
-+      pyshark
-+    ];
-+    full = [
-+      flow-record
-+      httpx
-+      pycryptodome
-+      pyshark
-+      rich
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytest-httpserver
-+    pytestCheckHook
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
-+
-+  pythonImportsCheck = [
-+    "dissect.cobaltstrike"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Dissect module implementing a parser for Cobalt Strike related data";
-+    homepage = "https://github.com/fox-it/dissect.cobaltstrike";
-+    changelog = "https://github.com/fox-it/dissect.cobaltstrike/releases/tag/${version}";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e7a81ab193cd..08467e08dd7f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2551,6 +2551,8 @@ self: super: with self; {
+Changelog: https://github.com/fox-it/dissect.squashfs/releases/tag/1.2
+---
+ pkgs/development/python-modules/dissect-squashfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dissect-squashfs/default.nix b/pkgs/development/python-modules/dissect-squashfs/default.nix
+index 6daa2d24922d..7bfb0a2fcf49 100644
+--- a/pkgs/development/python-modules/dissect-squashfs/default.nix
++++ b/pkgs/development/python-modules/dissect-squashfs/default.nix
+@@ -13,7 +13,7 @@
  
-   dissect-clfs = callPackage ../development/python-modules/dissect-clfs { };
+ buildPythonPackage rec {
+   pname = "dissect-squashfs";
+-  version = "1.1";
++  version = "1.2";
+   format = "pyproject";
  
-+  dissect-cobaltstrike = callPackage ../development/python-modules/dissect-cobaltstrike { };
-+
-   dissect-cstruct = callPackage ../development/python-modules/dissect-cstruct { };
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "fox-it";
+     repo = "dissect.squashfs";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-fcL0kPuJaole9EkrqU8Gouh3yquT2QaO8//R0ixMuP8=";
++    hash = "sha256-TgrtONUis0yD3s0JxJ0mNGLjEKlDgGZ+eO6NvSBTK14=";
+   };
  
-   dissect-fat = callPackage ../development/python-modules/dissect-fat { };
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
