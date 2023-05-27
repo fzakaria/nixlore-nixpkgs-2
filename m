@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcpr: 1.10.3 -> 1.10.4
-Date: Sat, 27 May 2023 10:01:17 +0000
-Message-ID: <234382.merged.1685181677@nixpkgs.nixlore.dev>
-In-Reply-To: <234382@nixpkgs.nixlore.dev>
-References: <234382@nixpkgs.nixlore.dev>
+Subject: Re: Resend missed Nixpkgs Maintainers organization invites
+Date: Sat, 27 May 2023 10:01:41 +0000
+Message-ID: <234293.c1565313326@nixpkgs.nixlore.dev>
+In-Reply-To: <234293@nixpkgs.nixlore.dev>
+References: <234293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234382
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234293#issuecomment-1565313326
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15fd3a1603cd76678bd4c70bb25767e886e07ddf.
+Is it possible to create a github workflow that can be triggered by a smaller group and would have the permission to create invite?
