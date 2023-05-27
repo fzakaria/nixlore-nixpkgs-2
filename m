@@ -1,50 +1,38 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmarkdowntextedit: unstable-2022-08-24 -> unstable-2023-04-02
-Date: Sat, 27 May 2023 14:53:00 +0000
-Message-ID: <234445.patch.bb26b9d60677@nixpkgs.nixlore.dev>
-In-Reply-To: <234445@nixpkgs.nixlore.dev>
-References: <234445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_xanmod: 6.1.29 -> 6.1.30
+Date: Sat, 27 May 2023 14:56:39 +0000
+Message-ID: <234446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234445/commits/bb26b9d60677e992a7bf29a98b398ead55e0bbe8
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234446
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/qmarkdowntextedit/default.nix           | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/qmarkdowntextedit/default.nix b/pkgs/development/libraries/qmarkdowntextedit/default.nix
-index 23241502d183..f3ac9693807b 100644
---- a/pkgs/development/libraries/qmarkdowntextedit/default.nix
-+++ b/pkgs/development/libraries/qmarkdowntextedit/default.nix
-@@ -2,21 +2,22 @@
- , stdenv
- , fetchFromGitHub
- , qmake
--, wrapQtAppsHook
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "qmarkdowntextedit";
--  version = "unstable-2022-08-24";
-+  version = "unstable-2023-04-02";
- 
-   src = fetchFromGitHub {
-     owner = "pbek";
-     repo = pname;
--    rev = "f7ddc0d520407405b9b132ca239f4a927e3025e6";
--    sha256 = "sha256-TEb2w48MZ8U1INVvUiS1XohdvnVLBCTba31AwATd/oE=";
-+    rev = "a23cc53e7e40e9dcfd0f815b2b3b6a5dc7304405";
-+    hash = "sha256-EYBX2SJa8o4R/zEjSFbmFxhLI726WY21XmCkWIqPeFc=";
-   };
- 
--  nativeBuildInputs = [ qmake wrapQtAppsHook ];
-+  nativeBuildInputs = [ qmake ];
-+
-+  dontWrapQtApps = true;
- 
-   qmakeFlags = [
-     "qmarkdowntextedit-lib.pro"
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234446
+base-commit: 276508366638b52b21366a97cc59427eb568033f
