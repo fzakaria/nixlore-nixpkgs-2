@@ -1,48 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustdesk: migrate to bindgenHook
-Date: Sat, 27 May 2023 22:03:43 +0000
-Message-ID: <234514.patch.e66453b831fc@nixpkgs.nixlore.dev>
-In-Reply-To: <234514@nixpkgs.nixlore.dev>
-References: <234514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: add `timeout` option for `wait_for_console_text`
+Date: Sat, 27 May 2023 22:07:55 +0000
+Message-ID: <234513.rc1208159139@nixpkgs.nixlore.dev>
+In-Reply-To: <234513.rc1208156643@nixpkgs.nixlore.dev>
+References: <234513@nixpkgs.nixlore.dev> <234513.rc1208156643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234514/commits/e66453b831fc760361e694468f267bb408a142af
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234513#discussion_r1208159139
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/remote/rustdesk/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+> @@ -855,17 +855,30 @@ def screen_matches(last: bool) -> bool:
+> [...]
+> +            `timeout` is in seconds.
+> +        """
+>          with self.nested(f"waiting for {regex} to appear on console"):
+>              # Buffer the console output, this is needed
+>              # to match multiline regexes.
+>              console = io.StringIO()
+> +            start = time.time()
+>              while True:
 
-diff --git a/pkgs/applications/networking/remote/rustdesk/default.nix b/pkgs/applications/networking/remote/rustdesk/default.nix
-index bb3b8ffed610..76f34cd68f23 100644
---- a/pkgs/applications/networking/remote/rustdesk/default.nix
-+++ b/pkgs/applications/networking/remote/rustdesk/default.nix
-@@ -20,7 +20,6 @@
- , libyuv
- , libopus
- , libsciter
--, llvmPackages
- , wrapGAppsHook
- , writeText
- }:
-@@ -41,8 +40,6 @@ rustPlatform.buildRustPackage rec {
-     ./fix-for-rust-1.65.diff
-   ];
- 
--  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
--
-   cargoLock = {
-     lockFile = ./Cargo.lock;
-     outputHashes = {
-@@ -98,7 +95,7 @@ rustPlatform.buildRustPackage rec {
-       ln -s ${libyuv.out}/lib/* $VCPKG_ROOT/installed/${vcpkg_target}/lib/
-     '';
- 
--  nativeBuildInputs = [ pkg-config cmake makeWrapper copyDesktopItems yasm nasm clang wrapGAppsHook ];
-+  nativeBuildInputs = [ pkg-config cmake makeWrapper copyDesktopItems yasm nasm clang wrapGAppsHook rustPlatform.bindgenHook ];
-   buildInputs = [ alsa-lib pulseaudio libXfixes libxcb xdotool gtk3 libvpx libopus libXtst libyuv ];
- 
-   # Checks require an active X display.
+Added a variant that reuses `retry`.
