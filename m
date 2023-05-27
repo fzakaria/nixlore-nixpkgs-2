@@ -1,17 +1,15 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] linuxPackages.rtl8821cu: unstable-2022-12-07 -> unstable-2023-04-28
-Date: Sat, 27 May 2023 13:41:48 +0000
-Message-ID: <234420.r1447384990@nixpkgs.nixlore.dev>
-In-Reply-To: <234420@nixpkgs.nixlore.dev>
-References: <234420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapmaker-luban: 4.7.3 -> 4.8.0
+Date: Sat, 27 May 2023 13:44:44 +0000
+Message-ID: <234319.merged.1685195084@nixpkgs.nixlore.dev>
+In-Reply-To: <234319@nixpkgs.nixlore.dev>
+References: <234319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234420#pullrequestreview-1447384990
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234319
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: contrun <contrun@users.noreply.github.com>
+Merged into master as 8a4e2cfe33143ae9c7511f95c9f66577bd05208f.
