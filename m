@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urbackup-client: 2.5.20 -> 2.5.24
-Date: Sun, 28 May 2023 23:19:47 +0000
-Message-ID: <234611.merged.1685315987@nixpkgs.nixlore.dev>
-In-Reply-To: <234611@nixpkgs.nixlore.dev>
-References: <234611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] rtl8189fs: 2022-10-30 -> 2023-03-27; fix kernel 6.3
+Date: Sun, 28 May 2023 23:34:41 +0000
+Message-ID: <234703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234611
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234703
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 258afe78d672203b61e9229abc4fee8530ff397a.
+Bot-based backport to `release-23.05`, triggered by a label in #234170.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234703
+base-commit: 6b78c6fff6045097caaf96695383d431157e120d
