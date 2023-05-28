@@ -1,26 +1,39 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: fix cross compilation to linux
-Date: Sun, 28 May 2023 00:02:29 +0000
-Message-ID: <234402.rc1208198479@nixpkgs.nixlore.dev>
-In-Reply-To: <234402.rc1208103725@nixpkgs.nixlore.dev>
-References: <234402@nixpkgs.nixlore.dev> <234402.rc1208103725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtc: 1.6.1 -> 1.7.0
+Date: Sun, 28 May 2023 00:04:10 +0000
+Message-ID: <234527.c1565749237@nixpkgs.nixlore.dev>
+In-Reply-To: <234527@nixpkgs.nixlore.dev>
+References: <234527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234402#discussion_r1208198479
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234527#issuecomment-1565749237
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
-> @@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
->    ]
->      # TODO make full dictionary
->      ++ lib.optional stdenv.hostPlatform.isMinGW "TARGET_OS=MINGW"
-> +    ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform && stdenv.hostPlatform.isLinux) "TARGET_OS=Linux"
+Result of `nixpkgs-review pr 234527` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Two reasons:
-- It avoids a rebuild which is nice if we wanna backport it
-- I feel like it's better to let the upstream build system do its thing unless really necessary, because that's usually more robust to changes
+  21 packages built:
 
-Both of these are minor though, so I'm happy to change it if you feel like they don't matter.
+- argononed
+- bareboxTools
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- dt-schema (python310Packages.dtschema)
+- dt-schema.dist (python310Packages.dtschema.dist)
+- dtc
+- fwts
+- python310Packages.libfdt
+- python311Packages.dtschema
+- python311Packages.dtschema.dist
+- python311Packages.libfdt
+- restool
+- spike
+- sunxi-tools
+- ubootQemuX86
+- ubootTools
