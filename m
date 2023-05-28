@@ -1,17 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rancid: init at 3.13
-Date: Sat, 27 May 2023 13:31:41 +0000
-Message-ID: <196722.r1447381423@nixpkgs.nixlore.dev>
-In-Reply-To: <196722@nixpkgs.nixlore.dev>
-References: <196722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qudida: init at 0.0.4
+Date: Sun, 28 May 2023 16:14:13 +0000
+Message-ID: <196764.c1566187037@nixpkgs.nixlore.dev>
+In-Reply-To: <196764@nixpkgs.nixlore.dev>
+References: <196764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196722#pullrequestreview-1447381423
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196764#issuecomment-1566187037
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+hey thanks for making this!
+You have a typo in "licence" -> "license"
+Is there any other reason why you kept this as draft ?
+I think the effort to try to get stable diffusion running is a nice one!
