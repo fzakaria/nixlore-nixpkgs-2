@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: fix diskless VMs (round 2)
-Date: Sun, 28 May 2023 15:00:29 +0000
-Message-ID: <233847.c1566167386@nixpkgs.nixlore.dev>
-In-Reply-To: <233847@nixpkgs.nixlore.dev>
-References: <233847@nixpkgs.nixlore.dev>
+Subject: Re: BeatSaberModManager: xdg-utils required for OneClick support
+Date: Sun, 28 May 2023 15:05:37 +0000
+Message-ID: <234039.c1566168702@nixpkgs.nixlore.dev>
+In-Reply-To: <234039@nixpkgs.nixlore.dev>
+References: <234039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233847#issuecomment-1566167386
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234039#issuecomment-1566168702
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is failing for the exact same reasons as before `kbd.dev` is missing in the closure.
+Aha, you need to enable OneClick support and then restart the app for this error to manifest itself.
