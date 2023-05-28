@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whatsapp-chat-exporter: init at 0.9.1
-Date: Sun, 28 May 2023 07:12:24 +0000
-Message-ID: <232720.c1565951103@nixpkgs.nixlore.dev>
-In-Reply-To: <232720@nixpkgs.nixlore.dev>
-References: <232720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clblast: init at 1.5.3
+Date: Sun, 28 May 2023 07:12:25 +0000
+Message-ID: <232897.c1565951104@nixpkgs.nixlore.dev>
+In-Reply-To: <232897@nixpkgs.nixlore.dev>
+References: <232897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232720#issuecomment-1565951103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232897#issuecomment-1565951104
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
