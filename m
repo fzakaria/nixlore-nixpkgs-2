@@ -1,19 +1,20 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: fix formatting
-Date: Sun, 28 May 2023 14:23:15 +0000
-Message-ID: <234607.c1566156231@nixpkgs.nixlore.dev>
-In-Reply-To: <234607@nixpkgs.nixlore.dev>
-References: <234607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.11] lz4: fix cross compilation to linux
+Date: Sun, 28 May 2023 14:27:55 +0000
+Message-ID: <234630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234607#issuecomment-1566156231
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234630
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `staging-22.11`, triggered by a label in #234402.
 
-  1 test built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- nixosTests.boot.uefiUsb
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234630
+base-commit: b5198bc72bf08b65d04fe69f6484d47b109a8b47
