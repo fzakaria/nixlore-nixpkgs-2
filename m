@@ -1,25 +1,25 @@
-From: "hmajid2301" <hmajid2301@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: whoogle-search
-Date: Sun, 28 May 2023 13:06:12 +0000
-Message-ID: <234618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: update patches
+Date: Sun, 28 May 2023 13:07:08 +0000
+Message-ID: <234600.c1566135805@nixpkgs.nixlore.dev>
+In-Reply-To: <234600@nixpkgs.nixlore.dev>
+References: <234600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234618
-X-GitHub-Login: hmajid2301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234600#issuecomment-1566135805
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Backport failed for `staging-22.11`, because it was unable to cherry-pick the commit(s).
 
-Get Google search results, but without any ads, JavaScript, AMP links, cookies, or IP address tracking. Easily deployable in one click as a Docker app, and customizable with a single config file. Quick and simple to implement as a primary search engine replacement on both desktop and mobile
-
-**Metadata**
-
-* homepage URL: https://github.com/benbusby/whoogle-search
-* source URL: https://github.com/benbusby/whoogle-search
-* license: mit
-* platforms: unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/234618
+Please cherry-pick the changes locally.
+```bash
+git fetch origin staging-22.11
+git worktree add -d .worktree/backport-234600-to-staging-22.11 origin/staging-22.11
+cd .worktree/backport-234600-to-staging-22.11
+git checkout -b backport-234600-to-staging-22.11
+ancref=$(git merge-base 19efa11381a6f57781e565e96c06f9deaef9d8eb 53c4a1381ff1a2c4d6e725f008da4fd1a291bbf6)
+git cherry-pick -x $ancref..53c4a1381ff1a2c4d6e725f008da4fd1a291bbf6
+```
