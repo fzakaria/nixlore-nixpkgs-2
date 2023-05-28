@@ -1,27 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtc: 1.6.1 -> 1.7.0
-Date: Sun, 28 May 2023 02:21:45 +0000
-Message-ID: <234527.rc1208258430@nixpkgs.nixlore.dev>
-In-Reply-To: <234527.rc1208204749@nixpkgs.nixlore.dev>
-References: <234527@nixpkgs.nixlore.dev> <234527.rc1208204749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdg-desktop-portal-xapp: init at 1.0.0
+Date: Sun, 28 May 2023 02:22:55 +0000
+Message-ID: <234231.c1565806612@nixpkgs.nixlore.dev>
+In-Reply-To: <234231@nixpkgs.nixlore.dev>
+References: <234231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234527#discussion_r1208258430
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234231#issuecomment-1565806612
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
-> @@ -14,44 +16,61 @@
-> [...]
-> +    (fetchpatch {
-> +      url = "https://github.com/dgibson/dtc/commit/64a907f08b9bedd89833c1eee674148cff2343c6.patch";
-> +      sha256 = "sha256-p2KGS5GW+3uIPgXfuIx6aDC54csM+5FZDkK03t58AL8=";
-> +    })
-> +
-> +    # Fix version in libfdt/meson.build
-> +    (fetchpatch {
-> +      url = "https://github.com/dgibson/dtc/pull/95/commits/723545ebe9933b90ea58dc125e4987c6bcb04ade.patch";
+I imagine we still want to keep cinnamon-desktop even with https://github.com/linuxmint/xdg-desktop-portal-xapp/commit/5130d36ff670a53ae0d23cab238496b5c04b95b0 for wrapGAppsHook to pick up stuff for `org.cinnamon.desktop.background` schema :thinking: 
 
-Fixed.
+@ofborg test cinnamon
