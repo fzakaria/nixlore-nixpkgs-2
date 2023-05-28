@@ -1,38 +1,70 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.importCargoLock: use fetchCrate
-Date: Sun, 28 May 2023 17:22:46 +0000
-Message-ID: <234650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.importCargoLock: use fetchCrate
+Date: Sun, 28 May 2023 17:22:47 +0000
+Message-ID: <234650.patch.064d2ce82b73@nixpkgs.nixlore.dev>
+In-Reply-To: <234650@nixpkgs.nixlore.dev>
+References: <234650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234650/commits/064d2ce82b7328c840abfd428462b19479351bae
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234650
-base-commit: f6242f9557d49887bdd5cf881f8f9472e13d5890
+ pkgs/build-support/rust/import-cargo-lock.nix | 30 ++++++++-----------
+ 1 file changed, 13 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+index c17b0e41cca8..5c227c800f3f 100644
+--- a/pkgs/build-support/rust/import-cargo-lock.nix
++++ b/pkgs/build-support/rust/import-cargo-lock.nix
+@@ -1,4 +1,4 @@
+-{ fetchgit, fetchurl, lib, writers, python3Packages, runCommand, cargo, jq }:
++{ lib, fetchgit, fetchCrate, writers, python3Packages, runCommand, cargo, jq }:
+ 
+ {
+   # Cargo lock file
+@@ -87,21 +87,6 @@ let
+       value = hash;
+     }) outputHashes;
+ 
+-  # We can't use the existing fetchCrate function, since it uses a
+-  # recursive hash of the unpacked crate.
+-  fetchCrate = pkg: downloadUrl:
+-    let
+-      checksum = pkg.checksum or parsedLockFile.metadata."checksum ${pkg.name} ${pkg.version} (${pkg.source})";
+-    in
+-    assert lib.assertMsg (checksum != null) ''
+-      Package ${pkg.name} does not have a checksum.
+-    '';
+-    fetchurl {
+-      name = "crate-${pkg.name}-${pkg.version}.tar.gz";
+-      url = "${downloadUrl}/${pkg.name}/${pkg.version}/download";
+-      sha256 = checksum;
+-    };
+-
+   registries = {
+     "https://github.com/rust-lang/crates.io-index" = "https://crates.io/api/v1/crates";
+   } // extraRegistries;
+@@ -119,7 +104,18 @@ let
+     in
+       if lib.hasPrefix "registry+" pkg.source && builtins.hasAttr registryIndexUrl registries then
+       let
+-        crateTarball = fetchCrate pkg registries.${registryIndexUrl};
++        checksum = pkg.checksum or parsedLockFile.metadata."checksum ${pkg.name} ${pkg.version} (${pkg.source})";
++        crateTarball =
++          assert lib.assertMsg (checksum != null) ''
++            Package ${pkg.name} does not have a checksum.
++          '';
++          fetchCrate {
++            pname = pkg.name;
++            inherit (pkg) version;
++            registryDl = registries.${registryIndexUrl};
++            sha256 = checksum;
++            unpack = false;
++          };
+       in runCommand "${pkg.name}-${pkg.version}" {} ''
+         mkdir $out
+         tar xf "${crateTarball}" -C $out --strip-components=1
