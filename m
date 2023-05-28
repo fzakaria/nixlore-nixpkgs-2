@@ -1,38 +1,117 @@
-From: "stteague" <stteague@users.noreply.github.com>
+From: "Scott Teague" <stteague505@yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flamp: init at 2.2.07
-Date: Sun, 28 May 2023 12:47:57 +0000
-Message-ID: <234613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flamp: init at 2.2.07
+Date: Sun, 28 May 2023 12:47:58 +0000
+Message-ID: <234613.patch.43d042cea24c@nixpkgs.nixlore.dev>
+In-Reply-To: <234613@nixpkgs.nixlore.dev>
+References: <234613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234613/commits/43d042cea24ca2452b02eb9b2d5c48fe69078f7b
 X-GitHub-Login: stteague
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Update default.nix to remove whitespace
 
-###### Things done
+Update pkgs/applications/radio/flamp/default.nix
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Use variable as suggested by Natsukium
 
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+
+Update pkgs/applications/radio/flamp/default.nix
+
+Change "sha256" to "hash" as suggested by Natsukium
+
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+
+Update pkgs/applications/radio/flamp/default.nix
+
+Fix code style to comply with standards as suggested by Natsukium
+
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+
+Update pkgs/applications/radio/flamp/default.nix
+
+Fix code style  as suggested by Natsukium
+
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+
+Update pkgs/applications/radio/flamp/default.nix
+
+Get rid of accidental bloat I had made. As suggested by Natsukium
+
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+
+remove another space
+
+Use finalAttrs pattern as suggested by drupol
+
+Get rid of unneeded buildInputs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234613
-base-commit: 95be94370d09f97f6af6a1df1eb9649b5260724e
+ pkgs/applications/radio/flamp/default.nix | 41 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/applications/radio/flamp/default.nix
+
+diff --git a/pkgs/applications/radio/flamp/default.nix b/pkgs/applications/radio/flamp/default.nix
+new file mode 100644
+index 000000000000..8eb813af97bf
+--- /dev/null
++++ b/pkgs/applications/radio/flamp/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, stdenv
++, fetchgit
++, autoreconfHook
++, pkg-config
++, fltk13
++, libsndfile
++, gettext
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "flamp";
++  version = "2.2.07";
++
++  src = fetchgit {
++    url = "https://git.code.sf.net/p/fldigi/flamp";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-BnKL1iwaw1iJC5qcGCvdMr461n0BSYxk61dbAnhpz2c=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    gettext
++  ];
++
++  buildInputs = [
++    fltk13
++  ];
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "Digital modem program";
++    homepage = "https://sourceforge.net/projects/fldigi/";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ stteague ];
++    platforms = platforms.unix;
++    broken = stdenv.system == "x86_64-darwin";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 61492a01037a..2398e0d7703e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30467,6 +30467,8 @@ with pkgs;
+ 
+   flacon = libsForQt5.callPackage ../applications/audio/flacon { };
+ 
++  flamp = callPackage ../applications/radio/flamp { };
++
+   flexget = callPackage ../applications/networking/flexget { };
+ 
+   fldigi = callPackage ../applications/radio/fldigi {
