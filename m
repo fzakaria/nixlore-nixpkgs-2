@@ -1,24 +1,27 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xformers: init at 0.0.20
-Date: Sun, 28 May 2023 15:25:31 +0000
-Message-ID: <234557.c1566173455@nixpkgs.nixlore.dev>
-In-Reply-To: <234557@nixpkgs.nixlore.dev>
-References: <234557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-ndn: init at 0.3-3
+Date: Sun, 28 May 2023 15:27:27 +0000
+Message-ID: <234582.rc1208578486@nixpkgs.nixlore.dev>
+In-Reply-To: <234582.patch.8bfc55497106@nixpkgs.nixlore.dev>
+References: <234582@nixpkgs.nixlore.dev> <234582.patch.8bfc55497106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234557#issuecomment-1566173455
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234582#discussion_r1208578486
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234557 --extra-nixpkgs-config '{ config = { allowUnfree = true; cudaSupport = true; cudaCapabilities = ["8.9"]; cudaForwardCompat = false; }; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/python-ndn/default.nix b/pkgs/development/python-modules/python-ndn/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +, pygtrie
+> +, aenum
+> +, pytestCheckHook
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "python-ndn";
+> +  version = "0.3-1";
 
-  6 packages built:
-
-- python310Packages.pyre-extensions
-- python310Packages.pyre-extensions.dist
-- python310Packages.xformers
-- python310Packages.xformers.dist
-- python311Packages.pyre-extensions
-- python311Packages.pyre-extensions.dist
+There are no git tags, but according to PyPI, it looks like the latest release, 0.3-3, is [this commit](https://github.com/named-data/python-ndn/commit/8a852659139e974d7a624b40a9145b4844c9af07).
