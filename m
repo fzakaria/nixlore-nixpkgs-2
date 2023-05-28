@@ -1,40 +1,69 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pyipp: 0.12.1 -> 0.13.0
-Date: Sun, 28 May 2023 18:24:40 +0000
-Message-ID: <234663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pyipp: 0.12.1 -> 0.13.0
+Date: Sun, 28 May 2023 18:24:41 +0000
+Message-ID: <234663.patch.1d62ec322c09@nixpkgs.nixlore.dev>
+In-Reply-To: <234663@nixpkgs.nixlore.dev>
+References: <234663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234663/commits/1d62ec322c094707085c7d339dacdf1df2f8029d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/ctalkington/python-ipp/releases/tag/0.13.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234663
-base-commit: 507f9c4d85ccb3f33bfd4a595462b1bfed5ee602
+ .../python-modules/pyipp/default.nix            | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyipp/default.nix b/pkgs/development/python-modules/pyipp/default.nix
+index d16ab81fafec..15ad2d5a75fa 100644
+--- a/pkgs/development/python-modules/pyipp/default.nix
++++ b/pkgs/development/python-modules/pyipp/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyipp";
+-  version = "0.12.1";
++  version = "0.13.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+@@ -24,9 +24,15 @@ buildPythonPackage rec {
+    owner = "ctalkington";
+    repo = "python-ipp";
+    rev = version;
+-   hash = "sha256-xTSi5Eh6vVuQ+Kr/oVMlh5YcckVRsfTUgdmGHndmX+Q=";
++   hash = "sha256-lVpXtPxZZCyWycmkXZTMo5WTPtlehNY5IX7tiyIb1uM=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'version = "0.0.0"' 'version = "${version}"' \
++      --replace "--cov" ""
++  '';
++
+   nativeBuildInputs = [
+     poetry-core
+   ];
+@@ -45,17 +51,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'version = "0.0.0"' 'version = "${version}"' \
+-      --replace " --cov" ""
+-  '';
++  __darwinAllowLocalNetworking = true;
+ 
+   pythonImportsCheck = [
+     "pyipp"
+   ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/ctalkington/python-ipp/releases/tag/${version}";
+     description = "Asynchronous Python client for Internet Printing Protocol (IPP)";
+     homepage = "https://github.com/ctalkington/python-ipp";
+     license = licenses.mit;
