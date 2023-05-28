@@ -1,17 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.nxapi: init at 1.6.0
-Date: Mon, 01 May 2023 06:29:30 +0000
-Message-ID: <210982.c1529401349@nixpkgs.nixlore.dev>
-In-Reply-To: <210982@nixpkgs.nixlore.dev>
-References: <210982@nixpkgs.nixlore.dev>
+Subject: Re: acme.defaults.dnsProvider is not actually used as a default
+Date: Sun, 28 May 2023 03:59:25 +0000
+Message-ID: <210807.c1565853568@nixpkgs.nixlore.dev>
+In-Reply-To: <210807@nixpkgs.nixlore.dev>
+References: <210807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210982#issuecomment-1529401349
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210807#issuecomment-1565853568
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, @somasis.
-This `nxapi` seems to be able to introduce with `buildNpmPackage`.
-As you know, `node2nix` is very hard to maintain, and we'd like to avoid using it as much as possible, so could you please rewrite it?
+Is there any update on this issue? I am encountering it as well.
