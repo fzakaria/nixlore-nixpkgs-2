@@ -1,19 +1,19 @@
-From: "alexjp" <alexjp@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sddm-unstable
-Date: Sat, 27 May 2023 23:41:12 +0000
-Message-ID: <233965.c1565742100@nixpkgs.nixlore.dev>
-In-Reply-To: <233965@nixpkgs.nixlore.dev>
-References: <233965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.15.3 -> 0.16.3
+Date: Sun, 28 May 2023 04:40:52 +0000
+Message-ID: <233615.c1565878546@nixpkgs.nixlore.dev>
+In-Reply-To: <233615@nixpkgs.nixlore.dev>
+References: <233615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233965#issuecomment-1565742100
-X-GitHub-Login: alexjp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233615#issuecomment-1565878546
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aviallon Maybe its not needed now. I have been using wayland sddm for a long time, and it was how i learned to set it up.
+Result of `nixpkgs-review pr 233615` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-from here: https://wiki.archlinux.org/title/SDDM#Running_under_Wayland and several sddm github issues like https://github.com/sddm/sddm/issues/1628 (aleixpol explains layer-shell here) and from invent.kde.org: https://invent.kde.org/plasma/plasma-workspace/-/blob/master/sddm-wayland-session/plasma-wayland.conf
+  1 package built:
 
-specially, the invent.kde.org file configures it that way, with the exception of the input method.
+- pocketbase
