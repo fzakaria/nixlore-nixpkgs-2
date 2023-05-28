@@ -1,20 +1,15 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Repackage node2nix generated packages using buildNpmPackage
-Date: Sat, 27 May 2023 19:25:07 +0000
-Message-ID: <229475.c1565657550@nixpkgs.nixlore.dev>
-In-Reply-To: <229475@nixpkgs.nixlore.dev>
-References: <229475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple_sdks: init with 11.1, 11.3, 12.1, 12.3, 13.1, and 13.3
+Date: Sun, 28 May 2023 06:17:55 +0000
+Message-ID: <229210.c1565925003@nixpkgs.nixlore.dev>
+In-Reply-To: <229210@nixpkgs.nixlore.dev>
+References: <229210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229475#issuecomment-1565657550
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229210#issuecomment-1565925003
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `yarn`:
-+ yaml-language-server
-+ typescript-language-server
-
-With `rush` (thereby `pnpm`):
-+ rush
+Rebased and reverted the commit dealing with OSS stuff.
