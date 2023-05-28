@@ -1,19 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clblast: init at 1.5.3
-Date: Sun, 28 May 2023 07:09:31 +0000
-Message-ID: <232897.c1565948248@nixpkgs.nixlore.dev>
-In-Reply-To: <232897@nixpkgs.nixlore.dev>
-References: <232897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libremidi: init at unstable-2023-05-05
+Date: Sun, 28 May 2023 07:12:22 +0000
+Message-ID: <232578.c1565951096@nixpkgs.nixlore.dev>
+In-Reply-To: <232578@nixpkgs.nixlore.dev>
+References: <232578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232897#issuecomment-1565948248
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232578#issuecomment-1565951096
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232897` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- clblast
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2275
