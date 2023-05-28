@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tml: init at 0.6.0
-Date: Sun, 28 May 2023 18:43:35 +0000
-Message-ID: <234489.c1566226145@nixpkgs.nixlore.dev>
-In-Reply-To: <234489@nixpkgs.nixlore.dev>
-References: <234489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.91.0 -> 2023-05-26
+Date: Sun, 28 May 2023 18:55:03 +0000
+Message-ID: <234357.closed.1685300103@nixpkgs.nixlore.dev>
+In-Reply-To: <234357@nixpkgs.nixlore.dev>
+References: <234357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234489#issuecomment-1566226145
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234357
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the tag doesn't have a changelog, but ok
+Closed without merging.
