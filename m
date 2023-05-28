@@ -1,15 +1,30 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] done: init at 0.1.7
-Date: Sun, 28 May 2023 16:03:06 +0000
-Message-ID: <234547.merged.1685289786@nixpkgs.nixlore.dev>
-In-Reply-To: <234547@nixpkgs.nixlore.dev>
-References: <234547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.trio-asyncio: disable failing test
+Date: Sun, 28 May 2023 16:05:26 +0000
+Message-ID: <234073.c1566185114@nixpkgs.nixlore.dev>
+In-Reply-To: <234073@nixpkgs.nixlore.dev>
+References: <234073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234547
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234073#issuecomment-1566185114
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67de316bb101bbf80a5de14f913f1f811d1fc741.
+Result of `nixpkgs-review pr 234073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- python310Packages.pytest-aio
+- python310Packages.pytest-aio.dist
+- python310Packages.returns
+- python310Packages.returns.dist
+- python310Packages.trio-asyncio
+- python310Packages.trio-asyncio.dist
+- python311Packages.pytest-aio
+- python311Packages.pytest-aio.dist
+- python311Packages.returns
+- python311Packages.returns.dist
+- python311Packages.trio-asyncio
+- python311Packages.trio-asyncio.dist
