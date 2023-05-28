@@ -1,25 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: rename "withX" option to "x11Support"
-Date: Sat, 27 May 2023 15:38:47 +0000
-Message-ID: <177832.c1565523357@nixpkgs.nixlore.dev>
-In-Reply-To: <177832@nixpkgs.nixlore.dev>
-References: <177832@nixpkgs.nixlore.dev>
+Subject: Re: ldc fails to build for aarch64-linux
+Date: Sun, 28 May 2023 22:04:31 +0000
+Message-ID: <177637.c1566280213@nixpkgs.nixlore.dev>
+In-Reply-To: <177637@nixpkgs.nixlore.dev>
+References: <177637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177832#issuecomment-1565523357
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177637#issuecomment-1566280213
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes.
-
-On Sat, May 27, 2023 at 08:29:42AM -0700, Dmitry Bogatov wrote:
-> @doronbehar You suggest that I make couple dozens of single-line pull requests instead?
-> 
-> -- 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/177832#issuecomment-1565504442
-> You are receiving this because you were mentioned.
-> 
-> Message ID: ***@***.***>
+Closing since I don't think this is actionable. https://hydra.nixos.org/job/nixpkgs/trunk/ldc.aarch64-linux/all indicates successful aarch64-linux builds both now and at the time of this report. The user (and their logged gists) are gone, so we wouldn't even know if we duplicated this failure...
