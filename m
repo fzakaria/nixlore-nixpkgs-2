@@ -1,15 +1,16 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.breezy: 3.3.2 -> 3.3.3
-Date: Sun, 28 May 2023 15:20:28 +0000
-Message-ID: <234544.merged.1685287228@nixpkgs.nixlore.dev>
-In-Reply-To: <234544@nixpkgs.nixlore.dev>
-References: <234544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy: dynamic user + defaults
+Date: Sun, 28 May 2023 15:34:15 +0000
+Message-ID: <234498.r1448297548@nixpkgs.nixlore.dev>
+In-Reply-To: <234498@nixpkgs.nixlore.dev>
+References: <234498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234544
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234498#pullrequestreview-1448297548
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1800764ed4b0c8cd5593281a80a1128d1cf7fa4c.
+I would add `machine.succeed("ntfy user list")` here https://github.com/NixOS/nixpkgs/blob/1800764ed4b0c8cd5593281a80a1128d1cf7fa4c/nixos/tests/ntfy-sh.nix#L21
+to make sure the user db is always properly created :)
