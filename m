@@ -1,214 +1,118 @@
-From: "linsui" <linsui@inbox.lv>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/dconf: add settings support
-Date: Sun, 28 May 2023 12:55:58 +0000
-Message-ID: <234615.patch.fb52d5df8669@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/dconf: add locks support
+Date: Sun, 28 May 2023 12:55:59 +0000
+Message-ID: <234615.patch.038d78d4ce9f@nixpkgs.nixlore.dev>
 In-Reply-To: <234615@nixpkgs.nixlore.dev>
 References: <234615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615/commits/fb52d5df8669aa7ca64f3cb83c42c118cd244603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615/commits/038d78d4ce9fdef9f271891953d946233fe5ed42
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/generators.nix               |   8 ++
- nixos/modules/programs/dconf.nix | 155 ++++++++++++++++++++++++++++++-
- 2 files changed, 158 insertions(+), 5 deletions(-)
+ nixos/modules/programs/dconf.nix | 22 +++++++++++++++++++++
+ nixos/tests/all-tests.nix        |  1 +
+ nixos/tests/dconf.nix            | 34 ++++++++++++++++++++++++++++++++
+ 3 files changed, 57 insertions(+)
+ create mode 100644 nixos/tests/dconf.nix
 
-diff --git a/lib/generators.nix b/lib/generators.nix
-index c37be1942d82..0368577d5a51 100644
---- a/lib/generators.nix
-+++ b/lib/generators.nix
-@@ -230,6 +230,14 @@ rec {
-     in
-       toINI_ (gitFlattenAttrs attrs);
- 
-+  # mkKeyValueDefault wrapper that handles dconf INI quirks.
-+  # The main differences of the format is that it requires strings to be quoted.
-+  mkDconfKeyValue = mkKeyValueDefault { mkValueString = v: toString (lib.gvariant.mkValue v); } "=";
-+
-+  # Generates INI in dconf keyfile style. See https://help.gnome.org/admin/system-admin-guide/stable/dconf-keyfiles.html.en
-+  # for details.
-+  toDconfINI = toINI { mkKeyValue = mkDconfKeyValue; };
-+
-   /* Generates JSON from an arbitrary (non-function) value.
-     * For more information see the documentation of the builtin.
-     */
 diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
-index b5bfb79be200..567d42a4a41b 100644
+index 567d42a4a41b..cf53658c4fad 100644
 --- a/nixos/modules/programs/dconf.nix
 +++ b/nixos/modules/programs/dconf.nix
-@@ -3,12 +3,138 @@
- let
-   cfg = config.programs.dconf;
+@@ -26,11 +26,17 @@ let
+     cp -R ${dir} $out
+   '';
  
-+  # Compile keyfiles to dconf DB
-+  compileDconfDb = dir: pkgs.runCommand "dconf-db"
-+    {
-+      nativeBuildInputs = [ (lib.getBin pkgs.dconf) ];
-+    } "dconf compile $out ${dir}";
++  mkAllLocks = settings: lib.flatten (
++    lib.mapAttrsToList (k: v: lib.mapAttrsToList (k': _: "/${k}/${k'}") v) settings);
 +
-+  # Check if dconf keyfiles are valid
-+  checkDconfKeyfiles = dir: pkgs.runCommand "check-dconf-keyfiles"
-+    {
-+      nativeBuildInputs = [ (lib.getBin pkgs.dconf) ];
-+    } ''
-+    if [[ -f ${dir} ]]; then
-+      echo "dconf keyfiles should be a directory but a file is provided: ${dir}"
-+      exit 1
-+    fi
-+
-+    dconf compile db ${dir} || (
-+      echo "The dconf keyfiles are invalid: ${dir}"
-+      exit 1
-+    )
-+    cp -R ${dir} $out
-+  '';
-+
-+  # Generate dconf DB from dconfDatabase and keyfiles
-+  mkDconfDb = val: compileDconfDb (pkgs.symlinkJoin {
-+    name = "nixos-generated-dconf-keyfiles";
-+    paths = [
-+      (pkgs.writeTextDir "nixos-generated-dconf-keyfiles" (lib.generators.toDconfINI val.settings))
-+    ] ++ (map checkDconfKeyfiles val.keyfiles);
-+  });
-+
-+  # Check if a dconf DB file is valid. The dconf cli doesn't return 1 when it can't
-+  # open the database file so we have to check if the output is empty.
-+  checkDconfDb = file: pkgs.runCommand "check-dconf-db"
-+    {
-+      nativeBuildInputs = [ (lib.getBin pkgs.dconf) ];
-+    } ''
-+    if [[ -d ${file} ]]; then
-+      echo "dconf DB should be a file but a directory is provided: ${file}"
-+      exit 1
-+    fi
-+
-+    echo "file-db:${file}" > profile
-+    DCONF_PROFILE=$(pwd)/profile dconf dump / > output 2> error
-+    if [[ ! -s output ]] && [[ -s error ]]; then
-+      cat error
-+      echo "The dconf DB file is invalid: ${file}"
-+      exit 1
-+    fi
-+
-+    cp ${file} $out
-+  '';
-+
-   # Generate dconf profile
-   mkDconfProfile = name: value:
--    pkgs.runCommand "dconf-profile" { } ''
--      mkdir -p $out/etc/dconf/profile/
--      cp ${value} $out/etc/dconf/profile/${name}
--    '';
-+    if lib.isDerivation value || lib.isPath value then
-+      pkgs.runCommand "dconf-profile" { } ''
-+        if [[ -d ${value} ]]; then
-+          echo "Dconf profile should be a file but a directory is provided."
-+          exit 1
-+        fi
-+        mkdir -p $out/etc/dconf/profile/
-+        cp ${value} $out/etc/dconf/profile/${name}
-+      ''
-+    else
-+      pkgs.writeTextDir "etc/dconf/profile/${name}" (
-+        lib.concatMapStrings (x: "${x}\n") ((
-+          lib.optional value.enableUserDb "user-db:user"
-+        ) ++ (
-+          map
-+            (value:
-+              let
-+                db = if lib.isAttrs value && !lib.isDerivation value then mkDconfDb value else checkDconfDb value;
-+              in
-+              "file-db:${db}")
-+            value.databases
-+        ))
-+      );
-+
-+  dconfDatabase = with lib.types; submodule {
-+    options = {
-+      keyfiles = lib.mkOption {
-+        type = listOf (oneOf [ path package ]);
-+        default = [ ];
-+        description = lib.mdDoc "A list of dconf keyfile directories.";
-+      };
-+      settings = lib.mkOption {
-+        type = attrs;
-+        default = { };
-+        description = lib.mdDoc "An attrset used to generate dconf keyfile.";
-+        example = literalExpression ''
-+          with lib.gvariant;
-+          {
-+            "com/raggesilver/BlackBox" = {
-+              scrollback-lines = mkUint32 10000;
-+              theme-dark = "Tommorow Night";
-+            };
-+          }
-+        '';
-+      };
-+    };
-+  };
-+
-+  dconfProfile = with lib.types; submodule {
-+    options = {
-+      enableUserDb = lib.mkOption {
-+        type = bool;
-+        default = true;
-+        description = lib.mdDoc "Add `user-db:user` at the beginning of the profile.";
-+      };
-+
-+      databases = lib.mkOption {
-+        type = with lib.types; listOf (oneOf [
-+          path
-+          package
-+          dconfDatabase
-+        ]);
-+        default = [ ];
-+        description = lib.mdDoc ''
-+          List of data sources for the profile. An element can be an attrset,
-+          or the path of an already compiled database. Each element is converted
-+          to a file-db.
-+
-+          A key is searched from up to down and the first result takes the
-+          priority. If a lock for a particular key is installed then the value from
-+          the last database in the profile where the key is locked will be used.
-+          This can be used to enforce mandatory settings.
-+        '';
-+      };
-+    };
-+  };
-+
- in
- {
-   options = {
-@@ -19,8 +145,27 @@ in
-         type = with lib.types; attrsOf (oneOf [
-           path
-           package
-+          dconfProfile
-         ]);
--        description = lib.mdDoc "Attrset of dconf profiles.";
-+        default = { };
-+        description = lib.mdDoc ''
-+          Attrset of dconf profiles. By default the `user` profile is used which
-+          ends up in `/etc/dconf/profile/user`.
-+        '';
-+        example = lib.literalExpression ''
-+          {
-+            # A "user" profile with a database
-+            user.databases = [
-+              {
-+                settings = { };
-+              }
-+            ];
-+            # A "bar" profile from a package
-+            bar = pkgs.bar-dconf-profile;
-+            # A "foo" profile from a path
-+            foo = ''${./foo}
-+          };
-+        '';
+   # Generate dconf DB from dconfDatabase and keyfiles
+   mkDconfDb = val: compileDconfDb (pkgs.symlinkJoin {
+     name = "nixos-generated-dconf-keyfiles";
+     paths = [
+       (pkgs.writeTextDir "nixos-generated-dconf-keyfiles" (lib.generators.toDconfINI val.settings))
++      (pkgs.writeTextDir "locks/nixos-generated-dconf-locks" (lib.concatStringsSep "\n"
++        (if val.lockAll then mkAllLocks val.settings else val.locks)
++      ))
+     ] ++ (map checkDconfKeyfiles val.keyfiles);
+   });
+ 
+@@ -103,6 +109,22 @@ let
+           }
+         '';
        };
++      locks = lib.mkOption {
++        type = with lib.types; listOf str;
++        default = [ ];
++        description = lib.mdDoc ''
++          A list of dconf keys to be lockdown. This doesn't take effect if `lockAll`
++          is set.
++        '';
++        example = literalExpression ''
++          [ "/org/gnome/desktop/background/picture-uri" ]
++        '';
++      };
++      lockAll = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = lib.mdDoc "Lockdown all dconf keys in `settings`.";
++      };
+     };
+   };
  
-       packages = lib.mkOption {
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 530447b99786..d867e4549cf9 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -210,6 +210,7 @@ in {
+   custom-ca = handleTest ./custom-ca.nix {};
+   croc = handleTest ./croc.nix {};
+   darling = handleTest ./darling.nix {};
++  dconf = handleTest ./dconf.nix {};
+   deepin = handleTest ./deepin.nix {};
+   deluge = handleTest ./deluge.nix {};
+   dendrite = handleTest ./matrix/dendrite.nix {};
+diff --git a/nixos/tests/dconf.nix b/nixos/tests/dconf.nix
+new file mode 100644
+index 000000000000..86f703e3b98e
+--- /dev/null
++++ b/nixos/tests/dconf.nix
+@@ -0,0 +1,34 @@
++import ./make-test-python.nix
++  ({ lib, ... }:
++  {
++    name = "dconf";
++
++    meta.maintainers = with lib.maintainers; [
++      linsui
++    ];
++
++    nodes.machine = { config, pkgs, lib, ... }: {
++      users.extraUsers.alice = { isNormalUser = true; };
++      programs.dconf = with lib.gvariant; {
++        enable = true;
++        profiles.user.databases = [
++          {
++            settings = {
++              "test/not/locked" = mkInt32 1;
++              "test/is/locked" = "locked";
++            };
++            locks = [
++              "/test/is/locked"
++            ];
++          }
++        ];
++      };
++    };
++
++    testScript = ''
++      machine.succeed("test $(dconf read -d /test/not/locked) == 1")
++      machine.succeed("test $(dconf read -d /test/is/locked) == \"'locked'\"")
++      machine.fail("sudo -u alice dbus-run-session -- dconf write /test/is/locked \"@s 'unlocked'\"")
++      machine.succeed("sudo -u alice dbus-run-session -- dconf write /test/not/locked \"@i 2\"")
++    '';
++  })
