@@ -1,49 +1,286 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests: update nginx-http3 test
-Date: Sun, 28 May 2023 21:51:14 +0000
-Message-ID: <234698.patch.2e67e3c26d93@nixpkgs.nixlore.dev>
-In-Reply-To: <234698@nixpkgs.nixlore.dev>
-References: <234698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.packages.linux_zen: 6.3.1 -> 6.3.4 ; linuxKernel.packages.linux_lqx: 6.2.14 -> 6.3.4
+Date: Sun, 28 May 2023 21:55:23 +0000
+Message-ID: <234677.c1566277502@nixpkgs.nixlore.dev>
+In-Reply-To: <234677@nixpkgs.nixlore.dev>
+References: <234677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234698/commits/2e67e3c26d936dc26227368f12ae7d7ba4b014d4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234677#issuecomment-1566277502
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f28c9875070facd99700b9293335aba7933cbde9)
----
- nixos/tests/nginx-http3.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 234677` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/tests/nginx-http3.nix b/nixos/tests/nginx-http3.nix
-index f003130b46f5..fc9f31037f98 100644
---- a/nixos/tests/nginx-http3.nix
-+++ b/nixos/tests/nginx-http3.nix
-@@ -76,19 +76,19 @@ in
-     server.wait_for_open_port(443)
- 
-     # Check http connections
--    client.succeed("curl --verbose --http3 https://acme.test | grep 'Hello World!'")
-+    client.succeed("curl --verbose --http3-only https://acme.test | grep 'Hello World!'")
- 
-     # Check downloadings
--    client.succeed("curl --verbose --http3 https://acme.test/example.txt --output /tmp/example.txt")
-+    client.succeed("curl --verbose --http3-only https://acme.test/example.txt --output /tmp/example.txt")
-     client.succeed("cat /tmp/example.txt | grep 'Check http3 protocol.'")
- 
-     # Check header reading
--    client.succeed("curl --verbose --http3 --head https://acme.test | grep 'content-type'")
--    client.succeed("curl --verbose --http3 --head https://acme.test | grep 'HTTP/3 200'")
--    client.succeed("curl --verbose --http3 --head https://acme.test/error | grep 'HTTP/3 404'")
-+    client.succeed("curl --verbose --http3-only --head https://acme.test | grep 'content-type'")
-+    client.succeed("curl --verbose --http3-only --head https://acme.test | grep 'HTTP/3 200'")
-+    client.succeed("curl --verbose --http3-only --head https://acme.test/error | grep 'HTTP/3 404'")
- 
-     # Check change User-Agent
--    client.succeed("curl --verbose --http3 --user-agent 'Curl test 3.0' https://acme.test")
-+    client.succeed("curl --verbose --http3-only --user-agent 'Curl test 3.0' https://acme.test")
-     server.succeed("cat /var/log/nginx/access.log | grep 'Curl test 3.0'")
- 
-     server.shutdown()
+  42 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_lqx.akvcam
+- linuxKernel.packages.linux_lqx.can-isotp
+- linuxKernel.packages.linux_lqx.dddvb
+- linuxKernel.packages.linux_lqx.intel-speed-select
+- linuxKernel.packages.linux_lqx.ixgbevf
+- linuxKernel.packages.linux_lqx.lkrg
+- linuxKernel.packages.linux_lqx.mxu11x0
+- linuxKernel.packages.linux_lqx.ndiswrapper
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy390
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_lqx.nvidiabl
+- linuxKernel.packages.linux_lqx.phc-intel
+- linuxKernel.packages.linux_lqx.r8125
+- linuxKernel.packages.linux_lqx.r8168
+- linuxKernel.packages.linux_lqx.rtl8188eus-aircrack
+- linuxKernel.packages.linux_lqx.rtl8192eu
+- linuxKernel.packages.linux_lqx.rtl8723bs
+- linuxKernel.packages.linux_lqx.sch_cake
+- linuxKernel.packages.linux_lqx.tbs
+- linuxKernel.packages.linux_lqx.zfs
+- linuxKernel.packages.linux_lqx.zfsUnstable
+- linuxKernel.packages.linux_zen.akvcam
+- linuxKernel.packages.linux_zen.can-isotp
+- linuxKernel.packages.linux_zen.dddvb
+- linuxKernel.packages.linux_zen.intel-speed-select
+- linuxKernel.packages.linux_zen.ixgbevf
+- linuxKernel.packages.linux_zen.lkrg
+- linuxKernel.packages.linux_zen.mxu11x0
+- linuxKernel.packages.linux_zen.ndiswrapper
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy390
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_zen.nvidiabl
+- linuxKernel.packages.linux_zen.phc-intel
+- linuxKernel.packages.linux_zen.r8125
+- linuxKernel.packages.linux_zen.r8168
+- linuxKernel.packages.linux_zen.rtl8188eus-aircrack
+- linuxKernel.packages.linux_zen.rtl8192eu
+- linuxKernel.packages.linux_zen.rtl8723bs
+- linuxKernel.packages.linux_zen.sch_cake
+- linuxKernel.packages.linux_zen.tbs
+- linuxKernel.packages.linux_zen.zfs
+- linuxKernel.packages.linux_zen.zfsUnstable
+
+  30 packages failed to build:
+
+- linuxKernel.packages.linux_lqx.apfs
+- linuxKernel.packages.linux_lqx.digimend
+- linuxKernel.packages.linux_lqx.dpdk
+- linuxKernel.packages.linux_lqx.dpdk.doc
+- linuxKernel.packages.linux_lqx.dpdk.kmod
+- linuxKernel.packages.linux_lqx.evdi
+- linuxKernel.packages.linux_lqx.isgx
+- linuxKernel.packages.linux_lqx.lttng-modules
+- linuxKernel.packages.linux_lqx.mba6x_bl
+- linuxKernel.packages.linux_lqx.qc71_laptop
+- linuxKernel.packages.linux_lqx.rtl8189fs
+- linuxKernel.packages.linux_lqx.sysdig
+- linuxKernel.packages.linux_lqx.system76-acpi
+- linuxKernel.packages.linux_lqx.virtualbox
+- linuxKernel.packages.linux_lqx.virtualboxGuestAdditions
+- linuxKernel.packages.linux_zen.apfs
+- linuxKernel.packages.linux_zen.digimend
+- linuxKernel.packages.linux_zen.dpdk
+- linuxKernel.packages.linux_zen.dpdk.doc
+- linuxKernel.packages.linux_zen.dpdk.kmod
+- linuxKernel.packages.linux_zen.evdi
+- linuxKernel.packages.linux_zen.isgx
+- linuxKernel.packages.linux_zen.lttng-modules
+- linuxKernel.packages.linux_zen.mba6x_bl
+- linuxKernel.packages.linux_zen.qc71_laptop
+- linuxKernel.packages.linux_zen.rtl8189fs
+- linuxKernel.packages.linux_zen.sysdig
+- linuxKernel.packages.linux_zen.system76-acpi
+- linuxKernel.packages.linux_zen.virtualbox
+- linuxKernel.packages.linux_zen.virtualboxGuestAdditions
+
+  190 packages built:
+
+- linuxKernel.kernels.linux_lqx
+- linuxKernel.kernels.linux_lqx.dev
+- linuxKernel.kernels.linux_zen
+- linuxKernel.kernels.linux_zen.dev
+- linuxKernel.packages.linux_lqx.acpi_call
+- linuxKernel.packages.linux_lqx.asus-ec-sensors
+- linuxKernel.packages.linux_lqx.asus-wmi-sensors
+- linuxKernel.packages.linux_lqx.ax99100
+- linuxKernel.packages.linux_lqx.batman_adv
+- linuxKernel.packages.linux_lqx.bbswitch
+- linuxKernel.packages.linux_lqx.broadcom_sta
+- linuxKernel.packages.linux_lqx.ch9344
+- linuxKernel.packages.linux_lqx.chipsec
+- linuxKernel.packages.linux_lqx.chipsec.dist
+- linuxKernel.packages.linux_lqx.cpupower
+- linuxKernel.packages.linux_lqx.cryptodev
+- linuxKernel.packages.linux_lqx.ddcci-driver
+- linuxKernel.packages.linux_lqx.dpdk-kmods
+- linuxKernel.packages.linux_lqx.ena
+- linuxKernel.packages.linux_lqx.facetimehd
+- linuxKernel.packages.linux_lqx.fwts-efi-runtime
+- linuxKernel.packages.linux_lqx.gcadapter-oc-kmod
+- linuxKernel.packages.linux_lqx.hid-ite8291r3
+- linuxKernel.packages.linux_lqx.hid-nintendo
+- linuxKernel.packages.linux_lqx.hyperv-daemons
+- linuxKernel.packages.linux_lqx.hyperv-daemons.bin
+- linuxKernel.packages.linux_lqx.hyperv-daemons.lib
+- linuxKernel.packages.linux_lqx.ipu6-drivers
+- linuxKernel.packages.linux_lqx.it87
+- linuxKernel.packages.linux_lqx.ithc
+- linuxKernel.packages.linux_lqx.ivsc-driver
+- linuxKernel.packages.linux_lqx.jool
+- linuxKernel.packages.linux_lqx.kvdo
+- linuxKernel.packages.linux_lqx.kvmfr
+- linuxKernel.packages.linux_lqx.liquidtux
+- linuxKernel.packages.linux_lqx.mbp2018-bridge-drv
+- linuxKernel.packages.linux_lqx.mwprocapture
+- linuxKernel.packages.linux_lqx.netatop
+- linuxKernel.packages.linux_lqx.new-lg4ff
+- linuxKernel.packages.linux_lqx.nvidia_x11
+- linuxKernel.packages.linux_lqx.nvidia_x11.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta_open
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy340
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_production
+- linuxKernel.packages.linux_lqx.nvidia_x11_production.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_production_open
+- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_lqx.openafs
+- linuxKernel.packages.linux_lqx.openrazer
+- linuxKernel.packages.linux_lqx.perf
+- linuxKernel.packages.linux_lqx.perf.debug
+- linuxKernel.packages.linux_lqx.ply
+- linuxKernel.packages.linux_lqx.prl-tools
+- linuxKernel.packages.linux_lqx.rr-zen_workaround
+- linuxKernel.packages.linux_lqx.rtl8189es
+- linuxKernel.packages.linux_lqx.rtl8723ds
+- linuxKernel.packages.linux_lqx.rtl8812au
+- linuxKernel.packages.linux_lqx.rtl8814au
+- linuxKernel.packages.linux_lqx.rtl8821au
+- linuxKernel.packages.linux_lqx.rtl8821ce
+- linuxKernel.packages.linux_lqx.rtl8821cu
+- linuxKernel.packages.linux_lqx.rtl88x2bu
+- linuxKernel.packages.linux_lqx.rtl88xxau-aircrack
+- linuxKernel.packages.linux_lqx.rtlwifi_new
+- linuxKernel.packages.linux_lqx.system76
+- linuxKernel.packages.linux_lqx.system76-io
+- linuxKernel.packages.linux_lqx.systemtap
+- linuxKernel.packages.linux_lqx.tmon
+- linuxKernel.packages.linux_lqx.tp_smapi
+- linuxKernel.packages.linux_lqx.turbostat
+- linuxKernel.packages.linux_lqx.tuxedo-keyboard
+- linuxKernel.packages.linux_lqx.usbip
+- linuxKernel.packages.linux_lqx.v4l2loopback
+- linuxKernel.packages.linux_lqx.v4l2loopback.bin
+- linuxKernel.packages.linux_lqx.v86d
+- linuxKernel.packages.linux_lqx.veikk-linux-driver
+- linuxKernel.packages.linux_lqx.vendor-reset
+- linuxKernel.packages.linux_lqx.vhba
+- linuxKernel.packages.linux_lqx.virtio_vmmci
+- linuxKernel.packages.linux_lqx.vmm_clock
+- linuxKernel.packages.linux_lqx.vmware
+- linuxKernel.packages.linux_lqx.x86_energy_perf_policy
+- linuxKernel.packages.linux_lqx.xone
+- linuxKernel.packages.linux_lqx.xpadneo
+- linuxKernel.packages.linux_lqx.zenpower
+- linuxKernel.packages.linux_zen.acpi_call
+- linuxKernel.packages.linux_zen.asus-ec-sensors
+- linuxKernel.packages.linux_zen.asus-wmi-sensors
+- linuxKernel.packages.linux_zen.ax99100
+- linuxKernel.packages.linux_zen.batman_adv
+- linuxKernel.packages.linux_zen.bbswitch
+- linuxKernel.packages.linux_zen.broadcom_sta
+- linuxKernel.packages.linux_zen.ch9344
+- linuxKernel.packages.linux_zen.chipsec
+- linuxKernel.packages.linux_zen.chipsec.dist
+- linuxKernel.packages.linux_zen.cpupower
+- linuxKernel.packages.linux_zen.cryptodev
+- linuxKernel.packages.linux_zen.ddcci-driver
+- linuxKernel.packages.linux_zen.dpdk-kmods
+- linuxKernel.packages.linux_zen.ena
+- linuxKernel.packages.linux_zen.facetimehd
+- linuxKernel.packages.linux_zen.fwts-efi-runtime
+- linuxKernel.packages.linux_zen.gcadapter-oc-kmod
+- linuxKernel.packages.linux_zen.hid-ite8291r3
+- linuxKernel.packages.linux_zen.hid-nintendo
+- linuxKernel.packages.linux_zen.hyperv-daemons
+- linuxKernel.packages.linux_zen.hyperv-daemons.bin
+- linuxKernel.packages.linux_zen.hyperv-daemons.lib
+- linuxKernel.packages.linux_zen.ipu6-drivers
+- linuxKernel.packages.linux_zen.it87
+- linuxKernel.packages.linux_zen.ithc
+- linuxKernel.packages.linux_zen.ivsc-driver
+- linuxKernel.packages.linux_zen.jool
+- linuxKernel.packages.linux_zen.kvdo
+- linuxKernel.packages.linux_zen.kvmfr
+- linuxKernel.packages.linux_zen.liquidtux
+- linuxKernel.packages.linux_zen.mbp2018-bridge-drv
+- linuxKernel.packages.linux_zen.mwprocapture
+- linuxKernel.packages.linux_zen.netatop
+- linuxKernel.packages.linux_zen.new-lg4ff
+- linuxKernel.packages.linux_zen.nvidia_x11
+- linuxKernel.packages.linux_zen.nvidia_x11.bin
+- linuxKernel.packages.linux_zen.nvidia_x11.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_beta_open
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy340
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy470
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_production
+- linuxKernel.packages.linux_zen.nvidia_x11_production.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_production_open
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_zen.openafs
+- linuxKernel.packages.linux_zen.openrazer
+- linuxKernel.packages.linux_zen.perf
+- linuxKernel.packages.linux_zen.perf.debug
+- linuxKernel.packages.linux_zen.ply
+- linuxKernel.packages.linux_zen.prl-tools
+- linuxKernel.packages.linux_zen.rr-zen_workaround
+- linuxKernel.packages.linux_zen.rtl8189es
+- linuxKernel.packages.linux_zen.rtl8723ds
+- linuxKernel.packages.linux_zen.rtl8812au
+- linuxKernel.packages.linux_zen.rtl8814au
+- linuxKernel.packages.linux_zen.rtl8821au
+- linuxKernel.packages.linux_zen.rtl8821ce
+- linuxKernel.packages.linux_zen.rtl8821cu
+- linuxKernel.packages.linux_zen.rtl88x2bu
+- linuxKernel.packages.linux_zen.rtl88xxau-aircrack
+- linuxKernel.packages.linux_zen.rtlwifi_new
+- linuxKernel.packages.linux_zen.system76
+- linuxKernel.packages.linux_zen.system76-io
+- linuxKernel.packages.linux_zen.systemtap
+- linuxKernel.packages.linux_zen.tmon
+- linuxKernel.packages.linux_zen.tp_smapi
+- linuxKernel.packages.linux_zen.turbostat
+- linuxKernel.packages.linux_zen.tuxedo-keyboard
+- linuxKernel.packages.linux_zen.usbip
+- linuxKernel.packages.linux_zen.v4l2loopback
+- linuxKernel.packages.linux_zen.v4l2loopback.bin
+- linuxKernel.packages.linux_zen.v86d
+- linuxKernel.packages.linux_zen.veikk-linux-driver
+- linuxKernel.packages.linux_zen.vendor-reset
+- linuxKernel.packages.linux_zen.vhba
+- linuxKernel.packages.linux_zen.virtio_vmmci
+- linuxKernel.packages.linux_zen.vmm_clock
+- linuxKernel.packages.linux_zen.vmware
+- linuxKernel.packages.linux_zen.x86_energy_perf_policy
+- linuxKernel.packages.linux_zen.xone
+- linuxKernel.packages.linux_zen.xpadneo
+- linuxKernel.packages.linux_zen.zenpower
