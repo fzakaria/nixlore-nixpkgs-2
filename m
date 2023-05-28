@@ -1,48 +1,61 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.slixmpp: 1.8.3 -> 1.8.4
-Date: Sun, 28 May 2023 21:32:13 +0000
-Message-ID: <234695.patch.1166eddee69c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.slixmpp: remove patch
+Date: Sun, 28 May 2023 21:32:14 +0000
+Message-ID: <234695.patch.42846a1387cc@nixpkgs.nixlore.dev>
 In-Reply-To: <234695@nixpkgs.nixlore.dev>
 References: <234695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234695/commits/1166eddee69cf6b67dcdecf7401a9134b36bb81b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234695/commits/42846a1387cc95595dd5004d042ffb98da16f239
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/slixmpp/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ ...w-extra-args-in-get_info_from_domain.patch | 36 -------------------
+ 1 file changed, 36 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/slixmpp/0001-xep_0030-allow-extra-args-in-get_info_from_domain.patch
 
-diff --git a/pkgs/development/python-modules/slixmpp/default.nix b/pkgs/development/python-modules/slixmpp/default.nix
-index 809db713cb25..5c1ec97453cb 100644
---- a/pkgs/development/python-modules/slixmpp/default.nix
-+++ b/pkgs/development/python-modules/slixmpp/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "slixmpp";
--  version = "1.8.3";
-+  version = "1.8.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-rJtZqq7tZ/VFk4fMpDZYyTQRa1Pokmn2aw6LA+FBGXw=";
-+    hash = "sha256-QG8fS6t+dXPdVZpEECfT3jPRe7o1S88g3caq+6JyKGs=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -39,8 +39,6 @@ buildPythonPackage rec {
-       src = ./hardcode-gnupg-path.patch;
-       inherit gnupg;
-     })
--    # Upstream MR: https://lab.louiz.org/poezio/slixmpp/-/merge_requests/198
--    ./0001-xep_0030-allow-extra-args-in-get_info_from_domain.patch
-   ];
- 
-   disabledTestPaths = [
+diff --git a/pkgs/development/python-modules/slixmpp/0001-xep_0030-allow-extra-args-in-get_info_from_domain.patch b/pkgs/development/python-modules/slixmpp/0001-xep_0030-allow-extra-args-in-get_info_from_domain.patch
+deleted file mode 100644
+index 3f73ab91e3a2..000000000000
+--- a/pkgs/development/python-modules/slixmpp/0001-xep_0030-allow-extra-args-in-get_info_from_domain.patch
++++ /dev/null
+@@ -1,36 +0,0 @@
+-From 7b5ac168892dedc5bd6be4244b18dc32d37d00fd Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?F=C3=A9lix=20Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
+-Date: Fri, 22 Apr 2022 15:26:05 +0200
+-Subject: [PATCH] xep_0030: allow extra args in get_info_from_domain
+-
+-Aftermath of ea2d851a.
+-
+-http_upload from xep_0363 is now forwarding all its extra input args
+-to get_info_from_domain. Sadly for us, get_info_from_domain won't
+-accept any extra args passed that way and will yield a "got an
+-unexpected keyword argument".
+-
+-Modifying get_info_from_domain to accept these extra args.
+-
+-I hit this bug by passing a timeout_callback argument to http_upload.
+-Adding this scenario to the relevant integration test.
+----
+- itests/test_httpupload.py         | 1 +
+- slixmpp/plugins/xep_0030/disco.py | 2 +-
+- 2 files changed, 2 insertions(+), 1 deletion(-)
+-
+-diff --git a/slixmpp/plugins/xep_0030/disco.py b/slixmpp/plugins/xep_0030/disco.py
+-index 37d453aa..9f9a45f2 100644
+---- a/slixmpp/plugins/xep_0030/disco.py
+-+++ b/slixmpp/plugins/xep_0030/disco.py
+-@@ -307,7 +307,7 @@ class XEP_0030(BasePlugin):
+-         return self.api['has_identity'](jid, node, ifrom, data)
+-
+-     async def get_info_from_domain(self, domain=None, timeout=None,
+--                                   cached=True, callback=None):
+-+                                   cached=True, callback=None, **iqkwargs):
+-         """Fetch disco#info of specified domain and one disco#items level below
+-         """
+-
+---
+-2.35.1
