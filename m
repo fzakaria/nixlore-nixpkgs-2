@@ -1,27 +1,22 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] thelounge: fix build
-Date: Sun, 28 May 2023 02:36:14 +0000
-Message-ID: <233511.rc1208266083@nixpkgs.nixlore.dev>
-In-Reply-To: <233511.rc1203794873@nixpkgs.nixlore.dev>
-References: <233511@nixpkgs.nixlore.dev> <233511.rc1203794873@nixpkgs.nixlore.dev>
+Date: Sun, 28 May 2023 02:36:20 +0000
+Message-ID: <233511.rc1208266131@nixpkgs.nixlore.dev>
+In-Reply-To: <233511.rc1203793501@nixpkgs.nixlore.dev>
+References: <233511@nixpkgs.nixlore.dev> <233511.rc1203793501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233511#discussion_r1208266083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233511#discussion_r1208266131
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/thelounge/default.nix b/pkgs/applications/networking/irc/thelounge/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +
-> +    runHook postConfigure
-> +  '';
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    NODE_ENV=production yarn build
+> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+> @@ -44,4 +44,5 @@ mapAliases {
+>    "@nestjs/cli" = pkgs.nest-cli; # Added 2023-05-06
+>    manta = pkgs.node-manta; # Added 2023-05-06
+>    triton = pkgs.triton; # Added 2023-05-06
+> +  thelounge = pkgs.thelounge; # Added 2023-05-22
 
-Agreed. However, this isn't the time for it due to the whole tooling shuffling/etc.
+Thanks.
