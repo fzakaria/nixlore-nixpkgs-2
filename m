@@ -1,34 +1,20 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.public-inbox: extend sleep
-Date: Sun, 28 May 2023 17:46:24 +0000
-Message-ID: <234654.patch.5442ae111d60@nixpkgs.nixlore.dev>
-In-Reply-To: <234654@nixpkgs.nixlore.dev>
-References: <234654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixosTests.public-inbox: extend sleep
+Date: Sun, 28 May 2023 17:46:40 +0000
+Message-ID: <234655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234654/commits/5442ae111d6097cb58c88a03ba5e86f03a6105de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234655
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5 seconds isn't reliably enough here on my system.
+Bot-based backport to `release-23.05`, triggered by a label in #234646.
 
-(cherry picked from commit ad31856bd90ca84443b706d4ed37763b254b4c77)
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- nixos/tests/public-inbox.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/tests/public-inbox.nix b/nixos/tests/public-inbox.nix
-index 7de40400fcbf..232a688e221d 100644
---- a/nixos/tests/public-inbox.nix
-+++ b/nixos/tests/public-inbox.nix
-@@ -201,7 +201,7 @@ in
- 
-       This is a testing mail.
-     ''}")
--    machine.sleep(5)
-+    machine.sleep(10)
-     machine.succeed("curl -L 'https://machine.${domain}/inbox/repo1/repo1@root-1/T/#u' | grep 'This is a testing mail.'")
- 
-     # Read a mail through public-inbox-imapd
+GitHub: https://github.com/NixOS/nixpkgs/pull/234655
+base-commit: 1f0296a3c2e9ee629192a6a88f5ea802bc841a22
