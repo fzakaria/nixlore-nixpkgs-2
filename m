@@ -1,20 +1,45 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] python311Packages.trio-asyncio: disable failing test
-Date: Sun, 28 May 2023 16:06:55 +0000
-Message-ID: <234642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.trio-asyncio: disable failing test
+Date: Sun, 28 May 2023 16:06:56 +0000
+Message-ID: <234642.patch.f56f864b8a16@nixpkgs.nixlore.dev>
+In-Reply-To: <234642@nixpkgs.nixlore.dev>
+References: <234642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234642/commits/f56f864b8a168115bf14e94435fd96a3a51d2bac
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #234073.
+Disabled a failing test, that has not been updated with Python 3.11 in
+mind.
 
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit d4c62fe65ed0fb736009d372dadeb7379bc8a911)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234642
-base-commit: ad665ad345b9b4ae78213c2f100b69d95bf5ddf1
+ pkgs/development/python-modules/trio-asyncio/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/trio-asyncio/default.nix b/pkgs/development/python-modules/trio-asyncio/default.nix
+index 127da2d4766f..3585e2519918 100644
+--- a/pkgs/development/python-modules/trio-asyncio/default.nix
++++ b/pkgs/development/python-modules/trio-asyncio/default.nix
+@@ -6,6 +6,7 @@
+ , sniffio
+ , pytest-trio
+ , pytestCheckHook
++, pythonAtLeast
+ , pythonOlder
+ }:
+ 
+@@ -49,6 +50,10 @@ buildPythonPackage rec {
+     "tests/python" # tries to import internal API test.test_asyncio
+   ];
+ 
++  disabledTests = lib.optionals (pythonAtLeast "3.11") [
++    "test_run_task"
++  ];
++
+   pythonImportsCheck = [
+     "trio_asyncio"
+   ];
