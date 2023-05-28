@@ -1,20 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-23.05] lz4: fix cross compilation to linux
-Date: Sun, 28 May 2023 14:28:11 +0000
-Message-ID: <234631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lz4: fix cross compilation to linux
+Date: Sun, 28 May 2023 14:28:12 +0000
+Message-ID: <234631.patch.cffabe34217b@nixpkgs.nixlore.dev>
+In-Reply-To: <234631@nixpkgs.nixlore.dev>
+References: <234631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234631/commits/cffabe34217b9bf1662ca67dae7708fb27f5cd30
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-23.05`, triggered by a label in #234402.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit f3cca25ce54b1ad460c3037cc4c0f8d18aecf0a9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234631
-base-commit: 7262631c0233590c9e9712ef8da41521d4a8db0d
+ pkgs/tools/compression/lz4/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
+index 584b000a3e29..f745f4f091ab 100644
+--- a/pkgs/tools/compression/lz4/default.nix
++++ b/pkgs/tools/compression/lz4/default.nix
+@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
+   ]
+     # TODO make full dictionary
+     ++ lib.optional stdenv.hostPlatform.isMinGW "TARGET_OS=MINGW"
++    ++ lib.optional stdenv.hostPlatform.isLinux "TARGET_OS=Linux"
+     ;
+ 
+   doCheck = false; # tests take a very long time
