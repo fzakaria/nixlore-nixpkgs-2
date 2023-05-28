@@ -1,46 +1,39 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] BeatSaberModManager: wrap with xdg-utils
-Date: Sun, 28 May 2023 15:23:49 +0000
-Message-ID: <234637.patch.bcbb670c152c@nixpkgs.nixlore.dev>
-In-Reply-To: <234637@nixpkgs.nixlore.dev>
-References: <234637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] libheif: add patch for CVE-2023-29659
+Date: Sun, 28 May 2023 15:24:18 +0000
+Message-ID: <234638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234637/commits/bcbb670c152ce4ed6404bf6d7e3fc1b1d4e91b99
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234638
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the OneClick functionality requires the app to have xdg-utils in its PATH.
+###### Description of changes
+https://nvd.nist.gov/vuln/detail/CVE-2023-29659
 
-Fixes https://github.com/NixOS/nixpkgs/issues/234039
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/games/BeatSaberModManager/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/games/BeatSaberModManager/default.nix b/pkgs/games/BeatSaberModManager/default.nix
-index 840cdb59ec9b..da277552b427 100644
---- a/pkgs/games/BeatSaberModManager/default.nix
-+++ b/pkgs/games/BeatSaberModManager/default.nix
-@@ -13,6 +13,8 @@
-   libICE,
-   libSM,
-   fontconfig,
-+
-+  xdg-utils,
- }:
- 
- buildDotnetModule rec {
-@@ -47,6 +49,11 @@ buildDotnetModule rec {
-     fontconfig
-   ];
- 
-+  # Required for OneClick
-+  makeWrapperArgs = [
-+    ''--prefix PATH : "${lib.makeBinPath [ xdg-utils ]}"''
-+  ];
-+
-   meta = with lib; {
-     description = "Yet another mod installer for Beat Saber, heavily inspired by ModAssistant";
-     homepage = "https://github.com/affederaffe/BeatSaberModManager";
+GitHub: https://github.com/NixOS/nixpkgs/pull/234638
+base-commit: b5198bc72bf08b65d04fe69f6484d47b109a8b47
