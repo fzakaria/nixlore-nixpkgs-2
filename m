@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible_2_14: 2.14.5 -> 2.14.6; ansible_2_13: 2.13.9 -> 2.13.10
-Date: Sun, 28 May 2023 18:00:13 +0000
-Message-ID: <233442.merged.1685296813@nixpkgs.nixlore.dev>
-In-Reply-To: <233442@nixpkgs.nixlore.dev>
-References: <233442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {xmake-core-sv,tbox,xmake}: init
+Date: Sun, 28 May 2023 18:00:27 +0000
+Message-ID: <233523.rc1208614411@nixpkgs.nixlore.dev>
+In-Reply-To: <233523.patch.643a4d7e460f@nixpkgs.nixlore.dev>
+References: <233523@nixpkgs.nixlore.dev> <233523.patch.643a4d7e460f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233442
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233523#discussion_r1208614411
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5996187504b67d4d8d2359cc3fd397769b4028d2.
+> diff --git a/pkgs/development/tools/build-managers/xmake/default.nix b/pkgs/development/tools/build-managers/xmake/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = [
+> +    luaPackages.lua
+> +    luaPackages.cjson
+
+```suggestion
+    lua
+    lua.pkgs.cjson
+```
