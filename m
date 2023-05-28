@@ -1,48 +1,84 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "3JlOy_PYCCKUI" <3jl0y_pycckui@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dk: init at 1.9
-Date: Sun, 28 May 2023 20:16:06 +0000
-Message-ID: <234680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dk: init at 1.9
+Date: Sun, 28 May 2023 20:16:07 +0000
+Message-ID: <234680.patch.5d77aadccd12@nixpkgs.nixlore.dev>
+In-Reply-To: <234680@nixpkgs.nixlore.dev>
+References: <234680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234680/commits/5d77aadccd12dff315ba14856964a699455b55ff
 X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  1 package built:
-
-- dk
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234680
-base-commit: 5e7b43f71626301dc948bc95513279381da04ec5
+ .../window-managers/dk/default.nix            | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/dk/default.nix
+
+diff --git a/pkgs/applications/window-managers/dk/default.nix b/pkgs/applications/window-managers/dk/default.nix
+new file mode 100644
+index 000000000000..761f9029c9ee
+--- /dev/null
++++ b/pkgs/applications/window-managers/dk/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenv
++, fetchFromBitbucket
++, xcbutil
++, xcbutilkeysyms
++, xcbutilwm
++, xcb-util-cursor
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dk";
++  version = "1.9";
++
++  src = fetchFromBitbucket {
++    owner = "natemaia";
++    repo = "dk";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-OodD2z9C4oGTK6ynAXRlEZSzzdzIkVjmq5vLdUcht1U=";
++  };
++
++  buildInputs = [
++    xcbutil
++    xcbutilkeysyms
++    xcbutilwm
++    xcb-util-cursor
++  ];
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace "-L/usr/X11R6/lib" "" \
++      --replace "-I/usr/X11R6/include" ""
++  '';
++
++  makeFlags = [ "PREFIX=$(out)" "SES=$(out)/share/xsessions" ];
++
++  enableParallelBuilding = true;
++
++  meta = {
++    homepage = "https://bitbucket.org/natemaia/dk";
++    description = "A list based tiling window manager in the vein of dwm, bspwm, and xmonad";
++    license = lib.licenses.x11;
++    maintainers = with lib.maintainers; [ _3JlOy-PYCCKUi ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac3acd1fd63b..a69320bf26f4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30072,6 +30072,8 @@ with pkgs;
+ 
+   amazon-ecr-credential-helper = callPackage ../tools/admin/amazon-ecr-credential-helper { };
+ 
++  dk = callPackage ../applications/window-managers/dk { };
++
+   docker-credential-gcr = callPackage ../tools/admin/docker-credential-gcr { };
+ 
+   docker-credential-helpers = callPackage ../tools/admin/docker-credential-helpers { };
