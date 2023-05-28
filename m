@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfaview: 8.65.0 -> 8.67.1
-Date: Fri, 26 May 2023 00:47:05 +0000
-Message-ID: <224618.c1563670810@nixpkgs.nixlore.dev>
-In-Reply-To: <224618@nixpkgs.nixlore.dev>
-References: <224618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: Fix overriding with overlay-style stdenv
+Date: Sun, 28 May 2023 01:50:41 +0000
+Message-ID: <225051.c1565792458@nixpkgs.nixlore.dev>
+In-Reply-To: <225051@nixpkgs.nixlore.dev>
+References: <225051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224618#issuecomment-1563670810
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225051#issuecomment-1565792458
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/964
+I've moved `remove input argument "tags" ` to a separate PR we can merge first: https://github.com/NixOS/nixpkgs/pull/234537
