@@ -1,146 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.anyio: 3.6.2 -> 3.7.0
-Date: Sun, 28 May 2023 19:11:04 +0000
-Message-ID: <234671.patch.47f22c968376@nixpkgs.nixlore.dev>
-In-Reply-To: <234671@nixpkgs.nixlore.dev>
-References: <234671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stalwart-mail: init at 0.3.1
+Date: Sun, 28 May 2023 19:15:51 +0000
+Message-ID: <234672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234671/commits/47f22c968376a2b100aab5e3ba4c2fa92ea813e6
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234672
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agronholm/anyio/blob/3.7.0/docs/versionhistory.rst
----
- .../python-modules/anyio/default.nix          | 57 +++++++++++--------
- 1 file changed, 32 insertions(+), 25 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
-index 5153a2b4d262..82874b9a3132 100644
---- a/pkgs/development/python-modules/anyio/default.nix
-+++ b/pkgs/development/python-modules/anyio/default.nix
-@@ -3,38 +3,44 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
-+
-+# build-system
- , setuptools
- , setuptools-scm
-+
-+# dependencies
-+, exceptiongroup
- , idna
- , sniffio
--, typing-extensions
--, curio
-+
-+# optionals
-+, trio
-+
-+# tests
- , hypothesis
--, mock
-+, psutil
- , pytest-mock
- , pytest-xdist
- , pytestCheckHook
--, trio
- , trustme
- , uvloop
- }:
- 
- buildPythonPackage rec {
-   pname = "anyio";
--  version = "3.6.2";
-+  version = "3.7.0";
-   format = "pyproject";
-+
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "agronholm";
-     repo = pname;
-     rev = version;
--    hash = "sha256-bootaulvx9zmobQGDirsMz5uxuLeCD9ggAvYkPaKnWo=";
-+    hash = "sha256-uXPp2ycYl3T/ybZihDchImC/Yi4qgHI37ZeA+I6dg4c=";
-   };
- 
--  preBuild = ''
--    export SETUPTOOLS_SCM_PRETEND_VERSION=${version}
--  '';
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
-   nativeBuildInputs = [
-     setuptools
-@@ -44,51 +50,52 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     idna
-     sniffio
--  ] ++ lib.optionals (pythonOlder "3.8") [
--    typing-extensions
-+  ] ++ lib.optionals (pythonOlder "3.11") [
-+    exceptiongroup
-   ];
- 
-+  passthru.optional-dependencies = {
-+    trio = [
-+      trio
-+    ];
-+  };
-+
-   # trustme uses pyopenssl
-   doCheck = !(stdenv.isDarwin && stdenv.isAarch64);
- 
-   nativeCheckInputs = [
--    curio
-     hypothesis
-+    psutil
-     pytest-mock
-     pytest-xdist
-     pytestCheckHook
--    trio
-     trustme
-+  ] ++ lib.optionals (pythonOlder "3.12") [
-     uvloop
--  ] ++ lib.optionals (pythonOlder "3.8") [
--    mock
--  ];
-+  ] ++ passthru.optional-dependencies.trio;
- 
-   pytestFlagsArray = [
-     "-W" "ignore::trio.TrioDeprecationWarning"
-+    "-m" "'not network'"
-   ];
- 
-   disabledTests = [
--    # block devices access
--    "test_is_block_device"
-     # INTERNALERROR> AttributeError: 'NonBaseMultiError' object has no attribute '_exceptions'. Did you mean: 'exceptions'?
-     "test_exception_group_children"
-     "test_exception_group_host"
-     "test_exception_group_filtering"
--    # regression in python 3.11.3 and 3.10.11
--    # https://github.com/agronholm/anyio/issues/550
--    "TestTLSStream"
--    "TestTLSListener"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # PermissionError: [Errno 1] Operation not permitted: '/dev/console'
-+    "test_is_block_device"
-   ];
- 
-   disabledTestPaths = [
-     # lots of DNS lookups
-     "tests/test_sockets.py"
--  ] ++ lib.optionals stdenv.isDarwin [
--    # darwin sandboxing limitations
--    "tests/streams/test_tls.py"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   pythonImportsCheck = [ "anyio" ];
- 
-   meta = with lib; {
+draft of adding the mailservers to nixos.
+The reason is draft is because of a compilation failure for jmap (problem with a symlink).
+I'm opening this early so people know this is ongoing.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234672
+base-commit: 58b16bc704256c8e811c9c74a0e17c4e78f080af
