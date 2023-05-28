@@ -1,41 +1,15 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c-ares: 1.19.0 -> 1.19.1
-Date: Sun, 28 May 2023 19:29:10 +0000
-Message-ID: <234675.patch.d933e2728683@nixpkgs.nixlore.dev>
-In-Reply-To: <234675@nixpkgs.nixlore.dev>
-References: <234675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] nixosTests.public-inbox: extend sleep
+Date: Sun, 28 May 2023 19:33:27 +0000
+Message-ID: <234655.merged.1685302407@nixpkgs.nixlore.dev>
+In-Reply-To: <234655@nixpkgs.nixlore.dev>
+References: <234655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234675/commits/d933e2728683ea44fdc0571c8be7b62fc34b591b
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234655
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/c-ares/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
-index 9c024211a71b..a48b6f4fa7f5 100644
---- a/pkgs/development/libraries/c-ares/default.nix
-+++ b/pkgs/development/libraries/c-ares/default.nix
-@@ -13,14 +13,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "c-ares";
--  version = "1.19.0";
--  outputs = [ "out" "dev" ];
-+  version = "1.19.1";
- 
-   src = fetchurl {
-     url = "https://c-ares.haxx.se/download/${pname}-${version}.tar.gz";
--    sha256 = "sha256-v866N+I/1TEpOCkALKwEAe9JptxVkj9/kiNlhbetHdM=";
-+    sha256 = "sha256-MhcAOZty7Q4DfQB0xinndB9rLsLdqSlWq+PpZx0+Jo4=";
-   };
- 
-+  outputs = [ "out" "dev" "man" ];
-+
-   nativeBuildInputs = lib.optionals withCMake [ cmake ];
- 
-   cmakeFlags = [] ++ lib.optionals stdenv.hostPlatform.isStatic [
+Merged into release-23.05 as b2ea8027e4d43b652293448eeafe564b53ca2a94.
