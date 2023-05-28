@@ -1,40 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.lru-dict: 1.1.8 -> 1.2.0
-Date: Sun, 28 May 2023 18:15:17 +0000
-Message-ID: <234660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.lru-dict: 1.1.8 -> 1.2.0
+Date: Sun, 28 May 2023 18:15:18 +0000
+Message-ID: <234660.patch.8495c02f0aa8@nixpkgs.nixlore.dev>
+In-Reply-To: <234660@nixpkgs.nixlore.dev>
+References: <234660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234660/commits/8495c02f0aa8c9233230761543a2b0ef4c086bf8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/amitdev/lru-dict/releases/tag/v1.2.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234660
-base-commit: 507f9c4d85ccb3f33bfd4a595462b1bfed5ee602
+ pkgs/development/python-modules/lru-dict/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lru-dict/default.nix b/pkgs/development/python-modules/lru-dict/default.nix
+index 75921e8a8518..38ffd63ab5d7 100644
+--- a/pkgs/development/python-modules/lru-dict/default.nix
++++ b/pkgs/development/python-modules/lru-dict/default.nix
+@@ -6,7 +6,7 @@
+ 
+ let
+   pname = "lru-dict";
+-  version = "1.1.8";
++  version = "1.2.0";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -14,7 +14,7 @@ buildPythonPackage {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-h4vI70Bz5c+5U9/Bz0WF20HouBTAEGq9400A7g0LMRU=";
++    hash = "sha256-E8VngvGdaN302NsBcAQRkoWWFlFMcGsSbQ3y7HKhG9c=";
+   };
+ 
+   nativeCheckInputs = [
+@@ -26,6 +26,7 @@ buildPythonPackage {
+   ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/amitdev/lru-dict/releases/tag/v${version}";
+     description = "Fast and memory efficient LRU cache for Python";
+     homepage = "https://github.com/amitdev/lru-dict";
+     license = licenses.mit;
