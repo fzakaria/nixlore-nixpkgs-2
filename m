@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: 9.01 -> 9.12
-Date: Sat, 27 May 2023 22:48:41 +0000
-Message-ID: <233491.merged.1685227721@nixpkgs.nixlore.dev>
-In-Reply-To: <233491@nixpkgs.nixlore.dev>
-References: <233491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thelounge: fix build
+Date: Sun, 28 May 2023 02:36:14 +0000
+Message-ID: <233511.rc1208266083@nixpkgs.nixlore.dev>
+In-Reply-To: <233511.rc1203794873@nixpkgs.nixlore.dev>
+References: <233511@nixpkgs.nixlore.dev> <233511.rc1203794873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233491
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233511#discussion_r1208266083
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9b95891139c198a9f88c11739d1cdfe6248acebe.
+> diff --git a/pkgs/applications/networking/irc/thelounge/default.nix b/pkgs/applications/networking/irc/thelounge/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +
+> +    runHook postConfigure
+> +  '';
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +
+> +    NODE_ENV=production yarn build
+
+Agreed. However, this isn't the time for it due to the whole tooling shuffling/etc.
