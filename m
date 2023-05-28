@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscale: 0.144.0 -> 0.145.0
-Date: Sun, 28 May 2023 07:35:08 +0000
-Message-ID: <234571.merged.1685259308@nixpkgs.nixlore.dev>
-In-Reply-To: <234571@nixpkgs.nixlore.dev>
-References: <234571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.7.2 -> 2.7.3
+Date: Sun, 28 May 2023 07:48:14 +0000
+Message-ID: <234573.r1448025724@nixpkgs.nixlore.dev>
+In-Reply-To: <234573@nixpkgs.nixlore.dev>
+References: <234573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234571
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234573#pullrequestreview-1448025724
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b96c988d9197f2e59338e24c1d304a4265651d28.
+Approved.
+
+Diff and ofborg LGTM.
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
