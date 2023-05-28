@@ -1,40 +1,77 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] topfew: init at 0.9.0
-Date: Sun, 28 May 2023 01:57:56 +0000
-Message-ID: <234540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] topfew: init at 0.9.0
+Date: Sun, 28 May 2023 01:57:57 +0000
+Message-ID: <234540.patch.5c2207bc4167@nixpkgs.nixlore.dev>
+In-Reply-To: <234540@nixpkgs.nixlore.dev>
+References: <234540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234540/commits/5c2207bc4167b029f1a029bb58161a643f458f09
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/timbray/topfew
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234540
-base-commit: 77134f22bfb54de9eb97df6e7b1202cfac05fe74
+ pkgs/tools/text/topfew/default.nix | 37 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/tools/text/topfew/default.nix
+
+diff --git a/pkgs/tools/text/topfew/default.nix b/pkgs/tools/text/topfew/default.nix
+new file mode 100644
+index 000000000000..967e4e1403a2
+--- /dev/null
++++ b/pkgs/tools/text/topfew/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
++
++buildGoModule rec {
++  pname = "topfew";
++  version = "0.9.0";
++
++  src = fetchFromGitHub {
++    owner = "timbray";
++    repo = "topfew";
++    rev = version;
++    hash = "sha256-6ydi/4LyqTLKpR00f4zpcrTnCorlhnsBOxdhzBMNcRI=";
++  };
++
++  vendorHash = null;
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  ldflags = [ "-s" "-w" ];
++
++  postInstall = ''
++    installManPage doc/tf.1
++  '';
++
++  meta = with lib; {
++    description = "Finds the fields (or combinations of fields) which appear most often in a stream of records";
++    homepage = "https://github.com/timbray/topfew";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ figsoda ];
++    mainProgram = "tf";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3c67e85b6adc..a2e19ed208e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13096,6 +13096,8 @@ with pkgs;
+ 
+   toml2nix = callPackage ../development/tools/toml2nix { };
+ 
++  topfew = callPackage ../tools/text/topfew { };
++
+   topfew-rs = callPackage ../tools/text/topfew-rs { };
+ 
+   topgrade = callPackage ../tools/misc/topgrade {
