@@ -1,98 +1,275 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Sun, 28 May 2023 17:36:12 +0000
-Message-ID: <234651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.extendMkDerivation: init
+Date: Sun, 28 May 2023 17:36:13 +0000
+Message-ID: <234651.patch.2439ead79150@nixpkgs.nixlore.dev>
+In-Reply-To: <234651@nixpkgs.nixlore.dev>
+References: <234651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651/commits/2439ead79150130e48f6c45409337125f4250685
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Add functions extendMkDerivation to lib.customisation.
 
-This PR introduces a unified approach to implementing build helpers that support fixed-point arguments and bring such support to existing build helpers.
-
-The fixed-point arguments support in `stdenv.mkDerivation` is introduced in #119942, and there are ongoing attempts to make other build helpers support such syntax (`buildRustPackage` refactor #194475,  `buildGoModule` refactor #225051). The overlay style `overrideAttrs` brought by the `stdenv.mkDerivation`  change can be used to implement the functionality, which is adopted by the `buildRustPackage` refactor and the previous version of the `buildGoModule` refactor. The challenge of such an approach is that the whole [set pattern](https://nixos.org/manual/nix/stable/language/constructs.html#functions) matching the input arguments are degenerated into a single identifier, making it hard to see from the source code which attributes to the build helper accepts.
-
-The new Nixpkgs Library function, `lib.extendMkDerivation` accepts a base build helper and an attribute overlay (an overlay in the form `finalAttrs: args: <attrsToUpdate>`), and returns a new build helper by extending the base build helper with the attribute overlay via its `<pkg>.overrideAttrs`.
-
-The following is the definition of an example build helper, `mkLocalDerivation`:
-```nix
-lib.extendMkDerivation {
-  constructDrv = stdenv.mkDerivation;
-  extendDrvArgs =
-    finalAttrs:
-    {
-      preferLocalBuild ? true,
-      allowSubstitute ? false,
-      ...
-    }@args:
-
-    # No need of `// args` here.
-    # The whole set of input arguments is passed in advance.
-    {
-      # Attributes to update
-      inherit preferLocalBuild allowSubstitute;
-    };
-}
-```
-For existing build helpers with arguments that cannot be passed to the base build helper, `lib.extendMkDerivation` provides an attribute `removedAttrNames` to specify arguments not to pass down to the base build helper.
-```nix
-lib.extendMkDerivation {
-  constructDrv = stdenv.mkDerivation;
-  extendDrvArgs =
-    finalAttrs:
-    {
-      preferLocalBuild ? true,
-      allowSubstitute ? false,
-      specialArg ? (_: false),
-      ...
-    }@args:
-
-    {
-      # Arguments to pass
-      inherit preferLocalBuild allowSubstitute;
-      # Some expressions involving specialArg
-      greeting = if specialArg "hi" then "hi" else "hello";
-    };
-
-  excludeDrvArgNames = [
-    "specialArg"
-  ];
-}
-```
-Aside from `removedAttrNames` `lib.extendMkDerivation`, other optional arguments are used to manipulate their behaviors. For example, `lib.adaptMkDerivation { transformDrv = toPythonModule; }` applies the function `toPythonModule` to the derivation produced by the derived build helper.
-
-Cc:
-Python maintainers: @FRidh @mweinelt @jonringer
-Author of the `buildRustPackage` refactor PR @amesgen
-Reviewer of the `buildGoModule` refactor PR @zowoq
-Author of the merged recursive `stdenv.mkDerivation` PR @roberth
-People who mention 119942 in Python application definition: @LunNova
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
+Co-authored-by: Valentin Gagarin <valentin.gagarin@tweag.io>
+Co-authored-by: Lin Jian <me@linj.tech>
+Co-authored-by: Philip Taron <philip.taron@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234651
-base-commit: 93d6bb5a0d5bb854e8af0ef5e5f21fbe02bfcae2
+ lib/customisation.nix    | 124 +++++++++++++++++++++++++++++++++++++++
+ lib/default.nix          |   3 +-
+ pkgs/test/overriding.nix |  70 +++++++++++++++++++++-
+ 3 files changed, 195 insertions(+), 2 deletions(-)
+
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index be6585d5fa6e..9c50e6a26c3d 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -31,6 +31,8 @@ let
+     flatten
+     deepSeq
+     extends
++    toFunction
++    id
+     ;
+   inherit (lib.strings) levenshtein levenshteinAtMost;
+ 
+@@ -730,4 +732,126 @@ rec {
+     in
+     self;
+ 
++  /**
++    Define a `mkDerivation`-like function based on another `mkDerivation`-like function.
++
++    [`stdenv.mkDerivation`](#part-stdenv) gives access to
++    its final set of derivation attributes when it is passed a function,
++    or when it is passed an overlay-style function in `overrideAttrs`.
++
++    Instead of composing new `stdenv.mkDerivation`-like build helpers
++    using normal function composition,
++    `extendMkDerivation` makes sure that the returned build helper
++    supports such first class recursion like `mkDerivation` does.
++
++    `extendMkDerivation` takes an extra attribute set to configure its behaviour.
++    One can optionally specify
++    `transformDrv` to specify a function to apply to the result derivation,
++    or `inheritFunctionArgs` to decide whether to inherit the `__functionArgs`
++    from the base build helper.
++
++    # Inputs
++
++    `extendMkDerivation`-specific configurations
++    : `constructDrv`: Base build helper, the `mkDerivation`-like build helper to extend.
++    : `excludeDrvArgNames`: Argument names not to pass from the input fixed-point arguments to `constructDrv`. Note: It doesn't apply to the updating arguments returned by `extendDrvArgs`.
++    : `extendDrvArgs` : An extension (overlay) of the argument set, like the one taken by [overrideAttrs](#sec-pkg-overrideAttrs) but applied before passing to `constructDrv`.
++    : `inheritFunctionArgs`: Whether to inherit `__functionArgs` from the base build helper (default to `true`).
++    : `transformDrv`: Function to apply to the result derivation (default to `lib.id`).
++
++    # Type
++
++    ```
++    extendMkDerivation ::
++      {
++        constructDrv :: ((FixedPointArgs | AttrSet) -> a)
++        excludeDrvArgNames :: [ String ],
++        extendDrvArgs :: (AttrSet -> AttrSet -> AttrSet)
++        inheritFunctionArgs :: Bool,
++        transformDrv :: a -> a,
++      }
++      -> (FixedPointArgs | AttrSet) -> a
++
++    FixedPointArgs = AttrSet -> AttrSet
++    a = Derivation when defining a build helper
++    ```
++
++    # Examples
++
++    :::{.example}
++    ## `lib.customisation.extendMkDerivation` usage example
++    ```nix-repl
++    mkLocalDerivation = lib.extendMkDerivation {
++      constructDrv = pkgs.stdenv.mkDerivation;
++      excludeDrvArgNames = [ "specialArg" ];
++      extendDrvArgs =
++        finalAttrs: args@{ preferLocalBuild ? true, allowSubstitute ? false, specialArg ? (_: false), ... }:
++        { inherit preferLocalBuild allowSubstitute; passthru = { inherit specialArg; } // args.passthru or { }; };
++    }
++
++    mkLocalDerivation.__functionArgs
++    => { allowSubstitute = true; preferLocalBuild = true; specialArg = true; }
++
++    mkLocalDerivation { inherit (pkgs.hello) pname version src; specialArg = _: false; }
++    => «derivation /nix/store/xirl67m60ahg6jmzicx43a81g635g8z8-hello-2.12.1.drv»
++
++    mkLocalDerivation (finalAttrs: { inherit (pkgs.hello) pname version src; specialArg = _: false; })
++    => «derivation /nix/store/xirl67m60ahg6jmzicx43a81g635g8z8-hello-2.12.1.drv»
++
++    (mkLocalDerivation (finalAttrs: { inherit (pkgs.hello) pname version src; passthru = { foo = "a"; bar = "${finalAttrs.passthru.foo}b"; }; })).bar
++    => "ab"
++    ```
++    :::
++
++    :::{.note}
++    If `transformDrv` is specified,
++    it should take care of existing attributes that perform overriding
++    (e.g., [`overrideAttrs`](#sec-pkg-overrideAttrs))
++    to ensure that the overriding functionality of the result derivation
++    work as expected.
++    Modifications that breaks the overriding include
++    direct [attribute set update](https://nixos.org/manual/nix/stable/language/operators#update)
++    and [`lib.extendDerivation`](#function-library-lib.customisation.extendDerivation).
++    :::
++  */
++  extendMkDerivation =
++    let
++      extendsWithExclusion =
++        excludedNames: g: f: final:
++        let
++          previous = f final;
++        in
++        removeAttrs previous excludedNames // g final previous;
++    in
++    {
++      constructDrv,
++      excludeDrvArgNames ? [ ],
++      extendDrvArgs,
++      inheritFunctionArgs ? true,
++      transformDrv ? id,
++    }:
++    setFunctionArgs
++      # Adds the fixed-point style support
++      (
++        fpargs:
++        transformDrv (
++          constructDrv (extendsWithExclusion excludeDrvArgNames extendDrvArgs (toFunction fpargs))
++        )
++      )
++      # Add __functionArgs
++      (
++        # Inherit the __functionArgs from the base build helper
++        optionalAttrs inheritFunctionArgs (removeAttrs (functionArgs constructDrv) excludeDrvArgNames)
++        # Recover the __functionArgs from the derived build helper
++        // functionArgs (extendDrvArgs { })
++      )
++    // {
++      inherit
++        # Expose to the result build helper.
++        constructDrv
++        excludeDrvArgNames
++        extendDrvArgs
++        transformDrv
++        ;
++    };
+ }
+diff --git a/lib/default.nix b/lib/default.nix
+index 849d6ce8f9d6..f931524002f2 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -121,7 +121,8 @@ let
+       noDepEntry fullDepEntry packEntry stringAfter;
+     inherit (self.customisation) overrideDerivation makeOverridable
+       callPackageWith callPackagesWith extendDerivation hydraJob
+-      makeScope makeScopeWithSplicing makeScopeWithSplicing';
++      makeScope makeScopeWithSplicing makeScopeWithSplicing'
++      extendMkDerivation;
+     inherit (self.derivations) lazyDerivation optionalDrvAttr warnOnInstantiate;
+     inherit (self.meta) addMetaAttrs dontDistribute setName updateName
+       appendToName mapDerivationAttrset setPrio lowPrio lowPrioSet hiPrio
+diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
+index 9ccc84e03356..27f57ab1ab9d 100644
+--- a/pkgs/test/overriding.nix
++++ b/pkgs/test/overriding.nix
+@@ -5,7 +5,7 @@
+ }:
+ 
+ let
+-  tests = tests-stdenv // tests-go // tests-python;
++  tests = tests-stdenv // test-extendMkDerivation // tests-go // tests-python;
+ 
+   tests-stdenv =
+     let
+@@ -64,6 +64,73 @@ let
+       };
+     };
+ 
++  test-extendMkDerivation =
++    let
++      mkLocalDerivation = lib.extendMkDerivation {
++        constructDrv = pkgs.stdenv.mkDerivation;
++        excludeDrvArgNames = [
++          "specialArg"
++        ];
++        extendDrvArgs =
++          finalAttrs:
++          {
++            preferLocalBuild ? true,
++            allowSubstitute ? false,
++            specialArg ? (_: false),
++            ...
++          }@args:
++          {
++            inherit preferLocalBuild allowSubstitute;
++            passthru = args.passthru or { } // {
++              greeting = if specialArg "Hi!" then "Hi!" else "Hello!";
++            };
++          };
++      };
++
++      helloLocalPlainAttrs = {
++        inherit (pkgs.hello) pname version src;
++        specialArg = throw "specialArg is broken.";
++      };
++
++      helloLocalPlain = mkLocalDerivation helloLocalPlainAttrs;
++
++      helloLocal = mkLocalDerivation (
++        finalAttrs:
++        helloLocalPlainAttrs
++        // {
++          passthru = pkgs.hello.passthru or { } // {
++            foo = "a";
++            bar = "${finalAttrs.passthru.foo}b";
++          };
++        }
++      );
++
++      hiLocal = mkLocalDerivation (
++        helloLocalPlainAttrs
++        // {
++          specialArg = s: lib.stringLength s == 3;
++        }
++      );
++    in
++    {
++      extendMkDerivation-helloLocal-imp-arguments = {
++        expr = helloLocal.preferLocalBuild;
++        expected = true;
++      };
++      extendMkDerivation-helloLocal-plain-equivalence = {
++        expr = helloLocal.drvPath == helloLocalPlain.drvPath;
++        expected = true;
++      };
++      extendMkDerivation-helloLocal-finalAttrs = {
++        expr = helloLocal.bar == "ab";
++        expected = true;
++      };
++      extendMkDerivation-helloLocal-specialArg = {
++        expr = hiLocal.greeting == "Hi!";
++        expected = true;
++      };
++    };
++
+   tests-go =
+     let
+       pet_0_3_4 = pkgs.buildGoModule rec {
+@@ -194,6 +261,7 @@ let
+         expected = true;
+       };
+     };
++
+ in
+ 
+ stdenvNoCC.mkDerivation {
