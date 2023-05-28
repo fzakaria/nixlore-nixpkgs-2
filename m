@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.django-webpack-loader: 1.8.1 -> 2.0.0
-Date: Sun, 28 May 2023 23:36:31 +0000
-Message-ID: <234609.merged.1685316991@nixpkgs.nixlore.dev>
-In-Reply-To: <234609@nixpkgs.nixlore.dev>
-References: <234609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/shadowsocks: wait for nginx to prevent race condition
+Date: Sun, 28 May 2023 23:38:12 +0000
+Message-ID: <234704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234609
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234704
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d57b4dc668fc54a2a34552be6577898b5f13621.
+Bot-based backport to `release-23.05`, triggered by a label in #234186.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234704
+base-commit: 6b78c6fff6045097caaf96695383d431157e120d
