@@ -1,42 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 2.3.259 -> 2.3.261
-Date: Sun, 28 May 2023 18:39:59 +0000
-Message-ID: <234665.patch.6f1b4c0e3e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <234665@nixpkgs.nixlore.dev>
-References: <234665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cage: add environment config
+Date: Sun, 28 May 2023 18:40:03 +0000
+Message-ID: <234652.c1566225460@nixpkgs.nixlore.dev>
+In-Reply-To: <234652@nixpkgs.nixlore.dev>
+References: <234652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234665/commits/6f1b4c0e3e2a828205af9b24973ada037f88eb74
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234652#issuecomment-1566225460
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.3.259...2.3.261
+That is what I currently do. However, I don't think that's ideal:
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/2.3.261
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Cage is [specifically documented](https://github.com/cage-kiosk/cage/wiki/Configuration#environment-variables) as receiving config via environment (more so than via arguments actually), consequently I believe having that config in the module is reasonable for completeness. There are already some modules that also do this, so it's not without precedence.
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index c8dc1304dbbe..7e8db6b8cb53 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -22,14 +22,14 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.3.259";
-+  version = "2.3.261";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-TQSty1X0jD4Z5gZfl8ecpt4/7FLOjpNBXs5hVblwKvs=";
-+    hash = "sha256-GRP9crehMlU+T2Iss0fUh00M6nD7dJYDtagDvBakipo=";
-   };
- 
-   patches = [
+Relatedly, I wanted to use the module to run a device in kiosk mode, which didn't work without WLR_LIBINPUT_NO_DEVICES. So I thought it would be a nice bonus to make that aspect easily discoverable in the module, without adding a specific option for it or making it an opinionated default in a way that's annoying to change.
+
+All of that said, I don't  feel particularly strongly about this change. If nobody agrees it's a good idea, I'll just stick to the `systemd.` route :)
