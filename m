@@ -1,42 +1,36 @@
-From: "kranurag7" <kranurag7@users.noreply.github.com>
+From: "Anurag" <contact.anurag7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] falcoctl: init at 0.5.0
-Date: Sun, 28 May 2023 16:58:26 +0000
-Message-ID: <234648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add LucaGuerra
+Date: Sun, 28 May 2023 16:58:27 +0000
+Message-ID: <234648.patch.e0b6ea2f7afd@nixpkgs.nixlore.dev>
+In-Reply-To: <234648@nixpkgs.nixlore.dev>
+References: <234648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234648/commits/e0b6ea2f7afdf045326054468e148867d9620b48
 X-GitHub-Login: kranurag7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-falcoctl: init at 0.5.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-kindly ping @developer-guy @LucaGuerra
-
+Signed-off-by: Anurag <contact.anurag7@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234648
-base-commit: 4e80f80864db80ef05482325a379243c41f925fa
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d16cbe2864cf..2fad3710f4f8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9330,6 +9330,12 @@
+     githubId = 59375051;
+     name = "Lucas Ransan";
+   };
++  LucaGuerra = {
++    email = "luca@guerra.sh";
++    github = "LucaGuerra";
++    githubId = 35580196;
++    name = "Luca Guerra";
++  };
+   lucasew = {
+     email = "lucas59356@gmail.com";
+     github = "lucasew";
