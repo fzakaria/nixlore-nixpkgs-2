@@ -1,35 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerlab: init at 0.41.2
-Date: Sun, 28 May 2023 20:22:03 +0000
-Message-ID: <234634.rc1208644422@nixpkgs.nixlore.dev>
-In-Reply-To: <234634.patch.3869e5358960@nixpkgs.nixlore.dev>
-References: <234634@nixpkgs.nixlore.dev> <234634.patch.3869e5358960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] python310Packages.trio-websocket: 0.9.2 -> 0.10.2
+Date: Sun, 28 May 2023 20:24:32 +0000
+Message-ID: <234682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234634#discussion_r1208644422
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234682
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/containerlab/default.nix b/pkgs/tools/networking/containerlab/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    "-X" "github.com/srl-labs/containerlab/cmd.date=1970-01-01T00:00:00Z"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Container-based networking lab";
-> +    homepage = "https://containerlab.dev/";
-> +    changelog = "https://github.com/srl-labs/containerlab/releases/tag/${src.rev}";
-> +    license = licenses.bsd3;
+Bot-based backport to `release-23.05`, triggered by a label in #234074.
 
-It looks like `darwin` is only supported by a workaround leveraging a docker container.
-See https://containerlab.dev/install/#mac-os and https://github.com/srl-labs/containerlab/issues/577
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-This should fix the ofborg CI checks :)
-
-```suggestion
-    license = licenses.bsd3;
-    platforms = platforms.linux;
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234682
+base-commit: b2ea8027e4d43b652293448eeafe564b53ca2a94
