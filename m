@@ -1,19 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abracadabra: init at 2.1.1
-Date: Sun, 28 May 2023 17:51:37 +0000
-Message-ID: <234312.c1566211787@nixpkgs.nixlore.dev>
-In-Reply-To: <234312@nixpkgs.nixlore.dev>
-References: <234312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] nixos/qemu-vm: add `virtualisation.memorySize < 2048` assertion on 32bit
+Date: Sun, 28 May 2023 18:08:49 +0000
+Message-ID: <234437.merged.1685297329@nixpkgs.nixlore.dev>
+In-Reply-To: <234437@nixpkgs.nixlore.dev>
+References: <234437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234312#issuecomment-1566211787
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234437
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- abracadabra
+Merged into release-23.05 as 76eaaa955abdfb25d9ac7222c7c60b6e6f9fbbcf.
