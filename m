@@ -1,148 +1,42 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc: add chapter Fixed-point arguments of build helpers
-Date: Sun, 28 May 2023 17:36:14 +0000
-Message-ID: <234651.patch.bbdf8601bcf2@nixpkgs.nixlore.dev>
-In-Reply-To: <234651@nixpkgs.nixlore.dev>
-References: <234651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cage: add environment config
+Date: Sun, 28 May 2023 17:37:37 +0000
+Message-ID: <234652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651/commits/bbdf8601bcf2a7e733d5ef2552109a5d8d5a44ce
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234652
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add "Fixed-point arguments of build helpers" chapter in "Builde helpers" part.
+###### Description of changes
 
-Co-authored-by: nicoo <nicoo@mur.at>
-Co-authored-by: Silvan Mosberger <github@infinisil.com>
-Co-authored-by: Valentin Gagarin <valentin.gagarin@tweag.io>
-Co-authored-by: Lin Jian <me@linj.tech>
-Co-authored-by: Philip Taron <philip.taron@gmail.com>
+cage has a bunch of configuration options via environment, so add a simple extraEnvironment variable that maps to the systemd unit.
+
+Also, set [WLR_LIBINPUT_NO_DEVICES](https://github.com/swaywm/wlroots/blob/master/docs/env_vars.md#libinput-backend) to 1 by default. This allows launching without any input devices, which I believe makes sense for a kiosk system.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- doc/build-helpers.md                          |  1 +
- .../fixed-point-arguments.chapter.md          | 74 +++++++++++++++++++
- doc/redirects.json                            |  9 +++
- 3 files changed, 84 insertions(+)
- create mode 100644 doc/build-helpers/fixed-point-arguments.chapter.md
-
-diff --git a/doc/build-helpers.md b/doc/build-helpers.md
-index 010665484cfd..a9df144bacbf 100644
---- a/doc/build-helpers.md
-+++ b/doc/build-helpers.md
-@@ -17,6 +17,7 @@ There is no uniform interface for build helpers.
- [Language- or framework-specific build helpers](#chap-language-support) usually follow the style of `stdenv.mkDerivation`, which accepts an attribute set or a fixed-point function taking an attribute set.
- 
- ```{=include=} chapters
-+build-helpers/fixed-point-arguments.chapter.md
- build-helpers/fetchers.chapter.md
- build-helpers/trivial-build-helpers.chapter.md
- build-helpers/testers.chapter.md
-diff --git a/doc/build-helpers/fixed-point-arguments.chapter.md b/doc/build-helpers/fixed-point-arguments.chapter.md
-new file mode 100644
-index 000000000000..948473acd48b
---- /dev/null
-+++ b/doc/build-helpers/fixed-point-arguments.chapter.md
-@@ -0,0 +1,74 @@
-+# Fixed-point arguments of build helpers {#chap-build-helpers-finalAttrs}
-+
-+As mentioned in the beginning of this part, `stdenv.mkDerivation` could alternatively accept a fixed-point function. The input of such function, typically named `finalAttrs`, is expected to be the final state of the attribute set.
-+A build helper like this is said to accept **fixed-point arguments**.
-+
-+Build helpers don't always support fixed-point arguments yet, as support in [`stdenv.mkDerivation`](#mkderivation-recursive-attributes) was first included in Nixpkgs 22.05.
-+
-+## Defining a build helper with `lib.extendMkDerivation` {#sec-build-helper-extendMkDerivation}
-+
-+Developers can use the Nixpkgs library function [`lib.customisation.extendMkDerivation`](#function-library-lib.customisation.extendMkDerivation) to define a build helper supporting fixed-point arguments from an existing one with such support, with an attribute overlay similar to the one taken by [`<pkg>.overrideAttrs`](#sec-pkg-overrideAttrs).
-+
-+Beside overriding, `lib.extendMkDerivation` also supports `excludeDrvArgNames` to optionally exclude some arguments in the input fixed-point argumnts from passing down the base build helper (specified as `constructDrv`).
-+
-+:::{.example #ex-build-helpers-extendMkDerivation}
-+
-+# Example definition of `mkLocalDerivation` extended from `stdenv.mkDerivation` with `lib.extendMkDerivation`
-+
-+We want to define a build helper named `mkLocalDerivation` that builds locally without using substitutes by default.
-+
-+Instead of taking a plain attribute set,
-+
-+```nix
-+{
-+  preferLocalBuild ? true,
-+  allowSubstitute ? false,
-+  specialArg ? (_: false),
-+  ...
-+}@args:
-+
-+stdenv.mkDerivation (
-+  removeAttrs [
-+    # Don't pass specialArg into mkDerivation.
-+    "specialArg"
-+  ] args
-+  // {
-+    # Arguments to pass
-+    inherit preferLocalBuild allowSubstitute;
-+    # Some expressions involving specialArg
-+    greeting = if specialArg "hi" then "hi" else "hello";
-+  }
-+)
-+```
-+
-+we could define with `lib.extendMkDerivation` an attribute overlay to make the result build helper also accepts the the attribute set's fixed point passing to the underlying `stdenv.mkDerivation`, named `finalAttrs` here:
-+
-+```nix
-+lib.extendMkDerivation {
-+  constructDrv = stdenv.mkDerivation;
-+  excludeDrvArgNames = [
-+    # Don't pass specialArg into mkDerivation.
-+    "specialArg"
-+  ];
-+  extendDrvArgs =
-+    finalAttrs:
-+    {
-+      preferLocalBuild ? true,
-+      allowSubstitute ? false,
-+      specialArg ? (_: false),
-+      ...
-+    }@args:
-+    {
-+      # Arguments to pass
-+      inherit
-+        preferLocalBuild
-+        allowSubstitute
-+        ;
-+      # Some expressions involving specialArg
-+      greeting = if specialArg "hi" then "hi" else "hello";
-+    };
-+}
-+```
-+:::
-+
-+If one needs to apply extra changes to the result derivation, pass the derivation transformation function to `lib.extendMkDerivation` as `lib.customisation.extendMkDerivation { transformDrv = drv: ...; }`.
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 254e6ceb6fc6..9fc85ea8bbde 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -1,7 +1,13 @@
- {
-+  "chap-build-helpers-finalAttrs": [
-+    "index.html#chap-build-helpers-finalAttrs"
-+  ],
-   "chap-release-notes": [
-     "release-notes.html#chap-release-notes"
-   ],
-+  "ex-build-helpers-extendMkDerivation": [
-+    "index.html#ex-build-helpers-extendMkDerivation"
-+  ],
-   "neovim": [
-     "index.html#neovim"
-   ],
-@@ -38,6 +44,9 @@
-   "sec-allow-insecure": [
-     "index.html#sec-allow-insecure"
-   ],
-+  "sec-build-helper-extendMkDerivation": [
-+    "index.html#sec-build-helper-extendMkDerivation"
-+  ],
-   "sec-modify-via-packageOverrides": [
-     "index.html#sec-modify-via-packageOverrides"
-   ],
+GitHub: https://github.com/NixOS/nixpkgs/pull/234652
+base-commit: 6a43020bad038fb78d73b1807756e0cc9225f5ea
