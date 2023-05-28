@@ -1,103 +1,43 @@
-From: "Jacek Galowicz" <jacek@galowicz.de>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nixos/lib/test-driver: enable EFI variable reads at runtime"
-Date: Sun, 28 May 2023 11:06:06 +0000
-Message-ID: <234599.patch.b4b45ee6d2aa@nixpkgs.nixlore.dev>
-In-Reply-To: <234599@nixpkgs.nixlore.dev>
-References: <234599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5: update patches
+Date: Sun, 28 May 2023 11:06:28 +0000
+Message-ID: <234600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234599/commits/b4b45ee6d2aa15441f80d96883c10d91b1e08a5d
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234600
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/test-driver/test_driver/efi.py     | 31 --------------------
- nixos/lib/test-driver/test_driver/machine.py | 28 ------------------
- 2 files changed, 59 deletions(-)
- delete mode 100644 nixos/lib/test-driver/test_driver/efi.py
+###### Description of changes
 
-diff --git a/nixos/lib/test-driver/test_driver/efi.py b/nixos/lib/test-driver/test_driver/efi.py
-deleted file mode 100644
-index 05d5d85e3958..000000000000
---- a/nixos/lib/test-driver/test_driver/efi.py
-+++ /dev/null
-@@ -1,31 +0,0 @@
--from enum import IntEnum
--
--class EfiVariableAttributes(IntEnum):
--    NonVolatile = 0x01
--    BootServiceAccess = 0x02
--    RuntimeAccess = 0x04
--    HardwareErrorRecord = 0x08
--    AuthenticatedWriteAccess = 0x10
--    TimeBasedAuthenticatedWriteAccess = 0x20
--    AppendWrite = 0x40
--    EnhancedAuthenticatedAccess = 0x80
--
--class EfiVariable:
--    """
--        An EFI variable represented by its attributes and raw value in bytes.
--        Generally, the value is not encoded in UTF-8, but UCS-2 or UTF-16-LE.
--    """
--    attributes: EfiVariableAttributes
--    value: bytes
--
--    def __init__(self, value: bytes, attributes: bytes):
--        self.value = value
--        self.attributes = EfiVariableAttributes(attributes)
--
--    def value_as_null_terminated_string(self, encoding: str = 'utf-16-le'):
--        """
--            Most often, variables are encoded with a null-terminated \x00.
--            This function gives you the string in a default encoding of UTF-16-LE
--            stripped of the null terminator.
--        """
--        return self.value.decode(encoding).rstrip('\x00')
-diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
-index ec36c05cbbbf..3673271798a8 100644
---- a/nixos/lib/test-driver/test_driver/machine.py
-+++ b/nixos/lib/test-driver/test_driver/machine.py
-@@ -17,7 +17,6 @@ import tempfile
- import threading
- import time
- 
--from test_driver.efi import EfiVariable
- from test_driver.logger import rootlog
- 
- CHAR_TO_KEY = {
-@@ -1035,33 +1034,6 @@ class Machine:
-         """
-         self.send_monitor_command(f"hostfwd_add tcp::{host_port}-:{guest_port}")
- 
--    def running_under_uefi(self) -> bool:
--        """
--        Returns True if the current environment is running under UEFI, False otherwise.
--        This is achieved by inspecting by the existence of /sys/firmware/efi.
--        """
--        rc, _ = self.execute("test -d /sys/firmware/efi")
--        return (rc == 0)
--
--
--    def read_efi_variable_from_sysfs(self, guid: str, variable_name: str) -> EfiVariable | None:
--        """
--        Read an EFI variable located in efivars sysfs if available.
--        Returns None if the EFI variable does not exist.
--        Raises an assertion error if we are not running under an UEFI environment.
--        """
--        assert self.running_under_uefi(), "This machine is not detected under an UEFI environment"
--        rc, raw_attributes_and_value = self.execute(f"base64 /sys/firmware/efi/efivars/{variable_name}-{guid}")
--        if rc != 0: return None
--        # The return value is a string which is in reality a disguised bytes, we re-encode it properly
--        # using raw_unicode_escape keeping all the escapes properly.
--        # This is not guaranteed to work for all the cases but is good enough for UTF-8/UTF-16 usecases.
--        attributes_and_value = base64.b64decode(raw_attributes_and_value)
--        # First 4 bytes are attributes: https://www.kernel.org/doc/html/latest/filesystems/efivarfs.html
--        attributes = attributes_and_value[:4]
--        value = attributes_and_value[4:]
--        return EfiVariable(value=value, attributes=attributes)
--
-     def block(self) -> None:
-         """Make the machine unreachable by shutting down eth1 (the multicast
-         interface used to talk to the other VMs).  We keep eth0 up so that
+Pull in some qtbase security fixes:
+
+https://invent.kde.org/qt/qt/qtbase/-/commit/a196623892558623e467f20b67edb78794252a09
+https://invent.kde.org/qt/qt/qtbase/-/commit/e6c8aa2426ef5bd575f85aae530322b145b49006
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234600
+base-commit: 19efa11381a6f57781e565e96c06f9deaef9d8eb
