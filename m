@@ -1,41 +1,86 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.aioairzone-cloud: init at 0.1.6
-Date: Sun, 28 May 2023 20:16:17 +0000
-Message-ID: <234681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.aioairzone-cloud: init at 0.1.6
+Date: Sun, 28 May 2023 20:16:18 +0000
+Message-ID: <234681.patch.263d6986a8b5@nixpkgs.nixlore.dev>
+In-Reply-To: <234681@nixpkgs.nixlore.dev>
+References: <234681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234681/commits/263d6986a8b5131aaa4c3a5e13714652cfd01870
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Library to control Airzone via Cloud API
-
-https://github.com/Noltari/aioairzone-cloud
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234681
-base-commit: c7dabbffaaa6bb54f480c8dcc0a9f7f23445eaa4
+ .../aioairzone-cloud/default.nix              | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioairzone-cloud/default.nix
+
+diff --git a/pkgs/development/python-modules/aioairzone-cloud/default.nix b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+new file mode 100644
+index 000000000000..82e3576e9f47
+--- /dev/null
++++ b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, setuptools
++, wheel
++}:
++
++buildPythonPackage rec {
++  pname = "aioairzone-cloud";
++  version = "0.1.6";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "Noltari";
++    repo = "aioairzone-cloud";
++    rev = "refs/tags/${version}";
++    hash = "sha256-9VLjZaIru3FRZyovZ4j8ks7lNZOft2bwAzDodTdqjH0=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  pythonImportsCheck = [
++    "aioairzone_cloud"
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Library to control Airzone via Cloud API";
++    homepage = "https://github.com/Noltari/aioairzone-cloud";
++    changelog = "https://github.com/Noltari/aioairzone-cloud/releases/tag/${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e663e10f2660..50536ed8443b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -126,6 +126,8 @@ self: super: with self; {
+ 
+   aioairzone = callPackage ../development/python-modules/aioairzone { };
+ 
++  aioairzone-cloud = callPackage ../development/python-modules/aioairzone-cloud { };
++
+   aioairq = callPackage ../development/python-modules/aioairq { };
+ 
+   aioaladdinconnect = callPackage ../development/python-modules/aioaladdinconnect { };
