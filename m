@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guile-opengl: 0.1.0 -> 0.2.0
-Date: Sun, 28 May 2023 10:25:58 +0000
-Message-ID: <234594.patch.77a6bb0c9ee8@nixpkgs.nixlore.dev>
-In-Reply-To: <234594@nixpkgs.nixlore.dev>
-References: <234594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-ndn: init at 0.3-3
+Date: Sun, 28 May 2023 10:36:43 +0000
+Message-ID: <234582.c1566075969@nixpkgs.nixlore.dev>
+In-Reply-To: <234582@nixpkgs.nixlore.dev>
+References: <234582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234594/commits/77a6bb0c9ee82fa406c2177e3bd2aad31c6d4cdc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234582#issuecomment-1566075969
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/guile-modules/guile-opengl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 234582` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/guile-modules/guile-opengl/default.nix b/pkgs/development/guile-modules/guile-opengl/default.nix
-index 437af0f4edf2..efbb23cf71f5 100644
---- a/pkgs/development/guile-modules/guile-opengl/default.nix
-+++ b/pkgs/development/guile-modules/guile-opengl/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "guile-opengl";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
--    hash = "sha256-NdK5UwUszX5B0kKbynG8oD2PCKIGpZ1x91ktBDvpDo8=";
-+    hash = "sha256-uPCH7CiCPQmfuELDupQQS7BPqecIFmSHpHGYnhwXbGU=";
-   };
- 
-   nativeBuildInputs = [
+  2 packages built:
+
+- python310Packages.python-ndn
+- python310Packages.python-ndn.dist
