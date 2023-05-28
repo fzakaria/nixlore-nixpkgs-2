@@ -1,39 +1,27 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dtc: 1.6.1 -> 1.7.0
-Date: Sun, 28 May 2023 00:04:10 +0000
-Message-ID: <234527.c1565749237@nixpkgs.nixlore.dev>
-In-Reply-To: <234527@nixpkgs.nixlore.dev>
-References: <234527@nixpkgs.nixlore.dev>
+Date: Sun, 28 May 2023 00:12:24 +0000
+Message-ID: <234527.rc1208204749@nixpkgs.nixlore.dev>
+In-Reply-To: <234527.patch.8f4d39a46aae@nixpkgs.nixlore.dev>
+References: <234527@nixpkgs.nixlore.dev> <234527.patch.8f4d39a46aae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234527#issuecomment-1565749237
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234527#discussion_r1208204749
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234527` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
+> @@ -14,44 +16,61 @@
+> [...]
+> +    (fetchpatch {
+> +      url = "https://github.com/dgibson/dtc/commit/64a907f08b9bedd89833c1eee674148cff2343c6.patch";
+> +      sha256 = "sha256-p2KGS5GW+3uIPgXfuIx6aDC54csM+5FZDkK03t58AL8=";
+> +    })
+> +
+> +    # Fix version in libfdt/meson.build
+> +    (fetchpatch {
+> +      url = "https://github.com/dgibson/dtc/pull/95/commits/723545ebe9933b90ea58dc125e4987c6bcb04ade.patch";
 
-  21 packages built:
-
-- argononed
-- bareboxTools
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- dt-schema (python310Packages.dtschema)
-- dt-schema.dist (python310Packages.dtschema.dist)
-- dtc
-- fwts
-- python310Packages.libfdt
-- python311Packages.dtschema
-- python311Packages.dtschema.dist
-- python311Packages.libfdt
-- restool
-- spike
-- sunxi-tools
-- ubootQemuX86
-- ubootTools
+Why some are in /pull but others in /commit?
