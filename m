@@ -1,36 +1,40 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hidapi: 0.13.1 -> 0.14.0
-Date: Sun, 28 May 2023 11:45:44 +0000
-Message-ID: <234606.patch.4d83d2c5b099@nixpkgs.nixlore.dev>
-In-Reply-To: <234606@nixpkgs.nixlore.dev>
-References: <234606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/test-driver: fix formatting
+Date: Sun, 28 May 2023 11:52:00 +0000
+Message-ID: <234607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234606/commits/4d83d2c5b099bcc46a332f8f4079ed03efa76a49
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234607
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hidapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/hidapi/default.nix b/pkgs/development/python-modules/hidapi/default.nix
-index bbbcdfb5267d..6805afc7c77c 100644
---- a/pkgs/development/python-modules/hidapi/default.nix
-+++ b/pkgs/development/python-modules/hidapi/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "hidapi";
--  version = "0.13.1";
-+  version = "0.14.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "99b18b28ec414ef9b604ddaed08182e486a400486f31ca56f61d537eed1d17cf";
-+    sha256 = "a7cb029286ced5426a381286526d9501846409701a29c2538615c3d1a612b8be";
-   };
- 
-   nativeBuildInputs = lib.optionals stdenv.isDarwin [ xcbuild ];
+This (#234513) caused the test driver to fail to build.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234607
+base-commit: 548be9d79de4d6874258194244a4892c6a1b1680
