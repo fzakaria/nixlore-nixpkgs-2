@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.05] binutils: fix CVE-2023-1972
-Date: Sun, 28 May 2023 23:11:52 +0000
-Message-ID: <234361.c1566297469@nixpkgs.nixlore.dev>
-In-Reply-To: <234361@nixpkgs.nixlore.dev>
-References: <234361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.1.819 -> 1.1.826
+Date: Sun, 28 May 2023 23:20:50 +0000
+Message-ID: <234538.merged.1685316050@nixpkgs.nixlore.dev>
+In-Reply-To: <234538@nixpkgs.nixlore.dev>
+References: <234538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234361#issuecomment-1566297469
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234538
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built `binutils`, `pkgsCross.aarch64-multiplatform` & `pkgsStatic` variants, nixos x86_64. Also `curl`.
+Merged into master as ef6c4410f47626310fdb48fbf053188ca493d8b2.
