@@ -1,45 +1,18 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.python-roborock: add input for darwin
-Date: Sun, 28 May 2023 21:25:18 +0000
-Message-ID: <234692.patch.c83e8717e810@nixpkgs.nixlore.dev>
-In-Reply-To: <234692@nixpkgs.nixlore.dev>
-References: <234692@nixpkgs.nixlore.dev>
+Subject: Re: Package request: whoogle-search
+Date: Sun, 28 May 2023 21:26:01 +0000
+Message-ID: <234618.c1566269876@nixpkgs.nixlore.dev>
+In-Reply-To: <234618@nixpkgs.nixlore.dev>
+References: <234618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234692/commits/c83e8717e8102bfe6362fd6ee08b7b77b317b378
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234618#issuecomment-1566269876
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-roborock/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Closing in favor of #167245; it already has an open PR, but it sounds like it got bogged down waiting for a merge: 
+- #167249
 
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index 806f14527cd5..6526aab935b7 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , aiohttp
- , async-timeout
- , buildPythonPackage
-@@ -9,6 +10,7 @@
- , paho-mqtt
- , poetry-core
- , pycryptodome
-+, pycryptodomex
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-@@ -40,6 +42,8 @@ buildPythonPackage rec {
-     dacite
-     paho-mqtt
-     pycryptodome
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    pycryptodomex
-   ];
- 
-   nativeCheckInputs = [
+Hopefully it isn't too hard to either get that PR over the line, or fork it and create a new one.
