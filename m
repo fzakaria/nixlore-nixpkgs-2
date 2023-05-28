@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.9.294 -> 1.9.338
-Date: Wed, 24 May 2023 12:33:45 +0000
-Message-ID: <189537.closed.1684931625@nixpkgs.nixlore.dev>
-In-Reply-To: <189537@nixpkgs.nixlore.dev>
-References: <189537@nixpkgs.nixlore.dev>
+Subject: Re: build-fhs-userenv-bubblewrap: handle roaming CIFS filesystems mounted in a root subdir
+Date: Sun, 28 May 2023 02:06:55 +0000
+Message-ID: <189160.c1565799047@nixpkgs.nixlore.dev>
+In-Reply-To: <189160@nixpkgs.nixlore.dev>
+References: <189160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189537
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189160#issuecomment-1565799047
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yeah, this is really annoying. I can't run Steam on my laptop because my NAS is powered off and the laptop has an NFS automount for the NAS. :man_facepalming: 
+
+```
+❯ steam
+bwrap: Can't bind mount /oldroot/mnt on /newroot/mnt: Unable to apply mount flags: remount "/newroot/mnt/nas": No such device
+```
