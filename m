@@ -1,17 +1,19 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] BeatSaberModManager: wrap with xdg-utils
-Date: Sun, 28 May 2023 20:40:43 +0000
-Message-ID: <234637.r1448411173@nixpkgs.nixlore.dev>
-In-Reply-To: <234637@nixpkgs.nixlore.dev>
-References: <234637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brakeman: 5.4.1 -> 6.0.0
+Date: Sun, 28 May 2023 20:42:58 +0000
+Message-ID: <234628.r1448413217@nixpkgs.nixlore.dev>
+In-Reply-To: <234628@nixpkgs.nixlore.dev>
+References: <234628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234637#pullrequestreview-1448411173
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234628#pullrequestreview-1448413217
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+tested on a project
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
