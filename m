@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BeatSaberModManager: xdg-utils required for OneClick support
-Date: Sun, 28 May 2023 14:46:56 +0000
-Message-ID: <234039.closed.1685285216@nixpkgs.nixlore.dev>
-In-Reply-To: <234039@nixpkgs.nixlore.dev>
-References: <234039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: fix diskless VMs (round 2)
+Date: Sun, 28 May 2023 15:00:29 +0000
+Message-ID: <233847.c1566167386@nixpkgs.nixlore.dev>
+In-Reply-To: <233847@nixpkgs.nixlore.dev>
+References: <233847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234039
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233847#issuecomment-1566167386
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This is failing for the exact same reasons as before `kbd.dev` is missing in the closure.
