@@ -1,64 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ariadne: fix build
-Date: Sun, 28 May 2023 22:47:19 +0000
-Message-ID: <234702.patch.e39ea12e3178@nixpkgs.nixlore.dev>
-In-Reply-To: <234702@nixpkgs.nixlore.dev>
-References: <234702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.apple_sdk_11_0: deprecate clang*Stdenv
+Date: Sun, 28 May 2023 22:51:23 +0000
+Message-ID: <234691.c1566291885@nixpkgs.nixlore.dev>
+In-Reply-To: <234691@nixpkgs.nixlore.dev>
+References: <234691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234702/commits/e39ea12e317807cf2af3f26f4889a838544bc228
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234691#issuecomment-1566291885
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the format and disable tests that require an unpackaged dependency.
----
- pkgs/development/python-modules/ariadne/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/ariadne/default.nix b/pkgs/development/python-modules/ariadne/default.nix
-index 9397cd7765c4..23d45893fe4f 100644
---- a/pkgs/development/python-modules/ariadne/default.nix
-+++ b/pkgs/development/python-modules/ariadne/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, hatchling
- , freezegun
- , graphql-core
- , opentracing
-@@ -17,7 +18,7 @@
- buildPythonPackage rec {
-   pname = "ariadne";
-   version = "0.18.1";
--  format = "setuptools";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -28,6 +29,10 @@ buildPythonPackage rec {
-     hash = "sha256-E7uC+l0Yjol8UPLF4CV+PN49tOUJXNUS5yYdF1oyfwU=";
-   };
- 
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-   propagatedBuildInputs = [
-     graphql-core
-     starlette
-@@ -55,6 +60,12 @@ buildPythonPackage rec {
-     "test_attempt_parse_non_json_request_body_raises_bad_request_error"
-   ];
- 
-+  disabledTestPaths = [
-+    # missing graphql-sync-dataloader test dep
-+    "tests/test_dataloaders.py"
-+    "tests/wsgi/test_configuration.py"
-+  ];
-+
-   meta = with lib; {
-     description = "Python library for implementing GraphQL servers using schema-first approach";
-     homepage = "https://ariadnegraphql.org";
+Darn, I accidentally pushed some other changes.
