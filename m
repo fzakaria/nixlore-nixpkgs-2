@@ -1,67 +1,41 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mutagen-compose: add patch for CVE-2023-30844
-Date: Sun, 28 May 2023 13:16:16 +0000
-Message-ID: <234621.patch.035a204d77ab@nixpkgs.nixlore.dev>
-In-Reply-To: <234621@nixpkgs.nixlore.dev>
-References: <234621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: 1.3.2 -> 1.3.3
+Date: Sun, 28 May 2023 13:16:46 +0000
+Message-ID: <234622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234621/commits/035a204d77ab8ad386b75c46c026ddb9adc6cb91
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234622
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../1.16.5-CVE-2023-30844.patch               | 24 +++++++++++++++++++
- pkgs/tools/misc/mutagen-compose/default.nix   |  6 ++++-
- 2 files changed, 29 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/misc/mutagen-compose/1.16.5-CVE-2023-30844.patch
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/mutagen-compose/1.16.5-CVE-2023-30844.patch b/pkgs/tools/misc/mutagen-compose/1.16.5-CVE-2023-30844.patch
-new file mode 100644
-index 000000000000..7ce597288ddf
---- /dev/null
-+++ b/pkgs/tools/misc/mutagen-compose/1.16.5-CVE-2023-30844.patch
-@@ -0,0 +1,24 @@
-+--- a/go.mod
-++++ b/go.mod
-+@@ -8,7 +8,7 @@ require (
-+ 	github.com/docker/compose/v2 v2.15.1
-+ 	github.com/docker/docker v20.10.20+incompatible
-+ 	github.com/mitchellh/mapstructure v1.5.0
-+-	github.com/mutagen-io/mutagen v0.16.5
-++	github.com/mutagen-io/mutagen v0.16.6
-+ 	github.com/spf13/cobra v1.6.1
-+ 	github.com/spf13/pflag v1.0.5
-+ )
-+--- a/go.sum
-++++ b/go.sum
-+@@ -431,8 +431,8 @@ github.com/mutagen-io/fsevents v0.0.0-20180903111129-10556809b434 h1:PYeqqury0vV
-+ github.com/mutagen-io/fsevents v0.0.0-20180903111129-10556809b434/go.mod h1:kmTyqetTEgYl9KF5JlHLKL6LXnhs2/oK5100pcMZRn8=
-+ github.com/mutagen-io/gopass v0.0.0-20170602182606-9a121bec1ae7 h1:0PaUmAw6e54jseSG0ob2U9P1p6p+Sppw3sanphmM4LY=
-+ github.com/mutagen-io/gopass v0.0.0-20170602182606-9a121bec1ae7/go.mod h1:MyZ/hSGB6tVRgiUqOL62QdM31Sy+B8hvbA1roNTHmOc=
-+-github.com/mutagen-io/mutagen v0.16.5 h1:mqMQFItJ6pJzKtVpQ3OJAH/g/TxW80mh+4lc4uxFEtI=
-+-github.com/mutagen-io/mutagen v0.16.5/go.mod h1:tZAhU0FIM0ZtFhlx1F4kzx2fZjNs0XAFHR4u8NLhJJ4=
-++github.com/mutagen-io/mutagen v0.16.6 h1:BirKTTueGD0qMvq4tjdq4GzQX1eIStvGriCLpMTcUy8=
-++github.com/mutagen-io/mutagen v0.16.6/go.mod h1:tZAhU0FIM0ZtFhlx1F4kzx2fZjNs0XAFHR4u8NLhJJ4=
-+ github.com/mwitkow/go-conntrack v0.0.0-20161129095857-cc309e4a2223/go.mod h1:qRWi+5nqEBWmkhHvq77mSJWrCKwh8bxhgT7d/eI7P4U=
-+ github.com/mwitkow/go-conntrack v0.0.0-20190716064945-2f068394615f/go.mod h1:qRWi+5nqEBWmkhHvq77mSJWrCKwh8bxhgT7d/eI7P4U=
-+ github.com/mxk/go-flowrate v0.0.0-20140419014527-cca7078d478f/go.mod h1:ZdcZmHo+o7JKHSa8/e818NopupXU1YMK5fe1lsApnBw=
-diff --git a/pkgs/tools/misc/mutagen-compose/default.nix b/pkgs/tools/misc/mutagen-compose/default.nix
-index f9b6f0f64e6c..8a589f8519be 100644
---- a/pkgs/tools/misc/mutagen-compose/default.nix
-+++ b/pkgs/tools/misc/mutagen-compose/default.nix
-@@ -11,7 +11,11 @@ buildGoModule rec {
-     sha256 = "sha256-Rn3aXwez/WUGpuRvA6lkuECchpYek8KDMh6xzZOV9v0=";
-   };
- 
--  vendorSha256 = "sha256-EkLeB2zUJkKCWsJxMiYHSDgr0/8X24MT0Jp0nuYebds=";
-+  patches = [
-+    ./1.16.5-CVE-2023-30844.patch
-+  ];
-+
-+  vendorSha256 = "sha256-LhZlwWVb3Xix7h6ja1UTBr/4Py6tNEZT/lMgBeUmrHA=";
- 
-   doCheck = false;
- 
+Changelog: https://github.com/nowrep/obs-vkcapture/releases/tag/v1.3.3
+Diff: https://github.com/nowrep/obs-vkcapture/compare/v1.3.2...v1.3.3
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234622
+base-commit: 498865b751b8b3712824907edee3be4731371eb9
