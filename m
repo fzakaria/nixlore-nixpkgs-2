@@ -1,15 +1,15 @@
-From: "andreaugustoaragao" <andreaugustoaragao@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `openjdk17` FTBFS on WSL2 specifically
-Date: Thu, 11 May 2023 20:12:07 +0000
-Message-ID: <204152.c1544613004@nixpkgs.nixlore.dev>
-In-Reply-To: <204152@nixpkgs.nixlore.dev>
-References: <204152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: add meta.mainProgram and changelog urls
+Date: Sun, 28 May 2023 06:31:27 +0000
+Message-ID: <204317.merged.1685255487@nixpkgs.nixlore.dev>
+In-Reply-To: <204317@nixpkgs.nixlore.dev>
+References: <204317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204152#issuecomment-1544613004
-X-GitHub-Login: andreaugustoaragao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204317
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, never mind. I'm having an issue with jetbrains.jdk, that has a dependency on CEF. I posted in an incorrect place. I opened a separate ticket. Please ignore.
+Merged into master as db508e06a1ee858582ab201b7c5ec819713b06d1.
