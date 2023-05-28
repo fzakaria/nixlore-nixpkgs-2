@@ -1,24 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bc-detect-secrets: 1.4.28 -> 1.4.29
-Date: Sun, 28 May 2023 20:15:12 +0000
-Message-ID: <234668.c1566249881@nixpkgs.nixlore.dev>
-In-Reply-To: <234668@nixpkgs.nixlore.dev>
-References: <234668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cage: add environment config
+Date: Sun, 28 May 2023 20:15:26 +0000
+Message-ID: <234652.c1566249924@nixpkgs.nixlore.dev>
+In-Reply-To: <234652@nixpkgs.nixlore.dev>
+References: <234652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234668#issuecomment-1566249881
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234652#issuecomment-1566249924
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234668` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> There are already some modules that also do this, so it's not without precedence.
 
-  6 packages built:
-
-- checkov
-- checkov.dist
-- python310Packages.bc-detect-secrets
-- python310Packages.bc-detect-secrets.dist
-- python311Packages.bc-detect-secrets
-- python311Packages.bc-detect-secrets.dist
+I suppose it's okay, but if we do it it should be called "environment", as attrsets are always merged in NixOS modules, so the "extra" is meaningless.  (And I think it should default to `{}`).
