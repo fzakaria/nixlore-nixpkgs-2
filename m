@@ -1,22 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd: 5.13 -> 5.14
-Date: Sun, 28 May 2023 02:27:52 +0000
-Message-ID: <234263.rc1208264087@nixpkgs.nixlore.dev>
-In-Reply-To: <234263.rc1208046086@nixpkgs.nixlore.dev>
-References: <234263@nixpkgs.nixlore.dev> <234263.rc1208046086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unfurl: init at 0.4.3
+Date: Sun, 28 May 2023 02:36:15 +0000
+Message-ID: <234101.merged.1685241375@nixpkgs.nixlore.dev>
+In-Reply-To: <234101@nixpkgs.nixlore.dev>
+References: <234101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234263#discussion_r1208264087
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234101
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-> @@ -98,6 +98,7 @@ buildGoModule rec {
->  
->    passthru.tests.lxd = nixosTests.lxd;
->    passthru.tests.lxd-nftables = nixosTests.lxd-nftables;
-> +  passthru.updateScript = ./update.sh;
-
-Well thanks for sharing. Better than my shell script for sure. :)
+Merged into master as 22c55e283061a3ce1ab0893c8e9acc46ab71f439.
