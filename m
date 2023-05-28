@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible_2_14: 2.14.5 -> 2.14.6; ansible_2_13: 2.13.9 -> 2.13.10
-Date: Sun, 28 May 2023 18:00:49 +0000
-Message-ID: <233442.c1566213754@nixpkgs.nixlore.dev>
-In-Reply-To: <233442@nixpkgs.nixlore.dev>
-References: <233442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {xmake-core-sv,tbox,xmake}: init
+Date: Sun, 28 May 2023 18:01:04 +0000
+Message-ID: <233523.rc1208614539@nixpkgs.nixlore.dev>
+In-Reply-To: <233523.patch.f1b6469e48aa@nixpkgs.nixlore.dev>
+References: <233523@nixpkgs.nixlore.dev> <233523.patch.f1b6469e48aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233442#issuecomment-1566213754
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233523#discussion_r1208614539
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #234657
+> diff --git a/pkgs/development/libraries/tbox/libtbox.pc.in b/pkgs/development/libraries/tbox/libtbox.pc.in
+> @@ -0,0 +1,10 @@
+> +prefix=@out@
+
+Please try to upstream it
