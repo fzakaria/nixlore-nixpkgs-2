@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylyzer: 0.0.27 -> 0.0.28
-Date: Sun, 28 May 2023 14:01:12 +0000
-Message-ID: <234569.merged.1685282472@nixpkgs.nixlore.dev>
-In-Reply-To: <234569@nixpkgs.nixlore.dev>
-References: <234569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seqtk: 1.3 -> 1.4
+Date: Sun, 28 May 2023 14:03:35 +0000
+Message-ID: <234572.r1448267660@nixpkgs.nixlore.dev>
+In-Reply-To: <234572@nixpkgs.nixlore.dev>
+References: <234572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234572#pullrequestreview-1448267660
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5597dad206788bc309eaa7c96264212559c4d84.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
