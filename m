@@ -1,32 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.public-inbox: extend sleep
-Date: Sun, 28 May 2023 16:41:47 +0000
-Message-ID: <234646.patch.ad31856bd90c@nixpkgs.nixlore.dev>
-In-Reply-To: <234646@nixpkgs.nixlore.dev>
-References: <234646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update http3 libraries
+Date: Sun, 28 May 2023 16:44:41 +0000
+Message-ID: <234645.c1566196498@nixpkgs.nixlore.dev>
+In-Reply-To: <234645@nixpkgs.nixlore.dev>
+References: <234645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234646/commits/ad31856bd90ca84443b706d4ed37763b254b4c77
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234645#issuecomment-1566196498
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5 seconds isn't reliably enough here on my system.
----
- nixos/tests/public-inbox.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/tests/public-inbox.nix b/nixos/tests/public-inbox.nix
-index 7de40400fcbf..232a688e221d 100644
---- a/nixos/tests/public-inbox.nix
-+++ b/nixos/tests/public-inbox.nix
-@@ -201,7 +201,7 @@ in
- 
-       This is a testing mail.
-     ''}")
--    machine.sleep(5)
-+    machine.sleep(10)
-     machine.succeed("curl -L 'https://machine.${domain}/inbox/repo1/repo1@root-1/T/#u' | grep 'This is a testing mail.'")
- 
-     # Read a mail through public-inbox-imapd
+I believe this would better go to `staging-next`.  It shouldn't be a big rebuild, and it's where the curl update is currently.
