@@ -1,61 +1,20 @@
-From: "Stefan Schroeder" <ondekoza@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Conv tabs to spaces in nix-file
-Date: Sun, 28 May 2023 18:00:17 +0000
-Message-ID: <234656.patch.e749c80a062f@nixpkgs.nixlore.dev>
-In-Reply-To: <234656@nixpkgs.nixlore.dev>
-References: <234656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] ansible_2_14: 2.14.5 -> 2.14.6; ansible_2_13: 2.13.9 -> 2.13.10
+Date: Sun, 28 May 2023 18:00:48 +0000
+Message-ID: <234657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234656/commits/e749c80a062f773fd394837e3d391be1753573cf
-X-GitHub-Login: StefanSchroeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234657
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ttfsample/default.nix | 32 +++++++++++++--------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #233442.
 
-diff --git a/pkgs/tools/misc/ttfsample/default.nix b/pkgs/tools/misc/ttfsample/default.nix
-index d84b93e20c27..8d52b222dd9a 100644
---- a/pkgs/tools/misc/ttfsample/default.nix
-+++ b/pkgs/tools/misc/ttfsample/default.nix
-@@ -1,22 +1,22 @@
- { buildGoModule , fetchFromGitHub , lib
- }:
- buildGoModule rec {
--	pname = "ttfsample";
--	version = "0.3.0";
-+        pname = "ttfsample";
-+        version = "0.3.0";
- 
--	src = fetchFromGitHub {
--		owner = "StefanSchroeder";
--		repo = "ttfsample";
--		rev = "${version}";
--		hash = "sha256-qB6n0xaBvjmBOOId4SLjc5Oi59DbtvLdSUw98AZcn0o=";
-+        src = fetchFromGitHub {
-+                owner = "StefanSchroeder";
-+                repo = "ttfsample";
-+                rev = "${version}";
-+                hash = "sha256-qB6n0xaBvjmBOOId4SLjc5Oi59DbtvLdSUw98AZcn0o=";
- 
--	};
--	vendorSha256 = "sha256-7kse3MYIj3Q0WL/fgR6TFmMGNQUSKuJM7+IqB83rwFY=";
--	meta = with lib; {
--		description = "Create images of fonts";
--		homepage = "https://github.com/StefanSchroeder/ttfsample";
--		license = licenses.mit;
--		maintainers = with maintainers; [ stefanschroeder ];
--		mainProgram = "ttfsample";
--	};
-+        };
-+        vendorSha256 = "sha256-7kse3MYIj3Q0WL/fgR6TFmMGNQUSKuJM7+IqB83rwFY=";
-+        meta = with lib; {
-+                description = "Create images of fonts";
-+                homepage = "https://github.com/StefanSchroeder/ttfsample";
-+                license = licenses.mit;
-+                maintainers = with maintainers; [ stefanschroeder ];
-+                mainProgram = "ttfsample";
-+        };
- }
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234657
+base-commit: 1f0296a3c2e9ee629192a6a88f5ea802bc841a22
