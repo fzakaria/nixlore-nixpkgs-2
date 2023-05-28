@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimer: 4.1.0 -> 4.2.0
-Date: Sun, 28 May 2023 14:34:03 +0000
-Message-ID: <234565.merged.1685284443@nixpkgs.nixlore.dev>
-In-Reply-To: <234565@nixpkgs.nixlore.dev>
-References: <234565@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_accountsservice:_22.08.8_=E2=86=92_23.13.9?=
+Date: Sun, 28 May 2023 14:35:28 +0000
+Message-ID: <234592.r1448277645@nixpkgs.nixlore.dev>
+In-Reply-To: <234592@nixpkgs.nixlore.dev>
+References: <234592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234565
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234592#pullrequestreview-1448277645
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5e80261a5ef70dd008fd7ff4f6470a41b19b287.
+Approved.
+
+LGTM, did not test.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
