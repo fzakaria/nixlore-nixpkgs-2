@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libad9361: 0.2 -> 0.3
-Date: Sun, 28 May 2023 07:26:15 +0000
-Message-ID: <234550.merged.1685258775@nixpkgs.nixlore.dev>
-In-Reply-To: <234550@nixpkgs.nixlore.dev>
-References: <234550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antidote: init at 1.8.6
+Date: Sun, 28 May 2023 07:29:38 +0000
+Message-ID: <234462.c1565963788@nixpkgs.nixlore.dev>
+In-Reply-To: <234462@nixpkgs.nixlore.dev>
+References: <234462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234550
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234462#issuecomment-1565963788
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7493ad2ef858e3b77a35aa6ecc3d0ca4fa76aeb.
+You should consider adding yourself as a [package maintainer in the meta attributes](https://nixos.org/manual/nixpkgs/unstable/#var-meta-maintainers).
