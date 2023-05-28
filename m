@@ -1,28 +1,55 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "jhvst" <jhvst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-ndn: init at 0.3-3
-Date: Sun, 28 May 2023 11:22:19 +0000
-Message-ID: <234582.rc1208515191@nixpkgs.nixlore.dev>
-In-Reply-To: <234582.patch.8bfc55497106@nixpkgs.nixlore.dev>
-References: <234582@nixpkgs.nixlore.dev> <234582.patch.8bfc55497106@nixpkgs.nixlore.dev>
+Subject: himalaya: notmuch-backend not built despite feature set true
+Date: Sun, 28 May 2023 11:31:31 +0000
+Message-ID: <234604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234582#discussion_r1208515191
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234604
+X-GitHub-Login: jhvst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-ndn/default.nix b/pkgs/development/python-modules/python-ndn/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "named-data";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-+kWhUNu65yQMHP4m/86j0XqrZGrvtkYOLeLKXjzRhpY=";
-> +  };
-> +
-> +  disabled = pythonOlder "3.8";
+### Describe the bug
 
-It seems that the upstream requires 3.9 or higher.
-https://github.com/named-data/python-ndn/blob/1725b13d4c34afe1dca6615b6338bb3edb846c88/setup.cfg#L37
+Seemingly, `cargoBuildFlags = [ "--features=notmuch-backend" ];` has to be set for `notmuch` feature to be enabled.
+
+However, even after this is set, and when `notmuch` works for a given mailbox, opening `himalaya` shows no results.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. create an overlay in which `withNotmuchBackend` is set to true
+2. there will be an error saying that `notmuch` is not a valid backend
+3. create an overlay that sets `cargoBuildFlags`, and it now 2. disappears, but no mail is shown
+
+### Expected behavior
+
+After enabling the feature flag, I would expect `notmuch` to be built, specifically, I don't expect 2. to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+
+Connected to https://github.com/nix-community/home-manager/issues/2888
+
+### Notify maintainers
+
+@soywod @toastal @yanganto
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.5.0, macOS 13.4`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixpkgs"`
+ - channels(juuso): `"darwin, home-manager, nixpkgs"`
+ - nixpkgs: `/Users/juuso/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/234604
