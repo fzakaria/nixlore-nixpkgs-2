@@ -1,17 +1,17 @@
-From: "hxtmdev" <hxtmdev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskspooler: remove due to replication of ts
-Date: Sat, 27 May 2023 07:49:54 +0000
-Message-ID: <154288.c1565256729@nixpkgs.nixlore.dev>
-In-Reply-To: <154288@nixpkgs.nixlore.dev>
-References: <154288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] modelio: init at 5.1.0
+Date: Sun, 28 May 2023 22:49:21 +0000
+Message-ID: <154188.c1566291229@nixpkgs.nixlore.dev>
+In-Reply-To: <154188@nixpkgs.nixlore.dev>
+References: <154188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154288#issuecomment-1565256729
-X-GitHub-Login: hxtmdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154188#issuecomment-1566291229
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Is there any reason why some aliases are prefixed with an explicit `pkgs.` and some aren't?
+https://discourse.nixos.org/t/prs-in-distress/3604/60
