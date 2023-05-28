@@ -1,44 +1,79 @@
-From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
+From: "Stefan Schroeder" <ondekoza@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] New package: tools/misc/ttfsample v0.3.0
-Date: Sun, 28 May 2023 18:00:14 +0000
-Message-ID: <234656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] New package tools/misc/ttfsample incl new maintainer
+Date: Sun, 28 May 2023 18:00:15 +0000
+Message-ID: <234656.patch.d511253718c8@nixpkgs.nixlore.dev>
+In-Reply-To: <234656@nixpkgs.nixlore.dev>
+References: <234656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234656/commits/d511253718c88e252bf1addf1d065b83b9e4d575
 X-GitHub-Login: StefanSchroeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a new package, ttfsample, a cli tool which creates a PNG image for a TTF or OTF font, written in Golang.
-This is the first package by  the owner and author.
-Tools has no other homepage than github: https://github.com/StefanSchroeder/ttfsample 
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [n.a.] (Package updates) Added a release notes entry if the change is major or breaking
-  - [n.a. ] (Module updates) Added a release notes entry if the change is significant
-  - [n.a.] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@fricklerhandwerk
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234656
-base-commit: 5996187504b67d4d8d2359cc3fd397769b4028d2
+ maintainers/maintainer-list.nix       |  6 ++++++
+ pkgs/tools/misc/ttfsample/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 3 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/misc/ttfsample/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 93ffb6426502..8d100e16f1ee 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15026,6 +15026,12 @@
+     githubId = 203168;
+     name = "Stefan Fehrenbach";
+   };
++  stefanschroeder = {
++    email = "ondekoza@gmail.com";
++    github = "StefanSchroeder";
++    githubId = 1130199;
++    name = "Stefan Schroeder";
++  };
+   stehessel = {
+     email = "stephan@stehessel.de";
+     github = "stehessel";
+diff --git a/pkgs/tools/misc/ttfsample/default.nix b/pkgs/tools/misc/ttfsample/default.nix
+new file mode 100644
+index 000000000000..614b0ddfcfdb
+--- /dev/null
++++ b/pkgs/tools/misc/ttfsample/default.nix
+@@ -0,0 +1,22 @@
++{ buildGoModule , fetchFromGitHub , lib
++}:
++buildGoModule rec {
++	pname = "ttfsample";
++	version = "0.3.0";
++
++	src = fetchFromGitHub {
++		owner = "StefanSchroeder";
++		repo = "ttfsample";
++		rev = "${version}";
++		sha256 = "sha256-qB6n0xaBvjmBOOId4SLjc5Oi59DbtvLdSUw98AZcn0o=";
++
++	};
++	vendorSha256 = "sha256-7kse3MYIj3Q0WL/fgR6TFmMGNQUSKuJM7+IqB83rwFY=";
++	meta = with lib; {
++		description = "Create images of fonts";
++		homepage = "https://github.com/StefanSchroeder/ttfsample";
++		license = licenses.mit;
++		maintainers = with maintainers; [ stefanschroeder ];
++		mainProgram = "ttfsample";
++	};
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8cca9cc6d83d..d91c45da870b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1749,6 +1749,8 @@ with pkgs;
+ 
+   ttchat = callPackage ../tools/misc/ttchat { };
+ 
++  ttfsample = callPackage ../tools/misc/ttfsample { };
++
+   ukmm = callPackage ../tools/games/ukmm { };
+ 
+   unflac = callPackage ../tools/audio/unflac { };
