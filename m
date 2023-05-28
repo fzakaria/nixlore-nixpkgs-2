@@ -1,45 +1,20 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.breezy: 3.3.2 -> 3.3.3
-Date: Sun, 28 May 2023 07:12:55 +0000
-Message-ID: <234544.c1565951194@nixpkgs.nixlore.dev>
-In-Reply-To: <234544@nixpkgs.nixlore.dev>
-References: <234544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antidote: init at 1.8.6
+Date: Sun, 28 May 2023 07:18:43 +0000
+Message-ID: <234462.rc1208395214@nixpkgs.nixlore.dev>
+In-Reply-To: <234462.patch.ae9d6a042986@nixpkgs.nixlore.dev>
+References: <234462@nixpkgs.nixlore.dev> <234462.patch.ae9d6a042986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234544#issuecomment-1565951194
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234462#discussion_r1208395214
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/shells/zsh/antidote/default.nix b/pkgs/shells/zsh/antidote/default.nix
+> @@ -0,0 +1,29 @@
+> +
 
-  2 packages failed to build:
-
-- devpi-client
-- devpi-client.dist
-
-  22 packages built:
-
-- breezy (python310Packages.breezy)
-- breezy.dist (python310Packages.breezy.dist)
-- cabal2nix
-- dep2nix
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- haskellPackages.cabal2nix-unstable
-- hydra_unstable
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- nix-update-source.dist
-- python310Packages.check-manifest
-- python310Packages.check-manifest.dist
-- python311Packages.breezy
-- python311Packages.breezy.dist
-- python311Packages.check-manifest
-- python311Packages.check-manifest.dist
-- vcstool
-- vcstool.dist
+```suggestion
+```
