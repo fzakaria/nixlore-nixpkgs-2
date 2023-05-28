@@ -1,15 +1,17 @@
-From: "jeholliday" <jeholliday@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: podman: container dns not resolving
-Date: Sat, 27 May 2023 21:42:09 +0000
-Message-ID: <226365.c1565696237@nixpkgs.nixlore.dev>
-In-Reply-To: <226365@nixpkgs.nixlore.dev>
-References: <226365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] master_me: init at 1.2.0
+Date: Sun, 28 May 2023 11:08:26 +0000
+Message-ID: <226373.c1566088704@nixpkgs.nixlore.dev>
+In-Reply-To: <226373@nixpkgs.nixlore.dev>
+References: <226373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226365#issuecomment-1565696237
-X-GitHub-Login: jeholliday
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226373#issuecomment-1566088704
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing this issue too. I think that the DNS requests from the containers are being blocked by the firewall. For a quick solution I found that I could get DNS to work by adding `networking.firewall.trustedInterfaces = [ "podman0" ];` to my configuration. I'm not sure if there is a better long-term solution.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2276
