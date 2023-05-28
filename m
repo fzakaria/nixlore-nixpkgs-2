@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "utybo" <utybo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv-migrate: add shell completions
-Date: Fri, 26 May 2023 10:47:41 +0000
-Message-ID: <233586.merged.1685098061@nixpkgs.nixlore.dev>
-In-Reply-To: <233586@nixpkgs.nixlore.dev>
-References: <233586@nixpkgs.nixlore.dev>
+Subject: Re: vscode crashes when moving a file via drag & drop
+Date: Sun, 28 May 2023 14:42:04 +0000
+Message-ID: <233576.c1566160551@nixpkgs.nixlore.dev>
+In-Reply-To: <233576@nixpkgs.nixlore.dev>
+References: <233576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233586
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233576#issuecomment-1566160551
+X-GitHub-Login: utybo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a83cb9c5594019a51d58345102de6de05606dabd.
+This might be related to the upstream issue https://github.com/microsoft/vscode/issues/156723
