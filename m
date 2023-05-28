@@ -1,143 +1,421 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_accountsservice:_22.08.8_=E2=86=92_23.13.9?=
-Date: Sun, 28 May 2023 09:57:52 +0000
-Message-ID: <234592@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_accountsservice:_22.08.8_=E2=86=92_23.13.9?=
+Date: Sun, 28 May 2023 09:57:53 +0000
+Message-ID: <234592.patch.798e1e0c65c3@nixpkgs.nixlore.dev>
+In-Reply-To: <234592@nixpkgs.nixlore.dev>
+References: <234592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234592/commits/798e1e0c65c35e66d35870abc4de2d7e63d722be
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay I never touch this package before, hopefully I am not breaking stuff.
-
 https://gitlab.freedesktop.org/accountsservice/accountsservice/-/compare/22.08.8...23.13.9
 
-Or the patched accountsservice: https://github.com/bobby285271/accountsservice/compare/22.08.8-patched..23.13.9-patched-unreviewed
-
-#### Commits prefixed with `tests`
-
-I don't think we run tests right now.
-
-- [ ] [`tests: fix the signature for the SetLocked call`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/fea3ecdc8e4877eb1960f5ec3ae319a3fd1aea26)
-- [ ] [`tests: fix invocation of AddUser`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/c588aea01bcc20353f8d28a78125e211bdc25097)
-- [ ] [`tests: Pass a correctly-formatted locale in tests`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/d1f28a70ed46499fa7e33918b25a5e7695b7aa9b)
-- [ ] [`tests: Add tests for new locale verification`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/6ac57af143aa023231e4851af5cc16f83f96644d) `meson.build`
-- [ ] [`tests: Add sufficient data to allow the daemon to run`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/1777c0393914880800a01ce146a56f975ca06f25)
-- [ ] [`tests: Add simple daemon test`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/b7aade9391ab49ff551fd60e6f5c7e63f93ffd1b) `meson.build`
-- [ ] [`tests: Add test for getting user data`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/93d3aaa2741aa74df5c6de3e23b60def1168b292)
-- [ ] [`tests: Add test for another invalid locale`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/068038f7876af3106851a1eb2b696ec89824e9a0)
-- [ ] [`tests: Add polkit support`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/69a6101faa46b5f6825f346271b1776e2ca912f0)
-- [ ] [`tests: Add test for setting invalid language`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/9f102a9c28537e87ad997010ad7c00f7935c9bad)
-- [ ] [`tests: Set locale from simple daemon test`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/7ba53f819e01e018eefdedef1a5ba4cc9d263e21)
-- [ ] [`tests: Add library tests for "Languages" property`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/6bbe1d22377ce0ccdaf5574cec98f178b67111c4)
-- [ ] [`tests: Add daemon tests for new Languages property`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/283a736b1fc3210820074d48eeb3e113d1e99f3d)
-- [ ] [`tests: Add test for GetUsersLanguages() method`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/defe78a4f77608053fe9e3bfaf26c2ad751e01ee)
-- [ ] [`tests: Support multiple users for user data`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/ed0021b9939ed702f6449948615e14c18cb5f93f)
-- [ ] [`tests: Add second user to test data`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/eeaa2d041ae64c51164e03a9335d8dcc28bf7c50)
-- [ ] [`tests: Fix tests for 2nd user`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/d1bdde95aab7bab193f06a0a1b9d0ac418772566)
-- [ ] [`tests: Fix dbusmock accountservice template user parameterization`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/c7554931bbb673316a2c5541e0de4ddf25495a2f)
-- [ ] [`tests: Add test for multiple in-flight get_user calls`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/24645afea0da48496914614b4c0f0ab1d3d743d5)
-
-#### Commits prefixed with `ci`
-
-Some of them also touches tests.
-
-- [ ] [`ci: Hide CI_JOB_JWT`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/24a22484111a156e3796175c54596bc19df776fe)
-- [ ] [`ci: Expose logs for the build too`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/477a05f2d1838a94d918afb123bfd44bbd23dc37)
-- [ ] [`ci: Install git so the version script actually works`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/41747b8d6c6512b8564f5fd3c9ccc65e7fc2e2c0)
-- [ ] [`ci: Run tests as a normal user`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/30316f99ee5c4c90e23c597a5482beea8519dd9e)
-- [ ] [`ci: Fail tests when some are skipped`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/cecc08d8afde162558000cc62055c88a35605947)
-- [ ] [`ci: Run test suite under valgrind`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/ce75232458fb901286ae24d94f917ad8686b5b9a)
-- [ ] [`ci: Make sure all locales are installed`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/90d9601b29e8b013a0821b63333fb9e677feec43)
-- [ ] [`ci: Fail run-tests if something fails`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/f4bf6ffe4d31cf3eedfa03f9c0b798ed8d42fb87)
-- [ ] [`ci: Only run ci stuff on merge requests`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/ca5cbab77b934ea899fbd230f7444231efe101d6)
-- [ ] [`ci: Do a coding style check`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/d25f48f44487d1ef14e46629d66faf8790698b65) `meson.build`
-- [ ] [`CI: Install systemd, for /usr/share/pkgconfig/systemd.pc`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/d3124929e027f00576f38b6f6213508e53739753)
-- [ ] [`CI: Fix build in a fork whose name is not accountsservice`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/47242308957afa7fb1f631e13a9049e9864862a7)
-- [ ] [`CI: Pass --gcov-ignore-parse-errors to gcovr`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/a929c4c12375817954bfaedb8ea13568fcbb8b11)
-
-#### Translations
-
-- [ ] [`Update hr.po`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/4e14a89d8a1bcf1fc6433b41e068e18e57c5a7bc)
-- [ ] [`Update Catalan translation`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/a763870139c1cc04f0f8042ce0859a33ef4d1212)
-- [ ] [`Update Hungarian translation`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/ca97a41fd56ba57f4f4479d31b80ed82b92406cd)
-- [ ] [`Update Hindi (hi) translation`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/a53bc047d9d641e8a414c976116cc40757da4455)
-- [ ] [`po: Update Georgian translation`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/1f1e67cafdde263b81033b535338bd85bd534808)
-- [ ] [`Update friulian translation`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/52df9d773bb285d2c66891722d31748da9ebf1f0)
-- [ ] [`Update POTFILES.in`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/c15cef7274866d2a750e9207305ea1ae1bf11365)
-
-#### Non-trivial commits
-
-- [x] [`daemon: Reload users less aggressively on wtmp changes`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/836a9135fe2d8fdc7d6de3a6d11fb9a5fd05f926)
-- [x] [`util: Drop spawn_with_login_uid function`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/aef0cf1379a07e7d9819b15ff1045a181043ac8b)
-- [x] [`user: Fix API docs to use neutral gender`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/4505bd3d1d2338c90f28db067b72c7a6c8f8fdb2)
-- [x] [`data: Fix possessives`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/05b09e6e14025ad8d5f9ef4c1c7831c683d4c51c)
-- [x] [`util: Add XPG locale verification function`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/e4488b3ead25ea413a915085e911df5918233daa)
-- [x] [`util: Add locale verification function`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/dd34d89b668254aa8b05192d396ab9f3069a0c28)
-- [x] [`user: Return an error when setting invalid language`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/bed11bbec1a4cf17ef504c71ce4c48036eb17786)
-- [x] [`user: Throw a warning for invalid locales`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/9c3345bd425b1c1ff01bfcca378633d125593d29)
-- [x] [`build: Fix warning about run_command() usage`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/48ba464c68e111fb701d9ddc5c8859cfdef5999f) `meson.build`
-- [x] [`all: Use pragma once`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/67d05e1ba9018eb0927634a38909fc19eeec28ca)
-- [x] [`user-classify: Remove unused password hash argument`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/c8c648a8fe9917c83241ffc217218564b6a85a59)
-- [x] [`README: Remove outdated INSTALL file`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/6d2bad606f53b3878cbdfc20b0eeb69e75d947cc)
-- [x] [`build: Fix cwd != srcdir in generate-version.sh`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/f4634024097680ebb7dd3555e84f44c2bba09f84)
-- [x] [`build: Add mocklibc subproject`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/3f96fa3133396d2c821cf665e8ca7a58669d1bfb) `meson.build`
-- [x] [`user: Add helper to allow overriding the root directory`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/952105f3d9580ba1e7a28907769a9cf575ce0c48) `meson.build`
-- [x] [`main: Use new overridable USERDIR`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/6618e08bd6468c5197f5336fdfea7b87c6c570b4)
-- [x] [`main: Use new overridable ICONDIR`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/1adecd296f8ef0f2e79c7ed3c4c76b18677828ae)
-- [x] [`main: Use new overridable sysconfdir`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/a1a4ca85f8b3318b276de1387c077b2131dbe8cf)
-- [x] [`user: Add "Languages" user property`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/881e0ea74414d0b5442400e339bd23abf3313e4e)
-  - Currently handle `user_set_languages` the same way as `user_set_language`
-- [x] [`daemon: Move uid variable where it's used`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/07dadfd22e2e3fa6419eb3e931f08aff5c5467e6)
-- [x] [`daemon: Add GetUsersLanguages() function`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/f49f6c46bbfcc3376cb498c9ab9bc91a1efde93a)
-- [x] [`src: Run entire tree through uncrustify`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/35a4410faf8a13755208ac8a6c1cdfcedac54875)
-  - Treewide format
-- [x] [`user: Replace usermod -p with chpasswd -e`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/4fde420a7b25d1a54bdb4e4ade67770a5ac79d02)
-  - Oh hardcoded absolute path
-  - CVE-2012-6655
-- [x] [`daemon: Clarify use of generator_state->users`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/eba98a3b83dc2b00a31cf6f4eaee593ee4d216e1)
-- [x] [`daemon: Define local users as being exactly those present in /etc/shadow`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/c7c8945460324d0dc879fc452d8ee12dfc61d184)
-- [x] [`user: Use correct format strings to print accounts_user_get_uid()`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/a1a330b8720e4bc1c2154f120196372627dc7b2a)
-- [x] [`Annotate varargs functions with G_GNUC_PRINTF`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/c142812f7653cd1f6e52224da8410cd09f102a4f)
-- [x] [`daemon: Don't crash if /etc/shadow doesn't exist`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/322165ea2e1c1c4715d532910ccb31b3d1e0a04e)
-- [ ] [`Add lightdm autologin support`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/68e8a5d3d57344e893becdd80a4ead48438717e8) `meson.build`
-  - Not sure if anything needs to be done here
-- [x] [`meson.build: fix -Wimplicit-function-declaration in configure tests for printf`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/453f893e3c38c209ae9dff47bca74ccb33a5bd34) `meson.build`
-- [x] [`daemon: Track local users outside of fgetpwent generator`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/78794fafaf1d3228a4b0b70c9eea53dba37c9497)
-- [x] [`user: Support new LocalAccount property in cache file`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/15e6a4c3a2982bdc6619258af34f13ba0f71046f) `23.11.69`
-- [x] [`subprojects: Add mocklibc to package cache`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/a5bec981764fa9b298bc4f7fdb8797404763b090)
-- [x] [`daemon: Fix boot delay`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/b9baa7113b7fc651feca317d691297abd9312e76)
-- [x] [`user-manager: Don't prematurely free duplicate ActUser objects`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/485b10740e46702952aeacafe0cf94bf8cc21f2e)
-- [x] [`user-manager: Add cancellable to fetch user requests`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/3ca35f267628cc80fa1299265e30bc6c9c742199)
-- [x] [`user-manager: Cope with buggy callers better`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/a6e627bf5797a812aebe90ad840b20a4950f064f)
-- [x] [`user-manager: Deduplicate ActUser objects when possible`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/ff58f16bd5c75bea47939fed41716845cd427208)
-- [x] [`user-manager: Track non-existent users`](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/57e491f5e6f3da2d5a949f4f8747c8f4e8ed799d) `23.13.9`
-
-----
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes CVE-2012-6655
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234592
-base-commit: 4e1b566701f9f56a9b15baa5fe3159051538826b
+ ...ble-methods-that-change-files-in-etc.patch | 55 ++++++++--------
+ .../libraries/accountsservice/default.nix     |  8 ++-
+ .../drop-prefix-check-extensions.patch        |  7 +-
+ .../libraries/accountsservice/fix-paths.patch | 66 ++++++++++++-------
+ .../get-dm-type-from-config.patch             | 15 +++++
+ .../accountsservice/no-create-dirs.patch      |  2 +-
+ 6 files changed, 93 insertions(+), 60 deletions(-)
+ create mode 100644 pkgs/development/libraries/accountsservice/get-dm-type-from-config.patch
+
+diff --git a/pkgs/development/libraries/accountsservice/Disable-methods-that-change-files-in-etc.patch b/pkgs/development/libraries/accountsservice/Disable-methods-that-change-files-in-etc.patch
+index acaccb8c8485..23e1de95fdff 100644
+--- a/pkgs/development/libraries/accountsservice/Disable-methods-that-change-files-in-etc.patch
++++ b/pkgs/development/libraries/accountsservice/Disable-methods-that-change-files-in-etc.patch
+@@ -10,10 +10,10 @@ Only if environment variable NIXOS_USERS_PURE is set.
+  2 files changed, 45 insertions(+)
+ 
+ diff --git a/src/daemon.c b/src/daemon.c
+-index e62e124..87459b2 100644
++index 861430f..aefaf2d 100644
+ --- a/src/daemon.c
+ +++ b/src/daemon.c
+-@@ -931,6 +931,11 @@ daemon_create_user (AccountsAccounts      *accounts,
++@@ -1378,6 +1378,11 @@ daemon_create_user (AccountsAccounts      *accounts,
+                      const gchar           *real_name,
+                      gint                   account_type)
+  {
+@@ -22,10 +22,10 @@ index e62e124..87459b2 100644
+ +                return;
+ +        }
+ +
+-         Daemon *daemon = (Daemon*)accounts;
++         Daemon *daemon = (Daemon *) accounts;
+          CreateUserData *data;
+  
+-@@ -1138,6 +1143,11 @@ daemon_delete_user (AccountsAccounts      *accounts,
++@@ -1581,6 +1586,11 @@ daemon_delete_user (AccountsAccounts      *accounts,
+                      gint64                 uid,
+                      gboolean               remove_files)
+  {
+@@ -34,14 +34,14 @@ index e62e124..87459b2 100644
+ +                return;
+ +        }
+ +
+-         Daemon *daemon = (Daemon*)accounts;
++         Daemon *daemon = (Daemon *) accounts;
+          DeleteUserData *data;
+  
+ diff --git a/src/user.c b/src/user.c
+-index 0fb1a17..dbdebaf 100644
++index 28170db..df947a1 100644
+ --- a/src/user.c
+ +++ b/src/user.c
+-@@ -904,6 +904,11 @@ user_set_real_name (AccountsUser          *auser,
++@@ -1216,6 +1216,11 @@ user_set_real_name (AccountsUser          *auser,
+                      GDBusMethodInvocation *context,
+                      const gchar           *real_name)
+  {
+@@ -50,10 +50,10 @@ index 0fb1a17..dbdebaf 100644
+ +                return;
+ +        }
+ +
+-         User *user = (User*)auser;
++         User *user = (User *) auser;
+          int uid;
+          const gchar *action_id;
+-@@ -981,6 +986,11 @@ user_set_user_name (AccountsUser          *auser,
++@@ -1293,6 +1298,11 @@ user_set_user_name (AccountsUser          *auser,
+                      GDBusMethodInvocation *context,
+                      const gchar           *user_name)
+  {
+@@ -62,10 +62,10 @@ index 0fb1a17..dbdebaf 100644
+ +                return;
+ +        }
+ +
+-         User *user = (User*)auser;
++         User *user = (User *) auser;
++ 
+          daemon_local_check_auth (user->daemon,
+-                                  user,
+-@@ -1263,6 +1273,11 @@ user_set_home_directory (AccountsUser          *auser,
++@@ -1945,6 +1955,11 @@ user_set_home_directory (AccountsUser          *auser,
+                           GDBusMethodInvocation *context,
+                           const gchar           *home_dir)
+  {
+@@ -74,10 +74,10 @@ index 0fb1a17..dbdebaf 100644
+ +                return;
+ +        }
+ +
+-         User *user = (User*)auser;
++         User *user = (User *) auser;
++ 
+          daemon_local_check_auth (user->daemon,
+-                                  user,
+-@@ -1322,6 +1337,11 @@ user_set_shell (AccountsUser          *auser,
++@@ -2000,6 +2015,11 @@ user_set_shell (AccountsUser          *auser,
+                  GDBusMethodInvocation *context,
+                  const gchar           *shell)
+  {
+@@ -86,10 +86,10 @@ index 0fb1a17..dbdebaf 100644
+ +                return;
+ +        }
+ +
+-         User *user = (User*)auser;
++         User *user = (User *) auser;
++ 
+          daemon_local_check_auth (user->daemon,
+-                                  user,
+-@@ -1602,6 +1622,11 @@ user_set_locked (AccountsUser          *auser,
++@@ -2249,6 +2269,11 @@ user_set_locked (AccountsUser          *auser,
+                   GDBusMethodInvocation *context,
+                   gboolean               locked)
+  {
+@@ -98,10 +98,10 @@ index 0fb1a17..dbdebaf 100644
+ +                return;
+ +        }
+ +
+-         User *user = (User*)auser;
++         User *user = (User *) auser;
++ 
+          daemon_local_check_auth (user->daemon,
+-                                  user,
+-@@ -1814,6 +1839,11 @@ user_set_password_mode (AccountsUser          *auser,
++@@ -2457,6 +2482,11 @@ user_set_password_mode (AccountsUser          *auser,
+                          GDBusMethodInvocation *context,
+                          gint                   mode)
+  {
+@@ -110,10 +110,10 @@ index 0fb1a17..dbdebaf 100644
+ +                return;
+ +        }
+ +
+-         User *user = (User*)auser;
++         User *user = (User *) auser;
+          const gchar *action_id;
+- 
+-@@ -1905,6 +1935,11 @@ user_set_password (AccountsUser          *auser,
++         gint uid;
++@@ -2550,6 +2580,11 @@ user_set_password (AccountsUser          *auser,
+                     const gchar           *password,
+                     const gchar           *hint)
+  {
+@@ -122,9 +122,6 @@ index 0fb1a17..dbdebaf 100644
+ +                return;
+ +        }
+ +
+-         User *user = (User*)auser;
++         User *user = (User *) auser;
+          gchar **data;
+- 
+--- 
+-2.9.3
+-
++         const gchar *action_id;
+diff --git a/pkgs/development/libraries/accountsservice/default.nix b/pkgs/development/libraries/accountsservice/default.nix
+index 584b328d4700..1a5f03f635bc 100644
+--- a/pkgs/development/libraries/accountsservice/default.nix
++++ b/pkgs/development/libraries/accountsservice/default.nix
+@@ -21,13 +21,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "accountsservice";
+-  version = "22.08.8";
++  version = "23.13.9";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/accountsservice/accountsservice-${version}.tar.xz";
+-    sha256 = "kJmXp2kZ/n3BOKmgHOpwvWItWpMtvJ+xMBARMCOno5E=";
++    sha256 = "rdpM3q4k+gmS598///nv+nCQvjrCM6Pt/fadWpybkk8=";
+   };
+ 
+   patches = [
+@@ -46,6 +46,10 @@ stdenv.mkDerivation rec {
+     # Do not ignore third-party (e.g Pantheon) extensions not matching FHS path scheme.
+     # Fixes https://github.com/NixOS/nixpkgs/issues/72396
+     ./drop-prefix-check-extensions.patch
++
++    # Detect DM type from config file.
++    # `readlink display-manager.service` won't return any of the candidates.
++    ./get-dm-type-from-config.patch
+   ];
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/accountsservice/drop-prefix-check-extensions.patch b/pkgs/development/libraries/accountsservice/drop-prefix-check-extensions.patch
+index 4b5222c9552d..d4b7eac1cb31 100644
+--- a/pkgs/development/libraries/accountsservice/drop-prefix-check-extensions.patch
++++ b/pkgs/development/libraries/accountsservice/drop-prefix-check-extensions.patch
+@@ -1,8 +1,8 @@
+ diff --git a/src/extensions.c b/src/extensions.c
+-index 038dcb2..830465d 100644
++index 354f476..8d020a6 100644
+ --- a/src/extensions.c
+ +++ b/src/extensions.c
+-@@ -121,16 +121,7 @@ daemon_read_extension_directory (GHashTable  *ifaces,
++@@ -122,15 +122,7 @@ daemon_read_extension_directory (GHashTable  *ifaces,
+                          continue;
+                  }
+  
+@@ -10,8 +10,7 @@ index 038dcb2..830465d 100644
+ -                const gchar * const prefix = "../../dbus-1/interfaces/";
+ -                if (g_str_has_prefix (symlink, prefix) && g_str_equal (symlink + strlen (prefix), name)) {
+ -                        daemon_read_extension_file (ifaces, filename);
+--                }
+--                else {
++-                } else {
+ -                        g_warning ("Found accounts service vendor extension symlink %s, but it must be exactly "
+ -                                   "equal to '../../dbus-1/interfaces/%s' for forwards-compatibility reasons.",
+ -                                   filename, name);
+diff --git a/pkgs/development/libraries/accountsservice/fix-paths.patch b/pkgs/development/libraries/accountsservice/fix-paths.patch
+index 0ed8e04579f4..d4b48e882e53 100644
+--- a/pkgs/development/libraries/accountsservice/fix-paths.patch
++++ b/pkgs/development/libraries/accountsservice/fix-paths.patch
+@@ -1,8 +1,8 @@
+ diff --git a/src/daemon.c b/src/daemon.c
+-index c8b6320..2b74949 100644
++index aa9d050..861430f 100644
+ --- a/src/daemon.c
+ +++ b/src/daemon.c
+-@@ -1102,7 +1102,7 @@ daemon_create_user_authorized_cb (Daemon                *daemon,
++@@ -1319,7 +1319,7 @@ daemon_create_user_authorized_cb (Daemon                *daemon,
+  
+          sys_log (context, "create user '%s'", cd->user_name);
+  
+@@ -11,7 +11,7 @@ index c8b6320..2b74949 100644
+          argv[1] = "-m";
+          argv[2] = "-c";
+          argv[3] = cd->real_name;
+-@@ -1335,7 +1335,7 @@ daemon_delete_user_authorized_cb (Daemon                *daemon,
++@@ -1552,7 +1552,7 @@ daemon_delete_user_authorized_cb (Daemon                *daemon,
+          }
+          free (resolved_homedir);
+  
+@@ -21,10 +21,10 @@ index c8b6320..2b74949 100644
+                  argv[1] = "-f";
+                  argv[2] = "-r";
+ diff --git a/src/user.c b/src/user.c
+-index 189b2c5..5358c02 100644
++index 917d427..28170db 100644
+ --- a/src/user.c
+ +++ b/src/user.c
+-@@ -1145,7 +1145,7 @@ user_change_real_name_authorized_cb (Daemon                *daemon,
++@@ -1193,7 +1193,7 @@ user_change_real_name_authorized_cb (Daemon                *daemon,
+                          new_gecos = g_strdup (name);
+                  }
+  
+@@ -33,7 +33,7 @@ index 189b2c5..5358c02 100644
+                  argv[1] = "-c";
+                  argv[2] = new_gecos;
+                  argv[3] = "--";
+-@@ -1218,7 +1218,7 @@ user_change_user_name_authorized_cb (Daemon                *daemon,
++@@ -1267,7 +1267,7 @@ user_change_user_name_authorized_cb (Daemon                *daemon,
+                           accounts_user_get_uid (ACCOUNTS_USER (user)),
+                           name);
+  
+@@ -42,7 +42,25 @@ index 189b2c5..5358c02 100644
+                  argv[1] = "-l";
+                  argv[2] = name;
+                  argv[3] = "--";
+-@@ -1627,7 +1627,7 @@ user_change_home_dir_authorized_cb (Daemon                *daemon,
++@@ -1718,7 +1718,7 @@ user_set_password_expiration_policy_authorized_cb (Daemon                *daemon
++                  accounts_user_get_uid (ACCOUNTS_USER (user)));
++ 
++         g_object_freeze_notify (G_OBJECT (user));
++-        argv[0] = "/usr/bin/chage";
+++        argv[0] = "@shadow@/bin/chage";
++         argv[1] = "-m";
++         argv[2] = pwd_expiration->min_days_between_changes;
++         argv[3] = "-M";
++@@ -1806,7 +1806,7 @@ user_set_user_expiration_policy_authorized_cb (Daemon                *daemon,
++         } else {
++                 expiration_time = g_strdup ("-1");
++         }
++-        argv[0] = "/usr/bin/chage";
+++        argv[0] = "@shadow@/bin/chage";
++         argv[1] = "-E";
++         argv[2] = expiration_time;
++         argv[3] = accounts_user_get_user_name (ACCOUNTS_USER (user));
++@@ -1919,7 +1919,7 @@ user_change_home_dir_authorized_cb (Daemon                *daemon,
+                           accounts_user_get_uid (ACCOUNTS_USER (user)),
+                           home_dir);
+  
+@@ -51,7 +69,7 @@ index 189b2c5..5358c02 100644
+                  argv[1] = "-m";
+                  argv[2] = "-d";
+                  argv[3] = home_dir;
+-@@ -1683,7 +1683,7 @@ user_change_shell_authorized_cb (Daemon                *daemon,
++@@ -1977,7 +1977,7 @@ user_change_shell_authorized_cb (Daemon                *daemon,
+                           accounts_user_get_uid (ACCOUNTS_USER (user)),
+                           shell);
+  
+@@ -60,7 +78,7 @@ index 189b2c5..5358c02 100644
+                  argv[1] = "-s";
+                  argv[2] = shell;
+                  argv[3] = "--";
+-@@ -1824,7 +1824,7 @@ user_change_icon_file_authorized_cb (Daemon                *daemon,
++@@ -2120,7 +2120,7 @@ user_change_icon_file_authorized_cb (Daemon                *daemon,
+                          return;
+                  }
+  
+@@ -69,7 +87,7 @@ index 189b2c5..5358c02 100644
+                  argv[1] = filename;
+                  argv[2] = NULL;
+  
+-@@ -1904,7 +1904,7 @@ user_change_locked_authorized_cb (Daemon                *daemon,
++@@ -2201,7 +2201,7 @@ user_change_locked_authorized_cb (Daemon                *daemon,
+                           locked ? "locking" : "unlocking",
+                           accounts_user_get_user_name (ACCOUNTS_USER (user)),
+                           accounts_user_get_uid (ACCOUNTS_USER (user)));
+@@ -78,7 +96,7 @@ index 189b2c5..5358c02 100644
+                  argv[1] = locked ? "-L" : "-U";
+                  argv[2] = "--";
+                  argv[3] = accounts_user_get_user_name (ACCOUNTS_USER (user));
+-@@ -2026,7 +2026,7 @@ user_change_account_type_authorized_cb (Daemon                *daemon,
++@@ -2328,7 +2328,7 @@ user_change_account_type_authorized_cb (Daemon                *daemon,
+  
+                  g_free (groups);
+  
+@@ -87,16 +105,16 @@ index 189b2c5..5358c02 100644
+                  argv[1] = "-G";
+                  argv[2] = str->str;
+                  argv[3] = "--";
+-@@ -2093,7 +2093,7 @@ user_change_password_mode_authorized_cb (Daemon                *daemon,
++@@ -2396,7 +2396,7 @@ user_change_password_mode_authorized_cb (Daemon                *daemon,
++ 
+                  if (mode == PASSWORD_MODE_SET_AT_LOGIN ||
+                      mode == PASSWORD_MODE_NONE) {
+- 
+ -                        argv[0] = "/usr/bin/passwd";
+ +                        argv[0] = "/run/wrappers/bin/passwd";
+                          argv[1] = "-d";
+                          argv[2] = "--";
+                          argv[3] = accounts_user_get_user_name (ACCOUNTS_USER (user));
+-@@ -2105,7 +2105,7 @@ user_change_password_mode_authorized_cb (Daemon                *daemon,
++@@ -2408,7 +2408,7 @@ user_change_password_mode_authorized_cb (Daemon                *daemon,
+                          }
+  
+                          if (mode == PASSWORD_MODE_SET_AT_LOGIN) {
+@@ -105,21 +123,21 @@ index 189b2c5..5358c02 100644
+                                  argv[1] = "-d";
+                                  argv[2] = "0";
+                                  argv[3] = "--";
+-@@ -2126,7 +2126,7 @@ user_change_password_mode_authorized_cb (Daemon                *daemon,
++@@ -2428,7 +2428,7 @@ user_change_password_mode_authorized_cb (Daemon                *daemon,
++                          */
+                          accounts_user_set_locked (ACCOUNTS_USER (user), FALSE);
+-                 }
+-                 else if (accounts_user_get_locked (ACCOUNTS_USER (user))) {
++                 } else if (accounts_user_get_locked (ACCOUNTS_USER (user))) {
+ -                        argv[0] = "/usr/sbin/usermod";
+ +                        argv[0] = "@shadow@/bin/usermod";
+                          argv[1] = "-U";
+                          argv[2] = "--";
+                          argv[3] = accounts_user_get_user_name (ACCOUNTS_USER (user));
+-@@ -2203,7 +2203,7 @@ user_change_password_authorized_cb (Daemon                *daemon,
++@@ -2505,7 +2505,7 @@ user_change_password_authorized_cb (Daemon                *daemon,
+  
+-         g_object_freeze_notify (G_OBJECT (user));
++         g_autoptr (GError) error = NULL;
++         g_autoptr (GSubprocess) process = NULL;
++-        const char *argv[] = { "/usr/sbin/chpasswd", "-e", NULL };
+++        const char *argv[] = { "@shadow@/bin/chpasswd", "-e", NULL };
+  
+--        argv[0] = "/usr/sbin/usermod";
+-+        argv[0] = "@shadow@/bin/usermod";
+-         argv[1] = "-p";
+-         argv[2] = strings[0];
+-         argv[3] = "--";
++         sys_log (context,
++                  "set password and hint of user '%s' (%" G_GUINT64_FORMAT ")",
+diff --git a/pkgs/development/libraries/accountsservice/get-dm-type-from-config.patch b/pkgs/development/libraries/accountsservice/get-dm-type-from-config.patch
+new file mode 100644
+index 000000000000..3d4398ab303a
+--- /dev/null
++++ b/pkgs/development/libraries/accountsservice/get-dm-type-from-config.patch
+@@ -0,0 +1,15 @@
++diff --git a/src/daemon.c b/src/daemon.c
++index aefaf2d..7c004d0 100644
++--- a/src/daemon.c
+++++ b/src/daemon.c
++@@ -193,9 +193,9 @@ get_current_system_dm_type (void)
++                 basename = g_file_get_basename (file);
++                 g_object_unref (file);
++ 
++-                if (g_strcmp0 (basename, "lightdm.service") == 0)
+++                if (g_file_test (PATH_LIGHTDM_CONF, G_FILE_TEST_EXISTS))
++                         return DISPLAY_MANAGER_TYPE_LIGHTDM;
++-                else if (g_strcmp0 (basename, "gdm.service") == 0)
+++                else if (g_file_test (PATH_GDM_CUSTOM, G_FILE_TEST_EXISTS))
++                         return DISPLAY_MANAGER_TYPE_GDM;
++         }
+diff --git a/pkgs/development/libraries/accountsservice/no-create-dirs.patch b/pkgs/development/libraries/accountsservice/no-create-dirs.patch
+index 5d137eb52a11..9fbba4599c9f 100644
+--- a/pkgs/development/libraries/accountsservice/no-create-dirs.patch
++++ b/pkgs/development/libraries/accountsservice/no-create-dirs.patch
+@@ -2,7 +2,7 @@ diff --git a/meson_post_install.py b/meson_post_install.py
+ index d8c3dd1..620f714 100644
+ --- a/meson_post_install.py
+ +++ b/meson_post_install.py
+-@@ -9,9 +9,9 @@ localstatedir = os.path.normpath(destdir + os.sep + sys.argv[1])
++@@ -9,9 +9,9 @@
+  # FIXME: meson will not track the creation of these directories
+  #        https://github.com/mesonbuild/meson/blob/master/mesonbuild/scripts/uninstall.py#L39
+  dst_dirs = [
