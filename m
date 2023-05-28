@@ -1,41 +1,19 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: remove withLTO option
-Date: Sun, 28 May 2023 15:01:10 +0000
-Message-ID: <234635.patch.c7b1d6b8d0fd@nixpkgs.nixlore.dev>
-In-Reply-To: <234635@nixpkgs.nixlore.dev>
-References: <234635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libei: 1.0.0rc1 -> 1.0.0rc2
+Date: Sun, 28 May 2023 15:03:52 +0000
+Message-ID: <234625.c1566168285@nixpkgs.nixlore.dev>
+In-Reply-To: <234625@nixpkgs.nixlore.dev>
+References: <234625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234635/commits/c7b1d6b8d0fd88dba90cc515956c3bba7a03c5cd
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234625#issuecomment-1566168285
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has been broken for a while, we shouldn't pretend that we support it.
+Result of `nixpkgs-review pr 234625` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixes https://github.com/NixOS/nixpkgs/issues/139168
----
- pkgs/development/libraries/ffmpeg/generic.nix | 2 --
- 1 file changed, 2 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 92772c419c1e..12e59c939afe 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -126,7 +126,6 @@
- , withMultithread ? true # Multithreading via pthreads/win32 threads
- , withNetwork ? withHeadlessDeps # Network support
- , withPixelutils ? withHeadlessDeps # Pixel utils in libavutil
--, withLTO ? false # build with link-time optimization
- /*
-  *  Program options
-  */
-@@ -384,7 +383,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     (enableFeature withSmallBuild "small")
-     (enableFeature withRuntimeCPUDetection "runtime-cpudetect")
--    (enableFeature withLTO "lto")
-     (enableFeature withGrayscale "gray")
-     (enableFeature withSwscaleAlpha "swscale-alpha")
-     (enableFeature withHardcodedTables "hardcoded-tables")
+- libei
