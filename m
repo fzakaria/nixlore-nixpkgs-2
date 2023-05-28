@@ -1,31 +1,66 @@
 From: "Stefan Schroeder" <ondekoza@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] ttfsample: add new package to all-packages
-Date: Sun, 28 May 2023 18:18:15 +0000
-Message-ID: <234661.patch.dd9c2368c5d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] Rename sha256 to hash in default.nix Conv tabs to spaces in nix-file Update pkgs/tools/misc/ttfsample/default.nix
+Date: Sun, 28 May 2023 18:18:16 +0000
+Message-ID: <234661.patch.d8e820603893@nixpkgs.nixlore.dev>
 In-Reply-To: <234661@nixpkgs.nixlore.dev>
 References: <234661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234661/commits/dd9c2368c5d0246912dee27ac2fd2ad5a1cecb8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234661/commits/d8e820603893ad8f99d8ca4d25c208151aba27cd
 X-GitHub-Login: StefanSchroeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Alexander Groleau <alex@proof.construction>
 ---
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/misc/ttfsample/default.nix | 37 +++++++++++++++------------
+ 1 file changed, 20 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8cca9cc6d83d..d91c45da870b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1749,6 +1749,8 @@ with pkgs;
+diff --git a/pkgs/tools/misc/ttfsample/default.nix b/pkgs/tools/misc/ttfsample/default.nix
+index 614b0ddfcfdb..f66f49db117f 100644
+--- a/pkgs/tools/misc/ttfsample/default.nix
++++ b/pkgs/tools/misc/ttfsample/default.nix
+@@ -1,22 +1,25 @@
+-{ buildGoModule , fetchFromGitHub , lib
++{ lib
++, buildGoModule
++, fetchFromGitHub
+ }:
+ buildGoModule rec {
+-	pname = "ttfsample";
+-	version = "0.3.0";
++  pname = "ttfsample";
++  version = "0.3.0";
  
-   ttchat = callPackage ../tools/misc/ttchat { };
+-	src = fetchFromGitHub {
+-		owner = "StefanSchroeder";
+-		repo = "ttfsample";
+-		rev = "${version}";
+-		sha256 = "sha256-qB6n0xaBvjmBOOId4SLjc5Oi59DbtvLdSUw98AZcn0o=";
++  src = fetchFromGitHub {
++    owner = "StefanSchroeder";
++    repo = "ttfsample";
++    rev = "${version}";
++    hash = "sha256-qB6n0xaBvjmBOOId4SLjc5Oi59DbtvLdSUw98AZcn0o=";
++  };
  
-+  ttfsample = callPackage ../tools/misc/ttfsample { };
+-	};
+-	vendorSha256 = "sha256-7kse3MYIj3Q0WL/fgR6TFmMGNQUSKuJM7+IqB83rwFY=";
+-	meta = with lib; {
+-		description = "Create images of fonts";
+-		homepage = "https://github.com/StefanSchroeder/ttfsample";
+-		license = licenses.mit;
+-		maintainers = with maintainers; [ stefanschroeder ];
+-		mainProgram = "ttfsample";
+-	};
++  vendorSha256 = "sha256-7kse3MYIj3Q0WL/fgR6TFmMGNQUSKuJM7+IqB83rwFY=";
 +
-   ukmm = callPackage ../tools/games/ukmm { };
- 
-   unflac = callPackage ../tools/audio/unflac { };
++  meta = with lib; {
++    description = "Create images of fonts";
++    homepage = "https://github.com/StefanSchroeder/ttfsample";
++    license = licenses.mit;
++    maintainers = with maintainers; [ stefanschroeder ];
++    mainProgram = "ttfsample";
++  };
+ }
