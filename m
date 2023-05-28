@@ -1,38 +1,42 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plex: 1.32.1.6999-91e1e2e2c -> 1.32.2.7100-248a2daf0
-Date: Sun, 28 May 2023 09:22:52 +0000
-Message-ID: <234588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plex: 1.32.1.6999-91e1e2e2c -> 1.32.2.7100-248a2daf0
+Date: Sun, 28 May 2023 09:22:53 +0000
+Message-ID: <234588.patch.3014fe9ef813@nixpkgs.nixlore.dev>
+In-Reply-To: <234588@nixpkgs.nixlore.dev>
+References: <234588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234588/commits/3014fe9ef813ddfe184ed50289be4d707cb28ff9
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234588
-base-commit: 7742ca11a26aa10131abc6b659c8f2c76f30ccfa
+ pkgs/servers/plex/raw.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
+index 3d97e22eca5c..8fca2b76c609 100644
+--- a/pkgs/servers/plex/raw.nix
++++ b/pkgs/servers/plex/raw.nix
+@@ -12,16 +12,16 @@
+ # server, and the FHS userenv and corresponding NixOS module should
+ # automatically pick up the changes.
+ stdenv.mkDerivation rec {
+-  version = "1.32.1.6999-91e1e2e2c";
++  version = "1.32.2.7100-248a2daf0";
+   pname = "plexmediaserver";
+ 
+   # Fetch the source
+   src = if stdenv.hostPlatform.system == "aarch64-linux" then fetchurl {
+     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
+-    sha256 = "sha256-gVM4KFRhnvEG1LAJUTdzSyJz3R3WZ8lvy7AbHLTd7XI=";
++    sha256 = "sha256-bavah27eq+EVDSJaOLzrjbW8zS/0jCDUeifSTewxSec=";
+   } else fetchurl {
+     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
+-    sha256 = "sha256-DSwcT67l5u8XNThbWIpdbJOb+vGUXF0u6SQSXyiOhSI=";
++    sha256 = "sha256-sXIK72mjYvmn5k6g4nxdR794ie78F8bSnRA2oLkF2Vc=";
+   };
+ 
+   outputs = [ "out" "basedb" ];
