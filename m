@@ -1,33 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qFlipper: 1.3.0 -> 1.3.1
-Date: Sun, 28 May 2023 06:11:45 +0000
-Message-ID: <234566.patch.50282cd3cc93@nixpkgs.nixlore.dev>
-In-Reply-To: <234566@nixpkgs.nixlore.dev>
-References: <234566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2023-05-25 -> 2023-05-27
+Date: Sun, 28 May 2023 06:15:32 +0000
+Message-ID: <234567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234566/commits/50282cd3cc93b772a6713e58b9b210ba0cb43732
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234567
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/qflipper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+update to 2023-05-27
+commit tagged as 2023-05-27: https://gitlab.com/exploit-database/exploitdb/-/commit/9e36596021d19dadc97fcc4441fbfda0096284cb
 
-diff --git a/pkgs/tools/misc/qflipper/default.nix b/pkgs/tools/misc/qflipper/default.nix
-index 463c0aef1a7e..f1541f87c533 100644
---- a/pkgs/tools/misc/qflipper/default.nix
-+++ b/pkgs/tools/misc/qflipper/default.nix
-@@ -24,8 +24,8 @@
- }:
- let
-   pname = "qFlipper";
--  version = "1.3.0";
--  sha256 = "sha256-OkeufUPAQWfWCr/OG0h62E+Oo8KeqmVnC70SBEEaOfs=";
-+  version = "1.3.1";
-+  sha256 = "sha256-ObrK21EjtdwQAq7ucUx7oUjwak2DgvbrcfvaXdzcgQo=";
-   timestamp = "99999999999";
-   commit = "nix-${version}";
- 
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234567
+base-commit: f38b5c3260c3c962e087f8693f9335ab66eff10a
