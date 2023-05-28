@@ -1,22 +1,23 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: fix cross compilation to linux
-Date: Sun, 28 May 2023 10:16:31 +0000
-Message-ID: <234402.rc1208493229@nixpkgs.nixlore.dev>
-In-Reply-To: <234402.rc1208103725@nixpkgs.nixlore.dev>
-References: <234402@nixpkgs.nixlore.dev> <234402.rc1208103725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/maddy: fix secrets option optional
+Date: Sun, 28 May 2023 10:35:27 +0000
+Message-ID: <234439.rc1208500196@nixpkgs.nixlore.dev>
+In-Reply-To: <234439.patch.2ae924391df0@nixpkgs.nixlore.dev>
+References: <234439@nixpkgs.nixlore.dev> <234439.patch.2ae924391df0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234402#discussion_r1208493229
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234439#discussion_r1208500196
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
-> @@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
->    ]
->      # TODO make full dictionary
->      ++ lib.optional stdenv.hostPlatform.isMinGW "TARGET_OS=MINGW"
-> +    ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform && stdenv.hostPlatform.isLinux) "TARGET_OS=Linux"
+> diff --git a/nixos/modules/services/mail/maddy.nix b/nixos/modules/services/mail/maddy.nix
+> @@ -335,12 +335,13 @@ in {
+>        };
+>  
+>        secrets = lib.mkOption {
+> -        type = lib.types.path;
+> +        type = with types; nullOr path;
 
-Surprisingly, this actually works (tested with `nix build .#legacyPackages.x86_64-darwin.pkgsCross.aarch64-darwin.lz4`). It doesn't work the other way around though (`nix build .#legacyPackages.aarch64-darwin.pkgsCross.x86_64-darwin.lz4`). But this is unnecessary anyway with Rosetta `x86_64` emulation.
+I'd either name it singular secret and only support one secrets file (like it's currently implemented) or make it plural and of type `listOf path` (`serviceConfig.EnvironmentFile` happily accepts a list). I personally would prefer the second option.
