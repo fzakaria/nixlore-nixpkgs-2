@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nagstamon: 3.2.1 -> 3.8.0
-Date: Wed, 19 Apr 2023 00:58:53 +0000
-Message-ID: <167512.closed.1681865933@nixpkgs.nixlore.dev>
-In-Reply-To: <167512@nixpkgs.nixlore.dev>
-References: <167512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whoogle-search: create new package
+Date: Sun, 28 May 2023 21:41:39 +0000
+Message-ID: <167249.c1566273678@nixpkgs.nixlore.dev>
+In-Reply-To: <167249@nixpkgs.nixlore.dev>
+References: <167249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167512
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249#issuecomment-1566273678
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/59
