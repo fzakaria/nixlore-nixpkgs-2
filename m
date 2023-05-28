@@ -1,66 +1,15 @@
-From: "Stefan Schroeder" <ondekoza@gmail.com>
+From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] Rename sha256 to hash in default.nix Conv tabs to spaces in nix-file Update pkgs/tools/misc/ttfsample/default.nix
-Date: Sun, 28 May 2023 18:18:16 +0000
-Message-ID: <234661.patch.d8e820603893@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] Merge branch 'NixOS:master' into master
+Date: Sun, 28 May 2023 18:18:17 +0000
+Message-ID: <234661.patch.4ee49b0d1d3c@nixpkgs.nixlore.dev>
 In-Reply-To: <234661@nixpkgs.nixlore.dev>
 References: <234661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234661/commits/d8e820603893ad8f99d8ca4d25c208151aba27cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234661/commits/4ee49b0d1d3c9860d6dc6f1ef91182348f7a9785
 X-GitHub-Login: StefanSchroeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Alexander Groleau <alex@proof.construction>
----
- pkgs/tools/misc/ttfsample/default.nix | 37 +++++++++++++++------------
- 1 file changed, 20 insertions(+), 17 deletions(-)
-
-diff --git a/pkgs/tools/misc/ttfsample/default.nix b/pkgs/tools/misc/ttfsample/default.nix
-index 614b0ddfcfdb..f66f49db117f 100644
---- a/pkgs/tools/misc/ttfsample/default.nix
-+++ b/pkgs/tools/misc/ttfsample/default.nix
-@@ -1,22 +1,25 @@
--{ buildGoModule , fetchFromGitHub , lib
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
- }:
- buildGoModule rec {
--	pname = "ttfsample";
--	version = "0.3.0";
-+  pname = "ttfsample";
-+  version = "0.3.0";
- 
--	src = fetchFromGitHub {
--		owner = "StefanSchroeder";
--		repo = "ttfsample";
--		rev = "${version}";
--		sha256 = "sha256-qB6n0xaBvjmBOOId4SLjc5Oi59DbtvLdSUw98AZcn0o=";
-+  src = fetchFromGitHub {
-+    owner = "StefanSchroeder";
-+    repo = "ttfsample";
-+    rev = "${version}";
-+    hash = "sha256-qB6n0xaBvjmBOOId4SLjc5Oi59DbtvLdSUw98AZcn0o=";
-+  };
- 
--	};
--	vendorSha256 = "sha256-7kse3MYIj3Q0WL/fgR6TFmMGNQUSKuJM7+IqB83rwFY=";
--	meta = with lib; {
--		description = "Create images of fonts";
--		homepage = "https://github.com/StefanSchroeder/ttfsample";
--		license = licenses.mit;
--		maintainers = with maintainers; [ stefanschroeder ];
--		mainProgram = "ttfsample";
--	};
-+  vendorSha256 = "sha256-7kse3MYIj3Q0WL/fgR6TFmMGNQUSKuJM7+IqB83rwFY=";
-+
-+  meta = with lib; {
-+    description = "Create images of fonts";
-+    homepage = "https://github.com/StefanSchroeder/ttfsample";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ stefanschroeder ];
-+    mainProgram = "ttfsample";
-+  };
- }
+[nixlore: commit 4ee49b0d1d3c9860d6dc6f1ef91182348f7a9785 is a merge and has no patch of its own.]
