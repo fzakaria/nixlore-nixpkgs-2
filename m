@@ -1,44 +1,64 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ariadne: fix build
-Date: Sun, 28 May 2023 22:47:18 +0000
-Message-ID: <234702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ariadne: fix build
+Date: Sun, 28 May 2023 22:47:19 +0000
+Message-ID: <234702.patch.e39ea12e3178@nixpkgs.nixlore.dev>
+In-Reply-To: <234702@nixpkgs.nixlore.dev>
+References: <234702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234702/commits/e39ea12e317807cf2af3f26f4889a838544bc228
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fix the format and disable tests that require an unpackaged dependency.
-
-ZHF #230712
-
-Noticed in https://github.com/NixOS/nixpkgs/pull/234671#issuecomment-1566274173
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234702
-base-commit: 16995eedcca1d3e03dc3fa00cc2cb8005137215d
+ pkgs/development/python-modules/ariadne/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/ariadne/default.nix b/pkgs/development/python-modules/ariadne/default.nix
+index 9397cd7765c4..23d45893fe4f 100644
+--- a/pkgs/development/python-modules/ariadne/default.nix
++++ b/pkgs/development/python-modules/ariadne/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, hatchling
+ , freezegun
+ , graphql-core
+ , opentracing
+@@ -17,7 +18,7 @@
+ buildPythonPackage rec {
+   pname = "ariadne";
+   version = "0.18.1";
+-  format = "setuptools";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -28,6 +29,10 @@ buildPythonPackage rec {
+     hash = "sha256-E7uC+l0Yjol8UPLF4CV+PN49tOUJXNUS5yYdF1oyfwU=";
+   };
+ 
++  nativeBuildInputs = [
++    hatchling
++  ];
++
+   propagatedBuildInputs = [
+     graphql-core
+     starlette
+@@ -55,6 +60,12 @@ buildPythonPackage rec {
+     "test_attempt_parse_non_json_request_body_raises_bad_request_error"
+   ];
+ 
++  disabledTestPaths = [
++    # missing graphql-sync-dataloader test dep
++    "tests/test_dataloaders.py"
++    "tests/wsgi/test_configuration.py"
++  ];
++
+   meta = with lib; {
+     description = "Python library for implementing GraphQL servers using schema-first approach";
+     homepage = "https://ariadnegraphql.org";
