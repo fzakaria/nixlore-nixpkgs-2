@@ -1,19 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 8.0.1 -> 8.1.1
-Date: Sun, 28 May 2023 16:15:28 +0000
-Message-ID: <232531.c1566187726@nixpkgs.nixlore.dev>
-In-Reply-To: <232531@nixpkgs.nixlore.dev>
-References: <232531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-search-results: init at 2.4.2
+Date: Sun, 28 May 2023 17:57:15 +0000
+Message-ID: <232424.rc1208613885@nixpkgs.nixlore.dev>
+In-Reply-To: <232424.patch.e4bee97bdd8b@nixpkgs.nixlore.dev>
+References: <232424@nixpkgs.nixlore.dev> <232424.patch.e4bee97bdd8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232531#issuecomment-1566187726
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232424#discussion_r1208613885
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`curlFull` apparently does not enable HTTP/3
+> diff --git a/pkgs/development/python-modules/google-search-results/default.nix b/pkgs/development/python-modules/google-search-results/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  version = "2.4.2";
+> +  format = "setuptools";
+> +
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchPypi {
+> +    inherit version;
+> +    pname = builtins.replaceStrings [ "-" ] [ "_" ] pname;
 
-@Izorkin: I thought you referred to nixpkgs master, not curl master.  I see them writing that nghttp2 1.52 is bad for curl, but we don't use that (yet).  I don't see hint that our current version is bad.  (update to 1.53 could be done, but it's a huge rebuild)
-
-EDIT: `curl*.tests.nginx-http3` seems to (always) depend on `curlHTTP3`, but I image any nixos test will be very expensive in case you rebuild curl...
+```suggestion
+    pname = "google_search_results";
+    inherit version;
+```
