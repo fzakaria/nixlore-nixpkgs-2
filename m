@@ -1,36 +1,54 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] swiftpm: move pkg-config to nativeBuildInputs
-Date: Mon, 29 May 2023 23:53:41 +0000
-Message-ID: <234899.patch.8733c5536eda@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sourcekit-lsp: move pkg-config to nativeBuildInputs
+Date: Mon, 29 May 2023 23:53:42 +0000
+Message-ID: <234899.patch.c05fa24286a9@nixpkgs.nixlore.dev>
 In-Reply-To: <234899@nixpkgs.nixlore.dev>
 References: <234899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234899/commits/8733c5536edadccaf8086c863a31e9143fce0041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234899/commits/c05fa24286a9e8cc357155e3a14ac92421be556b
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/swift/swiftpm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../development/compilers/swift/sourcekit-lsp/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift/swiftpm/default.nix b/pkgs/development/compilers/swift/swiftpm/default.nix
-index b5abb8bf0336..e98d82d0d796 100644
---- a/pkgs/development/compilers/swift/swiftpm/default.nix
-+++ b/pkgs/development/compilers/swift/swiftpm/default.nix
-@@ -365,12 +365,12 @@ in stdenv.mkDerivation (commonAttrs // {
-   pname = "swiftpm";
+diff --git a/pkgs/development/compilers/swift/sourcekit-lsp/default.nix b/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
+index d279fc400cb0..5cf928dc424b 100644
+--- a/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
++++ b/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
+@@ -1,12 +1,12 @@
+ { lib
+ , stdenv
+ , callPackage
++, pkg-config
+ , swift
+ , swiftpm
+ , swiftpm2nix
+ , Foundation
+ , XCTest
+-, pkg-config
+ , sqlite
+ , ncurses
+ , CryptoKit
+@@ -28,15 +28,13 @@ stdenv.mkDerivation {
+   inherit (sources) version;
+   src = sources.sourcekit-lsp;
  
-   nativeBuildInputs = commonAttrs.nativeBuildInputs ++ [
-+    pkg-config
-     swift
-     swiftpm-bootstrap
-   ];
+-  nativeBuildInputs = [ swift swiftpm ];
++  nativeBuildInputs = [ pkg-config swift swiftpm ];
    buildInputs = [
-     ncursesInput
+     Foundation
+     XCTest
 -    pkg-config
      sqlite
-     XCTest
-   ]
+     ncursesInput
+-  ]
+-    ++ lib.optionals stdenv.isDarwin [ CryptoKit LocalAuthentication ];
++  ] ++ lib.optionals stdenv.isDarwin [ CryptoKit LocalAuthentication ];
+ 
+   configurePhase = generated.configure + ''
+     swiftpmMakeMutable indexstore-db
