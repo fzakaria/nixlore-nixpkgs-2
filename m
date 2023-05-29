@@ -1,32 +1,22 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2_ttf: drop libGL on darwin
-Date: Mon, 29 May 2023 11:49:05 +0000
-Message-ID: <234789.patch.d121e1cd4961@nixpkgs.nixlore.dev>
-In-Reply-To: <234789@nixpkgs.nixlore.dev>
-References: <234789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh: revert "dev" output split
+Date: Mon, 29 May 2023 11:49:19 +0000
+Message-ID: <234788.c1567033803@nixpkgs.nixlore.dev>
+In-Reply-To: <234788@nixpkgs.nixlore.dev>
+References: <234788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234789/commits/d121e1cd49613a48c3d0cc4a2fd8d2d40688c48c
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234788#issuecomment-1567033803
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/SDL2_ttf/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The rebuild count should not be too bad:
 
-diff --git a/pkgs/development/libraries/SDL2_ttf/default.nix b/pkgs/development/libraries/SDL2_ttf/default.nix
-index 06793ee5e551..66f53949c245 100644
---- a/pkgs/development/libraries/SDL2_ttf/default.nix
-+++ b/pkgs/development/libraries/SDL2_ttf/default.nix
-@@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ SDL2 freetype libGL ]
-+  buildInputs = [ SDL2 freetype ]
-+    ++ lib.optional (!stdenv.isDarwin) libGL
-     ++ lib.optional stdenv.isDarwin darwin.libobjc;
- 
-   meta = with lib; {
+```
+$ ./maintainers/scripts/rebuild-amount.sh HEAD^
+Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
+   3124 x86_64-darwin
+   6472 x86_64-linux
+```
