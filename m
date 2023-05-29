@@ -1,40 +1,55 @@
-From: "henrirosten" <henrirosten@users.noreply.github.com>
+From: "Henri Rosten" <henri.rosten@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openexr_2: fix CVE-2021-3933, enable tests
-Date: Mon, 29 May 2023 08:39:51 +0000
-Message-ID: <234754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openexr_2: fix CVE-2021-3933, enable tests
+Date: Mon, 29 May 2023 08:39:52 +0000
+Message-ID: <234754.patch.7b78245076be@nixpkgs.nixlore.dev>
+In-Reply-To: <234754@nixpkgs.nixlore.dev>
+References: <234754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234754/commits/7b78245076befdcc932b81c059db899f99f989a5
 X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Apply a patch for CVE-2021-3933 on openexr 2.x. Also, enable tests the same way they have been enabled in openexr 3.x.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234754
-base-commit: 1625d790e167ecbd5564ab637bfb7446a0f2e6ed
+ pkgs/development/libraries/openexr/default.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/pkgs/development/libraries/openexr/default.nix b/pkgs/development/libraries/openexr/default.nix
+index ba0263bcad13..126fa2796f30 100644
+--- a/pkgs/development/libraries/openexr/default.nix
++++ b/pkgs/development/libraries/openexr/default.nix
+@@ -28,13 +28,31 @@ stdenv.mkDerivation rec {
+       extraPrefix = "OpenEXR/IlmImf/";
+       sha256 = "1wa2jn6sa0n3phaqvklnlbgk1bz60y756ad4jk4d757pzpnannsy";
+     })
++    (fetchpatch {
++      name = "CVE-2021-3933.patch";
++      url = "https://github.com/AcademySoftwareFoundation/openexr/commit/5db6f7aee79e3e75e8c3780b18b28699614dd08e.patch";
++      stripLen = 4;
++      extraPrefix = "OpenEXR/IlmImf/";
++      sha256 = "sha256-DrpldpNgN5pWKzIuuPIrynGX3EpP8YhJlu+lLfNFGxQ=";
++    })
+   ];
+ 
++  # tests are determined to use /var/tmp on unix
++  postPatch = ''
++    find . -name tmpDir.h | while read -r f ; do
++      substituteInPlace $f --replace '/var/tmp' "$TMPDIR"
++    done
++  '';
++
+   cmakeFlags = lib.optional stdenv.hostPlatform.isStatic "-DCMAKE_SKIP_RPATH=ON";
+ 
+   nativeBuildInputs = [ cmake ];
+   propagatedBuildInputs = [ ilmbase zlib ];
+ 
++  # https://github.com/AcademySoftwareFoundation/openexr/issues/1400
++  # https://github.com/AcademySoftwareFoundation/openexr/issues/1281
++  doCheck = !stdenv.isAarch32 && !stdenv.isi686;
++
+   meta = with lib; {
+     description = "A high dynamic-range (HDR) image file format";
+     homepage = "https://www.openexr.com/";
