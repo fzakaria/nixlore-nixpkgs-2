@@ -1,42 +1,56 @@
-From: "Strum355" <Strum355@users.noreply.github.com>
+From: "Noah Santschi-Cooney" <noah@santschi-cooney.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gephi: 0.9.6 -> 0.10.1
-Date: Mon, 29 May 2023 16:20:04 +0000
-Message-ID: <234819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gephi: 0.9.6 -> 0.10.1
+Date: Mon, 29 May 2023 16:20:05 +0000
+Message-ID: <234819.patch.1f0f072cf6b9@nixpkgs.nixlore.dev>
+In-Reply-To: <234819@nixpkgs.nixlore.dev>
+References: <234819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234819/commits/1f0f072cf6b9ee1b936b8bb429104b4689538a70
 X-GitHub-Login: Strum355
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-0.9.7 release: https://github.com/gephi/gephi/releases/tag/v0.9.7
-0.10.0 release: https://github.com/gephi/gephi/releases/tag/v0.10.0
-0.10.1 release: https://github.com/gephi/gephi/releases/tag/v0.10.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234819
-base-commit: 574100ab789d682d5ec194c819569c35ddc7a475
+ pkgs/applications/science/misc/gephi/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/gephi/default.nix b/pkgs/applications/science/misc/gephi/default.nix
+index bb17fcc9c283..12f6773c3747 100644
+--- a/pkgs/applications/science/misc/gephi/default.nix
++++ b/pkgs/applications/science/misc/gephi/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchFromGitHub, jdk, maven, javaPackages }:
+ 
+ let
+-  version = "0.9.6";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "gephi";
+     repo = "gephi";
+     rev = "v${version}";
+-    sha256 = "sha256-3+tOwcE7TUeexJCugFsx9SgsKeb7ApNqbMEIi9QaKPE=";
++    sha256 = "sha256-ZNSEaiD32zFfF2ISKa1CmcT9Nq6r5i2rNHooQAcVbn4=";
+   };
+ 
+   # perform fake build to make a fixed-output derivation out of the files downloaded from maven central (120MB)
+@@ -24,7 +24,7 @@ let
+     installPhase = ''find $out/.m2 -type f -regex '.+\(\.lastUpdated\|resolver-status\.properties\|_remote\.repositories\)' -delete'';
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "sha256-kIPsZN0alRAgiMbckQnMWKOKtCZ37D/6MgT17VYcr+s=";
++    outputHash = "sha256-OdW4M5nGEkYkmHpRLM4cBQtk4SJII2uqM8TXb6y4eXk=";
+   };
+ in
+ stdenv.mkDerivation {
+@@ -52,7 +52,7 @@ stdenv.mkDerivation {
+     cp ${javaPackages.jogl_2_3_2}/share/java/jogl*.jar $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-jogl/
+     cp ${javaPackages.jogl_2_3_2}/share/java/glue*.jar $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-gluegen/
+ 
+-    echo "jdkhome=${jdk}" >> $out/etc/gephi.conf
++    printf "\njdkhome=${jdk}" >> $out/etc/gephi.conf
+   '';
+ 
+   meta = with lib; {
