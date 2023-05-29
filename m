@@ -1,46 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphite2: disable broken 'nametabletest' (fails on gcc-13)
-Date: Mon, 29 May 2023 21:32:49 +0000
-Message-ID: <234886.patch.9ff76a51e918@nixpkgs.nixlore.dev>
-In-Reply-To: <234886@nixpkgs.nixlore.dev>
-References: <234886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_esr: backport gcc-13 fix
+Date: Mon, 29 May 2023 21:36:05 +0000
+Message-ID: <234872.merged.1685396165@nixpkgs.nixlore.dev>
+In-Reply-To: <234872@nixpkgs.nixlore.dev>
+References: <234872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234886/commits/9ff76a51e918788ecbc5df0189310352eb055c2d
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234872
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the test fails on gcc-13 as:
-
-    $ ./tests/nametabletest/nametabletest
-    tests/nametabletest/nametabletest.cpp:142:79: runtime error: index 5 out of bounds for type 'NameRecord [5]'
-    ...
-    tests/nametabletest/nametabletest.cpp:142:79: runtime error: index 7 out of bounds for type 'NameRecord [7]'
-    ...
-
-In https://github.com/silnrsi/graphite/pull/74 upstream agrees it's a
-problem in the test (and possibly the library). Let's disable the test
-itself until upstream fixes it completely.
----
- pkgs/development/libraries/silgraphite/graphite2.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/libraries/silgraphite/graphite2.nix b/pkgs/development/libraries/silgraphite/graphite2.nix
-index 41c0c3217a49..11b430a00e54 100644
---- a/pkgs/development/libraries/silgraphite/graphite2.nix
-+++ b/pkgs/development/libraries/silgraphite/graphite2.nix
-@@ -21,6 +21,12 @@ stdenv.mkDerivation rec {
-   buildInputs = [ freetype ];
- 
-   patches = lib.optionals stdenv.isDarwin [ ./macosx.patch ];
-+  postPatch = ''
-+    # disable broken 'nametabletest' test, fails on gcc-13:
-+    #   https://github.com/silnrsi/graphite/pull/74
-+    substituteInPlace tests/CMakeLists.txt \
-+      --replace 'add_subdirectory(nametabletest)' '#add_subdirectory(nametabletest)'
-+  '';
- 
-   cmakeFlags = lib.optionals static [
-     "-DBUILD_SHARED_LIBS=OFF"
+Merged into staging as 0967ea4c81f421ac8cf4b5ec4481e8b330cf5873.
