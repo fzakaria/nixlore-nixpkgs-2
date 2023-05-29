@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.oseq: 0.4 -> 0.5
-Date: Mon, 29 May 2023 09:35:13 +0000
-Message-ID: <234562.merged.1685352913@nixpkgs.nixlore.dev>
-In-Reply-To: <234562@nixpkgs.nixlore.dev>
-References: <234562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] ocamlPackages.oseq: 0.4 -> 0.5
+Date: Mon, 29 May 2023 09:35:48 +0000
+Message-ID: <234764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234562
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234764
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afd309e2a6c313902e98691eda6a0980e68cf105.
+Bot-based backport to `release-23.05`, triggered by a label in #234562.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234764
+base-commit: a9f370a0ab1414d5a9ae6da4b384d9581507adea
