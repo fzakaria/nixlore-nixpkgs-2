@@ -1,70 +1,48 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] electron_25-bin: init 25.0.1
-Date: Mon, 29 May 2023 10:20:54 +0000
-Message-ID: <234770.patch.2ab198f21781@nixpkgs.nixlore.dev>
-In-Reply-To: <234770@nixpkgs.nixlore.dev>
-References: <234770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gst_all_1.gst-plugins-rs: increase test timeout and disable livesync plugin for now
+Date: Mon, 29 May 2023 10:23:10 +0000
+Message-ID: <234771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234770/commits/2ab198f21781b5eabf79a7641270caac982055a9
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234771
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/electron/electron/releases/tag/v25.0.0
-https://github.com/electron/electron/releases/tag/v25.0.1
----
- pkgs/development/tools/electron/binary/default.nix | 11 ++++++++++-
- pkgs/top-level/all-packages.nix                    |  4 +++-
- 2 files changed, 13 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/electron/binary/default.nix b/pkgs/development/tools/electron/binary/default.nix
-index 968ecb14ba5d..ff3290189a09 100644
---- a/pkgs/development/tools/electron/binary/default.nix
-+++ b/pkgs/development/tools/electron/binary/default.nix
-@@ -24,7 +24,7 @@ let
- in
- rec {
- 
--  electron-bin = electron_24-bin;
-+  electron-bin = electron_25-bin;
- 
-   electron_9-bin = mkElectron "9.4.4" {
-     x86_64-linux = "781d6ca834d415c71078e1c2c198faba926d6fce19e31448bbf4450869135450";
-@@ -177,4 +177,13 @@ rec {
-     aarch64-darwin = "f2efec7bfe62002e1b52b0e14fa7bc5fd586812c0c49fbb0aa99830c20088484";
-     headers = "13zicpwzsnl34nvy0y15ykfabkda4991h6kc933r9n4fz4wk7493";
-   };
-+
-+  electron_25-bin = mkElectron "25.0.1" {
-+    armv7l-linux = "1bfdb7e6d85880dd1695d8fab69558e69728fb4f23756375ba7f7bc4f441516a";
-+    aarch64-linux = "0a8b44cc2c280a31f7a7e3c9927e55e4ea8ad3841a8cd4fe70237771e6c71023";
-+    x86_64-linux = "c7c85dd575b7d1eccba8d338c91f524663514eb43c2fb936035c219bd84ab885";
-+    x86_64-darwin = "f4a51adf95b37bfe39320ab7f8025b148a6b6b7140bd96101788a62b77c13d8c";
-+    aarch64-darwin = "6a26d58eb5b37ce9852668e59330ca54bf6226e8bb1172e179bb9ddb592e4b8c";
-+    headers = "0par0jw88j5n0jpg0lik6gws7iwqq45jcfs42w7vxz2g2nkpdgxp";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8cca9cc6d83d..fd5b78a7c928 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17754,7 +17754,8 @@ with pkgs;
-     electron_21-bin
-     electron_22-bin
-     electron_23-bin
--    electron_24-bin;
-+    electron_24-bin
-+    electron_25-bin;
- 
-   electron = electron-bin;
-   electron_9 = electron_9-bin;
-@@ -17773,6 +17774,7 @@ with pkgs;
-   electron_22 = electron_22-bin;
-   electron_23 = electron_23-bin;
-   electron_24 = electron_24-bin;
-+  electron_25 = electron_25-bin;
- 
-   autobuild = callPackage ../development/tools/misc/autobuild { };
- 
+There are intermittent Hydra failures for this package from the tests timing out and taking a little longer than an hour. I've increased the timeout to 2 hours
+
+I've also disabled `gst-plugin-livesync` by default because of more intermittent test failures, already reported upstream and encountered on one of the Hydra aarch64 builds: https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/357
+
+This will have a merge conflict with #233102 (currently in `staging-next`) and the associated backport PR #233606 (unmerged), but that should be easy to resolve
+
+ZHF: #230712
+
+Closes #234723
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234771
+base-commit: b37538b1c8a57bd555e8219f8a4f3d96daa530ae
