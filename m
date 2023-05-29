@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "m0rg-dev" <m0rg-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pomerium: 0.22.1 -> 0.22.2
-Date: Mon, 29 May 2023 17:34:48 +0000
-Message-ID: <234831.patch.89b62b7d9c10@nixpkgs.nixlore.dev>
-In-Reply-To: <234831@nixpkgs.nixlore.dev>
-References: <234831@nixpkgs.nixlore.dev>
+Subject: Re: `vscode`: fails to start on Mac OS
+Date: Mon, 29 May 2023 17:36:50 +0000
+Message-ID: <234828.c1567375429@nixpkgs.nixlore.dev>
+In-Reply-To: <234828@nixpkgs.nixlore.dev>
+References: <234828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234831/commits/89b62b7d9c1001b533edca03f99d59f071f98d9b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234828#issuecomment-1567375429
+X-GitHub-Login: m0rg-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc62398c925d6f4482d640242a7076841902bb66)
----
- pkgs/servers/http/pomerium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks like #151918 (@Enzime) is probably the culprit here. Just built `vscode` from a local checkout of the commit before that and it works fine (and that also packages VSCode 1.78.2).
 
-diff --git a/pkgs/servers/http/pomerium/default.nix b/pkgs/servers/http/pomerium/default.nix
-index 9cd49e98d984..ced6200641a4 100644
---- a/pkgs/servers/http/pomerium/default.nix
-+++ b/pkgs/servers/http/pomerium/default.nix
-@@ -14,12 +14,12 @@ let
- in
- buildGoModule rec {
-   pname = "pomerium";
--  version = "0.22.1";
-+  version = "0.22.2";
-   src = fetchFromGitHub {
-     owner = "pomerium";
-     repo = "pomerium";
-     rev = "v${version}";
--    sha256 = "sha256-Z3mnBPFF354QQ/oswzvlsHoBmQ4QRYltAnsBKmjQ3Hc=";
-+    sha256 = "sha256-EcAzj2VLbBPu5afKZcf2fGBbw2kTOYGgSemD70msrqw=";
-   };
- 
-   vendorSha256 = "sha256-xe8as7OY1+tTSqgpwk2Q1jcBnn89latJpMyx4KG7zg8=";
+That PR looks like it's updating the `vscode` package to replace a bundled utility in the application, which is definitely going to interfere with macOS code signing (presumably the system `rg` binary is the "missing or invalid" sealed resource here). Unfortunately I'm not up to speed on macOS code signing practices to the point of knowing what to do about it...
