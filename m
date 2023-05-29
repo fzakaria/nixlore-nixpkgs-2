@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Mon, 29 May 2023 15:58:59 +0000
-Message-ID: <234651.rc1209435554@nixpkgs.nixlore.dev>
-In-Reply-To: <234651.rc1209405611@nixpkgs.nixlore.dev>
-References: <234651@nixpkgs.nixlore.dev> <234651.rc1209405611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-ares: 1.19.0 -> 1.19.1
+Date: Mon, 29 May 2023 15:59:51 +0000
+Message-ID: <234675.c1567303393@nixpkgs.nixlore.dev>
+In-Reply-To: <234675@nixpkgs.nixlore.dev>
+References: <234675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1209435554
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234675#issuecomment-1567303393
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-> @@ -14,24 +14,31 @@ let
-> [...]
->      in
->        if builtins.isAttrs result then result
->        else if builtins.isFunction result then {
->          overridePythonAttrs = newArgs: makeOverridablePythonPackage f (overrideWith newArgs);
->          __functor = self: result;
->        }
-> -      else result;
-> +      else result);
-
-With same names that is generally speaking because the Python builder will extend the lists with some "defaults". That's really the only value of the custom builder over just plain hooks.
+Built `passthru.tests` on macos 10.15 & nixos x86_64, along with `curl.tests.withCheck`
