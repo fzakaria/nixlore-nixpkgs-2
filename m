@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abseil-cpp: backport gcc-13 fix
-Date: Mon, 29 May 2023 21:15:55 +0000
-Message-ID: <234884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abseil-cpp: backport gcc-13 fix
+Date: Mon, 29 May 2023 21:15:56 +0000
+Message-ID: <234884.patch.eed6207e96b7@nixpkgs.nixlore.dev>
+In-Reply-To: <234884@nixpkgs.nixlore.dev>
+References: <234884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234884/commits/eed6207e96b7fa62d624e259bd6da00976a6701b
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,30 +19,26 @@ Without the change `abseil-cpp` build fails on `gcc-13` as:
        34 | enum class FormatConversionChar : uint8_t;
           |                                 ^
           |                                 ::
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234884
-base-commit: 5611fa71ab437f0be9fda35cdeb47df6fdc40659
+ pkgs/development/libraries/abseil-cpp/202103.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/libraries/abseil-cpp/202103.nix b/pkgs/development/libraries/abseil-cpp/202103.nix
+index 1c75853f5220..712f89e383ff 100644
+--- a/pkgs/development/libraries/abseil-cpp/202103.nix
++++ b/pkgs/development/libraries/abseil-cpp/202103.nix
+@@ -25,6 +25,14 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/abseil/abseil-cpp/commit/5bfa70c75e621c5d5ec095c8c4c0c050dcb2957e.patch";
+       sha256 = "0nhjxqfxpi2pkfinnqvd5m4npf9l1kg39mjx9l3087ajhadaywl5";
+     })
++
++    # Bacport gcc-13 fix:
++    #   https://github.com/abseil/abseil-cpp/pull/1187
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://github.com/abseil/abseil-cpp/commit/36a4b073f1e7e02ed7d1ac140767e36f82f09b7c.patch";
++      hash = "sha256-aA7mwGEtv/cQINcawjkukmCvfNuqwUeDFssSiNKPdgg=";
++    })
+   ] ++ lib.optionals stdenv.hostPlatform.isLoongArch64 [
+     # https://github.com/abseil/abseil-cpp/pull/1110
+     (fetchpatch {
