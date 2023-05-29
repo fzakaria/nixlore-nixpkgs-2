@@ -1,40 +1,70 @@
-From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
+From: "MGlolenstine" <mglolenstine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] srb2kart: 1.3.0 -> 1.6.0
-Date: Mon, 29 May 2023 04:56:19 +0000
-Message-ID: <234734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] srb2kart: 1.3.0 -> 1.6.0
+Date: Mon, 29 May 2023 04:56:20 +0000
+Message-ID: <234734.patch.70315e6fac1a@nixpkgs.nixlore.dev>
+In-Reply-To: <234734@nixpkgs.nixlore.dev>
+References: <234734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234734/commits/70315e6fac1af960254868d29b77e51d637d5471
 X-GitHub-Login: MGlolenstine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Closes: #233545
-
-###### Things done
-I've switched from the `Installer.exe` file extraction to `AssetsForLinux.zip` and updated the version to v1.6.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234734
-base-commit: 6d93b7783264d34b424b6ef7c6271775d8bbe7aa
+ pkgs/games/srb2kart/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/games/srb2kart/default.nix b/pkgs/games/srb2kart/default.nix
+index cb68125addaa..441ffd284a0d 100644
+--- a/pkgs/games/srb2kart/default.nix
++++ b/pkgs/games/srb2kart/default.nix
+@@ -16,22 +16,22 @@
+ 
+ let
+ 
+-release_tag = "v1.3";
++  release_tag = "v1.6";
+ 
+-installer = fetchurl {
+-  url = "https://github.com/STJr/Kart-Public/releases/download/${release_tag}/srb2kart-v13-Installer.exe";
+-  sha256 = "0bk36y7wf6xfdg6j0b8qvk8671hagikzdp5nlfqg478zrj0qf6cs";
+-};
++  assets = fetchurl {
++    url = "https://github.com/STJr/Kart-Public/releases/download/${release_tag}/AssetsLinuxOnly.zip";
++    sha256 = "sha256-ejhPuZ1C8M9B0S4+2HN1T5pbormT1eVL3nlivqOszdE=";
++  };
+ 
+-in stdenv.mkDerivation rec {
++in stdenv.mkDerivation {
+   pname = "srb2kart";
+-  version = "1.3.0";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "STJr";
+     repo = "Kart-Public";
+     rev = release_tag;
+-    sha256 = "131g9bmc9ihvz0klsc3yzd0pnkhx3mz1vzm8y7nrrsgdz5278y49";
++    sha256 = "sha256-5sIHdeenWZjczyYM2q+F8Y1SyLqL+y77yxYDUM3dVA0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -50,7 +50,6 @@ in stdenv.mkDerivation rec {
+   ];
+ 
+   cmakeFlags = [
+-    #"-DSRB2_ASSET_DIRECTORY=/build/source/assets"
+     "-DGME_INCLUDE_DIR=${game-music-emu}/include"
+     "-DSDL2_MIXER_INCLUDE_DIR=${lib.getDev SDL2_mixer}/include/SDL2"
+     "-DSDL2_INCLUDE_DIR=${lib.getDev SDL2}/include/SDL2"
+@@ -68,7 +67,7 @@ in stdenv.mkDerivation rec {
+   preConfigure = ''
+     mkdir assets/installer
+     pushd assets/installer
+-    unzip ${installer} "*.kart" srb2.srb
++    unzip ${assets} "*.kart" srb2.srb
+     popd
+   '';
+ 
