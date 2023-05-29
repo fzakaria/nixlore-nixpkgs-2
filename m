@@ -1,19 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "m0rg-dev" <m0rg-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] gdb: 13.1 -> 13.2
-Date: Mon, 29 May 2023 17:24:29 +0000
-Message-ID: <234798.r1449742483@nixpkgs.nixlore.dev>
-In-Reply-To: <234798@nixpkgs.nixlore.dev>
-References: <234798@nixpkgs.nixlore.dev>
+Subject: Re: `vscode`: fails to start on Mac OS
+Date: Mon, 29 May 2023 17:26:14 +0000
+Message-ID: <234828.c1567369045@nixpkgs.nixlore.dev>
+In-Reply-To: <234828@nixpkgs.nixlore.dev>
+References: <234828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234798#pullrequestreview-1449742483
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234828#issuecomment-1567369045
+X-GitHub-Login: m0rg-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and functions here on `x86_64-linux`
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+also gonna investigate this one myself but posting an issue in case someone already knows what's going on here
