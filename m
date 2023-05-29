@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mesa: 23.0.3 -> 23.1.1
-Date: Mon, 29 May 2023 11:13:44 +0000
-Message-ID: <233220.rc1209207545@nixpkgs.nixlore.dev>
-In-Reply-To: <233220.patch.bc9c66ef80f7@nixpkgs.nixlore.dev>
-References: <233220@nixpkgs.nixlore.dev> <233220.patch.bc9c66ef80f7@nixpkgs.nixlore.dev>
+Date: Mon, 29 May 2023 11:14:40 +0000
+Message-ID: <233220.rc1209208370@nixpkgs.nixlore.dev>
+In-Reply-To: <233220.rc1209207545@nixpkgs.nixlore.dev>
+References: <233220@nixpkgs.nixlore.dev> <233220.rc1209207545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233220#discussion_r1209207545
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233220#discussion_r1209208370
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -    ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal udev ]
 > -    ++ lib.optionals stdenv.isDarwin [ libunwind ]
 
-libunwind was darwin-only and you made it unconditional.  Was that intentional/required?
+Yes, this change was required to make it build
