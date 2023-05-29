@@ -1,13 +1,13 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] labctl: init at 0.0.15
-Date: Mon, 29 May 2023 15:48:14 +0000
-Message-ID: <234679.rc1209428764@nixpkgs.nixlore.dev>
+Date: Mon, 29 May 2023 15:48:45 +0000
+Message-ID: <234679.rc1209429045@nixpkgs.nixlore.dev>
 In-Reply-To: <234679.rc1208764782@nixpkgs.nixlore.dev>
 References: <234679@nixpkgs.nixlore.dev> <234679.rc1208764782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234679#discussion_r1209428764
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234679#discussion_r1209429045
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --bash <(echo "complete -C $INSTALL labctl") \
 > +      --zsh <(echo "complete -o nospace -C $INSTALL labctl")
 
-sorry :(
+oh oops I misread it
