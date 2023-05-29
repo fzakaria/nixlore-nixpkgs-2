@@ -1,15 +1,17 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] jetbrains: add plugin support
-Date: Mon, 29 May 2023 15:02:27 +0000
-Message-ID: <223593.c1567248492@nixpkgs.nixlore.dev>
-In-Reply-To: <223593@nixpkgs.nixlore.dev>
-References: <223593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix cfs-zen-tweaks
+Date: Mon, 29 May 2023 18:11:29 +0000
+Message-ID: <223952.c1567400742@nixpkgs.nixlore.dev>
+In-Reply-To: <223952@nixpkgs.nixlore.dev>
+References: <223952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223593#issuecomment-1567248492
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223952#issuecomment-1567400742
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`$out` is the directory where all of the other plugin files go, does that work?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2279
