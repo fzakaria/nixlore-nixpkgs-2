@@ -1,39 +1,17 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gst_all_1.gst-plugins-rs: increase test timeout and disable livesync plugin for now
-Date: Mon, 29 May 2023 10:23:11 +0000
-Message-ID: <234771.patch.c9c7de9db533@nixpkgs.nixlore.dev>
-In-Reply-To: <234771@nixpkgs.nixlore.dev>
-References: <234771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.58.0->2.60.0
+Date: Mon, 29 May 2023 10:23:39 +0000
+Message-ID: <234765.r1449268863@nixpkgs.nixlore.dev>
+In-Reply-To: <234765@nixpkgs.nixlore.dev>
+References: <234765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234771/commits/c9c7de9db533a2dba085f1fd3b07110360d13f9e
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234765#pullrequestreview-1449268863
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/rs/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
-index 5ad11cef9dcd..c73adcbe223d 100644
---- a/pkgs/development/libraries/gstreamer/rs/default.nix
-+++ b/pkgs/development/libraries/gstreamer/rs/default.nix
-@@ -96,6 +96,7 @@ let
-     [
-       "audiofx" # tests have race-y failure, see https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/337
-       "csound" # tests have weird failure on x86, does not currently work on arm or darwin
-+      "livesync" # tests have suspicious intermittent failure, see https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/357
-     ] ++ lib.optionals stdenv.isDarwin [
-       "reqwest" # tests hang on darwin
-       "threadshare" # tests cannot bind to localhost on darwin
-@@ -210,7 +211,7 @@ stdenv.mkDerivation rec {
-   checkPhase = ''
-     runHook preCheck
- 
--    meson test --no-rebuild --verbose --timeout-multiplier 6
-+    meson test --no-rebuild --verbose --timeout-multiplier 12
- 
-     runHook postCheck
-   '';
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
