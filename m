@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] manim: Pin networkx and watchdog
-Date: Mon, 29 May 2023 18:58:19 +0000
-Message-ID: <234848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manim: Pin networkx and watchdog
+Date: Mon, 29 May 2023 18:58:20 +0000
+Message-ID: <234777.c1567428045@nixpkgs.nixlore.dev>
+In-Reply-To: <234777@nixpkgs.nixlore.dev>
+References: <234777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234777#issuecomment-1567428045
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #234777.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/234848
-base-commit: d14b8ea6d4337d67f39ffd6464e897cc79e5829d
+Successfully created backport PR for `release-23.05`:
+- #234848
