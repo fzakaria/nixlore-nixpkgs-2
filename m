@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avalanchego: 1.10.1 -> 1.10.2
-Date: Mon, 29 May 2023 08:25:43 +0000
-Message-ID: <234750.patch.b96bee721b01@nixpkgs.nixlore.dev>
-In-Reply-To: <234750@nixpkgs.nixlore.dev>
-References: <234750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] BeatSaberModManager: wrap with xdg-utils
+Date: Mon, 29 May 2023 08:27:07 +0000
+Message-ID: <234637.rc1209063215@nixpkgs.nixlore.dev>
+In-Reply-To: <234637.rc1209040549@nixpkgs.nixlore.dev>
+References: <234637@nixpkgs.nixlore.dev> <234637.rc1209040549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234750/commits/b96bee721b019ccfc0f9d504c432b0f5af0020ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234637#discussion_r1209063215
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/avalanchego/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/games/BeatSaberModManager/default.nix b/pkgs/games/BeatSaberModManager/default.nix
+> @@ -47,6 +49,11 @@ buildDotnetModule rec {
+>      fontconfig
+>    ];
+>  
+> +  # Required for OneClick
+> +  makeWrapperArgs = [
+> +    ''--prefix PATH : "${lib.makeBinPath [ xdg-utils ]}"''
 
-diff --git a/pkgs/applications/networking/avalanchego/default.nix b/pkgs/applications/networking/avalanchego/default.nix
-index 45d35f1cccef..e88c94647e79 100644
---- a/pkgs/applications/networking/avalanchego/default.nix
-+++ b/pkgs/applications/networking/avalanchego/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "avalanchego";
--  version = "1.10.1";
-+  version = "1.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "ava-labs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-KGHghhHALMoFuO7i4wq9B2HA2WTA80WSOR5Odpo1Ing=";
-+    hash = "sha256-rQ7WGsDCGR2yrMpNTP3yxnRFEGkCpkFIknxuARYd7TM=";
-   };
- 
--  vendorHash = "sha256-+YzC7xjrRI0e8/cOcJM3AZS5hI82H1qFxnfUGMgqXhs=";
-+  vendorHash = "sha256-v8+ASwvXhUT9cz78aWDyWpgHOSoecLCLFMGfjTtRlJQ=";
-   # go mod vendor has a bug, see: https://github.com/golang/go/issues/57529
-   proxyVendor = true;
- 
+By prefixing or suffixing the path we know that xdg-open will be available, but in either case we can't be sure that it works or not, because that depends on the runtime configuration. There is no guarantee what the behavior of xdg-open is or if there is an appropriate handle available at runtime.
+
+https://github.com/NixOS/nixpkgs/pull/181171
+https://discourse.nixos.org/t/should-we-support-encoding-runtime-dependencies-without-requiring-a-specific-implementation/21031/5
