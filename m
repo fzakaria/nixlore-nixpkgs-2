@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] python310Packages.jupyterhub: mark broken
-Date: Mon, 29 May 2023 19:32:26 +0000
-Message-ID: <234846.merged.1685388746@nixpkgs.nixlore.dev>
-In-Reply-To: <234846@nixpkgs.nixlore.dev>
-References: <234846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.9.0 -> 0.9.1
+Date: Mon, 29 May 2023 19:33:34 +0000
+Message-ID: <234799.rc1209525518@nixpkgs.nixlore.dev>
+In-Reply-To: <234799.rc1209497947@nixpkgs.nixlore.dev>
+References: <234799@nixpkgs.nixlore.dev> <234799.rc1209497947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234846
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234799#discussion_r1209525518
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 56b4c2b5b1789b7591f9c26faf2a107d88b9b146.
+> diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+> @@ -37,28 +37,20 @@ let
+> [...]
+>        # introduce a system-wide rplugin.vim in addition to the user one
+>        # necessary so that nix can handle `UpdateRemotePlugins` for the plugins
+>        # it installs. See https://github.com/neovim/neovim/issues/9413.
+>        ./system_rplugin_manifest.patch
+> -
+> -      # fix bug with the gsub directive
+> -      # https://github.com/neovim/neovim/pull/23015
+> -      (fetchpatch {
+
+Done !
