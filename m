@@ -1,39 +1,30 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.bx-py-utils: disable a broken test on darwin
-Date: Mon, 29 May 2023 04:43:57 +0000
-Message-ID: <234730.patch.195859127426@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.bx-py-utils: add changelog to meta
+Date: Mon, 29 May 2023 04:43:58 +0000
+Message-ID: <234730.patch.172ec1bfa10b@nixpkgs.nixlore.dev>
 In-Reply-To: <234730@nixpkgs.nixlore.dev>
 References: <234730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234730/commits/19585912742698237faf9ddf65884fafbd51a20f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234730/commits/172ec1bfa10b6968b8b46a820a07717d9b440368
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bx-py-utils/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/bx-py-utils/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/bx-py-utils/default.nix b/pkgs/development/python-modules/bx-py-utils/default.nix
-index f6a70a3adecf..a9ec9780be16 100644
+index a9ec9780be16..6dd705585f3d 100644
 --- a/pkgs/development/python-modules/bx-py-utils/default.nix
 +++ b/pkgs/development/python-modules/bx-py-utils/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
-@@ -72,6 +73,10 @@ buildPythonPackage rec {
- 
-   disabledTestPaths = [
-     "bx_py_utils_tests/tests/test_project_setup.py"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # processify() doesn't work under darwin
-+    # https://github.com/boxine/bx_py_utils/issues/80
-+    "bx_py_utils_tests/tests/test_processify.py"
-   ];
- 
+@@ -82,6 +82,7 @@ buildPythonPackage rec {
    meta = {
+     description = "Various Python utility functions";
+     homepage = "https://github.com/boxine/bx_py_utils";
++    changelog = "https://github.com/boxine/bx_py_utils/releases/tag/${src.rev}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
