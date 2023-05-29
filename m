@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hurricanehrndz" <hurricanehrndz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.manim: 0.16.0.post0 -> 0.17.2
-Date: Mon, 22 May 2023 19:59:46 +0000
-Message-ID: <212484.closed.1684785586@nixpkgs.nixlore.dev>
-In-Reply-To: <212484@nixpkgs.nixlore.dev>
-References: <212484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-completions: avoid collision with trashy
+Date: Mon, 29 May 2023 18:35:21 +0000
+Message-ID: <212522.c1567414908@nixpkgs.nixlore.dev>
+In-Reply-To: <212522@nixpkgs.nixlore.dev>
+References: <212522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212484
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212522#issuecomment-1567414908
+X-GitHub-Login: hurricanehrndz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Don't think so since trash-cli includes its own completion as well, if anything this pr will fix another collision
