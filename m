@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] shattered-pixel-dungeon: 1.1.2 -> 2.0.2
-Date: Mon, 29 May 2023 14:38:35 +0000
-Message-ID: <234793.merged.1685371115@nixpkgs.nixlore.dev>
-In-Reply-To: <234793@nixpkgs.nixlore.dev>
-References: <234793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electron_25-bin: init 25.0.1, electron_24-bin: 24.2.0 -> 24.4.1, electron_23-bin: 23.3.1 -> 23.3.5, electron_22-bin: 22.3.8 -> 22.3.12
+Date: Mon, 29 May 2023 14:40:40 +0000
+Message-ID: <234770.r1449597688@nixpkgs.nixlore.dev>
+In-Reply-To: <234770@nixpkgs.nixlore.dev>
+References: <234770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234793
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234770#pullrequestreview-1449597688
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 577d6a07708cb763a488a7c4ff709b8e2e2c4c96.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
