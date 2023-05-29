@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGo{Module,Package}: remove input argument "tags"
-Date: Mon, 29 May 2023 09:20:49 +0000
-Message-ID: <234537.r1449180600@nixpkgs.nixlore.dev>
-In-Reply-To: <234537@nixpkgs.nixlore.dev>
-References: <234537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fiona: 1.9.1 -> 1.9.4
+Date: Mon, 29 May 2023 10:26:38 +0000
+Message-ID: <234234.c1566931860@nixpkgs.nixlore.dev>
+In-Reply-To: <234234@nixpkgs.nixlore.dev>
+References: <234234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234537#pullrequestreview-1449180600
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234234#issuecomment-1566931860
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
+https://discourse.nixos.org/t/nixpkgs-pr-all-checks-have-passed-but-it-isnt-true/28541/1
