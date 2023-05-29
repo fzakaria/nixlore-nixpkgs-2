@@ -1,19 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "imlonghao" <imlonghao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {xmake-core-sv,tbox,xmake}: init
-Date: Sun, 28 May 2023 18:01:04 +0000
-Message-ID: <233523.rc1208614539@nixpkgs.nixlore.dev>
-In-Reply-To: <233523.patch.f1b6469e48aa@nixpkgs.nixlore.dev>
-References: <233523@nixpkgs.nixlore.dev> <233523.patch.f1b6469e48aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 1.7.9 -> 1.7.14
+Date: Mon, 29 May 2023 03:00:13 +0000
+Message-ID: <233469.r1448680893@nixpkgs.nixlore.dev>
+In-Reply-To: <233469@nixpkgs.nixlore.dev>
+References: <233469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233523#discussion_r1208614539
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233469#pullrequestreview-1448680893
+X-GitHub-Login: imlonghao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tbox/libtbox.pc.in b/pkgs/development/libraries/tbox/libtbox.pc.in
-> @@ -0,0 +1,10 @@
-> +prefix=@out@
+Approved.
 
-Please try to upstream it
+LGTM,
+
+- files in ./result/bin/ work for me
+- .service/.timer file checked, no change by upstream
+
+---
+
+Result of `nixpkgs-review pr 233469` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- borgmatic
+- borgmatic.dist
+
+Reviewed-by: imlonghao <imlonghao@users.noreply.github.com>
