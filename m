@@ -1,31 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Mon, 29 May 2023 15:20:57 +0000
-Message-ID: <234651.rc1209405611@nixpkgs.nixlore.dev>
-In-Reply-To: <234651.r1449421826@nixpkgs.nixlore.dev>
-References: <234651@nixpkgs.nixlore.dev> <234651.r1449421826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labctl: init at 0.0.15
+Date: Mon, 29 May 2023 15:32:25 +0000
+Message-ID: <234679.rc1209417773@nixpkgs.nixlore.dev>
+In-Reply-To: <234679.rc1208764782@nixpkgs.nixlore.dev>
+References: <234679@nixpkgs.nixlore.dev> <234679.rc1208764782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1209405611
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234679#discussion_r1209417773
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-> @@ -14,24 +14,31 @@ let
+> diff --git a/pkgs/tools/networking/labctl/default.nix b/pkgs/tools/networking/labctl/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
->      in
->        if builtins.isAttrs result then result
->        else if builtins.isFunction result then {
->          overridePythonAttrs = newArgs: makeOverridablePythonPackage f (overrideWith newArgs);
->          __functor = self: result;
->        }
-> -      else result;
-> +      else result);
+> +    "-X=github.com/labctl/labctl/app.date=1970-01-01T00:00:00Z"
+> +  ];
+> +
+> +  postInstall = ''
+> +    local INSTALL="$out/bin/labctl"
+> +    installShellCompletion --cmd labctl \
+> +      --bash <(echo "complete -C $INSTALL labctl") \
+> +      --zsh <(echo "complete -o nospace -C $INSTALL labctl")
 
-This feels too custom or repeated (not sure yet which). Does this add `mkDerivation`-like fixpoint logic at the python attrs level?
-
-I believe we should merge the python attrs level into the mkDerivation attrs, so that the interface and implementation become simpler. Having multiple levels of overriding has a huge complexity cost, so getting rid of an unnecessary level would be a huge win. We'd get rid of `overridePythonAttrs` and all the user facing complexity, implementation complexity and bugs that come with it.
-
-The python-specific attrs can *almost* be implemented as an "overlay" on the `mkDerivation` arguments. When I tried this, I think only like 3 attributes had the same name but a slightly different meaning. That made it a breaking change, but migrating those attributes is feasible and would vastly simplify the python/mkDerivation wiring.
+I'll take your word for it. I think it might have something to do with the fact that I ran an unwrapped zsh
