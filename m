@@ -1,44 +1,81 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "3JlOy_PYCCKUI" <3jl0y_pycckui@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catppuccin-sddm: init at unstable-2022-12-03
-Date: Mon, 29 May 2023 13:48:12 +0000
-Message-ID: <234800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catppuccin-sddm: init at unstable-2022-12-03
+Date: Mon, 29 May 2023 13:48:13 +0000
+Message-ID: <234800.patch.6bd255dee330@nixpkgs.nixlore.dev>
+In-Reply-To: <234800@nixpkgs.nixlore.dev>
+References: <234800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234800/commits/6bd255dee330bf4b198a7b98d8bf73cd374ee920
 X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- catppuccin-sddm
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234800
-base-commit: 918b48e44baa5316cf6cc82499572ac1f1e007f9
+ pkgs/data/themes/catppuccin-sddm/default.nix | 42 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/data/themes/catppuccin-sddm/default.nix
+
+diff --git a/pkgs/data/themes/catppuccin-sddm/default.nix b/pkgs/data/themes/catppuccin-sddm/default.nix
+new file mode 100644
+index 000000000000..4e718d158d78
+--- /dev/null
++++ b/pkgs/data/themes/catppuccin-sddm/default.nix
+@@ -0,0 +1,42 @@
++{ stdenvNoCC
++, lib
++, fetchFromGitHub
++, variant ? "mocha"
++}:
++
++let
++  pname = "catppuccin-sddm";
++  validVariants = [ "latte" "frappe" "macchiato" "mocha" ];
++in
++lib.checkListOfEnum "${pname}: color variant" validVariants [ variant ]
++
++stdenvNoCC.mkDerivation {
++  inherit pname;
++  version = "unstable-2022-12-03";
++
++  src = fetchFromGitHub {
++    owner = "catppuccin";
++    repo = "sddm";
++    rev = "bde6932e1ae0f8fdda76eff5c81ea8d3b7d653c0";
++    hash = "sha256-ceaK/I5lhFz6c+UafQyQVJIzzPxjmsscBgj8130D4dE=";
++  };
++
++  sourceRoot = "source/src/catppuccin-${variant}";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/sddm/themes/catppuccin-${variant}
++    cp * $out/share/sddm/themes/catppuccin-${variant}
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Soothing pastel theme for SDDM";
++    homepage = "https://github.com/catppuccin/sddm";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ _3JlOy-PYCCKUi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e0590d9d12b6..d7c3b648ebee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -407,6 +407,8 @@ with pkgs;
+ 
+   catppuccin-plymouth = callPackage ../data/themes/catppuccin-plymouth { };
+ 
++  catppuccin-sddm = callPackage ../data/themes/catppuccin-sddm { };
++
+   btdu = callPackage ../tools/misc/btdu { };
+ 
+   ccal = callPackage ../tools/misc/ccal { };
