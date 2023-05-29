@@ -1,13 +1,13 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/binfmt: Add support for using statically-linked QEMU
-Date: Mon, 29 May 2023 18:20:12 +0000
-Message-ID: <160802.rc1209498607@nixpkgs.nixlore.dev>
+Date: Mon, 29 May 2023 21:13:45 +0000
+Message-ID: <160802.rc1209559308@nixpkgs.nixlore.dev>
 In-Reply-To: <160802.rc1205755891@nixpkgs.nixlore.dev>
 References: <160802@nixpkgs.nixlore.dev> <160802.rc1205755891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160802#discussion_r1209498607
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160802#discussion_r1209559308
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  qemuTargets = map (system: (lib.systems.elaborate { inherit system; }).qemuArch + "-linux-user") qemuUserPlatforms;
 
-I tried and it didn't work. The targets must have the `-linux-user` or `-bsd-user` suffixes. We can add `-bsd-user` after testing in a separate PR.
+Oh yes I'm sorry, I misunderstood what this code did.  My bad.
