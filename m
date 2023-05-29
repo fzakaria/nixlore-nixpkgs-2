@@ -1,88 +1,25 @@
-From: "happysalada" <raphael@megzari.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ntfy-sh: use dynamic user and add defaults
-Date: Mon, 29 May 2023 15:33:22 +0000
-Message-ID: <234811.patch.0d556baa1b71@nixpkgs.nixlore.dev>
-In-Reply-To: <234811@nixpkgs.nixlore.dev>
-References: <234811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
+Date: Mon, 29 May 2023 15:33:44 +0000
+Message-ID: <234651.r1449421826@nixpkgs.nixlore.dev>
+In-Reply-To: <234651@nixpkgs.nixlore.dev>
+References: <234651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234811/commits/0d556baa1b711d7146ad4496662bcef9980daf6d
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#pullrequestreview-1449421826
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/ntfy-sh.nix | 12 ++++++++++++
- nixos/tests/ntfy-sh.nix                 |  9 ++++++---
- 2 files changed, 18 insertions(+), 3 deletions(-)
+A mix of incremental and fundamental suggestions, because I can't decide for the nixpkgs-python maintainers.
 
-diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
-index d66b47a2d68a..3258f91f7044 100644
---- a/nixos/modules/services/misc/ntfy-sh.nix
-+++ b/nixos/modules/services/misc/ntfy-sh.nix
-@@ -61,8 +61,17 @@ in
- 
-       services.ntfy-sh.settings = {
-         auth-file = mkDefault "/var/lib/ntfy-sh/user.db";
-+        listen-http = mkDefault "127.0.0.1:2586";
-+        attachment-cache-dir = mkDefault "/var/lib/ntfy-sh/attachments";
-+        cache-file = mkDefault "/var/lib/ntfy-sh/cache-file.db";
-       };
- 
-+      systemd.tmpfiles.rules = [
-+        "f ${cfg.settings.auth-file} 0600 ${cfg.user} ${cfg.group} - -"
-+        "d ${cfg.settings.attachment-cache-dir} 0700 ${cfg.user} ${cfg.group} - -"
-+        "f ${cfg.settings.cache-file} 0600 ${cfg.user} ${cfg.group} - -"
-+      ];
-+
-       systemd.services.ntfy-sh = {
-         description = "Push notifications server";
- 
-@@ -74,6 +83,7 @@ in
-           User = cfg.user;
-           StateDirectory = "ntfy-sh";
- 
-+          DynamicUser = true;
-           AmbientCapabilities = "CAP_NET_BIND_SERVICE";
-           PrivateTmp = true;
-           NoNewPrivileges = true;
-@@ -88,6 +98,8 @@ in
-           RestrictNamespaces = true;
-           RestrictRealtime = true;
-           MemoryDenyWriteExecute = true;
-+          # Upstream Recommandation
-+          LimitNOFILE = 20500;
-         };
-       };
- 
-diff --git a/nixos/tests/ntfy-sh.nix b/nixos/tests/ntfy-sh.nix
-index 4492fb44cedc..ec2e645bacb5 100644
---- a/nixos/tests/ntfy-sh.nix
-+++ b/nixos/tests/ntfy-sh.nix
-@@ -3,6 +3,7 @@ import ./make-test-python.nix {
- 
-   nodes.machine = { ... }: {
-     services.ntfy-sh.enable = true;
-+    services.ntfy-sh.settings.base-url = "http://localhost:2586";
-   };
- 
-   testScript = ''
-@@ -12,12 +13,14 @@ import ./make-test-python.nix {
- 
-     machine.wait_for_unit("multi-user.target")
- 
--    machine.wait_for_open_port(80)
-+    machine.wait_for_open_port(2586)
- 
--    machine.succeed(f"curl -d '{msg}' localhost:80/test")
-+    machine.succeed(f"curl -d '{msg}' localhost:2586/test")
- 
--    notif = json.loads(machine.succeed("curl -s localhost:80/test/json?poll=1"))
-+    notif = json.loads(machine.succeed("curl -s localhost:2586/test/json?poll=1"))
- 
-     assert msg == notif["message"], "Wrong message"
-+
-+    machine.succeed("ntfy user list")
-   '';
- }
+I'm concerned about the increasing complexity, while the goal can be achieved through simplification instead: removing the python-specific level of overriding and turning it into an "overlay" on the `mkDerivation` arguments instead.
+
+The alternative strategy is to
+1. Provide this python layer, which contains the relevant `mkPyton*` logic in a way that works with overlay-style overriding. This can be done by reading the existing code, attribute for attribute, and adding the logic to the python layer.
+2. Change the python packages to use that layer in combination with `mkDerivation`, instead of the current `mkPython*` functions.
+3. Perhaps make the `mkPython` functions reuse the overlay so that they don't literally reimplement the same logic. I don't know if this would be worthwhile.
+4. Eventually deprecate the `mkPython*` functions.
+
+I have played around with step 1 of the alternative strategy. It is feasible, but it requires a bit of migration for each package. I'm not a nixpkgs-python maintainer, so I don't feel like I should be the one to make the decision whether to accept the complexity of this PR, or refactor to actually _simplify_ the python logic by fitting it into a `mkDerivation` layer.
