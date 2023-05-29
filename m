@@ -1,17 +1,25 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "wozeparrot" <wozeparrot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/setup.sh: deal with Nix < 2.4 structured attrs
-Date: Mon, 29 May 2023 22:43:23 +0000
-Message-ID: <234883.r1449892055@nixpkgs.nixlore.dev>
-In-Reply-To: <234883@nixpkgs.nixlore.dev>
-References: <234883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprwm: update packages
+Date: Mon, 29 May 2023 22:50:06 +0000
+Message-ID: <234874.c1567575030@nixpkgs.nixlore.dev>
+In-Reply-To: <234874@nixpkgs.nixlore.dev>
+References: <234874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234883#pullrequestreview-1449892055
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234874#issuecomment-1567575030
+X-GitHub-Login: wozeparrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 234874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: tazjin <tazjin@users.noreply.github.com>
+  7 packages built:
+
+- hyprland
+- hyprland-share-picker
+- hyprland.dev
+- hyprland.man
+- hyprpaper
+- hyprpicker
+- xdg-desktop-portal-hyprland
