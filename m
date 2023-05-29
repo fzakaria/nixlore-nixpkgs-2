@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gl2ps: drop mesa on darwin
-Date: Mon, 29 May 2023 11:50:49 +0000
-Message-ID: <234785.rc1209243016@nixpkgs.nixlore.dev>
+Date: Mon, 29 May 2023 11:52:39 +0000
+Message-ID: <234785.rc1209244342@nixpkgs.nixlore.dev>
 In-Reply-To: <234785.rc1209242078@nixpkgs.nixlore.dev>
 References: <234785@nixpkgs.nixlore.dev> <234785.rc1209242078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234785#discussion_r1209243016
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234785#discussion_r1209244342
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    libpng
 > +  ] ++ lib.optionals stdenv.isLinux [
 
-Done.
+Thanks! Same goes for the other PRs doing the same change to other packages.
