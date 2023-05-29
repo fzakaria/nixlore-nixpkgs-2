@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dav1d: 1.1.0 -> 1.2.0
-Date: Mon, 29 May 2023 16:18:49 +0000
-Message-ID: <232586.c1567322101@nixpkgs.nixlore.dev>
-In-Reply-To: <232586@nixpkgs.nixlore.dev>
-References: <232586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hpp-fcl, python3Packages.hpp-fcl: init at 2.3.3
+Date: Mon, 29 May 2023 19:16:10 +0000
+Message-ID: <232854.rc1209519293@nixpkgs.nixlore.dev>
+In-Reply-To: <232854.rc1209077439@nixpkgs.nixlore.dev>
+References: <232854@nixpkgs.nixlore.dev> <232854.rc1209077439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232586#issuecomment-1567322101
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232854#discussion_r1209519293
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.05`:
-- #234818
+> diff --git a/pkgs/development/libraries/hpp-fcl/default.nix b/pkgs/development/libraries/hpp-fcl/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "hpp-fcl";
+> +  version = "2.3.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "humanoid-path-planner";
+> +    repo = finalAttrs.pname;
+> +    rev = "7e8fde64a5d2c2412325f6cb5d78623bf2409176";
+
+Done !
