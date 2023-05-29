@@ -1,29 +1,42 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labctl: init at 0.0.15
-Date: Mon, 29 May 2023 15:51:03 +0000
-Message-ID: <234679.rc1209430352@nixpkgs.nixlore.dev>
-In-Reply-To: <234679.rc1208764782@nixpkgs.nixlore.dev>
-References: <234679@nixpkgs.nixlore.dev> <234679.rc1208764782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.langchain: 0.0.183 -> 0.0.184
+Date: Mon, 29 May 2023 15:52:31 +0000
+Message-ID: <234815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234679#discussion_r1209430352
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234815
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/labctl/default.nix b/pkgs/tools/networking/labctl/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    "-X=github.com/labctl/labctl/app.date=1970-01-01T00:00:00Z"
-> +  ];
-> +
-> +  postInstall = ''
-> +    local INSTALL="$out/bin/labctl"
-> +    installShellCompletion --cmd labctl \
-> +      --bash <(echo "complete -C $INSTALL labctl") \
-> +      --zsh <(echo "complete -o nospace -C $INSTALL labctl")
+Diff: https://github.com/hwchase17/langchain/compare/refs/tags/v0.0.183...v0.0.184
 
-I guess it's fine for now since it doesn't break anything, but please open a follow-up PR when you find out what went wrong
+Changelog: https://github.com/hwchase17/langchain/releases/tag/v0.0.184
 
-btw you might want to look into `compdef`, and the file might need to have something like `#compdef labctl` at the top
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234815
+base-commit: 5e7b43f71626301dc948bc95513279381da04ec5
