@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] ocamlPackages.gapi-ocaml: 0.4.3 -> 0.4.4
-Date: Mon, 29 May 2023 10:25:29 +0000
-Message-ID: <234762.merged.1685355929@nixpkgs.nixlore.dev>
-In-Reply-To: <234762@nixpkgs.nixlore.dev>
-References: <234762@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gst-plugins-rs
+Date: Mon, 29 May 2023 10:25:56 +0000
+Message-ID: <234723.c1566931228@nixpkgs.nixlore.dev>
+In-Reply-To: <234723@nixpkgs.nixlore.dev>
+References: <234723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234762
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234723#issuecomment-1566931228
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 768823d0d3e56e0178e284c655204201a80792d1.
+I've opened #234771
+
+Thank you for reporting! (I've been checking zh.fail every couple days, but hadn't in several days so missed the failure)
