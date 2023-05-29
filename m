@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Engineering apps
-Date: Sun, 28 May 2023 22:49:19 +0000
-Message-ID: <164019.c1566291224@nixpkgs.nixlore.dev>
-In-Reply-To: <164019@nixpkgs.nixlore.dev>
-References: <164019@nixpkgs.nixlore.dev>
+Subject: Re: mate-utils pulls inkscape to the system
+Date: Mon, 29 May 2023 18:23:39 +0000
+Message-ID: <163590.c1567408293@nixpkgs.nixlore.dev>
+In-Reply-To: <163590@nixpkgs.nixlore.dev>
+References: <163590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164019#issuecomment-1566291224
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163590#issuecomment-1567408293
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-in-distress/3604/60
+Closing since it sounds like this was fixed by the merge of https://github.com/NixOS/nixpkgs/pull/163623. Happy to reopen if I'm mistaken.
