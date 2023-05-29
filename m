@@ -1,23 +1,18 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webalizer: 2.23-05 -> 2.23.08
-Date: Mon, 29 May 2023 11:58:44 +0000
-Message-ID: <233456.r1449353308@nixpkgs.nixlore.dev>
-In-Reply-To: <233456@nixpkgs.nixlore.dev>
-References: <233456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thelounge: fix build
+Date: Mon, 29 May 2023 14:05:02 +0000
+Message-ID: <233511.c1567182450@nixpkgs.nixlore.dev>
+In-Reply-To: <233511@nixpkgs.nixlore.dev>
+References: <233511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233456#pullrequestreview-1449353308
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233511#issuecomment-1567182450
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package builds, binary (at least `webalizer --help`) is working for me. Other than the two remarks, everything looks good.
+> Production is running with it, without any hiccups. :)
 
----
-
-Result of `nixpkgs-review pr 233456` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- webalizer
+It seems that it is not really without hiccups, when upgrading, the service launches, but the message history cannot be read, as it throws : 
+`thelounge[158468]: 2023-05-29 13:41:45 [ERROR] Unable to load sqlite3 module. See https://github.com/mapbox/node-sqlite3/wiki/Binaries`
