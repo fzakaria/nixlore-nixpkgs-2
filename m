@@ -1,19 +1,17 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-shell crashes on login
-Date: Mon, 29 May 2023 08:14:05 +0000
-Message-ID: <234265.c1566739598@nixpkgs.nixlore.dev>
-In-Reply-To: <234265@nixpkgs.nixlore.dev>
-References: <234265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qc71_laptop: 2022-06-01 -> 2023-03-02; fix kernel 6.3
+Date: Mon, 29 May 2023 08:36:33 +0000
+Message-ID: <234383.r1449119657@nixpkgs.nixlore.dev>
+In-Reply-To: <234383@nixpkgs.nixlore.dev>
+References: <234383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234265#issuecomment-1566739598
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234383#pullrequestreview-1449119657
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the shell termination must have been caused by something that happened earlier.
+Approved.
 
-Yes.
-
-Regarding valgrind, I'll try that later today.
+Reviewed-by: aacebedo <aacebedo@users.noreply.github.com>
