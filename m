@@ -1,40 +1,62 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joplin-desktop: add aarch64-darwin support
-Date: Mon, 29 May 2023 04:46:45 +0000
-Message-ID: <234732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] joplin-desktop: add aarch64-darwin support
+Date: Mon, 29 May 2023 04:46:46 +0000
+Message-ID: <234732.patch.ad2422ec8141@nixpkgs.nixlore.dev>
+In-Reply-To: <234732@nixpkgs.nixlore.dev>
+References: <234732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234732/commits/ad2422ec8141e6082207cd65ae7ab17d856b461b
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add support for `aarch64-darwin` systems.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234732
-base-commit: a4a8624d74c99b44c19427cf4fdfd6e5b319efd8
+ .../misc/joplin-desktop/default.nix           | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+index aa148297c35f..261a7be77923 100644
+--- a/pkgs/applications/misc/joplin-desktop/default.nix
++++ b/pkgs/applications/misc/joplin-desktop/default.nix
+@@ -8,18 +8,19 @@ let
+   inherit (stdenv.hostPlatform) system;
+   throwSystem = throw "Unsupported system: ${system}";
+ 
+-  suffix = {
+-    x86_64-linux = "AppImage";
+-    x86_64-darwin = "dmg";
+-  }.${system} or throwSystem;
++  src = rec {
++    x86_64-linux = fetchurl {
++      url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.AppImage";
++      sha256 = "sha256-oo3li8w1uem9lyFqwnrZ7Fl1R7Hrd8W+PHcIiaL2/+U=";
++    };
+ 
+-  src = fetchurl {
+-    url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.${suffix}";
+-    sha256 = {
+-      x86_64-linux = "sha256-oo3li8w1uem9lyFqwnrZ7Fl1R7Hrd8W+PHcIiaL2/+U=";
+-      x86_64-darwin = "sha256-xYNp6WW8uPBrfuUgE5LI+1PuQK+vTA11eOtkz2ogpk0=";
+-    }.${system} or throwSystem;
+-  };
++    x86_64-darwin = fetchurl {
++      url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.dmg";
++      sha256 = "sha256-xYNp6WW8uPBrfuUgE5LI+1PuQK+vTA11eOtkz2ogpk0=";
++    };
++
++    aarch64-darwin = x86_64-darwin;
++  }.${system} or throwSystem;
+ 
+   appimageContents = appimageTools.extractType2 {
+     inherit name src;
+@@ -37,7 +38,7 @@ let
+     homepage = "https://joplinapp.org";
+     license = licenses.agpl3Plus;
+     maintainers = with maintainers; [ hugoreeves ];
+-    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin"];
+   };
+ 
+   linux = appimageTools.wrapType2 rec {
