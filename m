@@ -1,39 +1,27 @@
-From: "Pavel Anpin" <pavel@anpin.fyi>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] codeium: 1.2.44 -> 1.2.64
-Date: Mon, 29 May 2023 14:51:48 +0000
-Message-ID: <234808.patch.5522d8380e85@nixpkgs.nixlore.dev>
-In-Reply-To: <234808@nixpkgs.nixlore.dev>
-References: <234808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libcs50: init at 11.0.2
+Date: Mon, 29 May 2023 14:56:37 +0000
+Message-ID: <234804.rc1209388423@nixpkgs.nixlore.dev>
+In-Reply-To: <234804.patch.3c389546e505@nixpkgs.nixlore.dev>
+References: <234804@nixpkgs.nixlore.dev> <234804.patch.3c389546e505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234808/commits/5522d8380e852e4667e31ba860b69ee6f289e6a4
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234804#discussion_r1209388423
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/codeium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libcs50/default.nix b/pkgs/development/libraries/libcs50/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
 
-diff --git a/pkgs/development/tools/codeium/default.nix b/pkgs/development/tools/codeium/default.nix
-index 8844c3c957cb..c3e5dbc90bd5 100644
---- a/pkgs/development/tools/codeium/default.nix
-+++ b/pkgs/development/tools/codeium/default.nix
-@@ -4,14 +4,14 @@ let
-   inherit (stdenv.hostPlatform) system;
-   throwSystem = throw "Unsupported system: ${system}";
-   pname = "codeium";
--  version = "1.2.44";
-+  version = "1.2.64";
-   bin = "$out/bin/codeium_language_server";
-   name = "${pname}-${version}.gz";
-   srcs = {
-     x86_64-linux =  fetchurl {
-       inherit name;
-       url = "https://github.com/Exafunction/codeium/releases/download/language-server-v${version}/language_server_linux_x64.gz";
--      hash = "sha256-YptZzj+ZtMLk5d3/wDcEyKnV+DfhOeh/CeR+rGv0+Hg=";
-+      hash = "sha256-3dTWFOelojNm8NjjE0PXIiXn/S3rKVXM5llv2nL/2u4=";
-     };
-     aarch64-linux =  fetchurl {
-       inherit name;
+I think we should use the `finalAttrs` pattern here. Here's a couple of useful links regarding this:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
+
+Cheers.
