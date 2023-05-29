@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "somasis" <somasis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: add some key reverse-dependencies to `passthru.tests`
-Date: Sun, 28 May 2023 22:19:03 +0000
-Message-ID: <226511.merged.1685312343@nixpkgs.nixlore.dev>
-In-Reply-To: <226511@nixpkgs.nixlore.dev>
-References: <226511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackneyed: backport ImageMagick 7 support
+Date: Mon, 29 May 2023 06:25:27 +0000
+Message-ID: <226358.c1566622250@nixpkgs.nixlore.dev>
+In-Reply-To: <226358@nixpkgs.nixlore.dev>
+References: <226358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226511
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226358#issuecomment-1566622250
+X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16995eedcca1d3e03dc3fa00cc2cb8005137215d.
+I've included the patch in the directory.
