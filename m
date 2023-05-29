@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflared: 2023.5.0 -> 2023.5.1
-Date: Mon, 29 May 2023 08:27:13 +0000
-Message-ID: <234751.patch.c03888fb67d3@nixpkgs.nixlore.dev>
-In-Reply-To: <234751@nixpkgs.nixlore.dev>
-References: <234751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: add aarch64-darwin support
+Date: Mon, 29 May 2023 08:32:41 +0000
+Message-ID: <234732.rc1209071012@nixpkgs.nixlore.dev>
+In-Reply-To: <234732.rc1209058660@nixpkgs.nixlore.dev>
+References: <234732@nixpkgs.nixlore.dev> <234732.rc1209058660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234751/commits/c03888fb67d3d560f6e1bcb277100367b2d89495
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234732#discussion_r1209071012
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cloudflared/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+> @@ -8,17 +8,11 @@ let
+>    inherit (stdenv.hostPlatform) system;
+>    throwSystem = throw "Unsupported system: ${system}";
+>  
+> -  suffix = {
+> -    x86_64-linux = "AppImage";
+> -    x86_64-darwin = "dmg";
+> -  }.${system} or throwSystem;
+> +  suffix = if stdenv.isDarwin then "dmg" else "AppImage";
 
-diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
-index aeca482b53f0..4fb5779f0bae 100644
---- a/pkgs/applications/networking/cloudflared/default.nix
-+++ b/pkgs/applications/networking/cloudflared/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "cloudflared";
--  version = "2023.5.0";
-+  version = "2023.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "cloudflared";
-     rev = "refs/tags/${version}";
--    hash = "sha256-0zUKlacB6aTj0UQ8dIQSU8F6SvVOTAU/GdbUqbJ8okI=";
-+    hash = "sha256-Pt/iyBMAHMNxN92UAXPNoVXh8kOGdD5+JGZlXEioByY=";
-   };
- 
-   vendorHash = null;
+@wegank `darwin` artifact is going to be the same for both architectures. Is it really necessary to duplicate it? I am open to better ways of doing this, but duplicating seems not the best one. What do you think?
