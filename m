@@ -1,40 +1,78 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.apple_sdk_11: init
-Date: Mon, 29 May 2023 09:26:02 +0000
-Message-ID: <234763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.apple_sdk_11: init
+Date: Mon, 29 May 2023 09:26:03 +0000
+Message-ID: <234763.patch.1713e184cf6a@nixpkgs.nixlore.dev>
+In-Reply-To: <234763@nixpkgs.nixlore.dev>
+References: <234763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234763/commits/1713e184cf6a6e490ab82f8b1a029ea237d20942
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-macOS 11.0 is a minor release, while both 11 and 10.12 are major releases. This PR makes the naming consistent.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234763
-base-commit: b9a58b4ade8418d7d2675648c007981d4560edab
+ pkgs/top-level/darwin-packages.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index b6e70772d04a..58ceb05dd810 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -30,11 +30,12 @@ makeScopeWithSplicing (generateSplicesForMkScope "darwin") (_: {}) (spliced: spl
+     inherit (self) darwin-stubs;
+   };
+ 
+-  # macOS 11.0 SDK
++  # macOS 11 SDK
+   apple_sdk_11_0 = pkgs.callPackage ../os-specific/darwin/apple-sdk-11.0 { };
++  apple_sdk_11 = apple_sdk_11_0;
+ 
+   # Pick an SDK
+-  apple_sdk = if stdenv.hostPlatform.isAarch64 then apple_sdk_11_0 else apple_sdk_10_12;
++  apple_sdk = if stdenv.hostPlatform.isAarch64 then apple_sdk_11 else apple_sdk_10_12;
+ 
+   # Pick the source of libraries: either Apple's open source releases, or the
+   # SDK.
+@@ -62,7 +63,8 @@ in
+ 
+ impure-cmds // appleSourcePackages // chooseLibs // {
+ 
+-  inherit apple_sdk apple_sdk_10_12 apple_sdk_11_0;
++  inherit apple_sdk apple_sdk_10_12 apple_sdk_11;
++  inherit apple_sdk_11_0;
+ 
+   stdenvNoCF = stdenv.override {
+     extraBuildInputs = [];
+@@ -162,16 +164,16 @@ impure-cmds // appleSourcePackages // chooseLibs // {
+ 
+   lsusb = callPackage ../os-specific/darwin/lsusb { };
+ 
+-  moltenvk = pkgs.darwin.apple_sdk_11_0.callPackage ../os-specific/darwin/moltenvk {
+-    inherit (apple_sdk_11_0.frameworks) AppKit Foundation Metal QuartzCore;
+-    inherit (apple_sdk_11_0) MacOSX-SDK Libsystem;
++  moltenvk = pkgs.darwin.apple_sdk_11.callPackage ../os-specific/darwin/moltenvk {
++    inherit (apple_sdk_11.frameworks) AppKit Foundation Metal QuartzCore;
++    inherit (apple_sdk_11) MacOSX-SDK Libsystem;
+     inherit (pkgs.darwin) cctools sigtool;
+   };
+ 
+   opencflite = callPackage ../os-specific/darwin/opencflite { };
+ 
+-  openwith = pkgs.darwin.apple_sdk_11_0.callPackage ../os-specific/darwin/openwith {
+-    inherit (apple_sdk_11_0.frameworks) AppKit Foundation UniformTypeIdentifiers;
++  openwith = pkgs.darwin.apple_sdk_11.callPackage ../os-specific/darwin/openwith {
++    inherit (apple_sdk_11.frameworks) AppKit Foundation UniformTypeIdentifiers;
+   };
+ 
+   stubs = pkgs.callPackages ../os-specific/darwin/stubs { };
+@@ -192,7 +194,7 @@ impure-cmds // appleSourcePackages // chooseLibs // {
+ 
+   CoreSymbolication = callPackage ../os-specific/darwin/CoreSymbolication { };
+ 
+-  # TODO: make swift-corefoundation build with apple_sdk_11_0.Libsystem
++  # TODO: make swift-corefoundation build with apple_sdk_11.Libsystem
+   CF = if useAppleSDKLibs
+     then
+       # This attribute (CF) is included in extraBuildInputs in the stdenv. This
