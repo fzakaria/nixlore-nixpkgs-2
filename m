@@ -1,27 +1,23 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whatsapp-chat-exporter: init at 0.9.1
-Date: Mon, 29 May 2023 10:22:32 +0000
-Message-ID: <232720.rc1209169692@nixpkgs.nixlore.dev>
-In-Reply-To: <232720.rc1208612796@nixpkgs.nixlore.dev>
-References: <232720@nixpkgs.nixlore.dev> <232720.rc1208612796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.systems.doubles: add missing MIPS linux doubles
+Date: Mon, 29 May 2023 11:10:51 +0000
+Message-ID: <232885.rc1209205336@nixpkgs.nixlore.dev>
+In-Reply-To: <232885.rc1208675721@nixpkgs.nixlore.dev>
+References: <232885@nixpkgs.nixlore.dev> <232885.rc1208675721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232720#discussion_r1209169692
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232885#discussion_r1209205336
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/whatsapp-chat-exporter/default.nix b/pkgs/tools/misc/whatsapp-chat-exporter/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  propagatedBuildInputs = with python3Packages; [
-> +    bleach
-> +    jinja2
-> +  ] ++ lib.optionals (withEncryptedAndroid || withCrypt15) [
-> +    pycryptodome
-> +    javaobj-py3
-> +  ] ++ lib.optionals (withCrypt12 || withCrypt14) [
-> +    pycryptodome
+> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+> @@ -268,5 +268,7 @@ stdenv.mkDerivation ({
+>  
+>      maintainers = with maintainers; [ eelco ma27 ];
+>      platforms = platforms.linux;
+> +
+> +    broken = stdenv.hostPlatform.parsed.cpu.name == "mipsel";
 
-sure. My thought was to mirror the installation options of the python package in [its setup.py](https://github.com/KnugiHK/Whatsapp-Chat-Exporter/blob/0.9.1/setup.py#L52-L57)
+Checked again, and this time it builds fine.  Not sure what happened before… I've dropped that commit.
