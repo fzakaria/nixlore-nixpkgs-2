@@ -1,40 +1,49 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] gdb: 13.1 -> 13.2
-Date: Mon, 29 May 2023 12:57:22 +0000
-Message-ID: <234798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdb: 13.1 -> 13.2
+Date: Mon, 29 May 2023 12:57:23 +0000
+Message-ID: <234798.patch.53f5acc1346e@nixpkgs.nixlore.dev>
+In-Reply-To: <234798@nixpkgs.nixlore.dev>
+References: <234798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234798/commits/53f5acc1346e97b93d1d19fae6dfc1c0a0f96202
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.sourceware.org/gdb/download/ANNOUNCEMENT
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234798
-base-commit: 31bd9007169eb0d9b65dc7e8169b60ad48541f5a
+ pkgs/development/tools/misc/gdb/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+index 427333509969..129b55e74098 100644
+--- a/pkgs/development/tools/misc/gdb/default.nix
++++ b/pkgs/development/tools/misc/gdb/default.nix
+@@ -29,11 +29,11 @@ assert pythonSupport -> python3 != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = targetPrefix + basename + lib.optionalString hostCpuOnly "-host-cpu-only";
+-  version = "13.1";
++  version = "13.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gdb/${basename}-${version}.tar.xz";
+-    hash = "sha256-EVrVwY1ppr4qsViC02XdoqIhHBT0gLNQLG66V24ulaA=";
++    hash = "sha256-/Vvrt74YM6vbbgI8L0mKNUSYKB350FUj2JFbq+uJPwo=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.isDarwin ''
+@@ -48,12 +48,6 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./debug-info-from-env.patch
+-
+-    # Backport musl fix
+-    (fetchpatch {
+-      url = "https://sourceware.org/git/?p=binutils-gdb.git;a=patch;h=2e977d9901393ea1bacbe1896af0929e968bc811";
+-      hash = "sha256-/+UYjiOxrszJy1x8xavs63/ptNZ+ISIAQhG+i86VDpA=";
+-    })
+   ] ++ lib.optionals stdenv.isDarwin [
+     ./darwin-target-match.patch
+   ];
