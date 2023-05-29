@@ -1,45 +1,78 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.yarl: 1.8.2 -> 1.9.2
-Date: Mon, 29 May 2023 21:00:05 +0000
-Message-ID: <234880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.yarl: 1.8.2 -> 1.9.2
+Date: Mon, 29 May 2023 21:00:06 +0000
+Message-ID: <234880.patch.74a5fa10cd82@nixpkgs.nixlore.dev>
+In-Reply-To: <234880@nixpkgs.nixlore.dev>
+References: <234880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234880/commits/74a5fa10cd822f478edfac7418acafdcaf978240
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up on #227527. Hopefully fixes segfaults on aarch64,
-https://github.com/aio-libs/yarl/issues/835 - just deployed, so far so good, keeping an eye out.
+Hopefully fixes segfaults on aarch64,
+https://github.com/aio-libs/yarl/issues/835
 
-Applied upstream patch to aiohttp to make it work with this version of yarl (cc @dotlambda)
-
-Needed to disable some tests in downstream libraries snitun and uvloop - pinging downsteam maintainers who could perhaps have a look: @Scriptkiddi @costrouc
+Also apply upstream patch to aiohttp to make it work with this
+version of yarl.
 
 Changelog: https://github.com/aio-libs/yarl/blob/v1.9.2/CHANGES.rst
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: Robert Schütz <nix@dotlambda.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234880
-base-commit: c3cfd4a6c8bd70f2581b7b1c625cf01629631c07
+ pkgs/development/python-modules/aiohttp/default.nix | 6 ++++++
+ pkgs/development/python-modules/yarl/default.nix    | 8 ++------
+ 2 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 75449c9f625c..92f1fbd53828 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -48,6 +48,12 @@ buildPythonPackage rec {
+       url = "https://github.com/aio-libs/aiohttp/commit/5718879cdb6a98bf48810a994b78bc02abaf3e07.patch";
+       hash = "sha256-4UynkTZOzWzusQ2+MPZszhFA8I/PJNLeT/hHF/fASy8=";
+     })
++    (fetchpatch {
++      # https://github.com/aio-libs/aiohttp/pull/7260
++      # Merged upstream, should likely be dropped post-3.8.4
++      url = "https://github.com/aio-libs/aiohttp/commit/7dcc235cafe0c4521bbbf92f76aecc82fee33e8b.patch";
++      hash = "sha256-ZzhlE50bmA+e2XX2RH1FuWQHZIAa6Dk/hZjxPoX5t4g=";
++    })
+   ];
+ 
+   postPatch = ''
+diff --git a/pkgs/development/python-modules/yarl/default.nix b/pkgs/development/python-modules/yarl/default.nix
+index 1a1295d29bee..ca4ab078cdb6 100644
+--- a/pkgs/development/python-modules/yarl/default.nix
++++ b/pkgs/development/python-modules/yarl/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "yarl";
+-  version = "1.8.2";
++  version = "1.9.2";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-SdQ0AsbjATrQl4YCv2v1MoU1xI0ZIwS5G5ejxnkLFWI=";
++    hash = "sha256-BKudS59YfAbYAcKr/pMXt3zfmWxlqQ1ehOzEUBCCNXE=";
+   };
+ 
+   postPatch = ''
+@@ -42,10 +42,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = lib.optionals (pythonAtLeast "3.11") [
+-    "test_not_a_scheme2"
+-  ];
+-
+   postCheck = ''
+     popd
+   '';
