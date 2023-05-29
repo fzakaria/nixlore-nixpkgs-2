@@ -1,33 +1,20 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] release-notes: mention shattered-pixel-dungeon
-Date: Mon, 29 May 2023 12:08:31 +0000
-Message-ID: <234793.patch.91e5c9cd6d6e@nixpkgs.nixlore.dev>
-In-Reply-To: <234793@nixpkgs.nixlore.dev>
-References: <234793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] Update nixops
+Date: Mon, 29 May 2023 12:09:01 +0000
+Message-ID: <234794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234793/commits/91e5c9cd6d6e04249c7c5692f6d8c75c6ad461e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234794
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2305.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-23.05`, triggered by a label in #234230.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 9d7387a75af6..573d235d9443 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -347,6 +347,10 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - The `pict-rs` package was updated from an 0.3 alpha release to 0.3 stable, and related environment variables now require two underscores instead of one.
- 
-+- The `shattered-pixel-dungeon` game was updated from 1.1.2 to 2.0.2.
-+  - The location of game data has changed. To migrate it, run `mv ~/.shatteredpixel ~/.local/share/.shatteredpixel`
-+  - The update will delete all your in-progress games.
-+
- - `espanso` has been updated to major version 2. Therefore, migration steps may need to be performed. See [the official migration instructions](https://espanso.org/docs/migration/overview/) for how to perform these migrations. Further, `espanso-wayland` can now be used for Wayland support.
- 
- ## Other Notable Changes {#sec-release-23.05-notable-changes}
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234794
+base-commit: 0f7f5ca1cdec8dea85bb4fa60378258171d019ad
