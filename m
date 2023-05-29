@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeromq: backport gcc-13 fix
-Date: Mon, 29 May 2023 20:59:17 +0000
-Message-ID: <234879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zeromq: backport gcc-13 fix
+Date: Mon, 29 May 2023 20:59:18 +0000
+Message-ID: <234879.patch.46becf054edd@nixpkgs.nixlore.dev>
+In-Reply-To: <234879@nixpkgs.nixlore.dev>
+References: <234879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234879/commits/46becf054edda6719480c7fcd7f2a08a0947213a
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,30 +31,44 @@ Without the change `zeromq` build on `gcc-13` fails as:
     /<<NIX>>/gcc-13.0.0/include/c++/13.0.0/bits/alloc_traits.h:70:31: error: static assertion failed: allocator_traits<A>::rebind_alloc<A::value_type> must be A
        70 |                         _Tp>::value,
           |                               ^~~~~
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234879
-base-commit: 5611fa71ab437f0be9fda35cdeb47df6fdc40659
+ pkgs/development/libraries/zeromq/4.x.nix | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
+index b37dfbdd7077..53b1f2f7431a 100644
+--- a/pkgs/development/libraries/zeromq/4.x.nix
++++ b/pkgs/development/libraries/zeromq/4.x.nix
+@@ -1,5 +1,13 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, asciidoc, pkg-config, libsodium
+-, enableDrafts ? false }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, asciidoc
++, pkg-config
++, libsodium
++, enableDrafts ? false
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "zeromq";
+@@ -12,6 +20,16 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-epOEyHOswUGVwzz0FLxhow/zISmZHxsIgmpOV8C8bQM=";
+   };
+ 
++  patches = [
++    # Backport gcc-13 fix:
++    #   https://github.com/zeromq/libzmq/pull/4480
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://github.com/zeromq/libzmq/commit/438d5d88392baffa6c2c5e0737d9de19d6686f0d.patch";
++      hash = "sha256-tSTYSrQzgnfbY/70QhPdOnpEXX05VAYwVYuW8P1LWf0=";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake asciidoc pkg-config ];
+   buildInputs = [ libsodium ];
+ 
