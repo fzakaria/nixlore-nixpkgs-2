@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] par: 1.52 -> 1.53.0
-Date: Sat, 27 May 2023 14:15:12 +0000
-Message-ID: <206959.merged.1685196912@nixpkgs.nixlore.dev>
-In-Reply-To: <206959@nixpkgs.nixlore.dev>
-References: <206959@nixpkgs.nixlore.dev>
+Subject: Re: apktool fails to build due to androidenv/build-tools failing
+Date: Mon, 29 May 2023 19:59:26 +0000
+Message-ID: <206678.c1567469471@nixpkgs.nixlore.dev>
+In-Reply-To: <206678@nixpkgs.nixlore.dev>
+References: <206678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206959
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206678#issuecomment-1567469471
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2336019dab9881cb2d632b9d450c2467bb7f1982.
+`nix-shell -p apktool --show-trace` is now working fine, thanks!
