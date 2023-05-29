@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] python310Packages.ariadne: fix build
-Date: Mon, 29 May 2023 09:14:12 +0000
-Message-ID: <234726.merged.1685351652@nixpkgs.nixlore.dev>
-In-Reply-To: <234726@nixpkgs.nixlore.dev>
-References: <234726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix build of some GUI apps when cudaSupport is enabled
+Date: Mon, 29 May 2023 09:16:06 +0000
+Message-ID: <234731.rc1209108508@nixpkgs.nixlore.dev>
+In-Reply-To: <234731.rc1208966681@nixpkgs.nixlore.dev>
+References: <234731@nixpkgs.nixlore.dev> <234731.rc1208966681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234726
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234731#discussion_r1209108508
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 274a1f5513f3b3ff08e864327095c95d13d90f5e.
+> diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
+> @@ -109,7 +112,10 @@ mkDerivation rec {
+>      marble
+>      oxygen
+>      threadweaver
+> -  ];
+> +  ] ++ lib.optionals cudaSupport (with cudaPackages; [
+> +    cuda_nvcc
+
+It does, and this is also the case for `mlt.  I've pushed a change for both to move `cuda_nvcc` to `nativeBuildInputs`.
