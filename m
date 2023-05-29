@@ -1,85 +1,26 @@
-From: =?utf-8?q?F=C3=A9lix_Baylac_Jacqu=C3=A9?= <felix@alternativebit.fr>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pleroma: 2.5.1 -> 2.5.2
-Date: Mon, 29 May 2023 07:53:26 +0000
-Message-ID: <234747.patch.e0688e7fd085@nixpkgs.nixlore.dev>
-In-Reply-To: <234747@nixpkgs.nixlore.dev>
-References: <234747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitter: unstable-2023-04-21 -> unstable-2023-05-19
+Date: Mon, 29 May 2023 07:53:47 +0000
+Message-ID: <234673.rc1209030372@nixpkgs.nixlore.dev>
+In-Reply-To: <234673.patch.6e540becc9aa@nixpkgs.nixlore.dev>
+References: <234673@nixpkgs.nixlore.dev> <234673.patch.6e540becc9aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234747/commits/e0688e7fd08599d49eb4a55b0225d497c8ea5fcf
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234673#discussion_r1209030372
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security update, fixes a critical bug in the media proxy.
+> diff --git a/pkgs/servers/nitter/default.nix b/pkgs/servers/nitter/default.nix
+> @@ -7,13 +7,13 @@
+>  
+>  nimPackages.buildNimPackage rec {
+>    pname = "nitter";
+> -  version = "unstable-2023-04-21";
+> +  version = "unstable-2023-05-19";
 
-The crypt dependency was removed, dropping the libxcrypt-legacy
-workaround \0/.
-
-Full changelog there:
-https://git.pleroma.social/pleroma/pleroma/-/releases/v2.5.2
----
- pkgs/servers/pleroma/default.nix | 11 ++---------
- pkgs/servers/pleroma/mix.nix     | 13 -------------
- 2 files changed, 2 insertions(+), 22 deletions(-)
-
-diff --git a/pkgs/servers/pleroma/default.nix b/pkgs/servers/pleroma/default.nix
-index 05fe4c7d31b9..2dba16c182ab 100644
---- a/pkgs/servers/pleroma/default.nix
-+++ b/pkgs/servers/pleroma/default.nix
-@@ -8,14 +8,14 @@
- 
- beamPackages.mixRelease rec {
-   pname = "pleroma";
--  version = "2.5.1";
-+  version = "2.5.2";
- 
-   src = fetchFromGitLab {
-     domain = "git.pleroma.social";
-     owner = "pleroma";
-     repo = "pleroma";
-     rev = "v${version}";
--    sha256 = "sha256-3iG2s7jVEnhq1kLLgtaHnFmLYBO2Xr5M5jjZfSNA9z4=";
-+    sha256 = "sha256-5qxop/hJj1hIsEcK6vJnI2RnAcLf3tO43B0e0FcNZcA=";
-   };
- 
-   mixNixDeps = import ./mix.nix {
-@@ -160,13 +160,6 @@ beamPackages.mixRelease rec {
-           cp ${cfgFile} config/config.exs
-         '';
-       };
--
--      crypt = let
--        version = prev.crypt.version;
--      in prev.crypt.override {
--        buildInputs = [ libxcrypt-legacy ];
--        postInstall = "mv $out/lib/erlang/lib/crypt-${version}/priv/{hex-source-crypt-${version},crypt}.so";
--      };
-     });
-   };
- 
-diff --git a/pkgs/servers/pleroma/mix.nix b/pkgs/servers/pleroma/mix.nix
-index d3a07fe26696..cd5bb10b79cd 100644
---- a/pkgs/servers/pleroma/mix.nix
-+++ b/pkgs/servers/pleroma/mix.nix
-@@ -281,19 +281,6 @@ let
-       beamDeps = [ ecto ];
-     };
- 
--    crypt = buildRebar3 rec {
--      name = "crypt";
--      version = "1.0.1";
--
--      src = fetchHex {
--        pkg = "${name}";
--        version = "${version}";
--        sha256 = "10ir7nsa0dkn5jr0w9x2m38jc73aym7llz2pnkwxk9f747izz3cn";
--      };
--
--      beamDeps = [];
--    };
--
-     custom_base = buildMix rec {
-       name = "custom_base";
-       version = "0.2.1";
+```suggestion
+  version = "unstable-2023-05-20";
+```
+(according to https://github.com/zedeus/nitter/commit/e3b3b38a2d43a83b5fc2239ab41e864ee686fb2f)
