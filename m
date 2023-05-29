@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-efi: 3.0.17 -> 3.0.15
-Date: Mon, 29 May 2023 14:05:46 +0000
-Message-ID: <234796.closed.1685369146@nixpkgs.nixlore.dev>
-In-Reply-To: <234796@nixpkgs.nixlore.dev>
-References: <234796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botamusique: Backport fix for invalid version handling
+Date: Mon, 29 May 2023 14:09:16 +0000
+Message-ID: <234795.c1567188660@nixpkgs.nixlore.dev>
+In-Reply-To: <234795@nixpkgs.nixlore.dev>
+References: <234795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234796
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234795#issuecomment-1567188660
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tested and fixes my setup. Also submitted upstream at https://github.com/azlux/botamusique/pull/362
