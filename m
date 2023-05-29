@@ -1,31 +1,17 @@
-From: "dzoidbrg" <dzoidbrg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_apx_1.7.0-1_=E2=86=92_1.8.2?=
-Date: Mon, 29 May 2023 11:00:19 +0000
-Message-ID: <234776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-expand: 1.0.51 -> 1.0.52
+Date: Mon, 29 May 2023 11:16:07 +0000
+Message-ID: <234772.r1449332079@nixpkgs.nixlore.dev>
+In-Reply-To: <234772@nixpkgs.nixlore.dev>
+References: <234772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234776
-X-GitHub-Login: dzoidbrg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234772#pullrequestreview-1449332079
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: Apx
-- Latest released version: 1.8.2
+Approved.
 
-- Current version on the unstable channel:
-1.7.0-1
-- Current version on the stable/release channel:
-N/A
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@dit7ya
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/234776
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
