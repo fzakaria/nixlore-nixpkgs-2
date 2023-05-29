@@ -1,47 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtkcord4: 0.0.10 -> 0.0.11
-Date: Mon, 29 May 2023 09:56:09 +0000
-Message-ID: <234768.patch.35cb10f82eed@nixpkgs.nixlore.dev>
-In-Reply-To: <234768@nixpkgs.nixlore.dev>
-References: <234768@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gst-plugins-rs
+Date: Mon, 29 May 2023 10:02:39 +0000
+Message-ID: <234723.c1566886292@nixpkgs.nixlore.dev>
+In-Reply-To: <234723@nixpkgs.nixlore.dev>
+References: <234723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234768/commits/35cb10f82eed240c1e67bb50aee6722f5d6aaa47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234723#issuecomment-1566886292
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/gtkcord4/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Oof the tests timed out on aarch64 on one and livesync plugin test failed on the other. I guess I'll make that timeout longer and disabled livesync on aarch64. PR incoming in the next hour or so
 
-diff --git a/pkgs/applications/audio/gtkcord4/default.nix b/pkgs/applications/audio/gtkcord4/default.nix
-index 16e73ea5af87..fde6a0632691 100644
---- a/pkgs/applications/audio/gtkcord4/default.nix
-+++ b/pkgs/applications/audio/gtkcord4/default.nix
-@@ -18,13 +18,13 @@
- 
- buildGoModule rec {
-   pname = "gtkcord4";
--  version = "0.0.10";
-+  version = "0.0.11";
- 
-   src = fetchFromGitHub {
-     owner = "diamondburned";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-WrKZRRJAbEzcCRcFUTa7PxahQ3YADhfWaKlB4uJjVk0=";
-+    hash = "sha256-0d656gjfFlgNdKbPJK+6KIU7zvp88j3bGIlGPwJNRdM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -57,7 +57,7 @@ buildGoModule rec {
-     install -D -m 444 internal/icons/png/logo.png $out/share/icons/hicolor/256x256/apps/gtkcord4.png
-   '';
- 
--  vendorHash = "sha256-8Xnu3WjaaWMRkqmnQCxSc/SD65XFMIY0xamWDx4jZbw=";
-+  vendorHash = "sha256-+zbaRaGOF6w8C7lmtd3k5Rh/0a+OnqTL9Qhg1ErTHBo=";
- 
-   meta = with lib; {
-     description = "GTK4 Discord client in Go, attempt #4.";
+> This was reported to occur on Darwin in https://github.com/NixOS/nixpkgs/pull/225143, but also occurs on Linux as well.
+
+Darwin timed out in ofborg on the PR for other reasons (ofborg's internal timeout, not the timeout I set on the tests). It successfully built on Hydra after merging and I had tested it locally
