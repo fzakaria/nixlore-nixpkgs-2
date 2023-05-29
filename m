@@ -1,42 +1,53 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modules/sshd: print the offending keys when we detect duplicate sshd config keys.
-Date: Mon, 29 May 2023 08:42:46 +0000
-Message-ID: <234755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modules/sshd: print the offending keys when we detect duplicate sshd keys.
+Date: Mon, 29 May 2023 08:42:47 +0000
+Message-ID: <234755.patch.2206548a3270@nixpkgs.nixlore.dev>
+In-Reply-To: <234755@nixpkgs.nixlore.dev>
+References: <234755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234755/commits/2206548a3270c928a3295ce21eedca4dad2b3e3c
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Follow-up to #231467, print the offending keys when we detect them to make it easier to correct them.
-
-Ping @teto
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234755
-base-commit: 5659c7faf24975f8fa0a124eee7638af21b441ce
+ .../modules/services/networking/ssh/sshd.nix  | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index a0904f59a72e..70dde79a198d 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -570,14 +570,26 @@ in
+ 
+     assertions = [{ assertion = if cfg.settings.X11Forwarding then cfgc.setXAuthLocation else true;
+                     message = "cannot enable X11 forwarding without setting xauth location";}
+-                  { assertion = lib.lists.unique (map (x: lib.strings.toLower x) (attrNames cfg.settings))
+-                      == (map (x: lib.strings.toLower x) (attrNames cfg.settings));
+-                    message = "Duplicate sshd config key; does your capitalization match the option's?"; } ]
++                  (let
++                    duplicates =
++                      # Filter out the groups with more than 1 element
++                      lib.filter (l: lib.length l > 1) (
++                        # Grab the groups, we don't care about the group identifiers
++                        lib.attrValues (
++                          # Group the settings that are the same in lower case
++                          lib.groupBy lib.strings.toLower (attrNames cfg.settings)
++                        )
++                      );
++                    formattedDuplicates = lib.concatMapStringsSep ", " (dupl: "(${lib.concatStringsSep ", " dupl})") duplicates;
++                  in
++                  {
++                    assertion = lib.length duplicates == 0;
++                    message = ''Duplicate sshd config key; does your capitalization match the option's? Duplicate keys: ${formattedDuplicates}'';
++                  })]
+       ++ forEach cfg.listenAddresses ({ addr, ... }: {
+         assertion = addr != null;
+         message = "addr must be specified in each listenAddresses entry";
+       });
+-
+   };
+ 
+ }
