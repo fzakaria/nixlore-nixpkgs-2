@@ -1,38 +1,15 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.libsixel: fix build on darwin
-Date: Mon, 29 May 2023 05:40:55 +0000
-Message-ID: <234739.patch.21a36d6727c6@nixpkgs.nixlore.dev>
-In-Reply-To: <234739@nixpkgs.nixlore.dev>
-References: <234739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.boa-api: disable tests
+Date: Mon, 29 May 2023 05:45:07 +0000
+Message-ID: <234728.c1566583525@nixpkgs.nixlore.dev>
+In-Reply-To: <234728@nixpkgs.nixlore.dev>
+References: <234728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234739/commits/21a36d6727c6a5f2921e8265252edc5c20d472f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234728#issuecomment-1566583525
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libsixel/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/libsixel/default.nix b/pkgs/development/python-modules/libsixel/default.nix
-index 7760bb867479..c061b51ab849 100644
---- a/pkgs/development/python-modules/libsixel/default.nix
-+++ b/pkgs/development/python-modules/libsixel/default.nix
-@@ -1,5 +1,6 @@
- { buildPythonPackage
- , lib
-+, stdenv
- , libsixel
- }:
- 
-@@ -13,7 +14,7 @@ buildPythonPackage rec {
-   prePatch = ''
-     substituteInPlace libsixel/__init__.py --replace \
-       'from ctypes.util import find_library' \
--      'find_library = lambda _x: "${lib.getLib libsixel}/lib/libsixel.so"'
-+      'find_library = lambda _x: "${lib.getLib libsixel}/lib/libsixel${stdenv.hostPlatform.extensions.sharedLibrary}"'
-   '';
- 
-   # no tests
+@ofborg build python310Packages.boa-api
