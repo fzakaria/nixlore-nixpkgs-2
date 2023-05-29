@@ -1,15 +1,15 @@
-From: "alex007sirois" <alex007sirois@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python3Packages.torch_1.13.1_=E2=86=92_2.0.?= =?utf-8?q?0?=
-Date: Mon, 29 May 2023 14:16:39 +0000
-Message-ID: <221545.closed.1685369799@nixpkgs.nixlore.dev>
-In-Reply-To: <221545@nixpkgs.nixlore.dev>
-References: <221545@nixpkgs.nixlore.dev>
+Subject: Re: NIX_LIB64_IN_SELF_RPATH leaks through to cross-builds
+Date: Mon, 29 May 2023 18:41:35 +0000
+Message-ID: <221350.c1567418293@nixpkgs.nixlore.dev>
+In-Reply-To: <221350@nixpkgs.nixlore.dev>
+References: <221350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221545
-X-GitHub-Login: alex007sirois
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221350#issuecomment-1567418293
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing since it sounds like the merge of https://github.com/NixOS/nixpkgs/pull/223861 resolved this. Happy to reopen if I'm mistaken.
