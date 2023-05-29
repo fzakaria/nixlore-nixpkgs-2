@@ -1,40 +1,85 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {gridlock,nyarr}: init at unstable-2023-03-03
-Date: Mon, 29 May 2023 20:55:26 +0000
-Message-ID: <234878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gridlock: init at unstable-2023-03-03
+Date: Mon, 29 May 2023 20:55:27 +0000
+Message-ID: <234878.patch.f03d84d954ba@nixpkgs.nixlore.dev>
+In-Reply-To: <234878@nixpkgs.nixlore.dev>
+References: <234878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234878/commits/f03d84d954baedfc6fde4d8cdddd0e6a7b50b013
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/lf-/gridlock
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234878
-base-commit: e483b3f5d28c12ac3041eeafb0b29c22c177e97d
+ pkgs/tools/nix/gridlock/default.nix | 45 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/tools/nix/gridlock/default.nix
+
+diff --git a/pkgs/tools/nix/gridlock/default.nix b/pkgs/tools/nix/gridlock/default.nix
+new file mode 100644
+index 000000000000..7e3bee28ebb7
+--- /dev/null
++++ b/pkgs/tools/nix/gridlock/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, openssl
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "gridlock";
++  version = "unstable-2023-03-03";
++
++  outputs = [ "out" "nyarr" ];
++
++  src = fetchFromGitHub {
++    owner = "lf-";
++    repo = "gridlock";
++    rev = "15261abdb179e1d7e752772bf9db132b3ee343ea";
++    hash = "sha256-rnPAEJH3TebBH6lqgVo7B+nNiArDIkGDnIZWcteFNEw=";
++  };
++
++  cargoHash = "sha256-EPs5vJ2RkVXKxrTRtbT/1FbvCT0KJtNuW2WKIUq7G0U=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  postInstall = ''
++    moveToOutput bin/nyarr $nyarr
++  '';
++
++  meta = with lib; {
++    description = "Nix compatible lockfile manager, without Nix";
++    homepage = "https://github.com/lf-/gridlock";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac3acd1fd63b..7daee7599b9a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -587,6 +587,8 @@ with pkgs;
+ 
+   gpick = callPackage ../tools/misc/gpick { };
+ 
++  gridlock = callPackage ../tools/nix/gridlock { };
++
+   hwatch = callPackage ../tools/misc/hwatch { };
+ 
+   hobbes = callPackage ../development/tools/hobbes { stdenv = gcc10StdenvCompat; };
