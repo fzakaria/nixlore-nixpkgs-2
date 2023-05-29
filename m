@@ -1,27 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bx-py-utils: disable a broken test on darwin
-Date: Mon, 29 May 2023 16:16:55 +0000
-Message-ID: <234730.c1567320694@nixpkgs.nixlore.dev>
-In-Reply-To: <234730@nixpkgs.nixlore.dev>
-References: <234730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.05] dav1d: 1.1.0 -> 1.2.0
+Date: Mon, 29 May 2023 16:18:48 +0000
+Message-ID: <234818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234730#issuecomment-1567320694
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234818
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234730` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `staging-23.05`, triggered by a label in #232586.
 
-  2 packages failed to build:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python310Packages.jaraco-abode
-- python310Packages.jaraco-abode.dist
-
-  4 packages built:
-
-- python310Packages.bx-py-utils
-- python310Packages.bx-py-utils.dist
-- python311Packages.bx-py-utils
-- python311Packages.bx-py-utils.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234818
+base-commit: a688bfa2ae74d7720f6f1a176b02436e51f6366b
