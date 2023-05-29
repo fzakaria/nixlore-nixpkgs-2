@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tftpy: init 0.8.2
-Date: Mon, 29 May 2023 11:27:20 +0000
-Message-ID: <234534.c1567007564@nixpkgs.nixlore.dev>
-In-Reply-To: <234534@nixpkgs.nixlore.dev>
-References: <234534@nixpkgs.nixlore.dev>
+Subject: Re: Package request and Build Failure: tube-converter
+Date: Mon, 29 May 2023 12:05:54 +0000
+Message-ID: <234374.c1567053966@nixpkgs.nixlore.dev>
+In-Reply-To: <234374@nixpkgs.nixlore.dev>
+References: <234374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234534#issuecomment-1567007564
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234374#issuecomment-1567053966
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #234779
+This? https://github.com/NixOS/nixpkgs/issues/234775
