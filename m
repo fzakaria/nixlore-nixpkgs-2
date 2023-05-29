@@ -1,55 +1,60 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.boa-api: add format
-Date: Mon, 29 May 2023 04:03:31 +0000
-Message-ID: <234728.patch.5b7fc70b8f0b@nixpkgs.nixlore.dev>
-In-Reply-To: <234728@nixpkgs.nixlore.dev>
-References: <234728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labctl: init at 0.0.15
+Date: Mon, 29 May 2023 04:11:35 +0000
+Message-ID: <234679.rc1208855266@nixpkgs.nixlore.dev>
+In-Reply-To: <234679.rc1208764782@nixpkgs.nixlore.dev>
+References: <234679@nixpkgs.nixlore.dev> <234679.rc1208764782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234728/commits/5b7fc70b8f0b17b5ba149d1b578c1849b265a20b
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234679#discussion_r1208855266
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python relases
----
- pkgs/development/python-modules/boa-api/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/labctl/default.nix b/pkgs/tools/networking/labctl/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    "-X=github.com/labctl/labctl/app.date=1970-01-01T00:00:00Z"
+> +  ];
+> +
+> +  postInstall = ''
+> +    local INSTALL="$out/bin/labctl"
+> +    installShellCompletion --cmd labctl \
+> +      --bash <(echo "complete -C $INSTALL labctl") \
+> +      --zsh <(echo "complete -o nospace -C $INSTALL labctl")
 
-diff --git a/pkgs/development/python-modules/boa-api/default.nix b/pkgs/development/python-modules/boa-api/default.nix
-index 6c7083252dfa..d96b64522622 100644
---- a/pkgs/development/python-modules/boa-api/default.nix
-+++ b/pkgs/development/python-modules/boa-api/default.nix
-@@ -1,23 +1,29 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "boa-api";
-   version = "0.1.14";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "boalang";
-     repo = "api-python";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     sha256 = "sha256-8tt68NLi5ewSKiHdu3gDawTBPylbDmB4zlUUqa7EQuY=";
-   };
- 
-   # upstream has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [ "boaapi" ];
-+  pythonImportsCheck = [
-+    "boaapi"
-+  ];
- 
-   meta = {
-     homepage = "https://github.com/boalang/api-python";
+![image](https://github.com/NixOS/nixpkgs/assets/80165193/5632f819-7524-4133-ba68-f037db3dee61)
+![image](https://github.com/NixOS/nixpkgs/assets/80165193/35e27af3-557c-4403-9e81-43654b9586c6)
+
+It seems to work fine. 
+ZSH seems to have a function for complete:
+```
+which complete
+complete () {
+	emulate -L zsh
+	local args void cmd print remove
+	args=("$@") 
+	zparseopts -D -a void o: A: G: W: C: F: P: S: X: a b c d e f g j k u v p=print r=remove
+	if [[ -n $print ]]
+	then
+		printf 'complete %2$s %1$s\n' "${(@kv)_comps[(R)_bash*]#* }"
+	elif [[ -n $remove ]]
+	then
+		for cmd
+		do
+			unset "_comps[$cmd]"
+		done
+	else
+		compdef _bash_complete\ ${(j. .)${(q)args[1,-1-$#]}} "$@"
+	fi
+}
+```
+
+I used the same thing the [waypoint](https://github.com/NixOS/nixpkgs/blob/e10802309bf9ae351eb27002c85cfdeb1be3b262/pkgs/applications/networking/cluster/waypoint/default.nix#L27-L52) derivation is implementing. 
+
+Okay just installed waypoint and opend a new shell 
+![image](https://github.com/NixOS/nixpkgs/assets/80165193/f016f244-87f5-4128-893b-b887e1cef831)
+zsh seems broken their because it dosn't exececute the command, executing the content of the file in ${waypoint}/share/zsh/site-functions/_labctl works fine and makes completion work.
+Bash works fine 
+![image](https://github.com/NixOS/nixpkgs/assets/80165193/4cd350bb-0bb2-49a7-a370-6e8b8300b3a2)
