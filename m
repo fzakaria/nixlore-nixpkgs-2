@@ -1,15 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: rPackages.ExomeDepth 1.1.15 : error: expected ';' before 'extern' in mathcalls.h
-Date: Mon, 29 May 2023 19:46:32 +0000
-Message-ID: <187113.closed.1685389592@nixpkgs.nixlore.dev>
+Date: Mon, 29 May 2023 21:03:44 +0000
+Message-ID: <187113.c1567514461@nixpkgs.nixlore.dev>
 In-Reply-To: <187113@nixpkgs.nixlore.dev>
 References: <187113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187113
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187113#issuecomment-1567514461
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+With latest unstable, it does compile. Thanks @abathur .
