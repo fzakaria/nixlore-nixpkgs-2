@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] seafile-client: 8.0.7 -> 9.0.2
-Date: Mon, 29 May 2023 06:09:09 +0000
-Message-ID: <223575.rc1208942134@nixpkgs.nixlore.dev>
+Date: Mon, 29 May 2023 06:11:48 +0000
+Message-ID: <223575.rc1208944335@nixpkgs.nixlore.dev>
 In-Reply-To: <223575.rc1208492704@nixpkgs.nixlore.dev>
 References: <223575@nixpkgs.nixlore.dev> <223575.rc1208492704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223575#discussion_r1208942134
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223575#discussion_r1208944335
+X-GitHub-Login: MGlolenstine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    qtbase
 > +    qttools
 
-No, qtwebengine is buildInputs.
+Ok, moved back to `buildInputs`.
