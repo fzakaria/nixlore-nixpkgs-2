@@ -1,10 +1,12 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar: 0.9.17 -> 0.9.18
-Date: Mon, 29 May 2023 15:01:39 +0000
-Message-ID: <234810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: 0.9.17 -> 0.9.18
+Date: Mon, 29 May 2023 15:01:40 +0000
+Message-ID: <234810.patch.4492a5f972ca@nixpkgs.nixlore.dev>
+In-Reply-To: <234810@nixpkgs.nixlore.dev>
+References: <234810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234810/commits/4492a5f972ca5d5552caa7d99141290b3d889f07
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,84 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/Alexays/Waybar/releases/tag/0.9.18
 
-Added `cava` module.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add cava module, implemented as custom subproject like upstream:
+https://github.com/Alexays/Waybar/blob/master/subprojects/cava.wrap
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234810
-base-commit: 1cc9346a7224a1e36007bcb103c34728780ad22b
+ pkgs/applications/misc/waybar/default.nix | 34 +++++++++++++++++++++--
+ 1 file changed, 31 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index d22c9a908816..5ba7e6e013c1 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -16,6 +16,7 @@
+ , howard-hinnant-date
+ , libinotify-kqueue
+ , libxkbcommon
++, cavaSupport     ? true,  alsa-lib, fftw, iniparser, ncurses, pipewire, portaudio, SDL2
+ , evdevSupport    ? true,  libevdev
+ , inputSupport    ? true,  libinput
+ , jackSupport     ? true,  libjack2
+@@ -33,18 +34,37 @@
+ , wireplumberSupport ? true, wireplumber
+ , withMediaPlayer ? mprisSupport && false, glib, gobject-introspection, python3
+ }:
+-
++let
++  # Derived from subprojects/cava.wrap
++  libcava = rec {
++    version = "0.8.4";
++    src = fetchFromGitHub {
++      owner = "LukashonakV";
++      repo = "cava";
++      rev = version;
++      hash = "sha256-66uc0CEriV9XOjSjFTt+bxghEXY1OGrpjd+7d6piJUI=";
++    };
++  };
++in
+ stdenv.mkDerivation rec {
+   pname = "waybar";
+-  version = "0.9.17";
++  version = "0.9.18";
+ 
+   src = fetchFromGitHub {
+     owner = "Alexays";
+     repo = "Waybar";
+     rev = version;
+-    hash = "sha256-sdNenmzI/yvN9w4Z83ojDJi+2QBx2hxhJQCFkc5kCZw=";
++    hash = "sha256-bnaYNa1jb7kZ1mtMzeOQqz4tmBG1w5YXlQWoop1Q0Yc=";
+   };
+ 
++  postUnpack = lib.optional cavaSupport ''
++    (
++      cd "$sourceRoot"
++      cp -R --no-preserve=mode,ownership ${libcava.src} subprojects/cava-0.8.4
++      patchShebangs .
++    )
++  '';
++
+   nativeBuildInputs = [
+     meson ninja pkg-config scdoc wrapGAppsHook
+   ] ++ lib.optional withMediaPlayer gobject-introspection;
+@@ -60,6 +80,13 @@ stdenv.mkDerivation rec {
+   buildInputs = with lib;
+     [ wayland wlroots gtkmm3 libsigcxx jsoncpp spdlog gtk-layer-shell howard-hinnant-date libxkbcommon ]
+     ++ optional  (!stdenv.isLinux) libinotify-kqueue
++    ++ optional  cavaSupport   alsa-lib
++    ++ optional  cavaSupport   iniparser
++    ++ optional  cavaSupport   fftw
++    ++ optional  cavaSupport   ncurses
++    ++ optional  cavaSupport   pipewire
++    ++ optional  cavaSupport   portaudio
++    ++ optional  cavaSupport   SDL2
+     ++ optional  evdevSupport  libevdev
+     ++ optional  inputSupport  libinput
+     ++ optional  jackSupport   libjack2
+@@ -80,6 +107,7 @@ stdenv.mkDerivation rec {
+   mesonFlags = (lib.mapAttrsToList
+     (option: enable: "-D${option}=${if enable then "enabled" else "disabled"}")
+     {
++      cava = cavaSupport;
+       dbusmenu-gtk = traySupport;
+       jack = jackSupport;
+       libinput = inputSupport;
