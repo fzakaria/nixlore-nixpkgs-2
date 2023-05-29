@@ -1,40 +1,49 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wxGTK31, wxGTK32: drop mesa on darwin
-Date: Mon, 29 May 2023 11:31:49 +0000
-Message-ID: <234782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wxGTK31: drop mesa on darwin
+Date: Mon, 29 May 2023 11:31:50 +0000
+Message-ID: <234782.patch.e5b4371bd200@nixpkgs.nixlore.dev>
+In-Reply-To: <234782@nixpkgs.nixlore.dev>
+References: <234782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234782/commits/e5b4371bd200aad001c7f1ad2c17edc1bbb6ddba
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tested with Aegisub, CodeBlocks, GrandOrgue, and wxFormBuilder.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234782
-base-commit: 4a19e9f705383d7843d475d6a8688722f343ee7c
+ pkgs/development/libraries/wxwidgets/wxGTK31.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/wxwidgets/wxGTK31.nix b/pkgs/development/libraries/wxwidgets/wxGTK31.nix
+index 7295c65d68b9..c05fcef2557a 100644
+--- a/pkgs/development/libraries/wxwidgets/wxGTK31.nix
++++ b/pkgs/development/libraries/wxwidgets/wxGTK31.nix
+@@ -1,8 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchurl
+-, gnome2
+ , gst_all_1
+ , gtk3
+ , libGL
+@@ -17,7 +15,7 @@
+ , compat30 ? true
+ , unicode ? true
+ , withEGL ? true
+-, withMesa ? lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms
++, withMesa ? !stdenv.isDarwin
+ , withWebKit ? stdenv.isDarwin
+ , webkitgtk
+ , setfile
+@@ -96,7 +94,7 @@ stdenv.mkDerivation rec {
+     "--enable-webviewwebkit"
+   ];
+ 
+-  SEARCH_LIB = "${libGLU.out}/lib ${libGL.out}/lib ";
++  SEARCH_LIB = lib.optionalString (!stdenv.isDarwin) "${libGLU.out}/lib ${libGL.out}/lib ";
+ 
+   preConfigure = ''
+     substituteInPlace configure --replace \
