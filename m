@@ -1,29 +1,37 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dk: init at 1.9
-Date: Mon, 29 May 2023 03:32:43 +0000
-Message-ID: <234680.rc1208809182@nixpkgs.nixlore.dev>
-In-Reply-To: <234680.patch.5d77aadccd12@nixpkgs.nixlore.dev>
-References: <234680@nixpkgs.nixlore.dev> <234680.patch.5d77aadccd12@nixpkgs.nixlore.dev>
+Subject: Build failure: gst-plugins-rs
+Date: Mon, 29 May 2023 03:32:55 +0000
+Message-ID: <234723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234680#discussion_r1208809182
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234723
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/dk/default.nix b/pkgs/applications/window-managers/dk/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "dk";
-> +  version = "1.9";
-> +
-> +  src = fetchFromBitbucket {
-> +    owner = "natemaia";
-> +    repo = finalAttrs.pname;
+### Steps To Reproduce
 
-```suggestion
-    repo = "dk";
-```
+Steps to reproduce the behavior:
+1. build and test *gst-plugins-rs* on Hydra
+
+### Build log
+
+https://hydra.nixos.org/build/220925319/log
+
+### Additional context
+
+Tests time out when building gst-plugins-rs on Hydra.
+This was reported to occur on Darwin in #225143, but also occurs on Linux as well. Currently, there is no up-to-date build for aarch64-linux in cache.nixos.org.
+
+- https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.gst_all_1.gst-plugins-rs.x86_64-linux
+- https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.gst_all_1.gst-plugins-rs.aarch64-linux
+
+See intermittent Hydra failures
+
+### Notify maintainers
+
+@lilyinstarlight
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/234723
