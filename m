@@ -1,25 +1,19 @@
-From: "wozeparrot" <wozeparrot@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprwm: update packages
-Date: Mon, 29 May 2023 22:50:06 +0000
-Message-ID: <234874.c1567575030@nixpkgs.nixlore.dev>
-In-Reply-To: <234874@nixpkgs.nixlore.dev>
-References: <234874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: fix lib on darwin
+Date: Mon, 29 May 2023 22:56:08 +0000
+Message-ID: <234873.r1449895170@nixpkgs.nixlore.dev>
+In-Reply-To: <234873@nixpkgs.nixlore.dev>
+References: <234873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234874#issuecomment-1567575030
-X-GitHub-Login: wozeparrot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234873#pullrequestreview-1449895170
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  7 packages built:
+Thanks @basvandijk, LGTM.
 
-- hyprland
-- hyprland-share-picker
-- hyprland.dev
-- hyprland.man
-- hyprpaper
-- hyprpicker
-- xdg-desktop-portal-hyprland
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
