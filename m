@@ -1,31 +1,40 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.bx-py-utils: add changelog to meta
-Date: Mon, 29 May 2023 20:23:32 +0000
-Message-ID: <234867.patch.30b3ed81de11@nixpkgs.nixlore.dev>
-In-Reply-To: <234867@nixpkgs.nixlore.dev>
-References: <234867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rav1e: fix build with updated Darwin stdenv
+Date: Mon, 29 May 2023 20:25:22 +0000
+Message-ID: <234868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234867/commits/30b3ed81de11c248e60191482125a1572e38d0b1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234868
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 172ec1bfa10b6968b8b46a820a07717d9b440368)
----
- pkgs/development/python-modules/bx-py-utils/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/bx-py-utils/default.nix b/pkgs/development/python-modules/bx-py-utils/default.nix
-index a9ec9780be16..6dd705585f3d 100644
---- a/pkgs/development/python-modules/bx-py-utils/default.nix
-+++ b/pkgs/development/python-modules/bx-py-utils/default.nix
-@@ -82,6 +82,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Various Python utility functions";
-     homepage = "https://github.com/boxine/bx_py_utils";
-+    changelog = "https://github.com/boxine/bx_py_utils/releases/tag/${src.rev}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
+The updated Darwin stdenv uses `llvm-strip`, but that causes issues for rav1e when using NASM and linking it with the cctools ld64. Stripping the debug information instead of everything fixes the problem.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234868
+base-commit: 5611fa71ab437f0be9fda35cdeb47df6fdc40659
