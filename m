@@ -1,32 +1,31 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] darwin.stdenv: drop NIX_COREFOUNDATION_RPATH from preHook
-Date: Mon, 29 May 2023 19:44:59 +0000
-Message-ID: <234861.patch.7c043234ecd0@nixpkgs.nixlore.dev>
-In-Reply-To: <234861@nixpkgs.nixlore.dev>
-References: <234861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: 12 -> 13
+Date: Mon, 29 May 2023 19:46:13 +0000
+Message-ID: <234858.c1567461433@nixpkgs.nixlore.dev>
+In-Reply-To: <234858@nixpkgs.nixlore.dev>
+References: <234858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234861/commits/7c043234ecd084e90947aaf63cea5be96beee015
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234858#issuecomment-1567461433
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rely on swift-corefoundation to set this in its hook. That way, it will
-be dropped from the `extraBuildInputs` during a cross build.
----
- pkgs/stdenv/darwin/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Switching to draft. I'll undraft it when I'll fix all the known issues related to my `nixos/system`.
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 780717db56b8..64e33aa772e0 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -683,7 +683,6 @@ rec {
-       targetPlatform = localSystem;
- 
-       preHook = commonPreHook + ''
--        export NIX_COREFOUNDATION_RPATH=${pkgs.darwin.CF}/Library/Frameworks
-         export PATH_LOCALE=${pkgs.darwin.locale}/share/locale
-       '';
- 
+After that I plan to request a hydra jobset to find the rest of failures. I think we expect order ~200 broken packages `nixpkgs`-wide.
+
+Known failures (and fixes):
+- [x] `abseil-cpp`: https://github.com/NixOS/nixpkgs/pull/234884
+- [x] `gcc13` (`pkgsCross.mingwW64.stdenv.cc.cc`): https://github.com/NixOS/nixpkgs/pull/234887
+- [ ] `givaro`: https://github.com/NixOS/nixpkgs/pull/242446
+- [x] `graphite2`: https://github.com/NixOS/nixpkgs/pull/234886
+  - pending upstream fix: https://github.com/silnrsi/graphite/pull/74
+- [x] `llvm{10..13}`: https://github.com/NixOS/nixpkgs/pull/234957
+- [ ] llvmPackages.compiler-rt-libc:
+- [x] `nlohmann_json`: https://github.com/NixOS/nixpkgs/pull/234882
+- [x] pkgsCross.mingwW64.windows.mcfgthreads: https://github.com/NixOS/nixpkgs/pull/236598
+- [x] `nss`: https://github.com/NixOS/nixpkgs/pull/234872
+- [x] `openexr`: https://github.com/NixOS/nixpkgs/pull/234876
+- [x] `zeromq`: https://github.com/NixOS/nixpkgs/pull/234879
