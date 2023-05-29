@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] python3Packages.bx-py-utils: disable a broken test on darwin
-Date: Mon, 29 May 2023 20:23:30 +0000
-Message-ID: <234867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bx-py-utils: disable a broken test on darwin
+Date: Mon, 29 May 2023 20:23:31 +0000
+Message-ID: <234730.c1567488031@nixpkgs.nixlore.dev>
+In-Reply-To: <234730@nixpkgs.nixlore.dev>
+References: <234730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234730#issuecomment-1567488031
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #234730.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/234867
-base-commit: bee04d0747f76a3fef514a4d719b273f89f6c677
+Successfully created backport PR for `release-23.05`:
+- #234867
