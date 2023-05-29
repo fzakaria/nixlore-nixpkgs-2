@@ -1,38 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ueberzugpp: 2.8.5 -> 2.8.6
-Date: Mon, 29 May 2023 12:08:06 +0000
-Message-ID: <234792.patch.05ef1ae17f8e@nixpkgs.nixlore.dev>
-In-Reply-To: <234792@nixpkgs.nixlore.dev>
-References: <234792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] shattered-pixel-dungeon: 1.1.2 -> 2.0.2
+Date: Mon, 29 May 2023 12:08:29 +0000
+Message-ID: <234793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234792/commits/05ef1ae17f8ebf77138e2c6391b646cddb4cefd8
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234793
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/ueberzugpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #234614.
 
-diff --git a/pkgs/tools/graphics/ueberzugpp/default.nix b/pkgs/tools/graphics/ueberzugpp/default.nix
-index 70d51a142f48..152cf32f8690 100644
---- a/pkgs/tools/graphics/ueberzugpp/default.nix
-+++ b/pkgs/tools/graphics/ueberzugpp/default.nix
-@@ -32,13 +32,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ueberzugpp";
--  version = "2.8.5";
-+  version = "2.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "jstkdng";
-     repo = "ueberzugpp";
-     rev = "v${version}";
--    hash = "sha256-WnrKwbh7m84xlKMuixkB8LLw8Pzb8+mZV9cHWiI6cBY=";
-+    hash = "sha256-FNDFNPNiTLAB90dRpVX3XmbzB5pkkJmnhENmsPRldVE=";
-   };
- 
-   # error: no member named 'ranges' in namespace 'std'
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234793
+base-commit: 0f7f5ca1cdec8dea85bb4fa60378258171d019ad
