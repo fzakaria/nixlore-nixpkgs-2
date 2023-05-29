@@ -1,10 +1,12 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clojure: Pass function to mkDerivation, remove rec
-Date: Mon, 29 May 2023 10:43:39 +0000
-Message-ID: <234774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clojure: Pass function to mkDerivation, remove rec
+Date: Mon, 29 May 2023 10:43:40 +0000
+Message-ID: <234774.patch.83d32ac2139f@nixpkgs.nixlore.dev>
+In-Reply-To: <234774@nixpkgs.nixlore.dev>
+References: <234774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234774/commits/83d32ac2139fa711ba6cddd37ef5636bd5fe3317
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,32 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 See
 https://nixos.org/manual/nixpkgs/stable/#mkderivation-recursive-attributes
-
-It also it updates clojure to latest version
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234774
-base-commit: 2c8500e8a839f86ac276008c13a0ca5880e7ad36
+ pkgs/development/interpreters/clojure/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
+index 00ebc8562334..739ac1c8d003 100644
+--- a/pkgs/development/interpreters/clojure/default.nix
++++ b/pkgs/development/interpreters/clojure/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchurl, installShellFiles, jdk, rlwrap, makeWrapper, writeScript }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "clojure";
+   version = "1.11.1.1273";
+ 
+   src = fetchurl {
+     # https://clojure.org/releases/tools
+-    url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
++    url = "https://download.clojure.org/install/clojure-tools-${finalAttrs.version}.tar.gz";
+     sha256 = "sha256-X4uvzyS9FIrJvL5gqOe4CTye2OuODzhxmXcOOPDkDOY=";
+   };
+ 
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+       install -Dm644 example-deps.edn "$clojure_lib_dir/example-deps.edn"
+       install -Dm644 tools.edn "$clojure_lib_dir/tools.edn"
+       install -Dm644 exec.jar "$clojure_lib_dir/libexec/exec.jar"
+-      install -Dm644 clojure-tools-${version}.jar "$clojure_lib_dir/libexec/clojure-tools-${version}.jar"
++      install -Dm644 clojure-tools-${finalAttrs.version}.jar "$clojure_lib_dir/libexec/clojure-tools-${finalAttrs.version}.jar"
+ 
+       echo "Installing clojure and clj into $bin_dir"
+       substituteInPlace clojure --replace PREFIX $out
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+     CLJ_CONFIG=$TMPDIR CLJ_CACHE=$TMPDIR/.clj_cache $out/bin/clojure \
+       -Spath \
+       -Sverbose \
+-      -Scp $out/libexec/clojure-tools-${version}.jar
++      -Scp $out/libexec/clojure-tools-${finalAttrs.version}.jar
+   '';
+ 
+   passthru.updateScript = writeScript "update-clojure" ''
+@@ -98,4 +98,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ jlesquembre thiagokokada ];
+     platforms = platforms.unix;
+   };
+-}
++})
