@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-meet: 1.0.6943 -> 1.0.6991
-Date: Wed, 24 May 2023 13:03:42 +0000
-Message-ID: <221988.closed.1684933422@nixpkgs.nixlore.dev>
-In-Reply-To: <221988@nixpkgs.nixlore.dev>
-References: <221988@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop is broken on Wayland
+Date: Mon, 29 May 2023 08:15:32 +0000
+Message-ID: <222043.c1566741380@nixpkgs.nixlore.dev>
+In-Reply-To: <222043@nixpkgs.nixlore.dev>
+References: <222043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221988
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222043#issuecomment-1566741380
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Apparently, Signal beta works again on Wayland.
