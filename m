@@ -1,15 +1,15 @@
-From: "tim-tx" <tim-tx@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib.generators.toINI cannot generate files without "sections"
-Date: Tue, 25 Apr 2023 00:59:49 +0000
-Message-ID: <107491.c1521015384@nixpkgs.nixlore.dev>
-In-Reply-To: <107491@nixpkgs.nixlore.dev>
-References: <107491@nixpkgs.nixlore.dev>
+Subject: Re: Prebuilt Python 3.9.1 ctypes.util.find_library broken on Big Sur
+Date: Mon, 29 May 2023 17:36:22 +0000
+Message-ID: <107519.c1567375152@nixpkgs.nixlore.dev>
+In-Reply-To: <107519@nixpkgs.nixlore.dev>
+References: <107519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107491#issuecomment-1521015384
-X-GitHub-Login: tim-tx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107519#issuecomment-1567375152
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re: #228051
+Closing since I agree this is a duplicate and the issue appears to have been resolved. See my comment in the other issue for justification; happy to reopen if I'm mistaken.
