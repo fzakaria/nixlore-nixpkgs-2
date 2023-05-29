@@ -1,17 +1,19 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gst-plugins-rs
-Date: Mon, 29 May 2023 10:25:56 +0000
-Message-ID: <234723.c1566931228@nixpkgs.nixlore.dev>
-In-Reply-To: <234723@nixpkgs.nixlore.dev>
-References: <234723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkcord4: 0.0.10 -> 0.0.11
+Date: Mon, 29 May 2023 10:26:15 +0000
+Message-ID: <234768.r1449271859@nixpkgs.nixlore.dev>
+In-Reply-To: <234768@nixpkgs.nixlore.dev>
+References: <234768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234723#issuecomment-1566931228
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234768#pullrequestreview-1449271859
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened #234771
+Approved.
 
-Thank you for reporting! (I've been checking zh.fail every couple days, but hadn't in several days so missed the failure)
+tested, lgtm
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
