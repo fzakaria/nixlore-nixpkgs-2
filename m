@@ -1,40 +1,88 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ntfy.sh: use dynamic user + add defaults
-Date: Mon, 29 May 2023 15:33:21 +0000
-Message-ID: <234811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ntfy-sh: use dynamic user and add defaults
+Date: Mon, 29 May 2023 15:33:22 +0000
+Message-ID: <234811.patch.0d556baa1b71@nixpkgs.nixlore.dev>
+In-Reply-To: <234811@nixpkgs.nixlore.dev>
+References: <234811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234811/commits/0d556baa1b711d7146ad4496662bcef9980daf6d
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Second try at updating this service with additional commands for smooth migration.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234811
-base-commit: cadc1481e6c4726493f4e9c0f8b692fb336cec67
+ nixos/modules/services/misc/ntfy-sh.nix | 12 ++++++++++++
+ nixos/tests/ntfy-sh.nix                 |  9 ++++++---
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
+index d66b47a2d68a..3258f91f7044 100644
+--- a/nixos/modules/services/misc/ntfy-sh.nix
++++ b/nixos/modules/services/misc/ntfy-sh.nix
+@@ -61,8 +61,17 @@ in
+ 
+       services.ntfy-sh.settings = {
+         auth-file = mkDefault "/var/lib/ntfy-sh/user.db";
++        listen-http = mkDefault "127.0.0.1:2586";
++        attachment-cache-dir = mkDefault "/var/lib/ntfy-sh/attachments";
++        cache-file = mkDefault "/var/lib/ntfy-sh/cache-file.db";
+       };
+ 
++      systemd.tmpfiles.rules = [
++        "f ${cfg.settings.auth-file} 0600 ${cfg.user} ${cfg.group} - -"
++        "d ${cfg.settings.attachment-cache-dir} 0700 ${cfg.user} ${cfg.group} - -"
++        "f ${cfg.settings.cache-file} 0600 ${cfg.user} ${cfg.group} - -"
++      ];
++
+       systemd.services.ntfy-sh = {
+         description = "Push notifications server";
+ 
+@@ -74,6 +83,7 @@ in
+           User = cfg.user;
+           StateDirectory = "ntfy-sh";
+ 
++          DynamicUser = true;
+           AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+           PrivateTmp = true;
+           NoNewPrivileges = true;
+@@ -88,6 +98,8 @@ in
+           RestrictNamespaces = true;
+           RestrictRealtime = true;
+           MemoryDenyWriteExecute = true;
++          # Upstream Recommandation
++          LimitNOFILE = 20500;
+         };
+       };
+ 
+diff --git a/nixos/tests/ntfy-sh.nix b/nixos/tests/ntfy-sh.nix
+index 4492fb44cedc..ec2e645bacb5 100644
+--- a/nixos/tests/ntfy-sh.nix
++++ b/nixos/tests/ntfy-sh.nix
+@@ -3,6 +3,7 @@ import ./make-test-python.nix {
+ 
+   nodes.machine = { ... }: {
+     services.ntfy-sh.enable = true;
++    services.ntfy-sh.settings.base-url = "http://localhost:2586";
+   };
+ 
+   testScript = ''
+@@ -12,12 +13,14 @@ import ./make-test-python.nix {
+ 
+     machine.wait_for_unit("multi-user.target")
+ 
+-    machine.wait_for_open_port(80)
++    machine.wait_for_open_port(2586)
+ 
+-    machine.succeed(f"curl -d '{msg}' localhost:80/test")
++    machine.succeed(f"curl -d '{msg}' localhost:2586/test")
+ 
+-    notif = json.loads(machine.succeed("curl -s localhost:80/test/json?poll=1"))
++    notif = json.loads(machine.succeed("curl -s localhost:2586/test/json?poll=1"))
+ 
+     assert msg == notif["message"], "Wrong message"
++
++    machine.succeed("ntfy user list")
+   '';
+ }
