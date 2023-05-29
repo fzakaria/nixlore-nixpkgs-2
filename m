@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Load user's login shell environment for graphical sessions
-Date: Wed, 24 May 2023 15:43:24 +0000
-Message-ID: <187191.c1561408910@nixpkgs.nixlore.dev>
-In-Reply-To: <187191@nixpkgs.nixlore.dev>
-References: <187191@nixpkgs.nixlore.dev>
+Subject: Re: rPackages.ExomeDepth 1.1.15 : error: expected ';' before 'extern' in mathcalls.h
+Date: Mon, 29 May 2023 19:46:32 +0000
+Message-ID: <187113.c1567461718@nixpkgs.nixlore.dev>
+In-Reply-To: <187113@nixpkgs.nixlore.dev>
+References: <187113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187191#issuecomment-1561408910
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187113#issuecomment-1567461718
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Closing since the update to 1.1.16 was added in #206157 which has been available in unstable for a while and should also be present in the 23.05 as soon as it's officially released.
 
-https://discourse.nixos.org/t/bash-not-sourcing-bashrc/22859/9
+Happy to reopen if I'm mistaken. @apraga are you able to confirm?
