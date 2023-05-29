@@ -1,19 +1,17 @@
-From: "LucaGuerra" <LucaGuerra@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] falcoctl: init at 0.5.0
-Date: Mon, 29 May 2023 12:33:07 +0000
-Message-ID: <234648.r1449426829@nixpkgs.nixlore.dev>
-In-Reply-To: <234648@nixpkgs.nixlore.dev>
-References: <234648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.boxx: 0.10.8 -> 0.10.9
+Date: Mon, 29 May 2023 12:37:39 +0000
+Message-ID: <234718.c1567086981@nixpkgs.nixlore.dev>
+In-Reply-To: <234718@nixpkgs.nixlore.dev>
+References: <234718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234648#pullrequestreview-1449426829
-X-GitHub-Login: LucaGuerra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234718#issuecomment-1567086981
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Note for anyone else: the reason this package is in nixpkgs (AFAIK) is because of bpycv
 
-Thank you! :pray:  LGTM!
-
-Reviewed-by: LucaGuerra <LucaGuerra@users.noreply.github.com>
+If bpycv passthru test passes, then it's ready to merge
