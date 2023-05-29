@@ -1,32 +1,27 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] BeatSaberModManager: suffix PATH with xdg-utils rather than prefix
-Date: Mon, 29 May 2023 16:15:22 +0000
-Message-ID: <234817.patch.ce203b13c95f@nixpkgs.nixlore.dev>
-In-Reply-To: <234817@nixpkgs.nixlore.dev>
-References: <234817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bx-py-utils: disable a broken test on darwin
+Date: Mon, 29 May 2023 16:16:55 +0000
+Message-ID: <234730.c1567320694@nixpkgs.nixlore.dev>
+In-Reply-To: <234730@nixpkgs.nixlore.dev>
+References: <234730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234817/commits/ce203b13c95f3b3b23bd3dd5b891a083bcc41bcf
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234730#issuecomment-1567320694
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/181171
----
- pkgs/games/BeatSaberModManager/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 234730` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/BeatSaberModManager/default.nix b/pkgs/games/BeatSaberModManager/default.nix
-index da277552b427..a4b53810244d 100644
---- a/pkgs/games/BeatSaberModManager/default.nix
-+++ b/pkgs/games/BeatSaberModManager/default.nix
-@@ -51,7 +51,7 @@ buildDotnetModule rec {
- 
-   # Required for OneClick
-   makeWrapperArgs = [
--    ''--prefix PATH : "${lib.makeBinPath [ xdg-utils ]}"''
-+    ''--suffix PATH : "${lib.makeBinPath [ xdg-utils ]}"''
-   ];
- 
-   meta = with lib; {
+  2 packages failed to build:
+
+- python310Packages.jaraco-abode
+- python310Packages.jaraco-abode.dist
+
+  4 packages built:
+
+- python310Packages.bx-py-utils
+- python310Packages.bx-py-utils.dist
+- python311Packages.bx-py-utils
+- python311Packages.bx-py-utils.dist
