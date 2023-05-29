@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 110: dnsmasq-2.86: 7 advisories [9.8]
-Date: Sun, 21 May 2023 06:57:42 +0000
-Message-ID: <155317.closed.1684652262@nixpkgs.nixlore.dev>
-In-Reply-To: <155317@nixpkgs.nixlore.dev>
-References: <155317@nixpkgs.nixlore.dev>
+Subject: Re: `flex` package should provide `lex` binary
+Date: Mon, 29 May 2023 18:13:32 +0000
+Message-ID: <155168.c1567402183@nixpkgs.nixlore.dev>
+In-Reply-To: <155168@nixpkgs.nixlore.dev>
+References: <155168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155317
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155168#issuecomment-1567402183
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing since it sounds like it should've closed when #155208 merged. Happy to reopen if I'm mistaken.
