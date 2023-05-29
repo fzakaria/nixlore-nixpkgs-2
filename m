@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.9.0 -> 0.9.1
-Date: Mon, 29 May 2023 19:33:34 +0000
-Message-ID: <234799.rc1209525518@nixpkgs.nixlore.dev>
-In-Reply-To: <234799.rc1209497947@nixpkgs.nixlore.dev>
-References: <234799@nixpkgs.nixlore.dev> <234799.rc1209497947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bx-py-utils: disable a broken test on darwin
+Date: Mon, 29 May 2023 19:35:05 +0000
+Message-ID: <234730.c1567454238@nixpkgs.nixlore.dev>
+In-Reply-To: <234730@nixpkgs.nixlore.dev>
+References: <234730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234799#discussion_r1209525518
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234730#issuecomment-1567454238
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-> @@ -37,28 +37,20 @@ let
-> [...]
->        # introduce a system-wide rplugin.vim in addition to the user one
->        # necessary so that nix can handle `UpdateRemotePlugins` for the plugins
->        # it installs. See https://github.com/neovim/neovim/issues/9413.
->        ./system_rplugin_manifest.patch
-> -
-> -      # fix bug with the gsub directive
-> -      # https://github.com/neovim/neovim/pull/23015
-> -      (fetchpatch {
+Result of `nixpkgs-review pr 234730` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Done !
+  2 packages failed to build:
+
+- python310Packages.jaraco-abode
+- python310Packages.jaraco-abode.dist
+
+  4 packages built:
+
+- python310Packages.bx-py-utils
+- python310Packages.bx-py-utils.dist
+- python311Packages.bx-py-utils
+- python311Packages.bx-py-utils.dist
