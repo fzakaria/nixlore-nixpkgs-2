@@ -1,28 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: add aarch64-darwin support
-Date: Mon, 29 May 2023 08:35:00 +0000
-Message-ID: <234732.rc1209073424@nixpkgs.nixlore.dev>
-In-Reply-To: <234732.rc1209058660@nixpkgs.nixlore.dev>
-References: <234732@nixpkgs.nixlore.dev> <234732.rc1209058660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] stumpwm: fix package conflict and HOME errors when loading modules
+Date: Mon, 29 May 2023 08:39:07 +0000
+Message-ID: <234752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234732#discussion_r1209073424
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234752
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
-> @@ -8,17 +8,11 @@ let
->    inherit (stdenv.hostPlatform) system;
->    throwSystem = throw "Unsupported system: ${system}";
->  
-> -  suffix = {
-> -    x86_64-linux = "AppImage";
-> -    x86_64-darwin = "dmg";
-> -  }.${system} or throwSystem;
-> +  suffix = if stdenv.isDarwin then "dmg" else "AppImage";
+Bot-based backport to `release-23.05`, triggered by a label in #232913.
 
-You can do something like this with `suffix = rec {`:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-https://github.com/NixOS/nixpkgs/blob/6e9531b9131da0c6542119f8d700e76d9c2eb1f4/pkgs/tools/networking/ookla-speedtest/default.nix#L28
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234752
+base-commit: a524bdb793fa61a7926cf1bcab6c6062336279e6
