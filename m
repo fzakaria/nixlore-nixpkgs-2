@@ -1,44 +1,15 @@
-From: "stuebinm" <stuebinm@disroot.org>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.conferer-warp: not broken
-Date: Mon, 29 May 2023 11:35:00 +0000
-Message-ID: <234784.patch.722cdf5a4ae1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.conferer-warp: not broken
+Date: Mon, 29 May 2023 11:36:12 +0000
+Message-ID: <234784.c1567020758@nixpkgs.nixlore.dev>
 In-Reply-To: <234784@nixpkgs.nixlore.dev>
 References: <234784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234784/commits/722cdf5a4ae132fcbd8cd2898228e75cb7f77ae4
-X-GitHub-Login: stuebinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234784#issuecomment-1567020758
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index d18e14702ab7..1cd459566f75 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -843,7 +843,6 @@ broken-packages:
-   - conferer-provider-json
-   - conferer-snap
-   - conferer-source-json
--  - conferer-warp
-   - confide
-   - ConfigFileTH
-   - config-parser
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 0fe206542587..764ccc143cca 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -67692,8 +67692,6 @@ self: {
-        ];
-        description = "conferer's FromConfig instances for warp settings";
-        license = lib.licenses.mpl20;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "conferer-yaml" = callPackage
+Thanks!
