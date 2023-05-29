@@ -1,97 +1,27 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "hissssst" <hissssst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybar: 0.9.17 -> 0.9.18
-Date: Mon, 29 May 2023 15:01:40 +0000
-Message-ID: <234810.patch.4492a5f972ca@nixpkgs.nixlore.dev>
-In-Reply-To: <234810@nixpkgs.nixlore.dev>
-References: <234810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dk: init at 1.9
+Date: Mon, 29 May 2023 15:05:00 +0000
+Message-ID: <234680.rc1209393848@nixpkgs.nixlore.dev>
+In-Reply-To: <234680.rc1208811895@nixpkgs.nixlore.dev>
+References: <234680@nixpkgs.nixlore.dev> <234680.rc1208811895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234810/commits/4492a5f972ca5d5552caa7d99141290b3d889f07
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234680#discussion_r1209393848
+X-GitHub-Login: hissssst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Alexays/Waybar/releases/tag/0.9.18
+> diff --git a/nixos/modules/services/x11/window-managers/dk.nix b/nixos/modules/services/x11/window-managers/dk.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    services.xserver.windowManager.session = singleton {
+> +      name  = "dk";
+> +      start = ''
+> +        export _JAVA_AWT_WM_NONREPARENTING=1
 
-Add cava module, implemented as custom subproject like upstream:
-https://github.com/Alexays/Waybar/blob/master/subprojects/cava.wrap
----
- pkgs/applications/misc/waybar/default.nix | 34 +++++++++++++++++++++--
- 1 file changed, 31 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-index d22c9a908816..5ba7e6e013c1 100644
---- a/pkgs/applications/misc/waybar/default.nix
-+++ b/pkgs/applications/misc/waybar/default.nix
-@@ -16,6 +16,7 @@
- , howard-hinnant-date
- , libinotify-kqueue
- , libxkbcommon
-+, cavaSupport     ? true,  alsa-lib, fftw, iniparser, ncurses, pipewire, portaudio, SDL2
- , evdevSupport    ? true,  libevdev
- , inputSupport    ? true,  libinput
- , jackSupport     ? true,  libjack2
-@@ -33,18 +34,37 @@
- , wireplumberSupport ? true, wireplumber
- , withMediaPlayer ? mprisSupport && false, glib, gobject-introspection, python3
- }:
--
-+let
-+  # Derived from subprojects/cava.wrap
-+  libcava = rec {
-+    version = "0.8.4";
-+    src = fetchFromGitHub {
-+      owner = "LukashonakV";
-+      repo = "cava";
-+      rev = version;
-+      hash = "sha256-66uc0CEriV9XOjSjFTt+bxghEXY1OGrpjd+7d6piJUI=";
-+    };
-+  };
-+in
- stdenv.mkDerivation rec {
-   pname = "waybar";
--  version = "0.9.17";
-+  version = "0.9.18";
- 
-   src = fetchFromGitHub {
-     owner = "Alexays";
-     repo = "Waybar";
-     rev = version;
--    hash = "sha256-sdNenmzI/yvN9w4Z83ojDJi+2QBx2hxhJQCFkc5kCZw=";
-+    hash = "sha256-bnaYNa1jb7kZ1mtMzeOQqz4tmBG1w5YXlQWoop1Q0Yc=";
-   };
- 
-+  postUnpack = lib.optional cavaSupport ''
-+    (
-+      cd "$sourceRoot"
-+      cp -R --no-preserve=mode,ownership ${libcava.src} subprojects/cava-0.8.4
-+      patchShebangs .
-+    )
-+  '';
-+
-   nativeBuildInputs = [
-     meson ninja pkg-config scdoc wrapGAppsHook
-   ] ++ lib.optional withMediaPlayer gobject-introspection;
-@@ -60,6 +80,13 @@ stdenv.mkDerivation rec {
-   buildInputs = with lib;
-     [ wayland wlroots gtkmm3 libsigcxx jsoncpp spdlog gtk-layer-shell howard-hinnant-date libxkbcommon ]
-     ++ optional  (!stdenv.isLinux) libinotify-kqueue
-+    ++ optional  cavaSupport   alsa-lib
-+    ++ optional  cavaSupport   iniparser
-+    ++ optional  cavaSupport   fftw
-+    ++ optional  cavaSupport   ncurses
-+    ++ optional  cavaSupport   pipewire
-+    ++ optional  cavaSupport   portaudio
-+    ++ optional  cavaSupport   SDL2
-     ++ optional  evdevSupport  libevdev
-     ++ optional  inputSupport  libinput
-     ++ optional  jackSupport   libjack2
-@@ -80,6 +107,7 @@ stdenv.mkDerivation rec {
-   mesonFlags = (lib.mapAttrsToList
-     (option: enable: "-D${option}=${if enable then "enabled" else "disabled"}")
-     {
-+      cava = cavaSupport;
-       dbusmenu-gtk = traySupport;
-       jack = jackSupport;
-       libinput = inputSupport;
+@AndersonTorres some Java application ignore wm hints. This variable controls this, and it is commonly specified in wayland compositors, but some X WMs like bspwm require it too
