@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Laurent2916" <Laurent2916@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haruna: 0.10.3 -> 0.11.0
-Date: Tue, 30 May 2023 17:29:13 +0000
-Message-ID: <235032.patch.46156925fb0f@nixpkgs.nixlore.dev>
-In-Reply-To: <235032@nixpkgs.nixlore.dev>
-References: <235032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ms-vscode.live-server: init at 0.4.8
+Date: Tue, 30 May 2023 17:33:34 +0000
+Message-ID: <235033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235032/commits/46156925fb0f36116aa2ac8430bd0e8ed72ab5b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235033
+X-GitHub-Login: Laurent2916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/haruna/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/video/haruna/default.nix b/pkgs/applications/video/haruna/default.nix
-index 25fac4fba61d..d0214e7032f8 100644
---- a/pkgs/applications/video/haruna/default.nix
-+++ b/pkgs/applications/video/haruna/default.nix
-@@ -26,13 +26,13 @@
- 
- mkDerivation rec {
-   pname = "haruna";
--  version = "0.10.3";
-+  version = "0.11.0";
- 
-   src = fetchFromGitLab {
-     owner = "multimedia";
-     repo = "haruna";
-     rev = "v${version}";
--    hash = "sha256-kXafPUcWWvadGbcN4PAtXlFmfll/mSpwu2Sbh6Gxx4w=";
-+    hash = "sha256-9cN5C+sjnbkChnwKo+pzFsSogkz9l5C1U5DtXzC2kQ4=";
-     domain = "invent.kde.org";
-   };
- 
+https://github.com/microsoft/vscode-livepreview
+https://marketplace.visualstudio.com/items?itemName=ms-vscode.live-server
+
+Fixes #227105
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235033
+base-commit: f02d95cb2fef57061978f6c36cc85f18479e79c1
