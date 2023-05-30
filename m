@@ -1,40 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python311Packages.msldap: 0.4.7 -> 0.5.5
-Date: Tue, 30 May 2023 21:40:46 +0000
-Message-ID: <235069.patch.afe1125900d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python311Packages.aesedb: 0.1.3 -> 0.1.4
+Date: Tue, 30 May 2023 21:40:47 +0000
+Message-ID: <235069.patch.b15799824d11@nixpkgs.nixlore.dev>
 In-Reply-To: <235069@nixpkgs.nixlore.dev>
 References: <235069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235069/commits/afe1125900d8c6dacce39c6875a02d9abaf61e64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235069/commits/b15799824d11957c7667ecbb062ce029a96bc7f6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/skelsec/msldap/releases/tag/0.5.5
+Diff: https://github.com/skelsec/aesedb/compare/refs/tags/0.1.3...0.1.4
+
+Changelog: https://github.com/skelsec/aesedb/releases/tag/0.1.4
 ---
- pkgs/development/python-modules/msldap/default.nix | 4 ++--
+ pkgs/development/python-modules/aesedb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msldap/default.nix b/pkgs/development/python-modules/msldap/default.nix
-index 4afd120430b8..472ff27efc96 100644
---- a/pkgs/development/python-modules/msldap/default.nix
-+++ b/pkgs/development/python-modules/msldap/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/aesedb/default.nix b/pkgs/development/python-modules/aesedb/default.nix
+index 95e953e1f5a1..5dd95fe9eae5 100644
+--- a/pkgs/development/python-modules/aesedb/default.nix
++++ b/pkgs/development/python-modules/aesedb/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "msldap";
--  version = "0.4.7";
-+  version = "0.5.5";
-   format = "setuptools";
+   pname = "aesedb";
+-  version = "0.1.3";
++  version = "0.1.4";
+   format = "pyproject";
  
    disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-WMMqNSRDBwPQ/1ACgtuSvA50j+xNyjnxl7rTbx3uQ1w=";
-+    hash = "sha256-ewE3rECsydNFgfh53X/oB/VyXd54nSpVsxMRZPGuR3I=";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "skelsec";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-TXGRXo3754dEgRotDO5vSl9vj119Xday/176yem3cqk=";
++    hash = "sha256-QqPy68rWabRY0Y98W+odwP/10gMtLAQ0Ah2+ZLkqHPI=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
