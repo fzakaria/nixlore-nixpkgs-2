@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] gnugrep: Fix build on Musl
-Date: Tue, 30 May 2023 06:40:40 +0000
-Message-ID: <234943.r1450172568@nixpkgs.nixlore.dev>
-In-Reply-To: <234943@nixpkgs.nixlore.dev>
-References: <234943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.poetry-core: fix build with newer clang
+Date: Tue, 30 May 2023 06:44:10 +0000
+Message-ID: <234864.r1450177069@nixpkgs.nixlore.dev>
+In-Reply-To: <234864@nixpkgs.nixlore.dev>
+References: <234864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234943#pullrequestreview-1450172568
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234864#pullrequestreview-1450177069
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-This way it rebuilds on all platforms.  We could instead use `if .isMusl then foo else null;`
+Reviewed-by: wegank <wegank@users.noreply.github.com>
