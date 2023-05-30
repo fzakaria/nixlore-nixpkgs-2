@@ -1,50 +1,38 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3.pkgs.rtslib: 2.1.75 -> 2.1.76
-Date: Tue, 30 May 2023 12:46:04 +0000
-Message-ID: <234997.patch.efdcb669888d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] targetcli: 2.1.54 -> 2.1.56
+Date: Tue, 30 May 2023 12:46:05 +0000
+Message-ID: <234997.patch.b9c585ef6aa4@nixpkgs.nixlore.dev>
 In-Reply-To: <234997@nixpkgs.nixlore.dev>
 References: <234997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234997/commits/efdcb669888dec99423938c28afe0a02a17442d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234997/commits/b9c585ef6aa4b1a1caa840d726b061faaa9256da
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rtslib/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/os-specific/linux/targetcli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rtslib/default.nix b/pkgs/development/python-modules/rtslib/default.nix
-index 4814b863c2a8..808dca3d44f9 100644
---- a/pkgs/development/python-modules/rtslib/default.nix
-+++ b/pkgs/development/python-modules/rtslib/default.nix
-@@ -1,24 +1,16 @@
--{ lib, fetchFromGitHub, fetchpatch, buildPythonPackage, six, pyudev, pygobject3 }:
-+{ lib, fetchFromGitHub, buildPythonPackage, six, pyudev, pygobject3 }:
+diff --git a/pkgs/os-specific/linux/targetcli/default.nix b/pkgs/os-specific/linux/targetcli/default.nix
+index f08ac284f23c..381a15006627 100644
+--- a/pkgs/os-specific/linux/targetcli/default.nix
++++ b/pkgs/os-specific/linux/targetcli/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "rtslib";
--  version = "2.1.75";
-+  version = "2.1.76";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "targetcli";
+-  version = "2.1.54";
++  version = "2.1.56";
  
    src = fetchFromGitHub {
      owner = "open-iscsi";
      repo = "${pname}-fb";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-qBlr4K+LeJIC6Hwy6dN9n/VjHIUYCy8pLlRtPvooWyE=";
-+    hash = "sha256-z9fpSVyv96ZoJaP0ch2A3bX/o/K23ooEpxa/OAhY6Z4=";
+     rev = "v${version}";
+-    sha256 = "1kbbvx0lba96ynr5iwws9jpi319m4rzph4bmcj7yfb37k8mi161v";
++    hash = "sha256-sWLwjfuy9WPnrGK0BxUGnNrhtGDoQyRFMY1OSlyxqs4=";
    };
  
--  patches = [
--    # <https://github.com/open-iscsi/rtslib-fb/pull/187>
--    (fetchpatch {
--      url = "https://github.com/zhaofengli/rtslib-fb/commit/1c3c8257940a88e65676f4333363ddf259a06723.patch";
--      hash = "sha256-nDzL8pUKwKIej+6rOg7Om5AkwkClKk6qKlImbpoufz4=";
--    })
--  ];
--
-   propagatedBuildInputs = [ six pyudev pygobject3 ];
- 
-   meta = with lib; {
+   propagatedBuildInputs = with python3.pkgs; [ configshell rtslib ];
