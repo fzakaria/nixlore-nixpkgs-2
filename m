@@ -1,27 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] writeTextFile: only accept boolean `executable` overrides
-Date: Tue, 30 May 2023 14:50:05 +0000
-Message-ID: <235001.rc1210403702@nixpkgs.nixlore.dev>
-In-Reply-To: <235001.patch.0ea25b090644@nixpkgs.nixlore.dev>
-References: <235001@nixpkgs.nixlore.dev> <235001.patch.0ea25b090644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] Emacs refactor
+Date: Tue, 30 May 2023 14:52:07 +0000
+Message-ID: <234937.c1568580216@nixpkgs.nixlore.dev>
+In-Reply-To: <234937@nixpkgs.nixlore.dev>
+References: <234937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235001#discussion_r1210403702
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234937#issuecomment-1568580216
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -154,13 +154,11 @@ rec {
-> [...]
-> -
-> -        if [ -n "$executable" ]; then
-> -          chmod +x "$target"
-> -        fi
-> -
-> +      '' + lib.optionalString executable ''
-> +        chmod +x "$target"
-> +      '' + ''
-
-I think we can leave this be and avoid a rebuild. Otherwise, we might as well remove `executable` from the `inherit`, but the `checkPhase` might depend on it.
+@ofborg build emacs-macport  emacs29 emacs29-gtk3 emacs29-nox emacs29-pgtk emacs28 emacs28-gtk2 emacs28-gtk3 emacs28-nox
