@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: 1.3.2 -> 1.3.3
-Date: Tue, 30 May 2023 03:00:14 +0000
-Message-ID: <234622.c1567695563@nixpkgs.nixlore.dev>
-In-Reply-To: <234622@nixpkgs.nixlore.dev>
-References: <234622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.boxx: 0.10.8 -> 0.10.9
+Date: Tue, 30 May 2023 03:04:23 +0000
+Message-ID: <234718.merged.1685415863@nixpkgs.nixlore.dev>
+In-Reply-To: <234718@nixpkgs.nixlore.dev>
+References: <234718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234622#issuecomment-1567695563
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234718
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please, can you include a `meta.changelog`?
+Merged into master as 1f6c354cb7f04c4b45ae36cdb8ea989292fe15ac.
