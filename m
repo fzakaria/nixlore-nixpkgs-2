@@ -1,21 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_5: init
-Date: Tue, 30 May 2023 05:55:17 +0000
-Message-ID: <226429.r1450118084@nixpkgs.nixlore.dev>
-In-Reply-To: <226429@nixpkgs.nixlore.dev>
-References: <226429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjack2: move headers to "dev" outputs
+Date: Tue, 30 May 2023 07:38:44 +0000
+Message-ID: <226315.c1567922620@nixpkgs.nixlore.dev>
+In-Reply-To: <226315@nixpkgs.nixlore.dev>
+References: <226315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226429#pullrequestreview-1450118084
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226315#issuecomment-1567922620
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-I'm not one of the maintainers, but this seems like a straight-forward addition.  Any objections to merging?
-
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+It's generally good to glance at the `.pc` files when splitting outputs.  (I fixed this one now.)
