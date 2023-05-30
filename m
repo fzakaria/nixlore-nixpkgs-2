@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MagicRB" <MagicRB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nvidia: Add Reverse Prime Sync
-Date: Sun, 07 May 2023 20:11:27 +0000
-Message-ID: <165188.c1537530807@nixpkgs.nixlore.dev>
+Date: Tue, 30 May 2023 09:39:39 +0000
+Message-ID: <165188.c1568120699@nixpkgs.nixlore.dev>
 In-Reply-To: <165188@nixpkgs.nixlore.dev>
 References: <165188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165188#issuecomment-1537530807
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165188#issuecomment-1568120699
+X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Was there any progress in the end about the `xrandr --output HDMI-1 --off`-> segfault issue? i've captured it as a syscall trace if that helps
 
-https://discourse.nixos.org/t/xorg-crashes-nvidia-intel-offload-sync/27940/1
+[Xorg.log](https://github.com/NixOS/nixpkgs/files/11598497/Xorg.log)
