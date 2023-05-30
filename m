@@ -1,17 +1,15 @@
-From: "sinavir" <sinavir@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thelounge: fix sqlite logging
-Date: Tue, 30 May 2023 08:55:28 +0000
-Message-ID: <234814.r1450447398@nixpkgs.nixlore.dev>
-In-Reply-To: <234814@nixpkgs.nixlore.dev>
-References: <234814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] Emacs refactor
+Date: Tue, 30 May 2023 08:56:07 +0000
+Message-ID: <234937.c1568039345@nixpkgs.nixlore.dev>
+In-Reply-To: <234937@nixpkgs.nixlore.dev>
+References: <234937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234814#pullrequestreview-1450447398
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234937#issuecomment-1568039345
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sinavir <sinavir@users.noreply.github.com>
+Pinged release managers since I'm not 100% convinced we should ship this.
