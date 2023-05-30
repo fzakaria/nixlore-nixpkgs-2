@@ -1,15 +1,17 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: error: value is null while a Boolean was expected
-Date: Tue, 30 May 2023 07:52:23 +0000
-Message-ID: <234948.c1567941612@nixpkgs.nixlore.dev>
-In-Reply-To: <234948@nixpkgs.nixlore.dev>
-References: <234948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard: Fix inputs
+Date: Tue, 30 May 2023 07:56:29 +0000
+Message-ID: <234952.r1450333510@nixpkgs.nixlore.dev>
+In-Reply-To: <234952@nixpkgs.nixlore.dev>
+References: <234952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234948#issuecomment-1567941612
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234952#pullrequestreview-1450333510
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this issue. For me the trace involves some deprecation warnings (`warnDeprecation`).
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
