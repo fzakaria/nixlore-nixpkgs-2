@@ -1,25 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_15: 2.15.0 -> 2.15.1
-Date: Tue, 30 May 2023 15:09:03 +0000
-Message-ID: <235012.c1568612292@nixpkgs.nixlore.dev>
-In-Reply-To: <235012@nixpkgs.nixlore.dev>
-References: <235012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] maddy: 0.6.3 -> 0.7.0
+Date: Tue, 30 May 2023 15:13:30 +0000
+Message-ID: <234999.merged.1685459610@nixpkgs.nixlore.dev>
+In-Reply-To: <234999@nixpkgs.nixlore.dev>
+References: <234999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235012#issuecomment-1568612292
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234999
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235012` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- nix-init
-- nixVersions.nix_2_15
-- nixVersions.nix_2_15.debug
-- nixVersions.nix_2_15.dev
-- nixVersions.nix_2_15.doc
-- nixVersions.nix_2_15.man
-- nurl
+Merged into release-23.05 as 0491e5b06c2d36c939cc4b48a15564b36fdd4030.
