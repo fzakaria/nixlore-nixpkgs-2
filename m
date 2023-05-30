@@ -1,43 +1,39 @@
-From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
+From: "MGlolenstine" <mglolenstine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] breitbandmessung: 3.1.0 -> 3.3.0
-Date: Tue, 30 May 2023 09:21:20 +0000
-Message-ID: <234972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] breitbandmessung: 3.1.0 -> 3.3.0
+Date: Tue, 30 May 2023 09:21:21 +0000
+Message-ID: <234972.patch.8de6d746da5b@nixpkgs.nixlore.dev>
+In-Reply-To: <234972@nixpkgs.nixlore.dev>
+References: <234972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234972/commits/8de6d746da5bcf69c13cfe502f98138c4a31b100
 X-GitHub-Login: MGlolenstine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Closes #224524.
-
-The EOL for Electron 16 (electron hasn't been updated) isn't solved in the new release.
-
-I was unable to test it as I don't speak German.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234972
-base-commit: 4c0e6010c99c362860470bc80b55bc65f9c5a29e
+ pkgs/applications/networking/breitbandmessung/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/breitbandmessung/default.nix b/pkgs/applications/networking/breitbandmessung/default.nix
+index 6fab38f97360..ede672d69003 100644
+--- a/pkgs/applications/networking/breitbandmessung/default.nix
++++ b/pkgs/applications/networking/breitbandmessung/default.nix
+@@ -12,13 +12,13 @@
+ let
+   inherit (stdenv.hostPlatform) system;
+ 
+-  version = "3.1.0";
++  version = "3.3.0";
+ 
+   systemArgs = rec {
+-    x86_64-linux = rec {
++    x86_64-linux = {
+       src = fetchurl {
+         url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-${version}-linux.deb";
+-        sha256 = "sha256-jSP+H9ej9Wd+swBZSy9uMi2ExSTZ191FGZhqaocTl7w=";
++        sha256 = "sha256-12mbdxklje9msnRtNk1RAtIg3OCybev/vUersDZj2i4=";
+       };
+ 
+       nativeBuildInputs = [
