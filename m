@@ -1,418 +1,445 @@
 From: "Yaya" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/sftpgo: init
-Date: Tue, 30 May 2023 12:59:15 +0000
-Message-ID: <234998.patch.b092d789335c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/sftpgo: init
+Date: Tue, 30 May 2023 12:59:16 +0000
+Message-ID: <234998.patch.8cc61b1760c5@nixpkgs.nixlore.dev>
 In-Reply-To: <234998@nixpkgs.nixlore.dev>
 References: <234998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234998/commits/b092d789335cc042e5dd4e71c5ff566f30bb1ebb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234998/commits/8cc61b1760c5da94b9c101434db589753ec9a822
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A fully featured and highly configurable SFTP server with optional
-HTTP/S, FTP/S and WebDAV support.
-
-https://github.com/drakkan/sftpgo
-(cherry picked from commit a11c9cf7dc744c485022ef4784f0899b5eb10987)
+(cherry picked from commit e0444dd55fb00709ed6e4df7ce0814a3be4f0e23)
 ---
- nixos/modules/module-list.nix              |   1 +
- nixos/modules/services/web-apps/sftpgo.nix | 375 +++++++++++++++++++++
- 2 files changed, 376 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/sftpgo.nix
+ nixos/tests/all-tests.nix       |   1 +
+ nixos/tests/sftpgo.nix          | 384 ++++++++++++++++++++++++++++++++
+ pkgs/servers/sftpgo/default.nix |   3 +
+ 3 files changed, 388 insertions(+)
+ create mode 100644 nixos/tests/sftpgo.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index ff06a72ff9dd..87eb813455d9 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1230,6 +1230,7 @@
-   ./services/web-apps/powerdns-admin.nix
-   ./services/web-apps/prosody-filer.nix
-   ./services/web-apps/restya-board.nix
-+  ./services/web-apps/sftpgo.nix
-   ./services/web-apps/rss-bridge.nix
-   ./services/web-apps/selfoss.nix
-   ./services/web-apps/shiori.nix
-diff --git a/nixos/modules/services/web-apps/sftpgo.nix b/nixos/modules/services/web-apps/sftpgo.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index af541737e12f..1eae0038ce80 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -664,6 +664,7 @@ in {
+   seafile = handleTest ./seafile.nix {};
+   searx = handleTest ./searx.nix {};
+   service-runner = handleTest ./service-runner.nix {};
++  sftpgo = runTest ./sftpgo.nix;
+   sfxr-qt = handleTest ./sfxr-qt.nix {};
+   sgtpuzzles = handleTest ./sgtpuzzles.nix {};
+   shadow = handleTest ./shadow.nix {};
+diff --git a/nixos/tests/sftpgo.nix b/nixos/tests/sftpgo.nix
 new file mode 100644
-index 000000000000..846478ecbd6d
+index 000000000000..ca55b9c962a0
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/sftpgo.nix
-@@ -0,0 +1,375 @@
-+{ options, config, lib, pkgs, utils, ... }:
++++ b/nixos/tests/sftpgo.nix
+@@ -0,0 +1,384 @@
++# SFTPGo NixOS test
++#
++# This NixOS test sets up a basic test scenario for the SFTPGo module
++# and covers the following scenarios:
++# - uploading a file via sftp
++# - downloading the file over sftp
++# - assert that the ACLs are respected
++# - share a file between alice and bob (using sftp)
++# - assert that eve cannot acceess the shared folder between alice and bob.
++#
++# Additional test coverage for the remaining protocols (i.e. ftp, http and webdav)
++# would be a nice to have for the future.
++{ pkgs, lib, ...  }:
 +
 +with lib;
 +
 +let
-+  cfg = config.services.sftpgo;
-+  defaultUser = "sftpgo";
-+  settingsFormat = pkgs.formats.json {};
-+  configFile = settingsFormat.generate "sftpgo.json" cfg.settings;
-+  hasPrivilegedPorts = any (port: port > 0 && port < 1024) (
-+    catAttrs "port" (cfg.settings.httpd.bindings
-+      ++ cfg.settings.ftpd.bindings
-+      ++ cfg.settings.sftpd.bindings
-+      ++ cfg.settings.webdavd.bindings
-+    )
-+  );
++  inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
++
++  # Returns an attributeset of users who are not system users.
++  normalUsers = config:
++    filterAttrs (name: user: user.isNormalUser) config.users.users;
++
++  # Returns true if a user is a member of the given group
++  isMemberOf =
++    config:
++    # str
++    groupName:
++    # users.users attrset
++    user:
++      any (x: x == user.name) config.users.groups.${groupName}.members;
++
++  # Generates a valid SFTPGo user configuration for a given user
++  # Will be converted to JSON and loaded on application startup.
++  generateUserAttrSet =
++    config:
++    # attrset returned by config.users.users.<username>
++    user: {
++      # 0: user is disabled, login is not allowed
++      # 1: user is enabled
++      status = 1;
++
++      username = user.name;
++      password = ""; # disables password authentication
++      public_keys = user.openssh.authorizedKeys.keys;
++      email = "${user.name}@example.com";
++
++      # User home directory on the local filesystem
++      home_dir = "${config.services.sftpgo.dataDir}/users/${user.name}";
++
++      # Defines a mapping between virtual SFTPGo paths and filesystem paths outside the user home directory.
++      #
++      # Supported for local filesystem only. If one or more of the specified folders are not
++      # inside the dataprovider they will be automatically created.
++      # You have to create the folder on the filesystem yourself
++      virtual_folders =
++        optional (isMemberOf config sharedFolderName user) {
++          name = sharedFolderName;
++          mapped_path = "${config.services.sftpgo.dataDir}/${sharedFolderName}";
++          virtual_path = "/${sharedFolderName}";
++        };
++
++      # Defines the ACL on the virtual filesystem
++      permissions =
++        recursiveUpdate {
++          "/" = [ "list" ];     # read-only top level directory
++          "/private" = [ "*" ]; # private subdirectory, not shared with others
++        } (optionalAttrs (isMemberOf config "shared" user) {
++          "/shared" = [ "*" ];
++        });
++
++      filters = {
++        allowed_ip = [];
++        denied_ip = [];
++        web_client = [
++          "password-change-disabled"
++          "password-reset-disabled"
++          "api-key-auth-change-disabled"
++        ];
++      };
++
++      upload_bandwidth = 0; # unlimited
++      download_bandwidth = 0; # unlimited
++      expiration_date = 0; # means no expiration
++      max_sessions = 0;
++      quota_size = 0;
++      quota_files = 0;
++    };
++
++  # Generates a json file containing a static configuration
++  # of users and folders to import to SFTPGo.
++  loadDataJson = config: pkgs.writeText "users-and-folders.json" (builtins.toJSON {
++    users =
++      mapAttrsToList (name: user: generateUserAttrSet config user) (normalUsers config);
++
++    folders = [
++      {
++        name = sharedFolderName;
++        description = "shared folder";
++
++        # 0: local filesystem
++        # 1: AWS S3 compatible
++        # 2: Google Cloud Storage
++        filesystem.provider = 0;
++
++        # Mapped path on the local filesystem
++        mapped_path = "${config.services.sftpgo.dataDir}/${sharedFolderName}";
++
++        # All users in the matching group gain access
++        users = config.users.groups.${sharedFolderName}.members;
++      }
++    ];
++  });
++
++  # Generated Host Key for connecting to SFTPGo's sftp subsystem.
++  snakeOilHostKey = pkgs.writeText "sftpgo_ed25519_host_key" ''
++    -----BEGIN OPENSSH PRIVATE KEY-----
++    b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
++    QyNTUxOQAAACBOtQu6U135yxtrvUqPoozUymkjoNNPVK6rqjS936RLtQAAAJAXOMoSFzjK
++    EgAAAAtzc2gtZWQyNTUxOQAAACBOtQu6U135yxtrvUqPoozUymkjoNNPVK6rqjS936RLtQ
++    AAAEAoRLEV1VD80mg314ObySpfrCcUqtWoOSS3EtMPPhx08U61C7pTXfnLG2u9So+ijNTK
++    aSOg009UrquqNL3fpEu1AAAADHNmdHBnb0BuaXhvcwE=
++    -----END OPENSSH PRIVATE KEY-----
++  '';
++
++  adminUsername = "admin";
++  adminPassword = "secretadminpassword";
++  aliceUsername = "alice";
++  alicePassword = "secretalicepassword";
++  bobUsername = "bob";
++  bobPassword = "secretbobpassword";
++  eveUsername = "eve";
++  evePassword = "secretevepassword";
++  sharedFolderName = "shared";
++
++  # A file for testing uploading via SFTP
++  testFile = pkgs.writeText "test.txt" "hello world";
++  sharedFile = pkgs.writeText "shared.txt" "shared content";
++
++  # Define the for exposing SFTP
++  sftpPort = 2022;
++
++  # Define the for exposing HTTP
++  httpPort = 8080;
 +in
 +{
-+  options.services.sftpgo = {
-+    enable = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = mdDoc "sftpgo";
-+    };
++  name = "sftpgo";
 +
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.sftpgo;
-+      defaultText = literalExpression "pkgs.sftpgo";
-+      description = mdDoc ''
-+        Which SFTPGo package to use.
-+      '';
-+    };
++  meta.maintainers = with maintainers; [ yayayayaka ];
 +
-+    extraArgs = mkOption {
-+      type = with types; listOf str;
-+      default = [];
-+      description = mdDoc ''
-+        Additional command line arguments to pass to the sftpgo daemon.
-+      '';
-+      example = [ "--log-level" "info" ];
-+    };
++  nodes = {
++    server = { nodes, ... }: {
++      networking.firewall.allowedTCPPorts = [ sftpPort httpPort ];
 +
-+    dataDir = mkOption {
-+      type = types.str;
-+      default = "/var/lib/sftpgo";
-+      description = mdDoc ''
-+        The directory where SFTPGo stores its data files.
-+      '';
-+    };
++      # nodes.server.configure postgresql database
++      services.postgresql = {
++        enable = true;
++        ensureDatabases = [ "sftpgo" ];
++        ensureUsers = [{
++          name = "sftpgo";
++          ensurePermissions."DATABASE sftpgo" = "ALL PRIVILEGES";
++        }];
++      };
 +
-+    user = mkOption {
-+      type = types.str;
-+      default = defaultUser;
-+      description = mdDoc ''
-+        User account name under which SFTPGo runs.
-+      '';
-+    };
++      services.sftpgo = {
++        enable = true;
 +
-+    group = mkOption {
-+      type = types.str;
-+      default = defaultUser;
-+      description = mdDoc ''
-+        Group name under which SFTPGo runs.
-+      '';
-+    };
++        loadDataFile = (loadDataJson nodes.server);
 +
-+    loadDataFile = mkOption {
-+      default = null;
-+      type = with types; nullOr path;
-+      description = mdDoc ''
-+        Path to a json file containing users and folders to load (or update) on startup.
-+        Check the [documentation](https://github.com/drakkan/sftpgo/blob/main/docs/full-configuration.md)
-+        for the `--loaddata-from` command line argument for more info.
-+      '';
-+    };
++        settings = {
++          data_provider = {
++            driver = "postgresql";
++            name = "sftpgo";
++            username = "sftpgo";
++            host = "/run/postgresql";
++            port = 5432;
 +
-+    settings = mkOption {
-+      default = {};
-+      description = mdDoc ''
-+        The primary sftpgo configuration. See the
-+        [configuration reference](https://github.com/drakkan/sftpgo/blob/main/docs/full-configuration.md)
-+        for possible values.
-+      '';
-+      type = with types; submodule {
-+        freeformType = settingsFormat.type;
-+        options = {
-+          httpd.bindings = mkOption {
-+            default = [];
-+            description = mdDoc ''
-+              Configure listen addresses and ports for httpd.
-+            '';
-+            type = types.listOf (types.submodule {
-+              freeformType = settingsFormat.type;
-+              options = {
-+                address = mkOption {
-+                  type = types.str;
-+                  default = "127.0.0.1";
-+                  description = mdDoc ''
-+                    Network listen address. Leave blank to listen on all available network interfaces.
-+                    On *NIX you can specify an absolute path to listen on a Unix-domain socket.
-+                  '';
-+                };
-+
-+                port = mkOption {
-+                  type = types.port;
-+                  default = 8080;
-+                  description = mdDoc ''
-+                    The port for serving HTTP(S) requests.
-+
-+                    Setting the port to `0` disables listening on this interface binding.
-+                  '';
-+                };
-+
-+                enable_web_admin = mkOption {
-+                  type = types.bool;
-+                  default = true;
-+                  description = mdDoc ''
-+                    Enable the built-in web admin for this interface binding.
-+                  '';
-+                };
-+
-+                enable_web_client = mkOption {
-+                  type = types.bool;
-+                  default = true;
-+                  description = mdDoc ''
-+                    Enable the built-in web client for this interface binding.
-+                  '';
-+                };
-+              };
-+            });
++            # Enables the possibility to create an initial admin user on first startup.
++            create_default_admin = true;
 +          };
 +
-+          ftpd.bindings = mkOption {
-+            default = [];
-+            description = mdDoc ''
-+              Configure listen addresses and ports for ftpd.
-+            '';
-+            type = types.listOf (types.submodule {
-+              freeformType = settingsFormat.type;
-+              options = {
-+                address = mkOption {
-+                  type = types.str;
-+                  default = "127.0.0.1";
-+                  description = mdDoc ''
-+                    Network listen address. Leave blank to listen on all available network interfaces.
-+                    On *NIX you can specify an absolute path to listen on a Unix-domain socket.
-+                  '';
-+                };
++          httpd.bindings = [
++            {
++              address = ""; # listen on all interfaces
++              port = httpPort;
++              enable_https = false;
 +
-+                port = mkOption {
-+                  type = types.port;
-+                  default = 0;
-+                  description = mdDoc ''
-+                    The port for serving FTP requests.
++              enable_web_client = true;
++              enable_web_admin = true;
++            }
++          ];
 +
-+                    Setting the port to `0` disables listening on this interface binding.
-+                  '';
-+                };
-+              };
-+            });
++          # Enable sftpd
++          sftpd = {
++            bindings = [{
++              address = ""; # listen on all interfaces
++              port = sftpPort;
++            }];
++            host_keys = [ snakeOilHostKey ];
++            password_authentication = false;
++            keyboard_interactive_authentication = false;
++          };
++        };
++      };
++
++      systemd.services.sftpgo = {
++        after = [ "postgresql.service"];
++        environment = {
++          # Update existing users
++          SFTPGO_LOADDATA_MODE = "0";
++          SFTPGO_DEFAULT_ADMIN_USERNAME = adminUsername;
++
++          # This will end up in cleartext in the systemd service.
++          # Don't use this approach in production!
++          SFTPGO_DEFAULT_ADMIN_PASSWORD = adminPassword;
++        };
++      };
++
++      # Sets up the folder hierarchy on the local filesystem
++      systemd.tmpfiles.rules =
++        let
++          sftpgoUser = nodes.server.services.sftpgo.user;
++          sftpgoGroup = nodes.server.services.sftpgo.group;
++          statePath = nodes.server.services.sftpgo.dataDir;
++        in [
++          # Create state directory
++          "d ${statePath} 0750 ${sftpgoUser} ${sftpgoGroup} -"
++          "d ${statePath}/users 0750 ${sftpgoUser} ${sftpgoGroup} -"
++
++          # Created shared folder directories
++          "d ${statePath}/${sharedFolderName} 2770 ${sftpgoUser} ${sharedFolderName}   -"
++        ]
++        ++ mapAttrsToList (name: user:
++          # Create private user directories
++          ''
++            d ${statePath}/users/${user.name} 0700 ${sftpgoUser} ${sftpgoGroup} -
++            d ${statePath}/users/${user.name}/private 0700 ${sftpgoUser} ${sftpgoGroup} -
++          ''
++        ) (normalUsers nodes.server);
++
++      users.users =
++        let
++          commonAttrs = {
++            isNormalUser = true;
++            openssh.authorizedKeys.keys = [ snakeOilPublicKey ];
++          };
++        in {
++          # SFTPGo admin user
++          admin = commonAttrs // {
++            password = adminPassword;
 +          };
 +
-+          sftpd.bindings = mkOption {
-+            default = [];
-+            description = mdDoc ''
-+              Configure listen addresses and ports for sftpd.
-+            '';
-+            type = types.listOf (types.submodule {
-+              freeformType = settingsFormat.type;
-+              options = {
-+                address = mkOption {
-+                  type = types.str;
-+                  default = "127.0.0.1";
-+                  description = mdDoc ''
-+                    Network listen address. Leave blank to listen on all available network interfaces.
-+                    On *NIX you can specify an absolute path to listen on a Unix-domain socket.
-+                  '';
-+                };
-+
-+                port = mkOption {
-+                  type = types.port;
-+                  default = 0;
-+                  description = mdDoc ''
-+                    The port for serving SFTP requests.
-+
-+                    Setting the port to `0` disables listening on this interface binding.
-+                  '';
-+                };
-+              };
-+            });
++          # Alice and bob share folders with each other
++          alice = commonAttrs // {
++            password = alicePassword;
++            extraGroups = [ sharedFolderName ];
 +          };
 +
-+          webdavd.bindings = mkOption {
-+            default = [];
-+            description = mdDoc ''
-+              Configure listen addresses and ports for webdavd.
-+            '';
-+            type = types.listOf (types.submodule {
-+              freeformType = settingsFormat.type;
-+              options = {
-+                address = mkOption {
-+                  type = types.str;
-+                  default = "127.0.0.1";
-+                  description = mdDoc ''
-+                    Network listen address. Leave blank to listen on all available network interfaces.
-+                    On *NIX you can specify an absolute path to listen on a Unix-domain socket.
-+                  '';
-+                };
-+
-+                port = mkOption {
-+                  type = types.port;
-+                  default = 0;
-+                  description = mdDoc ''
-+                    The port for serving WebDAV requests.
-+
-+                    Setting the port to `0` disables listening on this interface binding.
-+                  '';
-+                };
-+              };
-+            });
++          bob = commonAttrs // {
++            password = bobPassword;
++            extraGroups = [ sharedFolderName ];
 +          };
 +
-+          smtp = mkOption {
-+            default = {};
-+            description = mdDoc ''
-+              SMTP configuration section.
-+            '';
-+            type = types.submodule {
-+              freeformType = settingsFormat.type;
-+              options = {
-+                host = mkOption {
-+                  type = types.str;
-+                  default = "";
-+                  description = mdDoc ''
-+                    Location of SMTP email server. Leave empty to disable email sending capabilities.
-+                  '';
-+                };
++          # Eve has no shared folders
++          eve = commonAttrs // {
++            password = evePassword;
++          };
++        };
 +
-+                port = mkOption {
-+                  type = types.port;
-+                  default = 465;
-+                  description = mdDoc "Port of the SMTP Server.";
-+                };
++      users.groups.${sharedFolderName} = {};
 +
-+                encryption = mkOption {
-+                  type = types.enum [ 0 1 2 ];
-+                  default = 1;
-+                  description = mdDoc ''
-+                    Encryption scheme:
-+                    - `0`: No encryption
-+                    - `1`: TLS
-+                    - `2`: STARTTLS
-+                  '';
-+                };
++      specialisation = {
++        # A specialisation for asserting that SFTPGo can bind to privileged ports.
++        privilegedPorts.configuration = { ... }: {
++          networking.firewall.allowedTCPPorts = [ 22 80 ];
++          services.sftpgo = {
++            settings = {
++              sftpd.bindings = mkForce [{
++                address = "";
++                port = 22;
++              }];
 +
-+                auth_type = mkOption {
-+                  type = types.enum [ 0 1 2 ];
-+                  default = 0;
-+                  description = mdDoc ''
-+                    - `0`: Plain
-+                    - `1`: Login
-+                    - `2`: CRAM-MD5
-+                  '';
-+                };
-+
-+                user = mkOption {
-+                  type = types.str;
-+                  default = "sftpgo";
-+                  description = mdDoc "SMTP username.";
-+                };
-+
-+                from = mkOption {
-+                  type = types.str;
-+                  default = "SFTPGo <sftpgo@example.com>";
-+                  description = mdDoc ''
-+                    From address.
-+                  '';
-+                };
-+              };
++              httpd.bindings = mkForce [{
++                address = "";
++                port = 80;
++              }];
 +            };
 +          };
 +        };
 +      };
 +    };
-+  };
 +
-+  config = mkIf cfg.enable {
-+    services.sftpgo.settings = (mapAttrs (name: mkDefault) {
-+      ftpd.bindings = [{ port = 0; }];
-+      httpd.bindings = [{ port = 0; }];
-+      sftpd.bindings = [{ port = 0; }];
-+      webdavd.bindings = [{ port = 0; }];
-+      httpd.openapi_path = "${cfg.package}/share/sftpgo/openapi";
-+      httpd.templates_path = "${cfg.package}/share/sftpgo/templates";
-+      httpd.static_files_path = "${cfg.package}/share/sftpgo/static";
-+      smtp.templates_path = "${cfg.package}/share/sftpgo/templates";
-+    });
-+
-+    users = optionalAttrs (cfg.user == defaultUser) {
-+      users = {
-+        ${defaultUser} = {
-+          description = "SFTPGo system user";
-+          isSystemUser = true;
-+          group = defaultUser;
-+          home = cfg.dataDir;
++    client = { nodes, ... }: {
++      # Add the SFTPGo host key to the global known_hosts file
++      programs.ssh.knownHosts =
++        let
++          commonAttrs = {
++            publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE61C7pTXfnLG2u9So+ijNTKaSOg009UrquqNL3fpEu1";
++          };
++        in {
++          "server" = commonAttrs;
++          "[server]:2022" = commonAttrs;
 +        };
 +      };
-+
-+      groups = {
-+        ${defaultUser} = {
-+          members = [ defaultUser ];
-+        };
-+      };
-+    };
-+
-+    systemd.services.sftpgo = {
-+      description = "SFTPGo daemon";
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      environment = {
-+        SFTPGO_CONFIG_FILE = mkDefault configFile;
-+        SFTPGO_LOG_FILE_PATH = mkDefault ""; # log to journal
-+        SFTPGO_LOADDATA_FROM = mkIf (cfg.loadDataFile != null) cfg.loadDataFile;
-+      };
-+
-+      serviceConfig = mkMerge [
-+        ({
-+          Type = "simple";
-+          User = cfg.user;
-+          Group = cfg.group;
-+          WorkingDirectory = cfg.dataDir;
-+          ReadWritePaths = [ cfg.dataDir ];
-+          LimitNOFILE = 8192; # taken from upstream
-+          KillMode = "mixed";
-+          ExecStart = "${cfg.package}/bin/sftpgo serve ${utils.escapeSystemdExecArgs cfg.extraArgs}";
-+          ExecReload = "${pkgs.util-linux}/bin/kill -s HUP $MAINPID";
-+
-+          # Service hardening
-+          CapabilityBoundingSet = [ (optionalString hasPrivilegedPorts "CAP_NET_BIND_SERVICE") ];
-+          DevicePolicy = "closed";
-+          LockPersonality = true;
-+          NoNewPrivileges = true;
-+          PrivateDevices = true;
-+          PrivateTmp = true;
-+          ProcSubset = "pid";
-+          ProtectClock = true;
-+          ProtectControlGroups = true;
-+          ProtectHome = true;
-+          ProtectHostname = true;
-+          ProtectKernelLogs = true;
-+          ProtectKernelModules = true;
-+          ProtectKernelTunables = true;
-+          ProtectProc = "invisible";
-+          ProtectSystem = "strict";
-+          RemoveIPC = true;
-+          RestrictAddressFamilies = "AF_INET AF_INET6 AF_UNIX";
-+          RestrictNamespaces = true;
-+          RestrictRealtime = true;
-+          RestrictSUIDSGID = true;
-+          SystemCallArchitectures = "native";
-+          SystemCallFilter = [ "@system-service" "~@privileged" ];
-+          UMask = "0077";
-+        })
-+        (mkIf hasPrivilegedPorts {
-+          AmbientCapabilities = "CAP_NET_BIND_SERVICE";
-+        })
-+        (mkIf (cfg.dataDir == options.services.sftpgo.dataDir.default) {
-+          StateDirectory = baseNameOf cfg.dataDir;
-+        })
-+      ];
-+    };
 +  };
++
++  testScript = { nodes, ... }: let
++    # A function to generate test cases for wheter
++    # a specified username is expected to access the shared folder.
++    accessSharedFoldersSubtest =
++      { # The username to run as
++        username
++        # Whether the tests are expected to succeed or not
++      , shouldSucceed ? true
++      }: ''
++        with subtest("Test whether ${username} can access shared folders"):
++            client.${if shouldSucceed then "succeed" else "fail"}("sftp -P ${toString sftpPort} -b ${
++              pkgs.writeText "${username}-ls-${sharedFolderName}" ''
++                ls ${sharedFolderName}
++              ''
++            } ${username}@server")
++      '';
++      statePath = nodes.server.services.sftpgo.dataDir;
++  in ''
++    start_all()
++
++    client.wait_for_unit("default.target")
++    server.wait_for_unit("sftpgo.service")
++
++    with subtest("web client"):
++        client.wait_until_succeeds("curl -sSf http://server:${toString httpPort}/web/client/login")
++
++        # Ensure sftpgo found the static folder
++        client.wait_until_succeeds("curl -o /dev/null -sSf http://server:${toString httpPort}/static/favicon.ico")
++
++    with subtest("Setup SSH keys"):
++        client.succeed("mkdir -m 700 /root/.ssh")
++        client.succeed("cat ${snakeOilPrivateKey} > /root/.ssh/id_ecdsa")
++        client.succeed("chmod 600 /root/.ssh/id_ecdsa")
++
++    with subtest("Copy a file over sftp"):
++        client.wait_until_succeeds("scp -P ${toString sftpPort} ${toString testFile} alice@server:/private/${testFile.name}")
++        server.succeed("test -s ${statePath}/users/alice/private/${testFile.name}")
++
++        # The configured ACL should prevent uploading files to the root directory
++        client.fail("scp -P ${toString sftpPort} ${toString testFile} alice@server:/")
++
++    with subtest("Attempting an interactive SSH sessions must fail"):
++        client.fail("ssh -p ${toString sftpPort} alice@server")
++
++    ${accessSharedFoldersSubtest {
++      username = "alice";
++      shouldSucceed = true;
++    }}
++
++    ${accessSharedFoldersSubtest {
++      username = "bob";
++      shouldSucceed = true;
++    }}
++
++    ${accessSharedFoldersSubtest {
++      username = "eve";
++      shouldSucceed = false;
++    }}
++
++    with subtest("Test sharing files"):
++        # Alice uploads a file to shared folder
++        client.succeed("scp -P ${toString sftpPort} ${toString sharedFile} alice@server:/${sharedFolderName}/${sharedFile.name}")
++        server.succeed("test -s ${statePath}/${sharedFolderName}/${sharedFile.name}")
++
++        # Bob downloads the file from shared folder
++        client.succeed("scp -P ${toString sftpPort} bob@server:/shared/${sharedFile.name} ${sharedFile.name}")
++        client.succeed("test -s ${sharedFile.name}")
++
++        # Eve should not get the file from shared folder
++        client.fail("scp -P ${toString sftpPort} eve@server:/shared/${sharedFile.name}")
++
++    server.succeed("/run/current-system/specialisation/privilegedPorts/bin/switch-to-configuration test")
++
++    client.wait_until_succeeds("sftp -P 22 -b ${pkgs.writeText "get-hello-world.txt" ''
++      get /private/${testFile.name}
++    ''} alice@server")
++  '';
 +}
+diff --git a/pkgs/servers/sftpgo/default.nix b/pkgs/servers/sftpgo/default.nix
+index f361f4e505ef..e0c4bf9a1903 100644
+--- a/pkgs/servers/sftpgo/default.nix
++++ b/pkgs/servers/sftpgo/default.nix
+@@ -2,6 +2,7 @@
+ , buildGoModule
+ , fetchFromGitHub
+ , installShellFiles
++, nixosTests
+ }:
+ 
+ buildGoModule rec {
+@@ -44,6 +45,8 @@ buildGoModule rec {
+     cp -r ./{openapi,static,templates} "$shareDirectory"
+   '';
+ 
++  passthru.tests = nixosTests.sftpgo;
++
+   meta = with lib; {
+     homepage = "https://github.com/drakkan/sftpgo";
+     changelog = "https://github.com/drakkan/sftpgo/releases/tag/v${version}";
