@@ -1,36 +1,20 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: clarify that meta.timeout is only for Hydra
-Date: Tue, 30 May 2023 10:28:27 +0000
-Message-ID: <234982.patch.7930cec2ef19@nixpkgs.nixlore.dev>
-In-Reply-To: <234982@nixpkgs.nixlore.dev>
-References: <234982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] doc: clarify that meta.timeout is only for Hydra
+Date: Tue, 30 May 2023 10:28:43 +0000
+Message-ID: <234983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234982/commits/7930cec2ef193caf98c9f5068afe73cb5549282d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234983
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I read this and expected it to be a timeout that was always applied
-when building the derivation, but it's actually a Hydra-specific
-thing.
+Bot-based backport to `release-23.05`, triggered by a label in #234426.
 
-(cherry picked from commit c64d9a3878535fc0bff2c430e43d881bb7776cbd)
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- doc/stdenv/meta.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index f4d8ed2919dd..b67911c9666b 100644
---- a/doc/stdenv/meta.chapter.md
-+++ b/doc/stdenv/meta.chapter.md
-@@ -211,7 +211,7 @@ runCommand "my-package-test" {
- 
- ### `timeout` {#var-meta-timeout}
- 
--A timeout (in seconds) for building the derivation. If the derivation takes longer than this time to build, it can fail due to breaking the timeout. However, all computers do not have the same computing power, hence some builders may decide to apply a multiplicative factor to this value. When filling this value in, try to keep it approximately consistent with other values already present in `nixpkgs`.
-+A timeout (in seconds) for building the derivation. If the derivation takes longer than this time to build, Hydra will fail it due to breaking the timeout. However, all computers do not have the same computing power, hence some builders may decide to apply a multiplicative factor to this value. When filling this value in, try to keep it approximately consistent with other values already present in `nixpkgs`.
- 
- `meta` attributes are not stored in the instantiated derivation.
- Therefore, this setting may be lost when the package is used as a dependency.
+GitHub: https://github.com/NixOS/nixpkgs/pull/234983
+base-commit: 7c3e7b33163b5ec37b66da127972d4d875ad0a39
