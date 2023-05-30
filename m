@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] router: 1.18.1 -> 1.19.0
-Date: Tue, 30 May 2023 09:22:04 +0000
-Message-ID: <234552.merged.1685438524@nixpkgs.nixlore.dev>
-In-Reply-To: <234552@nixpkgs.nixlore.dev>
-References: <234552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdrant: 1.1.3 -> 1.2.2
+Date: Tue, 30 May 2023 09:23:05 +0000
+Message-ID: <234294.c1568094500@nixpkgs.nixlore.dev>
+In-Reply-To: <234294@nixpkgs.nixlore.dev>
+References: <234294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234294#issuecomment-1568094500
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99060dee6ff0b5467f91dd8709a92d4ea3e419d3.
+@ofborg build qdrant qdrant.passthru.tests
