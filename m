@@ -1,47 +1,29 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] R: 4.2.3 -> 4.3.0
-Date: Tue, 30 May 2023 08:03:00 +0000
-Message-ID: <234958.patch.b8a6381d6a31@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] rPackages: CRAN and BioC update
+Date: Tue, 30 May 2023 08:03:01 +0000
+Message-ID: <234958.patch.7798454aae5d@nixpkgs.nixlore.dev>
 In-Reply-To: <234958@nixpkgs.nixlore.dev>
 References: <234958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234958/commits/b8a6381d6a31934b3785390ea8aa20c35922538a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234958/commits/7798454aae5d03fbedf84cbe341cc37b17c59f44
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/R/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../r-modules/bioc-annotation-packages.nix    |  100 +-
+ .../r-modules/bioc-experiment-packages.nix    |  841 ++--
+ pkgs/development/r-modules/bioc-packages.nix  | 4417 +++++++++--------
+ pkgs/development/r-modules/cran-packages.nix  | 3536 +++++++------
+ 4 files changed, 4653 insertions(+), 4241 deletions(-)
 
-diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-index 429f9d767d70..98a3b192f645 100644
---- a/pkgs/applications/science/math/R/default.nix
-+++ b/pkgs/applications/science/math/R/default.nix
-@@ -15,13 +15,13 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "R";
--  version = "4.2.3";
-+  version = "4.3.0";
- 
-   src = let
-     inherit (finalAttrs) pname version;
-   in fetchurl {
-     url = "https://cran.r-project.org/src/base/R-${lib.versions.major version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-VeSpptQ74xTiwD0CZqb6VESv3OULMDv8O4Kzl5UW4HQ=";
-+    sha256 = "sha256-RdzEi2zyfTYQIPd/3ho5IJ6Ze4FAKzZjyhwBAFampgk=";
-   };
- 
-   dontUseImakeConfigure = true;
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     bzip2 gfortran libX11 libXmu libXt libXt libjpeg libpng libtiff ncurses
-     pango pcre2 perl readline texLive xz zlib less texinfo graphviz icu
--    bison imake which blas lapack curl tcl tk jdk
-+    bison imake which blas lapack curl tcl tk jdk tzdata
-   ] ++ lib.optionals stdenv.isDarwin [ Cocoa Foundation libobjc libcxx ];
- 
-   patches = [
+[nixlore: this patch is 3407476 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/bioc-annotation-packages.nix b/pkgs/development/r-modules/bioc-annotation-packages.nix
+diff --git a/pkgs/development/r-modules/bioc-experiment-packages.nix b/pkgs/development/r-modules/bioc-experiment-packages.nix
+diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
+diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/7798454aae5d03fbedf84cbe341cc37b17c59f44.patch
