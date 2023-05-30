@@ -1,15 +1,20 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flirc: lock readline to 6.x version as required
-Date: Tue, 30 May 2023 11:57:43 +0000
-Message-ID: <234685.merged.1685447863@nixpkgs.nixlore.dev>
-In-Reply-To: <234685@nixpkgs.nixlore.dev>
-References: <234685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] flirc: lock readline to 6.x version as required
+Date: Tue, 30 May 2023 11:58:21 +0000
+Message-ID: <234991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234685
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234991
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29514a2b63f47da397180bf279b251ee576b5bec.
+Bot-based backport to `release-23.05`, triggered by a label in #234685.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234991
+base-commit: b88f160f5772c99d634f72489223d19eae0e10ac
