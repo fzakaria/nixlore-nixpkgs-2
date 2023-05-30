@@ -1,43 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mitya57" <mitya57@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.meshtastic: 2.1.6 -> 2.1.7
-Date: Tue, 30 May 2023 10:39:01 +0000
-Message-ID: <234985.patch.88bc1844cd5e@nixpkgs.nixlore.dev>
-In-Reply-To: <234985@nixpkgs.nixlore.dev>
-References: <234985@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_laminar:_1.2_=E2=86=92_1.3?=
+Date: Tue, 30 May 2023 10:40:32 +0000
+Message-ID: <234986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234985/commits/88bc1844cd5edc6768799a120deb3f9e3cc89e14
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234986
+X-GitHub-Login: mitya57
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/meshtastic/Meshtastic-python/compare/refs/tags/2.1.6...2.1.7
+###### Description of changes
 
-Changelog: https://github.com/meshtastic/python/releases/tag/2.1.7
+https://github.com/ohwgiles/laminar/releases/tag/1.3
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/meshtastic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/meshtastic/default.nix b/pkgs/development/python-modules/meshtastic/default.nix
-index 3e4842d53771..d2ce15940788 100644
---- a/pkgs/development/python-modules/meshtastic/default.nix
-+++ b/pkgs/development/python-modules/meshtastic/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "meshtastic";
--  version = "2.1.6";
-+  version = "2.1.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "meshtastic";
-     repo = "Meshtastic-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-xfE4hfnf9NFA9iwce1onclLJOYgMWxuionmVUPDVEuw=";
-+    hash = "sha256-9uzXDgmUF0pHJ+AW/ao3EBsbqozGzzF1+W8YNLViNM0=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/234986
+base-commit: 2a441ffb148a5571588f5271a15ec116e0f0774c
