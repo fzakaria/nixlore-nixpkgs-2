@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update JAX
-Date: Fri, 26 May 2023 22:21:16 +0000
-Message-ID: <227145.c1565021756@nixpkgs.nixlore.dev>
-In-Reply-To: <227145@nixpkgs.nixlore.dev>
-References: <227145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Add opentelemetry packages to python3Packages
+Date: Tue, 30 May 2023 11:53:04 +0000
+Message-ID: <227333.rc1210160802@nixpkgs.nixlore.dev>
+In-Reply-To: <227333.patch.a43923da1bec@nixpkgs.nixlore.dev>
+References: <227333@nixpkgs.nixlore.dev> <227333.patch.a43923da1bec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227145#issuecomment-1565021756
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227333#discussion_r1210160802
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like https://github.com/google/jax/discussions/14036
+> diff --git a/pkgs/development/python-modules/opentelemetry-api/default.nix b/pkgs/development/python-modules/opentelemetry-api/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "opentelemetry" ];
+> +
+> +  doCheck = false;
+> +
+> +  # Enable tests via passthru to avoid cyclic dependency with opentelemetry-test-utils.
+> +  passthru.tests.${pname} = pythonPackages.${pname}.overridePythonAttrs { doCheck = true; };
+
+This should either use finalAttrs or move the package in a let in and re-use that in passthru.
