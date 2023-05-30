@@ -1,30 +1,22 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coding-conventions: include the preceding upstream version
-Date: Tue, 30 May 2023 22:48:28 +0000
-Message-ID: <234201.rc1210899140@nixpkgs.nixlore.dev>
-In-Reply-To: <234201.rc1210888250@nixpkgs.nixlore.dev>
-References: <234201@nixpkgs.nixlore.dev> <234201.rc1210888250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] python311Packages.dissect: 3.5 -> 3.6
+Date: Tue, 30 May 2023 23:23:46 +0000
+Message-ID: <234492.rc1210927952@nixpkgs.nixlore.dev>
+In-Reply-To: <234492.rc1208219660@nixpkgs.nixlore.dev>
+References: <234492@nixpkgs.nixlore.dev> <234492.rc1208219660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234201#discussion_r1210899140
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234492#discussion_r1210927952
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
-> @@ -220,7 +220,7 @@ There are a few naming guidelines:
->  
->  - The `version` attribute _must_ start with a digit e.g`"0.3.1rc2".
->  
-> -- If a package is not a release but a commit from a repository, then the `version` attribute _must_ be the date of that (fetched) commit. The date _must_ be in `"unstable-YYYY-MM-DD"` format.
-> +- If a package is a commit from a repository without a version assigned, then the `version` attribute _should_ be the latest _preceding_ version number assigned by upstream, followed by `-unstable-` and the date of the (fetched) commit. The date _must_ be in `"YYYY-MM-DD"` format. E.g. if upstream project `foo` is working on version `2.3` after releasing `2.2`, a commit authored on March 15, 2022 would get `version` of `2.2-unstable-2022-03-15`.
+> diff --git a/pkgs/development/python-modules/fastavro/default.nix b/pkgs/development/python-modules/fastavro/default.nix
+> @@ -1,8 +1,8 @@
+> -{ buildPythonPackage
+> +{ lib
+> +, buildPythonPackage
+>  , cython
 
-Ah, I see. The original wording was missing a signal that "preceding" means "preceding the commit in question". That's what confused me.
-
-```suggestion
-- If a package is a commit from a repository without a version assigned, then the `version` attribute _should_ be the latest release version number preceding that commit, followed by `-unstable-` and the date of the commit.
-  The date _must_ be in `YYYY-MM-DD` format.
-  
-  Example: Given a project had its latest release `2.2` in November 2021, a commit authored on March 15, 2022 would have `version = "2.2-unstable-2022-03-15"`.
-```
+I know it's a matter of style... it's just that my style is to keep things alphabetical :P this change is also not relevant to the real content of the PR, better to keep the git blame clean
