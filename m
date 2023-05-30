@@ -1,39 +1,30 @@
-From: "MGlolenstine" <mglolenstine@gmail.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] breitbandmessung: 3.1.0 -> 3.3.0
-Date: Tue, 30 May 2023 09:21:21 +0000
-Message-ID: <234972.patch.8de6d746da5b@nixpkgs.nixlore.dev>
-In-Reply-To: <234972@nixpkgs.nixlore.dev>
-References: <234972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maddy: 0.6.3 -> 0.7.0
+Date: Tue, 30 May 2023 09:23:56 +0000
+Message-ID: <234930.rc1209995752@nixpkgs.nixlore.dev>
+In-Reply-To: <234930.patch.63f73b3295d1@nixpkgs.nixlore.dev>
+References: <234930@nixpkgs.nixlore.dev> <234930.patch.63f73b3295d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234972/commits/8de6d746da5bcf69c13cfe502f98138c4a31b100
-X-GitHub-Login: MGlolenstine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234930#discussion_r1209995752
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/breitbandmessung/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/mail/maddy.nix b/nixos/modules/services/mail/maddy.nix
+> @@ -335,12 +335,13 @@ in {
+>        };
+>  
+>        secrets = lib.mkOption {
+> -        type = lib.types.path;
+> +        type = with types; listOf path;
 
-diff --git a/pkgs/applications/networking/breitbandmessung/default.nix b/pkgs/applications/networking/breitbandmessung/default.nix
-index 6fab38f97360..ede672d69003 100644
---- a/pkgs/applications/networking/breitbandmessung/default.nix
-+++ b/pkgs/applications/networking/breitbandmessung/default.nix
-@@ -12,13 +12,13 @@
- let
-   inherit (stdenv.hostPlatform) system;
- 
--  version = "3.1.0";
-+  version = "3.3.0";
- 
-   systemArgs = rec {
--    x86_64-linux = rec {
-+    x86_64-linux = {
-       src = fetchurl {
-         url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-${version}-linux.deb";
--        sha256 = "sha256-jSP+H9ej9Wd+swBZSy9uMi2ExSTZ191FGZhqaocTl7w=";
-+        sha256 = "sha256-12mbdxklje9msnRtNk1RAtIg3OCybev/vUersDZj2i4=";
-       };
- 
-       nativeBuildInputs = [
+Thinking about it, that way we break backwards compatibility with setups that use the old style of config declaration (blocking(?) backportability).
+That way we can keep compatibility:
+```suggestion
+        type = with types; (either (nullOr path) (listOf path)) // {
+          description = "list of path";
+        };
+        apply = x: if isList x then x else singleton (warn "Passing a single path to `services.maddy.secrets' is deprecated. Please pass a list of paths instead." x);
+```
