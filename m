@@ -1,43 +1,60 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python311Packages.hdfs: 2.5.8 -> 2.6.0
-Date: Tue, 30 May 2023 22:15:55 +0000
-Message-ID: <235074.patch.68aa95263966@nixpkgs.nixlore.dev>
-In-Reply-To: <235074@nixpkgs.nixlore.dev>
-References: <235074@nixpkgs.nixlore.dev>
+Subject: OCI container registry login variable expansion bug
+Date: Tue, 30 May 2023 22:17:04 +0000
+Message-ID: <235075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235074/commits/68aa95263966b87033867334185e010915554033
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235075
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mtth/hdfs/compare/refs/tags/2.5.8...2.6.0
+### Describe the bug
+The following line has issues when usernames contain the $ symbol as e.g. used by the registry harbor.
+https://github.com/NixOS/nixpkgs/blob/3c7a68613bc524f028fa1f5396194eb5fdcbf4ac/nixos/modules/virtualisation/oci-containers.nix#L251
 
-Changelog: https://github.com/mtth/hdfs/releases/tag/2.6.0
+When accounts for any form of automations in harbor are created, the systems prepends "robot$" by default, leading to usernames like "robot$myapplication".
+If the variable "myapplication" is unset, this results in actually trying to login as "robot".
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Setup harbor or another registry that uses `$` in their usernames.
+2. Example configuration.nix settings:
+```
+virtualisation.oci-containers.containers.jellyfin = {
+image = "reg.example.com/dockerhub/jellyfin/jellyfin:latest";
+login = {
+    registry = "reg.example.com";
+    username = "robot$dockermirror";
+    passwordFile = "/etc/password.reg.example.com";
+};
+}
+```
+
+### Expected behavior
+podman trying to login as "robot$dockermirror".
+
+### Additional context
+A possible workaround is to escape the username in configuration.nix:
+```
+username = "robot\\$dockermirror";
+```
+
+### Notify maintainers
+@Gerschtli @NickCao @zowoq 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.25, NixOS, 22.11 (Raccoon), 22.11.4426.c8a17ce7abc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11-small"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos````
+
 ---
- pkgs/development/python-modules/hdfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hdfs/default.nix b/pkgs/development/python-modules/hdfs/default.nix
-index dd36cf674791..19a6627ff9b0 100644
---- a/pkgs/development/python-modules/hdfs/default.nix
-+++ b/pkgs/development/python-modules/hdfs/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "hdfs";
--  version = "2.5.8";
-+  version = "2.6.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "mtth";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-94Q3IUoX1Cb+uRqvsfpVZJ1koJSx5cQ3/XpYJ0gkQNU=";
-+    hash = "sha256-r3zt0upD+wzHZh8ktFpztcz3agM5sjz+nb/19ErD3ko=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/235075
