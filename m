@@ -1,40 +1,54 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] writeTextFile: only accept boolean `executable` overrides
-Date: Tue, 30 May 2023 13:17:36 +0000
-Message-ID: <235001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] writeTextFile: only accept boolean `executable` overrides
+Date: Tue, 30 May 2023 13:17:37 +0000
+Message-ID: <235001.patch.0ea25b090644@nixpkgs.nixlore.dev>
+In-Reply-To: <235001@nixpkgs.nixlore.dev>
+References: <235001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235001/commits/0ea25b0906444a934b0ea953fa319aa81dd2c246
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-built fd on aarch64-linux
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235001
-base-commit: 9c289b427e36f1f317673e5456067de45f8bf2fe
+ pkgs/build-support/trivial-builders/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index 7152f9a1be41..129324775425 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -141,11 +141,11 @@ rec {
+     runCommand name
+       { inherit text executable checkPhase allowSubstitutes preferLocalBuild;
+         passAsFile = [ "text" ];
+-        meta = lib.optionalAttrs (toString executable != "" && matches != null) {
++        meta = lib.optionalAttrs (executable && matches != null) {
+           mainProgram = lib.head matches;
+         } // meta;
+       }
+-      ''
++      (''
+         target=$out${lib.escapeShellArg destination}
+         mkdir -p "$(dirname "$target")"
+ 
+@@ -154,13 +154,11 @@ rec {
+         else
+           echo -n "$text" > "$target"
+         fi
+-
+-        if [ -n "$executable" ]; then
+-          chmod +x "$target"
+-        fi
+-
++      '' + lib.optionalString executable ''
++        chmod +x "$target"
++      '' + ''
+         eval "$checkPhase"
+-      '';
++      '');
+ 
+   /*
+    Writes a text file to nix store with no optional parameters available.
