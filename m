@@ -1,15 +1,21 @@
-From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
+From: "TheDelus" <TheDelus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breitbandmessung: 3.1.0 -> 3.3.0
-Date: Tue, 30 May 2023 12:17:11 +0000
-Message-ID: <234972.closed.1685449031@nixpkgs.nixlore.dev>
-In-Reply-To: <234972@nixpkgs.nixlore.dev>
-References: <234972@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.matplotlib: Can't find a usable tk.tcl
+Date: Tue, 30 May 2023 12:24:00 +0000
+Message-ID: <234962.c1568341844@nixpkgs.nixlore.dev>
+In-Reply-To: <234962@nixpkgs.nixlore.dev>
+References: <234962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234972
-X-GitHub-Login: MGlolenstine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234962#issuecomment-1568341844
+X-GitHub-Login: TheDelus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Adding the `TK_LIBRARY` var to the env using `shellHook` of `mkShell` seems to fix it. 
+```
+shellHook = ''
+    export TK_LIBRARY="${pkgs.tk}/lib/${pkgs.tk.libPrefix}"
+'';
+```
+But why is it needed?
