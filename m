@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bearer: fix version
-Date: Tue, 30 May 2023 21:15:47 +0000
-Message-ID: <234836.c1569113758@nixpkgs.nixlore.dev>
+Date: Tue, 30 May 2023 21:16:12 +0000
+Message-ID: <234836.r1451829965@nixpkgs.nixlore.dev>
 In-Reply-To: <234836@nixpkgs.nixlore.dev>
 References: <234836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234836#issuecomment-1569113758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234836#pullrequestreview-1451829965
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234836` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- bearer
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
