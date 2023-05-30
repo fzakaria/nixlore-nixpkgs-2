@@ -1,43 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python311Packages.aiowinreg: 0.0.9 -> 0.0.10
-Date: Tue, 30 May 2023 21:40:45 +0000
-Message-ID: <235069.patch.765e75e521a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python311Packages.msldap: 0.4.7 -> 0.5.5
+Date: Tue, 30 May 2023 21:40:46 +0000
+Message-ID: <235069.patch.afe1125900d8@nixpkgs.nixlore.dev>
 In-Reply-To: <235069@nixpkgs.nixlore.dev>
 References: <235069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235069/commits/765e75e521a2cccc773e2440da82a3d0d5521fba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235069/commits/afe1125900d8c6dacce39c6875a02d9abaf61e64
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/skelsec/aiowinreg/compare/refs/tags/0.0.9...0.0.10
-
-Changelog: https://github.com/skelsec/aiowinreg/releases/tag/0.0.10
+Changelog: https://github.com/skelsec/msldap/releases/tag/0.5.5
 ---
- pkgs/development/python-modules/aiowinreg/default.nix | 4 ++--
+ pkgs/development/python-modules/msldap/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiowinreg/default.nix b/pkgs/development/python-modules/aiowinreg/default.nix
-index 54c0f9132ef6..19959b7accd4 100644
---- a/pkgs/development/python-modules/aiowinreg/default.nix
-+++ b/pkgs/development/python-modules/aiowinreg/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/msldap/default.nix b/pkgs/development/python-modules/msldap/default.nix
+index 4afd120430b8..472ff27efc96 100644
+--- a/pkgs/development/python-modules/msldap/default.nix
++++ b/pkgs/development/python-modules/msldap/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "aiowinreg";
--  version = "0.0.9";
-+  version = "0.0.10";
+   pname = "msldap";
+-  version = "0.4.7";
++  version = "0.5.5";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "skelsec";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-FyrYqNqp0PTEHHit3Rn00jtvPOvgVy+lz3jDRJnsobI=";
-+    hash = "sha256-PkrBjH+yeSLpwL9kH242xQKBsjv6a11k2c26qBwR6Fw=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-WMMqNSRDBwPQ/1ACgtuSvA50j+xNyjnxl7rTbx3uQ1w=";
++    hash = "sha256-ewE3rECsydNFgfh53X/oB/VyXd54nSpVsxMRZPGuR3I=";
    };
  
    propagatedBuildInputs = [
