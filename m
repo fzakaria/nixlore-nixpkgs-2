@@ -1,33 +1,25 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sleek: init at 0.3.0
-Date: Tue, 30 May 2023 16:31:16 +0000
-Message-ID: <235020.rc1210537022@nixpkgs.nixlore.dev>
-In-Reply-To: <235020.patch.f8c233783458@nixpkgs.nixlore.dev>
-References: <235020@nixpkgs.nixlore.dev> <235020.patch.f8c233783458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprwm: update packages
+Date: Tue, 30 May 2023 16:31:18 +0000
+Message-ID: <234874.c1568736387@nixpkgs.nixlore.dev>
+In-Reply-To: <234874@nixpkgs.nixlore.dev>
+References: <234874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235020#discussion_r1210537022
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234874#issuecomment-1568736387
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/sleek/default.nix b/pkgs/development/tools/database/sleek/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  postPatch = ''
-> +    ln -s --force ${./Cargo.lock} Cargo.lock
-> +  '';
-> +
-> +  cargoLock.lockFile = ./Cargo.lock;
-> +
-> +  meta = with lib; {
-> +    description = "Sleek is a CLI tool for formatting SQL";
+Result of `nixpkgs-review pr 234874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    description = "A CLI tool for formatting SQL";
-```
+  7 packages built:
 
-Excerpt from https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
-
->  Don’t include a period at the end. Don’t include newline characters. Capitalise the first character. For brevity, don’t repeat the name of package — just describe what it does.
+- hyprland
+- hyprland-share-picker
+- hyprland.dev
+- hyprland.man
+- hyprpaper
+- hyprpicker
+- xdg-desktop-portal-hyprland
