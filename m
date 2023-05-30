@@ -1,33 +1,25 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.uuidm: fix for OCaml 5.0
-Date: Tue, 30 May 2023 15:06:54 +0000
-Message-ID: <235016.patch.76a1f69525a4@nixpkgs.nixlore.dev>
-In-Reply-To: <235016@nixpkgs.nixlore.dev>
-References: <235016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_15: 2.15.0 -> 2.15.1
+Date: Tue, 30 May 2023 15:09:03 +0000
+Message-ID: <235012.c1568612292@nixpkgs.nixlore.dev>
+In-Reply-To: <235012@nixpkgs.nixlore.dev>
+References: <235012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235016/commits/76a1f69525a4983ca0795cc5a0f7c35e826129f2
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235012#issuecomment-1568612292
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/uuidm/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 235012` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/ocaml-modules/uuidm/default.nix b/pkgs/development/ocaml-modules/uuidm/default.nix
-index bece082f6418..949737d28ee0 100644
---- a/pkgs/development/ocaml-modules/uuidm/default.nix
-+++ b/pkgs/development/ocaml-modules/uuidm/default.nix
-@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-/GZbkJVDQu1UY8SliK282kUWAVMfOnpQadUlRT/tJrM=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pkg/META --replace "bytes" ""
-+  '';
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];
+  7 packages built:
+
+- nix-init
+- nixVersions.nix_2_15
+- nixVersions.nix_2_15.debug
+- nixVersions.nix_2_15.dev
+- nixVersions.nix_2_15.doc
+- nixVersions.nix_2_15.man
+- nurl
