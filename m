@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] benthos: 4.15.0 -> 4.16.0
-Date: Tue, 30 May 2023 11:22:31 +0000
-Message-ID: <234988.patch.cd26954d81c3@nixpkgs.nixlore.dev>
-In-Reply-To: <234988@nixpkgs.nixlore.dev>
-References: <234988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] haskell.compiler.ghc962: init at 9.6.2
+Date: Tue, 30 May 2023 11:35:49 +0000
+Message-ID: <234989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234988/commits/cd26954d81c3b44a45800edc4a3ffb4a8f4a94a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234989
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/benthos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #234165.
 
-diff --git a/pkgs/development/tools/benthos/default.nix b/pkgs/development/tools/benthos/default.nix
-index 3f5903e173ad..7d99238c1978 100644
---- a/pkgs/development/tools/benthos/default.nix
-+++ b/pkgs/development/tools/benthos/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "benthos";
--  version = "4.15.0";
-+  version = "4.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "benthosdev";
-     repo = "benthos";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-RqfTDE4dcVUegiaHsJMm9z9WV2dxFpgT/5LlM5105Oc=";
-+    hash = "sha256-3cT+UBbjqCwglcGpAGpyxwD7MW5e/0w/BkSlS8E91vQ=";
-   };
- 
--  vendorHash = "sha256-jfRmzCrw0qZJqt9tHkr/FmLWEAc911Z1hmk+nc6Lyb4=";
-+  vendorHash = "sha256-1G1KxD+9aEnkaNsqPAVo+M+jslQcX4zZMQiKpN2PLRY=";
- 
-   doCheck = false;
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234989
+base-commit: b88f160f5772c99d634f72489223d19eae0e10ac
