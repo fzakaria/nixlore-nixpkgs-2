@@ -1,45 +1,19 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grass: Be explicit about build-time tools and run-time dependencies
-Date: Tue, 30 May 2023 18:17:54 +0000
-Message-ID: <235043.patch.6897f813ea82@nixpkgs.nixlore.dev>
-In-Reply-To: <235043@nixpkgs.nixlore.dev>
-References: <235043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: 6.17.0 -> 6.19.1
+Date: Tue, 30 May 2023 18:22:24 +0000
+Message-ID: <235002.r1451564358@nixpkgs.nixlore.dev>
+In-Reply-To: <235002@nixpkgs.nixlore.dev>
+References: <235002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235043/commits/6897f813ea827aedd3d2fa247f147ea7c4ae4e4d
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235002#pullrequestreview-1451564358
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/grass/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
-index ba147b5860c5..452ee11827cb 100644
---- a/pkgs/applications/gis/grass/default.nix
-+++ b/pkgs/applications/gis/grass/default.nix
-@@ -17,7 +17,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     pkg-config bison flex makeWrapper wrapGAppsHook
--    gdal geos libmysqlclient netcdf
-+    gdal # for `gdal-config`
-+    geos # for `geos-config`
-+    netcdf # for `nc-config`
-+    libmysqlclient # for `mysql_config`
-     pdal # for `pdal-config`; remove with next version, see https://github.com/OSGeo/grass/pull/2851
-   ] ++ (with python3Packages; [ python-dateutil numpy wxPython_4_2 ]);
- 
-@@ -25,6 +28,10 @@ stdenv.mkDerivation rec {
-     cairo zlib proj libtiff libpng fftw sqlite
-     readline ffmpeg postgresql blas wxGTK32
-     proj-datumgrid zstd
-+    gdal
-+    geos
-+    netcdf
-+    libmysqlclient
-     pdal
-   ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
- 
+Ping me in 4 days and I will merge.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
