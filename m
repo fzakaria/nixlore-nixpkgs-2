@@ -1,43 +1,89 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Octoprint: 1.8.7 -> 1.9.0
-Date: Tue, 30 May 2023 17:54:48 +0000
-Message-ID: <235039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.class-doc: init at 0.2.6
+Date: Tue, 30 May 2023 17:54:49 +0000
+Message-ID: <235039.patch.63a6f4d9e618@nixpkgs.nixlore.dev>
+In-Reply-To: <235039@nixpkgs.nixlore.dev>
+References: <235039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235039/commits/63a6f4d9e618a8d10f0a81515d680ee103dfe495
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Major update of octoprint.  See https://github.com/OctoPrint/OctoPrint/releases/tag/1.9.0
-
-For this update I had to include `class-doc` (https://github.com/danields761/class-doc)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-- [x] Tested in a VM
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235039
-base-commit: 592d4ee6e7220fe480f490631b900b7bd50d3860
+ .../python-modules/class-doc/default.nix      | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/class-doc/default.nix
+
+diff --git a/pkgs/development/python-modules/class-doc/default.nix b/pkgs/development/python-modules/class-doc/default.nix
+new file mode 100644
+index 000000000000..937a94c953b8
+--- /dev/null
++++ b/pkgs/development/python-modules/class-doc/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, poetry-core
++, more-itertools
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "class-doc";
++  version = "0.2.6";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "danields761";
++    repo = "${pname}";
++    rev = "9b122d85ce667d096ebee75a49350bbdbd48686d"; # no 0.2.6 version tag
++    hash = "sha256-4Sn/TuBvBpl1nvJBg327+sVrjGavkYKEYP32DwLWako=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml --replace \
++      "poetry.masonry.api" \
++      "poetry.core.masonry.api"
++  '';
++
++  propagatedBuildInputs = [
++    more-itertools
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "class_doc"
++  ];
++
++  meta = with lib; {
++    description = "Extract attributes docstrings defined in various ways";
++    homepage = "https://github.com/danields761/class-doc";
++    license = licenses.mit;
++    maintainers = with maintainers; [ gador ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 79f7feb94854..6101ea955ea2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1857,6 +1857,8 @@ self: super: with self; {
+ 
+   cock = callPackage ../development/python-modules/cock { };
+ 
++  class-doc = callPackage ../development/python-modules/class-doc { };
++
+   click = callPackage ../development/python-modules/click { };
+ 
+   clickclick = callPackage ../development/python-modules/clickclick { };
