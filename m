@@ -1,16 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy.sh: use dynamic user + add defaults
-Date: Tue, 30 May 2023 19:24:30 +0000
-Message-ID: <234811.c1568963169@nixpkgs.nixlore.dev>
-In-Reply-To: <234811@nixpkgs.nixlore.dev>
-References: <234811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erdtree: 3.0.0 -> 3.0.1
+Date: Tue, 30 May 2023 19:30:23 +0000
+Message-ID: <234787.c1568970213@nixpkgs.nixlore.dev>
+In-Reply-To: <234787@nixpkgs.nixlore.dev>
+References: <234787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234811#issuecomment-1568963169
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234787#issuecomment-1568970213
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Tom-Hubrecht @JulienMalka thanks to both of you for taking the time to review and test this!
-Im going to wait 24h more (just in case ) before i merge
+Result of `nixpkgs-review pr 234787` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- erdtree
