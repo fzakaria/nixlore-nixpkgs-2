@@ -1,17 +1,113 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-ui: 0.20.3 -> 0.20.5
-Date: Tue, 30 May 2023 06:45:15 +0000
-Message-ID: <234931.r1450178454@nixpkgs.nixlore.dev>
-In-Reply-To: <234931@nixpkgs.nixlore.dev>
-References: <234931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.vim-julia-cell: init at 2020-08-04
+Date: Tue, 30 May 2023 06:47:07 +0000
+Message-ID: <234946.c1567859087@nixpkgs.nixlore.dev>
+In-Reply-To: <234946@nixpkgs.nixlore.dev>
+References: <234946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234931#pullrequestreview-1450178454
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234946#issuecomment-1567859087
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+  95 packages built:
+
+- vimPlugins.LazyVim
+- vimPlugins.LeaderF
+- vimPlugins.SpaceVim
+- vimPlugins.auto-session
+- vimPlugins.autoclose-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bufdelete-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.chad
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-dictionary
+- vimPlugins.cmp-digraphs
+- vimPlugins.cmp-fish
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-git
+- vimPlugins.cmp-greek
+- vimPlugins.cmp-look
+- vimPlugins.cmp-neosnippet
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-nvim-lsp-signature-help
+- vimPlugins.cmp-nvim-tags
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.cmp-rg
+- vimPlugins.cmp-snippy
+- vimPlugins.cmp-tmux
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.cmp-vimwiki-tags
+- vimPlugins.cmp-zsh
+- vimPlugins.compiler-explorer-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.copilot-lua
+- vimPlugins.coq-artifacts
+- vimPlugins.coq_nvim
+- vimPlugins.denops-vim
+- vimPlugins.firenvim
+- vimPlugins.floating-input-nvim
+- vimPlugins.go-nvim
+- vimPlugins.harpoon
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazy-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lspsaga-nvim-original
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mason-nvim
+- vimPlugins.mason-tool-installer-nvim
+- vimPlugins.material-nvim
+- vimPlugins.monokai-pro-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.neotest-dart
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-rspec
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-gdb
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-surround
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.ocamllex
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-ts-rainbow2
+- vimPlugins.octo-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.orgmode
+- vimPlugins.other-nvim
+- vimPlugins.playground
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rose-pine
+- vimPlugins.ssr
+- vimPlugins.telescope-manix
+- vimPlugins.term-edit-nvim
+- vimPlugins.tmux-nvim
+- vimPlugins.vim-codefmt
+- vimPlugins.vim-fetch
+- vimPlugins.vim-go
+- vimPlugins.vim-julia-cell
+- vimPlugins.vim-matchup
+- vimPlugins.wiki-vim
