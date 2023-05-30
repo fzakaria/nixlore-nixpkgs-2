@@ -1,15 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightning-loop: 0.23.0-beta -> 0.24.1-beta
-Date: Tue, 30 May 2023 10:50:15 +0000
-Message-ID: <234911.merged.1685443815@nixpkgs.nixlore.dev>
-In-Reply-To: <234911@nixpkgs.nixlore.dev>
-References: <234911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.meshtastic: 2.1.6 -> 2.1.7
+Date: Tue, 30 May 2023 11:01:44 +0000
+Message-ID: <234985.c1568230389@nixpkgs.nixlore.dev>
+In-Reply-To: <234985@nixpkgs.nixlore.dev>
+References: <234985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234911
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234985#issuecomment-1568230389
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 900320df3ecc6a6c5ca32764a93915b6241b33a2.
+Result of `nixpkgs-review pr 234985` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.meshtastic
+- python311Packages.meshtastic
