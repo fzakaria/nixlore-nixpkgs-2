@@ -1,39 +1,15 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blueberry: add missing libnotify
-Date: Tue, 30 May 2023 05:23:30 +0000
-Message-ID: <234935.patch.990e429f0693@nixpkgs.nixlore.dev>
-In-Reply-To: <234935@nixpkgs.nixlore.dev>
-References: <234935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ueberzugpp: drop uuid
+Date: Tue, 30 May 2023 05:23:41 +0000
+Message-ID: <234914.merged.1685424221@nixpkgs.nixlore.dev>
+In-Reply-To: <234914@nixpkgs.nixlore.dev>
+References: <234914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234935/commits/990e429f0693329d3deb7fb482ecb5e9bbbc780e
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234914
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref: https://github.com/NixOS/nixpkgs/issues/234833
----
- pkgs/tools/bluetooth/blueberry/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/tools/bluetooth/blueberry/default.nix b/pkgs/tools/bluetooth/blueberry/default.nix
-index a9c45f27abcd..ac64242fe646 100644
---- a/pkgs/tools/bluetooth/blueberry/default.nix
-+++ b/pkgs/tools/bluetooth/blueberry/default.nix
-@@ -6,6 +6,7 @@
- , gnome
- , gobject-introspection
- , intltool
-+, libnotify
- , pavucontrol
- , python3Packages
- , util-linux
-@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
-     bluez-tools
-     cinnamon.xapp
-     gnome.gnome-bluetooth_1_0
-+    libnotify
-     python3Packages.python
-     util-linux
-   ];
+Merged into master as 7fa1ff2c654ca000bd3e1466caa9ad407ff020a4.
