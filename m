@@ -1,37 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: 3.0.8 -> 3.0.9
-Date: Tue, 30 May 2023 13:57:23 +0000
-Message-ID: <235006.patch.90c3b3f734f5@nixpkgs.nixlore.dev>
-In-Reply-To: <235006@nixpkgs.nixlore.dev>
-References: <235006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Auto format and resize with systemd
+Date: Tue, 30 May 2023 13:58:31 +0000
+Message-ID: <234877.c1568485851@nixpkgs.nixlore.dev>
+In-Reply-To: <234877@nixpkgs.nixlore.dev>
+References: <234877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235006/commits/90c3b3f734f5db33c8f1c26e46e45f57e2f766cd
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234877#issuecomment-1568485851
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openssl/openssl/blob/openssl-3.0.9/NEWS.md
+@flokli Can f2fs be resized online? The reason `systemd-growfs` works on the FSes it does is because it knows their ioctls for resizing a live file system while it's mounted. It's ordered *after* its mount unit for this reason.
 
-Fixes: CVE-2023-2650, CVE-2023-1255, CVE-2023-0466, CVE-2023-0465
-       CVE-2023-0464
----
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 699f97c4d00e..34d5e5f10254 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -240,8 +240,8 @@ in {
-   };
- 
-   openssl_3 = common {
--    version = "3.0.8";
--    sha256 = "sha256-bBPSvzj98x6sPOKjRwc2c/XWMmM5jx9p0N9KQSU+Sz4=";
-+    version = "3.0.9";
-+    sha256 = "sha256-6xqwR4FHQ2D3fDGKuJ2MWgOrw45j1lpgPKu/GwCh3JA=";
-     patches = [
-       ./3.0/nix-ssl-cert-file.patch
- 
+And @arianvp FWIW this only really affects stage 1 FSes, since stage 2 doesn't have *any* resizing support before this PR. That's also why this PR removes resizing from stage 1 in its entirety; it resizes live, mounted file systems in stage 2 instead.
