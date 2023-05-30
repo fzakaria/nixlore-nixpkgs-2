@@ -1,32 +1,15 @@
-From: "Cheng Shao" <terrorjack@type.dance>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: add -licuuc to libv8 pkg-config file
-Date: Tue, 30 May 2023 09:44:44 +0000
-Message-ID: <234974.patch.204136bd950e@nixpkgs.nixlore.dev>
-In-Reply-To: <234974@nixpkgs.nixlore.dev>
-References: <234974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdal: 2.4.3 -> 2.5.4
+Date: Tue, 30 May 2023 09:44:54 +0000
+Message-ID: <234973.c1568128121@nixpkgs.nixlore.dev>
+In-Reply-To: <234973@nixpkgs.nixlore.dev>
+References: <234973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234974/commits/204136bd950e0bbab16041d2e71b71b0fad0f90c
-X-GitHub-Login: TerrorJack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234973#issuecomment-1568128121
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--licuuc is required when linking against libv8 output of nodejs.
----
- pkgs/development/web/nodejs/nodejs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index d824d576a471..75690367ec93 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -178,7 +178,7 @@ let
-       Name: v8
-       Description: V8 JavaScript Engine
-       Version: $major.$minor.$patch
--      Libs: -L$libv8/lib -lv8 -pthread -licui18n
-+      Libs: -L$libv8/lib -lv8 -pthread -licui18n -licuuc
-       Cflags: -I$libv8/include
-       EOF
-     '';
+Already done in https://github.com/NixOS/nixpkgs/pull/215960 . Closing this PR.
