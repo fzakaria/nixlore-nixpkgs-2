@@ -1,15 +1,25 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] ftxui: 4.1.0 -> 4.1.1
-Date: Tue, 30 May 2023 19:20:17 +0000
-Message-ID: <235037.merged.1685474417@nixpkgs.nixlore.dev>
-In-Reply-To: <235037@nixpkgs.nixlore.dev>
-References: <235037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: 1.3.2 -> 1.3.3
+Date: Tue, 30 May 2023 19:23:39 +0000
+Message-ID: <234622.rc1210727358@nixpkgs.nixlore.dev>
+In-Reply-To: <234622.patch.49efeb179d23@nixpkgs.nixlore.dev>
+References: <234622@nixpkgs.nixlore.dev> <234622.patch.49efeb179d23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235037
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234622#discussion_r1210727358
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 456af4e1746ddf18ade36c4d550c12ed8656ff00.
+> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
+> @@ -18,15 +18,15 @@
+>  , obs-vkcapture32
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
