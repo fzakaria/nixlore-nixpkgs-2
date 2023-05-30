@@ -1,19 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hoidOS" <hoidOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] gnugrep: Fix build on Musl
-Date: Tue, 30 May 2023 07:02:17 +0000
-Message-ID: <234943.r1450210899@nixpkgs.nixlore.dev>
-In-Reply-To: <234943@nixpkgs.nixlore.dev>
-References: <234943@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: error: value is null while a Boolean was expected
+Date: Tue, 30 May 2023 07:05:33 +0000
+Message-ID: <234948.c1567880314@nixpkgs.nixlore.dev>
+In-Reply-To: <234948@nixpkgs.nixlore.dev>
+References: <234948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234943#pullrequestreview-1450210899
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234948#issuecomment-1567880314
+X-GitHub-Login: hoidOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+With the debug option the build stops at:
 
-Rebuild fixed.  I can now build `pkgsStatic.gnugrep pkgsMusl.gnugrep`
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+```
+checking access to '/nix/store/ry6yyi3v01cpjak7spmmjrbk6hmd4zcq-source/lib/generators.nix'
+evaluating file '/nix/store/ry6yyi3v01cpjak7spmmjrbk6hmd4zcq-source/lib/generators.nix'
+setting 'homeConfigurations.USER.activationPackage.drvPath' to failed
+error: value is null while a Boolean was expected
+```
