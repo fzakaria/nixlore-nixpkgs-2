@@ -1,87 +1,56 @@
 From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] buildDotnetGlobalTool: init
-Date: Tue, 30 May 2023 17:55:34 +0000
-Message-ID: <235041.patch.3408b40fb5a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] pbm: init at 1.3.1
+Date: Tue, 30 May 2023 17:55:35 +0000
+Message-ID: <235041.patch.00038e264e13@nixpkgs.nixlore.dev>
 In-Reply-To: <235041@nixpkgs.nixlore.dev>
 References: <235041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235041/commits/3408b40fb5a2c066f18ab0e62a87025d5f2f265d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235041/commits/00038e264e13074b7cb769226a830193db981767
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../build-dotnet-global-tool/default.nix      | 48 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
+ pkgs/tools/admin/pbm/default.nix | 17 +++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/tools/admin/pbm/default.nix
 
-diff --git a/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
+diff --git a/pkgs/tools/admin/pbm/default.nix b/pkgs/tools/admin/pbm/default.nix
 new file mode 100644
-index 000000000000..5e63aa669c56
+index 000000000000..7a1997f1d197
 --- /dev/null
-+++ b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
-@@ -0,0 +1,48 @@
-+{ buildDotnetModule, emptyDirectory, mkNugetDeps, dotnet-sdk }:
++++ b/pkgs/tools/admin/pbm/default.nix
+@@ -0,0 +1,17 @@
++{ buildDotnetGlobalTool, lib }:
 +
-+{ pname
-+, version
-+  # Name of the nuget package to install, if different from pname
-+, nugetName ? pname
-+  # Hash of the nuget package to install, will be given on first build
-+, nugetSha256 ? ""
-+  # Additional nuget deps needed by the tool package
-+, nugetDeps ? (_: [])
-+  # Executables to wrap into `$out/bin`, same as in `buildDotnetModule`, but with
-+  # a default of `pname` instead of null, to avoid auto-wrapping everything
-+, executables ? pname
-+  # The dotnet runtime to use, dotnet tools need a full SDK to function
-+, dotnet-runtime ? dotnet-sdk
-+, ...
-+} @ args:
++buildDotnetGlobalTool {
++  pname = "pbm";
++  version = "1.3.1";
 +
-+buildDotnetModule (args // {
-+  inherit pname version dotnet-runtime executables;
++  nugetSha256 = "sha256-ZG2HFyKYhVNVYd2kRlkbAjZJq88OADe3yjxmLuxXDUo=";
 +
-+  src = emptyDirectory;
-+
-+  nugetDeps = mkNugetDeps {
-+    name = pname;
-+    nugetDeps = { fetchNuGet }: [
-+      (fetchNuGet { pname = nugetName; inherit version; sha256 = nugetSha256; })
-+    ] ++ (nugetDeps fetchNuGet);
++  meta = with lib; {
++    description = "CLI for managing Akka.NET applications and Akka.NET Clusters.";
++    homepage = "https://cmd.petabridge.com/index.html";
++    changelog = "https://cmd.petabridge.com/articles/RELEASE_NOTES.html";
++    license = licenses.unfree;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ anpin mdarocha ];
 +  };
-+
-+  projectFile = "";
-+
-+  useDotnetFromEnv = true;
-+
-+  dontBuld = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    dotnet tool install --tool-path $out/lib/${pname} ${nugetName}
-+
-+    # remove files that contain nix store paths to temp nuget sources we made
-+    find $out -name 'project.assets.json' -delete
-+    find $out -name '.nupkg.metadata' -delete
-+
-+    runHook postInstall
-+  '';
-+})
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2a9835d669e8..5999c3327619 100644
+index 5999c3327619..e7fb73e67ebf 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -804,6 +804,8 @@ with pkgs;
-   mkNugetSource = callPackage ../build-support/dotnet/make-nuget-source { };
-   mkNugetDeps = callPackage ../build-support/dotnet/make-nuget-deps { };
+@@ -808,6 +808,8 @@ with pkgs;
  
-+  buildDotnetGlobalTool = callPackage ../build-support/dotnet/build-dotnet-global-tool { };
-+
    fsautocomplete = callPackage ../development/tools/fsautocomplete { };
  
++  pbm = callPackage ../tools/admin/pbm { };
++
    dotnetenv = callPackage ../build-support/dotnet/dotnetenv {
+     dotnetfx = dotnetfx40;
+   };
