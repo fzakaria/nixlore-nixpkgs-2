@@ -1,15 +1,29 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxidized: 0.26.3 -> 0.29.1
-Date: Tue, 30 May 2023 16:46:49 +0000
-Message-ID: <234001.merged.1685465209@nixpkgs.nixlore.dev>
-In-Reply-To: <234001@nixpkgs.nixlore.dev>
-References: <234001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yor: init at 0.1.177
+Date: Tue, 30 May 2023 17:10:56 +0000
+Message-ID: <233612.rc1210579407@nixpkgs.nixlore.dev>
+In-Reply-To: <233612.patch.664f51821a84@nixpkgs.nixlore.dev>
+References: <233612@nixpkgs.nixlore.dev> <233612.patch.664f51821a84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234001
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233612#discussion_r1210579407
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72cbece6db0285121ff63f62f8dfb982c45b05f4.
+> diff --git a/pkgs/applications/networking/cluster/yor/default.nix b/pkgs/applications/networking/cluster/yor/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    owner = "bridgecrewio";
+> +    repo = pname;
+> +    rev = "${version}";
+> +    hash = "sha256-tOYRd3LxSlAvXCW89LAm4GWWukDBZhsgYIWYlEVKokE=";
+> +  };
+> +
+> +  vendorHash =
+> +    "sha256-ZeTjGmlu8LndD2DKNncPzlpECdvkOjfwaVvV6S3sL9E=";
+
+```suggestion
+  vendorHash = "sha256-ZeTjGmlu8LndD2DKNncPzlpECdvkOjfwaVvV6S3sL9E=";
+```
