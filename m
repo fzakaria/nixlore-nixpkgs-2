@@ -1,15 +1,20 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoPatchelfHook: Add support for single files
-Date: Tue, 30 May 2023 12:31:47 +0000
-Message-ID: <234994.merged.1685449907@nixpkgs.nixlore.dev>
-In-Reply-To: <234994@nixpkgs.nixlore.dev>
-References: <234994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/vmalert: init
+Date: Tue, 30 May 2023 12:33:20 +0000
+Message-ID: <234996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234994
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234996
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9c289b427e36f1f317673e5456067de45f8bf2fe.
+Bot-based backport to `release-23.05`, triggered by a label in #231665.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/234996
+base-commit: b88f160f5772c99d634f72489223d19eae0e10ac
