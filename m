@@ -1,32 +1,17 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xnu: fix build with newer clang
-Date: Tue, 30 May 2023 20:16:56 +0000
-Message-ID: <235052.patch.1aa68d1d21c2@nixpkgs.nixlore.dev>
-In-Reply-To: <235052@nixpkgs.nixlore.dev>
-References: <235052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidia_x11_beta: 530.41.03 -> 535.43.02
+Date: Tue, 30 May 2023 20:22:22 +0000
+Message-ID: <235036.c1569041472@nixpkgs.nixlore.dev>
+In-Reply-To: <235036@nixpkgs.nixlore.dev>
+References: <235036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235052/commits/1aa68d1d21c2101ed003bc55a45730226ac30c2a
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235036#issuecomment-1569041472
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newer clangs require also including `-lc++abi` to build kextsymboltool.
----
- pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> I don't have a NixOS+GPU machine to test this atm, but changes LGTM. thanks @Kiskae !
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
-index 262cb3d6a387..62003a6e4a6c 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
-@@ -34,7 +34,7 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
-       --replace "-Werror " ""
- 
-     substituteInPlace SETUP/kextsymboltool/Makefile \
--      --replace "-lstdc++" "-lc++"
-+      --replace "-lstdc++" "-lc++ -lc++abi"
- 
-     substituteInPlace libsyscall/xcodescripts/mach_install_mig.sh \
-       --replace "/usr/include" "/include" \
+Given that `libnvoptix` has gone from 200mb to 58mb it probably won't work without symlinking `/usr/share/nvidia -> /run/opengl-driver/share/nvidia` so the data blob can be found.
