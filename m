@@ -1,26 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Octoprint: 1.8.7 -> 1.9.0
-Date: Tue, 30 May 2023 20:05:17 +0000
-Message-ID: <235039.c1569017775@nixpkgs.nixlore.dev>
-In-Reply-To: <235039@nixpkgs.nixlore.dev>
-References: <235039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xnu: use python3Minimal instead of python3
+Date: Tue, 30 May 2023 20:12:11 +0000
+Message-ID: <234856.c1569027098@nixpkgs.nixlore.dev>
+In-Reply-To: <234856@nixpkgs.nixlore.dev>
+References: <234856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235039#issuecomment-1569017775
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234856#issuecomment-1569027098
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+I’m not sure what happened here. At one point while working on a configd fix, I ran into an infinite recursion. I thought I modified `default.nix` for xnu, but I obviously didn’t. I dropped this commit from my local branch, and it still doesn’t have an infinite recursion, so I guess that’s fine.
 
-Result of `nixpkgs-review pr 235039` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-6 packages built:
-
-- octoprint
-- octoprint.dist
-- python310Packages.class-doc
-- python310Packages.class-doc.dist
-- python311Packages.class-doc
-- python311Packages.class-doc.dist
+However, I do have an actual fix for xnu. It fails to build with newer clangs due needing `-lc++abi` on one of the programs it builds. I’m going to close this PR and push the correct one. Thanks for the catch!
