@@ -1,41 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages_latest.perf: fix python shebangs on 6.3+
-Date: Tue, 30 May 2023 18:40:09 +0000
-Message-ID: <235044.patch.c13354f69485@nixpkgs.nixlore.dev>
-In-Reply-To: <235044@nixpkgs.nixlore.dev>
-References: <235044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.python-otbr-api: 1.2.0 -> 2.1.0
+Date: Tue, 30 May 2023 18:42:06 +0000
+Message-ID: <235045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235044/commits/c13354f69485f393be18fa4ec3684d42438b59bb
-X-GitHub-Login: multun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235045
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `perf` build fails as:
+Diff: https://github.com/home-assistant-libs/python-otbr-api/compare/refs/tags/1.2.0...2.1.0
 
-    sh: line 1: pmu-events/metric_test.py: cannot execute: required file not found
-    make[3]: *** [pmu-events/Build:32: pmu-events/metric_test.log] Error 1
+Changelog: https://github.com/home-assistant-libs/python-otbr-api/releases/tag/2.1.0
 
-Full build log: https://hydra.nixos.org/log/mp5a0fr1jhw3rvkp8azbh5xh0g1cjqhj-perf-linux-6.3.drv
+###### Description of changes
 
-(cherry picked from commit e205b43f47a435ddff30a97d46cd6a1c0b098f9b)
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/kernel/perf/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
-index e4c8be02cbb0..2a127de86e5b 100644
---- a/pkgs/os-specific/linux/kernel/perf/default.nix
-+++ b/pkgs/os-specific/linux/kernel/perf/default.nix
-@@ -63,6 +63,10 @@ stdenv.mkDerivation {
-     # Linux scripts
-     patchShebangs scripts
- 
-+  '' + lib.optionalString (lib.versionAtLeast kernel.version "6.3") ''
-+    # perf-specific scripts
-+    patchShebangs tools/perf/pmu-events
-+  '' + ''
-     cd tools/perf
- 
-     for x in util/build-id.c util/dso.c; do
+GitHub: https://github.com/NixOS/nixpkgs/pull/235045
+base-commit: 1f649e2175f974f2c58a51f7593a4edd8ea92f17
