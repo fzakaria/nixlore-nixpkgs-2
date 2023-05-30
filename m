@@ -1,60 +1,42 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OCI container registry login variable expansion bug
-Date: Tue, 30 May 2023 22:17:04 +0000
-Message-ID: <235075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.aioesphomeapi: 13.7.5 -> 13.9.0
+Date: Tue, 30 May 2023 22:17:42 +0000
+Message-ID: <235076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235075
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235076
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The following line has issues when usernames contain the $ symbol as e.g. used by the registry harbor.
-https://github.com/NixOS/nixpkgs/blob/3c7a68613bc524f028fa1f5396194eb5fdcbf4ac/nixos/modules/virtualisation/oci-containers.nix#L251
+Diff: https://github.com/esphome/aioesphomeapi/compare/refs/tags/v13.7.5...v13.9.0
 
-When accounts for any form of automations in harbor are created, the systems prepends "robot$" by default, leading to usernames like "robot$myapplication".
-If the variable "myapplication" is unset, this results in actually trying to login as "robot".
+Changelog: https://github.com/esphome/aioesphomeapi/releases/tag/v13.9.0
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Setup harbor or another registry that uses `$` in their usernames.
-2. Example configuration.nix settings:
-```
-virtualisation.oci-containers.containers.jellyfin = {
-image = "reg.example.com/dockerhub/jellyfin/jellyfin:latest";
-login = {
-    registry = "reg.example.com";
-    username = "robot$dockermirror";
-    passwordFile = "/etc/password.reg.example.com";
-};
-}
-```
+###### Description of changes
 
-### Expected behavior
-podman trying to login as "robot$dockermirror".
+###### Things done
 
-### Additional context
-A possible workaround is to escape the username in configuration.nix:
-```
-username = "robot\\$dockermirror";
-```
-
-### Notify maintainers
-@Gerschtli @NickCao @zowoq 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.25, NixOS, 22.11 (Raccoon), 22.11.4426.c8a17ce7abc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixos-22.11-small"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos````
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/235075
+GitHub: https://github.com/NixOS/nixpkgs/pull/235076
+base-commit: 3c7a68613bc524f028fa1f5396194eb5fdcbf4ac
