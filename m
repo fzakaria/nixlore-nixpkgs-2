@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: 253.3 -> 253.5
-Date: Tue, 30 May 2023 17:26:35 +0000
-Message-ID: <229610.c1568803937@nixpkgs.nixlore.dev>
+Date: Tue, 30 May 2023 17:50:15 +0000
+Message-ID: <229610.c1568835705@nixpkgs.nixlore.dev>
 In-Reply-To: <229610@nixpkgs.nixlore.dev>
 References: <229610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229610#issuecomment-1568803937
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229610#issuecomment-1568835705
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference. Fixing the `bootctl status` regression in https://github.com/systemd/systemd/pull/27856
+@arianvp I think we're talking about different bugs?
