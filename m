@@ -1,42 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 2.3.261 -> 2.3.264
-Date: Tue, 30 May 2023 22:29:49 +0000
-Message-ID: <235078.patch.928cc104f128@nixpkgs.nixlore.dev>
-In-Reply-To: <235078@nixpkgs.nixlore.dev>
-References: <235078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioesphomeapi: 13.7.5 -> 13.9.0
+Date: Tue, 30 May 2023 22:31:19 +0000
+Message-ID: <235076.c1569213886@nixpkgs.nixlore.dev>
+In-Reply-To: <235076@nixpkgs.nixlore.dev>
+References: <235076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235078/commits/928cc104f1289482d1133c6f4cda70535f58ff9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235076#issuecomment-1569213886
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.3.261...2.3.264
+Result of `nixpkgs-review pr 235076` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/2.3.264
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  36 packages built:
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 7e8db6b8cb53..c3116133c758 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -22,14 +22,14 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.3.261";
-+  version = "2.3.264";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-GRP9crehMlU+T2Iss0fUh00M6nD7dJYDtagDvBakipo=";
-+    hash = "sha256-iXmSw8tuQVXjVM14aSggM7mHhPY/TdhuD716RZ/uLFU=";
-   };
- 
-   patches = [
+- esphome
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.esphome
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aioesphomeapi
+- python311Packages.aioesphomeapi
