@@ -1,15 +1,15 @@
-From: "atemp" <atemp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddnet: 17.0 -> 17.0.2
-Date: Tue, 30 May 2023 09:43:52 +0000
-Message-ID: <234636.c1568126705@nixpkgs.nixlore.dev>
-In-Reply-To: <234636@nixpkgs.nixlore.dev>
-References: <234636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-pushgateway: 1.5.1 -> 1.6.0
+Date: Tue, 30 May 2023 09:43:56 +0000
+Message-ID: <234749.merged.1685439836@nixpkgs.nixlore.dev>
+In-Reply-To: <234749@nixpkgs.nixlore.dev>
+References: <234749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234636#issuecomment-1568126705
-X-GitHub-Login: atemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234749
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated directly to 17.0.2
+Merged into master as 8e5502af404db305449c6baf1b1be49f1b64efe6.
