@@ -1,43 +1,20 @@
-From: "Romanos Skiadas" <rom.skiad@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopls: 0.11.0 -> 0.12.0
-Date: Tue, 30 May 2023 21:15:13 +0000
-Message-ID: <235066.patch.429117eeb1a2@nixpkgs.nixlore.dev>
-In-Reply-To: <235066@nixpkgs.nixlore.dev>
-References: <235066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] httpdump: 20210126-d2e0dea -> unstable-2023-05-07
+Date: Tue, 30 May 2023 21:20:11 +0000
+Message-ID: <235067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235066/commits/429117eeb1a24ccd3065e9c68d1ee2edb575cc17
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235067
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/language-servers/gopls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #234720.
 
-diff --git a/pkgs/development/tools/language-servers/gopls/default.nix b/pkgs/development/tools/language-servers/gopls/default.nix
-index ca0a0b5638fe..f6697e6d8099 100644
---- a/pkgs/development/tools/language-servers/gopls/default.nix
-+++ b/pkgs/development/tools/language-servers/gopls/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "gopls";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "tools";
-     rev = "gopls/v${version}";
--    sha256 = "sha256-49TDAxFx4kSwCn1YGQgMn3xLG3RHCCttMzqUfm4OPtE=";
-+    sha256 = "sha256-y9FgB8Qsm5wQ7dtrKrcl/bHTw04eRU1B7a+aZmA+eBE=";
-   };
- 
-   modRoot = "gopls";
--  vendorSha256 = "sha256-1/stMvxsCs2OPMN7KGbZ61s2qGT5Yg7kHVHsWi6ekcY=";
-+  vendorSha256 = "sha256-MkldIbp7BpdfyapiJ1E4h3ft6g74zMb72tt4tCJlJz8=";
- 
-   doCheck = false;
- 
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235067
+base-commit: 456af4e1746ddf18ade36c4d550c12ed8656ff00
