@@ -1,42 +1,88 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "Philip Munksgaard" <philip@munksgaard.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] livebook: init at 0.9.2
-Date: Tue, 30 May 2023 10:07:01 +0000
-Message-ID: <234977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] livebook: init at 0.9.2
+Date: Tue, 30 May 2023 10:07:02 +0000
+Message-ID: <234977.patch.2bfb44c66d4c@nixpkgs.nixlore.dev>
+In-Reply-To: <234977@nixpkgs.nixlore.dev>
+References: <234977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234977/commits/2bfb44c66d4c496a4c26c22ed1630e59b5d4fa03
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds a package for the [livebook](https://livebook.dev) interactive Elixir notebook environment.
+This commit adds a package for the [livebook](https://livebook.dev) interactive
+Elixir notebook environment.
 
-Created with inspiration from https://github.com/hauleth/nix-elixir/blob/master/pkgs/livebook.nix
+Created with inspiration from
+https://github.com/hauleth/nix-elixir/blob/master/pkgs/livebook.nix
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234977
-base-commit: e70af2ea7ec7553e2954cb20c555d0b2ed7f496c
+ pkgs/servers/web-apps/livebook/default.nix | 42 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/livebook/default.nix
+
+diff --git a/pkgs/servers/web-apps/livebook/default.nix b/pkgs/servers/web-apps/livebook/default.nix
+new file mode 100644
+index 000000000000..83f21cb474c6
+--- /dev/null
++++ b/pkgs/servers/web-apps/livebook/default.nix
+@@ -0,0 +1,42 @@
++{ lib, beamPackages, makeWrapper, rebar3, elixir, erlang, fetchFromGitHub }:
++beamPackages.mixRelease rec {
++  pname = "livebook";
++  version = "0.9.2";
++
++  inherit elixir;
++
++  buildInputs = [ erlang ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  src = fetchFromGitHub {
++    owner = "livebook-dev";
++    repo = "livebook";
++    rev = "v${version}";
++    hash = "sha256-khC3gtRvywgAY6qHslZgAV3kmziJgKhdCB8CDg/HkIU=";
++  };
++
++  mixFodDeps = beamPackages.fetchMixDeps {
++    pname = "mix-deps-${pname}";
++    inherit src version;
++    sha256 = "rwWGs4fGeuyV6BBFgCyyDwKf/YLgs1wY0xnHYy8iioE=";
++  };
++
++  installPhase = ''
++    mix escript.build
++    mkdir -p $out/bin
++    mv ./livebook $out/bin
++
++    wrapProgram $out/bin/livebook \
++      --prefix PATH : ${lib.makeBinPath [ elixir ]} \
++      --set MIX_REBAR3 ${rebar3}/bin/rebar3
++  '';
++
++  meta = with lib; {
++    license = licenses.asl20;
++    homepage = "https://livebook.dev/";
++    description = "Automate code & data workflows with interactive Elixir notebooks";
++    maintainers = with maintainers; [ munksgaard ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fc03109baf88..89ab0bd5da12 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3596,6 +3596,8 @@ with pkgs;
+ 
+   lesspass-cli = callPackage ../tools/security/lesspass-cli { };
+ 
++  livebook = callPackage ../servers/web-apps/livebook { };
++
+   lsix = callPackage ../tools/graphics/lsix { };
+ 
+   mdr = callPackage ../tools/misc/mdr { };
