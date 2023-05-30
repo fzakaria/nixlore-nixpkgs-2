@@ -1,38 +1,98 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] update tecoc
-Date: Tue, 30 May 2023 02:59:12 +0000
-Message-ID: <234917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tecoc: rewrite expression
+Date: Tue, 30 May 2023 02:59:13 +0000
+Message-ID: <234917.patch.2b1af715c06c@nixpkgs.nixlore.dev>
+In-Reply-To: <234917@nixpkgs.nixlore.dev>
+References: <234917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234917/commits/2b1af715c06c212cb63f83b582f407c6d5844898
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234917
-base-commit: e48de3c463d1a39f314849eacfe41c26b48cd0ce
+ pkgs/applications/editors/tecoc/default.nix | 36 ++++++++++-----------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/applications/editors/tecoc/default.nix b/pkgs/applications/editors/tecoc/default.nix
+index f5ad8d947c7b..df0ddf34d201 100644
+--- a/pkgs/applications/editors/tecoc/default.nix
++++ b/pkgs/applications/editors/tecoc/default.nix
+@@ -4,7 +4,7 @@
+ , ncurses
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "tecoc";
+   version = "unstable-2020-11-03";
+ 
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+     owner = "blakemcbride";
+     repo = "TECOC";
+     rev = "79fcb6cfd6c5f9759f6ec46aeaf86d5806b13a0b";
+-    sha256 = "sha256-JooLvoh9CxLHLOXXxE7zA7R9yglr9BGUwX4nrw2/vIw=";
++    hash = "sha256-JooLvoh9CxLHLOXXxE7zA7R9yglr9BGUwX4nrw2/vIw=";
+   };
+ 
+   buildInputs = [ ncurses ];
+@@ -27,29 +27,30 @@ stdenv.mkDerivation rec {
+              then "makefile.win"
+              else "makefile.linux"; # I think Linux is a safe default...
+ 
+-  makeFlags = [ "CC=${stdenv.cc}/bin/cc" "-C src/" ];
+-
+-  preInstall = ''
+-    install -d $out/bin $out/share/doc/${pname}-${version} $out/lib/teco/macros
+-  '';
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "-C src/" ];
+ 
+   installPhase = ''
+     runHook preInstall
++
++    install -d $out/bin $out/share/doc/tecoc $out/lib/teco/macros
+     install -m755 src/tecoc $out/bin
+-    install -m644 src/aaout.txt doc/* $out/share/doc/${pname}-${version}
++    install -m644 src/aaout.txt doc/* $out/share/doc/tecoc
+     install -m644 lib/* lib2/* $out/lib/teco/macros
++
+     runHook postInstall
+   '';
+ 
+-  postInstall = ''
+-    (cd $out/bin
+-     ln -s tecoc Make
+-     ln -s tecoc mung
+-     ln -s tecoc teco
+-     ln -s tecoc Inspect )
++  postFixup = ''
++    pushd $out/bin
++    ln -s tecoc Make
++    ln -s tecoc mung
++    ln -s tecoc teco
++    ln -s tecoc Inspect
++    popd
+   '';
+ 
+-  meta = with lib; {
++  meta = {
++    homepage = "https://github.com/blakemcbride/TECOC";
+     description = "A clone of the good old TECO editor";
+     longDescription = ''
+       For those who don't know: TECO is the acronym of Tape Editor and COrrector
+@@ -65,11 +66,10 @@ stdenv.mkDerivation rec {
+ 
+       TECOC is a portable C implementation of TECO-11.
+     '';
+-    homepage = "https://github.com/blakemcbride/TECOC";
+     license = {
+       url = "https://github.com/blakemcbride/TECOC/tree/master/doc/readme-1st.txt";
+     };
+-    maintainers = [ maintainers.AndersonTorres ];
+-    platforms = platforms.unix;
++    maintainers = [ lib.maintainers.AndersonTorres ];
++    platforms = lib.platforms.unix;
+   };
+ }
