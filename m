@@ -1,44 +1,48 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maddy: 0.6.3 -> 0.7.0
-Date: Tue, 30 May 2023 13:03:31 +0000
-Message-ID: <234999.patch.91b7c492eb9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/maddy: change secrets option to accept a list of paths
+Date: Tue, 30 May 2023 13:03:32 +0000
+Message-ID: <234999.patch.1c9ddfaf79c9@nixpkgs.nixlore.dev>
 In-Reply-To: <234999@nixpkgs.nixlore.dev>
 References: <234999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234999/commits/91b7c492eb9b0f4ad58d3031600b77b681a8b148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234999/commits/1c9ddfaf79c93b591c4b8f1d4468b571176064cf
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/foxcpp/maddy/compare/v0.6.3...v0.7.0
-(cherry picked from commit 288b2fa580edf3e7a4814422717b6055a5cf65ea)
+(cherry picked from commit 63f73b3295d165a6d60cc3322ec46b2c37f646d0)
 ---
- pkgs/servers/maddy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/mail/maddy.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/maddy/default.nix b/pkgs/servers/maddy/default.nix
-index d008bdf939ad..e48154bf02ea 100644
---- a/pkgs/servers/maddy/default.nix
-+++ b/pkgs/servers/maddy/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/nixos/modules/services/mail/maddy.nix b/nixos/modules/services/mail/maddy.nix
+index 701d57f18e0c..3b4a517fb859 100644
+--- a/nixos/modules/services/mail/maddy.nix
++++ b/nixos/modules/services/mail/maddy.nix
+@@ -335,12 +335,13 @@ in {
+       };
  
- buildGoModule rec {
-   pname = "maddy";
--  version = "0.6.3";
-+  version = "0.7.0";
+       secrets = lib.mkOption {
+-        type = lib.types.path;
++        type = with types; listOf path;
+         description = lib.mdDoc ''
+-          A file containing the various secrets. Should be in the format
++          A list of files containing the various secrets. Should be in the format
+           expected by systemd's `EnvironmentFile` directory. Secrets can be
+           referenced in the format `{env:VAR}`.
+         '';
++        default = [ ];
+       };
  
-   src = fetchFromGitHub {
-     owner = "foxcpp";
-     repo = "maddy";
-     rev = "v${version}";
--    sha256 = "sha256-vf+jkXerdwvQhtyiOObBRxh8sYMEcgXC5vNzm5wquBs=";
-+    sha256 = "sha256-EMw07yTFP0aBSuGDWivB8amuxWLFHhYV6J9faTEW5z4=";
-   };
- 
--  vendorSha256 = "sha256-10cLNl9jWYX8XIKQkCxJ+/ymZC1YJRHUJWZQhq7zeV4=";
-+  vendorSha256 = "sha256-LyfkETZPkhJKN8CEivNp7Se4IBpzyAtmCM1xil4n2po=";
- 
-   tags = [ "libpam" ];
- 
+     };
+@@ -379,7 +380,7 @@ in {
+             User = cfg.user;
+             Group = cfg.group;
+             StateDirectory = [ "maddy" ];
+-            EnvironmentFile = lib.mkIf (cfg.secrets != null) "${cfg.secrets}";
++            EnvironmentFile = cfg.secrets;
+           };
+           restartTriggers = [ config.environment.etc."maddy/maddy.conf".source ];
+           wantedBy = [ "multi-user.target" ];
