@@ -1,30 +1,21 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] postgresqlPackages.pgroonga: add changelog to meta
-Date: Tue, 30 May 2023 17:19:03 +0000
-Message-ID: <235030.patch.0faad578fe6d@nixpkgs.nixlore.dev>
-In-Reply-To: <235030@nixpkgs.nixlore.dev>
-References: <235030@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_neovimUtils.grammarToPlugin:_install_tree-sitte?= =?utf-8?q?r_grammars_for_neovim_=E2=80=A6?=
+Date: Tue, 30 May 2023 17:21:02 +0000
+Message-ID: <234993.c1568797526@nixpkgs.nixlore.dev>
+In-Reply-To: <234993@nixpkgs.nixlore.dev>
+References: <234993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235030/commits/0faad578fe6d6f9deff5ae2489f8c8a32dd1ddbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234993#issuecomment-1568797526
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgroonga.nix | 1 +
- 1 file changed, 1 insertion(+)
+> we sometimes dont want those queries
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgroonga.nix b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-index fb52097cc7b4..4d9b0fce6f2e 100644
---- a/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
-       You can use super fast full text search feature against all languages by installing PGroonga into your PostgreSQL.
-     '';
-     homepage = "https://pgroonga.github.io/";
-+    changelog = "https://github.com/pgroonga/pgroonga/releases/tag/${version}";
-     license = licenses.postgresql;
-     platforms = postgresql.meta.platforms;
-     maintainers = with maintainers; [ DerTim1 ];
+I don't think using `nvim-treesitter.grammarToPlugin` would include `nvim-treesitter` in the closure. It is just under the `nvim-treesitter` because IIRC putting parsers under the `parser` directory is a `nvim-treesitter` convention, but not a neovim one.
+
+> Having to run grammarToPlugin for every grammar is annoying. Maybe we can just create these plugins in vim/overrides.nix ?
+
+Isn't that what `nvim-treesitter.grammarPlugins` does?
