@@ -1,30 +1,24 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rPackages.rvg: add dependency
-Date: Tue, 30 May 2023 08:03:03 +0000
-Message-ID: <234958.patch.8ac4225a0e0c@nixpkgs.nixlore.dev>
-In-Reply-To: <234958@nixpkgs.nixlore.dev>
-References: <234958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maddy: 0.6.3 -> 0.7.0
+Date: Tue, 30 May 2023 08:04:06 +0000
+Message-ID: <234930.c1567958724@nixpkgs.nixlore.dev>
+In-Reply-To: <234930@nixpkgs.nixlore.dev>
+References: <234930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234958/commits/8ac4225a0e0c966b943172da11c0d952c0fa9eca
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234930#issuecomment-1567958724
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 234930` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index b5f18f6237b7..3ba79111d7cf 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -357,6 +357,7 @@ let
-     kza = [ pkgs.fftw.dev ];
-     lpsymphony = with pkgs; [ pkg-config gfortran gettext ];
-     lwgeom = with pkgs; [ proj geos gdal ];
-+    rvg = [ pkgs.libpng.dev ];
-     magick = [ pkgs.imagemagick.dev ];
-     ModelMetrics = lib.optional stdenv.isDarwin pkgs.llvmPackages.openmp;
-     mvabund = [ pkgs.gsl ];
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- maddy
