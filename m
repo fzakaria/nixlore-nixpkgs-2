@@ -1,36 +1,42 @@
-From: "Valentin Gagarin" <valentin.gagarin@tweag.io>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CODEOWNERS: reduce scope for fricklerhandwerk
-Date: Tue, 30 May 2023 21:12:50 +0000
-Message-ID: <235064.patch.40312724c6ce@nixpkgs.nixlore.dev>
-In-Reply-To: <235064@nixpkgs.nixlore.dev>
-References: <235064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gh: 2.29.0 -> 2.30.0
+Date: Tue, 30 May 2023 21:13:59 +0000
+Message-ID: <235065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235064/commits/40312724c6cef1b340e4e8cda3371fdb333c69bc
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235065
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 4 ----
- 1 file changed, 4 deletions(-)
+Diff: https://github.com/cli/cli/compare/v2.29.0...v2.30.0
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 8ed4c9ca820c..d831893b9018 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -58,13 +58,9 @@
- /maintainers/scripts/db-to-md.sh @jtojnar @ryantm
- /maintainers/scripts/doc @jtojnar @ryantm
- 
--/doc/* @fricklerhandwerk
- /doc/build-aux/pandoc-filters @jtojnar
--/doc/builders/trivial-builders.chapter.md @fricklerhandwerk
- /doc/contributing/ @fricklerhandwerk
- /doc/contributing/contributing-to-documentation.chapter.md @jtojnar @fricklerhandwerk
--/doc/stdenv @fricklerhandwerk
--/doc/using @fricklerhandwerk
- 
- # NixOS Internals
- /nixos/default.nix                                    @infinisil
+Changelog: https://github.com/cli/cli/releases/tag/v2.30.0
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235065
+base-commit: 8fc3b6523efc9b93a8647e61d99fb1318d005904
