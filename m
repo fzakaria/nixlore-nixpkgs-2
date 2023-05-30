@@ -1,98 +1,63 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] tecoc: rewrite expression
-Date: Tue, 30 May 2023 02:59:13 +0000
-Message-ID: <234917.patch.2b1af715c06c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] tecoc: unstable-2020-11-03 -> unstable-2023-04-21
+Date: Tue, 30 May 2023 02:59:14 +0000
+Message-ID: <234917.patch.74c2a065a298@nixpkgs.nixlore.dev>
 In-Reply-To: <234917@nixpkgs.nixlore.dev>
 References: <234917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234917/commits/2b1af715c06c212cb63f83b582f407c6d5844898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234917/commits/74c2a065a298c3814ed7ca2d33ce26694eef3a96
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also, an experimental updater
 ---
- pkgs/applications/editors/tecoc/default.nix | 36 ++++++++++-----------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+ pkgs/applications/editors/tecoc/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/editors/tecoc/default.nix b/pkgs/applications/editors/tecoc/default.nix
-index f5ad8d947c7b..df0ddf34d201 100644
+index df0ddf34d201..94889a13ef6d 100644
 --- a/pkgs/applications/editors/tecoc/default.nix
 +++ b/pkgs/applications/editors/tecoc/default.nix
-@@ -4,7 +4,7 @@
+@@ -2,17 +2,18 @@
+ , lib
+ , fetchFromGitHub
  , ncurses
++, unstableGitUpdater
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
    pname = "tecoc";
-   version = "unstable-2020-11-03";
+-  version = "unstable-2020-11-03";
++  version = "unstable-2023-04-21";
  
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "blakemcbride";
      repo = "TECOC";
-     rev = "79fcb6cfd6c5f9759f6ec46aeaf86d5806b13a0b";
--    sha256 = "sha256-JooLvoh9CxLHLOXXxE7zA7R9yglr9BGUwX4nrw2/vIw=";
-+    hash = "sha256-JooLvoh9CxLHLOXXxE7zA7R9yglr9BGUwX4nrw2/vIw=";
+-    rev = "79fcb6cfd6c5f9759f6ec46aeaf86d5806b13a0b";
+-    hash = "sha256-JooLvoh9CxLHLOXXxE7zA7R9yglr9BGUwX4nrw2/vIw=";
++    rev = "021d1d15242b9d6c84d70c9ffcf1871793898f0a";
++    hash = "sha256-VGIO+uiAZkdzLYmJztmnKTS4HDIVow4AimaneHj7E1M=";
    };
  
    buildInputs = [ ncurses ];
-@@ -27,29 +27,30 @@ stdenv.mkDerivation rec {
-              then "makefile.win"
-              else "makefile.linux"; # I think Linux is a safe default...
- 
--  makeFlags = [ "CC=${stdenv.cc}/bin/cc" "-C src/" ];
--
--  preInstall = ''
--    install -d $out/bin $out/share/doc/${pname}-${version} $out/lib/teco/macros
--  '';
-+  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "-C src/" ];
- 
-   installPhase = ''
-     runHook preInstall
-+
-+    install -d $out/bin $out/share/doc/tecoc $out/lib/teco/macros
-     install -m755 src/tecoc $out/bin
--    install -m644 src/aaout.txt doc/* $out/share/doc/${pname}-${version}
-+    install -m644 src/aaout.txt doc/* $out/share/doc/tecoc
-     install -m644 lib/* lib2/* $out/lib/teco/macros
-+
-     runHook postInstall
+@@ -49,6 +50,10 @@ stdenv.mkDerivation {
+     popd
    '';
  
--  postInstall = ''
--    (cd $out/bin
--     ln -s tecoc Make
--     ln -s tecoc mung
--     ln -s tecoc teco
--     ln -s tecoc Inspect )
-+  postFixup = ''
-+    pushd $out/bin
-+    ln -s tecoc Make
-+    ln -s tecoc mung
-+    ln -s tecoc teco
-+    ln -s tecoc Inspect
-+    popd
-   '';
- 
--  meta = with lib; {
-+  meta = {
-+    homepage = "https://github.com/blakemcbride/TECOC";
++  passthru.updateScript = unstableGitUpdater {
++    url = finalAttrs.meta.homepage;
++  };
++
+   meta = {
+     homepage = "https://github.com/blakemcbride/TECOC";
      description = "A clone of the good old TECO editor";
-     longDescription = ''
-       For those who don't know: TECO is the acronym of Tape Editor and COrrector
-@@ -65,11 +66,10 @@ stdenv.mkDerivation rec {
- 
-       TECOC is a portable C implementation of TECO-11.
-     '';
--    homepage = "https://github.com/blakemcbride/TECOC";
-     license = {
-       url = "https://github.com/blakemcbride/TECOC/tree/master/doc/readme-1st.txt";
-     };
--    maintainers = [ maintainers.AndersonTorres ];
--    platforms = platforms.unix;
-+    maintainers = [ lib.maintainers.AndersonTorres ];
-+    platforms = lib.platforms.unix;
+@@ -72,4 +77,4 @@ stdenv.mkDerivation {
+     maintainers = [ lib.maintainers.AndersonTorres ];
+     platforms = lib.platforms.unix;
    };
- }
+-}
++})
