@@ -1,40 +1,60 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powershell: drop openssl_1_1
-Date: Tue, 30 May 2023 04:16:08 +0000
-Message-ID: <234927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powershell: drop openssl_1_1
+Date: Tue, 30 May 2023 04:16:09 +0000
+Message-ID: <234927.patch.57d2ea7636c2@nixpkgs.nixlore.dev>
+In-Reply-To: <234927@nixpkgs.nixlore.dev>
+References: <234927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234927/commits/57d2ea7636c28fc6180b52f4d551231bf467c7fe
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/218104#issuecomment-1567586860
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234927
-base-commit: d746b4e4606e2aeb90cf39ab08338f5960e722f9
+ pkgs/shells/powershell/default.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
+index 5dbd8eb4f22e..ec0e36738329 100644
+--- a/pkgs/shells/powershell/default.nix
++++ b/pkgs/shells/powershell/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, autoPatchelfHook, fetchzip, libunwind, libuuid, icu, curl
+-, darwin, makeWrapper, less, openssl_1_1, pam, lttng-ust }:
++, darwin, makeWrapper, less, openssl, pam, lttng-ust }:
+ 
+ let archString = if stdenv.isAarch64 then "arm64"
+                  else if stdenv.isx86_64 then "x64"
+@@ -15,7 +15,7 @@ let archString = if stdenv.isAarch64 then "arm64"
+     platformLdLibraryPath = if stdenv.isDarwin then "DYLD_FALLBACK_LIBRARY_PATH"
+                      else if stdenv.isLinux then "LD_LIBRARY_PATH"
+                      else throw "unsupported platform";
+-                     libraries = [ libunwind libuuid icu curl openssl_1_1 ] ++
++                     libraries = [ libunwind libuuid icu curl openssl ] ++
+                        (if stdenv.isLinux then [ pam lttng-ust ] else [ darwin.Libsystem ]);
+ in
+ stdenv.mkDerivation rec {
+@@ -42,17 +42,13 @@ stdenv.mkDerivation rec {
+ 
+     cp -r * $pslibs
+ 
+-    rm -f $pslibs/libcrypto${ext}.1.0.0
+-    rm -f $pslibs/libssl${ext}.1.0.0
+-
+     # At least the 7.1.4-osx package does not have the executable bit set.
+     chmod a+x $pslibs/pwsh
+ 
+-    ls $pslibs
+-  '' + lib.optionalString (!stdenv.isDarwin && !stdenv.isAarch64) ''
+-    patchelf --replace-needed libcrypto${ext}.1.0.0 libcrypto${ext}.1.1 $pslibs/libmi.so
+-    patchelf --replace-needed libssl${ext}.1.0.0 libssl${ext}.1.1 $pslibs/libmi.so
+-  '' + lib.optionalString (!stdenv.isDarwin) ''
++  '' + lib.optionalString (stdenv.isLinux && stdenv.isx86_64) ''
++    patchelf --replace-needed libcrypto${ext}.1.0.0 libcrypto${ext} $pslibs/libmi.so
++    patchelf --replace-needed libssl${ext}.1.0.0 libssl${ext} $pslibs/libmi.so
++  '' + lib.optionalString stdenv.isLinux ''
+     patchelf --replace-needed liblttng-ust${ext}.0 liblttng-ust${ext}.1 $pslibs/libcoreclrtraceptprovider.so
+   '' + ''
+ 
