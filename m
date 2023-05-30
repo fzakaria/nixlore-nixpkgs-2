@@ -1,30 +1,43 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scikit-optimize: mark broken
-Date: Tue, 30 May 2023 13:34:54 +0000
-Message-ID: <235003.patch.172f721a57b5@nixpkgs.nixlore.dev>
-In-Reply-To: <235003@nixpkgs.nixlore.dev>
-References: <235003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.kmapper: mark broken
+Date: Tue, 30 May 2023 13:48:29 +0000
+Message-ID: <235004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235003/commits/172f721a57b5235b828d1f4cfee546ce3ecc7627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235004
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This library has not been updated since Oct 12, 2021 and has not kept up with numpy updates.
----
- pkgs/development/python-modules/scikit-optimize/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/scikit-optimize/default.nix b/pkgs/development/python-modules/scikit-optimize/default.nix
-index 91eb003987f7..9288ea3f55d6 100644
---- a/pkgs/development/python-modules/scikit-optimize/default.nix
-+++ b/pkgs/development/python-modules/scikit-optimize/default.nix
-@@ -39,5 +39,6 @@ buildPythonPackage rec {
-     homepage = "https://scikit-optimize.github.io/";
-     license = licenses.bsd3;
-     maintainers = [ maintainers.costrouc ];
-+    broken = true; # It will fix by https://github.com/scikit-optimize/scikit-optimize/pull/1123
-   };
- }
+This library has not been updated in over a year and a half and has not kept up with numpy updates.
+
+ZHF: #230712
+https://hydra.nixos.org/build/220636118
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235004
+base-commit: d960ef5911882d64d3a57358a438597b061f9f42
