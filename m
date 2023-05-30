@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-compass: 1.36.4 -> 1.37.0
-Date: Tue, 30 May 2023 08:32:57 +0000
-Message-ID: <234963.patch.3f6b022a4f74@nixpkgs.nixlore.dev>
-In-Reply-To: <234963@nixpkgs.nixlore.dev>
-References: <234963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] R,rPackages: R 4.2.3 -> 4.3.0
+Date: Tue, 30 May 2023 08:40:28 +0000
+Message-ID: <234958.c1568011950@nixpkgs.nixlore.dev>
+In-Reply-To: <234958@nixpkgs.nixlore.dev>
+References: <234958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234963/commits/3f6b022a4f74d3e6ca4981da67af5a2f3697870f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234958#issuecomment-1568011950
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mongodb-compass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/mongodb-compass/default.nix b/pkgs/tools/misc/mongodb-compass/default.nix
-index 01c446dbbe45..a1b42d4e2934 100644
---- a/pkgs/tools/misc/mongodb-compass/default.nix
-+++ b/pkgs/tools/misc/mongodb-compass/default.nix
-@@ -33,7 +33,7 @@ xorg,
- }:
- 
- let
--  version = "1.36.4";
-+  version = "1.37.0";
- 
-   rpath = lib.makeLibraryPath [
-     alsa-lib
-@@ -82,7 +82,7 @@ let
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://downloads.mongodb.com/compass/mongodb-compass_${version}_amd64.deb";
--        sha256 = "sha256-GAg5zj2ETXdXVfVwNvf4VjRVEHePNWf28xMDsTyjiEs=";
-+        sha256 = "sha256-SeglhwIKsxhmhA3rNcg6paSBwlB4a4Aiq9L2DFR9/d4=";
-       }
-     else
-       throw "MongoDB compass is not supported on ${stdenv.hostPlatform.system}";
+I've been using R 4.3.0 on my machines for a while now and it works well enough. I guess we'd have to merge this PR for Hydra to build all the updated R packages?
