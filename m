@@ -1,21 +1,33 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_neovimUtils.grammarToPlugin:_install_tree-sitte?= =?utf-8?q?r_grammars_for_neovim_=E2=80=A6?=
-Date: Tue, 30 May 2023 17:21:02 +0000
-Message-ID: <234993.c1568797526@nixpkgs.nixlore.dev>
-In-Reply-To: <234993@nixpkgs.nixlore.dev>
-References: <234993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dvc-data: 0.52.0 -> 0.53.0
+Date: Tue, 30 May 2023 17:22:33 +0000
+Message-ID: <235029.c1568799283@nixpkgs.nixlore.dev>
+In-Reply-To: <235029@nixpkgs.nixlore.dev>
+References: <235029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234993#issuecomment-1568797526
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235029#issuecomment-1568799283
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we sometimes dont want those queries
+Result of `nixpkgs-review pr 235029` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't think using `nvim-treesitter.grammarToPlugin` would include `nvim-treesitter` in the closure. It is just under the `nvim-treesitter` because IIRC putting parsers under the `parser` directory is a `nvim-treesitter` convention, but not a neovim one.
+  2 packages failed to build:
 
-> Having to run grammarToPlugin for every grammar is annoying. Maybe we can just create these plugins in vim/overrides.nix ?
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
 
-Isn't that what `nvim-treesitter.grammarPlugins` does?
+  10 packages built:
+
+- dvc
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist
+- python310Packages.dvc-data
+- python310Packages.dvc-data.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python311Packages.dvc-data
+- python311Packages.dvc-data.dist
