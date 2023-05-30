@@ -1,17 +1,16 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "hoidOS" <hoidOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddnet: 17.0 -> 17.0.2
-Date: Tue, 30 May 2023 09:47:45 +0000
-Message-ID: <234636.r1450548896@nixpkgs.nixlore.dev>
-In-Reply-To: <234636@nixpkgs.nixlore.dev>
-References: <234636@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: error: value is null while a Boolean was expected
+Date: Tue, 30 May 2023 09:49:49 +0000
+Message-ID: <234948.c1568135034@nixpkgs.nixlore.dev>
+In-Reply-To: <234948@nixpkgs.nixlore.dev>
+References: <234948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234636#pullrequestreview-1450548896
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234948#issuecomment-1568135034
+X-GitHub-Login: hoidOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+I see. I have changed the input to `nixpkgs-unstable` from `nixos-unstable` and the error is gone. I guess the fix is not merged yet into `nixos-unstable`.
+Thanks @berberman
