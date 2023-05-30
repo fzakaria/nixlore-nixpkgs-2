@@ -1,17 +1,17 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unityhub unusable on stable(2.3.2) and unstable(3.4.2) versions
-Date: Tue, 30 May 2023 02:12:28 +0000
-Message-ID: <234801.c1567671966@nixpkgs.nixlore.dev>
-In-Reply-To: <234801@nixpkgs.nixlore.dev>
-References: <234801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.84.0 -> 1.84.1
+Date: Tue, 30 May 2023 02:27:04 +0000
+Message-ID: <234842.r1449985887@nixpkgs.nixlore.dev>
+In-Reply-To: <234842@nixpkgs.nixlore.dev>
+References: <234842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234801#issuecomment-1567671966
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234842#pullrequestreview-1449985887
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#217326 might also be related. 
+Approved.
 
-For the issue on the latest Unity Hub, can you also send the log file at `~/.config/unityhub/logs/info-log.json`, after attempting to login?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
