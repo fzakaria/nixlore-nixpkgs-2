@@ -1,39 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] terraform-providers.scaleway: 2.19.0 -> 2.20.0
-Date: Tue, 30 May 2023 03:11:06 +0000
-Message-ID: <234918.patch.15b55f89753a@nixpkgs.nixlore.dev>
-In-Reply-To: <234918@nixpkgs.nixlore.dev>
-References: <234918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: convert *Flags to a list
+Date: Tue, 30 May 2023 03:12:27 +0000
+Message-ID: <234901.merged.1685416347@nixpkgs.nixlore.dev>
+In-Reply-To: <234901@nixpkgs.nixlore.dev>
+References: <234901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234918/commits/15b55f89753abf40e01da8bcaabb2d5291bb6ad4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234901
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 95bcf91e59b6..a54ac99b362b 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -963,13 +963,13 @@
-     "vendorHash": null
-   },
-   "scaleway": {
--    "hash": "sha256-ZZu8rePMIuQArXI3P/S9rGxw7LU8g3qbJYFpSJ32KJQ=",
-+    "hash": "sha256-+WNvmkQvqupSYQDlY/57nyaV6kH2wvQLsb+uAJuGaaw=",
-     "homepage": "https://registry.terraform.io/providers/scaleway/scaleway",
-     "owner": "scaleway",
-     "repo": "terraform-provider-scaleway",
--    "rev": "v2.19.0",
-+    "rev": "v2.20.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-TTQXAX8M9w0RUDVevt4OpPB32R2GFjsvCn1j+SJgZZs="
-+    "vendorHash": "sha256-dSnq0iU1ANuOyTNZQfy7FRjEIL2HG2ZJFNTe6iaBe5U="
-   },
-   "secret": {
-     "hash": "sha256-MmAnA/4SAPqLY/gYcJSTnEttQTsDd2kEdkQjQj6Bb+A=",
+Merged into master as 9362b60a80bae5439f375275520862243efeac47.
