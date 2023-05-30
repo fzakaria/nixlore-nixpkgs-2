@@ -1,40 +1,87 @@
-From: "polarmutex" <polarmutex@users.noreply.github.com>
+From: "Brian Ryall" <brian@brianryall.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] add mdformat plugins
-Date: Tue, 30 May 2023 02:58:52 +0000
-Message-ID: <234916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mdformat-tables:init at v0.4.1
+Date: Tue, 30 May 2023 02:58:53 +0000
+Message-ID: <234916.patch.c60a6c361322@nixpkgs.nixlore.dev>
+In-Reply-To: <234916@nixpkgs.nixlore.dev>
+References: <234916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234916/commits/c60a6c361322b01381028657ae346df2b200cc53
 X-GitHub-Login: polarmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
- previous prs (#198094 #198095 #198096 #198098) but I have not seen any trackion in some time and would like to see these added to nixpkgs
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234916
-base-commit: f97bd7fa1f29d9b8b94812e7faf8e5bbf981fffa
+ .../mdformat-tables/default.nix               | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mdformat-tables/default.nix
+
+diff --git a/pkgs/development/python-modules/mdformat-tables/default.nix b/pkgs/development/python-modules/mdformat-tables/default.nix
+new file mode 100644
+index 000000000000..64d921b34f6a
+--- /dev/null
++++ b/pkgs/development/python-modules/mdformat-tables/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, flit-core
++, markdown-it-py
++, pytestCheckHook
++, mdformat
++,
++}:
++buildPythonPackage rec {
++  pname = "mdformat-tables";
++  version = "0.4.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.6.1";
++
++  src = fetchFromGitHub {
++    owner = "executablebooks";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-Q61GmaRxjxJh9GjyR8QCZOH0njFUtAWihZ9lFQJ2nQQ=";
++  };
++
++  nativeBuildInputs = [
++    flit-core
++  ];
++
++  propagatedBuildInputs = [
++    markdown-it-py
++    mdformat
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "mdformat_tables"
++  ];
++
++  meta = with lib; {
++    description = "An mdformat plugin for rendering tables";
++    homepage = "https://github.com/executablebooks/mdformat-tables";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ polarmutex ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 718d366e58a3..bd4a58c1891d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6106,6 +6106,8 @@ self: super: with self; {
+ 
+   mdformat = callPackage ../development/python-modules/mdformat { };
+ 
++  mdformat-tables = callPackage ../development/python-modules/mdformat-tables { };
++
+   mdit-py-plugins = callPackage ../development/python-modules/mdit-py-plugins { };
+ 
+   mdurl = callPackage ../development/python-modules/mdurl { };
