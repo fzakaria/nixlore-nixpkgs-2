@@ -1,22 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy.sh: use dynamic user + add defaults
-Date: Tue, 30 May 2023 14:13:39 +0000
-Message-ID: <234811.rc1210344658@nixpkgs.nixlore.dev>
-In-Reply-To: <234811.patch.0d556baa1b71@nixpkgs.nixlore.dev>
-References: <234811@nixpkgs.nixlore.dev> <234811.patch.0d556baa1b71@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-23.05] ghc: 9.2.7 -> 9.2.8
+Date: Tue, 30 May 2023 14:13:40 +0000
+Message-ID: <235009.c1568511931@nixpkgs.nixlore.dev>
+In-Reply-To: <235009@nixpkgs.nixlore.dev>
+References: <235009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234811#discussion_r1210344658
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235009#issuecomment-1568511931
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
-> @@ -74,6 +83,7 @@ in
->            User = cfg.user;
->            StateDirectory = "ntfy-sh";
->  
-> +          DynamicUser = true;
-
-Is this still useful ?
+I think we can and should take it into the next cycle.
