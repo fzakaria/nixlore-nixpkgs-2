@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.11] openssl_1_1: 1.1.1t -> 1.1.1u
-Date: Tue, 30 May 2023 19:34:34 +0000
-Message-ID: <235017.merged.1685475274@nixpkgs.nixlore.dev>
-In-Reply-To: <235017@nixpkgs.nixlore.dev>
-References: <235017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-telegram: 0.13.0 -> 0.14.0, python3Packages.mautrix: 0.19.14 -> 0.19.16
+Date: Tue, 30 May 2023 19:34:36 +0000
+Message-ID: <234575.c1568976152@nixpkgs.nixlore.dev>
+In-Reply-To: <234575@nixpkgs.nixlore.dev>
+References: <234575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235017
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234575#issuecomment-1568976152
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.11 as cff8886a4083aad1376502904a6c169a75db9e7c.
+Result of `nixpkgs-review pr 234575` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- mautrix-facebook
+- mautrix-facebook.dist
+- mautrix-googlechat
+- mautrix-googlechat.dist
+- mautrix-signal
+- mautrix-signal.dist
+- mautrix-telegram
+- mautrix-telegram.dist
+- python310Packages.mautrix (python310Packages.mautrix-appservice)
+- python310Packages.mautrix.dist (python310Packages.mautrix-appservice.dist)
+- python311Packages.mautrix (python311Packages.mautrix-appservice)
+- python311Packages.mautrix.dist (python311Packages.mautrix-appservice.dist)
