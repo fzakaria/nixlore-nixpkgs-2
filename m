@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: 3.0.8 -> 3.0.9
-Date: Tue, 30 May 2023 20:32:19 +0000
-Message-ID: <235006.c1569055115@nixpkgs.nixlore.dev>
-In-Reply-To: <235006@nixpkgs.nixlore.dev>
-References: <235006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ntfy.sh: use dynamic user + add defaults
+Date: Tue, 30 May 2023 20:47:27 +0000
+Message-ID: <234811.c1569079702@nixpkgs.nixlore.dev>
+In-Reply-To: <234811@nixpkgs.nixlore.dev>
+References: <234811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235006#issuecomment-1569055115
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234811#issuecomment-1569079702
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.05`:
-- #235057
+@ofborg test ntfy-sh
