@@ -1,42 +1,66 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qt-{5,6}.qtbase: fix build after Darwin stdenv bump
-Date: Tue, 30 May 2023 00:10:55 +0000
-Message-ID: <234900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt5.qtbase: fix build after Darwin stdenv bump
+Date: Tue, 30 May 2023 00:10:56 +0000
+Message-ID: <234900.patch.d7411c12c12e@nixpkgs.nixlore.dev>
+In-Reply-To: <234900@nixpkgs.nixlore.dev>
+References: <234900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234900/commits/d7411c12c12eb6ffbae9d31870f6373553ea4ae1
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qt-{5,6}.qtbase: fix build after Darwin stdenv bump
-
-###### Description of changes
-
-This is targeting master because it shouldn’t cause any rebuilds, but I can retarget staging anyway if that would be preferred. I tested these changes using my local branch, which is waiting on #234859 before I submit the PR for the rework.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When the Darwin stdenv is updated to LLVM 15+, it will switch to
+cctools-llvm. The ranlib it provides does not require
+`-no_warning_for_no_symbols` or support `-s`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/234900
-base-commit: 58c85835512b0db938600b6fe13cc3e3dc4b364e
+ .../libraries/qt-5/5.15/default.nix           |  3 +++
+ .../0015-cctools-llvm-ranlib.patch            | 23 +++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0015-cctools-llvm-ranlib.patch
+
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 5f8290090383..9caa514ce763 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -36,6 +36,9 @@ let
+       ./qtbase.patch.d/0012-qtbase-tbd-frameworks.patch
+ 
+       ./qtbase.patch.d/0014-aarch64-darwin.patch
++    ] ++ lib.optionals (stdenv.isDarwin && lib.hasPrefix "cctools-llvm" (lib.getName darwin.cctools)) [
++      # When the Darwin stdenv uses llvm-ranlib, it does not support/need -no_warning_for_no_symbols
++      ./qtbase.patch.d/0015-cctools-llvm-ranlib.patch
+     ] ++ [
+       ./qtbase.patch.d/0003-qtbase-mkspecs.patch
+       ./qtbase.patch.d/0004-qtbase-replace-libdir.patch
+diff --git a/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0015-cctools-llvm-ranlib.patch b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0015-cctools-llvm-ranlib.patch
+new file mode 100644
+index 000000000000..c07abbb019f7
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0015-cctools-llvm-ranlib.patch
+@@ -0,0 +1,23 @@
++diff --git a/mkspecs/common/mac.conf b/mkspecs/common/mac.conf
++index 61bea952b2..eb7622974a 100644
++--- a/mkspecs/common/mac.conf
+++++ b/mkspecs/common/mac.conf
++@@ -47,5 +47,5 @@ QMAKE_STRIP             = $${CROSS_COMPILE}strip
++ QMAKE_STRIPFLAGS_LIB   += -S -x
++ 
++ QMAKE_AR                = $${CROSS_COMPILE}ar cq
++-QMAKE_RANLIB            = $${CROSS_COMPILE}ranlib -s
+++QMAKE_RANLIB            = $${CROSS_COMPILE}ranlib
++ QMAKE_NM                = $${CROSS_COMPILE}nm -P
++diff --git a/mkspecs/features/mac/no_warn_empty_obj_files.prf b/mkspecs/features/mac/no_warn_empty_obj_files.prf
++index 598938ab12..7d75fa566d 100644
++--- a/mkspecs/features/mac/no_warn_empty_obj_files.prf
+++++ b/mkspecs/features/mac/no_warn_empty_obj_files.prf
++@@ -1,7 +1,2 @@
++-# Prevent warnings about object files without any symbols. This is a common
++-# thing in Qt as we tend to build files unconditionally, and then use ifdefs
++-# to compile out parts that are not relevant.
++-QMAKE_RANLIB += -no_warning_for_no_symbols
++-
++ # We have to tell 'ar' to not run ranlib by itself
++ QMAKE_AR += -S
