@@ -1,20 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy.sh: use dynamic user + add defaults
-Date: Wed, 31 May 2023 01:15:17 +0000
-Message-ID: <234811.c1569350328@nixpkgs.nixlore.dev>
-In-Reply-To: <234811@nixpkgs.nixlore.dev>
-References: <234811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] libreoffice-still: 7.4.6.2 -> 7.4.7.2, libreoffice-fresh 7.5.2.2 -> 7.5.4.1
+Date: Wed, 31 May 2023 02:00:20 +0000
+Message-ID: <234992.merged.1685498420@nixpkgs.nixlore.dev>
+In-Reply-To: <234992@nixpkgs.nixlore.dev>
+References: <234992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234811#issuecomment-1569350328
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234992
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JulienMalka the test is failing on
-```
-ile "/nix/store/pvlfvg0zm1v19qgjvadvzm7h9hm3jzs5-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/machine.py", line 706, in wait_for_open_port
-```
-I don't think there is anything wrong with this PR though. I've just deployed it to make sure it worked well.
-Are you comfortable if we merge or do you want to try something ?
+Merged into release-23.05 as 8c11bacbe0b6c9a9556920468d28b0d27eb79e63.
