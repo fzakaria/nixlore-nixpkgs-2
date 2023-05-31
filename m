@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: mainline 1437 -> 1452, early access 3596 -> 3621
-Date: Wed, 31 May 2023 02:05:59 +0000
-Message-ID: <235008.merged.1685498759@nixpkgs.nixlore.dev>
-In-Reply-To: <235008@nixpkgs.nixlore.dev>
-References: <235008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] writeTextFile: only accept boolean `executable` overrides
+Date: Wed, 31 May 2023 02:31:17 +0000
+Message-ID: <235001.c1569407587@nixpkgs.nixlore.dev>
+In-Reply-To: <235001@nixpkgs.nixlore.dev>
+References: <235001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235008
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235001#issuecomment-1569407587
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f07ba9c5fbbeaf2636382abd5ea19eb91ed19d99.
+I do not really see the point for such a mass rebuild. Just reverting the previous one is enough.
+Also as @ncfavier says, other phases, probably defined by users, may access `executable` at runtime. Moving `executable` into eval-time would break them.
