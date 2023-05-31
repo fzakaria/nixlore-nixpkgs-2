@@ -1,36 +1,43 @@
 From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] filebot: 5.0.2 -> 5.0.3
-Date: Wed, 31 May 2023 13:02:25 +0000
-Message-ID: <235198.patch.450d3f71238b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] filebot: use finalAttrs pattern with mkDerivation instead of rec
+Date: Wed, 31 May 2023 13:02:26 +0000
+Message-ID: <235198.patch.3085e2422581@nixpkgs.nixlore.dev>
 In-Reply-To: <235198@nixpkgs.nixlore.dev>
 References: <235198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235198/commits/450d3f71238b8bd717442f99510a8a85508b3019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235198/commits/3085e24225814cee433d975233a7db18cebad1e9
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/filebot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/filebot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/video/filebot/default.nix b/pkgs/applications/video/filebot/default.nix
-index 09f99f400aa6..0c0d07d1eaf7 100644
+index 0c0d07d1eaf7..f281515c602d 100644
 --- a/pkgs/applications/video/filebot/default.nix
 +++ b/pkgs/applications/video/filebot/default.nix
-@@ -9,11 +9,11 @@ let
+@@ -7,12 +7,12 @@ let
+     url = "https://search.maven.org/remotecontent?filepath=com/googlecode/lanterna/lanterna/3.1.1/lanterna-3.1.1.jar";
+     hash = "sha256-7zxCeXYW5v9ritnvkwRpPKdgSptCmkT3HJOaNgQHUmQ=";
    };
- in stdenv.mkDerivation rec {
+-in stdenv.mkDerivation rec {
++in stdenv.mkDerivation (finalAttrs: {
    pname = "filebot";
--  version = "5.0.2";
-+  version = "5.0.3";
+   version = "5.0.3";
  
    src = fetchurl {
-     url = "https://web.archive.org/web/20230418205553/https://get.filebot.net/filebot/FileBot_${version}/FileBot_${version}-portable.tar.xz";
--    hash = "sha256-XnzBXZy/gNA8qf7XairoviRmdQiXHbW19BgbHL52SP0=";
-+    hash = "sha256-8FTmR+ztR2ugPcgHvfwyh9yfxPiUJdeAVvjjl5cQCy0=";
+-    url = "https://web.archive.org/web/20230418205553/https://get.filebot.net/filebot/FileBot_${version}/FileBot_${version}-portable.tar.xz";
++    url = "https://web.archive.org/web/20230418205553/https://get.filebot.net/filebot/FileBot_${finalAttrs.version}/FileBot_${finalAttrs.version}-portable.tar.xz";
+     hash = "sha256-8FTmR+ztR2ugPcgHvfwyh9yfxPiUJdeAVvjjl5cQCy0=";
    };
  
-   unpackPhase = "tar xvf $src";
+@@ -60,4 +60,4 @@ in stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ gleber felschr ];
+     platforms = platforms.linux;
+   };
+-}
++})
