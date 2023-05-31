@@ -1,41 +1,41 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rome: 12.1.0 -> 12.1.3
-Date: Wed, 31 May 2023 13:08:33 +0000
-Message-ID: <235200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rome: add passthru.updateScript
+Date: Wed, 31 May 2023 13:08:34 +0000
+Message-ID: <235200.patch.53141d5fd723@nixpkgs.nixlore.dev>
+In-Reply-To: <235200@nixpkgs.nixlore.dev>
+References: <235200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235200/commits/53141d5fd72376a1c0d9cc35262fe2b88bd110e7
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates rome to 12.1.3 & adds `passthru.updateScript`.
-[Changelog](https://github.com/rome/tools/blob/cli/v12.1.3/CHANGELOG.md)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235200
-base-commit: 8f9c0b433f408857004f67b97b23312779ea521d
+ pkgs/development/tools/rome/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/tools/rome/default.nix b/pkgs/development/tools/rome/default.nix
+index 9dd2b7067a0f..bf9eadbde527 100644
+--- a/pkgs/development/tools/rome/default.nix
++++ b/pkgs/development/tools/rome/default.nix
+@@ -4,6 +4,7 @@
+ , pkg-config
+ , stdenv
+ , darwin
++, nix-update-script
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -43,6 +44,10 @@ rustPlatform.buildRustPackage rec {
+     "--skip commands::check::fs_error_dereferenced_symlink"
+   ];
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex" "cli%2Fv(.*)" ];
++  };
++
+   meta = with lib; {
+     description = "A formatter, linter, bundler, and more for JavaScript, TypeScript, JSON, HTML, Markdown, and CSS";
+     homepage = "https://rome.tools";
