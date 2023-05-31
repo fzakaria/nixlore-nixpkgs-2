@@ -1,31 +1,17 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] catboost: add natsukium to maintainers
-Date: Wed, 31 May 2023 16:15:00 +0000
-Message-ID: <235226.patch.0b93e5623768@nixpkgs.nixlore.dev>
-In-Reply-To: <235226@nixpkgs.nixlore.dev>
-References: <235226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod: 6.1.30 -> 6.1.31, 6.3.3 -> 6.3.5
+Date: Wed, 31 May 2023 16:34:08 +0000
+Message-ID: <235215.r1453686561@nixpkgs.nixlore.dev>
+In-Reply-To: <235215@nixpkgs.nixlore.dev>
+References: <235215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235226/commits/0b93e56237687efe526ab2a595356debee9da50c
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235215#pullrequestreview-1453686561
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/catboost/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/development/libraries/catboost/default.nix b/pkgs/development/libraries/catboost/default.nix
-index 713e705911bb..fc18eef2ca89 100644
---- a/pkgs/development/libraries/catboost/default.nix
-+++ b/pkgs/development/libraries/catboost/default.nix
-@@ -107,7 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = licenses.asl20;
-     platforms = platforms.unix;
-     homepage = "https://catboost.ai";
--    maintainers = with maintainers; [ PlushBeaver ];
-+    maintainers = with maintainers; [ PlushBeaver natsukium ];
-     mainProgram = "catboost";
-   };
- })
+6.3.4 broke my audio and I'm not sure 6.3.5 has fixed it. I don't think that should ship to users. Soonest I could re-test would be this weekend.
