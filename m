@@ -1,68 +1,198 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.catboost: 1.0.5 -> 1.2.2; build with cmake
-Date: Wed, 31 May 2023 16:14:57 +0000
-Message-ID: <235226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] catboost: init at 1.2.2
+Date: Wed, 31 May 2023 16:14:58 +0000
+Message-ID: <235226.patch.08b7a4640267@nixpkgs.nixlore.dev>
+In-Reply-To: <235226@nixpkgs.nixlore.dev>
+References: <235226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235226/commits/08b7a46402675117dc335f922a32bccc6c05756d
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Diff: https://github.com/catboost/catboost/compare/v1.0.5...v1.2.2
-Changelog: https://github.com/catboost/catboost/releases/tag/v1.2.2
-
-> CatBoost's build system has been switched from Ya Make (Yandex's build system) to [CMake](https://cmake.org/). This means more transparency in the build process and more familiar tools for Open Source developers.
-For now it is possible to build CatBoost for:
-Linux on x86-64 with or without CUDA
-Linux on aarch64 with or without CUDA
-macOS on x86-64 and arm64, including creating universal binaries
-Windows on x86-64 with or without CUDA
-Android (only model applier) on [All supported ABIs](https://developer.android.com/ndk/guides/abis).
-
-Following @nviets suggestion in #208317, I split the cli application and shared libraries into separate packages.
-I have successfully built cli and python-module.
-
-The rest of the tasks are
-- [x] build on other than `x86_64-linux`
-  - [x] `aarch64-linux`
-  - [x] `x86_64-darwin`
-  - [x] `aarch64-darwin`
-- [x] build with cuda
-
-Skip in this PR
-- [ ] ~~build the R libraries~~
-
-I'm not familiar with JVM.
-- [ ] ~~build the JVM libraries~~
-- [ ] ~~build the spark libraries~~
-
-cc @veprbl @PlushBeaver
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235226
-base-commit: 4d4ead7e6be5572bef18be489e2bbe5ebe7dbfbc
+ .../libraries/catboost/default.nix            | 113 ++++++++++++++++++
+ .../libraries/catboost/remove-conan.patch     |  34 ++++++
+ pkgs/top-level/all-packages.nix               |   6 +
+ 3 files changed, 153 insertions(+)
+ create mode 100644 pkgs/development/libraries/catboost/default.nix
+ create mode 100644 pkgs/development/libraries/catboost/remove-conan.patch
+
+diff --git a/pkgs/development/libraries/catboost/default.nix b/pkgs/development/libraries/catboost/default.nix
+new file mode 100644
+index 000000000000..713e705911bb
+--- /dev/null
++++ b/pkgs/development/libraries/catboost/default.nix
+@@ -0,0 +1,113 @@
++{ lib
++, config
++, stdenv
++, fetchFromGitHub
++, cmake
++, libiconv
++, llvmPackages
++, ninja
++, openssl
++, python3Packages
++, ragel
++, yasm
++, zlib
++, cudaSupport ? config.cudaSupport
++, cudaPackages ? {}
++, pythonSupport ? false
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "catboost";
++  version = "1.2.2";
++
++  src = fetchFromGitHub {
++    owner = "catboost";
++    repo = "catboost";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-A1zCIqPOW21dHKBQHRtS+/sstZ2o6F8k71lmJFGn0+g=";
++  };
++
++  patches = [
++    ./remove-conan.patch
++  ];
++
++  postPatch = ''
++    substituteInPlace cmake/common.cmake \
++      --replace  "\''${RAGEL_BIN}" "${ragel}/bin/ragel" \
++      --replace "\''${YASM_BIN}" "${yasm}/bin/yasm"
++
++    shopt -s globstar
++    for cmakelists in **/CMakeLists.*; do
++      sed -i "s/OpenSSL::OpenSSL/OpenSSL::SSL/g" $cmakelists
++      ${lib.optionalString (lib.versionOlder cudaPackages.cudaVersion "11.8") ''
++        sed -i 's/-gencode=arch=compute_89,code=sm_89//g' $cmakelists
++        sed -i 's/-gencode=arch=compute_90,code=sm_90//g' $cmakelists
++      ''}
++    done
++  '';
++
++  outputs = [ "out" "dev" ];
++
++  nativeBuildInputs = [
++    cmake
++    llvmPackages.bintools
++    ninja
++    (python3Packages.python.withPackages (ps: with ps; [ six ]))
++    ragel
++    yasm
++  ] ++ lib.optionals cudaSupport (with cudaPackages; [
++    cuda_nvcc
++  ]);
++
++  buildInputs = [
++    openssl
++    zlib
++  ] ++ lib.optionals stdenv.isDarwin [
++    libiconv
++  ] ++ lib.optionals cudaSupport (with cudaPackages; [
++    cuda_cudart
++    cuda_cccl
++    libcublas
++  ]);
++
++  env = {
++    CUDAHOSTCXX = lib.optionalString cudaSupport "${stdenv.cc}/bin/cc";
++    NIX_CFLAGS_LINK = lib.optionalString stdenv.isLinux "-fuse-ld=lld";
++    NIX_LDFLAGS = "-lc -lm";
++  };
++
++  cmakeFlags = [
++    "-DCMAKE_BINARY_DIR=$out"
++    "-DCMAKE_POSITION_INDEPENDENT_CODE=on"
++    "-DCATBOOST_COMPONENTS=app;libs${lib.optionalString pythonSupport ";python-package"}"
++  ] ++ lib.optionals cudaSupport [
++    "-DHAVE_CUDA=on"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $dev
++    cp -r catboost $dev
++    install -Dm555 catboost/app/catboost -t $out/bin
++    install -Dm444 catboost/libs/model_interface/static/lib/libmodel_interface-static-lib.a -t $out/lib
++    install -Dm444 catboost/libs/model_interface/libcatboostmodel${stdenv.hostPlatform.extensions.sharedLibrary} -t $out/lib
++    install -Dm444 catboost/libs/train_interface/libcatboost${stdenv.hostPlatform.extensions.sharedLibrary} -t $out/lib
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "High-performance library for gradient boosting on decision trees";
++    longDescription = ''
++      A fast, scalable, high performance Gradient Boosting on Decision Trees
++      library, used for ranking, classification, regression and other machine
++      learning tasks for Python, R, Java, C++. Supports computation on CPU and GPU.
++    '';
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    homepage = "https://catboost.ai";
++    maintainers = with maintainers; [ PlushBeaver ];
++    mainProgram = "catboost";
++  };
++})
+diff --git a/pkgs/development/libraries/catboost/remove-conan.patch b/pkgs/development/libraries/catboost/remove-conan.patch
+new file mode 100644
+index 000000000000..6f96b7989a58
+--- /dev/null
++++ b/pkgs/development/libraries/catboost/remove-conan.patch
+@@ -0,0 +1,34 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index becd2ad03c..7e3c8c99b1 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -27,7 +27,6 @@ cmake_policy(SET CMP0104 OLD)
++ 
++ include(cmake/archive.cmake)
++ include(cmake/common.cmake)
++-include(cmake/conan.cmake)
++ include(cmake/cuda.cmake)
++ include(cmake/cython.cmake)
++ include(cmake/fbs.cmake)
++@@ -37,21 +36,6 @@ include(cmake/recursive_library.cmake)
++ include(cmake/swig.cmake)
++ include(cmake/global_vars.cmake)
++ 
++-if (CMAKE_CROSSCOMPILING)
++-  include(${CMAKE_BINARY_DIR}/conan_paths.cmake)
++-else()
++-  conan_cmake_autodetect(settings)
++-  conan_cmake_install(
++-    PATH_OR_REFERENCE ${CMAKE_SOURCE_DIR}
++-    INSTALL_FOLDER ${CMAKE_BINARY_DIR}
++-    BUILD missing
++-    REMOTE conancenter
++-    SETTINGS ${settings}
++-      ENV "CONAN_CMAKE_GENERATOR=${CMAKE_GENERATOR}"
++-      CONF "tools.cmake.cmaketoolchain:generator=${CMAKE_GENERATOR}"
++-  )
++-endif()
++-
++ if (CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR STREQUAL "x86_64" AND NOT HAVE_CUDA)
++   include(CMakeLists.linux-x86_64.txt)
++ elseif (CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR STREQUAL "x86_64" AND HAVE_CUDA)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eb2c97d720fb..f44b03954477 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20899,6 +20899,12 @@ with pkgs;
+ 
+   captive-browser = callPackage ../applications/networking/browsers/captive-browser { };
+ 
++  catboost = callPackage ../development/libraries/catboost {
++    # catboost requires clang 12+ for build
++    # after bumping the default version of llvm, check for compatibility with the cuda backend and pin it.
++    inherit (llvmPackages_12) stdenv;
++  };
++
+   ndn-cxx = callPackage ../development/libraries/ndn-cxx { };
+ 
+   ndn-tools = callPackage ../tools/networking/ndn-tools { };
