@@ -1,38 +1,103 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alephone: 1.6.1 -> 1.6.2
-Date: Wed, 31 May 2023 17:48:37 +0000
-Message-ID: <235239.patch.4552c2345321@nixpkgs.nixlore.dev>
-In-Reply-To: <235239@nixpkgs.nixlore.dev>
-References: <235239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.vim-advanced-sorters: init at 2021-11-21
+Date: Wed, 31 May 2023 17:50:03 +0000
+Message-ID: <235237.c1570658586@nixpkgs.nixlore.dev>
+In-Reply-To: <235237@nixpkgs.nixlore.dev>
+References: <235237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235239/commits/4552c2345321f941bf5b554914e600053964a01f
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235237#issuecomment-1570658586
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/alephone/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 235237` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/alephone/default.nix b/pkgs/games/alephone/default.nix
-index 03388ae289e1..1bf732e446bf 100644
---- a/pkgs/games/alephone/default.nix
-+++ b/pkgs/games/alephone/default.nix
-@@ -7,12 +7,12 @@ let
-   self = stdenv.mkDerivation rec {
-     outputs = [ "out" "icons" ];
-     pname = "alephone";
--    version = "1.6.1";
-+    version = "1.6.2";
- 
-     src = fetchurl {
--      url = let date = "20230119";
-+      url = let date = "20230529";
-       in "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-${date}/AlephOne-${date}.tar.bz2";
--      sha256 = "sha256-rC9RfWUolsKjKGsJaGj0PaO+J4HNF/gQhd56XapcMCY=";
-+      sha256 = "sha256-UqhZvOMOxU4W0eLRRTQvGXaqTpWD5KIdXULClHW7Iyc=";
-     };
- 
-     nativeBuildInputs = [ pkg-config icoutils ];
+  1 package marked as broken and skipped:
+
+- lua54Packages.sqlite
+
+  81 packages built:
+
+- lua51Packages.sqlite
+- lua52Packages.sqlite
+- lua53Packages.sqlite
+- luajitPackages.sqlite
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.LazyVim
+- vimPlugins.SpaceVim
+- vimPlugins.autosave-nvim
+- vimPlugins.barbar-nvim
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.compiler-explorer-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.crates-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.fuzzy-nvim
+- vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.go-nvim
+- vimPlugins.harpoon
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lir-nvim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.luasnip
+- vimPlugins.monokai-pro-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogen
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest-rspec
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvchad-extensions
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.cuda
+- vimPlugins.nvim-treesitter-parsers.gitcommit
+- vimPlugins.nvim-treesitter-parsers.glsl
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.nvim-treesitter-parsers.hlsl
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.supercollider
+- vimPlugins.octo-nvim
+- vimPlugins.orgmode
+- vimPlugins.playground
+- vimPlugins.plenary-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rnvimr
+- vimPlugins.sg-nvim
+- vimPlugins.ssr
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.unison
+- vimPlugins.vim-AdvancedSorters
+- vimPlugins.vim-code-dark
+- vimPlugins.vim-go
+- vimPlugins.vim-which-key
