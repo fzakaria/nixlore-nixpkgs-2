@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antidote: init at 1.8.6
-Date: Wed, 31 May 2023 20:57:27 +0000
-Message-ID: <234462.r1454147945@nixpkgs.nixlore.dev>
-In-Reply-To: <234462@nixpkgs.nixlore.dev>
-References: <234462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noson: init at 5.4.1
+Date: Wed, 31 May 2023 21:03:50 +0000
+Message-ID: <234210.c1570951864@nixpkgs.nixlore.dev>
+In-Reply-To: <234210@nixpkgs.nixlore.dev>
+References: <234210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234462#pullrequestreview-1454147945
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234210#issuecomment-1570951864
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/61
