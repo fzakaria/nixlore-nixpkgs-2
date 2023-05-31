@@ -1,62 +1,17 @@
-From: "Et7f3" <cadeaudeelie@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocaml-ng.ocamlPackages.utop: 2.10.0 -> 2.12.1
-Date: Wed, 31 May 2023 15:21:31 +0000
-Message-ID: <235218.patch.be759cc30715@nixpkgs.nixlore.dev>
-In-Reply-To: <235218@nixpkgs.nixlore.dev>
-References: <235218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tellico: 3.4.6 -> 3.5
+Date: Wed, 31 May 2023 15:22:42 +0000
+Message-ID: <235194.r1453530155@nixpkgs.nixlore.dev>
+In-Reply-To: <235194@nixpkgs.nixlore.dev>
+References: <235194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235218/commits/be759cc3071543f774ab577db68d3fb7ccb6c11a
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235194#pullrequestreview-1453530155
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/utop/default.nix | 26 +++----------------
- 1 file changed, 4 insertions(+), 22 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
-index 0afaff264947..e1a739e999e0 100644
---- a/pkgs/development/tools/ocaml/utop/default.nix
-+++ b/pkgs/development/tools/ocaml/utop/default.nix
-@@ -3,35 +3,17 @@
- , zed, logs, lwt, react, lwt_react
- }:
- 
--let
--  switch =
--    if lib.versionAtLeast ocaml.version "4.08"
--    then
--      {
--        version = "2.10.0";
--        sha256 = "sha256-R10WovnqYcYCrDJnPuIQx2zHaPchSYfXDAaVMsJ4LQA=";
--        duneVersion = "3";
--        propagatedBuildInputs = [ findlib lambda-term zed logs ];
--      }
--    else
--      {
--        version = "2.9.2";
--        sha256 = "sha256-kvFBCe69TRQIWvZV47SH7ISus9k8afGRw5WLKzKqw08=";
--        duneVersion = "2";
--        propagatedBuildInputs = [ lambda-term ];
--      };
--in
--
- buildDunePackage rec {
-   pname = "utop";
- 
--  inherit (switch) version duneVersion propagatedBuildInputs;
-+  version = "2.12.1";
-+  propagatedBuildInputs = [ findlib lambda-term zed logs ];
- 
--  minimalOCamlVersion = "4.03";
-+  minimalOCamlVersion = "4.08";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml-community/utop/releases/download/${version}/utop-${version}.tbz";
--    sha256 = switch.sha256;
-+    sha256 = "sha256-Z6S3pUE4RY5Q7keRUVSQuzkikewWgM+sRLgcR+8bIlM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper cppo ];
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
