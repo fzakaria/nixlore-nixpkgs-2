@@ -1,15 +1,15 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rss-bridge: 2022-06-14 -> 2023-03-22
-Date: Mon, 29 May 2023 14:27:48 +0000
-Message-ID: <223066.c1567211424@nixpkgs.nixlore.dev>
-In-Reply-To: <223066@nixpkgs.nixlore.dev>
-References: <223066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpbench: init at 1.2.10
+Date: Wed, 31 May 2023 09:30:52 +0000
+Message-ID: <223365.c1569833801@nixpkgs.nixlore.dev>
+In-Reply-To: <223365@nixpkgs.nixlore.dev>
+References: <223365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223066#issuecomment-1567211424
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223365#issuecomment-1569833801
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing I'm aware of.
+Closing this PR since it has been included in #225401
