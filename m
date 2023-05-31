@@ -1,40 +1,44 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] surrealdb-migrations: 0.9.5 -> 0.9.8
-Date: Wed, 31 May 2023 11:52:44 +0000
-Message-ID: <235191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] surrealdb-migrations: 0.9.5 -> 0.9.8
+Date: Wed, 31 May 2023 11:52:45 +0000
+Message-ID: <235191.patch.be4311698f8c@nixpkgs.nixlore.dev>
+In-Reply-To: <235191@nixpkgs.nixlore.dev>
+References: <235191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235191/commits/be4311698f8cab379fa6cf7ceee1c7b4d01a76ab
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-simple update (it adds a branching feature).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235191
-base-commit: 8ae7e58981901668f23fe2d931e8f71cec831017
+ .../tools/database/surrealdb-migrations/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/database/surrealdb-migrations/default.nix b/pkgs/development/tools/database/surrealdb-migrations/default.nix
+index cc7254345d98..e612be2d1f2f 100644
+--- a/pkgs/development/tools/database/surrealdb-migrations/default.nix
++++ b/pkgs/development/tools/database/surrealdb-migrations/default.nix
+@@ -10,7 +10,7 @@
+ 
+ let
+   pname = "surrealdb-migrations";
+-  version = "0.9.5";
++  version = "0.9.8";
+ in
+ rustPlatform.buildRustPackage rec {
+   inherit pname version;
+@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage rec {
+     owner = "Odonno";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-raDWqdOid4WSl6Ads8dmh7KI6NMWZrSwGfh+wbd/Vao=";
++    hash = "sha256-6q6JLrr5msK2l895BhBujHf7L0WW2NpMQNDf493tVuE=";
+   };
+ 
+-  cargoSha256 = "sha256-1+cvOhDeH9vx/8J1RwKLPdkBmqBKFmbNXv3H44pZfj0=";
++  cargoHash = "sha256-UePxUSO0q1+y33pDdECbIN8uIRV8ApLUhKlWAF4gj2Q=";
+ 
+   buildInputs = [ ]
+     ++ lib.optionals stdenv.isDarwin [ Security ];
