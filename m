@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] haskellPackages: update stackage and hackage
-Date: Wed, 31 May 2023 07:00:02 +0000
-Message-ID: <234925.merged.1685516402@nixpkgs.nixlore.dev>
-In-Reply-To: <234925@nixpkgs.nixlore.dev>
-References: <234925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squirrel-sql: use supported JRE
+Date: Wed, 31 May 2023 07:30:11 +0000
+Message-ID: <235015.c1569646577@nixpkgs.nixlore.dev>
+In-Reply-To: <235015@nixpkgs.nixlore.dev>
+References: <235015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234925
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235015#issuecomment-1569646577
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94116367482eeec4bd2c3a412a95a3a19dc7b040.
+I hadn't seen that, much better, thanks!
