@@ -1,19 +1,28 @@
-From: "gotjoshua" <gotjoshua@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: remove wayland and ozone flags
-Date: Wed, 31 May 2023 22:31:49 +0000
-Message-ID: <235144.c1571048892@nixpkgs.nixlore.dev>
-In-Reply-To: <235144@nixpkgs.nixlore.dev>
-References: <235144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-gvm: 23.5.0 -> 23.5.1
+Date: Wed, 31 May 2023 22:35:31 +0000
+Message-ID: <235281.c1571051558@nixpkgs.nixlore.dev>
+In-Reply-To: <235281@nixpkgs.nixlore.dev>
+References: <235281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235144#issuecomment-1571048892
-X-GitHub-Login: gotjoshua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235281#issuecomment-1571051558
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> broken either way
+Result of `nixpkgs-review pr 235281` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Do you have ozone enabled in nixos ? 
+  10 packages built:
 
-any other electron apps running in Wayland for you?
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- gvm-tools (python310Packages.gvm-tools)
+- gvm-tools.dist (python310Packages.gvm-tools.dist)
+- python310Packages.python-gvm
+- python310Packages.python-gvm.dist
+- python311Packages.gvm-tools
+- python311Packages.gvm-tools.dist
+- python311Packages.python-gvm
+- python311Packages.python-gvm.dist
