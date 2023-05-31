@@ -1,47 +1,55 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromiumBeta: Fix the configuration phase
-Date: Wed, 31 May 2023 10:18:48 +0000
-Message-ID: <235172.patch.8146c22fc2fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chromiumBeta: Fix the build with LLVM 16 by reverting a commit
+Date: Wed, 31 May 2023 10:18:49 +0000
+Message-ID: <235172.patch.6071ccbe663d@nixpkgs.nixlore.dev>
 In-Reply-To: <235172@nixpkgs.nixlore.dev>
 References: <235172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235172/commits/8146c22fc2fa58576d65e1ac024107c0e6e6efc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235172/commits/6071ccbe663dc05d346d88e1cf81a89a08ed806b
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The configuration phase was failing with "No package 'libevdev' found".
-See [0] for the full output.
-The build phase is still failing and we probably need to use a patch to
-avoid requiring a newer, unreleased LLVM version.
+This reverts a small commit [0] that adds the flag
+"-disable-auto-upgrade-debug-info" as it requires an unreleased LLVM
+version or the build will fail with the following error message:
+```
+ld.lld: error: -mllvm: ld.lld: Unknown command line argument '-disable-auto-upgrade-debug-info'.  Try: '/nix/store/bx494s1r30zwa7zdsyg72sjryy0k0pyg-llvm-binutils-16.0.1/bin/ld.lld --help'
+ld.lld: Did you mean '--disable-auto-paired-vec-st'?
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+```
 
-[0]: https://github.com/NixOS/nixpkgs/issues/213862#issuecomment-1540854965
+See [1] for a full example output.
 
-(cherry picked from commit 5267a346192e88f46e60798330869e9f0f714f6d)
+Thanks to Lorenz Brun for the analysis/help [2].
+
+[0]: https://github.com/chromium/chromium/commit/54969766fd2029c506befc46e9ce14d67c7ed02a
+[1]: https://github.com/NixOS/nixpkgs/issues/213862#issuecomment-1542887001
+[2]: https://github.com/NixOS/nixpkgs/issues/213862#issuecomment-1542927502
+
+(cherry picked from commit 16f87c4cdb1fe2388965cb5eb1f17e2d8192a0b9)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/networking/browsers/chromium/common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 78ed0b7e5103..13ee1fce0aa1 100644
+index 13ee1fce0aa1..da49774fc293 100644
 --- a/pkgs/applications/networking/browsers/chromium/common.nix
 +++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -36,6 +36,7 @@
- , curl
- , libffi
- , libepoxy
-+, libevdev
- # postPatch:
- , glibc # gconv + locale
- 
-@@ -153,6 +154,8 @@ let
-       curl
-       libepoxy
-       libffi
+@@ -169,6 +169,14 @@ let
+       # (we currently package 1.26 in Nixpkgs while Chromium bundles 1.21):
+       # Source: https://bugs.chromium.org/p/angleproject/issues/detail?id=7582#c1
+       ./patches/angle-wayland-include-protocol.patch
 +    ] ++ lib.optionals (chromiumVersionAtLeast "114") [
-+      libevdev
-     ] ++ optional systemdSupport systemd
-       ++ optionals cupsSupport [ libgcrypt cups ]
-       ++ optional pulseSupport libpulseaudio;
++      # We need to revert this patch to build M114+ with LLVM 16:
++      (githubPatch {
++        # Reland [clang] Disable autoupgrading debug info in ThinLTO builds
++        commit = "54969766fd2029c506befc46e9ce14d67c7ed02a";
++        sha256 = "sha256-Vryjg8kyn3cxWg3PmSwYRG6zrHOqYWBMSdEMGiaPg6M=";
++        revert = true;
++      })
+     ];
+ 
+     postPatch = ''
