@@ -1,22 +1,26 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libglvnd: fix build with newer clang
-Date: Wed, 31 May 2023 17:27:00 +0000
-Message-ID: <234117.c1570627623@nixpkgs.nixlore.dev>
-In-Reply-To: <234117@nixpkgs.nixlore.dev>
-References: <234117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] westonLite: disable JPEG and LCMS2 support
+Date: Wed, 31 May 2023 17:30:56 +0000
+Message-ID: <234436.rc1212063461@nixpkgs.nixlore.dev>
+In-Reply-To: <234436.patch.463a4c7aa094@nixpkgs.nixlore.dev>
+References: <234436@nixpkgs.nixlore.dev> <234436.patch.463a4c7aa094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234117#issuecomment-1570627623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234436#discussion_r1212063461
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I’ll keep that in mind for the next round of PRs fixing other breakage, but shouldn’t the commit be linked back to the PR by GitHub?
+> diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+> @@ -1,10 +1,12 @@
+>  { lib, stdenv, fetchurl
+>  , meson, ninja, pkg-config, python3, wayland-scanner
+> -, cairo, dbus, lcms2, libdrm, libevdev, libinput, libjpeg, libxkbcommon, mesa
+> -, seatd, wayland, wayland-protocols, xcbutilcursor
+> +, cairo, dbus, libdrm, libevdev, libinput, libxkbcommon, mesa, seatd, wayland
+> +, wayland-protocols, xcbutilcursor
 
-Yes, but that link isn't part of the Git repository (information that could get lost, etc.) and then one has to invest extra time for looking everything up via GitHub - which is very inconvenient for Git power users.
+For the future: Why not keep `, seatd, wayland` on the second line to keep the diff cleaner. I'd be fine with lines getting shorter as a rewrapping of multiple lines to 80 characters makes diffs so unreadable.
 
-> It fails with the following errors, which the additional flag suppresses.
-
-Thanks :)
-Strange that the `-Wno-error` flag doesn't seem to apply here...
+PS: I'm really starting to understand why we're switching to the one dependency per line style.
