@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.pydantic: 1.10.7 -> 1.10.8
-Date: Wed, 31 May 2023 06:37:32 +0000
-Message-ID: <234512.c1569579273@nixpkgs.nixlore.dev>
-In-Reply-To: <234512@nixpkgs.nixlore.dev>
-References: <234512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtc: 1.6.1 -> 1.7.0
+Date: Wed, 31 May 2023 08:39:53 +0000
+Message-ID: <234527.c1569751565@nixpkgs.nixlore.dev>
+In-Reply-To: <234527@nixpkgs.nixlore.dev>
+References: <234527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234512#issuecomment-1569579273
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234527#issuecomment-1569751565
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing, I added `mike` to the dependencies
+FYI, this broke build on `*-darwin`, as you could've seen in CI before merging.
