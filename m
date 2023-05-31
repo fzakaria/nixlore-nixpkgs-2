@@ -1,28 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbrelay: 1.0.1 -> 1.2
-Date: Wed, 31 May 2023 21:12:09 +0000
-Message-ID: <235262.rc1212320501@nixpkgs.nixlore.dev>
-In-Reply-To: <235262.patch.bc10438fd7e0@nixpkgs.nixlore.dev>
-References: <235262@nixpkgs.nixlore.dev> <235262.patch.bc10438fd7e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onagre: fix add dependencies and wrap binary
+Date: Wed, 31 May 2023 21:12:16 +0000
+Message-ID: <235072.c1570964286@nixpkgs.nixlore.dev>
+In-Reply-To: <235072@nixpkgs.nixlore.dev>
+References: <235072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235262#discussion_r1212320501
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235072#issuecomment-1570964286
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/usbrelay/default.nix b/pkgs/os-specific/linux/usbrelay/default.nix
-> @@ -1,13 +1,13 @@
->  { stdenv, lib, fetchFromGitHub, hidapi, installShellFiles }:
->  stdenv.mkDerivation rec {
+May I ask what your graphics card is? The `'Error in Surface::configure: invalid surface'` issue was actually raised by the author, oknozor, to iced-rs
 
-Maybe we could take the opportunity of editing this file to update it and use the `finalAttrs` pattern here.
+https://github.com/iced-rs/iced/issues/1129
 
-Let me share a couple of useful links regarding this:
+And was resolved by the user having the problem by installing `vulkan-intel` from AUR. 
 
-1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
-2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
-3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
+https://github.com/oknozor/onagre/issues/35#issuecomment-984070036
 
-Cheers.
+My machine is on AMD so I might be missing the appropriate AMD driver and I also am in i3. 
+I tried adding `amdvlk` then `vulkan-extension-layer` to `LD_LIBRARY_PATH` but it did not change anything. 
+
+Maybe this gives you an idea on what runtime dependencies could be missing to make this reproducible? I'm not really familiar with graphics software.
