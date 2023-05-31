@@ -1,22 +1,27 @@
 From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/tests: Add test for VS Code - Remote SSH
-Date: Wed, 31 May 2023 15:30:47 +0000
-Message-ID: <207646.rc1211911515@nixpkgs.nixlore.dev>
-In-Reply-To: <207646.rc1211793370@nixpkgs.nixlore.dev>
-References: <207646@nixpkgs.nixlore.dev> <207646.rc1211793370@nixpkgs.nixlore.dev>
+Date: Wed, 31 May 2023 15:30:51 +0000
+Message-ID: <207646.rc1211911708@nixpkgs.nixlore.dev>
+In-Reply-To: <207646.rc1211795523@nixpkgs.nixlore.dev>
+References: <207646@nixpkgs.nixlore.dev> <207646.rc1211795523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207646#discussion_r1211911515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207646#discussion_r1211911708
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/ms-vscode-remote.remote-ssh/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vscode-remote.remote-ssh/default.nix
-> @@ -19,42 +18,49 @@ let
->      # Use Node from nixpkgs for NixOS hosts
->      #
->  
-> +    set -x
+> diff --git a/pkgs/applications/editors/vscode/update-vscode.sh b/pkgs/applications/editors/vscode/update-vscode.sh
+> @@ -14,15 +14,37 @@ if [ ! -f "$ROOT/vscode.nix" ]; then
+> [...]
+> +# Split output by newlines into Bash array
+> +readarray -t VSCODE_X64_LINUX <<< $(nix-prefetch-url --print-path ${VSCODE_X64_LINUX_URL})
+> +
+> +VSCODE_X64_LINUX_SHA256=${VSCODE_X64_LINUX[0]}
+> +VSCODE_X64_LINUX_PATH=${VSCODE_X64_LINUX[1]}
+>  sed -i "s/x86_64-linux = \".\{52\}\"/x86_64-linux = \"${VSCODE_X64_LINUX_SHA256}\"/" "$ROOT/vscode.nix"
+> 
+> +tar xf $VSCODE_X64_LINUX_PATH -C $TEMP_FOLDER
 
 Fixed :+1:
