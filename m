@@ -1,15 +1,15 @@
-From: "dwarf-king-hreidmar" <dwarf-king-hreidmar@users.noreply.github.com>
+From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Swaylock not getting through pam check, when installed through home-manager
-Date: Sun, 28 May 2023 00:44:12 +0000
-Message-ID: <158025.c1565766586@nixpkgs.nixlore.dev>
-In-Reply-To: <158025@nixpkgs.nixlore.dev>
-References: <158025@nixpkgs.nixlore.dev>
+Subject: Re: Current vpnc source is no longer maintained; development has moved elsewhere
+Date: Wed, 31 May 2023 04:42:22 +0000
+Message-ID: <157893.c1569486791@nixpkgs.nixlore.dev>
+In-Reply-To: <157893@nixpkgs.nixlore.dev>
+References: <157893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158025#issuecomment-1565766586
-X-GitHub-Login: dwarf-king-hreidmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157893#issuecomment-1569486791
+X-GitHub-Login: MGlolenstine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I had the same issue because i use hyprland but still use swaylock for locking my system. I'm pretty new to nix but is this something that the swaylock nixos package maintainer should be notified of to fix in the package or does this have to remain a security.pam setting?
+This issue was closed by #163070.
