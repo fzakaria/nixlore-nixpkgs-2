@@ -1,50 +1,52 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "yavko" <yavko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_alt-ergo:_2.4.2_=E2=86=92_2.4.3?=
-Date: Wed, 31 May 2023 04:07:34 +0000
-Message-ID: <235119.patch.394155c87bfa@nixpkgs.nixlore.dev>
-In-Reply-To: <235119@nixpkgs.nixlore.dev>
-References: <235119@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wl-screenrec
+Date: Wed, 31 May 2023 04:15:07 +0000
+Message-ID: <235103.c1569471028@nixpkgs.nixlore.dev>
+In-Reply-To: <235103@nixpkgs.nixlore.dev>
+References: <235103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235119/commits/394155c87bfa73e1310e86812ad290492270215c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235103#issuecomment-1569471028
+X-GitHub-Login: yavko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1f7e936bb928c76c406999b26edaa2ecc8ad139f)
----
- pkgs/applications/science/logic/alt-ergo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/science/logic/alt-ergo/default.nix b/pkgs/applications/science/logic/alt-ergo/default.nix
-index 75288b5ff80b..ce084c1f4a73 100644
---- a/pkgs/applications/science/logic/alt-ergo/default.nix
-+++ b/pkgs/applications/science/logic/alt-ergo/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "alt-ergo";
--  version = "2.4.2";
-+  version = "2.4.3";
- 
-   configureScript = "ocaml unix.cma configure.ml";
- 
-@@ -10,7 +10,7 @@ let
-     owner = "OCamlPro";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-8pJ/1UAbheQaLFs5Uubmmf5D0oFJiPxF6e2WTZgRyAc=";
-+    hash = "sha256-2XARGr8rLiPMOM0rBBoRv5tZvKYtkLkJctGqLYkMe7Q=";
-   };
- in
- 
-@@ -20,7 +20,7 @@ let alt-ergo-lib = ocamlPackages.buildDunePackage rec {
-   configureFlags = [ pname ];
-   nativeBuildInputs = [ which ];
-   buildInputs = with ocamlPackages; [ dune-configurator ];
--  propagatedBuildInputs = with ocamlPackages; [ num ocplib-simplex seq stdlib-shims zarith ];
-+  propagatedBuildInputs = with ocamlPackages; [ dune-build-info num ocplib-simplex seq stdlib-shims zarith ];
-   preBuild = ''
-     substituteInPlace src/lib/util/version.ml --replace 'version="dev"' 'version="${version}"'
-   '';
+made this a couple weeks ago, not sure if it works well, but here if anyone wants to work on top of this
+```nix
+pkgs.rustPlatform.buildRustPackage {
+      pname = "wl-screenrec";
+      version = (builtins.fromTOML (builtins.readFile (inputs.wl-screenrec + "/Cargo.toml"))).package.version;
+      src = inputs.wl-screenrec;
+      cargoDeps = pkgs.rustPlatform.importCargoLock {lockFile = inputs.wl-screenrec + "/Cargo.lock";};
+      cargoLock.lockFile = inputs.wl-screenrec + "/Cargo.lock";
+      nativeBuildInputs = with pkgs; [pkg-config wayland-scanner clang clang.cc.lib];
+      LIBCLANG_PATH = "${pkgs.clang.cc.lib}/lib";
+      preConfigure = ''
+        export LIBCLANG_PATH="${pkgs.clang.cc.lib}/lib"
+      '';
+      nativeCheckInputs = [pkgs.clang];
+      passthru = {inherit (pkgs) clang;};
+      preBuild = let
+        inherit (pkgs) stdenv lib;
+      in ''
+        export BINDGEN_EXTRA_CLANG_ARGS="$(< ${stdenv.cc}/nix-support/libc-crt1-cflags) \
+              $(< ${stdenv.cc}/nix-support/libc-cflags) \
+              $(< ${stdenv.cc}/nix-support/cc-cflags) \
+              $(< ${stdenv.cc}/nix-support/libcxx-cxxflags) \
+              ${lib.optionalString stdenv.cc.isClang "-idirafter ${stdenv.cc.cc}/lib/clang/${lib.getVersion stdenv.cc.cc}/include"} \
+              ${lib.optionalString stdenv.cc.isGNU "-isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc} -isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc}/${stdenv.hostPlatform.config} -idirafter ${stdenv.cc.cc}/lib/gcc/${stdenv.hostPlatform.config}/${lib.getVersion stdenv.cc.cc}/include"} \
+            "
+      '';
+      buildInputs = with pkgs; [
+        wayland
+        wayland-protocols
+        ffmpeg
+        x264
+        libpulseaudio
+        ocl-icd
+        opencl-headers
+        clang.cc.lib
+      ];
+    }
+```
