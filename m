@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages.setupCudaHook: init
-Date: Wed, 31 May 2023 10:37:01 +0000
-Message-ID: <233581.c1569941935@nixpkgs.nixlore.dev>
-In-Reply-To: <233581@nixpkgs.nixlore.dev>
-References: <233581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dune_3: 3.7.1 -> 3.8.1
+Date: Wed, 31 May 2023 19:54:47 +0000
+Message-ID: <233595.c1570852546@nixpkgs.nixlore.dev>
+In-Reply-To: <233595@nixpkgs.nixlore.dev>
+References: <233595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233581#issuecomment-1569941935
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233595#issuecomment-1570852546
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to be refactored and documented, but I really cannot afford to right now. I can either just mark this ready as is, or I'm also fine with someone else adopting this PoC and opening a new cleaner PR
+The issue with COQPATH is reported in dune and will likely have a fix for 3.8.1: https://github.com/ocaml/dune/pull/7790
