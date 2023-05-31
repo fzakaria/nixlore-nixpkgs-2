@@ -1,40 +1,39 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blueberry: add missing libnotify
-Date: Wed, 31 May 2023 06:01:23 +0000
-Message-ID: <235134.patch.f83d0ac0dd43@nixpkgs.nixlore.dev>
-In-Reply-To: <235134@nixpkgs.nixlore.dev>
-References: <235134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.certipy-ad: make it usable as module
+Date: Wed, 31 May 2023 06:06:03 +0000
+Message-ID: <235135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235134/commits/f83d0ac0dd4325447e1baaa28418bf9f939d84b1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235135
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref: https://github.com/NixOS/nixpkgs/issues/234833
-(cherry picked from commit 990e429f0693329d3deb7fb482ecb5e9bbbc780e)
----
- pkgs/tools/bluetooth/blueberry/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
+Transparent change for users but allows to use certipy-ad for other tools.
 
-diff --git a/pkgs/tools/bluetooth/blueberry/default.nix b/pkgs/tools/bluetooth/blueberry/default.nix
-index a9c45f27abcd..ac64242fe646 100644
---- a/pkgs/tools/bluetooth/blueberry/default.nix
-+++ b/pkgs/tools/bluetooth/blueberry/default.nix
-@@ -6,6 +6,7 @@
- , gnome
- , gobject-introspection
- , intltool
-+, libnotify
- , pavucontrol
- , python3Packages
- , util-linux
-@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
-     bluez-tools
-     cinnamon.xapp
-     gnome.gnome-bluetooth_1_0
-+    libnotify
-     python3Packages.python
-     util-linux
-   ];
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235135
+base-commit: 0b00177a300d609ade88da72b99a08a53ebfc1c3
