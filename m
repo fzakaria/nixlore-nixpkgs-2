@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.packages.lenovo-legion: init at 2023-04-02-16-53-51
-Date: Wed, 31 May 2023 09:31:23 +0000
-Message-ID: <228506.merged.1685525483@nixpkgs.nixlore.dev>
-In-Reply-To: <228506@nixpkgs.nixlore.dev>
-References: <228506@nixpkgs.nixlore.dev>
+Subject: Re: Bug - RaySession fails to start
+Date: Wed, 31 May 2023 23:03:18 +0000
+Message-ID: <228223.c1571076195@nixpkgs.nixlore.dev>
+In-Reply-To: <228223@nixpkgs.nixlore.dev>
+References: <228223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228506
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228223#issuecomment-1571076195
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2de862f1467fe5f89e2d6895b1e97fabc443cd14.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/help-fixing-raysession-package/28606/1
