@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notify: 1.0.4 -> 1.0.5
-Date: Wed, 31 May 2023 10:38:13 +0000
-Message-ID: <235173.patch.346111cdfc1a@nixpkgs.nixlore.dev>
-In-Reply-To: <235173@nixpkgs.nixlore.dev>
-References: <235173@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-23.05]_webkitgtk:_2.40.1_?= =?utf-8?q?=E2=86=92_2.40.2?=
+Date: Wed, 31 May 2023 10:38:30 +0000
+Message-ID: <235174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235173/commits/346111cdfc1a45b17365f44f3fd64460c361485e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235174
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/notify/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #234924.
 
-diff --git a/pkgs/tools/misc/notify/default.nix b/pkgs/tools/misc/notify/default.nix
-index 81e928a8dc7a..8c8158174c76 100644
---- a/pkgs/tools/misc/notify/default.nix
-+++ b/pkgs/tools/misc/notify/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "notify";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-PZSt4mhon0JbFxeq5tOXb+xWKOoxT6rjRS1E3Jf2V3c=";
-+    sha256 = "sha256-CXzxrY8G7Zh5xafuiIY9SsPkrYoSkMt15v2KLZBs0Jo=";
-   };
- 
--  vendorSha256 = "sha256-MoGaIs2WmJk+E8pTljrahuaJ1VwYBhGBf1XGYVYOVt4=";
-+  vendorSha256 = "sha256-tjaVEmOd/MJnDcS/mhvw95ZZ8giaUDTdDTyAMbjTckM=";
- 
-   modRoot = ".";
-   subPackages = [
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235174
+base-commit: 6d633268cc173d929523a60523721b7bfa5a6599
