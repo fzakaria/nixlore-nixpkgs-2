@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] klassy: init at 4.3.breeze5.27.5
-Date: Wed, 31 May 2023 13:31:57 +0000
-Message-ID: <230625.rc1211726185@nixpkgs.nixlore.dev>
-In-Reply-To: <230625.r1453230414@nixpkgs.nixlore.dev>
-References: <230625@nixpkgs.nixlore.dev> <230625.r1453230414@nixpkgs.nixlore.dev>
+Date: Wed, 31 May 2023 13:32:01 +0000
+Message-ID: <230625.r1453230414@nixpkgs.nixlore.dev>
+In-Reply-To: <230625@nixpkgs.nixlore.dev>
+References: <230625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230625#discussion_r1211726185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230625#pullrequestreview-1453230414
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/klassy/default.nix b/pkgs/data/themes/klassy/default.nix
-> @@ -0,0 +1,42 @@
-> +{ lib
-
-```suggestion
-{ lib
-, stdenv
-```
+Changes requested.
