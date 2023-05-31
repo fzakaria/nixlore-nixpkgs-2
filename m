@@ -1,15 +1,15 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [release-23.05] Prepare for backporting Chromium M114
-Date: Wed, 31 May 2023 19:28:55 +0000
-Message-ID: <235170.merged.1685561335@nixpkgs.nixlore.dev>
-In-Reply-To: <235170@nixpkgs.nixlore.dev>
-References: <235170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 113.0.5672.126 -> 114.0.5735.90
+Date: Wed, 31 May 2023 19:29:37 +0000
+Message-ID: <235169.merged.1685561377@nixpkgs.nixlore.dev>
+In-Reply-To: <235169@nixpkgs.nixlore.dev>
+References: <235169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235169
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 8e037d02c58e9678782b58db637250e494ff5600.
+Merged into master as bc3ec5eaa759d58e9fb1bdc9cfe94f74d0331b31.
