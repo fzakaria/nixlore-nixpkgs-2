@@ -1,17 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdepend: 2.13.0 -> 2.14.0
-Date: Wed, 31 May 2023 09:38:41 +0000
-Message-ID: <235154.r1452644884@nixpkgs.nixlore.dev>
-In-Reply-To: <235154@nixpkgs.nixlore.dev>
-References: <235154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.11] monero-{cli,gui}: 0.18.1.2 -> 0.18.2.0
+Date: Wed, 31 May 2023 09:45:57 +0000
+Message-ID: <235161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235154#pullrequestreview-1452644884
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235161
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #219570.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235161
+base-commit: 9af373a61647257d16ae6062cddaa9094d24920c
