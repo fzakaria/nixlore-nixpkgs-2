@@ -1,38 +1,63 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.mkDerivation: small clean up
-Date: Wed, 31 May 2023 20:20:38 +0000
-Message-ID: <235263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.mkDerivation: small clean up
+Date: Wed, 31 May 2023 20:20:39 +0000
+Message-ID: <235263.patch.c12654760c29@nixpkgs.nixlore.dev>
+In-Reply-To: <235263@nixpkgs.nixlore.dev>
+References: <235263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235263/commits/c12654760c29c26407fc7f19db76339f256cd85e
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235263
-base-commit: 138d6b446388e85f3f7d8c0d6661a46519aa3530
+ pkgs/development/haskell-modules/generic-builder.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 207025d98d71..53ba217ed19b 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -7,7 +7,7 @@ let
+   isCross = stdenv.buildPlatform != stdenv.hostPlatform;
+   inherit (buildPackages)
+     fetchurl removeReferencesTo
+-    pkg-config coreutils gnugrep gnused glibcLocales;
++    pkg-config coreutils gnugrep glibcLocales;
+ in
+ 
+ { pname
+@@ -246,11 +246,11 @@ let
+     "--ghc-options=-haddock"
+   ];
+ 
+-  postPhases = optional doInstallIntermediates [ "installIntermediatesPhase" ];
++  postPhases = optional doInstallIntermediates "installIntermediatesPhase";
+ 
+   setupCompileFlags = [
+     (optionalString (!coreSetup) "-${nativePackageDbFlag}=$setupPackageConfDir")
+-    (optionalString enableParallelBuilding (parallelBuildingFlags))
++    (optionalString enableParallelBuilding parallelBuildingFlags)
+     "-threaded"       # https://github.com/haskell/cabal/issues/2398
+     "-rtsopts"        # allow us to pass RTS flags to the generated Setup executable
+   ];
+@@ -698,7 +698,7 @@ stdenv.mkDerivation ({
+           lib.optionals (!isCross) setupHaskellDepends);
+ 
+         ghcCommandCaps = lib.toUpper ghcCommand';
+-      in stdenv.mkDerivation ({
++      in stdenv.mkDerivation {
+         inherit name shellHook;
+ 
+         depsBuildBuild = lib.optional isCross ghcEnvForBuild;
+@@ -718,7 +718,7 @@ stdenv.mkDerivation ({
+         "NIX_${ghcCommandCaps}_LIBDIR" = if ghc.isHaLVM or false
+           then "${ghcEnv}/lib/HaLVM-${ghc.version}"
+           else "${ghcEnv}/${ghcLibdir}";
+-      });
++      };
+ 
+     env = envFunc { };
+ 
