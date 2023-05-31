@@ -1,15 +1,17 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "brenix" <brenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emscripten: 3.1.39 -> 3.1.40
-Date: Wed, 31 May 2023 20:10:15 +0000
-Message-ID: <235216.c1570876215@nixpkgs.nixlore.dev>
-In-Reply-To: <235216@nixpkgs.nixlore.dev>
-References: <235216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod: 6.1.30 -> 6.1.31, 6.3.3 -> 6.3.5
+Date: Wed, 31 May 2023 20:11:54 +0000
+Message-ID: <235215.c1570879322@nixpkgs.nixlore.dev>
+In-Reply-To: <235215@nixpkgs.nixlore.dev>
+References: <235215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235216#issuecomment-1570876215
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235215#issuecomment-1570879322
+X-GitHub-Login: brenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport request: https://github.com/llvm/llvm-project/issues/63040
+> 6.3.4 broke my audio and I'm not sure 6.3.5 has fixed it. I don't think that should ship to users. Soonest I could re-test would be this weekend.
+
+I've built and started testing these changes locally. So far, I have not experienced any audio issues (via pipewire).
