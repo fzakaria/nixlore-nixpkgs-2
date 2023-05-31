@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "0x696c4f" <0x696c4f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-hookshot: 4.0.0 -> 4.1.0
-Date: Wed, 31 May 2023 18:58:12 +0000
-Message-ID: <234773.c1570760745@nixpkgs.nixlore.dev>
-In-Reply-To: <234773@nixpkgs.nixlore.dev>
-References: <234773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport perf build fix to release-22.11
+Date: Wed, 31 May 2023 19:19:22 +0000
+Message-ID: <235044.r1453990969@nixpkgs.nixlore.dev>
+In-Reply-To: <235044@nixpkgs.nixlore.dev>
+References: <235044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234773#issuecomment-1570760745
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235044#pullrequestreview-1453990969
+X-GitHub-Login: 0x696c4f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2289
+Reviewed-by: 0x696c4f <0x696c4f@users.noreply.github.com>
