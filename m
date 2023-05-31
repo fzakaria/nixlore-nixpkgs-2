@@ -1,19 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb-migrations: 0.9.5 -> 0.9.8
-Date: Wed, 31 May 2023 11:57:54 +0000
-Message-ID: <235191.c1570060684@nixpkgs.nixlore.dev>
-In-Reply-To: <235191@nixpkgs.nixlore.dev>
-References: <235191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rl2305: Sync back changes that only went into 23.05
+Date: Wed, 31 May 2023 12:00:42 +0000
+Message-ID: <235193.merged.1685534442@nixpkgs.nixlore.dev>
+In-Reply-To: <235193@nixpkgs.nixlore.dev>
+References: <235193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235191#issuecomment-1570060684
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235193
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- surrealdb-migrations
+Merged into master as d4438bded890ecd5179cf366839b26ea0b505a87.
