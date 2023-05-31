@@ -1,15 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vimPlugins: add vim-molokai-delroth and vim-jinja-languages
-Date: Wed, 31 May 2023 14:55:22 +0000
-Message-ID: <235055.merged.1685544922@nixpkgs.nixlore.dev>
-In-Reply-To: <235055@nixpkgs.nixlore.dev>
-References: <235055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.vim-julia-cell: init at 2020-08-04
+Date: Wed, 31 May 2023 15:02:26 +0000
+Message-ID: <234946.c1570409254@nixpkgs.nixlore.dev>
+In-Reply-To: <234946@nixpkgs.nixlore.dev>
+References: <234946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234946#issuecomment-1570409254
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43021ce26007ac9b4cb5fc70609e8d6e880efa1c.
+#235055 has been merged
