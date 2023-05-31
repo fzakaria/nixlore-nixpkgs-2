@@ -1,32 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coqPackages.corn: enable for Coq 8.17
-Date: Wed, 31 May 2023 09:47:07 +0000
-Message-ID: <235162.patch.66a4d91c6aed@nixpkgs.nixlore.dev>
-In-Reply-To: <235162@nixpkgs.nixlore.dev>
-References: <235162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.11] monero-{cli,gui}: 0.18.1.2 -> 0.18.2.0
+Date: Wed, 31 May 2023 09:51:36 +0000
+Message-ID: <235161.merged.1685526696@nixpkgs.nixlore.dev>
+In-Reply-To: <235161@nixpkgs.nixlore.dev>
+References: <235161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235162/commits/66a4d91c6aedf5d97f376b00c2ab734035a9d978
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235161
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1dc5b6c9ee130c18a36d3d8078d35a21c69cc0ca)
----
- pkgs/development/coq-modules/corn/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/coq-modules/corn/default.nix b/pkgs/development/coq-modules/corn/default.nix
-index 84bca53931cc..7a745a3df34a 100644
---- a/pkgs/development/coq-modules/corn/default.nix
-+++ b/pkgs/development/coq-modules/corn/default.nix
-@@ -5,7 +5,7 @@ mkCoqDerivation rec {
-   inherit version;
-   defaultVersion = with lib.versions; lib.switch coq.coq-version [
-     { case = "8.6"; out = "8.8.1"; }
--    { case = (range "8.11" "8.16"); out = "8.16.0"; }
-+    { case = (range "8.11" "8.17"); out = "8.16.0"; }
-     { case = (range "8.7"  "8.15"); out = "8.13.0"; }
-   ] null;
-   release = {
+Merged into release-22.11 as 805842a36d7fa5e5b7ae83e854f4e5295f68f637.
