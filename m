@@ -1,25 +1,32 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport perf build fix to release-22.11
-Date: Wed, 31 May 2023 18:26:59 +0000
-Message-ID: <235044.r1453898184@nixpkgs.nixlore.dev>
-In-Reply-To: <235044@nixpkgs.nixlore.dev>
-References: <235044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib.simpleOptions: new function to simplify options declaration
+Date: Wed, 31 May 2023 18:27:53 +0000
+Message-ID: <234990.rc1212135938@nixpkgs.nixlore.dev>
+In-Reply-To: <234990.patch.392f095b4c34@nixpkgs.nixlore.dev>
+References: <234990@nixpkgs.nixlore.dev> <234990.patch.392f095b4c34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235044#pullrequestreview-1453898184
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234990#discussion_r1212135938
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/simple-options.nix b/lib/simple-options.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  toType    = breadcrumb: type:
+> +    let result =
+> +      if builtins.typeOf breadcrumb != "list"
+> +        then builtins.throw ''breadcrumb must be a list, instead it is a ${builtins.typeOf breadcrumb}'' else
+> +      if builtins.typeOf type       != "set"
+> +        then builtins.throw ''type must be a attrset, instead it is a ${builtins.typeOf type}, breadcrumb: ${builtins.concatStringsSep "." breadcrumb}'' else
+> +      if builtins.hasAttr "_type" type
+> +        then type else
 
-Fixes the error
+```suggestion
+      type._type or (
 ```
-sh: pmu-events/metric_test.py: /usr/bin/env: bad interpreter: No such file or directory
-make[3]: *** [pmu-events/Build:32: pmu-events/metric_test.log] Error 1
-make[3]: *** Deleting file 'pmu-events/metric_test.log'
-```
-for me.
 
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+This is also a micro-optimization: fewer function calls.
+I have to admit that I haven't measured it though.
