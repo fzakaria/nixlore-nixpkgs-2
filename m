@@ -1,36 +1,15 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmocka: 1.1.6 -> 1.1.7
-Date: Wed, 31 May 2023 22:08:16 +0000
-Message-ID: <235276.patch.8e25b8e8c9c8@nixpkgs.nixlore.dev>
-In-Reply-To: <235276@nixpkgs.nixlore.dev>
-References: <235276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fastavro: 1.7.4 -> 1.8.0
+Date: Wed, 31 May 2023 22:11:51 +0000
+Message-ID: <235269.c1571032399@nixpkgs.nixlore.dev>
+In-Reply-To: <235269@nixpkgs.nixlore.dev>
+References: <235269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235276/commits/8e25b8e8c9c83d77fb6ff4a0a23d255573ef43a3
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235269#issuecomment-1571032399
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cmocka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/cmocka/default.nix b/pkgs/development/libraries/cmocka/default.nix
-index 5eefba8eb478..62ae1062bc54 100644
---- a/pkgs/development/libraries/cmocka/default.nix
-+++ b/pkgs/development/libraries/cmocka/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
-   pname = "cmocka";
-   majorVersion = "1.1";
--  version = "${majorVersion}.6";
-+  version = "${majorVersion}.7";
- 
-   src = fetchurl {
-     url = "https://cmocka.org/files/${majorVersion}/cmocka-${version}.tar.xz";
--    sha256 = "0xksffx1w3pzm18ynf28cx8scrhylcbz43s1rgkkdqnyil1q6cjv";
-+    sha256 = "sha256-gQVw6wuNZIBDMfgrKf9Hx5DOnNaxY+mNR6SAcEfsrYI=";
-   };
- 
-   patches = [
+Part of #234492
