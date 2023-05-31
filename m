@@ -1,38 +1,70 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dtc: fix build issues in Darwin
-Date: Wed, 31 May 2023 14:26:27 +0000
-Message-ID: <235210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dtc: fix linker options so it also works in Darwin
+Date: Wed, 31 May 2023 14:26:28 +0000
+Message-ID: <235210.patch.31b198ad6fc8@nixpkgs.nixlore.dev>
+In-Reply-To: <235210@nixpkgs.nixlore.dev>
+References: <235210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235210/commits/31b198ad6fc85ee8af80771063dda06a99de043f
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+We dropped two simple patches which were changing the version in
+meson.build as the "dtc: Fix linker options so it also works in Darwin"
+is bigger.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235210
-base-commit: 4e2bb74acd3d0095dc84df912c20a10c3a2d2452
+ pkgs/development/compilers/dtc/default.nix | 24 +++++++++++-----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
+index 8669a3c7894b..4dbfd6f2bb90 100644
+--- a/pkgs/development/compilers/dtc/default.nix
++++ b/pkgs/development/compilers/dtc/default.nix
+@@ -31,23 +31,17 @@ stdenv.mkDerivation rec {
+       sha256 = "sha256-C7OzwY0zq+2CV3SB5unI7Ill2M3deF7FXeQE3B/Kx2s=";
+     })
+ 
+-    # meson.build: bump version to 1.7.0
+-    (fetchpatch {
+-      url = "https://github.com/dgibson/dtc/commit/64a907f08b9bedd89833c1eee674148cff2343c6.patch";
+-      sha256 = "sha256-p2KGS5GW+3uIPgXfuIx6aDC54csM+5FZDkK03t58AL8=";
+-    })
+-
+-    # Fix version in libfdt/meson.build
+-    (fetchpatch {
+-      url = "https://github.com/dgibson/dtc/commit/723545ebe9933b90ea58dc125e4987c6bcb04ade.patch";
+-      sha256 = "sha256-5Oq7q+62ZObj3e7rguN9jhSpYoQkwjSfo/N893229dQ=";
+-    })
+-
+     # Use #ifdef NO_VALGRIND
+     (fetchpatch {
+       url = "https://github.com/dgibson/dtc/commit/41821821101ad8a9f83746b96b163e5bcbdbe804.patch";
+       sha256 = "sha256-7QEFDtap2DWbUGqtyT/RgJZJFldKB8oSubKiCtLZ0w4=";
+     })
++
++    # dtc: Fix linker options so it also works in Darwin
++    (fetchpatch {
++      url = "https://github.com/dgibson/dtc/commit/3acde70714df3623e112cf3ec99fc9b5524220b8.patch";
++      sha256 = "sha256-uLXL0Sjcn+bnMuF+A6PjUW1Rq6uNg1dQl58zbeYpP/U=";
++    })
+   ];
+ 
+   env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -69,6 +63,12 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs setup.py
++
++    # meson.build: bump version to 1.7.0
++    substituteInPlace libfdt/meson.build \
++      --replace "version: '1.6.0'," "version: '${version}',"
++    substituteInPlace meson.build \
++      --replace "version: '1.6.0'," "version: '${version}',"
+   '';
+ 
+   # Required for installation of Python library and is innocuous otherwise.
