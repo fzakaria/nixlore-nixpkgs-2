@@ -1,17 +1,17 @@
-From: "mvisonneau" <mvisonneau@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-gitlab-ci-pipelines-exporter: 0.5.4 -> 0.5.5
-Date: Wed, 31 May 2023 21:26:52 +0000
-Message-ID: <235264.r1454199952@nixpkgs.nixlore.dev>
-In-Reply-To: <235264@nixpkgs.nixlore.dev>
-References: <235264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pkgsStatic.openldap: fix static build, mark as broken due failing tests
+Date: Wed, 31 May 2023 21:29:51 +0000
+Message-ID: <235270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235264#pullrequestreview-1454199952
-X-GitHub-Login: mvisonneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235270
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://bugs.openldap.org/show_bug.cgi?id=10056
 
-Reviewed-by: mvisonneau <mvisonneau@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235270
+base-commit: 17f0d06916e1955315699c048ea4eace7a37b523
