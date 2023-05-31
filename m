@@ -1,42 +1,64 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tk: hardcode path to TK_LIBRARY
-Date: Wed, 31 May 2023 21:01:41 +0000
-Message-ID: <235268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tk: hardcode path to TK_LIBRARY
+Date: Wed, 31 May 2023 21:01:42 +0000
+Message-ID: <235268.patch.0ad178d902ae@nixpkgs.nixlore.dev>
+In-Reply-To: <235268@nixpkgs.nixlore.dev>
+References: <235268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235268/commits/0ad178d902aee02c3538098aafe8a75ed619a8c6
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/guix-mirror/guix/commit/79c8a071e7f391e40b203f4489396f976a5333a7
-
-Closes #234962.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235268
-base-commit: 12e7ca90d8ffe8984cc03eaf2247737519595223
+ pkgs/development/libraries/tk/8.6.nix         |  4 +++
+ .../libraries/tk/tk-8_6_13-find-library.patch | 25 +++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/libraries/tk/tk-8_6_13-find-library.patch
+
+diff --git a/pkgs/development/libraries/tk/8.6.nix b/pkgs/development/libraries/tk/8.6.nix
+index 3e3d8ad54011..fbf456051754 100644
+--- a/pkgs/development/libraries/tk/8.6.nix
++++ b/pkgs/development/libraries/tk/8.6.nix
+@@ -14,4 +14,8 @@ callPackage ./generic.nix (args // {
+     sha256 = "sha256-LmX6BpojNlRAo8VsVWuGc7XjKig4ANjZslfj9YTOBnU=";
+   };
+ 
++  patches = [
++    ./tk-8_6_13-find-library.patch
++  ];
++
+ })
+diff --git a/pkgs/development/libraries/tk/tk-8_6_13-find-library.patch b/pkgs/development/libraries/tk/tk-8_6_13-find-library.patch
+new file mode 100644
+index 000000000000..a055ade80cc0
+--- /dev/null
++++ b/pkgs/development/libraries/tk/tk-8_6_13-find-library.patch
+@@ -0,0 +1,25 @@
++diff --git a/generic/tkWindow.c b/generic/tkWindow.c
++index fa25553..ad45598 100644
++--- a/generic/tkWindow.c
+++++ b/generic/tkWindow.c
++@@ -1045,6 +1045,7 @@ TkCreateMainWindow(
++ 
++     Tcl_SetVar2(interp, "tk_patchLevel", NULL, TK_PATCH_LEVEL, TCL_GLOBAL_ONLY);
++     Tcl_SetVar2(interp, "tk_version",    NULL, TK_VERSION,     TCL_GLOBAL_ONLY);
+++    Tcl_SetVar2(interp, "tk_library",    NULL, TK_LIBRARY,     TCL_GLOBAL_ONLY);
++ 
++     tsdPtr->numMainWindows++;
++     return tkwin;
++diff --git a/unix/Makefile.in b/unix/Makefile.in
++index e98070e..f417753 100644
++--- a/unix/Makefile.in
+++++ b/unix/Makefile.in
++@@ -1033,7 +1033,7 @@ tkVisual.o: $(GENERIC_DIR)/tkVisual.c
++ 	$(CC) -c $(CC_SWITCHES) $(GENERIC_DIR)/tkVisual.c
++ 
++ tkWindow.o: $(GENERIC_DIR)/tkWindow.c tkUuid.h
++-	$(CC) -c $(CC_SWITCHES) -I. $(GENERIC_DIR)/tkWindow.c
+++	$(CC) -c $(CC_SWITCHES) -I. -DTK_LIBRARY=\"${TK_LIBRARY}\" $(GENERIC_DIR)/tkWindow.c
++ 
++ tkButton.o: $(GENERIC_DIR)/tkButton.c
++ 	$(CC) -c $(CC_SWITCHES) $(GENERIC_DIR)/tkButton.c
