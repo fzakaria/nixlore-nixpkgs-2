@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.home-assistant-chip-core: 2023.5.2 -> 2023.5.3
-Date: Wed, 31 May 2023 18:45:46 +0000
-Message-ID: <234206.merged.1685558746@nixpkgs.nixlore.dev>
-In-Reply-To: <234206@nixpkgs.nixlore.dev>
-References: <234206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add vscode-extensions.RoweWilsonFrederiskHolme.wikitext
+Date: Wed, 31 May 2023 19:47:41 +0000
+Message-ID: <234505.r1454040136@nixpkgs.nixlore.dev>
+In-Reply-To: <234505@nixpkgs.nixlore.dev>
+References: <234505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234206
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234505#pullrequestreview-1454040136
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fac1916b6c28c22e46c517bf3ec1495817e340de.
+Approved.
+
+LGTM
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
