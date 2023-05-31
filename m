@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_reindeer_unstable-2023-05-18_=E2=86=92_unst?= =?utf-8?q?able-2023-05-31?=
-Date: Wed, 31 May 2023 18:52:21 +0000
-Message-ID: <235243.closed.1685559141@nixpkgs.nixlore.dev>
-In-Reply-To: <235243@nixpkgs.nixlore.dev>
-References: <235243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.vim-advanced-sorters: init at 2021-11-21
+Date: Wed, 31 May 2023 18:55:58 +0000
+Message-ID: <235237.c1570756315@nixpkgs.nixlore.dev>
+In-Reply-To: <235237@nixpkgs.nixlore.dev>
+References: <235237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235243
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235237#issuecomment-1570756315
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@figsoda Done.
