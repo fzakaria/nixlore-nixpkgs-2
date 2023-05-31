@@ -1,19 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nickgerace" <nickgerace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.policyuniverse: 1.5.0.20230523 -> 1.5.1.20230526
-Date: Wed, 31 May 2023 17:57:43 +0000
-Message-ID: <235234.r1453841684@nixpkgs.nixlore.dev>
-In-Reply-To: <235234@nixpkgs.nixlore.dev>
-References: <235234@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_reindeer_unstable-2023-05-18_=E2=86=92_unstable?= =?utf-8?q?-2023-05-31?=
+Date: Wed, 31 May 2023 17:59:46 +0000
+Message-ID: <235243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235234#pullrequestreview-1453841684
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235243
+X-GitHub-Login: nickgerace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: `reindeer`
+- Latest released version: `unstable-2023-05-18`
 
-Change looks good to me.
+- Current version on the unstable channel:  `unstable-2023-05-18`
+- Current version on the stable/release channel: n/a
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+Filed against myself
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/235243
