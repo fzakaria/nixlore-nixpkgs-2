@@ -1,23 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nickgerace" <nickgerace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyezviz: 0.2.0.15 -> 0.2.0.17
-Date: Wed, 31 May 2023 22:48:07 +0000
-Message-ID: <235284.c1571063407@nixpkgs.nixlore.dev>
-In-Reply-To: <235284@nixpkgs.nixlore.dev>
-References: <235284@nixpkgs.nixlore.dev>
+Subject: reindeer: use the new `Cargo.lock` file instead of patching/generating our own
+Date: Wed, 31 May 2023 23:08:07 +0000
+Message-ID: <235286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235284#issuecomment-1571063407
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235286
+X-GitHub-Login: nickgerace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235284` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Issue description
 
-  5 packages built:
+`reindeer` now has an available `Cargo.lock` file (https://github.com/facebookincubator/reindeer/commit/33ab6845fb9b0cb76a5ea734379d6469b0ee1aa1). There are two implications here:
 
-- home-assistant-component-tests.ezviz
-- python310Packages.pyezviz
-- python310Packages.pyezviz.dist
-- python311Packages.pyezviz
-- python311Packages.pyezviz.dist
+1. `reindeer` should no longer use a generated/patched lockfile
+2. We can use `nix-update-script` now because https://github.com/Mic92/nix-update/issues/164 is avoided (which means the custom `update.sh` can be deleted as well)
+
+### Steps to reproduce
+
+n/a
+
+## Technical details
+
+n/a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/235286
