@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.concatMapAttrs: Simplify stack trace
-Date: Wed, 31 May 2023 21:45:01 +0000
-Message-ID: <235197.c1571005215@nixpkgs.nixlore.dev>
-In-Reply-To: <235197@nixpkgs.nixlore.dev>
-References: <235197@nixpkgs.nixlore.dev>
+Subject: Re: Tailscale module doesn't load TUN kernel module
+Date: Wed, 31 May 2023 21:49:34 +0000
+Message-ID: <235098.c1571009352@nixpkgs.nixlore.dev>
+In-Reply-To: <235098@nixpkgs.nixlore.dev>
+References: <235098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235197#issuecomment-1571005215
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235098#issuecomment-1571009352
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On another note, I'd like to see less pull requests of the kind "self-merged after 3 hours", even for simple and straightforward changes
-
-Agreed! I would've merged this PR @roberth :slightly_smiling_face:
+This is a me-specific issue, to my dismay; closing. Thank you all for taking the time to respond.
