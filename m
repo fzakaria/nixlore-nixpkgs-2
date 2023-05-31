@@ -1,54 +1,45 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modules/sshd: print the offending keys when we detect duplicate sshd keys.
-Date: Wed, 31 May 2023 10:07:53 +0000
-Message-ID: <235168.patch.a0b3e3d5c679@nixpkgs.nixlore.dev>
-In-Reply-To: <235168@nixpkgs.nixlore.dev>
-References: <235168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 113.0.5672.126 -> 114.0.5735.90
+Date: Wed, 31 May 2023 10:08:13 +0000
+Message-ID: <235169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235168/commits/a0b3e3d5c6799e57992a7752a5b65e31a94f0ee8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235169
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2206548a3270c928a3295ce21eedca4dad2b3e3c)
----
- .../modules/services/networking/ssh/sshd.nix  | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+https://chromereleases.googleblog.com/2023/05/stable-channel-update-for-desktop_30.html
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index a0904f59a72e..70dde79a198d 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -570,14 +570,26 @@ in
- 
-     assertions = [{ assertion = if cfg.settings.X11Forwarding then cfgc.setXAuthLocation else true;
-                     message = "cannot enable X11 forwarding without setting xauth location";}
--                  { assertion = lib.lists.unique (map (x: lib.strings.toLower x) (attrNames cfg.settings))
--                      == (map (x: lib.strings.toLower x) (attrNames cfg.settings));
--                    message = "Duplicate sshd config key; does your capitalization match the option's?"; } ]
-+                  (let
-+                    duplicates =
-+                      # Filter out the groups with more than 1 element
-+                      lib.filter (l: lib.length l > 1) (
-+                        # Grab the groups, we don't care about the group identifiers
-+                        lib.attrValues (
-+                          # Group the settings that are the same in lower case
-+                          lib.groupBy lib.strings.toLower (attrNames cfg.settings)
-+                        )
-+                      );
-+                    formattedDuplicates = lib.concatMapStringsSep ", " (dupl: "(${lib.concatStringsSep ", " dupl})") duplicates;
-+                  in
-+                  {
-+                    assertion = lib.length duplicates == 0;
-+                    message = ''Duplicate sshd config key; does your capitalization match the option's? Duplicate keys: ${formattedDuplicates}'';
-+                  })]
-       ++ forEach cfg.listenAddresses ({ addr, ... }: {
-         assertion = addr != null;
-         message = "addr must be specified in each listenAddresses entry";
-       });
--
-   };
- 
- }
+This update includes 16 security fixes.
+
+CVEs:
+CVE-2023-2929 CVE-2023-2930 CVE-2023-2931 CVE-2023-2932 CVE-2023-2933 CVE-2023-2934 CVE-2023-2935 CVE-2023-2936 CVE-2023-2937 CVE-2023-2938 CVE-2023-2939 CVE-2023-2940 CVE-2023-2941
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235169
+base-commit: 2b63df0a03510bd9579f9a53cc22f83be97996a3
