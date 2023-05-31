@@ -1,19 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.concatMapAttrs: Simplify stack trace
-Date: Wed, 31 May 2023 21:19:56 +0000
-Message-ID: <235197.c1570972627@nixpkgs.nixlore.dev>
-In-Reply-To: <235197@nixpkgs.nixlore.dev>
-References: <235197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 1.0.93 -> 1.1.1
+Date: Wed, 31 May 2023 21:23:50 +0000
+Message-ID: <235107.merged.1685568230@nixpkgs.nixlore.dev>
+In-Reply-To: <235107@nixpkgs.nixlore.dev>
+References: <235107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235197#issuecomment-1570972627
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235107
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil Thanks, this is an interesting example.
-
---------
-
-On another note, I'd like to see less pull requests of the kind "self-merged after 3 hours", even for simple and straightforward changes
+Merged into master as a932ecdc84aa04b86f9aa0d06e43e41f8385b97a.
