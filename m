@@ -1,15 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] modules/sshd: print the offending keys when we detect duplicate sshd config keys.
-Date: Wed, 31 May 2023 13:12:45 +0000
-Message-ID: <235168.merged.1685538765@nixpkgs.nixlore.dev>
-In-Reply-To: <235168@nixpkgs.nixlore.dev>
-References: <235168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] mullvad-browser: fix file picker crashing
+Date: Wed, 31 May 2023 13:13:34 +0000
+Message-ID: <235201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235168
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235201
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 7098a461b99238eabc920b7c6df95035aa107696.
+Bot-based backport to `release-22.11`, triggered by a label in #233077.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235201
+base-commit: 805842a36d7fa5e5b7ae83e854f4e5295f68f637
