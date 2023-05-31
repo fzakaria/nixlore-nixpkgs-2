@@ -1,27 +1,29 @@
 From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] .NET Global Tools
-Date: Wed, 31 May 2023 07:56:03 +0000
-Message-ID: <235041.rc1211244388@nixpkgs.nixlore.dev>
-In-Reply-To: <235041.patch.3408b40fb5a2@nixpkgs.nixlore.dev>
-References: <235041@nixpkgs.nixlore.dev> <235041.patch.3408b40fb5a2@nixpkgs.nixlore.dev>
+Date: Wed, 31 May 2023 08:03:22 +0000
+Message-ID: <235041.rc1211253101@nixpkgs.nixlore.dev>
+In-Reply-To: <235041.patch.0d9142d4df02@nixpkgs.nixlore.dev>
+References: <235041@nixpkgs.nixlore.dev> <235041.patch.0d9142d4df02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235041#discussion_r1211244388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235041#discussion_r1211253101
 X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+> @@ -151,3 +151,60 @@ in buildDotnetModule rec {
 > [...]
-> +  };
+> +which will not always work.
 > +
-> +  projectFile = "";
+> +The third, and preferred way, is packaging the tool into a Nix derivation.
 > +
-> +  buildPhase = ''
-> +    dotnet tool install --tool-path $out/lib/${pname} ${nugetName}
+> +### Packaging Dotnet global tools {#packaging-dotnet-global-tools}
 > +
-> +    # remove files that contain nix store paths to temp nuget sources we made
+> +Dotnet global tools are standard .NET binaries, just made available through a special
+> +NuGet package. Therefore, they can be build and packaged like every .NET application,
 
-Shouldn't this be `find $out ....`? Otherwise this just deletes files from the temporary build directory, which shouldn't have any effect at this point in the build.
+```suggestion
+NuGet package. Therefore, they can be built and packaged like every .NET application,
+```
