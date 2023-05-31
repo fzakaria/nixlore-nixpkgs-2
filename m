@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.gaphas: 3.10.3 -> 3.11.1
-Date: Wed, 31 May 2023 17:57:16 +0000
-Message-ID: <235209.merged.1685555836@nixpkgs.nixlore.dev>
-In-Reply-To: <235209@nixpkgs.nixlore.dev>
-References: <235209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.05] stdenv/setup.sh: deal with Nix < 2.4 structured attrs
+Date: Wed, 31 May 2023 17:57:40 +0000
+Message-ID: <235238.r1453841543@nixpkgs.nixlore.dev>
+In-Reply-To: <235238@nixpkgs.nixlore.dev>
+References: <235238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235209
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235238#pullrequestreview-1453841543
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 254264957ed99b982312504783c2e6036822f826.
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
