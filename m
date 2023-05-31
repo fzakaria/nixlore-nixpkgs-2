@@ -1,23 +1,20 @@
-From: "gotjoshua" <gotjoshua@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: remove wayland and ozone flags
-Date: Wed, 31 May 2023 10:38:49 +0000
-Message-ID: <235144.c1569944307@nixpkgs.nixlore.dev>
-In-Reply-To: <235144@nixpkgs.nixlore.dev>
-References: <235144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] linux_testing: 6.4-rc3 -> 6.4-rc4
+Date: Wed, 31 May 2023 10:43:37 +0000
+Message-ID: <235175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235144#issuecomment-1569944307
-X-GitHub-Login: gotjoshua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235175
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The warning also says that flags are passed on
+Bot-based backport to `release-23.05`, triggered by a label in #235038.
 
-Understood, and agreed.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-I have no capacity to test across the board, and i don't expect this to be merged soon.
-
-It does serve as a very direct answer to those who are running gnome and wondering where this warning comes from.
-
-If others have a chance to test on potentially impacted platforms, that will be much appreciated.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235175
+base-commit: 6d633268cc173d929523a60523721b7bfa5a6599
