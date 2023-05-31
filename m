@@ -1,22 +1,20 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squirrel-sql: use supported JRE
-Date: Wed, 31 May 2023 00:43:58 +0000
-Message-ID: <235015.c1569328273@nixpkgs.nixlore.dev>
-In-Reply-To: <235015@nixpkgs.nixlore.dev>
-References: <235015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ntfy.sh: use dynamic user + add defaults
+Date: Wed, 31 May 2023 01:15:17 +0000
+Message-ID: <234811.c1569350328@nixpkgs.nixlore.dev>
+In-Reply-To: <234811@nixpkgs.nixlore.dev>
+References: <234811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235015#issuecomment-1569328273
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234811#issuecomment-1569350328
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @raboof,
-
-Have you seen [1]?  The current version of Squirrel, the Java parts at least, do actually support Java 19 (as announced in the release notes[2])...however the launcher scripts are out of date and as far as I can tell just need to have newer version numbers added to a version check.  I mean to add a patch for this, but it fell off my radar, so thanks for the reminder.  Do you mind if we continue with this approach instead?  I think it would be preferable to forcing users to have an older, extra JVM on their systems.  I've created a PR for this fix: https://github.com/NixOS/nixpkgs/pull/235096
-
-Thanks!
-
-[1] https://github.com/NixOS/nixpkgs/pull/209299#pullrequestreview-1246995881
-[2] http://www.squirrelsql.org/#latestnews
+@JulienMalka the test is failing on
+```
+ile "/nix/store/pvlfvg0zm1v19qgjvadvzm7h9hm3jzs5-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/machine.py", line 706, in wait_for_open_port
+```
+I don't think there is anything wrong with this PR though. I've just deployed it to make sure it worked well.
+Are you comfortable if we merge or do you want to try something ?
