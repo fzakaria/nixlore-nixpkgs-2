@@ -1,17 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod: 6.1.30 -> 6.1.31, 6.3.3 -> 6.3.5
-Date: Wed, 31 May 2023 16:34:08 +0000
-Message-ID: <235215.r1453686561@nixpkgs.nixlore.dev>
-In-Reply-To: <235215@nixpkgs.nixlore.dev>
-References: <235215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: Add nh2 to geospatial team
+Date: Wed, 31 May 2023 16:37:55 +0000
+Message-ID: <235227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235215#pullrequestreview-1453686561
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235227
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Adding myself to `geospatial` team, with the main motivation to help maintain CloudCompare and Meshlab (and perhaps their dependencies).
 
-6.3.4 broke my audio and I'm not sure 6.3.5 has fixed it. I don't think that should ship to users. Soonest I could re-test would be this weekend.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235227
+base-commit: 1cc9346a7224a1e36007bcb103c34728780ad22b
