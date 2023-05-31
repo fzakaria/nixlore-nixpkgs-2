@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 6.4-rc3 -> 6.4-rc4
-Date: Wed, 31 May 2023 10:30:07 +0000
-Message-ID: <235038.c1569932919@nixpkgs.nixlore.dev>
-In-Reply-To: <235038@nixpkgs.nixlore.dev>
-References: <235038@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_apx_1.7.0-1_=E2=86=92_1.8.2?=
+Date: Wed, 31 May 2023 10:32:19 +0000
+Message-ID: <234776.closed.1685529139@nixpkgs.nixlore.dev>
+In-Reply-To: <234776@nixpkgs.nixlore.dev>
+References: <234776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235038#issuecomment-1569932919
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234776
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build linux_testing
+Closed.
