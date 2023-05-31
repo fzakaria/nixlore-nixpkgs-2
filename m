@@ -1,34 +1,22 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.14.5 -> 0.14.7
-Date: Wed, 31 May 2023 09:01:27 +0000
-Message-ID: <235153.patch.bc2d95dc478e@nixpkgs.nixlore.dev>
-In-Reply-To: <235153@nixpkgs.nixlore.dev>
-References: <235153@nixpkgs.nixlore.dev>
+Subject: Re: Tailscale module doesn't load TUN kernel module
+Date: Wed, 31 May 2023 09:01:58 +0000
+Message-ID: <235098.c1569788629@nixpkgs.nixlore.dev>
+In-Reply-To: <235098@nixpkgs.nixlore.dev>
+References: <235098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235153/commits/bc2d95dc478ef8e77d8e535124170dc5c72e0a59
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235098#issuecomment-1569788629
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae6b1df643c932a6a714f2938148baf570739826)
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yeah I think we can chalk this up to `useNetworkd` which seemingly few people use with tailscale.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index e04bd7ea7847..a62ce54289a3 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1411,8 +1411,8 @@ let
-         mktplcRef = {
-           name = "elixir-ls";
-           publisher = "JakeBecker";
--          version = "0.14.5";
--          sha256 = "sha256-5TQ7BSpN/hZukKN2xGP4UmLi3uqitUwXyZQAtguH/z8=";
-+          version = "0.14.7";
-+          sha256 = "sha256-RkwgQqasBKMA+0293QhbZhgyGSqhJSic5DuIpBB+OEA=";
-         };
-         meta = with lib; {
-           changelog = "https://marketplace.visualstudio.com/items/JakeBecker.elixir-ls/changelog";
+I'm not going to go through the nix here & work out the path taken with vs without `useNetworkd` but this seems to be where "tun" should be enabled & probably is without `useNetworkd`:
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/tasks/network-interfaces.nix#L1362-L1363
+
+> Note that this option is experimental, enable at your own risk.
+
+I'm happy to leave this issue open until it's resolved & add `useNetworkd` to the title to help with SEO but IDK if we'd change much on the tailscale end. I'm not sure how desirable it is to have `tailscaled` run `modprobe` for you
