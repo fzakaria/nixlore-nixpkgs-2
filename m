@@ -1,59 +1,45 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gperf: fix build with clang 16
-Date: Wed, 31 May 2023 04:20:57 +0000
-Message-ID: <235120.patch.58f559cdb0de@nixpkgs.nixlore.dev>
-In-Reply-To: <235120@nixpkgs.nixlore.dev>
-References: <235120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unzip: fix configure script when using clang 16
+Date: Wed, 31 May 2023 04:23:40 +0000
+Message-ID: <235121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235120/commits/58f559cdb0de5c88f75b397f9ed7229bec898034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235121
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clang 16 defaults to C++17, which does not allow the `register` storage
-class specifier. This is fixed upstream, but the change doesn’t apply
-cleanly to the 3.1 release. Fortunately, the fix is trivial (remove the
-disallowed keyword).
----
- pkgs/development/tools/misc/gperf/default.nix       |  5 +++++
- .../tools/misc/gperf/gperf-c++17-register-fix.patch | 13 +++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/tools/misc/gperf/gperf-c++17-register-fix.patch
+###### Description of changes
 
-diff --git a/pkgs/development/tools/misc/gperf/default.nix b/pkgs/development/tools/misc/gperf/default.nix
-index d836e5a973ae..c6b6e89495c0 100644
---- a/pkgs/development/tools/misc/gperf/default.nix
-+++ b/pkgs/development/tools/misc/gperf/default.nix
-@@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "1qispg6i508rq8pkajh26cznwimbnj06wq9sd85vg95v8nwld1aq";
-   };
- 
-+  patches = [
-+    # Clang 16 defaults to C++17, which does not allow `register` as a storage class specifier.
-+    ./gperf-c++17-register-fix.patch
-+  ];
-+
-   enableParallelBuilding = true;
- 
-   meta = {
-diff --git a/pkgs/development/tools/misc/gperf/gperf-c++17-register-fix.patch b/pkgs/development/tools/misc/gperf/gperf-c++17-register-fix.patch
-new file mode 100644
-index 000000000000..bb8c414a1a26
---- /dev/null
-+++ b/pkgs/development/tools/misc/gperf/gperf-c++17-register-fix.patch
-@@ -0,0 +1,13 @@
-+diff --git a/lib/getline.cc b/lib/getline.cc
-+index c57c633..0984a7c 100644
-+--- a/lib/getline.cc
-++++ b/lib/getline.cc
-+@@ -55,7 +55,7 @@ getstr (char **lineptr, size_t *n, FILE *stream, char terminator, size_t offset)
-+ 
-+   for (;;)
-+     {
-+-      register int c = getc (stream);
-++      int c = getc (stream);
-+ 
-+       /* We always want at least one char left in the buffer, since we
-+          always (unless we get an error while reading the first char)
+Clang 16 makes implicit int and function declarations an error by default in any mode except for C89. The configure script has two of these that cause it to misdetect features when using Clang 16.
+
+* Implicit `int main` in the errno check. This is fixed by adding the missing `int`.
+* Implicit definitions of `opendir` and `closedir`. These are fixed by declaring the function definitions directly in `conftest.c`.
+
+For `opendir` and `closedir`, I opted not to include `dirent.h` because the test is checking which library to link. Whether `dirent.h` can be used is checked separately. Using this approach preserves the intent of the check while fixing the incompatibility.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235121
+base-commit: 52e40d8261cd6587013aec8b7d322f143476f3d1
