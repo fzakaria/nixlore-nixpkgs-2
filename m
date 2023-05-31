@@ -1,27 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `haskellPackages.basement`: fix build on `i686-linux`
-Date: Wed, 31 May 2023 09:17:26 +0000
-Message-ID: <234433.rc1211349878@nixpkgs.nixlore.dev>
-In-Reply-To: <234433.rc1208411522@nixpkgs.nixlore.dev>
-References: <234433@nixpkgs.nixlore.dev> <234433.rc1208411522@nixpkgs.nixlore.dev>
+Subject: Re: Resend missed Nixpkgs Maintainers organization invites
+Date: Wed, 31 May 2023 09:17:49 +0000
+Message-ID: <234293.c1569815092@nixpkgs.nixlore.dev>
+In-Reply-To: <234293@nixpkgs.nixlore.dev>
+References: <234293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234433#discussion_r1211349878
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234293#issuecomment-1569815092
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -209,6 +209,22 @@ self: super: {
-> [...]
-> +  # all the GHC versions we want to fix. So the actual patch file is modified
-> +  # to also affect those other versions.
-> +  #
-> +  # The patch applies, but does not compile, on non-32-bit systems.
-> +  #
-> +  # This patch can be removed once the above issue is closed and the fix is
-> +  # available on Hackage (and Nixpkgs.)
-> +  basement = if pkgs.stdenv.isi686
+I personally had this issue too. Due to github email spam I mostly rely on GH notifications in the web ui but for some reason the invites don't show there.
+I also wasn't expecting an immediate invite from being added to `maintainer-list.nix` and expected it to come later after some consistent contribution
 
-(Look at us disagreeing on this. Indeed upstream approval is another thing that would be good here.)
+Maybe mentioning "expect a github org invite in your emails" in this header: https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix#L1-L59
+And maybe adding some of this comment to `CONTRIBUTING.md` would be good?
+
+> I'm guessing we could set it up so that people can get a re-invite by commenting in this thread
+
+That sounds good but maybe not just any comment? Maybe a specific format
