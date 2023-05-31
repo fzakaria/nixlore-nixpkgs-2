@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logind: Add key handling options
-Date: Mon, 29 May 2023 18:31:43 +0000
-Message-ID: <227628.merged.1685385103@nixpkgs.nixlore.dev>
-In-Reply-To: <227628@nixpkgs.nixlore.dev>
-References: <227628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add 6 vscode extensions
+Date: Wed, 31 May 2023 21:03:47 +0000
+Message-ID: <227581.c1570951822@nixpkgs.nixlore.dev>
+In-Reply-To: <227581@nixpkgs.nixlore.dev>
+References: <227581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227628
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227581#issuecomment-1570951822
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76d668fae7894835dfc2de9b9f658b0b208f9070.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/61
