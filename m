@@ -1,36 +1,17 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_jasmin-compiler:_2022.09.2_=E2=86=92_2022.09.3?=
-Date: Wed, 31 May 2023 11:49:20 +0000
-Message-ID: <235188.patch.c53f1315434b@nixpkgs.nixlore.dev>
-In-Reply-To: <235188@nixpkgs.nixlore.dev>
-References: <235188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport release-23.05] rl-2305: finalize the release notes
+Date: Wed, 31 May 2023 11:49:22 +0000
+Message-ID: <235187.r1452988326@nixpkgs.nixlore.dev>
+In-Reply-To: <235187@nixpkgs.nixlore.dev>
+References: <235187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235188/commits/c53f1315434b6aa10c5f7a4fd19a89e3d6592152
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235187#pullrequestreview-1452988326
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jasmin-compiler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/jasmin-compiler/default.nix b/pkgs/development/compilers/jasmin-compiler/default.nix
-index 7cd19ca85438..4ff706087cef 100644
---- a/pkgs/development/compilers/jasmin-compiler/default.nix
-+++ b/pkgs/development/compilers/jasmin-compiler/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jasmin-compiler";
--  version = "2022.09.2";
-+  version = "2022.09.3";
- 
-   src = fetchurl {
-     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${version}/jasmin-compiler-v${version}.tar.bz2";
--    hash = "sha256-CGKaFR9Ax0O7BaW42DwYS4Air7zo5fOY2ExHkMGdtqo=";
-+    hash = "sha256-CCLUF3GDeQrWIur1ve19WveNiOR/6kRVWuU7wvmXGGg=";
-   };
- 
-   sourceRoot = "jasmin-compiler-v${version}/compiler";
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
