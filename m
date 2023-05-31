@@ -1,42 +1,33 @@
 From: "fetsorn" <fetsorn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pkgs/build-support: fix typos
-Date: Wed, 31 May 2023 00:05:37 +0000
-Message-ID: <235091.patch.3565fdf30c0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nix-prefetch-git: fix typo
+Date: Wed, 31 May 2023 00:05:38 +0000
+Message-ID: <235091.patch.29f3903f622b@nixpkgs.nixlore.dev>
 In-Reply-To: <235091@nixpkgs.nixlore.dev>
 References: <235091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235091/commits/3565fdf30c0bd455a8d99c6a09a393a25c25fd9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235091/commits/29f3903f622bf206d479cfd536392104af8e4f45
 X-GitHub-Login: fetsorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/setup-hooks/role.bash | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/build-support/fetchgit/nix-prefetch-git | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/role.bash b/pkgs/build-support/setup-hooks/role.bash
-index b2d34a1f8606..bfd6b61f0aed 100644
---- a/pkgs/build-support/setup-hooks/role.bash
-+++ b/pkgs/build-support/setup-hooks/role.bash
-@@ -1,8 +1,8 @@
--# Since the same derivation can be depend on in multiple ways, we need to
-+# Since the same derivation can be depended on in multiple ways, we need to
- # accumulate *each* role (i.e. host and target platforms relative the depending
- # derivation) in which the derivation is used.
- #
--# The role is intened to be use as part of other variables names like
-+# The role is intended to be used as part of other variables names like
- #  - $NIX_SOMETHING${role_post}
+diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
+index 1a0b3bc56919..ba2dfa2fb2c4 100755
+--- a/pkgs/build-support/fetchgit/nix-prefetch-git
++++ b/pkgs/build-support/fetchgit/nix-prefetch-git
+@@ -17,8 +17,8 @@ branchName=$NIX_PREFETCH_GIT_BRANCH_NAME
+ out=${out:-}
+ http_proxy=${http_proxy:-}
  
- function getRole() {
-@@ -49,7 +49,7 @@ function getTargetRoleEnvHook() {
-     getRole "$depTargetOffset"
- }
+-# allow overwritting cacert's ca-bundle.crt with a custom one
+-# this can be done by setting NIX_GIT_SSL_CAINFO and NIX_SSL_CERT_FILE enviroment variables for the nix-daemon
++# allow overwriting cacert's ca-bundle.crt with a custom one
++# this can be done by setting NIX_GIT_SSL_CAINFO and NIX_SSL_CERT_FILE environment variables for the nix-daemon
+ GIT_SSL_CAINFO=${NIX_GIT_SSL_CAINFO:-$GIT_SSL_CAINFO}
  
--# This variant is inteneded specifically for code-prodocing tool wrapper scripts
-+# This variant is intended specifically for code-producing tool wrapper scripts
- # `NIX_@wrapperName@_TARGET_*_@suffixSalt@` tracks this (needs to be an exported
- # env var so can't use fancier data structures).
- function getTargetRoleWrapper() {
+ # populated by clone_user_rev()
