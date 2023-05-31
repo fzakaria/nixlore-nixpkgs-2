@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cocoapods: 1.12.0 -> 1.12.1
-Date: Wed, 31 May 2023 05:14:09 +0000
-Message-ID: <235014.merged.1685510049@nixpkgs.nixlore.dev>
-In-Reply-To: <235014@nixpkgs.nixlore.dev>
-References: <235014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleek: init at 0.3.0
+Date: Wed, 31 May 2023 05:44:20 +0000
+Message-ID: <235020.r1452245835@nixpkgs.nixlore.dev>
+In-Reply-To: <235020@nixpkgs.nixlore.dev>
+References: <235020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235014
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235020#pullrequestreview-1452245835
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d3c3411bb158ca5bdbb1a6f9cad058a395f71d1.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
