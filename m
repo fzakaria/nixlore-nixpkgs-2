@@ -1,17 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: small clean up
-Date: Wed, 31 May 2023 23:19:46 +0000
-Message-ID: <235263.r1454311118@nixpkgs.nixlore.dev>
-In-Reply-To: <235263@nixpkgs.nixlore.dev>
-References: <235263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmocka: unmark as broken for static builds
+Date: Wed, 31 May 2023 23:22:58 +0000
+Message-ID: <235275.c1571089287@nixpkgs.nixlore.dev>
+In-Reply-To: <235275@nixpkgs.nixlore.dev>
+References: <235275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235263#pullrequestreview-1454311118
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235275#issuecomment-1571089287
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, this cleanup LGTM!
-
-Could you rebase this on the `haskell-updates` branch?  We generally ask that all haskell-related changes be made to the `haskell-updates` branch.
+cc @superherointj
