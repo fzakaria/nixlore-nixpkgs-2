@@ -1,29 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb-migrations: 0.9.5 -> 0.9.8
-Date: Wed, 31 May 2023 12:09:56 +0000
-Message-ID: <235191.c1570095389@nixpkgs.nixlore.dev>
-In-Reply-To: <235191@nixpkgs.nixlore.dev>
-References: <235191@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-23.05]_ocamlPackages.benchmar?= =?utf-8?q?k:_1.4_=E2=86=92_1.6?=
+Date: Wed, 31 May 2023 12:15:17 +0000
+Message-ID: <235181.c1570108515@nixpkgs.nixlore.dev>
+In-Reply-To: <235181@nixpkgs.nixlore.dev>
+References: <235181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235191#issuecomment-1570095389
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235181#issuecomment-1570108515
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-very weird failure caused by
-```
- error: failed to sync
-surrealdb-migrations-0.9.7-vendor.tar.gz>
-surrealdb-migrations-0.9.7-vendor.tar.gz> Caused by:
-surrealdb-migrations-0.9.7-vendor.tar.gz>   failed to download packages
-surrealdb-migrations-0.9.7-vendor.tar.gz>
-surrealdb-migrations-0.9.7-vendor.tar.gz> Caused by:
-surrealdb-migrations-0.9.7-vendor.tar.gz>   failed to download replaced source registry `crates-io`
-surrealdb-migrations-0.9.7-vendor.tar.gz>
-surrealdb-migrations-0.9.7-vendor.tar.gz> Caused by:
-surrealdb-migrations-0.9.7-vendor.tar.gz>   failed to verify the checksum of `surrealdb v1.0.0-beta.9+202
-```
-I've never seen this. 
-I'm going to put this PR in draft and wait for the next release.
+@vbgl isn't this technically breaking and shouldn't be backported since `rope` dropped support for ocaml < 5?
