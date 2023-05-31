@@ -1,44 +1,55 @@
-From: "ajs124" <git@ajs124.de>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] apparmor: 3.1.3 -> 3.1.4
-Date: Wed, 31 May 2023 10:13:10 +0000
-Message-ID: <235171.patch.f8cf21b9ec02@nixpkgs.nixlore.dev>
-In-Reply-To: <235171@nixpkgs.nixlore.dev>
-References: <235171@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] chromiumBeta: Fix the build with LLVM 16 by reverting a commit
+Date: Wed, 31 May 2023 10:13:11 +0000
+Message-ID: <235170.patch.495a318fbc38@nixpkgs.nixlore.dev>
+In-Reply-To: <235170@nixpkgs.nixlore.dev>
+References: <235170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235171/commits/f8cf21b9ec0277f3909776cfeb1a61f675e6c9a6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235170/commits/495a318fbc38c106e2fdc2c4fb2838eabfff3045
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/apparmor/apparmor/-/wikis/Release_Notes_3.1.4
-Fixes CVE-2016-1585
+This reverts a small commit [0] that adds the flag
+"-disable-auto-upgrade-debug-info" as it requires an unreleased LLVM
+version or the build will fail with the following error message:
+```
+ld.lld: error: -mllvm: ld.lld: Unknown command line argument '-disable-auto-upgrade-debug-info'.  Try: '/nix/store/bx494s1r30zwa7zdsyg72sjryy0k0pyg-llvm-binutils-16.0.1/bin/ld.lld --help'
+ld.lld: Did you mean '--disable-auto-paired-vec-st'?
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+```
 
-(cherry picked from commit ab59da89555ec615c641e32996452c6c477e258c)
+See [1] for a full example output.
+
+Thanks to Lorenz Brun for the analysis/help [2].
+
+[0]: https://github.com/chromium/chromium/commit/54969766fd2029c506befc46e9ce14d67c7ed02a
+[1]: https://github.com/NixOS/nixpkgs/issues/213862#issuecomment-1542887001
+[2]: https://github.com/NixOS/nixpkgs/issues/213862#issuecomment-1542927502
+
+(cherry picked from commit 16f87c4cdb1fe2388965cb5eb1f17e2d8192a0b9)
 ---
- pkgs/os-specific/linux/apparmor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/chromium/common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index c71980d94373..33cdc0fb8450 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -22,7 +22,7 @@
- }:
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 774c61b55678..976f09d38f69 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -170,6 +170,14 @@ let
+       # (we currently package 1.26 in Nixpkgs while Chromium bundles 1.21):
+       # Source: https://bugs.chromium.org/p/angleproject/issues/detail?id=7582#c1
+       ./patches/angle-wayland-include-protocol.patch
++    ] ++ lib.optionals (chromiumVersionAtLeast "114") [
++      # We need to revert this patch to build M114+ with LLVM 16:
++      (githubPatch {
++        # Reland [clang] Disable autoupgrading debug info in ThinLTO builds
++        commit = "54969766fd2029c506befc46e9ce14d67c7ed02a";
++        sha256 = "sha256-Vryjg8kyn3cxWg3PmSwYRG6zrHOqYWBMSdEMGiaPg6M=";
++        revert = true;
++      })
+     ];
  
- let
--  apparmor-version = "3.1.3";
-+  apparmor-version = "3.1.4";
- 
-   apparmor-meta = component: with lib; {
-     homepage = "https://apparmor.net/";
-@@ -36,7 +36,7 @@ let
-     owner = "apparmor";
-     repo = "apparmor";
-     rev = "v${apparmor-version}";
--    hash = "sha256-6N1BStOXKui6BxSriWVoOkvyGRUJ4btsloHh/SsG/JE=";
-+    hash = "sha256-YWPdIUd+2x74tqiW+YX8NKh3jxSKhD+5zdiDMjhPzpE=";
-   };
- 
-   aa-teardown = writeShellScript "aa-teardown" ''
+     postPatch = ''
