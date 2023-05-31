@@ -1,48 +1,20 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pdm: 2.6.1 -> 2.7.0
-Date: Wed, 31 May 2023 09:52:27 +0000
-Message-ID: <235163.patch.f0f0ab209e68@nixpkgs.nixlore.dev>
-In-Reply-To: <235163@nixpkgs.nixlore.dev>
-References: <235163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] monero-{cli,gui}: 0.18.2.0 -> 0.18.2.2
+Date: Wed, 31 May 2023 09:52:28 +0000
+Message-ID: <235164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235163/commits/f0f0ab209e68fa1e9739d7676ca0bb728f2a6a1c
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235164
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pdm-project/pdm/releases/tag/2.7.0
----
- pkgs/tools/package-management/pdm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #225707.
 
-diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
-index e3ea6d4afa52..01eda1ea0504 100644
---- a/pkgs/tools/package-management/pdm/default.nix
-+++ b/pkgs/tools/package-management/pdm/default.nix
-@@ -24,13 +24,13 @@ in
- with python.pkgs;
- buildPythonApplication rec {
-   pname = "pdm";
--  version = "2.6.1";
-+  version = "2.7.0";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-EFlYhJovjZqp7yGDosUOrp60rEf8gScs1QT92ckO3qI=";
-+    hash = "sha256-4dyu/neMFX/U1RuI0ZEBzdbONIHvdWyvpy1Gu5iMAcg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,7 +39,7 @@ buildPythonApplication rec {
- 
-   propagatedBuildInputs = [
-     blinker
--    cachecontrol
-+    cacheyou
-     certifi
-     findpython
-     installer
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235164
+base-commit: 805842a36d7fa5e5b7ae83e854f4e5295f68f637
