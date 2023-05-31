@@ -1,45 +1,77 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unzip: fix configure script when using clang 16
-Date: Wed, 31 May 2023 04:23:40 +0000
-Message-ID: <235121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unzip: fix configure script when using clang 16
+Date: Wed, 31 May 2023 04:23:41 +0000
+Message-ID: <235121.patch.1364837d91fd@nixpkgs.nixlore.dev>
+In-Reply-To: <235121@nixpkgs.nixlore.dev>
+References: <235121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235121/commits/1364837d91fdf2647a7141f60ee8a78b1e1f16ff
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Clang 16 makes implicit int and function declarations an error by
+default in any mode except for C89. The configure script has two of
+these that cause it to misdetect features when using Clang 16.
 
-Clang 16 makes implicit int and function declarations an error by default in any mode except for C89. The configure script has two of these that cause it to misdetect features when using Clang 16.
-
-* Implicit `int main` in the errno check. This is fixed by adding the missing `int`.
-* Implicit definitions of `opendir` and `closedir`. These are fixed by declaring the function definitions directly in `conftest.c`.
-
-For `opendir` and `closedir`, I opted not to include `dirent.h` because the test is checking which library to link. Whether `dirent.h` can be used is checked separately. Using this approach preserves the intent of the check while fixing the incompatibility.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* Implicit `int main` in the errno check. This is fixed by adding the
+  missing `int`.
+* Implicit definitions of `opendir` and `closedir`. These are fixed by
+  including the required headers.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235121
-base-commit: 52e40d8261cd6587013aec8b7d322f143476f3d1
+ pkgs/tools/archivers/unzip/default.nix        |  4 ++++
+ .../unzip/implicit-declarations-fix.patch     | 21 +++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/archivers/unzip/implicit-declarations-fix.patch
+
+diff --git a/pkgs/tools/archivers/unzip/default.nix b/pkgs/tools/archivers/unzip/default.nix
+index f61bc9df66d5..b0a4484e87f3 100644
+--- a/pkgs/tools/archivers/unzip/default.nix
++++ b/pkgs/tools/archivers/unzip/default.nix
+@@ -60,6 +60,9 @@ stdenv.mkDerivation rec {
+       ];
+       sha256 = "sha256-on79jElQ+z2ULWAq14RpluAqr9d6itHiZwDkKubBzTc=";
+     })
++    # Clang 16 makes implicit declarations an error by default for C99 and newer, causing the
++    # configure script to fail to detect errno and the directory libraries on Darwin.
++    ./implicit-declarations-fix.patch
+   ] ++ lib.optional enableNLS
+     (fetchurl {
+       url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-arch/unzip/files/unzip-6.0-natspec.patch?id=56bd759df1d0c750a065b8c845e93d5dfa6b549d";
+@@ -67,6 +70,7 @@ stdenv.mkDerivation rec {
+       sha256 = "67ab260ae6adf8e7c5eda2d1d7846929b43562943ec4aff629bd7018954058b1";
+     });
+ 
++
+   nativeBuildInputs = [ bzip2 ];
+   buildInputs = [ bzip2 ] ++ lib.optional enableNLS libnatspec;
+ 
+diff --git a/pkgs/tools/archivers/unzip/implicit-declarations-fix.patch b/pkgs/tools/archivers/unzip/implicit-declarations-fix.patch
+new file mode 100644
+index 000000000000..df19bf1722f9
+--- /dev/null
++++ b/pkgs/tools/archivers/unzip/implicit-declarations-fix.patch
+@@ -0,0 +1,21 @@
++--- a/unix/configure	2009-04-16 15:25:12.000000000 -0400
+++++ b/unix/configure	2023-05-30 15:18:33.670321348 -0400
++@@ -408,7 +408,7 @@
++ echo Check for errno declaration
++ cat > conftest.c << _EOF_
++ #include <errno.h>
++-main()
+++int main()
++ {
++   errno = 0;
++   return 0;
++@@ -419,6 +419,8 @@
++ 
++ echo Check for directory libraries
++ cat > conftest.c << _EOF_
+++#include <sys/types.h>
+++#include <dirent.h>
++ int main() { return closedir(opendir(".")); }
++ _EOF_
++ 
++
