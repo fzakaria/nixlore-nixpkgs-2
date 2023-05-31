@@ -1,15 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: fix typo
-Date: Wed, 31 May 2023 05:13:21 +0000
-Message-ID: <235093.merged.1685510001@nixpkgs.nixlore.dev>
-In-Reply-To: <235093@nixpkgs.nixlore.dev>
-References: <235093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.hdfs: 2.5.8 -> 2.6.0
+Date: Wed, 31 May 2023 05:33:03 +0000
+Message-ID: <235074.c1569522615@nixpkgs.nixlore.dev>
+In-Reply-To: <235074@nixpkgs.nixlore.dev>
+References: <235074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235093
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235074#issuecomment-1569522615
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8c6fd0a75f7d061b1da573da19f5195c4ff9105.
+Result of `nixpkgs-review pr 235074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python311Packages.apache-beam
+- python311Packages.apache-beam.dist
+
+  10 packages built:
+
+- python310Packages.apache-beam
+- python310Packages.apache-beam.dist
+- python310Packages.dm-sonnet
+- python310Packages.dm-sonnet.dist
+- python310Packages.hdfs
+- python310Packages.hdfs.dist
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-datasets.dist
+- python311Packages.hdfs
+- python311Packages.hdfs.dist
