@@ -1,35 +1,103 @@
-From: "Yaya" <mak@nyantec.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] nixos/doc: Mention container registry deprecation in gitlab
-Date: Wed, 31 May 2023 20:15:14 +0000
-Message-ID: <235260.patch.74c3985256cf@nixpkgs.nixlore.dev>
-In-Reply-To: <235260@nixpkgs.nixlore.dev>
-References: <235260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.vim-advanced-sorters: init at 2021-11-21
+Date: Wed, 31 May 2023 20:15:19 +0000
+Message-ID: <235237.c1570884603@nixpkgs.nixlore.dev>
+In-Reply-To: <235237@nixpkgs.nixlore.dev>
+References: <235237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235260/commits/74c3985256cffd25651c11844b29f7716c0b0b2a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235237#issuecomment-1570884603
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support for external container registries has ended in GitLab >=16 and
-module users are therefore advised to switch to gitlab's fork instead.
+Result of `nixpkgs-review pr 235237` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit 9b5fefe1decd474ed01d1ecf920617e611ce4cb3)
----
- nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+  1 package marked as broken and skipped:
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index a7af699417b9..9b758adca57a 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -279,6 +279,8 @@ In addition to numerous new and updated packages, this release has the following
- 
- - `gitlab` has been upgraded from major version 15 to major version 16 and requires at least PostgreSQL 13.6. Check the [upgrade guide](#module-services-postgres-upgrading) in the NixOS manual on how to upgrade your PostgreSQL installation.
- 
-+- `gitlab` 16 deprecates the use of external container registries, in our case `pkgs.docker-distribution`. Module users who have [`services.gitlab.registry.enable`](#opt-services.gitlab.registry.enable) set to `true` are advised to back up their state and switch to gitlab's fork by setting [`services.gitlab.registry.package`](#opt-services.gitlab.registry.package) to `pkgs.gitlab-container-registry`.
-+
- - `fail2ban` has been updated to 1.0.2, which has a few breaking changes compared to 0.11.2 ([changelog for 1.0.1](https://github.com/fail2ban/fail2ban/blob/1.0.1/ChangeLog), [changelog for 1.0.2](https://github.com/fail2ban/fail2ban/blob/1.0.2/ChangeLog))
- 
- - `albert` has been updated from 0.17.6 to 0.20.13, and 0.18.0 changed the config format and many plugins ([changelog for 0.18.0](https://github.com/albertlauncher/albert/blob/v0.18.0/CHANGELOG.md))
+- lua54Packages.sqlite
+
+  81 packages built:
+
+- lua51Packages.sqlite
+- luaPackages.sqlite (lua52Packages.sqlite)
+- lua53Packages.sqlite
+- luajitPackages.sqlite
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.LazyVim
+- vimPlugins.SpaceVim
+- vimPlugins.autosave-nvim
+- vimPlugins.barbar-nvim
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.compiler-explorer-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.crates-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.fuzzy-nvim
+- vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.go-nvim
+- vimPlugins.harpoon
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lir-nvim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.luasnip
+- vimPlugins.monokai-pro-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogen
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest-rspec
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvchad-extensions
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.cuda
+- vimPlugins.nvim-treesitter-parsers.gitcommit
+- vimPlugins.nvim-treesitter-parsers.glsl
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.nvim-treesitter-parsers.hlsl
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.supercollider
+- vimPlugins.octo-nvim
+- vimPlugins.orgmode
+- vimPlugins.playground
+- vimPlugins.plenary-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rnvimr
+- vimPlugins.sg-nvim
+- vimPlugins.ssr
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.unison
+- vimPlugins.vim-advanced-sorters
+- vimPlugins.vim-code-dark
+- vimPlugins.vim-go
+- vimPlugins.vim-which-key
