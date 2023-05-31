@@ -1,21 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.sourceSubdirs: init
-Date: Wed, 31 May 2023 17:12:33 +0000
-Message-ID: <234297.c1570608365@nixpkgs.nixlore.dev>
-In-Reply-To: <234297@nixpkgs.nixlore.dev>
-References: <234297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libglvnd: fix build with newer clang
+Date: Wed, 31 May 2023 17:27:00 +0000
+Message-ID: <234117.c1570627623@nixpkgs.nixlore.dev>
+In-Reply-To: <234117@nixpkgs.nixlore.dev>
+References: <234117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234297#issuecomment-1570608365
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234117#issuecomment-1570627623
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais Thanks for the feedback!
+> I’ll keep that in mind for the next round of PRs fixing other breakage, but shouldn’t the commit be linked back to the PR by GitHub?
 
-On one hand, the `lib.fileset` functions should be able to fully replace `lib.sources`, but safer and with better composition! So the idea would be to instead write a `lib.fileset.clean`, and use that instead of `lib.sources.cleanSource`. I haven't pushed such a function to the PR yet, limiting it to just the core functionality for now, but it can very much be implemented and I should do that at some point.
+Yes, but that link isn't part of the Git repository (information that could get lost, etc.) and then one has to invest extra time for looking everything up via GitHub - which is very inconvenient for Git power users.
 
-However you also made be realize that it is very much possible to convert `lib.sources`-produced values to be used in `lib.fileset` (not the other way around though!), which I now implemented, including better error messages when appropriate.
+> It fails with the following errors, which the additional flag suppresses.
 
-Could you give the same code another try with the updated PR?
+Thanks :)
+Strange that the `-Wno-error` flag doesn't seem to apply here...
