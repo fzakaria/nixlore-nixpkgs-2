@@ -1,19 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tidal-dl: init at 2022.10.31.1
-Date: Wed, 31 May 2023 11:50:13 +0000
-Message-ID: <229121.r1452990767@nixpkgs.nixlore.dev>
+Date: Wed, 31 May 2023 15:05:18 +0000
+Message-ID: <229121.c1570414477@nixpkgs.nixlore.dev>
 In-Reply-To: <229121@nixpkgs.nixlore.dev>
 References: <229121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229121#pullrequestreview-1452990767
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229121#issuecomment-1570414477
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 229121` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Friday
+  6 packages built:
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+- python310Packages.aigpy
+- python310Packages.aigpy.dist
+- python311Packages.aigpy
+- python311Packages.aigpy.dist
+- tidal-dl
+- tidal-dl.dist
