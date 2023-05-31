@@ -1,42 +1,36 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmocka: 1.1.6 -> 1.1.7
-Date: Wed, 31 May 2023 22:08:15 +0000
-Message-ID: <235276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmocka: 1.1.6 -> 1.1.7
+Date: Wed, 31 May 2023 22:08:16 +0000
+Message-ID: <235276.patch.8e25b8e8c9c8@nixpkgs.nixlore.dev>
+In-Reply-To: <235276@nixpkgs.nixlore.dev>
+References: <235276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235276/commits/8e25b8e8c9c83d77fb6ff4a0a23d255573ef43a3
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.com/cmocka/cmocka/-/blob/cmocka-1.1.7/ChangeLog
-
-change log looks harmless, but still mass rebuilds
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235276
-base-commit: 12e7ca90d8ffe8984cc03eaf2247737519595223
+ pkgs/development/libraries/cmocka/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/cmocka/default.nix b/pkgs/development/libraries/cmocka/default.nix
+index 5eefba8eb478..62ae1062bc54 100644
+--- a/pkgs/development/libraries/cmocka/default.nix
++++ b/pkgs/development/libraries/cmocka/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   pname = "cmocka";
+   majorVersion = "1.1";
+-  version = "${majorVersion}.6";
++  version = "${majorVersion}.7";
+ 
+   src = fetchurl {
+     url = "https://cmocka.org/files/${majorVersion}/cmocka-${version}.tar.xz";
+-    sha256 = "0xksffx1w3pzm18ynf28cx8scrhylcbz43s1rgkkdqnyil1q6cjv";
++    sha256 = "sha256-gQVw6wuNZIBDMfgrKf9Hx5DOnNaxY+mNR6SAcEfsrYI=";
+   };
+ 
+   patches = [
