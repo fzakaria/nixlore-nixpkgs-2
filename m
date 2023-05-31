@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gperf: fix build with clang 16
-Date: Wed, 31 May 2023 17:10:29 +0000
-Message-ID: <235120.merged.1685553029@nixpkgs.nixlore.dev>
-In-Reply-To: <235120@nixpkgs.nixlore.dev>
-References: <235120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onagre: fix add dependencies and wrap binary
+Date: Wed, 31 May 2023 17:11:08 +0000
+Message-ID: <235072.c1570606781@nixpkgs.nixlore.dev>
+In-Reply-To: <235072@nixpkgs.nixlore.dev>
+References: <235072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235120
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235072#issuecomment-1570606781
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 421a6f37b1bf21fa68d7325d6841f8d4f296e74f.
+@jfvillablanca,
+Thanks for checking!
+Yes it runs successfully now for me, with the exception that it doesn't find desktop icons yet.
+
+I tested in in sway.
+
+Edit:
+
+This works for me in:
+- sway
+- i3
+- hyprland
+- gnome (wayland)
