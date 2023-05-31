@@ -1,17 +1,26 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: Reference packages directly in `allowUnfreePredicate`
-Date: Tue, 30 May 2023 22:55:27 +0000
-Message-ID: <232324.r1451944205@nixpkgs.nixlore.dev>
-In-Reply-To: <232324@nixpkgs.nixlore.dev>
-References: <232324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.aioairzone: 0.5.5 -> 0.6.3
+Date: Wed, 31 May 2023 06:34:40 +0000
+Message-ID: <232482.c1569576521@nixpkgs.nixlore.dev>
+In-Reply-To: <232482@nixpkgs.nixlore.dev>
+References: <232482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232324#pullrequestreview-1451944205
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232482#issuecomment-1569576521
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 232482` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+  1 package failed to build:
+
+- home-assistant-component-tests.airzone
+
+  4 packages built:
+
+- python310Packages.aioairzone
+- python310Packages.aioairzone.dist
+- python311Packages.aioairzone
+- python311Packages.aioairzone.dist
