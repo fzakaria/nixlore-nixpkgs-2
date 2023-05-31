@@ -1,17 +1,27 @@
-From: "seirl" <seirl@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vimPlugins: add vim-molokai-delroth and vim-jinja-languages
-Date: Wed, 31 May 2023 13:50:18 +0000
-Message-ID: <235055.c1570277474@nixpkgs.nixlore.dev>
-In-Reply-To: <235055@nixpkgs.nixlore.dev>
-References: <235055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grass: 8.2.0 -> 8.2.1 and fix build failure
+Date: Wed, 31 May 2023 13:54:34 +0000
+Message-ID: <235043.rc1211760838@nixpkgs.nixlore.dev>
+In-Reply-To: <235043.rc1211359352@nixpkgs.nixlore.dev>
+References: <235043@nixpkgs.nixlore.dev> <235043.rc1211359352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235055#issuecomment-1570277474
-X-GitHub-Login: seirl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235043#discussion_r1211760838
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've manually added back minsnip.nvim for backwards compatibility, I'll merge this when CI is done
+> diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+> @@ -6,24 +6,33 @@
+> [...]
+>      pkg-config bison flex makeWrapper wrapGAppsHook
+> -    gdal geos libmysqlclient netcdf pdal
+> +    gdal # for `gdal-config`
+> +    geos # for `geos-config`
+> +    netcdf # for `nc-config`
+> +    libmysqlclient # for `mysql_config`
+> +    pdal # for `pdal-config`; remove with next version, see https://github.com/NixOS/nixpkgs/pull/215960#issuecomment-1568854089
+>    ] ++ (with python3Packages; [ python-dateutil numpy wxPython_4_2 ]);
 
-Thanks. Maybe it would be worth adding a note in the README that 404 repositories should be added as overrides?
+Done.
