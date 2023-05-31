@@ -1,57 +1,31 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] [WIP] File set combinators
-Date: Wed, 31 May 2023 17:28:38 +0000
-Message-ID: <222981.rc1212061200@nixpkgs.nixlore.dev>
-In-Reply-To: <222981.rc1210207680@nixpkgs.nixlore.dev>
-References: <222981@nixpkgs.nixlore.dev> <222981.rc1210207680@nixpkgs.nixlore.dev>
+Date: Wed, 31 May 2023 17:35:46 +0000
+Message-ID: <222981.rc1212069428@nixpkgs.nixlore.dev>
+In-Reply-To: <222981.rc1210210507@nixpkgs.nixlore.dev>
+References: <222981@nixpkgs.nixlore.dev> <222981.rc1210210507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#discussion_r1212061200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#discussion_r1212069428
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset.nix b/lib/fileset.nix
-> @@ -0,0 +1,856 @@
+> diff --git a/doc/functions/fileset.section.md b/doc/functions/fileset.section.md
+> @@ -0,0 +1,206 @@
 > [...]
-> +  /*
-> +  Import a file set into the store.
-> +  This function takes an attribute set as an argument with these attributes:
+> +```nix
+> +./non-existent
+> +```
+> +```
+> +error: lib.fileset.trace: Expected second argument "/home/user/my/project/non-existent" to be a path that exists, but it doesn't.
+> +```
 > +
-> +  - `fileset`: The set of files to import into the store.
-> +    Use the `lib.fileset` combinator functions to define this value.
-> +
-> +  - `entryPoint`: The local directory that the resulting directory should focus on, meaning that if you `cd` into the resulting directory, all files in the fileset are accessible at paths relative to the `entryPoint`.
+> +File sets can be composed using the functions [`union`](#function-library-lib.fileset.union) (and the list-based equivalent [`unions`](#function-library-lib.fileset.unions)), [`intersect`](#function-library-lib.fileset.intersect) (and the list-based equivalent [`intersects`](#function-library-lib.fileset.intersects)) and [`difference`](#function-library-lib.fileset.difference), the most useful of which are [`unions`](#function-library-lib.fileset.unions) and [`difference`](#function-library-lib.fileset.difference):
 
-Yeah this is hard to explain properly. I should reword this slightly, but the second part of this sentence is not too bad imo:
+I adapted this from Haskell's `Data.Set` functions, which also features [`union`](https://hackage.haskell.org/package/containers-0.6.7/docs/Data-Set.html#v:union) and [`unions`](https://hackage.haskell.org/package/containers-0.6.7/docs/Data-Set.html#v:unions).
 
-> meaning that if you `cd` into the resulting directory, all files in the fileset are accessible at paths relative to the `entryPoint`.
+We could also read `unions [ a b c ]` as `union a (union b c)`, which then does have multiple `union`s, though that's a bit of a stretch.
 
-An example:
-
-With a file set like this:
-```
-/home/user/my/project
-- frontend
-  - index.html
-- common
-  - vars.h
-```
-
-And `entryPoint` being `/home/user/my/project/frontend`, this works:
-```
-cd ${addToStore { ... }}
-cat ./index.html ../common/vars.h
-```
-
-Underneath, a store path like this is created:
-```
-/nix/store/...
-- frontend
-  - index.html
-- common
-  - vars.h
-```
-
-However instead of pointing at it directly, the resulting string (via `outPath`) points at `/nix/store/.../frontend` instead, in order for the `cd` and `cat` to work correctly.
+Do you perhaps have any suggestions for better names? `unions` is probably one of the most useful functions, so I like how it's currently fairly short.
