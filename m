@@ -1,16 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] poetry: 1.4.2 -> 1.5.1
-Date: Wed, 31 May 2023 03:16:27 +0000
-Message-ID: <233393.c1569436149@nixpkgs.nixlore.dev>
-In-Reply-To: <233393@nixpkgs.nixlore.dev>
-References: <233393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.hypothesis: move documentation to passthru to reduce dependencies
+Date: Wed, 31 May 2023 14:36:33 +0000
+Message-ID: <233447.c1570362229@nixpkgs.nixlore.dev>
+In-Reply-To: <233447@nixpkgs.nixlore.dev>
+References: <233447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233393#issuecomment-1569436149
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233447#issuecomment-1570362229
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch, #220252, seems to cause the `x86_64-darwin` build to fail.
-However, without the patch, I got the same problem again.
+Maybe we can do something similar for the mentioned packages to reduce the amount of rebuilds for overlays that touch the doc parts but I am not that much into those packages.
