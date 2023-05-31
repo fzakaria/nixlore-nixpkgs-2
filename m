@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isync: add optional support for XOAUTH2 authentication method
-Date: Wed, 31 May 2023 09:11:30 +0000
-Message-ID: <235148.rc1211342599@nixpkgs.nixlore.dev>
-In-Reply-To: <235148.patch.47eda8e00a28@nixpkgs.nixlore.dev>
-References: <235148@nixpkgs.nixlore.dev> <235148.patch.47eda8e00a28@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] ocamlPackages.uuidm: fix for OCaml 5.0
+Date: Wed, 31 May 2023 09:12:58 +0000
+Message-ID: <235156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235148#discussion_r1211342599
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235156
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/isync/default.nix b/pkgs/tools/networking/isync/default.nix
-> @@ -20,10 +21,16 @@ stdenv.mkDerivation rec {
-> [...]
-> +  nativeBuildInputs = [ pkg-config perl ]
-> +    ++ lib.optionals withCyrusSaslXoauth2 [ makeWrapper ];
->    buildInputs = [ openssl db cyrus_sasl zlib ]
->      ++ lib.optionals stdenv.isDarwin [ Security ];
->  
-> +  postInstall = lib.optionalString withCyrusSaslXoauth2 ''
-> +    wrapProgram "$out/bin/mbsync" \
-> +        --prefix SASL_PATH : "${cyrus_sasl}/lib/sasl2:${cyrus-sasl-xoauth2}/lib/sasl2"
+Bot-based backport to `release-23.05`, triggered by a label in #235016.
 
-Can we use lib.makeLibPath or similar here?
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235156
+base-commit: f789a17825396ff2cc7713344b0db86672a51910
