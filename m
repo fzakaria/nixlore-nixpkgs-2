@@ -1,26 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.aioairzone: 0.5.5 -> 0.6.3
-Date: Wed, 31 May 2023 06:34:40 +0000
-Message-ID: <232482.c1569576521@nixpkgs.nixlore.dev>
-In-Reply-To: <232482@nixpkgs.nixlore.dev>
-References: <232482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytest-httpserver: 1.0.6 -> 1.0.7
+Date: Wed, 31 May 2023 06:44:00 +0000
+Message-ID: <232510.c1569585418@nixpkgs.nixlore.dev>
+In-Reply-To: <232510@nixpkgs.nixlore.dev>
+References: <232510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232482#issuecomment-1569576521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232510#issuecomment-1569585418
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 232482` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant-component-tests.airzone
-
-  4 packages built:
-
-- python310Packages.aioairzone
-- python310Packages.aioairzone.dist
-- python311Packages.aioairzone
-- python311Packages.aioairzone.dist
+@ofborg build python311Packages.pytest-httpserver python311Packages.responses python311Packages.solax python311Packages.simple-rest-client python311Packages.unsearth maigret
