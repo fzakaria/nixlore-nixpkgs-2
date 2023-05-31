@@ -1,40 +1,48 @@
-From: "BobTheBob9" <BobTheBob9@users.noreply.github.com>
+From: "BobTheBob9" <for.oliver.kirkham@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] programs.steam: add localNetworkGameTransfers.openFirewall option
-Date: Wed, 31 May 2023 21:44:56 +0000
-Message-ID: <235274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] add local game transfers option to programs.steam module
+Date: Wed, 31 May 2023 21:44:57 +0000
+Message-ID: <235274.patch.391a69ed4277@nixpkgs.nixlore.dev>
+In-Reply-To: <235274@nixpkgs.nixlore.dev>
+References: <235274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235274/commits/391a69ed4277d59ec4fa4912308a6c30c940aca4
 X-GitHub-Login: BobTheBob9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds support for opening the firewall ports required for steam's new local network game transfers through a module option, rather than having to manually open them
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235274
-base-commit: ea96bb8a5a9452df01bc57b6403d9061e1cac58c
+ nixos/modules/programs/steam.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+index c63b31bde11f..410a3223926b 100644
+--- a/nixos/modules/programs/steam.nix
++++ b/nixos/modules/programs/steam.nix
+@@ -82,6 +82,14 @@ in {
+       '';
+     };
+ 
++    localNetworkGameTransfers.openFirewall = mkOption {
++      type = types.bool;
++      default = false;
++      description = lib.mcDoc ''
++        Open ports for Steam Local Network Game Transfers.
++      '';
++    };
++
+     gamescopeSession = mkOption {
+       description = mdDoc "Run a GameScope driven Steam session from your display-manager";
+       default = {};
+@@ -148,6 +156,10 @@ in {
+         allowedTCPPorts = [ 27015 ]; # SRCDS Rcon port
+         allowedUDPPorts = [ 27015 ]; # Gameplay traffic
+       })
++
++      mkIf cfg.localNetworkGameTransfers.openFirewall {
++        allowedTCPPorts = [ 24070 ]; # Local game transfers require port 24070 open, as shown here https://help.steampowered.com/en/faqs/view/46BD-6BA8-B012-CE43
++      })
+     ];
+   };
+ 
