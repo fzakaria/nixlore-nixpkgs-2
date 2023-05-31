@@ -1,40 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.aioslimproto: 2.2.0 -> 2.2.1
-Date: Wed, 31 May 2023 06:51:25 +0000
-Message-ID: <235141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.aioslimproto: 2.2.0 -> 2.2.1
+Date: Wed, 31 May 2023 06:51:26 +0000
+Message-ID: <235141.patch.d1d32c416c6f@nixpkgs.nixlore.dev>
+In-Reply-To: <235141@nixpkgs.nixlore.dev>
+References: <235141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235141/commits/d1d32c416c6fe326cfe6b313121bad5ad9235e30
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/home-assistant-libs/aioslimproto/releases/tag/2.2.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235141
-base-commit: 329824b708f4e301fa594f6119c9324739b3482f
+ pkgs/development/python-modules/aioslimproto/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioslimproto/default.nix b/pkgs/development/python-modules/aioslimproto/default.nix
+index c790d12b1bfa..ea28ec87ae61 100644
+--- a/pkgs/development/python-modules/aioslimproto/default.nix
++++ b/pkgs/development/python-modules/aioslimproto/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, async-timeout
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytestCheckHook
+@@ -7,7 +8,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioslimproto";
+-  version = "2.2.0";
++  version = "2.2.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.9";
+@@ -16,9 +17,13 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-3aLAAUaoGkdzjUHFb6aiyVv0fzO8DojN0Y3DTf6h2Ow=";
++    hash = "sha256-ku96N3n71mrYuott6E6UwbloP6RzM9tiEATvYHzdYnM=";
+   };
+ 
++  propagatedBuildInputs = [
++    async-timeout
++  ];
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
