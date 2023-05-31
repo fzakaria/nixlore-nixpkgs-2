@@ -1,36 +1,20 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] chromiumBeta: 114.0.5735.35 -> 114.0.5735.45
+Subject: [PATCH 0/3] [Backport staging-23.05] apparmor: 3.1.3 -> 3.1.4
 Date: Wed, 31 May 2023 10:13:09 +0000
-Message-ID: <235170.patch.45a7531aa75e@nixpkgs.nixlore.dev>
-In-Reply-To: <235170@nixpkgs.nixlore.dev>
-References: <235170@nixpkgs.nixlore.dev>
+Message-ID: <235171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235170/commits/45a7531aa75ef72574bd287085a1857ef0119dd2
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235171
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1896a86bc6919eab9630a759e1781143a27695b)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-23.05`, triggered by a label in #233850.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 9c5f04ad7efa..61245518e565 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "114.0.5735.35",
--    "sha256": "1ik3d886pcpqs7fnqf7ck0y8x8dbi1d4aqm227qwv0jw2p4a0qyb",
--    "sha256bin64": "0xx53x6c7r8cji7d2663zn4p4yklzyc124abqlhyr14w8p2lfldq",
-+    "version": "114.0.5735.45",
-+    "sha256": "1z7z4mq3yw9i17xprza3v33wx28zpk7s3g8xcgapdydw0rgxz30v",
-+    "sha256bin64": "1387x7mab2sh3wg39z48gl8fjhq39jllbcgzic8rdzpbhlcgs7br",
-     "deps": {
-       "gn": {
-         "version": "2023-04-19",
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235171
+base-commit: 90121bd0a2551a2c1feb805588de81d9561ae0d3
