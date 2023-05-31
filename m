@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tailscale module doesn't load TUN kernel module
-Date: Wed, 31 May 2023 11:30:33 +0000
-Message-ID: <235098.c1570017050@nixpkgs.nixlore.dev>
-In-Reply-To: <235098@nixpkgs.nixlore.dev>
-References: <235098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isync: add optional support for XOAUTH2 authentication method
+Date: Wed, 31 May 2023 11:33:25 +0000
+Message-ID: <235148.c1570021461@nixpkgs.nixlore.dev>
+In-Reply-To: <235148@nixpkgs.nixlore.dev>
+References: <235148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235098#issuecomment-1570017050
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235148#issuecomment-1570021461
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This could be a race condition with `systemd-load-modules.service` (which loads the kernel modules specified in `boot.kernelModules`), but... how am I the only one running into it, then?
+Ok. I enabled it by default but kept it conditional if somebody needs an unwrapped binary for some reason.
