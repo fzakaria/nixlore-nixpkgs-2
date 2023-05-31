@@ -1,55 +1,68 @@
-From: "dhlin" <dhlin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fzf has several unnecessary load dependencies
-Date: Wed, 31 May 2023 16:13:05 +0000
-Message-ID: <235225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.catboost: 1.0.5 -> 1.2.2; build with cmake
+Date: Wed, 31 May 2023 16:14:57 +0000
+Message-ID: <235226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235225
-X-GitHub-Login: dhlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235226
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Starting version 0.37.0 (or 0.36.0 which is not packaged, or 0.35.1 which had several packaging script update but no version update),  binary `fzf` have several unnecessary load dependencies
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-env -iA nixpkgs.fzf`
-2.
-```
-ldd /nix/store/n9ljdjr0r93a4cimkgb6ln2qrg9dqhhz-fzf-0.41.1/bin/fzf
-	linux-vdso.so.1 (0x00007fffff194000)
-	libresolv.so.2 => /lib/x86_64-linux-gnu/libresolv.so.2 (0x00007fbd34359000)
-	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fbd34354000)
-	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fbd3412c000)
-	/nix/store/yaz7pyf0ah88g2v505l38n0f3wg2vzdj-glibc-2.37-8/lib/ld-linux-x86-64.so.2 => /lib64/ld-linux-x86-64.so.2 (0x00007fbd34374000)
-```
-### Expected behavior
-It should not have these dependencies, as like in version 0.35.1
-```
-ldd /nix/store/zcain1qw5ckbvy38hqhaysv3hjccm9ww-fzf-0.35.1/bin/fzf
-	not a dynamic executable
-```### Screenshots
-If applicable, add screenshots to help explain your problem.
+Diff: https://github.com/catboost/catboost/compare/v1.0.5...v1.2.2
+Changelog: https://github.com/catboost/catboost/releases/tag/v1.2.2
 
-### Additional context
-Go binary usually should be standalone binary and doesn't have load dependencies
+> CatBoost's build system has been switched from Ya Make (Yandex's build system) to [CMake](https://cmake.org/). This means more transparency in the build process and more familiar tools for Open Source developers.
+For now it is possible to build CatBoost for:
+Linux on x86-64 with or without CUDA
+Linux on aarch64 with or without CUDA
+macOS on x86-64 and arm64, including creating universal binaries
+Windows on x86-64 with or without CUDA
+Android (only model applier) on [All supported ABIs](https://developer.android.com/ndk/guides/abis).
 
-### Notify maintainers
-@zowoq
+Following @nviets suggestion in #208317, I split the cli application and shared libraries into separate packages.
+I have successfully built cli and python-module.
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-72-generic, Ubuntu, 22.04.2 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/home/ubuntu/.nix-defexpr/channels/nixpkgs`
- ```
+The rest of the tasks are
+- [x] build on other than `x86_64-linux`
+  - [x] `aarch64-linux`
+  - [x] `x86_64-darwin`
+  - [x] `aarch64-darwin`
+- [x] build with cuda
+
+Skip in this PR
+- [ ] ~~build the R libraries~~
+
+I'm not familiar with JVM.
+- [ ] ~~build the JVM libraries~~
+- [ ] ~~build the spark libraries~~
+
+cc @veprbl @PlushBeaver
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/235225
+GitHub: https://github.com/NixOS/nixpkgs/pull/235226
+base-commit: 4d4ead7e6be5572bef18be489e2bbe5ebe7dbfbc
