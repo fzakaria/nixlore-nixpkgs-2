@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gotjoshua" <gotjoshua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.3.264 -> 2.3.267
-Date: Wed, 31 May 2023 22:26:04 +0000
-Message-ID: <235280.c1571044626@nixpkgs.nixlore.dev>
-In-Reply-To: <235280@nixpkgs.nixlore.dev>
-References: <235280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: remove wayland and ozone flags
+Date: Wed, 31 May 2023 22:31:49 +0000
+Message-ID: <235144.c1571048892@nixpkgs.nixlore.dev>
+In-Reply-To: <235144@nixpkgs.nixlore.dev>
+References: <235144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235280#issuecomment-1571044626
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235144#issuecomment-1571048892
+X-GitHub-Login: gotjoshua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235280` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> broken either way
 
-  2 packages built:
+Do you have ozone enabled in nixos ? 
 
-- checkov
-- checkov.dist
+any other electron apps running in Wayland for you?
