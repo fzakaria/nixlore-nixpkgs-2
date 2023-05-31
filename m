@@ -1,15 +1,17 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckscript: 0.8.18 -> 0.8.19
-Date: Wed, 31 May 2023 17:01:57 +0000
-Message-ID: <235231.closed.1685552517@nixpkgs.nixlore.dev>
-In-Reply-To: <235231@nixpkgs.nixlore.dev>
-References: <235231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gperf: fix build with clang 16
+Date: Wed, 31 May 2023 17:04:15 +0000
+Message-ID: <235120.c1570597888@nixpkgs.nixlore.dev>
+In-Reply-To: <235120@nixpkgs.nixlore.dev>
+References: <235120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235231
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235120#issuecomment-1570597888
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ah, good point. I though that https://git.savannah.gnu.org/gitweb/?p=gperf.git;a=commitdiff;h=6d53a2dbe0ad692d0f36fd394b7e1962d9a81730 implied there is a proper release. My apologies.
+
+UPDATE: related upstream bug: https://savannah.gnu.org/bugs/?62139
