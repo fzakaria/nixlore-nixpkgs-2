@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.license-expression: 30.1.0 -> 30.1.1
-Date: Wed, 31 May 2023 18:43:52 +0000
-Message-ID: <234247.merged.1685558632@nixpkgs.nixlore.dev>
-In-Reply-To: <234247@nixpkgs.nixlore.dev>
-References: <234247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.home-assistant-chip-core: 2023.5.2 -> 2023.5.3
+Date: Wed, 31 May 2023 18:43:59 +0000
+Message-ID: <234206.c1570735603@nixpkgs.nixlore.dev>
+In-Reply-To: <234206@nixpkgs.nixlore.dev>
+References: <234206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234247
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234206#issuecomment-1570735603
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 383e7ffc27911f68c169996d086a0d22c02ab86e.
+Result of `nixpkgs-review pr 234206` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.home-assistant-chip-clusters
+- python310Packages.home-assistant-chip-clusters.dist
+- python311Packages.home-assistant-chip-clusters
+- python311Packages.home-assistant-chip-clusters.dist
