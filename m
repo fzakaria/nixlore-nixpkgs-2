@@ -1,38 +1,62 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "Et7f3" <cadeaudeelie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocaml-ng.ocamlPackages.utop: 2.10.0 -> 2.12.1
-Date: Wed, 31 May 2023 15:21:30 +0000
-Message-ID: <235218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocaml-ng.ocamlPackages.utop: 2.10.0 -> 2.12.1
+Date: Wed, 31 May 2023 15:21:31 +0000
+Message-ID: <235218.patch.be759cc30715@nixpkgs.nixlore.dev>
+In-Reply-To: <235218@nixpkgs.nixlore.dev>
+References: <235218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235218/commits/be759cc3071543f774ab577db68d3fb7ccb6c11a
 X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235218
-base-commit: 36f9f0175076c64e681ee018a054bf297bf562f4
+ pkgs/development/tools/ocaml/utop/default.nix | 26 +++----------------
+ 1 file changed, 4 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
+index 0afaff264947..e1a739e999e0 100644
+--- a/pkgs/development/tools/ocaml/utop/default.nix
++++ b/pkgs/development/tools/ocaml/utop/default.nix
+@@ -3,35 +3,17 @@
+ , zed, logs, lwt, react, lwt_react
+ }:
+ 
+-let
+-  switch =
+-    if lib.versionAtLeast ocaml.version "4.08"
+-    then
+-      {
+-        version = "2.10.0";
+-        sha256 = "sha256-R10WovnqYcYCrDJnPuIQx2zHaPchSYfXDAaVMsJ4LQA=";
+-        duneVersion = "3";
+-        propagatedBuildInputs = [ findlib lambda-term zed logs ];
+-      }
+-    else
+-      {
+-        version = "2.9.2";
+-        sha256 = "sha256-kvFBCe69TRQIWvZV47SH7ISus9k8afGRw5WLKzKqw08=";
+-        duneVersion = "2";
+-        propagatedBuildInputs = [ lambda-term ];
+-      };
+-in
+-
+ buildDunePackage rec {
+   pname = "utop";
+ 
+-  inherit (switch) version duneVersion propagatedBuildInputs;
++  version = "2.12.1";
++  propagatedBuildInputs = [ findlib lambda-term zed logs ];
+ 
+-  minimalOCamlVersion = "4.03";
++  minimalOCamlVersion = "4.08";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml-community/utop/releases/download/${version}/utop-${version}.tbz";
+-    sha256 = switch.sha256;
++    sha256 = "sha256-Z6S3pUE4RY5Q7keRUVSQuzkikewWgM+sRLgcR+8bIlM=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper cppo ];
