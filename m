@@ -1,17 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: remove wayland and ozone flags
-Date: Wed, 31 May 2023 09:26:02 +0000
-Message-ID: <235144.r1452620354@nixpkgs.nixlore.dev>
-In-Reply-To: <235144@nixpkgs.nixlore.dev>
-References: <235144@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.05]_ocamlPackages.virtual?= =?utf-8?q?=5Fdom:_0.15.0_=E2=86=92_0.15.1?=
+Date: Wed, 31 May 2023 09:28:21 +0000
+Message-ID: <235152.r1452624478@nixpkgs.nixlore.dev>
+In-Reply-To: <235152@nixpkgs.nixlore.dev>
+References: <235152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235144#pullrequestreview-1452620354
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235152#pullrequestreview-1452624478
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The flags might be required in environments other than GNOME, for example weston and sway. The warning also says that flags are passed on to electron so it does _not_ say they don't do anything.
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
