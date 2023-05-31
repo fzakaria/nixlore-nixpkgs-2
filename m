@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.hypothesis: move documentation to passthru to reduce dependencies
-Date: Wed, 31 May 2023 14:38:44 +0000
-Message-ID: <233447.c1570366043@nixpkgs.nixlore.dev>
-In-Reply-To: <233447@nixpkgs.nixlore.dev>
-References: <233447@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_emacsPackages.mind-wave_2d94f553a394ce73bcb9149?= =?utf-8?q?0b81e0fc042baa8d3_->_5=E2=80=A6?=
+Date: Wed, 31 May 2023 23:40:48 +0000
+Message-ID: <233538.merged.1685576448@nixpkgs.nixlore.dev>
+In-Reply-To: <233538@nixpkgs.nixlore.dev>
+References: <233538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233447#issuecomment-1570366043
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233538
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I am technically the maintainer of hypothesis, this was open for a week and @KAction also gave a LGTM, I am going to merge this on the next occasion.
+Merged into master as a11f65c77752b5dd561e7453e1a603cf812a50b5.
