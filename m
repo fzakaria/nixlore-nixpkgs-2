@@ -1,91 +1,77 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.rich-pixels: init at 2.1.1
-Date: Wed, 31 May 2023 14:27:08 +0000
-Message-ID: <235212.patch.4f75e467df64@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.universal-pathlib: init at 0.0.23
+Date: Wed, 31 May 2023 14:27:09 +0000
+Message-ID: <235212.patch.b125852f904d@nixpkgs.nixlore.dev>
 In-Reply-To: <235212@nixpkgs.nixlore.dev>
 References: <235212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235212/commits/4f75e467df64e9f28712684346d44b504a98f2da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235212/commits/b125852f904d89e16936bc8dcab0b1eca05e942f
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/darrenburns/rich-pixels
+https://github.com/fsspec/universal_pathlib
 ---
- .../python-modules/rich-pixels/default.nix    | 51 +++++++++++++++++++
+ .../universal-pathlib/default.nix             | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/rich-pixels/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/universal-pathlib/default.nix
 
-diff --git a/pkgs/development/python-modules/rich-pixels/default.nix b/pkgs/development/python-modules/rich-pixels/default.nix
+diff --git a/pkgs/development/python-modules/universal-pathlib/default.nix b/pkgs/development/python-modules/universal-pathlib/default.nix
 new file mode 100644
-index 000000000000..2c9249b886b3
+index 000000000000..2a23c01dd8e8
 --- /dev/null
-+++ b/pkgs/development/python-modules/rich-pixels/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/universal-pathlib/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, poetry-core
-+, pytestCheckHook
-+, syrupy
-+, pillow
-+, rich
++, flit-core
++, fsspec
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "rich-pixels";
-+  version = "2.1.1";
++  pname = "universal-pathlib";
++  version = "0.0.23";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "darrenburns";
-+    repo = "rich-pixels";
-+    rev = version;
-+    hash = "sha256-zI6jtEdmBAEGxyASo/6fiHdzwzoSwXN7A5x1CmYS5qc=";
++    owner = "fsspec";
++    repo = "universal_pathlib";
++    rev = "v${version}";
++    hash = "sha256-UT4S7sqRn0/YFzFL1KzByK44u8G7pwWHERzJEm7xmiw=";
 +  };
 +
 +  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  checkInputs = [
-+    syrupy
++    flit-core
 +  ];
 +
 +  propagatedBuildInputs = [
-+    pillow
-+    rich
++    fsspec
 +  ];
 +
-+  pythonImportsCheck = [ "rich_pixels" ];
++  pythonImportsCheck = [ "upath" ];
 +
 +  meta = with lib; {
-+    description = "A Rich-compatible library for writing pixel images and ASCII art to the terminal";
-+    homepage = "https://github.com/darrenburns/rich-pixels";
-+    changelog = "https://github.com/darrenburns/rich-pixels/releases/tag/${src.rev}";
-+    # upstream has no license specified
-+    # https://github.com/darrenburns/rich-pixels/issues/11
-+    license = licenses.unfree;
++    description = "Pathlib api extended to use fsspec backends";
++    homepage = "https://github.com/fsspec/universal_pathlib";
++    changelog = "https://github.com/fsspec/universal_pathlib/releases/tag/${src.rev}";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ figsoda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index da86b19b5d78..8667af9d7186 100644
+index 8667af9d7186..1d8337fc7b79 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10577,6 +10577,8 @@ self: super: with self; {
+@@ -12608,6 +12608,8 @@ self: super: with self; {
  
-   rich-click = callPackage ../development/python-modules/rich-click { };
+   univers = callPackage ../development/python-modules/univers { };
  
-+  rich-pixels = callPackage ../development/python-modules/rich-pixels { };
++  universal-pathlib = callPackage ../development/python-modules/universal-pathlib { };
 +
-   rich-rst = callPackage ../development/python-modules/rich-rst { };
+   unpaddedbase64 = callPackage ../development/python-modules/unpaddedbase64 { };
  
-   ring-doorbell = callPackage ../development/python-modules/ring-doorbell { };
+   unrardll = callPackage ../development/python-modules/unrardll { };
