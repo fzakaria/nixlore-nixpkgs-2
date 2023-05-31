@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lua: split manual into separate output
-Date: Wed, 31 May 2023 14:35:09 +0000
-Message-ID: <224295.rc1211823928@nixpkgs.nixlore.dev>
-In-Reply-To: <224295.patch.496a143d8470@nixpkgs.nixlore.dev>
-References: <224295@nixpkgs.nixlore.dev> <224295.patch.496a143d8470@nixpkgs.nixlore.dev>
+Date: Wed, 31 May 2023 14:42:30 +0000
+Message-ID: <224295.rc1211836051@nixpkgs.nixlore.dev>
+In-Reply-To: <224295.rc1211823928@nixpkgs.nixlore.dev>
+References: <224295@nixpkgs.nixlore.dev> <224295.rc1211823928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224295#discussion_r1211823928
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224295#discussion_r1211836051
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Make documentation outputs of different versions co-installable.
 > +    mv $out/share/doc/lua $out/share/doc/lua-$version
 
-```suggestion
-    mv $out/share/doc/lua $out/share/doc/lua-${version}
-```
+How is it better? My version will do right thing if somebody `overrideAttrs (_: { version = "1.2.3"; })`.
