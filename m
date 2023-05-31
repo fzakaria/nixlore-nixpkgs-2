@@ -1,22 +1,20 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "henrirosten" <henrirosten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grass: 8.2.0 -> 8.2.1 and fix build failure
-Date: Wed, 31 May 2023 09:30:36 +0000
-Message-ID: <235043.c1569833435@nixpkgs.nixlore.dev>
-In-Reply-To: <235043@nixpkgs.nixlore.dev>
-References: <235043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr_2: fix CVE-2021-3933, enable tests
+Date: Wed, 31 May 2023 09:48:40 +0000
+Message-ID: <234754.c1569860332@nixpkgs.nixlore.dev>
+In-Reply-To: <234754@nixpkgs.nixlore.dev>
+References: <234754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235043#issuecomment-1569833435
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234754#issuecomment-1569860332
+X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested built binary by importing some test vector data and looks OK (there are some things to fix/improve, but they are not related to this PR)
+@riscle:
+> _Are we still unable to kill `openexr_2`?_
 
-```
-nix-build -A grass
-./result/bin/grass
-```
+The current default is `openexr_2`: https://github.com/NixOS/nixpkgs/blob/2de862f1467fe5f89e2d6895b1e97fabc443cd14/pkgs/top-level/all-packages.nix#L23397. Many packages depend on `openexr`, so the first step in killing `openexr_2` would be to move all those reverse dependency packages to `openexr_3` one by one.  
 
-![screen-imincik-2023-05-31-11:03:54](https://github.com/NixOS/nixpkgs/assets/476346/353298ff-23c3-4ce1-be18-796a62f17450)
+In a very quick test I see at least `opencv` and `libjxl` fail to build with `openexr_3`.
