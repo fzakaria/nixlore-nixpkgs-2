@@ -1,45 +1,78 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] browsr: init at 1.10.7
-Date: Wed, 31 May 2023 14:27:06 +0000
-Message-ID: <235212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python310Packages.art: init at 5.9
+Date: Wed, 31 May 2023 14:27:07 +0000
+Message-ID: <235212.patch.a925e0c4abe3@nixpkgs.nixlore.dev>
+In-Reply-To: <235212@nixpkgs.nixlore.dev>
+References: <235212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235212/commits/a925e0c4abe32c717e79b9961edda3beccc96d52
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/juftin/browsr
-
-also adds the following python libraries:
-- https://github.com/sepandhaghighi/art
-- https://github.com/darrenburns/rich-pixels
-- https://github.com/fsspec/universal_pathlib
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/sepandhaghighi/art
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235212
-base-commit: f25dcbd0b40b823ec95d1cb3ce7369ef79c1de69
+ .../python-modules/art/default.nix            | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/art/default.nix
+
+diff --git a/pkgs/development/python-modules/art/default.nix b/pkgs/development/python-modules/art/default.nix
+new file mode 100644
+index 000000000000..be7eef117037
+--- /dev/null
++++ b/pkgs/development/python-modules/art/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "art";
++  version = "5.9";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "sepandhaghighi";
++    repo = "art";
++    rev = "v${version}";
++    hash = "sha256-3fX0kYYyeJ9tHX8/+hlv5aRE6LujXW915N5Ov6Q+EW8=";
++  };
++
++  pythonImportsCheck = [ "art" ];
++
++  # TypeError: art() missing 1 required positional argument: 'artname'
++  checkPhase = ''
++    runHook preCheck
++
++    $out/bin/art
++    $out/bin/art test
++    $out/bin/art test2
++
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    description = "ASCII art library for Python";
++    homepage = "https://github.com/sepandhaghighi/art";
++    changelog = "https://github.com/sepandhaghighi/art/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7fef6b0d2445..da86b19b5d78 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -628,6 +628,8 @@ self: super: with self; {
+ 
+   arsenic = callPackage ../development/python-modules/arsenic { };
+ 
++  art = callPackage ../development/python-modules/art { };
++
+   arviz = callPackage ../development/python-modules/arviz { };
+ 
+   arxiv2bib = callPackage ../development/python-modules/arxiv2bib { };
