@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] [WIP] File set combinators
-Date: Wed, 31 May 2023 19:14:43 +0000
-Message-ID: <222981.rc1212194415@nixpkgs.nixlore.dev>
+Date: Wed, 31 May 2023 19:21:08 +0000
+Message-ID: <222981.rc1212201507@nixpkgs.nixlore.dev>
 In-Reply-To: <222981.rc1210210507@nixpkgs.nixlore.dev>
 References: <222981@nixpkgs.nixlore.dev> <222981.rc1210210507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#discussion_r1212194415
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#discussion_r1212201507
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +
 > +File sets can be composed using the functions [`union`](#function-library-lib.fileset.union) (and the list-based equivalent [`unions`](#function-library-lib.fileset.unions)), [`intersect`](#function-library-lib.fileset.intersect) (and the list-based equivalent [`intersects`](#function-library-lib.fileset.intersects)) and [`difference`](#function-library-lib.fileset.difference), the most useful of which are [`unions`](#function-library-lib.fileset.unions) and [`difference`](#function-library-lib.fileset.difference):
 
-> `unions` is probably one of the most useful functions
+I imagined that two-argument functions would still be preferred for use cases like "I have a file set, intersect that with only files in ./lib", which would be e.g.
+```nix
+intersect ./lib (fileFilter (file: file.ext == "nix") ./.)
+```
 
-Agreed on this, but is `union` (no s) useful?  Maybe we just need the list versions, and then we could call them `union`, `intersect`, etc? In Nix we're a lot less likely to use them as arguments to higher-order functions like `fold` than might be the case in Haskell, where functions that operate on exactly two arguments might be more useful.
+But I'm just realizing that the list-based one isn't much worse:
+```nix
+intersects [ ./lib (fileFilter (file: file.ext == "nix") ./.) ]
+```
+
+Though it does require adding a `]` at the end, which isn't the case for the two-argument function.
