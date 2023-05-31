@@ -1,25 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "seirl" <seirl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thelounge: fix sqlite logging
-Date: Wed, 31 May 2023 13:28:10 +0000
-Message-ID: <234814.rc1211720085@nixpkgs.nixlore.dev>
-In-Reply-To: <234814.rc1211718991@nixpkgs.nixlore.dev>
-References: <234814@nixpkgs.nixlore.dev> <234814.rc1211718991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vimPlugins: add vim-molokai-delroth and vim-jinja-languages
+Date: Wed, 31 May 2023 13:50:18 +0000
+Message-ID: <235055.c1570277474@nixpkgs.nixlore.dev>
+In-Reply-To: <235055@nixpkgs.nixlore.dev>
+References: <235055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234814#discussion_r1211720085
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235055#issuecomment-1570277474
+X-GitHub-Login: seirl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/thelounge/default.nix b/pkgs/applications/networking/irc/thelounge/default.nix
-> @@ -51,6 +66,13 @@ stdenv.mkDerivation (finalAttrs: {
->    preInstall = ''
->      rm -rf node_modules
->      yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive --production
-> +    patchShebangs node_modules
-> +
-> +    # Build the sqlite3 package.
-> +    npm_config_nodedir="${srcOnly nodejs}" npm_config_node_gyp="${buildPackages.nodejs}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" npm rebuild --verbose --sqlite=${sqlite.dev}
+> I've manually added back minsnip.nvim for backwards compatibility, I'll merge this when CI is done
 
-If they don't exist, then other packages will also fail to build -- I don't see an issue with it really.
+Thanks. Maybe it would be worth adding a note in the README that 404 repositories should be added as overrides?
