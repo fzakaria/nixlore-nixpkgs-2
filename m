@@ -1,15 +1,17 @@
-From: "dmayle" <dmayle@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.nvidia_x11_beta: 530.41.03 -> 535.43.02
-Date: Thu, 01 Jun 2023 13:37:33 +0000
-Message-ID: <235036.c1572070176@nixpkgs.nixlore.dev>
-In-Reply-To: <235036@nixpkgs.nixlore.dev>
-References: <235036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache_datasketches: init at 1.6.0
+Date: Thu, 01 Jun 2023 13:47:40 +0000
+Message-ID: <234987.r1455524006@nixpkgs.nixlore.dev>
+In-Reply-To: <234987@nixpkgs.nixlore.dev>
+References: <234987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235036#issuecomment-1572070176
-X-GitHub-Login: dmayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234987#pullrequestreview-1455524006
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a *beta* driver.  Once it's merged, I'll test CUDA immediately (one of my use cases), but I can also try testing blender and optix
+Changes requested.
+
+You must add the missing hooks in each phases of your derivation.
