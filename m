@@ -1,39 +1,32 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/30] hypnotix: 3.2 -> 3.4
-Date: Thu, 01 Jun 2023 11:03:13 +0000
-Message-ID: <235371.patch.3dde9f36d8dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/30] nixos/cinnamon: install mint-l by default
+Date: Thu, 01 Jun 2023 11:03:14 +0000
+Message-ID: <235371.patch.bc559b4ca3bf@nixpkgs.nixlore.dev>
 In-Reply-To: <235371@nixpkgs.nixlore.dev>
 References: <235371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235371/commits/3dde9f36d8dc42a21f7022df584b5bb9d12a2259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235371/commits/bc559b4ca3bfbcc161cd484859a3c5651be1b710
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/hypnotix/compare/3.2...3.4
+This is part of Linux Mint 21.2.
 ---
- pkgs/applications/video/hypnotix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/x11/desktop-managers/cinnamon.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/video/hypnotix/default.nix b/pkgs/applications/video/hypnotix/default.nix
-index ee62a711398b..a78f04ec01c7 100644
---- a/pkgs/applications/video/hypnotix/default.nix
-+++ b/pkgs/applications/video/hypnotix/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hypnotix";
--  version = "3.2";
-+  version = "3.4";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "hypnotix";
-     rev = version;
--    hash = "sha256-R9bp1RQHHCrIE/3rIAHzWHXpXBUDUpJTkO53n+xZw3Q=";
-+    hash = "sha256-Oxv70bFheKhlYyLdGcn0Hja+LAmn6RHfAh5FIjghD9o=";
-   };
- 
-   patches = [
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index dbcfb25b2603..f736daa295c7 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -178,6 +178,8 @@ in
+         nixos-artwork.wallpapers.simple-dark-gray
+         mint-artwork
+         mint-cursor-themes
++        mint-l-icons
++        mint-l-theme
+         mint-themes
+         mint-x-icons
+         mint-y-icons
