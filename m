@@ -1,40 +1,102 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smile: init at 2.8.1
-Date: Thu, 01 Jun 2023 08:59:36 +0000
-Message-ID: <235355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smile: init at 2.8.1
+Date: Thu, 01 Jun 2023 08:59:37 +0000
+Message-ID: <235355.patch.57452d93049a@nixpkgs.nixlore.dev>
+In-Reply-To: <235355@nixpkgs.nixlore.dev>
+References: <235355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235355/commits/57452d93049a9e6961c9dca6a3093b4687f7fb40
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [Smile](https://smile.mijorus.it/), an emoji picker for Linux.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235355
-base-commit: 0b97c6657ef6789250c59c4d231f9d6ef7724463
+ pkgs/by-name/sm/smile/package.nix | 77 +++++++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/sm/smile/package.nix
+
+diff --git a/pkgs/by-name/sm/smile/package.nix b/pkgs/by-name/sm/smile/package.nix
+new file mode 100644
+index 000000000000..c813d93b788f
+--- /dev/null
++++ b/pkgs/by-name/sm/smile/package.nix
+@@ -0,0 +1,77 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, meson
++, ninja
++, appstream-glib
++, desktop-file-utils
++, gettext
++, glib
++, libwnck
++, libadwaita
++, wrapGAppsHook4
++, pkg-config
++, python3Packages
++, gobject-introspection
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "smile";
++  version = "2.8.1";
++
++  src = fetchFromGitHub {
++    owner = "mijorus";
++    repo = pname;
++    rev = version;
++    hash = "sha256-yHWFG587qNij61Ul0z/Tn7HGN8dBBNQL4e0PvjA06js=";
++  };
++
++  format = "other";
++
++  postPatch = ''
++    chmod +x ./build-aux/meson/postinstall.py
++    patchShebangs ./build-aux/meson/postinstall.py
++    substituteInPlace ./build-aux/meson/postinstall.py \
++      --replace "gtk-update-icon-cache" "gtk4-update-icon-cache"
++  '';
++
++  nativeBuildInputs = [
++    gettext
++    desktop-file-utils
++    appstream-glib
++    meson
++    ninja
++    pkg-config
++    glib
++    wrapGAppsHook4
++  ];
++
++  propagatedNativeBuildInputs = [
++    gobject-introspection
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    pygobject3
++    manimpango
++    dbus-python
++  ];
++
++  buildInputs = [
++    libwnck
++    libadwaita
++  ];
++
++  dontWrapGApps = true;
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  meta = with lib; {
++    homepage = "https://smile.mijorus.it";
++    description = "Emoji picker with custom tabs support and localization";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ foo-dogsquared ];
++    mainProgram = "smile";
++    platforms = platforms.linux;
++  };
++}
