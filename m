@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `rocm-llvm-llvm` build failure on x86_64-linux as of `a11f65c7`
-Date: Thu, 01 Jun 2023 06:46:30 +0000
-Message-ID: <235313.c1571454729@nixpkgs.nixlore.dev>
-In-Reply-To: <235313@nixpkgs.nixlore.dev>
-References: <235313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zha-quirks: 0.0.99 -> 0.0.100
+Date: Thu, 01 Jun 2023 06:46:50 +0000
+Message-ID: <235278.merged.1685602010@nixpkgs.nixlore.dev>
+In-Reply-To: <235278@nixpkgs.nixlore.dev>
+References: <235278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235313#issuecomment-1571454729
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235278
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No space left on device
+Merged into master as c5d5bdc022350a2e0edc5d44b5840cc22a665e5b.
