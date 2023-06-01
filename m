@@ -1,15 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "stteague" <stteague@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] Emacs refactor
-Date: Thu, 01 Jun 2023 02:43:52 +0000
-Message-ID: <234937.merged.1685587432@nixpkgs.nixlore.dev>
-In-Reply-To: <234937@nixpkgs.nixlore.dev>
-References: <234937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flamp: init at 2.2.07
+Date: Thu, 01 Jun 2023 04:15:39 +0000
+Message-ID: <234613.rc1212545521@nixpkgs.nixlore.dev>
+In-Reply-To: <234613.rc1212300559@nixpkgs.nixlore.dev>
+References: <234613@nixpkgs.nixlore.dev> <234613.rc1212300559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234937
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234613#discussion_r1212545521
+X-GitHub-Login: stteague
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as d863cecef716465da7c09d199d20d415cfc136ea.
+> diff --git a/pkgs/applications/radio/flamp/default.nix b/pkgs/applications/radio/flamp/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +, libpulseaudio
+> +, libXinerama
+> +, gettext
+> +, alsa-lib
+> +, udev
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+Hello @drupol - Thanks for the tip. I am new at anything Nix related. Was the change I just made correct? I was able to compile it on my system and test the package successfully after the change.
