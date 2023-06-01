@@ -1,15 +1,29 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aflplusplus: 2.64c -> 4.06c
-Date: Thu, 01 Jun 2023 18:55:09 +0000
-Message-ID: <234326.c1572610007@nixpkgs.nixlore.dev>
-In-Reply-To: <234326@nixpkgs.nixlore.dev>
-References: <234326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kode-mono font added
+Date: Thu, 01 Jun 2023 20:41:15 +0000
+Message-ID: <234335.rc1213658791@nixpkgs.nixlore.dev>
+In-Reply-To: <234335.patch.0977ab058d82@nixpkgs.nixlore.dev>
+References: <234335@nixpkgs.nixlore.dev> <234335.patch.0977ab058d82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234326#issuecomment-1572610007
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234335#discussion_r1213658791
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yes, I'll try to update to llvm15 and to 4.06. The substitution errors should already be resolved here.
+> diff --git a/pkgs/data/fonts/kode-mono/default.nix b/pkgs/data/fonts/kode-mono/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, stdenvNoCC, fetchzip }:
+> +
+> +stdenvNoCC.mkDerivation rec {
+
+Can you please use the `finalAttrs` pattern here?
+
+Let me share a couple of useful links regarding this:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
+
+Cheers.
