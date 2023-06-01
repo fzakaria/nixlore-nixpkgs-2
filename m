@@ -1,32 +1,42 @@
-From: "Alex Crawford" <nixos/nixpkgs@code.acrawford.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rl-2305: Use immutable URL for the systemd release notes
-Date: Thu, 01 Jun 2023 21:47:48 +0000
-Message-ID: <235469.patch.c8caa6df6137@nixpkgs.nixlore.dev>
-In-Reply-To: <235469@nixpkgs.nixlore.dev>
-References: <235469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep{,-core}: 1.15.0 -> 1.27.0
+Date: Thu, 01 Jun 2023 21:47:57 +0000
+Message-ID: <235466.c1572833495@nixpkgs.nixlore.dev>
+In-Reply-To: <235466@nixpkgs.nixlore.dev>
+References: <235466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235469/commits/c8caa6df6137cb49cf6d7dc55d88d38f7b5272f6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235466#issuecomment-1572833495
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 67c72f85a37ea3e20734920c33de02de3b79240c)
----
- nixos/doc/manual/release-notes/rl-2305.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixed, it came with a static semgrep-core but it wasn't marked executable for some reason...
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 30bfdc6cf4c0..16097902666f 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -16,7 +16,7 @@ In addition to numerous new and updated packages, this release has the following
- 
- - The default [Linux Kernel](https://kernel.org/) was updated from version 5.15 to 6.1, see [Kernelnewbies](https://kernelnewbies.org/Linux_6.1) for what has changed. All Kernels currently shown on [kernel.org](https://kernel.org/) are available.
- 
--- [systemd](https://systemd.io) has been updated from v252 to v253, see [the release notes](https://github.com/systemd/systemd/blob/main/NEWS#L21-L677) for more information on the changes.
-+- [systemd](https://systemd.io) has been updated from v252 to v253, see [the release notes](https://github.com/systemd/systemd/blob/v253/NEWS#L3-L659) for more information on the changes.
-     - Updating with `nixos-rebuild boot` and rebooting is recommended, since in some rare cases the `nixos-rebuild switch` into the new generation on a live system might fail due to missing mount units.
- 
- - [glibc](https://www.gnu.org/software/libc/) has been updated from version 2.35 to 2.37, see [the release notes](https://sourceware.org/glibc/wiki/Release/2.37) for what was changed.
+```
+λ ./result/bin/semgrep scan --metrics off --lang yaml --config 'r/generic.unicode.security.bidi.contains-bidirectional-characters'
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 35542 files tracked by git with 1 Code rule:
+  Scanning 1237 files.
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+Some files were skipped or only partially analyzed.
+  Scan was limited to files tracked by git.
+  Scan skipped: 2 files larger than 1.0 MB, 89 files matching .semgrepignore patterns
+  For a full list of skipped files, run semgrep with the --verbose flag.
+
+(need more rules? `semgrep login` for additional free Semgrep Registry rules)
+
+Ran 1 rule on 1237 files: 0 findings.
+If Semgrep missed a finding, please send us feedback to let us know!
+  $ semgrep shouldafound --help
+```
