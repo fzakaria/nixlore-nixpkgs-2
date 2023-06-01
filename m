@@ -1,15 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NIX_LIB64_IN_SELF_RPATH leaks through to cross-builds
-Date: Mon, 29 May 2023 18:41:35 +0000
-Message-ID: <221350.closed.1685385695@nixpkgs.nixlore.dev>
-In-Reply-To: <221350@nixpkgs.nixlore.dev>
-References: <221350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: 3.0.8 -> 3.1.0
+Date: Thu, 01 Jun 2023 00:16:33 +0000
+Message-ID: <221206.closed.1685578593@nixpkgs.nixlore.dev>
+In-Reply-To: <221206@nixpkgs.nixlore.dev>
+References: <221206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221350
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221206
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
