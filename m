@@ -1,17 +1,22 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.05] libssh2: 1.10.0 -> 1.11.0
-Date: Thu, 01 Jun 2023 13:58:55 +0000
-Message-ID: <235380.r1455552753@nixpkgs.nixlore.dev>
-In-Reply-To: <235380@nixpkgs.nixlore.dev>
-References: <235380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] btcpayserver: 1.9.3 -> 1.10.0
+Date: Thu, 01 Jun 2023 14:05:16 +0000
+Message-ID: <235393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235380#pullrequestreview-1455552753
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235393
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- [x] The [nix-bitcoin VM test](https://gist.github.com/erikarvstedt/733df00725afd7d6f7c3729030fb3c91) succeeds on `x86_64-linux`.
 
-Reviewed-by: chvp <chvp@users.noreply.github.com>
+Notes for reviewers:
+You can verify GPG signatures with `refetch=1 pkgs/applications/blockchains/btcpayserver/update.sh`.
+
+cc @prusnak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235393
+base-commit: b1d3057032753ccf51bac45b145244f2cff9fc69
