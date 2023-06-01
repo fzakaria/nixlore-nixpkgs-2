@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.furo: 2023.3.27 -> 2023.5.20
-Date: Thu, 01 Jun 2023 19:56:59 +0000
-Message-ID: <233396.c1572687200@nixpkgs.nixlore.dev>
-In-Reply-To: <233396@nixpkgs.nixlore.dev>
-References: <233396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: 2.13.3 -> 2.15.1
+Date: Thu, 01 Jun 2023 21:23:24 +0000
+Message-ID: <233439.c1572804619@nixpkgs.nixlore.dev>
+In-Reply-To: <233439@nixpkgs.nixlore.dev>
+References: <233439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233396#issuecomment-1572687200
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233439#issuecomment-1572804619
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2293
+I now also updated the `nix-fallback-paths.nix` file. That file is seemingly entirely undocumented, but because I was annoyed with having to update it manually, I created https://github.com/NixOS/nixpkgs/pull/235463 to automate this a bit better.
