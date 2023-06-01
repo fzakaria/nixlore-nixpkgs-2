@@ -1,31 +1,15 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_semgrep_1.15_=E2=86=92_1.24?=
-Date: Thu, 01 Jun 2023 16:20:07 +0000
-Message-ID: <235417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] kanidm: 1.1.0-alpha.11 -> 1.1.0-alpha.12
+Date: Thu, 01 Jun 2023 16:20:20 +0000
+Message-ID: <235395.c1572355076@nixpkgs.nixlore.dev>
+In-Reply-To: <235395@nixpkgs.nixlore.dev>
+References: <235395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235417
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235395#issuecomment-1572355076
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: semgrep
-- Latest released version:1.24
-
-- Current version on the unstable channel: 1.15
-- Current version on the stable/release channel: 1.15
-
-- [ x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@06kellyjac
-@ambroisie
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/235417
+Tests are passing for me, as on the original PR. I'd say something is off with ofborg.
