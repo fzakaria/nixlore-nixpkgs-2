@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] please-cli: init at 0.3.0
-Date: Thu, 01 Jun 2023 00:09:57 +0000
-Message-ID: <234428.r1454353615@nixpkgs.nixlore.dev>
-In-Reply-To: <234428@nixpkgs.nixlore.dev>
-References: <234428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] python311Packages.dissect: 3.5 -> 3.6
+Date: Thu, 01 Jun 2023 01:36:53 +0000
+Message-ID: <234492.r1454410409@nixpkgs.nixlore.dev>
+In-Reply-To: <234492@nixpkgs.nixlore.dev>
+References: <234492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234428#pullrequestreview-1454353615
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234492#pullrequestreview-1454410409
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Fastavro diff LGTM!
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
