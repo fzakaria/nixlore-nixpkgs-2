@@ -1,18 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "hugosenari" <hugosenari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flamp: init at 2.2.07
-Date: Thu, 01 Jun 2023 04:59:08 +0000
-Message-ID: <234613.c1571339404@nixpkgs.nixlore.dev>
-In-Reply-To: <234613@nixpkgs.nixlore.dev>
-References: <234613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib.simpleOptions: new function to simplify options declaration
+Date: Thu, 01 Jun 2023 05:19:55 +0000
+Message-ID: <234990.rc1212583896@nixpkgs.nixlore.dev>
+In-Reply-To: <234990.patch.392f095b4c34@nixpkgs.nixlore.dev>
+References: <234990@nixpkgs.nixlore.dev> <234990.patch.392f095b4c34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234613#issuecomment-1571339404
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234990#discussion_r1212583896
+X-GitHub-Login: hugosenari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems input is acceptable too.
-(While we might be able to reduce `buildInputs`, the other related packages seem to have some implicit requirements. Only the user would know which libraries are really needed.)
+> diff --git a/lib/simple-options.nix b/lib/simple-options.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +      if typeOf breadcrumb != "list"
+> +        then throw ''breadcrumb must be a list, instead it is a ${typeOf breadcrumb}'' else
+> +      if typeOf type       != "set"
+> +        then throw ''type must be a attrset, instead it is a ${typeOf type}, breadcrumb: ${concatStringsSep "." breadcrumb}'' else
+> +      if type ? _type
+> +        then type else
+> +      if type ? ${typeAttr}
+> +        then toType type.type else
 
-Looking at other packages, maybe `gettext` should be in nativeBuildInputs.
+```suggestion
+        then toType (breadcrumb ++ [typeAttr]) type.${typeAttr} else
+```
