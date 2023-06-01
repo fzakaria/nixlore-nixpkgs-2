@@ -1,41 +1,60 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/30] cinnamon.muffin: 5.6.4 -> 5.8.0
-Date: Thu, 01 Jun 2023 11:03:07 +0000
-Message-ID: <235371.patch.ac5791cffb3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/30] cinnamon.cinnamon-common: 5.6.8 -> 5.8.2
+Date: Thu, 01 Jun 2023 11:03:08 +0000
+Message-ID: <235371.patch.9447fa6d244d@nixpkgs.nixlore.dev>
 In-Reply-To: <235371@nixpkgs.nixlore.dev>
 References: <235371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235371/commits/ac5791cffb3b475ac5111fd7b73da94d1c61e67c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235371/commits/9447fa6d244de3cb35f917699e6c3bd86f328455
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/muffin/compare/5.6.4...5.8.0
+https://github.com/linuxmint/cinnamon/compare/5.6.8...5.8.2
 ---
- pkgs/desktops/cinnamon/muffin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/cinnamon/cinnamon-common/default.nix  | 5 +++--
+ pkgs/desktops/cinnamon/cinnamon-common/libdir.patch | 1 +
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/muffin/default.nix b/pkgs/desktops/cinnamon/muffin/default.nix
-index ba4eb95a5e95..20a350cb525d 100644
---- a/pkgs/desktops/cinnamon/muffin/default.nix
-+++ b/pkgs/desktops/cinnamon/muffin/default.nix
-@@ -35,7 +35,7 @@
- 
+diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+index 0e33b9887ede..417cd6b717f6 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+@@ -72,13 +72,13 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "muffin";
--  version = "5.6.4";
-+  version = "5.8.0";
+   pname = "cinnamon-common";
+-  version = "5.6.8";
++  version = "5.8.2";
  
-   outputs = [ "out" "dev" "man" ];
- 
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
+     repo = "cinnamon";
      rev = version;
--    hash = "sha256-NnQ7KF979HnsEc4X/Wf1YOfUvByHvVIdTAcJyUjhsp8=";
-+    hash = "sha256-2pF6mKSSW4S0mfb4iBfZKBIVXKzrVyPeftcVrWSWzhc=";
+-    hash = "sha256-qL8GaEH/0d4yEwwdaR55fTp0RitbyptoxKOBO3nmbic=";
++    hash = "sha256-KY5ctByMYKxigiZ0X/blaHJuyiAUNB6B2gpGtC/k100=";
    };
  
    patches = [
+@@ -166,6 +166,7 @@ stdenv.mkDerivation rec {
+       substituteInPlace ./bin/SettingsWidgets.py          --replace "/usr/share/sounds" "/run/current-system/sw/share/sounds"
+       substituteInPlace ./bin/Spices.py                   --replace "msgfmt" "${gettext}/bin/msgfmt"
+       substituteInPlace ./modules/cs_info.py              --replace "lspci" "${pciutils}/bin/lspci"
++      substituteInPlace ./modules/cs_themes.py            --replace "$out/share/cinnamon/styles.d" "/run/current-system/sw/share/cinnamon/styles.d"
+     popd
+ 
+     sed "s| cinnamon-session| ${cinnamon-session}/bin/cinnamon-session|g" -i ./files/usr/bin/cinnamon-session-{cinnamon,cinnamon2d}
+diff --git a/pkgs/desktops/cinnamon/cinnamon-common/libdir.patch b/pkgs/desktops/cinnamon/cinnamon-common/libdir.patch
+index 7783d0b3ad12..bd15d658d81d 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-common/libdir.patch
++++ b/pkgs/desktops/cinnamon/cinnamon-common/libdir.patch
+@@ -17,6 +17,7 @@ index 3c1e9a4f..a77d9b3c 100644
+  schemadir = join_paths(datadir, 'glib-2.0', 'schemas')
+ -pkglibdir = join_paths(libdir, meson.project_name().to_lower())
+ +pkglibdir = libdir
++ girdir = join_paths(datadir, 'gir-1.0')
+  servicedir = join_paths(datadir, 'dbus-1', 'services')
+  pkgdatadir = join_paths(datadir, meson.project_name().to_lower())
+  po_dir = join_paths(meson.source_root(), 'po')
