@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdrant: 1.1.3 -> 1.2.2
-Date: Thu, 01 Jun 2023 09:13:39 +0000
-Message-ID: <235196.merged.1685610819@nixpkgs.nixlore.dev>
-In-Reply-To: <235196@nixpkgs.nixlore.dev>
-References: <235196@nixpkgs.nixlore.dev>
+Subject: Re: dropbox: No module named 'gi'
+Date: Thu, 01 Jun 2023 09:14:12 +0000
+Message-ID: <235345.c1571662567@nixpkgs.nixlore.dev>
+In-Reply-To: <235345@nixpkgs.nixlore.dev>
+References: <235345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235196
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235345#issuecomment-1571662567
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64d92ed1122698958a7fb14ae71fbb4afc3ff072.
+This is admittedly off-topic, but unless you absolutely need the actual dropbox client, I cannot strongly enough recommend maestral. Been using that for years as there is a limit to the number of clients you can use with the free plan, but maestral doesn't count against that.
