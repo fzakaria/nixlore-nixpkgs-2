@@ -1,27 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache_datasketches: init at 1.6.0
-Date: Thu, 01 Jun 2023 15:41:17 +0000
-Message-ID: <234987.rc1213350317@nixpkgs.nixlore.dev>
-In-Reply-To: <234987.patch.aafe0f4314ae@nixpkgs.nixlore.dev>
-References: <234987@nixpkgs.nixlore.dev> <234987.patch.aafe0f4314ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidia_x11_beta: 530.41.03 -> 535.43.02
+Date: Thu, 01 Jun 2023 15:42:09 +0000
+Message-ID: <235036.c1572295403@nixpkgs.nixlore.dev>
+In-Reply-To: <235036@nixpkgs.nixlore.dev>
+References: <235036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234987#discussion_r1213350317
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235036#issuecomment-1572295403
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/apache_datasketches.nix b/pkgs/servers/sql/postgresql/ext/apache_datasketches.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    hash = "sha256-vPoFzRxOXlEAiiHH9M5S6255ahzaKsGNYS0cdHwrRYw=";
-> +  };
-> +in
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "apache_datasketches";
-> +  version = "1.6.0";
-> +
-> +  src = fetchFromGitHub {
+I've removed the module update, so that leaves the optix support potentially broken.
 
-Since you have multiple sources, you maybe should think about using `srcs` instead of `src`.
+If this does break optix it can be fixed with the following configuration while we figure out a better solution:
+```nix
+systemd.tmpfiles.rules = [
+  "L+ /usr/share/nvidia - - - - ${pkgs.addOpenGLRunpath.driverLink}/share/nvidia"
+];
+```
+
+It should be good to merge now.
