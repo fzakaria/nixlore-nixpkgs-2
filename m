@@ -1,31 +1,41 @@
-From: "HariAmoor-professional" <professional@hariamoor.me>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] update version constraint
-Date: Thu, 01 Jun 2023 19:19:50 +0000
-Message-ID: <235441.patch.184a55e674dd@nixpkgs.nixlore.dev>
-In-Reply-To: <235441@nixpkgs.nixlore.dev>
-References: <235441@nixpkgs.nixlore.dev>
+Subject: 23.05: gitea sets `custom/conf/app.ini` as read-only and fails startup
+Date: Thu, 01 Jun 2023 19:20:30 +0000
+Message-ID: <235442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235441/commits/184a55e674ddad20a70c15678c2eabebfd3f461c
-X-GitHub-Login: HariAmoor-professional
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235442
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/citus.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+`gitea` fails to start as `custom/conf/app.ini` is not writeable:
+```
+2023/06/01 21:15:10 ...s/setting/setting.go:369:CreateOrAppendToCustomConf() [F] error saving to custom config: open /var/lib/gitea/custom/conf/app.ini: permission denied
+```
+I tried to make it writeable but it's reset to read-only each time the service starts.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/citus.nix b/pkgs/servers/sql/postgresql/ext/citus.nix
-index 9c97d66d1398..1ef895fb171d 100644
---- a/pkgs/servers/sql/postgresql/ext/citus.nix
-+++ b/pkgs/servers/sql/postgresql/ext/citus.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   passthru = {
--    versionCheck = postgresql.compareVersion "11" >= 0;
-+    versionCheck = postgresql.compareVersion "13" >= 0;
-   };
- 
-   meta = with lib; {
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Rebuild the configuration after moving from `22.11` to `23.05`
+
+### Notify maintainers
+
+@disassembler  @kolaente @ma27 @techknowlogick
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.110, NixOS, 23.05 (Stoat)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.0`
+ - channels(giulio): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/235442
