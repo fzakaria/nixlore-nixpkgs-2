@@ -1,34 +1,33 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] tailscale: unpin go
-Date: Thu, 01 Jun 2023 21:39:35 +0000
-Message-ID: <235467.patch.bb68d8fb11ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] victoriametrics: unpin go
+Date: Thu, 01 Jun 2023 21:39:36 +0000
+Message-ID: <235467.patch.8874c57f3bc1@nixpkgs.nixlore.dev>
 In-Reply-To: <235467@nixpkgs.nixlore.dev>
 References: <235467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235467/commits/bb68d8fb11fff6b59b0c77e55381ace8b6a5b5c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235467/commits/8874c57f3bc1a47007c148da52acc803a3f1e55b
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 612968425ded..b88699bed10c 100644
+index b88699bed10c..7016b719b55f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26369,10 +26369,7 @@ with pkgs;
+@@ -26441,9 +26441,7 @@ with pkgs;
  
-   systemd-journal2gelf = callPackage ../tools/system/systemd-journal2gelf { };
+   vouch-proxy = callPackage ../servers/vouch-proxy { };
  
--  tailscale = callPackage ../servers/tailscale {
--    # Version 1.38.1 requires Go >= 1.20
--    buildGoModule = buildGo120Module;
+-  victoriametrics = callPackage ../servers/nosql/victoriametrics {
+-    buildGoModule = buildGo119Module; # go 1.20 build failure
 -  };
-+  tailscale = callPackage ../servers/tailscale { };
++  victoriametrics = callPackage ../servers/nosql/victoriametrics { };
  
-   tailscale-systray = callPackage ../applications/misc/tailscale-systray { };
+   virtiofsd = callPackage ../servers/misc/virtiofsd { };
  
