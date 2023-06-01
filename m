@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr_2: fix CVE-2021-3933, enable tests
-Date: Thu, 01 Jun 2023 22:21:03 +0000
-Message-ID: <234754.c1572868342@nixpkgs.nixlore.dev>
-In-Reply-To: <234754@nixpkgs.nixlore.dev>
-References: <234754@nixpkgs.nixlore.dev>
+Subject: Re: Unityhub unusable on stable(2.3.2) and unstable(3.4.2) versions
+Date: Thu, 01 Jun 2023 23:07:29 +0000
+Message-ID: <234801.c1572903069@nixpkgs.nixlore.dev>
+In-Reply-To: <234801@nixpkgs.nixlore.dev>
+References: <234801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234754#issuecomment-1572868342
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234801#issuecomment-1572903069
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsi686Linux.openexr
-
-Fails too.
+Thanks for the info, currently out of town but will take a look when I get home. 🙃
