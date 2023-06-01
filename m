@@ -1,12 +1,12 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] open-policy-agent: unpin go
-Date: Thu, 01 Jun 2023 21:39:37 +0000
-Message-ID: <235467.patch.3075f5227809@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] browserpass: unpin go
+Date: Thu, 01 Jun 2023 21:39:38 +0000
+Message-ID: <235467.patch.2d0df979436e@nixpkgs.nixlore.dev>
 In-Reply-To: <235467@nixpkgs.nixlore.dev>
 References: <235467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235467/commits/3075f52278094b1e73a64bd970236369c7d7e8d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235467/commits/2d0df979436efb4dd24fe0ffffe787fd99b6191c
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7016b719b55f..3dccc8bb6386 100644
+index 3dccc8bb6386..fcabd95e44c7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32912,9 +32912,7 @@ with pkgs;
+@@ -3665,9 +3665,7 @@ with pkgs;
  
-   opcua-client-gui = callPackage ../misc/opcua-client-gui { };
+   gospider = callPackage ../tools/security/gospider { };
  
--  open-policy-agent = callPackage ../development/tools/open-policy-agent {
+-  browserpass = callPackage ../tools/security/browserpass {
 -    buildGoModule = buildGo119Module; # go 1.20 build failure
 -  };
-+  open-policy-agent = callPackage ../development/tools/open-policy-agent { };
++  browserpass = callPackage ../tools/security/browserpass { };
  
-   openmm = callPackage ../development/libraries/science/chemistry/openmm {
-     stdenv = gcc11Stdenv;
+   passff-host = callPackage ../tools/security/passff-host { };
+ 
