@@ -1,24 +1,23 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "t-spr" <t-spr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.nvidia_x11_beta: 530.41.03 -> 535.43.02
-Date: Thu, 01 Jun 2023 15:42:09 +0000
-Message-ID: <235036.c1572295403@nixpkgs.nixlore.dev>
-In-Reply-To: <235036@nixpkgs.nixlore.dev>
-References: <235036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libcs50: init at 11.0.2
+Date: Thu, 01 Jun 2023 15:44:15 +0000
+Message-ID: <234804.rc1213354156@nixpkgs.nixlore.dev>
+In-Reply-To: <234804.rc1213139278@nixpkgs.nixlore.dev>
+References: <234804@nixpkgs.nixlore.dev> <234804.rc1213139278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235036#issuecomment-1572295403
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234804#discussion_r1213354156
+X-GitHub-Login: t-spr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've removed the module update, so that leaves the optix support potentially broken.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -40710,4 +40710,6 @@ with pkgs;
+>    isolate = callPackage ../tools/security/isolate { };
+>  
+>    reindeer = callPackage ../development/tools/reindeer { };
+> +
+> +  libcs50 = callPackage ../development/libraries/libcs50 { };
 
-If this does break optix it can be fixed with the following configuration while we figure out a better solution:
-```nix
-systemd.tmpfiles.rules = [
-  "L+ /usr/share/nvidia - - - - ${pkgs.addOpenGLRunpath.driverLink}/share/nvidia"
-];
-```
-
-It should be good to merge now.
+Yes, I agree everything should be in alphabetical order. I moved it to a spot that might be more appropriate but it looks like most people have just been adding packages to the end of the file.
