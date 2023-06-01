@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Matthew Penner" <me@matthewp.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] jetbrains: add python3 to PATH
-Date: Thu, 01 Jun 2023 05:03:23 +0000
-Message-ID: <235326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains: add python3 to PATH
+Date: Thu, 01 Jun 2023 05:03:24 +0000
+Message-ID: <235326.patch.95bace1bb54f@nixpkgs.nixlore.dev>
+In-Reply-To: <235326@nixpkgs.nixlore.dev>
+References: <235326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235326/commits/95bace1bb54f781df8d2082c27100d21531119db
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #234267.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit a9a080a60b4c205df4fe98e27b07dde8689f4f6d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235326
-base-commit: 9e0ae607a7ad4ec96b302263ab37a4ba9b7f4c26
+ pkgs/applications/editors/jetbrains/linux.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/linux.nix b/pkgs/applications/editors/jetbrains/linux.nix
+index 7443842e7bf9..117a261e957f 100644
+--- a/pkgs/applications/editors/jetbrains/linux.nix
++++ b/pkgs/applications/editors/jetbrains/linux.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, makeDesktopItem, makeWrapper, patchelf, writeText
+ , coreutils, gnugrep, which, git, unzip, libsecret, libnotify, e2fsprogs
+-, vmopts ? null
++, python3, vmopts ? null
+ }:
+ 
+ { pname, product, productShort ? product, version, src, wmClass, jdk, meta, extraLdPath ? [], extraWrapperArgs ? [] }@args:
+@@ -71,7 +71,7 @@ with stdenv; lib.makeOverridable mkDerivation (rec {
+     item=${desktopItem}
+ 
+     makeWrapper "$out/$pname/bin/${loName}.sh" "$out/bin/${pname}" \
+-      --prefix PATH : "$out/libexec/${pname}:${lib.makeBinPath [ jdk coreutils gnugrep which git ]}" \
++      --prefix PATH : "$out/libexec/${pname}:${lib.makeBinPath [ jdk coreutils gnugrep which git python3 ]}" \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath ([
+         # Some internals want libstdc++.so.6
+         stdenv.cc.cc.lib libsecret e2fsprogs
