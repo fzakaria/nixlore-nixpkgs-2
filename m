@@ -1,12 +1,12 @@
 From: "hugosenari" <hugosenari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] lib.simpleOptions: new function to simplify options declaration
-Date: Thu, 01 Jun 2023 05:19:55 +0000
-Message-ID: <234990.rc1212583896@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jun 2023 05:22:00 +0000
+Message-ID: <234990.rc1212585023@nixpkgs.nixlore.dev>
 In-Reply-To: <234990.patch.392f095b4c34@nixpkgs.nixlore.dev>
 References: <234990@nixpkgs.nixlore.dev> <234990.patch.392f095b4c34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234990#discussion_r1212583896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234990#discussion_r1212585023
 X-GitHub-Login: hugosenari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +17,13 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +      if typeOf breadcrumb != "list"
 > +        then throw ''breadcrumb must be a list, instead it is a ${typeOf breadcrumb}'' else
-> +      if typeOf type       != "set"
-> +        then throw ''type must be a attrset, instead it is a ${typeOf type}, breadcrumb: ${concatStringsSep "." breadcrumb}'' else
-> +      if type ? _type
-> +        then type else
-> +      if type ? ${typeAttr}
-> +        then toType type.type else
+> +      if typeOf optName    != "string"
+> +        then throw ''optName must be a string, instead it is a ${typeOf optName}, breadcrumb: ${concatStringsSep "." breadcrumb}'' else
+> +      if typeOf optDef     != "set"
+> +        then throw ''optDef must be a attrset, instead it is a ${typeOf optDef}, breadcrumb: ${concatStringsSep "." breadcrumb}, optName: ${optName}'' else
+> +      if optDef ? ${typeAttr}
+> +        then optDef else
 
 ```suggestion
-        then toType (breadcrumb ++ [typeAttr]) type.${typeAttr} else
+        then removeAttrs optDef [typeAttr] // { type = optDef.${typeAttr}; } else    
 ```
