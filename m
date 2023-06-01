@@ -1,21 +1,16 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.13.0 -> 0.14.5
-Date: Wed, 31 May 2023 08:19:30 +0000
-Message-ID: <229744.c1569717836@nixpkgs.nixlore.dev>
-In-Reply-To: <229744@nixpkgs.nixlore.dev>
-References: <229744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/modules/virtualisation: improve podman systemd units
+Date: Thu, 01 Jun 2023 11:50:44 +0000
+Message-ID: <229880.c1571905250@nixpkgs.nixlore.dev>
+In-Reply-To: <229880@nixpkgs.nixlore.dev>
+References: <229880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229744#issuecomment-1569717836
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229880#issuecomment-1571905250
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hum... sorry, you mean me ? I don't think I can merge things :)
-> 
-> Was there anything I could have done better ? I now noticed that I didnt check the "things done" section properly, sorry! :(
-
-I did not mean you, I meant anyone with the authorization to commit, aka "nixpkgs committers".
-
-You did everything right, thank you!
+Seems like a breaking change, so I think it should at least be in the release notes. Is this something that container images already have to deal with in general, or was that nginx example a bit of a fluke?
+I have no sense of what's normal or expected with regard to these special files.
