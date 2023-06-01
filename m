@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "8-bit-fox" <8-bit-fox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use binary wrapper instead of shell wrapper for PHP
-Date: Thu, 01 Jun 2023 15:01:51 +0000
-Message-ID: <234431.merged.1685631711@nixpkgs.nixlore.dev>
-In-Reply-To: <234431@nixpkgs.nixlore.dev>
-References: <234431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] please-cli: init at 0.3.0
+Date: Thu, 01 Jun 2023 15:02:16 +0000
+Message-ID: <234428.rc1213297763@nixpkgs.nixlore.dev>
+In-Reply-To: <234428.rc1213289252@nixpkgs.nixlore.dev>
+References: <234428@nixpkgs.nixlore.dev> <234428.rc1213289252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234431
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234428#discussion_r1213297763
+X-GitHub-Login: 8-bit-fox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89ccd18a0d1614b25d9dd60c012c338ba5fe6e13.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -40728,4 +40728,6 @@ with pkgs;
+>    reindeer = callPackage ../development/tools/reindeer { };
+>  
+>    charasay = callPackage ../tools/misc/charasay { };
+> +
+> +  please-cli = callPackage ../applications/misc/please-cli { };
+
+Do you mean that I should choose something different than `applications/misc`?
