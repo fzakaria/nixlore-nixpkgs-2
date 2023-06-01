@@ -1,102 +1,17 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smile: init at 2.8.1
-Date: Thu, 01 Jun 2023 08:59:37 +0000
-Message-ID: <235355.patch.57452d93049a@nixpkgs.nixlore.dev>
-In-Reply-To: <235355@nixpkgs.nixlore.dev>
-References: <235355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: backport patches fixing mount on older kernels
+Date: Thu, 01 Jun 2023 09:03:41 +0000
+Message-ID: <235344.c1571644921@nixpkgs.nixlore.dev>
+In-Reply-To: <235344@nixpkgs.nixlore.dev>
+References: <235344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235355/commits/57452d93049a9e6961c9dca6a3093b4687f7fb40
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235344#issuecomment-1571644921
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smile/package.nix | 77 +++++++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/sm/smile/package.nix
+Here's the minimally invasive workaround I ended up with: https://gitlab.com/K900/nix/-/blob/master/hacks/orangepi5/old-kernel.nix
 
-diff --git a/pkgs/by-name/sm/smile/package.nix b/pkgs/by-name/sm/smile/package.nix
-new file mode 100644
-index 000000000000..c813d93b788f
---- /dev/null
-+++ b/pkgs/by-name/sm/smile/package.nix
-@@ -0,0 +1,77 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, appstream-glib
-+, desktop-file-utils
-+, gettext
-+, glib
-+, libwnck
-+, libadwaita
-+, wrapGAppsHook4
-+, pkg-config
-+, python3Packages
-+, gobject-introspection
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "smile";
-+  version = "2.8.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "mijorus";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-yHWFG587qNij61Ul0z/Tn7HGN8dBBNQL4e0PvjA06js=";
-+  };
-+
-+  format = "other";
-+
-+  postPatch = ''
-+    chmod +x ./build-aux/meson/postinstall.py
-+    patchShebangs ./build-aux/meson/postinstall.py
-+    substituteInPlace ./build-aux/meson/postinstall.py \
-+      --replace "gtk-update-icon-cache" "gtk4-update-icon-cache"
-+  '';
-+
-+  nativeBuildInputs = [
-+    gettext
-+    desktop-file-utils
-+    appstream-glib
-+    meson
-+    ninja
-+    pkg-config
-+    glib
-+    wrapGAppsHook4
-+  ];
-+
-+  propagatedNativeBuildInputs = [
-+    gobject-introspection
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    pygobject3
-+    manimpango
-+    dbus-python
-+  ];
-+
-+  buildInputs = [
-+    libwnck
-+    libadwaita
-+  ];
-+
-+  dontWrapGApps = true;
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://smile.mijorus.it";
-+    description = "Emoji picker with custom tabs support and localization";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ foo-dogsquared ];
-+    mainProgram = "smile";
-+    platforms = platforms.linux;
-+  };
-+}
+It only works as far as getting things booting though.
