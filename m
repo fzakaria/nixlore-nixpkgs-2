@@ -1,83 +1,54 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] libcifpp: fix format
-Date: Thu, 01 Jun 2023 04:25:32 +0000
-Message-ID: <235322.patch.1eecb3238d1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] dssp: 4.2.2.1 -> 4.3.1
+Date: Thu, 01 Jun 2023 04:25:33 +0000
+Message-ID: <235322.patch.fba5a4d702bf@nixpkgs.nixlore.dev>
 In-Reply-To: <235322@nixpkgs.nixlore.dev>
 References: <235322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235322/commits/1eecb3238d1aa5452e909788c2dc24d2dab96a95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235322/commits/fba5a4d702bf9a34af3e1145db3a09f46935238d
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add changelog to meta
-- use finalAttrs
+Diff: https://github.com/PDB-REDO/dssp/compare/v4.2.2.1...v4.3.1
 ---
- .../libraries/libcifpp/default.nix            | 35 ++++++++++++++-----
- 1 file changed, 26 insertions(+), 9 deletions(-)
+ pkgs/applications/science/biology/dssp/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libcifpp/default.nix b/pkgs/development/libraries/libcifpp/default.nix
-index f3b61b64d024..593f69f2da2e 100644
---- a/pkgs/development/libraries/libcifpp/default.nix
-+++ b/pkgs/development/libraries/libcifpp/default.nix
-@@ -1,13 +1,21 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, boost, cmake, zlib, eigen }:
-+{ lib
-+, stdenv
-+, boost
-+, cmake
-+, fetchFromGitHub
-+, fetchpatch
-+, eigen
-+, zlib
-+}:
+diff --git a/pkgs/applications/science/biology/dssp/default.nix b/pkgs/applications/science/biology/dssp/default.nix
+index 59da360d1b6d..8380b214c1b0 100644
+--- a/pkgs/applications/science/biology/dssp/default.nix
++++ b/pkgs/applications/science/biology/dssp/default.nix
+@@ -1,25 +1,25 @@
+ { lib, stdenv, fetchFromGitHub, cmake, libcifpp, libmcfp, zlib }:
+ let
+   libcifpp' = libcifpp.overrideAttrs (oldAttrs:  rec {
+-    # dssp 4.2.2.1 requires specific version "5.0.8" of libcifpp
+-    version = "5.0.8";
++    # dssp 4.3.1 requires specific version "5.1.0" of libcifpp
++    version = "5.1.0";
+     src = fetchFromGitHub {
+       inherit (oldAttrs.src) owner repo;
+       rev = "v${version}";
+-      sha256 = "sha256-KJGcopGhCWSl+ElG3BPJjBf/kvYJowOHxto6Ci1IMco=";
++      hash = "sha256-PUsi4T6huSqwaa6RnBP1Vj+0a1ePrvrHD0641Lkkc5s=";
+     };
+   });
+ in
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libcifpp";
-   version = "5.1.0.1";
+ stdenv.mkDerivation rec {
+   pname = "dssp";
+-  version = "4.2.2.1";
++  version = "4.3.1";
  
    src = fetchFromGitHub {
      owner = "PDB-REDO";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "libcifpp";
-+    rev = "refs/tags/v${finalAttrs.version}";
-     hash = "sha256-fAH7FIgJuitPUoacLnLs8uf9di5iM0c/2WHZqVjJOUE=";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-vmGvC5d8LTo+pcY9sxwj0d6JvH8Lyk+QSOZo5raBci4=";
++    hash = "sha256-TE2fus3KaGd9jo7cOWmJSooHjxTbcxEldR1Mui2SGP0=";
    };
  
-@@ -19,18 +27,27 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    cmake
-+  ];
- 
--  # disable network access
--  cmakeFlags = [ "-DCIFPP_DOWNLOAD_CCD=OFF" ];
-+  cmakeFlags = [
-+    # disable network access
-+    "-DCIFPP_DOWNLOAD_CCD=OFF"
-+  ];
- 
--  buildInputs = [ boost zlib eigen ];
-+  buildInputs = [
-+    boost
-+    eigen
-+    zlib
-+  ];
- 
-   meta = with lib; {
-     description = "Manipulate mmCIF and PDB files";
-     homepage = "https://github.com/PDB-REDO/libcifpp";
-+    changelog = "https://github.com/PDB-REDO/libcifpp/releases/tag/${finalAttrs.src.rev}";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ natsukium ];
-     platforms = platforms.unix;
-   };
--}
-+})
+   nativeBuildInputs = [ cmake ];
