@@ -1,49 +1,44 @@
-From: "citriqa" <citriqa@users.noreply.github.com>
+From: "citriqa" <git-noreply@citri.qa>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] makeModuleClosure: include firmware for builtin modules; various improvements
-Date: Thu, 01 Jun 2023 18:25:01 +0000
-Message-ID: <235431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] makeModulesClosure: remove superfluous modinfo output filtering
+Date: Thu, 01 Jun 2023 18:25:02 +0000
+Message-ID: <235431.patch.3f918e94ab06@nixpkgs.nixlore.dev>
+In-Reply-To: <235431@nixpkgs.nixlore.dev>
+References: <235431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235431/commits/3f918e94ab06f598256dccb7477a14b3ed640815
 X-GitHub-Login: citriqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-the NixOS initrd only contained firmware for loadable modules, which with the default kernel config is ~all of them.
-a custom kernel, however, could find itself lacking required firmware on bootup.
-this uses sed to parse the `modules.builtin.modinfo` file in order to add firmware for builtin modules.
-
-additionally, some smaller related changes were made to the script:
-- in the context of copying firmware to the initrd:
-  - removed workaround for upstream bug introduced in ee8572d6b31b8188f9d500a1a3036316f2aa21c0
-  - added ability to copy zstd-compressed firmware to the initrd
-- otherwise:
-  - fixed warning from depmod
-
-test has not been added as that seems like it would require building a whole new kernel.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+this has been fixed upstream in
+kmod-project/kmod@fa67110f896cdef67f42cbc2206ae2a8524acee6,
+released with v29
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235431
-base-commit: a64e4f9b68b48b530e1ba0939542b3b412b4101c
+ pkgs/build-support/kernel/modules-closure.sh | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
+
+diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+index 74bc490eb15c..b9ce4bcbe71c 100644
+--- a/pkgs/build-support/kernel/modules-closure.sh
++++ b/pkgs/build-support/kernel/modules-closure.sh
+@@ -68,17 +68,7 @@ done
+ 
+ mkdir -p $out/lib/firmware
+ for module in $(cat closure); do
+-    # for builtin modules, modinfo will reply with a wrong output looking like:
+-    #   $ modinfo -F firmware unix
+-    #   name:           unix
+-    #
+-    # There is a pending attempt to fix this:
+-    #   https://github.com/NixOS/nixpkgs/pull/96153
+-    #   https://lore.kernel.org/linux-modules/20200823215433.j5gc5rnsmahpf43v@blumerang/T/#u
+-    #
+-    # For now, the workaround is just to filter out the extraneous lines out
+-    # of its output.
+-    for i in $(modinfo -b $kernel --set-version "$version" -F firmware $module | grep -v '^name:'); do
++    for i in $(modinfo -b $kernel --set-version "$version" -F firmware $module); do
+         mkdir -p "$out/lib/firmware/$(dirname "$i")"
+         echo "firmware for $module: $i"
+         for name in "$i" "$i.xz" ""; do
