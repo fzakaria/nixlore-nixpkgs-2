@@ -1,15 +1,15 @@
-From: "hickford" <hickford@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-oauth: init at 0.7.0
-Date: Thu, 01 Jun 2023 21:08:55 +0000
-Message-ID: <235073.closed.1685653735@nixpkgs.nixlore.dev>
-In-Reply-To: <235073@nixpkgs.nixlore.dev>
-References: <235073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ipyvue: 1.9.0 -> 1.9.1
+Date: Thu, 01 Jun 2023 21:08:58 +0000
+Message-ID: <235338.merged.1685653738@nixpkgs.nixlore.dev>
+In-Reply-To: <235338@nixpkgs.nixlore.dev>
+References: <235338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235073
-X-GitHub-Login: hickford
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235338
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ee86d5ec08ce9b80726ec17f1da2bf39b4cc2049.
