@@ -1,59 +1,45 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "gettext: 0.21 -> 0.21.1"
-Date: Thu, 01 Jun 2023 15:09:17 +0000
-Message-ID: <235398.patch.418152f21ea2@nixpkgs.nixlore.dev>
-In-Reply-To: <235398@nixpkgs.nixlore.dev>
-References: <235398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lighttpd: 1.4.69 -> 1.4.71
+Date: Thu, 01 Jun 2023 15:09:26 +0000
+Message-ID: <235399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235398/commits/418152f21ea2eb6ddb847d0337ee1a65e070e4ee
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235399
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-d6628cffd1d192b506aa99eda080971bfb3a8f52 did already mention there's
-been no announcement yet. It looks like the source did change post-
-release.
+###### Description of changes
 
-Let's revert this and re-roll once we're certain the sources won't
-change anymore.
+Changelogs:
+https://www.lighttpd.net/2023/5/27/1.4.71/
+https://www.lighttpd.net/2023/5/10/1.4.70/
 
-This reverts commit d6628cffd1d192b506aa99eda080971bfb3a8f52.
+Update the patch that disables legacy crypt tests, because it doesn't
+apply anymore.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/gettext/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
-index a8e8fde96f63..5443f1eeac0d 100644
---- a/pkgs/development/libraries/gettext/default.nix
-+++ b/pkgs/development/libraries/gettext/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gettext";
--  version = "0.21.1";
-+  version = "0.21";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gettext/${pname}-${version}.tar.gz";
--    sha256 = "sha256-6MNlDh2M7odcTzVWQjgsHfgwWL1aEe6FVcDPJ21kbUU=";
-+    sha256 = "04kbg1sx0ncfrsbr85ggjslqkzzb243fcw9nyh3rrv1a22ihszf7";
-   };
-   patches = [
-     ./absolute-paths.diff
-@@ -47,6 +47,14 @@ stdenv.mkDerivation rec {
-   '' + lib.optionalString stdenv.hostPlatform.isCygwin ''
-     sed -i -e "s/\(cldr_plurals_LDADD = \)/\\1..\/gnulib-lib\/libxml_rpl.la /" gettext-tools/src/Makefile.in
-     sed -i -e "s/\(libgettextsrc_la_LDFLAGS = \)/\\1..\/gnulib-lib\/libxml_rpl.la /" gettext-tools/src/Makefile.in
-+  '' +
-+  # This change to gettext's vendored copy of gnulib is already
-+  # merged upstream; we can drop this patch on the next version
-+  # bump.  It must be applied twice because gettext vendors gnulib
-+  # not once, but twice!
-+  ''
-+    patch -p2 -d gettext-tools/gnulib-lib/ < ${gnulib.passthru.longdouble-redirect-patch}
-+    patch -p2 -d gettext-tools/libgrep/    < ${gnulib.passthru.longdouble-redirect-patch}
-   '';
- 
-   strictDeps = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/235399
+base-commit: 89ccd18a0d1614b25d9dd60c012c338ba5fe6e13
