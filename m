@@ -1,15 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apache_datasketches: init at 1.6.0
-Date: Thu, 01 Jun 2023 13:56:40 +0000
-Message-ID: <234987.r1455542673@nixpkgs.nixlore.dev>
-In-Reply-To: <234987@nixpkgs.nixlore.dev>
-References: <234987@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jun 2023 13:57:02 +0000
+Message-ID: <234987.rc1213199478@nixpkgs.nixlore.dev>
+In-Reply-To: <234987.rc1212298110@nixpkgs.nixlore.dev>
+References: <234987@nixpkgs.nixlore.dev> <234987.rc1212298110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234987#pullrequestreview-1455542673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234987#discussion_r1213199478
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/sql/postgresql/ext/apache_datasketches.nix b/pkgs/servers/sql/postgresql/ext/apache_datasketches.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  cpp_sources = fetchFromGitHub {
+> +    owner  = "apache";
+> +    repo   = "datasketches-cpp";
+> +    rev    = "refs/tags/4.1.0";
+> +    sha256 = "sha256-vPoFzRxOXlEAiiHH9M5S6255ahzaKsGNYS0cdHwrRYw=";
+> +  };
+> +in
+> +stdenv.mkDerivation rec {
+
+I added a few more comments about it down here.
