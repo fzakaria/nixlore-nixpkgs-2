@@ -1,17 +1,17 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] jetbrains: add plugin support
-Date: Wed, 31 May 2023 17:09:04 +0000
-Message-ID: <223593.c1570604274@nixpkgs.nixlore.dev>
-In-Reply-To: <223593@nixpkgs.nixlore.dev>
-References: <223593@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=A6=A6_NixOS_23.05_=E2=80=94_Release_Schedule?=
+Date: Thu, 01 Jun 2023 15:22:12 +0000
+Message-ID: <223562.c1572259399@nixpkgs.nixlore.dev>
+In-Reply-To: <223562@nixpkgs.nixlore.dev>
+References: <223562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223593#issuecomment-1570604274
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223562#issuecomment-1572259399
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> applied your change and rebased
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thank you!
+https://discourse.nixos.org/t/lets-have-a-great-23-05-release-cycle/26795/24
