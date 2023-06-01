@@ -1,15 +1,17 @@
-From: "gngram" <gngram@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [23.05]Build failure: uboot for riscv
-Date: Thu, 01 Jun 2023 11:07:37 +0000
-Message-ID: <235179.c1571844472@nixpkgs.nixlore.dev>
-In-Reply-To: <235179@nixpkgs.nixlore.dev>
-References: <235179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.findFirst`: Add tests and make lazier
+Date: Thu, 01 Jun 2023 11:11:37 +0000
+Message-ID: <235267.r1455087720@nixpkgs.nixlore.dev>
+In-Reply-To: <235267@nixpkgs.nixlore.dev>
+References: <235267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235179#issuecomment-1571844472
-X-GitHub-Login: gngram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235267#pullrequestreview-1455087720
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works as it is, without any such changes on latest nixpkgs 22.11. Probably we are missing some fix on 23.05.
+Changes requested.
+
+It looked so simple, but no, the evaluator had to ruin it.
