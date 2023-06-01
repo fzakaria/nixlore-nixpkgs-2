@@ -1,23 +1,38 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: prevent propagating inputs and polluting user's PYTHONPATH
-Date: Thu, 01 Jun 2023 11:48:28 +0000
-Message-ID: <235123.c1571902346@nixpkgs.nixlore.dev>
-In-Reply-To: <235123@nixpkgs.nixlore.dev>
-References: <235123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3status-rust: 0.31.5 -> 0.31.6
+Date: Thu, 01 Jun 2023 11:49:12 +0000
+Message-ID: <235376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235123#issuecomment-1571902346
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235376
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has come up so unbelievably many times.
+###### Description of changes
+https://github.com/greshake/i3status-rust/releases/tag/v0.31.6
 
-`nix-shell` is primarily for interactively working on a derivation. Hence setup hooks will be executed like they would in a regular `nix-build`. That means also Python's setup hook, which sets `PYTHONPATH` gets executed. And that causes problems when mixing multiple Python versions.
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I don't want to go into this part entirely here, because it's complex, and possible solutions have been described, but it goes much wider than just Python.
-
-This work-around, removing the propagation in case of applications, is acceptable and we do it more often. This is also why we have a separate `buildPythonApplication` (so in the future we could actually do this always) but that hasn't been implemented. It also isn't useful when people start using packages from the Python packages set (`buildPythonPackage`).
-
-(IMO `mkShell` should have never been added to Nixpkgs. It advertises something it does not do. I typically wrap my applications in a `buildEnv` or symlink tree so hooks don't get executed.)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235376
+base-commit: d7cd2c1257ee844b57e32808a39f10415ff2dc17
