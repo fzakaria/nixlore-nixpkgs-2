@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Vitahabtc3" <Vitahabtc3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.griffe: 0.26.0 -> 0.29.0
-Date: Wed, 31 May 2023 10:31:18 +0000
-Message-ID: <225849.merged.1685529078@nixpkgs.nixlore.dev>
-In-Reply-To: <225849@nixpkgs.nixlore.dev>
-References: <225849@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: pkgs/top-level/config.nix
+Date: Thu, 01 Jun 2023 10:09:14 +0000
+Message-ID: <225922.c1571750502@nixpkgs.nixlore.dev>
+In-Reply-To: <225922@nixpkgs.nixlore.dev>
+References: <225922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225849
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225922#issuecomment-1571750502
+X-GitHub-Login: Vitahabtc3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44c9d4d4a8774b4809de390aa5fe37bcb4c388fc.
+> - [ ] First PR: "document" the existing ad hoc options (`cudaSupport`, `cudaCapabilities`, `cudaEnableForwardCompat`) by introducing proper entries in `pkgs/top-level/config.nix`
+> - [ ] Second: consider moving them to a submodule (e.g. `config.cudaSupport` -> `config.cuda.enable`). Mark old options with `mkRenamedOptionModule`
+> - [ ] Third: Introduce `config.mkl.enable`
+> - [ ] Fourth: Consider adding `mkIf config.cuda.enable { mkl.enable = mkDefault true; }` to the module's `config`
+> 
+> Steps 2 and 4 may require consulting people familiar with where nixpkgs architecture is moving
+> 
+> 
+> CC @ConnorBaker
