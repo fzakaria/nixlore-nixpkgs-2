@@ -1,40 +1,36 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] banana-vera: init at 1.3.0
-Date: Thu, 01 Jun 2023 20:32:26 +0000
-Message-ID: <235454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sigmanificient
+Date: Thu, 01 Jun 2023 20:32:27 +0000
+Message-ID: <235454.patch.786292291ab4@nixpkgs.nixlore.dev>
+In-Reply-To: <235454@nixpkgs.nixlore.dev>
+References: <235454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235454/commits/786292291ab453c93e5923aad62faf3e4544e423
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This package is used for analysis of C/C++ in order to create a linter easily.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 56f7ddb994ae2c988fcdcf045b765ff945f8aa5f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235454
-base-commit: afa8ae289ad65139d930ec92d6ec2edef06c4789
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c370d1726acf..2a6c103ceb3d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14604,6 +14604,12 @@
+     githubId = 16090;
+     name = "Yann Hodique";
+   };
++  sigmanificient = {
++    email = "sigmanificient@gmail.com";
++    github = "Sigmanificient";
++    githubId = 53050011;
++    name = "Yohann Boniface";
++  };
+   sikmir = {
+     email = "sikmir@disroot.org";
+     github = "sikmir";
