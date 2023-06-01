@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.notify-run: init at 0.0.15
-Date: Sat, 27 May 2023 14:47:28 +0000
-Message-ID: <208611.c1565458500@nixpkgs.nixlore.dev>
-In-Reply-To: <208611@nixpkgs.nixlore.dev>
-References: <208611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nitter: wait for online network
+Date: Thu, 01 Jun 2023 19:20:57 +0000
+Message-ID: <208924.r1456155913@nixpkgs.nixlore.dev>
+In-Reply-To: <208924@nixpkgs.nixlore.dev>
+References: <208924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208611#issuecomment-1565458500
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208924#pullrequestreview-1456155913
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @obadz
+Approved.
+
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
