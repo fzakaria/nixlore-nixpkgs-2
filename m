@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minizinc: enable gecode and cbc solvers by default
-Date: Thu, 01 Jun 2023 12:48:14 +0000
-Message-ID: <228752.rc1213101410@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jun 2023 13:08:06 +0000
+Message-ID: <228752.rc1213129138@nixpkgs.nixlore.dev>
 In-Reply-To: <228752.rc1213092811@nixpkgs.nixlore.dev>
 References: <228752@nixpkgs.nixlore.dev> <228752.rc1213092811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228752#discussion_r1213101410
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228752#discussion_r1213129138
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share/minizinc/solvers/
 > +    cat << EOF > $out/share/minizinc/solvers/gecode.msc
 
-Fair enough.
+I've just pushed the `jq` script change.
