@@ -1,32 +1,42 @@
-From: "a-kenji" <aks.kenji@protonmail.com>
+From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc/manual/release-notes: dedup `buildFHSUserEnv`
-Date: Thu, 01 Jun 2023 06:54:11 +0000
-Message-ID: <235336.patch.358fa16cb7f4@nixpkgs.nixlore.dev>
-In-Reply-To: <235336@nixpkgs.nixlore.dev>
-References: <235336@nixpkgs.nixlore.dev>
+Subject: Re: [23.05]Build failure: uboot for riscv
+Date: Thu, 01 Jun 2023 06:56:24 +0000
+Message-ID: <235179.c1571465764@nixpkgs.nixlore.dev>
+In-Reply-To: <235179@nixpkgs.nixlore.dev>
+References: <235179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235336/commits/358fa16cb7f492b2b753f87614119e82c528ce51
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235179#issuecomment-1571465764
+X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2305.section.md | 3 ---
- 1 file changed, 3 deletions(-)
+Please clone following Github repository
+`https://github.com/tattvam/nix-polarfire.git`
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 9b758adca57a..13091181e843 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -200,9 +200,6 @@ In addition to numerous new and updated packages, this release has the following
- 
- - `graylog` has been updated to version 5, which can not be updated directly from the previously packaged version 3.3. If you had installed the previously packaged version 3.3, please follow the [upgrade path](https://go2docs.graylog.org/5-0/upgrading_graylog/upgrade_path.htm) from 3.3 to 4.0 to 4.3 to 5.0.
- 
--- `buildFHSUserEnv` is now called `buildFHSEnv` and uses FlatPak's Bubblewrap sandboxing tool rather than Nixpkgs' own chrootenv. The old chrootenv-based implemenation is still available via `buildFHSEnvChrootenv` but is considered deprecated and will be removed when the remaining uses inside Nixpkgs have been migrated. If your FHSEnv-wrapped application misbehaves when using the new bubblewrap implementation, please create an issue in Nixpkgs.
--
--
- - `buildFHSUserEnv` is now called `buildFHSEnv` and uses FlatPak's Bubblewrap sandboxing tool rather than Nixpkgs' own chrootenv. The old chrootenv-based implemenation is still available via `buildFHSEnvChrootenv` but is considered deprecated and will be removed when the remaining uses inside Nixpkgs have been migrated. If your FHSEnv-wrapped application misbehaves when using the new bubblewrap implementation, please create an issue in Nixpkgs.
- 
- - `nushell` has been updated to at least version 0.77.0, which includes potential breaking changes in aliases. The old aliases are now available as `old-alias` but it is recommended you migrate to the new format. See [Reworked aliases](https://www.nushell.sh/blog/2023-03-14-nushell_0_77.html#reworked-aliases-breaking-changes-kubouch).
+and run `nix-build`
+
+It compiles uboot and kernel for Microchip polarfire SoC successfully but when we comment following line in file _icicle-kit/default.nix_
+
+`overlays = [ (self: super: { gcc = self.gcc11; }) ];`
+
+it will throw the error.
+
+If you see _nixpkgs/pkgs/misc/uboot/default.nix_ in 22.11, there was a patch to workaround it:
+```
+ubootQemuRiscv64Smode = buildUBoot {
+    defconfig = "qemu-riscv64_smode_defconfig";
+    extraPatches = [
+      # https://patchwork.ozlabs.org/project/uboot/patch/20220128134713.2322800-1-alexandre.ghiti@canonical.com/
+      (fetchpatch {
+        url = "https://patchwork.ozlabs.org/series/283391/mbox/";
+        sha256 = "sha256-V0jDpx6O4bFzuaOQejdrRnLiWb5LBTx47T0TZqNtMXk=";
+      })
+    ];
+    extraMeta.platforms = ["riscv64-linux"];
+    filesToInstall = ["u-boot.bin"];
+  };
+```
+  
+But now since this patch is merged in latest uboot so it compiles successfully on 23.05, but older uboot will not compile. A way to fix this is to force compilation to gcc11.
