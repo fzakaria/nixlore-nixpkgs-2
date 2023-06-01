@@ -1,15 +1,21 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.14.5 -> 0.14.7
-Date: Thu, 01 Jun 2023 20:18:36 +0000
-Message-ID: <235153.merged.1685650716@nixpkgs.nixlore.dev>
-In-Reply-To: <235153@nixpkgs.nixlore.dev>
-References: <235153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizinc: fix build inputs, format
+Date: Thu, 01 Jun 2023 20:20:48 +0000
+Message-ID: <235439.rc1213640173@nixpkgs.nixlore.dev>
+In-Reply-To: <235439.patch.000000c2cf38@nixpkgs.nixlore.dev>
+References: <235439@nixpkgs.nixlore.dev> <235439.patch.000000c2cf38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235439#discussion_r1213640173
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as f7c1500e2eefa58f3c80dd046cba256e10440201.
+> diff --git a/pkgs/development/tools/minizinc/ide.nix b/pkgs/development/tools/minizinc/ide.nix
+> @@ -1,11 +1,9 @@
+>  { lib, mkDerivation, fetchFromGitHub, qtbase, qtwebengine, qtwebkit, qmake, minizinc }:
+> +
+>  mkDerivation rec {
+
+How about switching to `finalAttrs` pattern here?
