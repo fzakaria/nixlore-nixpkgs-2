@@ -1,43 +1,63 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_coqPackages.simple-io:_1.7.0_=E2=86=92_1.8.0;_coqPa?= =?utf-8?q?ckages.QuickChick:_1.6.4_=E2=86=92_1.6.5?=
-Date: Thu, 01 Jun 2023 08:49:18 +0000
-Message-ID: <235353@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_coqPackages.simple-io:_1.7.0_=E2=86=92_1.8.0?=
+Date: Thu, 01 Jun 2023 08:49:19 +0000
+Message-ID: <235353.patch.84973295e482@nixpkgs.nixlore.dev>
+In-Reply-To: <235353@nixpkgs.nixlore.dev>
+References: <235353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235353/commits/84973295e482ee585a900cd57eeac202e9599fa8
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Compatibility with latest version of Coq, fixes, and improvements:
-
-  - https://github.com/Lysxia/coq-simple-io/blob/1.8.0/CHANGELOG.md
-  - https://github.com/QuickChick/QuickChick/blob/v1.6.5/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235353
-base-commit: 0749e2b58c177e8b9e866f848cb1555fff0e5f56
+ pkgs/development/coq-modules/simple-io/default.nix | 10 +++++++---
+ pkgs/development/coq-modules/simple-io/test.nix    |  2 +-
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/simple-io/default.nix b/pkgs/development/coq-modules/simple-io/default.nix
+index 509ce57c5cff..642c348281a3 100644
+--- a/pkgs/development/coq-modules/simple-io/default.nix
++++ b/pkgs/development/coq-modules/simple-io/default.nix
+@@ -1,14 +1,15 @@
+ { lib, callPackage, mkCoqDerivation, coq, coq-ext-lib, version ? null }:
+ 
+-mkCoqDerivation {
++(mkCoqDerivation {
+   pname = "simple-io";
+   owner = "Lysxia";
+   repo = "coq-simple-io";
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
+-    { case = range "8.11" "8.16"; out = "1.7.0"; }
++    { case = range "8.11" "8.17"; out = "1.8.0"; }
+     { case = range "8.7"  "8.13"; out = "1.3.0"; }
+   ] null;
++  release."1.8.0".sha256 = "sha256-3ADNeXrBIpYRlfUW+LkLHUWV1w1HFrVc/TZISMuwvRY=";
+   release."1.7.0".sha256 = "sha256:1a1q9x2abx71hqvjdai3n12jxzd49mhf3nqqh3ya2ssl2lj609ci";
+   release."1.3.0".sha256 = "1yp7ca36jyl9kz35ghxig45x6cd0bny2bpmy058359p94wc617ax";
+   mlPlugin = true;
+@@ -26,4 +27,7 @@ mkCoqDerivation {
+     license = licenses.mit;
+     maintainers = [ maintainers.vbgl ];
+   };
+-}
++}).overrideAttrs (o: lib.optionalAttrs (lib.versionAtLeast o.version "1.8.0" || o.version == "dev") {
++  doCheck = false;
++  useDune = true;
++})
+diff --git a/pkgs/development/coq-modules/simple-io/test.nix b/pkgs/development/coq-modules/simple-io/test.nix
+index 255b25efde44..cd8a29b3f1f7 100644
+--- a/pkgs/development/coq-modules/simple-io/test.nix
++++ b/pkgs/development/coq-modules/simple-io/test.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+ 
+   checkPhase = ''
+     cd test
+-    for p in Argv.v Example.v HelloWorld.v TestExtraction.v TestPervasives.v
++    for p in Argv.v Example.v HelloWorld.v TestExtraction.v TestOcamlbuild.v TestPervasives.v
+     do
+       [ -f $p ] && echo $p && coqc $p
+     done
