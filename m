@@ -1,17 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyrosimple: 2.7.0 -> 2.8.0
-Date: Thu, 01 Jun 2023 11:21:03 +0000
-Message-ID: <233994.c1571864629@nixpkgs.nixlore.dev>
-In-Reply-To: <233994@nixpkgs.nixlore.dev>
-References: <233994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.fetchPypi: deprecate in favor of top-level fetchPypi
+Date: Thu, 01 Jun 2023 11:24:04 +0000
+Message-ID: <234043.r1455226328@nixpkgs.nixlore.dev>
+In-Reply-To: <234043@nixpkgs.nixlore.dev>
+References: <234043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233994#issuecomment-1571864629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234043#pullrequestreview-1455226328
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As described in the links above, the `rec` construct is also an anti-pattern, which I intentionally avoided while writing the definition.
+Approved.
 
-The nix.dev link only applies to libraries and big expressions which is not the case. Using rec in mkDerivation is not persay an anti pattern.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
