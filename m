@@ -1,40 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "d3zd3z" <d3zd3z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yamlfix: 1.9.0 -> 1.10.0
-Date: Thu, 01 Jun 2023 19:55:44 +0000
-Message-ID: <235447.patch.7cb219d30999@nixpkgs.nixlore.dev>
-In-Reply-To: <235447@nixpkgs.nixlore.dev>
-References: <235447@nixpkgs.nixlore.dev>
+Subject: Build failure: ocamlPackages.ocplib-endian and others
+Date: Thu, 01 Jun 2023 19:58:55 +0000
+Message-ID: <235448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235447/commits/7cb219d309992c8ec62b1eb80be701ed486fd4f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235448
+X-GitHub-Login: d3zd3z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yamlfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/yamlfix/default.nix b/pkgs/development/python-modules/yamlfix/default.nix
-index 35eb9ea1ae42..bf29fdb831c4 100644
---- a/pkgs/development/python-modules/yamlfix/default.nix
-+++ b/pkgs/development/python-modules/yamlfix/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "yamlfix";
--  version = "1.9.0";
-+  version = "1.10.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "lyz-code";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-av3QNfyPo/4GzFzQ60OrtPK6CV5AkN4FbbqgeBz4rY0=";
-+    hash = "sha256-tRF2mi2xAjCKKbPVcJ7YEc4UVmSorgP9DFm8t1z0XoA=";
-   };
- 
-   nativeBuildInputs = [
+Steps to reproduce the behavior:
+1. I have the following shell.nix:
+```
+{ pkgs ? import <unstable> {} }:
+let
+  ocamlPackages = pkgs.ocaml-ng.ocamlPackages_5_0;
+  # ocamlPackages = pkgs.ocaml-ng.ocamlPackages_4_14;
+
+in
+  pkgs.mkShell {
+    buildInputs = with ocamlPackages; [
+      containers
+    ];
+  }
+```
+### Build log
+[Build failure](https://gist.github.com/d3zd3z/59ece60bbeaf9c9cff6da84c4b70aa44)
+
+### Additional context
+
+I discovered this as this is a test dependency of `containers`. The `bytes` package should be present as a dummy, and running
+```
+$ ocamlfind query bytes
+ /nix/store/aqcaf9ynkw1lkhpi7vfda0j0ycjfcc08-ocaml5.0.0-findlib-1.9.6/lib/ocaml/5.0.0/site-lib/bytes
+```
+does work as expected.
+
+### Notify maintainers
+
+vbgl
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.112, NixOS, 22.11 (Raccoon), 22.11.4426.c8a17ce7abc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(davidb): `"unstable"`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/235448
