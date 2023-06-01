@@ -1,58 +1,27 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nitter: Name or service not known
-Date: Thu, 01 Jun 2023 09:40:08 +0000
-Message-ID: <235359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.techtheawesome.rust-yew: init at 0.2.2
+Date: Thu, 01 Jun 2023 09:44:32 +0000
+Message-ID: <235246.rc1212887888@nixpkgs.nixlore.dev>
+In-Reply-To: <235246.patch.f96e1e36e616@nixpkgs.nixlore.dev>
+References: <235246@nixpkgs.nixlore.dev> <235246.patch.f96e1e36e616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235359
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235246#discussion_r1212887888
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -2903,6 +2903,22 @@ let
+> [...]
+> +        mktplcRef = {
+> +          name = "rust-yew";
+> +          publisher = "techtheawesome";
+> +          version = "0.2.2";
+> +          sha256 = "sha256-t9DYY1fqW7M5F1pbIUtnnodxMzIzURew4RXT78djWMI=";
+> +        };
+> +        meta = {
+> +          description = "Provides some html language features for yew html macro.";
 
-Nitter always displays "Instance has been rate limited." error.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `services.nitter.enable = true;` and rebuild NixOS
-2. Nitter won't be able to access user profiles.
-
-### Expected behavior
-
-Be able to access user profile pages.
-
-### Log
-```
-nitter[70017]: error: OSError, msg: Device or resource busy
-nitter[70017]: Additional info: Name or service not known, token: (tok: "<redacted>", init: (seconds: 1685612206, nanosecond: 48071269), lastUse: (seconds: 1685612206, nanosecond: 48071269), pending: 1, apis: (data: @[], counter: 0)), url>
-nitter[70017]: error: OSError, msg: Device or resource busy
-nitter[70017]: Additional info: Name or service not known, token: (tok: "<redacted>", init: (seconds: 1685612187, nanosecond: 738983943), lastUse: (seconds: 1685612187, nanosecond: 738983943), pending: 1, apis: (data: @[], counter: 0)), u>
-[...]
-nitter[70017]: error: OSError, msg: Device or resource busy
-nitter[70017]: Additional info: Name or service not known, token: (tok: "<redacted>", init: (seconds: 1685612226, nanosecond: 201097110), lastUse: (seconds: 1685612226, nanosecond: 201097110), pending: 1, apis: (data: @[], counter: 0)), u>
-nitter[70017]: error: OSError, msg: Device or resource busy
-nitter[70017]: Additional info: Name or service not known, token: (tok: "<redacted>", init: (seconds: 1685612206, nanosecond: 43315619), lastUse: (seconds: 1685612206, nanosecond: 43315619), pending: 1, apis: (data: @[], counter: 0)), url>
-```
-### Notify maintainers
-
-@Infinidoge @ehmry @erdnaxe
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.30, NixOS, 23.05 (Stoat), 23.05.20230528.a7adead`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(erdnaxe): `""`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/235359
+And description should be more informative (like at least tell everyone this is a vscode extension) and should not end with a period, see CONTRIBUTING.md for guidelines.
