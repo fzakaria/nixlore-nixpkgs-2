@@ -1,40 +1,71 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.TextBibTeX: always install libbtparse.so to /lib instead of /lib64
-Date: Thu, 01 Jun 2023 08:33:50 +0000
-Message-ID: <235347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.TextBibTeX: always install libbtparse.so to /lib instead of /lib64
+Date: Thu, 01 Jun 2023 08:33:51 +0000
+Message-ID: <235347.patch.d9bf21544e26@nixpkgs.nixlore.dev>
+In-Reply-To: <235347@nixpkgs.nixlore.dev>
+References: <235347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235347/commits/d9bf21544e2623d6ab512739ddebbf3f5b7f1668
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build of biber: https://hydra.nixos.org/build/222252165
-The root cause should be the same as in https://github.com/NixOS/nixpkgs/pull/122567
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235347
-base-commit: 3f463b70797ac52802a8bf33e4863c736577937b
+ .../perl-modules/TextBibTeX-use-lib-on-aarch64.patch  | 11 -----------
+ .../development/perl-modules/TextBibTeX-use-lib.patch | 11 +++++++++++
+ pkgs/top-level/perl-packages.nix                      |  4 ++--
+ 3 files changed, 13 insertions(+), 13 deletions(-)
+ delete mode 100644 pkgs/development/perl-modules/TextBibTeX-use-lib-on-aarch64.patch
+ create mode 100644 pkgs/development/perl-modules/TextBibTeX-use-lib.patch
+
+diff --git a/pkgs/development/perl-modules/TextBibTeX-use-lib-on-aarch64.patch b/pkgs/development/perl-modules/TextBibTeX-use-lib-on-aarch64.patch
+deleted file mode 100644
+index 42fa3728680b..000000000000
+--- a/pkgs/development/perl-modules/TextBibTeX-use-lib-on-aarch64.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/Build.PL
+-+++ b/Build.PL
+-@@ -88,7 +88,7 @@ if ( $^O =~ /mswin32/i ) {
+-     }
+- }
+- else {
+--    if ( $Config{archname} =~ /^x86_64|^ppc64|^s390x|^aarch64|^riscv64/ ) {
+-+    if ( $Config{archname} =~ /^x86_64|^ppc64|^s390x|^riscv64/ ) {
+-         $libdir =~ s/\bbin\b/lib64/;
+-         if ( !-d $libdir ) {
+-             my $test = $libdir;
+diff --git a/pkgs/development/perl-modules/TextBibTeX-use-lib.patch b/pkgs/development/perl-modules/TextBibTeX-use-lib.patch
+new file mode 100644
+index 000000000000..e5490ad6f118
+--- /dev/null
++++ b/pkgs/development/perl-modules/TextBibTeX-use-lib.patch
+@@ -0,0 +1,11 @@
++--- a/Build.PL
+++++ b/Build.PL
++@@ -88,7 +88,7 @@ if ( $^O =~ /mswin32/i ) {
++     }
++ }
++ else {
++-    if ( $Config{archname} =~ /^x86_64|^ppc64|^s390x|^aarch64|^riscv64/ ) {
+++    if ( 0 ) {
++         $libdir =~ s/\bbin\b/lib64/;
++         if ( !-d $libdir ) {
++             my $test = $libdir;
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index d1f818679289..401a5f9705af 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -25171,8 +25171,8 @@ with self; {
+       url = "mirror://cpan/authors/id/A/AM/AMBS/Text-BibTeX-0.88.tar.gz";
+       hash = "sha256-sBRYbmi9vK+wos+gQB6woE6l3oxNW8Nt0Pf66ras9Cw=";
+     };
+-    # libbtparse.so: cannot open shared object file (aarch64 only)
+-    patches = [ ../development/perl-modules/TextBibTeX-use-lib-on-aarch64.patch ];
++    # libbtparse.so: cannot open shared object file
++    patches = [ ../development/perl-modules/TextBibTeX-use-lib.patch ];
+     perlPreHook = "export LD=$CC";
+     perlPostHook = lib.optionalString stdenv.isDarwin ''
+       oldPath="$(pwd)/btparse/src/libbtparse.dylib"
