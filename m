@@ -1,15 +1,15 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-hookshot: 4.0.0 -> 4.1.0
-Date: Thu, 01 Jun 2023 11:54:26 +0000
-Message-ID: <234773.c1571911118@nixpkgs.nixlore.dev>
-In-Reply-To: <234773@nixpkgs.nixlore.dev>
-References: <234773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.live-server: init at 0.4.8
+Date: Thu, 01 Jun 2023 12:04:24 +0000
+Message-ID: <235033.merged.1685621064@nixpkgs.nixlore.dev>
+In-Reply-To: <235033@nixpkgs.nixlore.dev>
+References: <235033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234773#issuecomment-1571911118
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235033
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build still seems to fail on ofborg, but maybe I'm doing something wrong? Unfortunately I don't have a mac to test it on.
+Merged into master as 1ef1ad78b3cd89707e342a6e029b55c841b6f7e6.
