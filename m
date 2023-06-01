@@ -1,53 +1,51 @@
-From: "Alexandre Esteves" <alexandre.fmp.esteves@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ispc: 1.18.1 -> 1.19.0
-Date: Thu, 01 Jun 2023 22:40:15 +0000
-Message-ID: <235474.patch.56c79e60ce4b@nixpkgs.nixlore.dev>
-In-Reply-To: <235474@nixpkgs.nixlore.dev>
-References: <235474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-oauth: init at 0.7.0
+Date: Thu, 01 Jun 2023 22:47:53 +0000
+Message-ID: <235464.rc1213753745@nixpkgs.nixlore.dev>
+In-Reply-To: <235464.patch.94923b5c843e@nixpkgs.nixlore.dev>
+References: <235464@nixpkgs.nixlore.dev> <235464.patch.94923b5c843e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235474/commits/56c79e60ce4bdb7e9d6fde1c98039dba39717ab2
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235464#discussion_r1213753745
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ispc/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix             | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/version-management/git-credential-oauth/default.nix b/pkgs/applications/version-management/git-credential-oauth/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    owner = "hickford";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-f12PgTtfs/S9RI8+QFROkNqccRWeIW1/YkynqvKJc7I=";
+> +  };
+> +
+> +  vendorHash = "sha256-9X7ti3NR5MKK0MpiyTOTO+EtdMuu4/TW/diHq9FjSHY=";
+> +
 
-diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
-index b06282495c0e..f124cb4d4e68 100644
---- a/pkgs/development/compilers/ispc/default.nix
-+++ b/pkgs/development/compilers/ispc/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname   = "ispc";
--  version = "1.18.1";
-+  version = "1.19.0";
- 
-   src = fetchFromGitHub {
-     owner  = pname;
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256-WBAVgjQjW4x9JGx6xotPoTVOePsPjBJEyBYA7TCTBvc=";
-+    sha256 = "sha256:0yhcgyzjlrgs920lm0l6kygj2skanfb6qkxbdgm69r8c2xkzkaa3";
-   };
- 
-   nativeBuildInputs = [ cmake which m4 bison flex python3 llvmPackages.libllvm.dev ] ++ lib.lists.optionals stdenv.isDarwin [ xcode ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e11874aff7d0..c8e9911bda84 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21782,8 +21782,8 @@ with pkgs;
-   isort = with python3Packages; toPythonApplication isort;
- 
-   ispc = callPackage ../development/compilers/ispc {
--    inherit (llvmPackages) stdenv;
-     xcode = darwin.xcode_14;
-+    llvmPackages = llvmPackages_14;
-   };
- 
-   isso = callPackage ../servers/isso {
+```suggestion
+  ldflags = [
+    "-s"
+    "-w"
+    "-X main.version=${version}"
+    "-X main.commit=${src.rev}"
+    "-X main.date=unknown"
+  ];
+```
+Mimics the `main.*` ldflags exposed by GoReleaser this project uses.
+See https://goreleaser.com/cookbooks/using-main.version/?h=main.version
+and https://github.com/hickford/git-credential-oauth/blob/v0.7.0/main.go#L112-L120
+
+Confusingly, only the `main.version` is used for now. Might change in the future, but no idea.
+`-s` and `-w` (stripping symbols and DWARF info) are also not strictly needed, but are usually considered a default here.
+
+Up to you if you want to add those additional ones (besides `main.version`).
+
+You can see test the version reporting with
+```bash
+❯ result/bin/git-credential-oauth -verbose
+git-credential-oauth 0.7.0
+usage: git credential-oauth [<options>] <action>
+[...]
+```
