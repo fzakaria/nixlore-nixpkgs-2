@@ -1,97 +1,40 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] WIP: virt-v2v: init at 2.3.4
-Date: Thu, 01 Jun 2023 18:28:44 +0000
-Message-ID: <235432.patch.a213cbf04a49@nixpkgs.nixlore.dev>
-In-Reply-To: <235432@nixpkgs.nixlore.dev>
-References: <235432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-junos-czerwonk-exporter: init at 0.10.1 + module
+Date: Thu, 01 Jun 2023 18:35:31 +0000
+Message-ID: <235433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235432/commits/a213cbf04a4908040874163ac78a0bb5c284bd0f
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235433
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FIXME: `configure: error: the OCaml module 'nbd' (from libnbd) is required`
+###### Description of changes
 
-https://github.com/libguestfs/virt-v2v
+This PR adds the JunOS Prometheus exporter package and a NixOS module for it.
 
-virt-v2v used to be part of libguestfs, but was factored out into its own
-repository with the release of libguestfs 1.42.1 (see
-https://www.libguestfs.org/guestfs-release-notes-1.42.1.html).
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../virtualization/virt-v2v/default.nix       | 51 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/applications/virtualization/virt-v2v/default.nix
-
-diff --git a/pkgs/applications/virtualization/virt-v2v/default.nix b/pkgs/applications/virtualization/virt-v2v/default.nix
-new file mode 100644
-index 000000000000..9a38c902c133
---- /dev/null
-+++ b/pkgs/applications/virtualization/virt-v2v/default.nix
-@@ -0,0 +1,51 @@
-+{ lib, stdenv, /*fetchFromGitHub,*/ fetchgit, autoreconfHook, pkg-config
-+, cdrkit, xorriso, libguestfs, libnbd, pcre2, libvirt, libxml2, jansson
-+, libosinfo, gobject-introspection, ocamlPackages
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "virt-v2v";
-+  version = "2.3.4";
-+
-+  #src = fetchFromGitHub {
-+  #  owner = "libguestfs";
-+  #  repo = pname;
-+  #  rev = "refs/tags/v${version}";
-+  #  hash = "sha256-PJbeLmc8EX+4d2GNBXX2Rtmrm3g8m459j+J4OC1m/tA=";
-+  #};
-+
-+  # Use fetchgit for submodules (which are missing with fetchFromGitHub).
-+  src = fetchgit {
-+    url = "https://github.com/libguestfs/virt-v2v";
-+    rev = "refs/tags/v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-FtsrbY8ER5KQFUx2x3SqmP9lXyVu5USrjLogagCjJjY=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+
-+  # TODO: Consider taking all inputs from libguestfs?
-+  buildInputs = [
-+    # Needs xorriso, genisoimage or mkisofs -- xorriso chosen for closure size (MOVE THIS COMMENT INTO THE COMMIT MESSAGE)
-+    # FIXME: Maybe use cdrkit anyway, because it's an input to libguestfs?
-+    xorriso
-+
-+    libguestfs
-+    libnbd
-+    pcre2
-+    libvirt
-+    libxml2
-+    jansson
-+    libosinfo
-+    gobject-introspection
-+    ocamlPackages.ocaml
-+    ocamlPackages.findlib
-+    ocamlPackages.ocaml_libvirt
-+    #ocamlPackages.libnbd  # FIXME: missing
-+  ];
-+
-+  meta = {
-+    description = "Convert guests from foreign hypervisors to run on KVM";
-+    # TODO: more meta attrs.
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bfc06d3f71d5..cfd3f8acd81e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35045,6 +35045,8 @@ with pkgs;
-     qtermwidget = lxqt.qtermwidget;
-   };
- 
-+  virt-v2v = callPackage ../applications/virtualization/virt-v2v { };
-+
-   virtscreen = callPackage ../tools/admin/virtscreen { };
- 
-   virtual-ans = callPackage ../applications/audio/virtual-ans { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/235433
+base-commit: 5836559f2a4b925f6de41a92422d11626134a2e0
