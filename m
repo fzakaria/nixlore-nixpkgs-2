@@ -1,28 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fossil: 2.21 -> 2.22
-Date: Thu, 01 Jun 2023 18:10:26 +0000
-Message-ID: <235412.rc1213510110@nixpkgs.nixlore.dev>
-In-Reply-To: <235412.patch.255e61e1f10f@nixpkgs.nixlore.dev>
-References: <235412@nixpkgs.nixlore.dev> <235412.patch.255e61e1f10f@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jun 2023 18:10:31 +0000
+Message-ID: <235412.r1456038923@nixpkgs.nixlore.dev>
+In-Reply-To: <235412@nixpkgs.nixlore.dev>
+References: <235412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235412#discussion_r1213510110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235412#pullrequestreview-1456038923
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
-> @@ -17,11 +17,11 @@
->  
->  stdenv.mkDerivation rec {
-
-Since we are manually editing this derivation, let's use this opportunity to use the `finalAttrs` pattern.
-
-Let me share a couple of useful links regarding this:
-
-1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
-2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
-3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
-
-Cheers.
+Changes requested.
