@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] [WIP] File set combinators
-Date: Wed, 31 May 2023 19:22:08 +0000
-Message-ID: <222981.rc1212202582@nixpkgs.nixlore.dev>
-In-Reply-To: <222981.rc1212101359@nixpkgs.nixlore.dev>
-References: <222981@nixpkgs.nixlore.dev> <222981.rc1212101359@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jun 2023 06:24:03 +0000
+Message-ID: <222981.rc1212642174@nixpkgs.nixlore.dev>
+In-Reply-To: <222981.rc1210210507@nixpkgs.nixlore.dev>
+References: <222981@nixpkgs.nixlore.dev> <222981.rc1210210507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#discussion_r1212202582
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#discussion_r1212642174
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/functions/fileset.section.md b/doc/functions/fileset.section.md
 > @@ -0,0 +1,206 @@
 > [...]
+> +```nix
+> +./non-existent
 > +```
 > +```
-> +/home/user/my/project
-> +- src
-> +  - main.c (regular)
+> +error: lib.fileset.trace: Expected second argument "/home/user/my/project/non-existent" to be a path that exists, but it doesn't.
 > +```
 > +
-> +File sets can be imported into the store using the [`importToStore`](#function-library-lib.fileset.importToStore) function. This function requires the `entryPoint` argument to indicate where the resulting string (via `outPath`, see [`toString`](https://nixos.org/manual/nix/stable/language/builtins.html?highlight=outPath#builtins-toString)) should be focused on, meaning that when you `cd ${importToStore ...}`, the files will be available at paths relative to `entryPoint`:
+> +File sets can be composed using the functions [`union`](#function-library-lib.fileset.union) (and the list-based equivalent [`unions`](#function-library-lib.fileset.unions)), [`intersect`](#function-library-lib.fileset.intersect) (and the list-based equivalent [`intersects`](#function-library-lib.fileset.intersects)) and [`difference`](#function-library-lib.fileset.difference), the most useful of which are [`unions`](#function-library-lib.fileset.unions) and [`difference`](#function-library-lib.fileset.difference):
 
-I like it, applied!
+I think it's good to have both ways for convenience, and the `s` for lists is not the worst. If we can come up with a more intuitive naming for non-Haskellers that would be great.
