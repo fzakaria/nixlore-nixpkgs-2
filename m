@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/30] cinnamon.xviewer: 3.2.12 -> 3.4.1
-Date: Thu, 01 Jun 2023 11:02:49 +0000
-Message-ID: <235371.patch.ab005b65dc21@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/30] xed-editor: 3.2.8 -> 3.4.1
+Date: Thu, 01 Jun 2023 11:02:50 +0000
+Message-ID: <235371.patch.da20b8bc4ada@nixpkgs.nixlore.dev>
 In-Reply-To: <235371@nixpkgs.nixlore.dev>
 References: <235371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235371/commits/ab005b65dc21c15c8270bea78d106ee4e5f4a04e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235371/commits/da20b8bc4adabba546e04962ce36a74cf9dedaa8
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xviewer/compare/3.2.12...3.4.1
+https://github.com/linuxmint/xed/compare/3.2.8...3.4.1
 ---
- pkgs/desktops/cinnamon/xviewer/default.nix | 4 ++--
+ pkgs/applications/editors/xed-editor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/xviewer/default.nix b/pkgs/desktops/cinnamon/xviewer/default.nix
-index 9002c10e6120..c03ba5145b5e 100644
---- a/pkgs/desktops/cinnamon/xviewer/default.nix
-+++ b/pkgs/desktops/cinnamon/xviewer/default.nix
-@@ -27,13 +27,13 @@
+diff --git a/pkgs/applications/editors/xed-editor/default.nix b/pkgs/applications/editors/xed-editor/default.nix
+index 0796dbe72185..a1508e7a3b62 100644
+--- a/pkgs/applications/editors/xed-editor/default.nix
++++ b/pkgs/applications/editors/xed-editor/default.nix
+@@ -19,13 +19,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "xviewer";
--  version = "3.2.12";
+   pname = "xed-editor";
+-  version = "3.2.8";
 +  version = "3.4.1";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
+     repo = "xed";
      rev = version;
--    sha256 = "sha256-tiZeC862gHbZt76sbxseUu9vWN+1huftXpE7lQLkGKU=";
-+    sha256 = "sha256-HVxCBqaKtsEGhGAB+dBCOnjAjLZHv0XqTifPrvoYdj8=";
+-    sha256 = "sha256-ax769qjV0oZ6tnEE5FsXNbHETI6KNgvh0WviBsPs9j8=";
++    sha256 = "sha256-fBwxc6n4sNNRiKcax96Tl3cFD+Ryvmj+XizB3z2s4+Q=";
    };
  
    nativeBuildInputs = [
