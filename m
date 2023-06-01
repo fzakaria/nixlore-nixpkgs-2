@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] emacs: Enable SQLite3 and WebP for Emacs >=29
-Date: Thu, 01 Jun 2023 07:31:30 +0000
-Message-ID: <235309.merged.1685604690@nixpkgs.nixlore.dev>
-In-Reply-To: <235309@nixpkgs.nixlore.dev>
-References: <235309@nixpkgs.nixlore.dev>
+Subject: Re: `fetchurl` doesn't strip url anchors from the file name of the resulting downloaded file
+Date: Thu, 01 Jun 2023 07:37:37 +0000
+Message-ID: <235340.c1571516576@nixpkgs.nixlore.dev>
+In-Reply-To: <235340@nixpkgs.nixlore.dev>
+References: <235340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235309
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235340#issuecomment-1571516576
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 50bc0fd68fcadd68df77d554dff6a27d456827cd.
+Moving to NixOS/nixpkgs as this is about the nixpkgs fetchurl builder.
+
+I've no idea whether that's something that would be fixed, but note that you can manually specify a `name` when calling `fetchurl`, which would probably solve your issue
