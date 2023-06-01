@@ -1,61 +1,58 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libmcfp: fix format
-Date: Thu, 01 Jun 2023 04:25:30 +0000
-Message-ID: <235322.patch.baebaec1e8c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] libcifpp: 5.0.8 -> 5.1.0.1
+Date: Thu, 01 Jun 2023 04:25:31 +0000
+Message-ID: <235322.patch.8544e240d8eb@nixpkgs.nixlore.dev>
 In-Reply-To: <235322@nixpkgs.nixlore.dev>
 References: <235322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235322/commits/baebaec1e8c918eae970b47b52bfec8c901866b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235322/commits/8544e240d8eb06b00250650fb6858df4c49d4fbf
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add changelog to meta
-- use finalAttrs
+Diff: https://github.com/PDB-REDO/libcifpp/compare/v5.0.8...v5.1.0.1
 ---
- .../development/libraries/libmcfp/default.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/libcifpp/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmcfp/default.nix b/pkgs/development/libraries/libmcfp/default.nix
-index 23362fd12bbe..7a76fabaa433 100644
---- a/pkgs/development/libraries/libmcfp/default.nix
-+++ b/pkgs/development/libraries/libmcfp/default.nix
-@@ -1,23 +1,30 @@
--{ lib, stdenv, fetchFromGitHub, cmake }:
-+{ lib
-+, stdenv
-+, cmake
-+, fetchFromGitHub
-+}:
+diff --git a/pkgs/development/libraries/libcifpp/default.nix b/pkgs/development/libraries/libcifpp/default.nix
+index 005705846e56..f3b61b64d024 100644
+--- a/pkgs/development/libraries/libcifpp/default.nix
++++ b/pkgs/development/libraries/libcifpp/default.nix
+@@ -1,22 +1,30 @@
+-{ lib, stdenv, fetchFromGitHub, boost, cmake, zlib }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, boost, cmake, zlib, eigen }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libmcfp";
-   version = "1.2.4";
+ stdenv.mkDerivation rec {
+   pname = "libcifpp";
+-  version = "5.0.8";
++  version = "5.1.0.1";
  
    src = fetchFromGitHub {
-     owner = "mhekkel";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "libmcfp";
-+    rev = "refs/tags/v${finalAttrs.version}";
-     hash = "sha256-Xz7M3TmUHGqiYZbFGSDxsVvg4VhgoVvr9TW03UxdFBw=";
+     owner = "PDB-REDO";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-KJGcopGhCWSl+ElG3BPJjBf/kvYJowOHxto6Ci1IMco=";
++    hash = "sha256-fAH7FIgJuitPUoacLnLs8uf9di5iM0c/2WHZqVjJOUE=";
    };
  
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    cmake
++  patches = [
++    (fetchpatch {
++      name = "add-include-compare.patch";
++      url = "https://github.com/PDB-REDO/libcifpp/commit/676c0c8dc87437e2096718fd8c0750b995e174ba.patch";
++      hash = "sha256-fbA4fgiTY93+hFct+BQuHF7uv2nG7D9PljQxq1CkReU=";
++    })
 +  ];
++
+   nativeBuildInputs = [ cmake ];
+ 
+   # disable network access
+   cmakeFlags = [ "-DCIFPP_DOWNLOAD_CCD=OFF" ];
+ 
+-  buildInputs = [ boost zlib ];
++  buildInputs = [ boost zlib eigen ];
  
    meta = with lib; {
-     description = "Header only library that can collect configuration options from command line arguments";
-     homepage = "https://github.com/mhekkel/libmcfp";
-+    changelog = "https://github.com/mhekkel/libmcfp/blob/${finalAttrs.src.rev}/changelog";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ natsukium ];
-     platforms = platforms.unix;
-   };
--}
-+})
+     description = "Manipulate mmCIF and PDB files";
