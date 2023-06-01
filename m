@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sngrep: 1.6.0 -> 1.7.0
-Date: Sun, 28 May 2023 21:34:59 +0000
-Message-ID: <225518.c1566271901@nixpkgs.nixlore.dev>
-In-Reply-To: <225518@nixpkgs.nixlore.dev>
-References: <225518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rav1e: fix cross
+Date: Thu, 01 Jun 2023 09:38:16 +0000
+Message-ID: <225360.c1571697629@nixpkgs.nixlore.dev>
+In-Reply-To: <225360@nixpkgs.nixlore.dev>
+References: <225360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225518#issuecomment-1566271901
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225360#issuecomment-1571697629
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #234696
+Note to self, this PR contains the trick for fixing
+
+```
+warning: aarch64-unknown-linux-gnu-gcc: error: unrecognized command-line option ‘-m64’
+```
