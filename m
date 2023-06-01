@@ -1,21 +1,29 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.concatMapAttrs: Simplify stack trace
-Date: Thu, 01 Jun 2023 10:09:02 +0000
-Message-ID: <235197.c1571750207@nixpkgs.nixlore.dev>
-In-Reply-To: <235197@nixpkgs.nixlore.dev>
-References: <235197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.findFirst`: Add tests and make lazier
+Date: Thu, 01 Jun 2023 10:12:05 +0000
+Message-ID: <235267.rc1212919713@nixpkgs.nixlore.dev>
+In-Reply-To: <235267.patch.9790e70150c8@nixpkgs.nixlore.dev>
+References: <235267@nixpkgs.nixlore.dev> <235267.patch.9790e70150c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235197#issuecomment-1571750207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235267#discussion_r1212919713
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On another note, I'd like to see less pull requests of the kind "self-merged after 3 hours", even for simple and straightforward changes
+> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+> @@ -518,6 +518,20 @@ runTests {
+> [...]
+> +
+> +  testFindFirstExample2 = {
+> +    expr = findFirst (x: x > 9) 7 [ 1 6 4 ];
+> +    expected = 7;
+> +  };
+> +
+> +  testFindFirstLazy = {
+> +    expr = findFirst (x: x == 1) 7 [ 1 (throw "nope") ];
 
-Ok. Feels unnecessary, but I can think of some arguments. I'll do my part and see how it goes.
-
-> rfc 148
-
-Actually I just pulled this commit from #202517 with the intent of removing the trivial stuff to make review easier. I didn't want to bother anyone with review because I thought it was uninteresting and not worth their time. So I got that wrong then.
+```suggestion
+    expr = findFirst (x: x == 1) 7 [ 1 (throw "list elements after the match must not be evaluated") ];
+```
