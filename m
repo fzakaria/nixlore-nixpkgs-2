@@ -1,39 +1,66 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/30] xed-editor: 3.2.8 -> 3.4.1
-Date: Thu, 01 Jun 2023 11:02:50 +0000
-Message-ID: <235371.patch.da20b8bc4ada@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/30] xdg-desktop-portal-xapp: 1.0.0 -> 1.0.1
+Date: Thu, 01 Jun 2023 11:02:51 +0000
+Message-ID: <235371.patch.c33ef407cdea@nixpkgs.nixlore.dev>
 In-Reply-To: <235371@nixpkgs.nixlore.dev>
 References: <235371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235371/commits/da20b8bc4adabba546e04962ce36a74cf9dedaa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235371/commits/c33ef407cdea9a63490dcb20bb7817696489d7ad
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xed/compare/3.2.8...3.4.1
+https://github.com/linuxmint/xdg-desktop-portal-xapp/compare/1.0.0...1.0.1
 ---
- pkgs/applications/editors/xed-editor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/xdg-desktop-portal-xapp/default.nix     | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/editors/xed-editor/default.nix b/pkgs/applications/editors/xed-editor/default.nix
-index 0796dbe72185..a1508e7a3b62 100644
---- a/pkgs/applications/editors/xed-editor/default.nix
-+++ b/pkgs/applications/editors/xed-editor/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
+index 80d409c080cb..5b447e8b8891 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
+@@ -4,7 +4,6 @@
+ , meson
+ , ninja
+ , pkg-config
+-, python3
+ , wrapGAppsHook
+ , cinnamon
+ , glib
+@@ -16,20 +15,19 @@
  
  stdenv.mkDerivation rec {
-   pname = "xed-editor";
--  version = "3.2.8";
-+  version = "3.4.1";
+   pname = "xdg-desktop-portal-xapp";
+-  version = "1.0.0";
++  version = "1.0.1";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "xed";
+     repo = "xdg-desktop-portal-xapp";
      rev = version;
--    sha256 = "sha256-ax769qjV0oZ6tnEE5FsXNbHETI6KNgvh0WviBsPs9j8=";
-+    sha256 = "sha256-fBwxc6n4sNNRiKcax96Tl3cFD+Ryvmj+XizB3z2s4+Q=";
+-    hash = "sha256-oXV4u/w4MWhKHf5vNbUNcyEJpKVFWcyEs1HEqo6eCyU=";
++    hash = "sha256-N0LVgk3VT0Fax1GTB7jzFhwzNEeAuyFHAuxXNCo2o3Y=";
    };
  
    nativeBuildInputs = [
+     meson
+     ninja
+     pkg-config
+-    python3
+     wrapGAppsHook
+   ];
+ 
+@@ -46,11 +44,6 @@ stdenv.mkDerivation rec {
+     "-Dsystemduserunitdir=${placeholder "out"}/lib/systemd/user"
+   ];
+ 
+-  postPatch = ''
+-    chmod +x data/meson_install_schemas.py
+-    patchShebangs data/meson_install_schemas.py
+-  '';
+-
+   meta = with lib; {
+     description = "Backend implementation for xdg-desktop-portal for Cinnamon, MATE, Xfce";
+     homepage = "https://github.com/linuxmint/xdg-desktop-portal-xapp";
