@@ -1,38 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Pantheon updates 2023-06-01
-Date: Thu, 01 Jun 2023 02:02:48 +0000
-Message-ID: <235303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pantheon.elementary-capnet-assist: 2.4.3 -> 2.4.4
+Date: Thu, 01 Jun 2023 02:02:49 +0000
+Message-ID: <235303.patch.b33cd46247a5@nixpkgs.nixlore.dev>
+In-Reply-To: <235303@nixpkgs.nixlore.dev>
+References: <235303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235303/commits/b33cd46247a563547a4cfe38f624621d84dcc868
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/elementary/capnet-assist/releases/tag/2.4.4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235303
-base-commit: e48de3c463d1a39f314849eacfe41c26b48cd0ce
+ .../pantheon/services/elementary-capnet-assist/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix b/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
+index fe2649f82a60..4b88ea3e5abd 100644
+--- a/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
++++ b/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-capnet-assist";
+-  version = "2.4.3";
++  version = "2.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "capnet-assist";
+     rev = version;
+-    sha256 = "sha256-06DWkLkVpdSYnKOR8zqA0tvWXYrglBM9R/XEIfIkwQU=";
++    sha256 = "sha256-vnFrGHt/rtrDmXokYRoebVpNLfkZPe5IShRsXCWWsXs=";
+   };
+ 
+   nativeBuildInputs = [
