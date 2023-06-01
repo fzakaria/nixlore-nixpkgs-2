@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mainrs" <mainrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dasel: 2.2.0 -> 2.3.3
-Date: Thu, 01 Jun 2023 12:17:03 +0000
-Message-ID: <235383.patch.0ad766dd2284@nixpkgs.nixlore.dev>
-In-Reply-To: <235383@nixpkgs.nixlore.dev>
-References: <235383@nixpkgs.nixlore.dev>
+Subject: Godot 3 and Godot 4 share same desktop entry, thus not possible to install both at the same time.
+Date: Thu, 01 Jun 2023 12:17:24 +0000
+Message-ID: <235384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235383/commits/0ad766dd2284fe686bef8631fcc3af2d0f672486
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235384
+X-GitHub-Login: mainrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dasel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+There is a collision between `/nix/store/jzjhpmy5gwdrjj0qcrvwdnlyc8ixcsdz-godot-4.0.3-stable/share/applications/org.godotengine.Godot.desktop` and `/nix/store/rmycppn8yv8ck2lsrlqbvllbanlzd9mr-godot-3.5.2/share/applications/org.godotengine.Godot.desktop`.
 
-diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
-index fdc29f23bb51..0955fa93f8cc 100644
---- a/pkgs/applications/misc/dasel/default.nix
-+++ b/pkgs/applications/misc/dasel/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "dasel";
--  version = "2.2.0";
-+  version = "2.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "TomWright";
-     repo = "dasel";
-     rev = "v${version}";
--    sha256 = "sha256-DPfahZIb6Cp+E5GxIqNW+IruDZWBvJTRc7gxQOfeJqA=";
-+    sha256 = "sha256-RP5088h+KDKENaSf/I8pzFBrHx1cxPKtQRqyNm0CjuQ=";
-   };
- 
--  vendorHash = "sha256-+3RcjOZjmYu4eNpgczwY4Uyz1+poYA/TXc2Mb+VwRKc=";
-+  vendorHash = "sha256-cLf0MzEAykmtnPjT2vGOSPwIXJP6BhxheUaicT7o/X4=";
- 
-   ldflags = [
-     "-s" "-w" "-X github.com/tomwright/dasel/v2/internal.Version=${version}"
+### Steps To Reproduce
+Steps to reproduce the behavior:
+`environment.systemPackages = with pkgs; [godot godot_4];`
+
+### Expected behavior
+Both programs can be installed alongside each other.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@twey @shiryel
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.22, NixOS, 22.11 (Raccoon), 22.11.20230401.884e3b6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/store/ba8364hi6c1dgsn2w8mn8532zkl4qzkl-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/235384
