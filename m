@@ -1,40 +1,44 @@
-From: "Dmitry Bogatov" <serenity@kaction.cc>
+From: "souxd" <souxd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.cyrus_sasl: fix build
-Date: Thu, 01 Jun 2023 11:52:34 +0000
-Message-ID: <235377.patch.674f5894a04d@nixpkgs.nixlore.dev>
-In-Reply-To: <235377@nixpkgs.nixlore.dev>
-References: <235377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydrus: v520 -> v530 https://github.com/hydrusnetwork/hydrus/releases/tag/v530
+Date: Thu, 01 Jun 2023 11:53:12 +0000
+Message-ID: <235378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235377/commits/674f5894a04d7b1c8923031fd67d7c2d8ae3c411
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235378
+X-GitHub-Login: souxd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop patch (c2bd3af) that introduces stub for HMAC() function. Dynamic version
-of the package builds just fine without that patch, with function provided
-by openssl, and static build is actually broken by that patch due multiple
-definitions of the HMAC() function.
+###### Description of changes
 
-In case of dynamic linking, multiple definitions are allowed and one particular
-implementation is used according to complicated, but determinate rules.
+https://github.com/hydrusnetwork/hydrus/releases/tag/v530
+
+Breaking changes: https://github.com/hydrusnetwork/hydrus/releases/tag/v527
+"first, OpenCV is updated to a new version, and this causes a dll conflict on at least one platform, necessitating a clean install
+second, the program executables are renamed from 'client' and 'server' to 'hydrus_client' and 'hydrus_server', necessitating shortcut updates"
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/cyrus-sasl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
-index 883b30c6a576..7eb13f7136c7 100644
---- a/pkgs/development/libraries/cyrus-sasl/default.nix
-+++ b/pkgs/development/libraries/cyrus-sasl/default.nix
-@@ -20,8 +20,8 @@ stdenv.mkDerivation rec {
-     ./cyrus-sasl-ac-try-run-fix.patch
-     # make compatible with openssl3. can probably be dropped with any release after 2.1.28
-     (fetchpatch {
--      url = "https://github.com/cyrusimap/cyrus-sasl/compare/cb549ef71c5bb646fe583697ebdcaba93267a237...c2bd3afbca57f176d8c650670ce371444bb7fcc0.patch";
--      hash = "sha256-bYeIkvle1Ms7Lnoob4eLd4RbPFHtPkKRZvfHNCBJY/s=";
-+      url = "https://github.com/cyrusimap/cyrus-sasl/compare/cb549ef71c5bb646fe583697ebdcaba93267a237...dfaa62392e7caecc6ecf0097b4d73738ec4fc0a8.patch";
-+      hash = "sha256-pc0cZqj1QoxDqgd/j/5q3vWONEPrTm4Pr6MzHlfjRCc=";
-     })
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/235378
+base-commit: 20d07e648ef147b9ee41e070efe4ba9e7e5e72b9
