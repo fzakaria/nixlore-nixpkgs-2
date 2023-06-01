@@ -1,136 +1,118 @@
 From: "Janik H" <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/frp-server: init
-Date: Thu, 01 Jun 2023 16:26:37 +0000
-Message-ID: <235419.patch.437ed5aa5967@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/frp: add test
+Date: Thu, 01 Jun 2023 16:26:38 +0000
+Message-ID: <235419.patch.a1bbc5a7e578@nixpkgs.nixlore.dev>
 In-Reply-To: <235419@nixpkgs.nixlore.dev>
 References: <235419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235419/commits/437ed5aa596776f5f12f26d6611ab93290cb7e1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235419/commits/a1bbc5a7e578b6d0b9de680efc8c47d36f948819
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2311.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- .../services/networking/frp-server.nix        | 84 +++++++++++++++++++
- 3 files changed, 87 insertions(+)
- create mode 100644 nixos/modules/services/networking/frp-server.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/frp.nix       | 80 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 81 insertions(+)
+ create mode 100644 nixos/tests/frp.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index ea669a71e09c..da6977e2326e 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -12,6 +12,8 @@
- 
- - [frp-client](https://github.com/fatedier/frp), a fast reverse proxy to help you expose a local server behind a NAT or firewall to the internet. Available as [services.frp-client](#opt-services.frp-client.enable).
- 
-+- [frp-server](https://github.com/fatedier/frp), a fast reverse proxy to help you expose a local server behind a NAT or firewall to the internet. Available as [services.frp-server](#opt-services.frp-server.enable).
-+
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
- - [river](https://github.com/riverwm/river), A dynamic tiling wayland compositor. Available as [programs.river](#opt-programs.river.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 063286d746a5..26d38de07754 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -872,6 +872,7 @@
-   ./services/networking/freenet.nix
-   ./services/networking/freeradius.nix
-   ./services/networking/frp-client.nix
-+  ./services/networking/frp-server.nix
-   ./services/networking/frr.nix
-   ./services/networking/gateone.nix
-   ./services/networking/gdomap.nix
-diff --git a/nixos/modules/services/networking/frp-server.nix b/nixos/modules/services/networking/frp-server.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index beee97566606..75c6fbbc7cf8 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -276,6 +276,7 @@ in {
+   freshrss-sqlite = handleTest ./freshrss-sqlite.nix {};
+   freshrss-pgsql = handleTest ./freshrss-pgsql.nix {};
+   frigate = handleTest ./frigate.nix {};
++  frp = handleTest ./frp.nix {};
+   frr = handleTest ./frr.nix {};
+   fsck = handleTest ./fsck.nix {};
+   fsck-systemd-stage-1 = handleTest ./fsck.nix { systemdStage1 = true; };
+diff --git a/nixos/tests/frp.nix b/nixos/tests/frp.nix
 new file mode 100644
-index 000000000000..4dc19fefea8e
+index 000000000000..dd4da4573019
 --- /dev/null
-+++ b/nixos/modules/services/networking/frp-server.nix
-@@ -0,0 +1,84 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/tests/frp.nix
+@@ -0,0 +1,80 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }: {
++  name = "frp";
++  meta.maintainers = with lib.maintainers; [ janik ];
++  nodes = {
++    frps = {
++      networking = {
++        useNetworkd = true;
++        useDHCP = false;
++        firewall.enable = false;
++      };
 +
-+with lib;
++      systemd.network.networks."01-eth1" = {
++        name = "eth1";
++        networkConfig.Address = "10.0.0.1/24";
++      };
 +
-+let
-+  cfg = config.services.frp-server;
-+  settingsFormat = pkgs.formats.ini { };
-+in
-+{
-+  options = {
-+    services.frp-server = {
-+      enable = mkEnableOption (lib.mdDoc "frp server configuration");
-+
-+      package = mkPackageOptionMD pkgs "frp" { };
-+
-+      settings = mkOption {
-+        type = settingsFormat.type;
-+        default = { };
-+        description = lib.mdDoc ''
-+          frp server configuration, for configuration options see the example on [github](https://github.com/fatedier/frp/blob/dev/conf/frps_full.ini)
-+          note that you have to do the firewall configuration manually
-+        '';
-+        example = literalExpression ''
-+          {
-+            common = {
-+              bind_port = 7000;
-+            };
-+          }
-+        '';
++      services.frp-server = {
++        enable = true;
++        settings = {
++          common = {
++            bind_port = 7000;
++            vhost_http_port = 8080;
++          };
++        };
 +      };
 +    };
-+  };
++    frpc = {
++      networking = {
++        useNetworkd = true;
++        useDHCP = false;
++      };
 +
-+  config = lib.mkIf cfg.enable {
-+    environment = {
-+      etc."frps.ini".source = settingsFormat.generate "frps.ini" cfg.settings;
-+    };
-+    systemd.services = {
-+      frp-server = {
-+        wants = [ "network.target" ];
-+        after = [ "network.target" ];
-+        wantedBy = [ "multi-user.target" ];
-+        description = "frp server";
-+        serviceConfig = {
-+          DynamicUser = true;
-+          Type = "simple";
-+          Restart = "on-failure";
-+          RestartSec = 15;
-+          ExecStart = "${cfg.package}/bin/frps -c /etc/frps.ini";
-+          StateDirectoryMode = "0700";
-+          UMask = "0007";
-+          CapabilityBoundingSet = "";
-+          NoNewPrivileges = true;
-+          ProtectSystem = "strict";
-+          PrivateTmp = true;
-+          PrivateDevices = true;
-+          PrivateUsers = true;
-+          ProtectHostname = true;
-+          ProtectClock = true;
-+          ProtectKernelTunables = true;
-+          ProtectKernelModules = true;
-+          ProtectKernelLogs = true;
-+          ProtectControlGroups = true;
-+          RestrictAddressFamilies = [ "AF_INET AF_INET6" ];
-+          LockPersonality = true;
-+          MemoryDenyWriteExecute = true;
-+          RestrictRealtime = true;
-+          RestrictSUIDSGID = true;
-+          PrivateMounts = true;
-+          SystemCallArchitectures = "native";
-+          SystemCallFilter = "~@clock @privileged @cpu-emulation @debug @keyring @module @mount @obsolete @raw-io @reboot @setuid @swap";
-+          BindReadOnlyPaths = [
-+            "-/etc/resolv.conf"
-+            "-/etc/nsswitch.conf"
-+            "-/etc/ssl/certs"
-+            "-/etc/static/ssl/certs"
-+            "-/etc/hosts"
-+            "-/etc/localtime"
-+          ];
++      systemd.network.networks."01-eth1" = {
++        name = "eth1";
++        networkConfig.Address = "10.0.0.2/24";
++      };
++
++      services.httpd = {
++        enable = true;
++        adminAddr = "admin@example.com";
++        virtualHosts."test-appication" =
++          let
++          testdir = pkgs.writeTextDir "web/index.php" "<?php phpinfo();";
++        in
++        {
++          documentRoot = "${testdir}/web";
++          locations."/" = {
++            index = "index.php index.html";
++          };
++        };
++        phpPackage = pkgs.php81;
++        enablePHP = true;
++      };
++
++
++      services.frp-client = {
++        enable = true;
++        settings = {
++          common = {
++            server_addr = "10.0.0.1";
++            server_port = 7000;
++          };
++          web = {
++            type = "http";
++            local_port = 80;
++            custom_domains = "10.0.0.1";
++          };
 +        };
 +      };
 +    };
 +  };
-+}
++
++  testScript = ''
++    start_all()
++    frps.wait_for_unit("frp-server.service")
++    frps.wait_for_open_port(8080)
++    response = frps.succeed("curl -fvvv -s http://10.0.0.1:8080/")
++    assert "PHP Version ${pkgs.php81.version}" in response, "PHP version not detected"
++  '';
++})
