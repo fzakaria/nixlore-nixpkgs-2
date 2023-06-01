@@ -1,56 +1,27 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wl-screenrec
-Date: Thu, 01 Jun 2023 17:22:16 +0000
-Message-ID: <235103.c1572483845@nixpkgs.nixlore.dev>
-In-Reply-To: <235103@nixpkgs.nixlore.dev>
-References: <235103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.findFirst`: Add tests and make lazier
+Date: Thu, 01 Jun 2023 17:22:17 +0000
+Message-ID: <235267.rc1213462735@nixpkgs.nixlore.dev>
+In-Reply-To: <235267.patch.9790e70150c8@nixpkgs.nixlore.dev>
+References: <235267@nixpkgs.nixlore.dev> <235267.patch.9790e70150c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235103#issuecomment-1572483845
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235267#discussion_r1213462735
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the correct way of packaging this:
-```nix
-{ lib
-, rustPlatform
-, fetchFromGitHub
-, pkg-config
-, wayland
-, ffmpeg
-}:
+> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+> @@ -518,6 +518,30 @@ runTests {
+> [...]
+> +    expected = 6;
+> +  };
+> +
+> +  testFindFirstExample2 = {
+> +    expr = findFirst (x: x > 9) 7 [ 1 6 4 ];
+> +    expected = 7;
+> +  };
+> +
 
-rustPlatform.buildRustPackage rec {
-  pname = "wl-screenrec";
-  version = "unstable-2023-05-31";
-
-  src = fetchFromGitHub {
-    owner = "russelltg";
-    repo = pname;
-    rev = "fc918f7898900c1882c6f64c96ed2de8cb9a6300";
-    hash = "sha256-P/JELiw0qGcwLFgNPccN/uetNy8CNCJdlCLhgq0h4sc=";
-  };
-
-  cargoHash = "sha256-r9zmAiLiAntHcb5W/WKmKbVP9c9+15ElIWtHkks0wig=";
-
-  nativeBuildInputs = [
-    pkg-config
-    rustPlatform.bindgenHook
-  ];
-
-  buildInputs = [
-    wayland
-    ffmpeg
-  ];
-
-  meta = with lib; {
-    description = "High performance wlroots screen recording, featuring hardware encoding";
-    homepage = "https://github.com/russelltg/wl-screenrec";
-    license = licenses.asl20;
-    maintainers = with maintainers; [ ];
-    platforms = platforms.linux;
-  };
-}
-```
+The code has a lot of potential for off by one errors now. Could you add some more happy cases, not just with the match in the middle, because that might be the easy case so to speak. Also extra cases for lengths 1 and 2 wouldn't hurt.
