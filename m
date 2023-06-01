@@ -1,15 +1,15 @@
-From: "hpoggie" <hpoggie@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Godot 4 crashes when attempting to run the godot-cpp demo
-Date: Thu, 01 Jun 2023 02:30:24 +0000
-Message-ID: <232716.closed.1685586624@nixpkgs.nixlore.dev>
-In-Reply-To: <232716@nixpkgs.nixlore.dev>
-References: <232716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.systems.doubles: add missing MIPS linux doubles
+Date: Thu, 01 Jun 2023 10:42:27 +0000
+Message-ID: <232885.merged.1685616147@nixpkgs.nixlore.dev>
+In-Reply-To: <232885@nixpkgs.nixlore.dev>
+References: <232885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232716
-X-GitHub-Login: hpoggie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232885
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 4e80f80864db80ef05482325a379243c41f925fa.
