@@ -1,17 +1,22 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy.sh: use dynamic user + add defaults
-Date: Thu, 01 Jun 2023 06:43:26 +0000
-Message-ID: <234811.c1571451718@nixpkgs.nixlore.dev>
-In-Reply-To: <234811@nixpkgs.nixlore.dev>
-References: <234811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: 6.17.0 -> 6.19.1
+Date: Thu, 01 Jun 2023 07:16:22 +0000
+Message-ID: <235002.c1571490375@nixpkgs.nixlore.dev>
+In-Reply-To: <235002@nixpkgs.nixlore.dev>
+References: <235002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234811#issuecomment-1571451718
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235002#issuecomment-1571490375
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok lgtm, let's see what @Tom-Hubrecht says :)
+Result of `nixpkgs-review pr 235002` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM !
+  4 packages built:
+
+- calibre
+- podofo010
+- podofo010.dev
+- podofo010.lib
