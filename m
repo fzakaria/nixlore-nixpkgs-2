@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] please-cli: init at 0.3.0
-Date: Thu, 01 Jun 2023 06:54:50 +0000
-Message-ID: <234428.r1454716247@nixpkgs.nixlore.dev>
-In-Reply-To: <234428@nixpkgs.nixlore.dev>
-References: <234428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.05] binutils: fix CVE-2023-1972
+Date: Thu, 01 Jun 2023 08:37:54 +0000
+Message-ID: <234361.merged.1685608674@nixpkgs.nixlore.dev>
+In-Reply-To: <234361@nixpkgs.nixlore.dev>
+References: <234361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234428#pullrequestreview-1454716247
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234361
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM !
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into staging-23.05 as ee5183eb5af25650ac71ebd5e80045ad9b4121e4.
