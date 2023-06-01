@@ -1,40 +1,50 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hpp-fcl: 2.3.3 -> 2.3.4
-Date: Thu, 01 Jun 2023 15:26:40 +0000
-Message-ID: <235404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hpp-fcl: 2.3.3 -> 2.3.4
+Date: Thu, 01 Jun 2023 15:26:41 +0000
+Message-ID: <235404.patch.4b4b293b621d@nixpkgs.nixlore.dev>
+In-Reply-To: <235404@nixpkgs.nixlore.dev>
+References: <235404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235404/commits/4b4b293b621d44dd00d2793fbae7db8a699793d1
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/humanoid-path-planner/hpp-fcl/releases/tag/v2.3.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235404
-base-commit: efa3fbab05840eb42047f233a6cca05cce206fb2
+ pkgs/development/libraries/hpp-fcl/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/hpp-fcl/default.nix b/pkgs/development/libraries/hpp-fcl/default.nix
+index 20895529f2a4..ba58835ea5dd 100644
+--- a/pkgs/development/libraries/hpp-fcl/default.nix
++++ b/pkgs/development/libraries/hpp-fcl/default.nix
+@@ -14,25 +14,16 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hpp-fcl";
+-  version = "2.3.3";
++  version = "2.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "humanoid-path-planner";
+     repo = finalAttrs.pname;
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-7MXQ5+S/lvaTBVGY2gTJ1nUegtf9cp7p0JLJ4oPJAUY=";
++    hash = "sha256-tX8AvlR/Az8fFs4ylqFijw3hXiNRoEWffmYbTcaqO90=";
+   };
+ 
+-  patches = [
+-    # Fix unittest where nix env set `boost::archive::tmpdir()` to `/build` and trigger a path concatenation bug.
+-    (fetchpatch {
+-      name = "tests-use-boost-filesystem.patch";
+-      url = "https://github.com/humanoid-path-planner/hpp-fcl/commit/7e8fde64a5d2c2412325f6cb5d78623bf2409176.patch";
+-      hash = "sha256-YjESkj8SqYiyrJuXIa5mSnHIph/D04J10poTDcYgs2c=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
