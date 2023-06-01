@@ -1,129 +1,17 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linuxPackages_5_4_hardened.kernel: fix broken KConfig
-Date: Thu, 01 Jun 2023 12:46:46 +0000
-Message-ID: <235027.c1571989295@nixpkgs.nixlore.dev>
-In-Reply-To: <235027@nixpkgs.nixlore.dev>
-References: <235027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.vim-julia-cell: init at 2020-08-04
+Date: Thu, 01 Jun 2023 12:53:49 +0000
+Message-ID: <234946.r1455405681@nixpkgs.nixlore.dev>
+In-Reply-To: <234946@nixpkgs.nixlore.dev>
+References: <234946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235027#issuecomment-1571989295
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234946#pullrequestreview-1455405681
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235027` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  42 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_5_4_hardened.dpdk
-- linuxKernel.packages.linux_5_4_hardened.dpdk.doc
-- linuxKernel.packages.linux_5_4_hardened.dpdk.kmod
-- linuxKernel.packages.linux_5_4_hardened.evdi
-- linuxKernel.packages.linux_5_4_hardened.exfat-nofuse
-- linuxKernel.packages.linux_5_4_hardened.hid-ite8291r3
-- linuxKernel.packages.linux_5_4_hardened.ithc
-- linuxKernel.packages.linux_5_4_hardened.kvdo
-- linuxKernel.packages.linux_5_4_hardened.lenovo-legion-module
-- linuxKernel.packages.linux_5_4_hardened.lkrg
-- linuxKernel.packages.linux_5_4_hardened.lttng-modules
-- linuxKernel.packages.linux_5_4_hardened.new-lg4ff
-- linuxKernel.packages.linux_5_4_hardened.openafs
-- linuxKernel.packages.linux_5_4_hardened.openafs_1_8
-- linuxKernel.packages.linux_5_4_hardened.r8168
-- linuxKernel.packages.linux_5_4_hardened.rtl8192eu
-- linuxKernel.packages.linux_5_4_hardened.rtl8723bs
-- linuxKernel.packages.linux_5_4_hardened.rtl8821ce
-- linuxKernel.packages.linux_5_4_hardened.rtw89
-- linuxKernel.packages.linux_5_4_hardened.sch_cake
-- linuxKernel.packages.linux_5_4_hardened.tuxedo-keyboard
-- linuxPackages_5_4_hardened.dpdk
-- linuxPackages_5_4_hardened.dpdk.doc
-- linuxPackages_5_4_hardened.dpdk.kmod
-- linuxPackages_5_4_hardened.evdi
-- linuxPackages_5_4_hardened.exfat-nofuse
-- linuxPackages_5_4_hardened.hid-ite8291r3
-- linuxPackages_5_4_hardened.ithc
-- linuxPackages_5_4_hardened.kvdo
-- linuxPackages_5_4_hardened.lenovo-legion-module
-- linuxPackages_5_4_hardened.lkrg
-- linuxPackages_5_4_hardened.lttng-modules
-- linuxPackages_5_4_hardened.new-lg4ff
-- linuxPackages_5_4_hardened.openafs
-- linuxPackages_5_4_hardened.openafs_1_8
-- linuxPackages_5_4_hardened.r8168
-- linuxPackages_5_4_hardened.rtl8192eu
-- linuxPackages_5_4_hardened.rtl8723bs
-- linuxPackages_5_4_hardened.rtl8821ce
-- linuxPackages_5_4_hardened.rtw89
-- linuxPackages_5_4_hardened.sch_cake
-- linuxPackages_5_4_hardened.tuxedo-keyboard
-
-  2 packages failed to build:
-
-- linuxPackages_5_4_hardened.mwprocapture (linuxKernel.packages.linux_5_4_hardened.mwprocapture)
-- linuxPackages_5_4_hardened.qc71_laptop (linuxKernel.packages.linux_5_4_hardened.qc71_laptop)
-
-  61 packages built:
-
-- linuxKernel.kernels.linux_4_14_hardened
-- linuxKernel.kernels.linux_4_14_hardened.dev
-- linuxKernel.kernels.linux_4_19_hardened
-- linuxKernel.kernels.linux_4_19_hardened.dev
-- linux_5_4_hardened (linuxPackages_5_4_hardened.kernel)
-- linux_5_4_hardened.dev (linuxPackages_5_4_hardened.kernel.dev)
-- linuxPackages_5_4_hardened.acpi_call (linuxKernel.packages.linux_5_4_hardened.acpi_call)
-- linuxPackages_5_4_hardened.akvcam (linuxKernel.packages.linux_5_4_hardened.akvcam)
-- linuxPackages_5_4_hardened.apfs (linuxKernel.packages.linux_5_4_hardened.apfs)
-- linuxPackages_5_4_hardened.ax99100 (linuxKernel.packages.linux_5_4_hardened.ax99100)
-- linuxPackages_5_4_hardened.batman_adv (linuxKernel.packages.linux_5_4_hardened.batman_adv)
-- linuxPackages_5_4_hardened.can-isotp (linuxKernel.packages.linux_5_4_hardened.can-isotp)
-- linuxPackages_5_4_hardened.ch9344 (linuxKernel.packages.linux_5_4_hardened.ch9344)
-- linuxPackages_5_4_hardened.cryptodev (linuxKernel.packages.linux_5_4_hardened.cryptodev)
-- linuxPackages_5_4_hardened.ddcci-driver (linuxKernel.packages.linux_5_4_hardened.ddcci-driver)
-- linuxPackages_5_4_hardened.dddvb (linuxKernel.packages.linux_5_4_hardened.dddvb)
-- linuxPackages_5_4_hardened.digimend (linuxKernel.packages.linux_5_4_hardened.digimend)
-- linuxPackages_5_4_hardened.dpdk-kmods (linuxKernel.packages.linux_5_4_hardened.dpdk-kmods)
-- linuxPackages_5_4_hardened.ena (linuxKernel.packages.linux_5_4_hardened.ena)
-- linuxPackages_5_4_hardened.fwts-efi-runtime (linuxKernel.packages.linux_5_4_hardened.fwts-efi-runtime)
-- linuxPackages_5_4_hardened.gcadapter-oc-kmod (linuxKernel.packages.linux_5_4_hardened.gcadapter-oc-kmod)
-- linuxPackages_5_4_hardened.hid-nintendo (linuxKernel.packages.linux_5_4_hardened.hid-nintendo)
-- linuxPackages_5_4_hardened.jool (linuxKernel.packages.linux_5_4_hardened.jool)
-- linuxPackages_5_4_hardened.mba6x_bl (linuxKernel.packages.linux_5_4_hardened.mba6x_bl)
-- linuxPackages_5_4_hardened.mbp2018-bridge-drv (linuxKernel.packages.linux_5_4_hardened.mbp2018-bridge-drv)
-- linuxPackages_5_4_hardened.mxu11x0 (linuxKernel.packages.linux_5_4_hardened.mxu11x0)
-- linuxPackages_5_4_hardened.netatop (linuxKernel.packages.linux_5_4_hardened.netatop)
-- linuxPackages_5_4_hardened.nvidia_x11 (linuxKernel.packages.linux_5_4_hardened.nvidia_x11 ,linuxPackages_5_4_hardened.nvidia_x11_beta)
-- linuxPackages_5_4_hardened.nvidia_x11.bin (linuxKernel.packages.linux_5_4_hardened.nvidia_x11.bin ,linuxPackages_5_4_hardened.nvidia_x11_beta.bin)
-- linuxPackages_5_4_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_5_4_hardened.nvidia_x11.firmware ,linuxPackages_5_4_hardened.nvidia_x11_beta.firmware)
-- linuxPackages_5_4_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta_open ,linuxPackages_5_4_hardened.nvidia_x11_stable_open)
-- linuxPackages_5_4_hardened.nvidia_x11_legacy470 (linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470)
-- linuxPackages_5_4_hardened.nvidia_x11_legacy470.bin (linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470.bin)
-- linuxPackages_5_4_hardened.nvidia_x11_production (linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production)
-- linuxPackages_5_4_hardened.nvidia_x11_production.bin (linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.bin)
-- linuxPackages_5_4_hardened.nvidia_x11_production.firmware (linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.firmware)
-- linuxPackages_5_4_hardened.nvidia_x11_production_open (linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production_open)
-- linuxPackages_5_4_hardened.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_5_4_hardened.nvidia_x11_vulkan_beta_open)
-- linuxPackages_5_4_hardened.openrazer (linuxKernel.packages.linux_5_4_hardened.openrazer)
-- linuxPackages_5_4_hardened.prl-tools (linuxKernel.packages.linux_5_4_hardened.prl-tools)
-- linuxPackages_5_4_hardened.r8125 (linuxKernel.packages.linux_5_4_hardened.r8125)
-- linuxPackages_5_4_hardened.rtl8189es (linuxKernel.packages.linux_5_4_hardened.rtl8189es)
-- linuxPackages_5_4_hardened.rtl8189fs (linuxKernel.packages.linux_5_4_hardened.rtl8189fs)
-- linuxPackages_5_4_hardened.rtl8723ds (linuxKernel.packages.linux_5_4_hardened.rtl8723ds)
-- linuxPackages_5_4_hardened.rtl8812au (linuxKernel.packages.linux_5_4_hardened.rtl8812au)
-- linuxPackages_5_4_hardened.rtl8821au (linuxKernel.packages.linux_5_4_hardened.rtl8821au)
-- linuxPackages_5_4_hardened.rtl8821cu (linuxKernel.packages.linux_5_4_hardened.rtl8821cu)
-- linuxPackages_5_4_hardened.rtl88x2bu (linuxKernel.packages.linux_5_4_hardened.rtl88x2bu)
-- linuxPackages_5_4_hardened.rtl88xxau-aircrack (linuxKernel.packages.linux_5_4_hardened.rtl88xxau-aircrack)
-- linuxPackages_5_4_hardened.rtw88 (linuxPackages_5_4_hardened.rtlwifi_new)
-- linuxPackages_5_4_hardened.systemtap (linuxKernel.packages.linux_5_4_hardened.systemtap)
-- linuxPackages_5_4_hardened.v4l2loopback (linuxKernel.packages.linux_5_4_hardened.v4l2loopback)
-- linuxPackages_5_4_hardened.v4l2loopback.bin (linuxKernel.packages.linux_5_4_hardened.v4l2loopback.bin)
-- linuxPackages_5_4_hardened.veikk-linux-driver (linuxKernel.packages.linux_5_4_hardened.veikk-linux-driver)
-- linuxPackages_5_4_hardened.vhba (linuxKernel.packages.linux_5_4_hardened.vhba)
-- linuxPackages_5_4_hardened.virtio_vmmci (linuxKernel.packages.linux_5_4_hardened.virtio_vmmci)
-- linuxPackages_5_4_hardened.wireguard (linuxKernel.packages.linux_5_4_hardened.wireguard)
-- linuxPackages_5_4_hardened.xone (linuxKernel.packages.linux_5_4_hardened.xone)
-- linuxPackages_5_4_hardened.xpadneo (linuxKernel.packages.linux_5_4_hardened.xpadneo)
-- linuxPackages_5_4_hardened.zfs (linuxKernel.packages.linux_5_4_hardened.zfs ,linuxPackages_5_4_hardened.zfsStable)
-- linuxPackages_5_4_hardened.zfsUnstable (linuxKernel.packages.linux_5_4_hardened.zfsUnstable)
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
