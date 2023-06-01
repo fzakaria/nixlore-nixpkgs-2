@@ -1,18 +1,27 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: 14.0.1 -> 15.0.0
-Date: Thu, 01 Jun 2023 20:12:10 +0000
-Message-ID: <234826.c1572710480@nixpkgs.nixlore.dev>
-In-Reply-To: <234826@nixpkgs.nixlore.dev>
-References: <234826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clojure: Pass function to mkDerivation, remove rec
+Date: Thu, 01 Jun 2023 20:38:13 +0000
+Message-ID: <234774.rc1213655335@nixpkgs.nixlore.dev>
+In-Reply-To: <234774.patch.b3a01329703d@nixpkgs.nixlore.dev>
+References: <234774@nixpkgs.nixlore.dev> <234774.patch.b3a01329703d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234826#issuecomment-1572710480
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234774#discussion_r1213655335
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Common practice](https://nixos.org/manual/nixpkgs/stable/#chap-submitting-changes) is to use the version values from nixpkgs in your commit message ("atuin: 14.0.1 -> 15.0.0").
+> diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
+> @@ -1,13 +1,13 @@
+> [...]
+> +  version = "1.11.1.1342";
+>  
+>    src = fetchurl {
+>      # https://clojure.org/releases/tools
+> -    url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
+> -    sha256 = "sha256-X4uvzyS9FIrJvL5gqOe4CTye2OuODzhxmXcOOPDkDOY=";
+> +    url = "https://download.clojure.org/install/clojure-tools-${finalAttrs.version}.tar.gz";
+> +    sha256 = "sha256-obxgp7etdCI+jikoGcppmI2pyIdH6In2n870wQJlRY4=";
 
-Thanks for updating. We should also keep the NixOS module in sync with this new setting:
-`Atuin v15 ships a variable page size, defaulting to 1100. This is configurable on the server, via the page_size parameter. A smaller number of larger requests generally performs better in our testing.`.
+Please use `hash` instead of `sha256`.
