@@ -1,15 +1,17 @@
-From: "ameyp" <ameyp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcc: fix libgccjit cross
-Date: Thu, 01 Jun 2023 03:42:31 +0000
-Message-ID: <217874.c1571286570@nixpkgs.nixlore.dev>
-In-Reply-To: <217874@nixpkgs.nixlore.dev>
-References: <217874@nixpkgs.nixlore.dev>
+Subject: Re: Find maintainer for NixOS manual
+Date: Thu, 01 Jun 2023 21:07:19 +0000
+Message-ID: <217858.c1572785366@nixpkgs.nixlore.dev>
+In-Reply-To: <217858@nixpkgs.nixlore.dev>
+References: <217858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217874#issuecomment-1571286570
-X-GitHub-Login: ameyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217858#issuecomment-1572785366
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amjoseph-nixpkgs #209870 has been merged, any chance you could pick this back up?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2023-06-01-documentation-team-meeting-notes-51/28635/1
