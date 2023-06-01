@@ -1,17 +1,17 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Update macOS SDK
-Date: Thu, 01 Jun 2023 01:37:54 +0000
-Message-ID: <101229.c1571196151@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jun 2023 01:50:36 +0000
+Message-ID: <101229.c1571204319@nixpkgs.nixlore.dev>
 In-Reply-To: <101229@nixpkgs.nixlore.dev>
 References: <101229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101229#issuecomment-1571196151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101229#issuecomment-1571204319
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We've run into this recently attempting to build the sysinfo crate depenency on the new macos-latest runner https://github.com/FuelLabs/fuel.nix/issues/64 - it appears to attempt to use [the _kCFURLVolumeAvailableCapacityForImportantUsageKey API](https://developer.apple.com/documentation/corefoundation/kcfurlvolumeavailablecapacityforimportantusagekey) when built on 10.13 which is only available on 10.13+.
+> Apologies for the noise!
 
-I wanted to address this separately. Depending on the 11.0 SDK should be sufficient. According to the Apple documentation, that API was added in 10.13 (which is not the same thing as macOS 13).
+It was a good prompt to link some of the recent work on SDK- and stdenv-related stuff. There’s still work to be done after that on new SDK patterns to allow incremental “source-ification” of these SDKs, but it’ll allow more things to be built from source on a modern SDK (e.g., MoltenVK really should be built against latest, Blender requires 12.x, etc).
