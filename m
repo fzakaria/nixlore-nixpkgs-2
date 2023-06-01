@@ -1,19 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "makoConstruct" <makoConstruct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: KDE partition manager does not work
-Date: Wed, 31 May 2023 12:28:25 +0000
-Message-ID: <196280.c1570144105@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jun 2023 01:01:14 +0000
+Message-ID: <196280.c1571161712@nixpkgs.nixlore.dev>
 In-Reply-To: <196280@nixpkgs.nixlore.dev>
 References: <196280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196280#issuecomment-1570144105
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196280#issuecomment-1571161712
+X-GitHub-Login: makoConstruct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Installing via `programs.partition-manager.enable = true;` didn't solve it for me. I used to get the same issue OP described, at this point it just segfaults.
-> 
-> If more options are required, it's still not documented anywhere.
+Thanks.
 
-No, there shouldn't be more required. Please try restarting to see if that fixes maybe some qt problems or so.
+I had no idea at all that the version of nix I installed a week ago is near EOL.
+I'll get back to you if the problem recurs after I upgrade (probably wont do so for a while)
