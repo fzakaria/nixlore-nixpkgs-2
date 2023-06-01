@@ -1,22 +1,21 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis-ltr: 3.28.5 -> 3.28.7
-Date: Thu, 01 Jun 2023 10:56:14 +0000
-Message-ID: <235370.c1571823476@nixpkgs.nixlore.dev>
-In-Reply-To: <235370@nixpkgs.nixlore.dev>
-References: <235370@nixpkgs.nixlore.dev>
+Subject: Re: [23.05]Build failure: uboot for riscv
+Date: Thu, 01 Jun 2023 10:57:37 +0000
+Message-ID: <235179.c1571825499@nixpkgs.nixlore.dev>
+In-Reply-To: <235179@nixpkgs.nixlore.dev>
+References: <235179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235370#issuecomment-1571823476
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235179#issuecomment-1571825499
+X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually tested with QGIS test dataset:
-
+You can either copy the patch, or append the following to makeFlags (extraMakeFlags if you are using buildUBoot)
 ```
-$ nix-build -A qgis-ltr
-
-$ ./result/bin/qgis ../../../osgeo/qgis/code/tests/testdata/quickapp_project.qgs
+"ARCH_C=c_zicsr_zifencei"
 ```
-![screen-imincik-2023-06-01-12:51:49](https://github.com/NixOS/nixpkgs/assets/476346/6d320a68-9efb-4ed0-9f1b-ac84a10b873b)
+This will append the required extensions to the end of the march option
+
+Your comments and repro were very helpful in finding this
