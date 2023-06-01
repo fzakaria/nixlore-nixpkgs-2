@@ -1,15 +1,15 @@
-From: "yochai" <yochai@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager + fortisslvpn can no longer connect after update
-Date: Wed, 31 May 2023 15:07:06 +0000
-Message-ID: <231038.c1570417705@nixpkgs.nixlore.dev>
-In-Reply-To: <231038@nixpkgs.nixlore.dev>
-References: <231038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klassy: init at 4.3.breeze5.27.5
+Date: Thu, 01 Jun 2023 15:51:46 +0000
+Message-ID: <230625.closed.1685634706@nixpkgs.nixlore.dev>
+In-Reply-To: <230625@nixpkgs.nixlore.dev>
+References: <230625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231038#issuecomment-1570417705
-X-GitHub-Login: yochai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230625
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using latest unstable, I managed to connect using openfortivpn by adding `ipcp-accept-remote` to `/etc/ppp/options`.
+Closed without merging.
