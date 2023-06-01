@@ -1,17 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tidal-dl: init at 2022.10.31.1
-Date: Wed, 31 May 2023 15:06:37 +0000
-Message-ID: <229121.r1453480056@nixpkgs.nixlore.dev>
-In-Reply-To: <229121@nixpkgs.nixlore.dev>
-References: <229121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: 1.1.0-alpha.11 -> 1.1.0-alpha.12
+Date: Thu, 01 Jun 2023 09:43:01 +0000
+Message-ID: <229309.c1571706007@nixpkgs.nixlore.dev>
+In-Reply-To: <229309@nixpkgs.nixlore.dev>
+References: <229309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229121#pullrequestreview-1453480056
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229309#issuecomment-1571706007
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+The patch doesn't apply cleanly, and I don't think it's worth vendoring it. I will clean up this PR in a bit.
