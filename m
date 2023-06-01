@@ -1,39 +1,22 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis-ltr: 3.28.5 -> 3.28.7
-Date: Thu, 01 Jun 2023 10:54:24 +0000
-Message-ID: <235370.patch.27721801c17c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis-ltr: 3.28.5 -> 3.28.7
+Date: Thu, 01 Jun 2023 10:56:14 +0000
+Message-ID: <235370.c1571823476@nixpkgs.nixlore.dev>
 In-Reply-To: <235370@nixpkgs.nixlore.dev>
 References: <235370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235370/commits/27721801c17cfa52b068604440cf07f6b7d81e4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235370#issuecomment-1571823476
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped-ltr.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Manually tested with QGIS test dataset:
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-index ecce1cfdccea..f959389d9eee 100644
---- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-@@ -73,14 +73,14 @@ let
-     six
-   ];
- in mkDerivation rec {
--  version = "3.28.5";
-+  version = "3.28.7";
-   pname = "qgis-ltr-unwrapped";
- 
-   src = fetchFromGitHub {
-     owner = "qgis";
-     repo = "QGIS";
-     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-3fQB0oCIZSVEVMZzmeyvw8/Ew+JjzAFnTIsnsklAayI=";
-+    hash = "sha256-RWQ3RlE8fPMuDGosxKNVgbjRTigZRolqNyaJoC1xdec=";
-   };
- 
-   passthru = {
+```
+$ nix-build -A qgis-ltr
+
+$ ./result/bin/qgis ../../../osgeo/qgis/code/tests/testdata/quickapp_project.qgs
+```
+![screen-imincik-2023-06-01-12:51:49](https://github.com/NixOS/nixpkgs/assets/476346/6d320a68-9efb-4ed0-9f1b-ac84a10b873b)
