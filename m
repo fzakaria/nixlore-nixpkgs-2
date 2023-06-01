@@ -1,40 +1,91 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlite3-to-mysql: 1.4.16 -> 1.4.19
-Date: Thu, 01 Jun 2023 10:39:24 +0000
-Message-ID: <235366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite3-to-mysql: 1.4.16 -> 1.4.19
+Date: Thu, 01 Jun 2023 10:39:25 +0000
+Message-ID: <235366.patch.5a372bc2fa48@nixpkgs.nixlore.dev>
+In-Reply-To: <235366@nixpkgs.nixlore.dev>
+References: <235366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235366/commits/5a372bc2fa4809933e61835b02a7927d8e8368a7
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update of `sqlite3-to-mysql`. Changelog doesn't exist. Here is the tag-difference: https://github.com/techouse/sqlite3-to-mysql/compare/v1.4.16...v1.4.19
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235366
-base-commit: cfe258349bf074c7d8efb84892025ab3ddb06b3e
+ pkgs/tools/misc/sqlite3-to-mysql/default.nix | 42 ++++++++++++++++----
+ 1 file changed, 35 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/misc/sqlite3-to-mysql/default.nix b/pkgs/tools/misc/sqlite3-to-mysql/default.nix
+index 176f97275f42..0a3806415bf7 100644
+--- a/pkgs/tools/misc/sqlite3-to-mysql/default.nix
++++ b/pkgs/tools/misc/sqlite3-to-mysql/default.nix
+@@ -1,22 +1,47 @@
+ { lib
+ , fetchFromGitHub
+-, python3Packages
++, python3
+ , nixosTests
++, testers
++, sqlite3-to-mysql
++, fetchPypi
+ }:
+ 
+-python3Packages.buildPythonApplication rec {
++let
++  py = python3.override {
++    packageOverrides = self: super: {
++      # sqlite3-to-mysql is incompatible with versions > 1.4.44 of sqlalchemy
++      sqlalchemy = super.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
++        version = "1.4.44";
++        format = "setuptools";
++        src = fetchPypi {
++          pname = "SQLAlchemy";
++          inherit version;
++          hash = "sha256-LdpflnGa6Js+wPG3lpjYbrmuyx1U6ZCrs/3ZLAS0apA=";
++        };
++      });
++    };
++    self = py;
++  };
++
++in
++with py.pkgs; buildPythonApplication rec {
+   pname = "sqlite3-to-mysql";
+-  version = "1.4.16";
+-  format = "setuptools";
++  version = "1.4.19";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "techouse";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Fxt1zOyEnBuMkCLCABfijo0514NbFocdsjrQU43qVhY=";
++    hash = "sha256-gtXwDLHl5f1sXLm+b8l08bY/XJkN+zVtd7m45K0CAYY=";
+   };
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
+     click
+     mysql-connector
+     pytimeparse
+@@ -38,9 +63,12 @@ python3Packages.buildPythonApplication rec {
+   # run package tests as a separate nixos test
+   passthru.tests = {
+     nixosTest = nixosTests.sqlite3-to-mysql;
++    version = testers.testVersion {
++      package = sqlite3-to-mysql;
++      command = "sqlite3mysql --version";
++    };
+   };
+ 
+-
+   meta = with lib; {
+     description = "A simple Python tool to transfer data from SQLite 3 to MySQL";
+     homepage = "https://github.com/techouse/sqlite3-to-mysql";
