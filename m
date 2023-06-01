@@ -1,15 +1,15 @@
-From: "RGBCube" <RGBCube@users.noreply.github.com>
+From: "romatthe" <romatthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eludris: init at 0.3.3
-Date: Tue, 30 May 2023 20:26:39 +0000
-Message-ID: <220556.c1569047561@nixpkgs.nixlore.dev>
-In-Reply-To: <220556@nixpkgs.nixlore.dev>
-References: <220556@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia drivers with linuxPackages_latest
+Date: Thu, 01 Jun 2023 00:34:12 +0000
+Message-ID: <221035.c1571141892@nixpkgs.nixlore.dev>
+In-Reply-To: <221035@nixpkgs.nixlore.dev>
+References: <221035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220556#issuecomment-1569047561
-X-GitHub-Login: RGBCube
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221035#issuecomment-1571141892
+X-GitHub-Login: romatthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does that mean this can be merged? It would be great 😄
+With the release of NixOS 23.05 earlier today, the Nvidia drivers should now rebuild again on stable for everyone. I think this issue can be closed, as there should no longer be any need for workarounds. Personally, I'm now successfully running again on kernel 6.3.5 and Nvidia driver 530.41.03.
