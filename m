@@ -1,39 +1,40 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boinc: 7.22.1 -> 7.22.2
-Date: Thu, 01 Jun 2023 21:21:58 +0000
-Message-ID: <235465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boinc: 7.22.1 -> 7.22.2
+Date: Thu, 01 Jun 2023 21:21:59 +0000
+Message-ID: <235465.patch.30446d830a81@nixpkgs.nixlore.dev>
+In-Reply-To: <235465@nixpkgs.nixlore.dev>
+References: <235465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235465/commits/30446d830a81d8dbb50dc65927f557bb03d13386
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/BOINC/boinc/releases/tag/client_release%2F7.22%2F7.22.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235465
-base-commit: 0ca299336b46d9111ef47ec160ff6b1c9286f379
+ pkgs/applications/science/misc/boinc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/boinc/default.nix b/pkgs/applications/science/misc/boinc/default.nix
+index 20512617a379..625de3a3a8b3 100644
+--- a/pkgs/applications/science/misc/boinc/default.nix
++++ b/pkgs/applications/science/misc/boinc/default.nix
+@@ -26,14 +26,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "boinc";
+-  version = "7.22.1";
++  version = "7.22.2";
+ 
+   src = fetchFromGitHub {
+     name = "${pname}-${version}-src";
+     owner = "BOINC";
+     repo = "boinc";
+     rev = "client_release/${lib.versions.majorMinor version}/${version}";
+-    hash = "sha256-DYbcWBJEjSJWRXNdumDhhybKSs8ofyREWqj2ghrvmBE=";
++    hash = "sha256-9GgvyYiDfppRuDFfxn50e+YZeSX0SLKSfo31lWx2FBs=";
+   };
+ 
+   nativeBuildInputs = [ libtool automake autoconf m4 pkg-config ];
