@@ -1,48 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/30] cinnamon.cinnamon-screensaver: 5.6.3 -> 5.8.0
-Date: Thu, 01 Jun 2023 11:03:00 +0000
-Message-ID: <235371.patch.f92b997ab24e@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/30] cinnamon.cinnamon-control-center: 5.6.1 -> 5.8.1
+Date: Thu, 01 Jun 2023 11:03:01 +0000
+Message-ID: <235371.patch.8e145212c76f@nixpkgs.nixlore.dev>
 In-Reply-To: <235371@nixpkgs.nixlore.dev>
 References: <235371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235371/commits/f92b997ab24ed5708c0f2407b3786978570283c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235371/commits/8e145212c76fbd2f44e73c7474c7e7f9889b53c1
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon-screensaver/compare/5.6.3...5.8.0
+https://github.com/linuxmint/cinnamon-control-center/compare/5.6.1...5.8.1
 ---
- pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/desktops/cinnamon/cinnamon-control-center/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
-index e6a615bb12af..c4cd8d9db02f 100644
---- a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
-@@ -29,13 +29,13 @@
+diff --git a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
+index b3a16ed3fc35..fa282f0937ae 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
+@@ -35,13 +35,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "cinnamon-screensaver";
--  version = "5.6.3";
-+  version = "5.8.0";
+   pname = "cinnamon-control-center";
+-  version = "5.6.1";
++  version = "5.8.1";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
      repo = pname;
      rev = version;
--    hash = "sha256-S4+9ZTpDwwvYTc3gz0YQBYjgygp8KP94azkiJcH6xCk=";
-+    hash = "sha256-Y1veBgWTCs7HRBuMwN+eHu4oygGYIanaQigMGVfkSuI=";
+-    hash = "sha256-rp3K7SqGw8da2U61VjKiqUyT5vCUVk4XZdRYtLwRtfQ=";
++    hash = "sha256-tRLUdwEptLNngVq+qOPilGQipVXNeDlzohgu3VlVciI=";
    };
  
-   nativeBuildInputs = [
-@@ -89,8 +89,6 @@ stdenv.mkDerivation rec {
-       -e s,/usr/share/cinnamon-screensaver,$out/share,g \
-       -e s,/usr/share/iso-flag-png,${iso-flags-png-320x420}/share/iso-flags-png,g \
-       {} +
--
--    sed "s|/usr/share/locale|/run/current-system/sw/share/locale|g" -i ./src/cinnamon-screensaver-main.py
-   '';
- 
-   preFixup = ''
+   buildInputs = [
