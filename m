@@ -1,33 +1,39 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_jetbrains.gateway_2023.1.1_=E2=86=92_2023.1.2?=
-Date: Thu, 01 Jun 2023 20:04:44 +0000
-Message-ID: <235449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aaaaxy: 1.3.538 -> 1.4.2
+Date: Thu, 01 Jun 2023 20:06:40 +0000
+Message-ID: <235450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235449
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235450
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: `jetbrains.gateway`
-- Latest released version: `2023.1.2`
+###### Description of changes
+https://github.com/divVerent/aaaaxy/releases/tag/v1.4.2
 
-- Current version on the unstable channel: `2023.1.1`
-- Current version on the stable/release channel: `2023.1.1`
+###### Things done
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-There is https://github.com/NixOS/nixpkgs/pull/232308, which mentions that the "script still has issues with Gateway". A manual download of the updated Gateway does work.
-
-Updating this myself is a bit over the top of my head. There is an `update.py` script involved, etc. If you prefer, please fill me in on how the pipeline works!
-
-**Notify maintainers**
-@kouyk
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/235449
+GitHub: https://github.com/NixOS/nixpkgs/pull/235450
+base-commit: 99d37f54f002290eb32c5a06451d05572af8ee45
