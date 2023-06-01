@@ -1,17 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: backport patches fixing mount on older kernels
-Date: Thu, 01 Jun 2023 09:03:41 +0000
-Message-ID: <235344.c1571644921@nixpkgs.nixlore.dev>
-In-Reply-To: <235344@nixpkgs.nixlore.dev>
-References: <235344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.spacy-transformers: 1.2.3 -> 1.2.4
+Date: Thu, 01 Jun 2023 09:12:33 +0000
+Message-ID: <235339.r1454975413@nixpkgs.nixlore.dev>
+In-Reply-To: <235339@nixpkgs.nixlore.dev>
+References: <235339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235344#issuecomment-1571644921
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235339#pullrequestreview-1454975413
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the minimally invasive workaround I ended up with: https://gitlab.com/K900/nix/-/blob/master/hacks/orangepi5/old-kernel.nix
+Approved.
 
-It only works as far as getting things booting though.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
