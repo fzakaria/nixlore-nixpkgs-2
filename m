@@ -1,51 +1,41 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-oauth: init at 0.7.0
-Date: Thu, 01 Jun 2023 22:47:53 +0000
-Message-ID: <235464.rc1213753745@nixpkgs.nixlore.dev>
-In-Reply-To: <235464.patch.94923b5c843e@nixpkgs.nixlore.dev>
-References: <235464@nixpkgs.nixlore.dev> <235464.patch.94923b5c843e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] maintainers: remove cdepillabout as maintainer from various packages
+Date: Thu, 01 Jun 2023 22:49:40 +0000
+Message-ID: <235475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235464#discussion_r1213753745
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235475
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-credential-oauth/default.nix b/pkgs/applications/version-management/git-credential-oauth/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    owner = "hickford";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-f12PgTtfs/S9RI8+QFROkNqccRWeIW1/YkynqvKJc7I=";
-> +  };
-> +
-> +  vendorHash = "sha256-9X7ti3NR5MKK0MpiyTOTO+EtdMuu4/TW/diHq9FjSHY=";
-> +
 
-```suggestion
-  ldflags = [
-    "-s"
-    "-w"
-    "-X main.version=${version}"
-    "-X main.commit=${src.rev}"
-    "-X main.date=unknown"
-  ];
-```
-Mimics the `main.*` ldflags exposed by GoReleaser this project uses.
-See https://goreleaser.com/cookbooks/using-main.version/?h=main.version
-and https://github.com/hickford/git-credential-oauth/blob/v0.7.0/main.go#L112-L120
+###### Description of changes
 
-Confusingly, only the `main.version` is used for now. Might change in the future, but no idea.
-`-s` and `-w` (stripping symbols and DWARF info) are also not strictly needed, but are usually considered a default here.
+This PR removes myself as a maintainer from various packages I am no longer using or interested in maintaining.
 
-Up to you if you want to add those additional ones (besides `main.version`).
+###### Things done
 
-You can see test the version reporting with
-```bash
-❯ result/bin/git-credential-oauth -verbose
-git-credential-oauth 0.7.0
-usage: git credential-oauth [<options>] <action>
-[...]
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235475
+base-commit: 3efe2c1ac648fa1fedc822e4a2434d68d62e5eb1
