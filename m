@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hpp-fcl: 2.3.3 -> 2.3.4
-Date: Thu, 01 Jun 2023 21:51:14 +0000
-Message-ID: <235404.merged.1685656274@nixpkgs.nixlore.dev>
-In-Reply-To: <235404@nixpkgs.nixlore.dev>
-References: <235404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] banana-vera: init at 1.3.0
+Date: Thu, 01 Jun 2023 21:53:16 +0000
+Message-ID: <235454.rc1213720323@nixpkgs.nixlore.dev>
+In-Reply-To: <235454.rc1213718027@nixpkgs.nixlore.dev>
+References: <235454@nixpkgs.nixlore.dev> <235454.rc1213718027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235404
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235454#discussion_r1213720323
+X-GitHub-Login: COLAMAroro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50f1969bfa42113715adf0f7b9b42a6d8f534c84.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -40747,4 +40747,6 @@ with pkgs;
+>    reindeer = callPackage ../development/tools/reindeer { };
+>  
+>    charasay = callPackage ../tools/misc/charasay { };
+> +
+> +  vera = callPackage ../development/tools/analysis { };
+
+Also consider placing it near other analysis tool, in alphabetical order
