@@ -1,26 +1,40 @@
-From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] banana-vera: init at 1.3.0
-Date: Thu, 01 Jun 2023 21:48:36 +0000
-Message-ID: <235454.rc1213717589@nixpkgs.nixlore.dev>
-In-Reply-To: <235454.r1456359261@nixpkgs.nixlore.dev>
-References: <235454@nixpkgs.nixlore.dev> <235454.r1456359261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] treewide: unpin go
+Date: Thu, 01 Jun 2023 21:48:44 +0000
+Message-ID: <235467.c1572834147@nixpkgs.nixlore.dev>
+In-Reply-To: <235467@nixpkgs.nixlore.dev>
+References: <235467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235454#discussion_r1213717589
-X-GitHub-Login: COLAMAroro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235467#issuecomment-1572834147
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/default.nix b/pkgs/development/tools/analysis/default.nix
-> @@ -0,0 +1,38 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +, cmake
-> +, python310Full
+Result of `nixpkgs-review pr 235467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You might prefer using `python310` instead of `python310Full`
-```suggestion
-, python310
-```
+  22 packages built:
+
+- browserpass
+- cloudflared
+- dnsproxy
+- erigon
+- eris-go
+- grafana-agent
+- ipfs-cluster
+- kube-router
+- kubo
+- kubo.systemd_unit
+- kubo.systemd_unit_hardened
+- open-policy-agent
+- pcp
+- prometheus-openldap-exporter
+- protonmail-bridge
+- python310Packages.ipwhl
+- python310Packages.ipwhl.dist
+- python311Packages.ipwhl
+- python311Packages.ipwhl.dist
+- sftpgo
+- toxiproxy
+- victoriametrics
