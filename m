@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] rl-2305: Fix a few issues with links in the release notes
-Date: Thu, 01 Jun 2023 21:49:31 +0000
-Message-ID: <235469.merged.1685656171@nixpkgs.nixlore.dev>
-In-Reply-To: <235469@nixpkgs.nixlore.dev>
-References: <235469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpp-fcl: 2.3.3 -> 2.3.4
+Date: Thu, 01 Jun 2023 21:51:14 +0000
+Message-ID: <235404.merged.1685656274@nixpkgs.nixlore.dev>
+In-Reply-To: <235404@nixpkgs.nixlore.dev>
+References: <235404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235469
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235404
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 3783fdd4030202e4a1372193bcb944b753a25d01.
+Merged into master as 50f1969bfa42113715adf0f7b9b42a6d8f534c84.
