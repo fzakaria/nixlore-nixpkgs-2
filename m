@@ -1,17 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.nvidia_x11_beta: 530.41.03 -> 535.43.02
-Date: Thu, 01 Jun 2023 11:41:16 +0000
-Message-ID: <235036.c1571892110@nixpkgs.nixlore.dev>
-In-Reply-To: <235036@nixpkgs.nixlore.dev>
-References: <235036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-hookshot: 4.0.0 -> 4.1.0
+Date: Thu, 01 Jun 2023 11:54:26 +0000
+Message-ID: <234773.c1571911118@nixpkgs.nixlore.dev>
+In-Reply-To: <234773@nixpkgs.nixlore.dev>
+References: <234773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235036#issuecomment-1571892110
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234773#issuecomment-1571911118
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But say, did you have any particular channel in mind, to contact "upstream"? I'm thinking maybe `NVIDIA/open-gpu-kernel-modules`, idk if it's appropriate
-
-https://forums.developer.nvidia.com/c/gpu-graphics/linux/148 is probably better since this concerns the userland libraries, not the kernel driver.
+The build still seems to fail on ofborg, but maybe I'm doing something wrong? Unfortunately I don't have a mac to test it on.
