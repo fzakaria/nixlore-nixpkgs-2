@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce4-power-manager applet keeps crashing when clicked
-Date: Thu, 18 May 2023 12:38:49 +0000
-Message-ID: <187864.closed.1684413529@nixpkgs.nixlore.dev>
-In-Reply-To: <187864@nixpkgs.nixlore.dev>
-References: <187864@nixpkgs.nixlore.dev>
+Subject: Re: GNU Screen + Sshd Artifacts
+Date: Thu, 01 Jun 2023 16:28:47 +0000
+Message-ID: <187597.c1572366091@nixpkgs.nixlore.dev>
+In-Reply-To: <187597@nixpkgs.nixlore.dev>
+References: <187597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187864
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187597#issuecomment-1572366091
+X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I just upgraded to 23.05, and happy to report that the issue appears to be resolved. Things are looking very nice now
