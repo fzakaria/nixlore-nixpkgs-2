@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enumer: unpin go
-Date: Thu, 01 Jun 2023 09:23:12 +0000
-Message-ID: <235348.merged.1685611392@nixpkgs.nixlore.dev>
-In-Reply-To: <235348@nixpkgs.nixlore.dev>
-References: <235348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cwm: fix cross compilation, enable strictDeps
+Date: Thu, 01 Jun 2023 09:23:46 +0000
+Message-ID: <235335.r1454997825@nixpkgs.nixlore.dev>
+In-Reply-To: <235335@nixpkgs.nixlore.dev>
+References: <235335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235348
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235335#pullrequestreview-1454997825
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d757beb6abc99367fd2bb0de5bb173cbb4f2fb5a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
