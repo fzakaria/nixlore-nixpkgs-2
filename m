@@ -1,12 +1,12 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] victoriametrics: unpin go
-Date: Thu, 01 Jun 2023 21:39:36 +0000
-Message-ID: <235467.patch.8874c57f3bc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] open-policy-agent: unpin go
+Date: Thu, 01 Jun 2023 21:39:37 +0000
+Message-ID: <235467.patch.3075f5227809@nixpkgs.nixlore.dev>
 In-Reply-To: <235467@nixpkgs.nixlore.dev>
 References: <235467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235467/commits/8874c57f3bc1a47007c148da52acc803a3f1e55b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235467/commits/3075f52278094b1e73a64bd970236369c7d7e8d4
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b88699bed10c..7016b719b55f 100644
+index 7016b719b55f..3dccc8bb6386 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26441,9 +26441,7 @@ with pkgs;
+@@ -32912,9 +32912,7 @@ with pkgs;
  
-   vouch-proxy = callPackage ../servers/vouch-proxy { };
+   opcua-client-gui = callPackage ../misc/opcua-client-gui { };
  
--  victoriametrics = callPackage ../servers/nosql/victoriametrics {
+-  open-policy-agent = callPackage ../development/tools/open-policy-agent {
 -    buildGoModule = buildGo119Module; # go 1.20 build failure
 -  };
-+  victoriametrics = callPackage ../servers/nosql/victoriametrics { };
++  open-policy-agent = callPackage ../development/tools/open-policy-agent { };
  
-   virtiofsd = callPackage ../servers/misc/virtiofsd { };
- 
+   openmm = callPackage ../development/libraries/science/chemistry/openmm {
+     stdenv = gcc11Stdenv;
