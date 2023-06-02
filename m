@@ -1,34 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/cinnamon: fix slick-greeter icon theme package default
-Date: Fri, 02 Jun 2023 03:49:08 +0000
-Message-ID: <235511.patch.7cf3428fd583@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/cinnamon: silence a warning and remove unused args
+Date: Fri, 02 Jun 2023 03:49:09 +0000
+Message-ID: <235511.patch.9f5dc9f927a9@nixpkgs.nixlore.dev>
 In-Reply-To: <235511@nixpkgs.nixlore.dev>
 References: <235511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235511/commits/7cf3428fd58304599f7fb139d8b20c5dde7dca3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235511/commits/9f5dc9f927a9d45ff7cf96459a02e9a3908c2f4f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Module argument `nodes.machine.config` is deprecated. Use `nodes.machine` instead.
 ---
- nixos/modules/services/x11/desktop-managers/cinnamon.nix | 4 ++--
+ nixos/tests/cinnamon.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index 9adbcec7f2f0..7ced5b63c839 100644
---- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -70,9 +70,9 @@ in
-           name = mkDefault "Mint-Y-Aqua";
-           package = mkDefault pkgs.cinnamon.mint-themes;
-         };
--        iconTheme = mkIf (notExcluded pkgs.cinnamon.mint-x-icons) {
-+        iconTheme = mkIf (notExcluded pkgs.cinnamon.mint-y-icons) {
-           name = mkDefault "Mint-Y-Aqua";
--          package = mkDefault pkgs.cinnamon.mint-x-icons;
-+          package = mkDefault pkgs.cinnamon.mint-y-icons;
-         };
-         cursorTheme = mkIf (notExcluded pkgs.cinnamon.mint-cursor-themes) {
-           name = mkDefault "Bibata-Modern-Classic";
+diff --git a/nixos/tests/cinnamon.nix b/nixos/tests/cinnamon.nix
+index e455d96c4fb0..2a1389231904 100644
+--- a/nixos/tests/cinnamon.nix
++++ b/nixos/tests/cinnamon.nix
+@@ -3,7 +3,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+ 
+   meta.maintainers = lib.teams.cinnamon.members;
+ 
+-  nodes.machine = { nodes, ... }: {
++  nodes.machine = { ... }: {
+     imports = [ ./common/user-account.nix ];
+     services.xserver.enable = true;
+     services.xserver.desktopManager.cinnamon.enable = true;
+@@ -13,7 +13,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+ 
+   testScript = { nodes, ... }:
+     let
+-      user = nodes.machine.config.users.users.alice;
++      user = nodes.machine.users.users.alice;
+       uid = toString user.uid;
+       bus = "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${uid}/bus";
+       display = "DISPLAY=:0.0";
