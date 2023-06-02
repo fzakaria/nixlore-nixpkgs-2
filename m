@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Chickensoupwithrice" <Chickensoupwithrice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frida-tools: init at 12.1.2
-Date: Thu, 01 Jun 2023 18:58:21 +0000
-Message-ID: <231229.r1456113182@nixpkgs.nixlore.dev>
-In-Reply-To: <231229@nixpkgs.nixlore.dev>
-References: <231229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/freshrss: Wait after network and database
+Date: Fri, 02 Jun 2023 04:38:39 +0000
+Message-ID: <231447.c1573133848@nixpkgs.nixlore.dev>
+In-Reply-To: <231447@nixpkgs.nixlore.dev>
+References: <231447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231229#pullrequestreview-1456113182
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231447#issuecomment-1573133848
+X-GitHub-Login: Chickensoupwithrice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you squash the review commits into the init ones?
+Hi, sorry about the delay, this is done now :)
