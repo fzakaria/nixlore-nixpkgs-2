@@ -1,31 +1,37 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] SDL2: exclude mesa dependency on darwin
-Date: Fri, 02 Jun 2023 09:53:04 +0000
-Message-ID: <235556.patch.4062535a3ef0@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.flask: 2.2.3 -> 2.2.5
+Date: Fri, 02 Jun 2023 09:53:05 +0000
+Message-ID: <235556.patch.f2d0addab63d@nixpkgs.nixlore.dev>
 In-Reply-To: <235556@nixpkgs.nixlore.dev>
 References: <235556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/4062535a3ef0b7f75bea95906e84a428bc9884f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/f2d0addab63d04e210ec82d25e3de11fa37d07db
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/SDL2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/flask/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index 8160554a0609..7fe3fb38a1f7 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -88,7 +88,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
+index 03b1873edc5f..4bcb02880671 100644
+--- a/pkgs/development/python-modules/flask/default.nix
++++ b/pkgs/development/python-modules/flask/default.nix
+@@ -19,12 +19,12 @@
  
-   dlopenPropagatedBuildInputs = [ ]
-     # Propagated for #include <GLES/gl.h> in SDL_opengles.h.
--    ++ lib.optional openglSupport libGL
-+    ++ lib.optional (openglSupport && !stdenv.isDarwin) libGL
-     # Propagated for #include <X11/Xlib.h> and <X11/Xatom.h> in SDL_syswm.h.
-     ++ lib.optionals x11Support [ libX11 ];
+ buildPythonPackage rec {
+   pname = "flask";
+-  version = "2.2.3";
++  version = "2.2.5";
  
+   src = fetchPypi {
+     pname = "Flask";
+     inherit version;
+-    hash = "sha256-frNzmEvxx3ACP86dsWTtDDNTzQtT8TD0aT2gynVqLm0=";
++    hash = "sha256-7e6bCn/yZiG9WowQ/0hK4oc3okENmbC7mmhQx/uXeqA=";
+   };
+ 
+   propagatedBuildInputs = [
