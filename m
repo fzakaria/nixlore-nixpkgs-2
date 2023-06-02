@@ -1,30 +1,40 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] netlify-cli/generate.sh: Update nodejs version
-Date: Fri, 02 Jun 2023 15:07:20 +0000
-Message-ID: <235606.patch.2da879472c85@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] netlify-cli: Regenerate node2nix scaffolded file
+Date: Fri, 02 Jun 2023 15:07:21 +0000
+Message-ID: <235606.patch.ff52758aa50a@nixpkgs.nixlore.dev>
 In-Reply-To: <235606@nixpkgs.nixlore.dev>
 References: <235606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235606/commits/2da879472c855e1883503c4989a5e9bd2cef1e79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235606/commits/ff52758aa50a51c71574a1989c50f19faf22c229
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... to match the version in composition.nix.
 ---
- pkgs/development/web/netlify-cli/generate.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/web/netlify-cli/node-env.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/netlify-cli/generate.sh b/pkgs/development/web/netlify-cli/generate.sh
-index 20264f1b3e24..6377d204a3e3 100755
---- a/pkgs/development/web/netlify-cli/generate.sh
-+++ b/pkgs/development/web/netlify-cli/generate.sh
-@@ -10,5 +10,5 @@ node2nix \
-   --output node-packages.nix \
-   --composition composition.nix \
-   --node-env node-env.nix \
--  --nodejs-16 \
-+  --nodejs-18 \
-   ;
+diff --git a/pkgs/development/web/netlify-cli/node-env.nix b/pkgs/development/web/netlify-cli/node-env.nix
+index 5dad9ec63d47..bc1e36628ac8 100644
+--- a/pkgs/development/web/netlify-cli/node-env.nix
++++ b/pkgs/development/web/netlify-cli/node-env.nix
+@@ -530,12 +530,15 @@ let
+         then
+             ln -s $out/lib/node_modules/.bin $out/bin
+ 
+-            # Patch the shebang lines of all the executables
++            # Fixup all executables
+             ls $out/bin/* | while read i
+             do
+                 file="$(readlink -f "$i")"
+                 chmod u+rwx "$file"
+-                patchShebangs "$file"
++                if isScript "$file"
++                then
++                    sed -i 's/\r$//' "$file"  # convert crlf to lf
++                fi
+             done
+         fi
+ 
