@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-images: 0.5.2 -> 0.6.1
-Date: Fri, 02 Jun 2023 15:52:22 +0000
-Message-ID: <235613.patch.55002d1da168@nixpkgs.nixlore.dev>
-In-Reply-To: <235613@nixpkgs.nixlore.dev>
-References: <235613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tclPackages: init (draft)
+Date: Fri, 02 Jun 2023 15:59:56 +0000
+Message-ID: <235614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235613/commits/55002d1da1684f3de6c58a45b655391fa1aa8173
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235614
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubectl-images/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Motivated by this being requested [on Discourse](https://discourse.nixos.org/t/a-tcl-package-set/28071) by @nat-418, this is a draft of how TCL packages could be handled.
 
-diff --git a/pkgs/applications/networking/cluster/kubectl-images/default.nix b/pkgs/applications/networking/cluster/kubectl-images/default.nix
-index 87d9b36f7b84..663eac9e13b6 100644
---- a/pkgs/applications/networking/cluster/kubectl-images/default.nix
-+++ b/pkgs/applications/networking/cluster/kubectl-images/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubectl-images";
--  version = "0.5.2";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "chenjiandongx";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-aDWtLTnMQklTU6X6LF0oBuh1317I5/kiEZVePgJjIdU";
-+    sha256 = "sha256-Zs9ok5jDhNeEw+dbER0cpLYn41uXwHNx0w0t1A3CSlI=";
-   };
- 
--  vendorSha256 = "sha256-FxaOOFwDf3LNREOlA7frqhDXzc91LC3uJev3kzLDEy8";
-+  vendorHash = "sha256-8zV2iZ10H5X6fkRqElfc7lOf3FhmDzR2lb3Jgyhjyio=";
- 
-   postInstall = ''
-     mv $out/bin/cmd $out/bin/kubectl-images
+Supported is:
+- A `tclPackages` attribute containing the packages for the default tcl version, these attributes are built by Hydra and findable from `nix search` and co.
+- `tcl.pkgs`, `tcl-8_5.pkgs`, `tcl-8_6.pkgs` containing package sets for the respective tcl version
+- A tcl package scope, with a `callPackage` always passing the correct version of `tcl`, `tclPackages`, `mkTclDerivation` and all tcl packages attributes themselves.
+- Ability to extend these package sets using `.overrideScope' (self: super: { ... })`
+- Ability to extend every package set at once using `config.tclPackagesExtensions = [ (self: super: { ... }) ]`
+- A directory `pkgs/development/tcl-modules` to group together tcl packages
+
+@nat-418: I have no intention of pushing this PR over the finish line, but feel free to use the commits from this PR as a base for your own PR. At least some tests and documentation is still needed before this could be mergeable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235614
+base-commit: 067dcbbb4bc8df5ab61a48be7a83d8ddcdd4ca90
