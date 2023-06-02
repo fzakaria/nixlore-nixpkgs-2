@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "G3zz" <G3zz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protoc-gen-connect-go: 1.7.0 -> 1.8.0
-Date: Fri, 02 Jun 2023 11:21:29 +0000
-Message-ID: <235569.patch.ce741efc8057@nixpkgs.nixlore.dev>
-In-Reply-To: <235569@nixpkgs.nixlore.dev>
-References: <235569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/darwin-builder Update documentation
+Date: Fri, 02 Jun 2023 11:21:37 +0000
+Message-ID: <235570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235569/commits/ce741efc80570d6ce8d639f905ffcaa0948e3f65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235570
+X-GitHub-Login: G3zz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/protoc-gen-connect-go/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+nixos/darwin-builder Update documentation
+    
+Fix example darwin-builder flake in docs throwing both null and not null error on `system.nixos.revision` as reported in https://github.com/NixOS/nixpkgs/issues/229542.
 
-diff --git a/pkgs/development/tools/protoc-gen-connect-go/default.nix b/pkgs/development/tools/protoc-gen-connect-go/default.nix
-index eff0d8f90095..ac664c5b2aa7 100644
---- a/pkgs/development/tools/protoc-gen-connect-go/default.nix
-+++ b/pkgs/development/tools/protoc-gen-connect-go/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "protoc-gen-connect-go";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "bufbuild";
-     repo = "connect-go";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KtyDnBDG67H4r/3s1ehbJhrzeG1LoU2BatWWgfTkAAs=";
-+    hash = "sha256-V6PXapfWo0WlRz1PP90ZcHI/s9MHXhU3p4i7K6eWC8g=";
-   };
- 
-   vendorHash = "sha256-yCZ16rmqi8DAwIVuEgCw373bQX+cLhSNbpKutF5L2bc=";
+Built and executed on an `aarch64-darwin` machine with `darwin-rebuild build --flake .#machine1` and `darwin-rebuild switch --flake .#machine1`.
+
+###### Things done
+
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235570
+base-commit: e3fb99b926f092da1e782bd4635ca00c1dc15f93
