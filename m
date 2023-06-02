@@ -1,57 +1,20 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] darwin.adv_cmds: fix implicit int, which is an error in clang 16
-Date: Fri, 02 Jun 2023 09:53:14 +0000
-Message-ID: <235556.patch.56480a72c917@nixpkgs.nixlore.dev>
-In-Reply-To: <235556@nixpkgs.nixlore.dev>
-References: <235556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] burpsuite: 2023.4.4 -> 2023.5.2
+Date: Fri, 02 Jun 2023 10:06:15 +0000
+Message-ID: <235557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/56480a72c917b020ee8d1ae64f30ef349a513675
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235557
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../darwin/apple-source-releases/adv_cmds/boot.nix         | 7 +++++++
- .../darwin/apple-source-releases/adv_cmds/default.nix      | 2 ++
- 2 files changed, 9 insertions(+)
+Bot-based backport to `release-23.05`, triggered by a label in #234412.
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/boot.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/boot.nix
-index 910b42b0c9d4..7d1066a25915 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/boot.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/boot.nix
-@@ -32,6 +32,9 @@ in appleDerivation {
- 
-     substituteInPlace Makefile --replace perl true
- 
-+    substituteInPlace colldef.tproj/scan.l \
-+      --replace 'static orderpass = 0;' 'static int orderpass = 0;'
-+
-     for subproject in colldef mklocale monetdef msgdef numericdef timedef; do
-       substituteInPlace usr-share-locale.tproj/$subproject/BSDmakefile \
-         --replace /usr/share/locale "" \
-@@ -42,6 +45,10 @@ in appleDerivation {
- 
-   preBuild = ''
-     cp -r --no-preserve=all ${recentAdvCmds}/colldef .
-+
-+    substituteInPlace colldef/scan.l \
-+      --replace 'static orderpass = 0;' 'static int orderpass = 0;'
-+
-     pushd colldef
-     mv locale/collate.h .
-     flex -t -8 -i scan.l > scan.c
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix
-index 9c7d4f7702fb..e44241171c60 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix
-@@ -6,6 +6,8 @@ appleDerivation {
-   patchPhase = ''
-     substituteInPlace adv_cmds.xcodeproj/project.pbxproj \
-       --replace '/usr/lib/libtermcap.dylib' 'libncurses.dylib'
-+    substituteInPlace colldef/scan.l \
-+      --replace 'static orderpass = 0;' 'static int orderpass = 0;'
-   '';
- 
-   # pkill requires special private headers that are unavailable in
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235557
+base-commit: 31e0721cedfc237ea50a6f3952921306c6e77aaf
