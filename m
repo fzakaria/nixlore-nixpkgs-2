@@ -1,17 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discussion: General Global DotNet Tools Mechanism
-Date: Tue, 30 May 2023 18:36:08 +0000
-Message-ID: <216285.c1568894925@nixpkgs.nixlore.dev>
-In-Reply-To: <216285@nixpkgs.nixlore.dev>
-References: <216285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use lib.optionalAttrs
+Date: Fri, 02 Jun 2023 16:50:29 +0000
+Message-ID: <216365.c1574035007@nixpkgs.nixlore.dev>
+In-Reply-To: <216365@nixpkgs.nixlore.dev>
+References: <216365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216285#issuecomment-1568894925
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216365#issuecomment-1574035007
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only thing I may have missed is allowing overwritting the dotnet-sdk used by the environment. This may be useful to tools like ie. https://github.com/dotnet/interactive.
-
-I'm unsure then if the better approach there is picking up the `dotnet` executable (like `omnisharp-roslyn` currently does - https://github.com/NixOS/nixpkgs/pull/223441) or doing `combineTools`.
+ping @SuperSandro2000
