@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/docker: add extraPackages option
-Date: Thu, 01 Jun 2023 11:38:01 +0000
-Message-ID: <230109.rc1213019292@nixpkgs.nixlore.dev>
-In-Reply-To: <230109.rc1205933164@nixpkgs.nixlore.dev>
-References: <230109@nixpkgs.nixlore.dev> <230109.rc1205933164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] husky: init at 8.0.3
+Date: Fri, 02 Jun 2023 05:04:32 +0000
+Message-ID: <230346.c1573150154@nixpkgs.nixlore.dev>
+In-Reply-To: <230346@nixpkgs.nixlore.dev>
+References: <230346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230109#discussion_r1213019292
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230346#issuecomment-1573150154
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-> @@ -158,6 +158,15 @@ in
-> [...]
->      };
-> +
-> +    extraPackages = mkOption {
-> +      type = types.listOf types.package;
-> +      default = [ ];
-> +      example = literalExpression "with pkgs; [ crio gnutar gzip ]";
-> +      description = lib.mdDoc ''
-> +        Extra packages to add to PATH for the docker daemon process.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Shouldn't that rather be fixed in criu in addition to this option?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/969
