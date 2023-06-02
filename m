@@ -1,75 +1,36 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] gettext: 0.21 -> 0.21.1
-Date: Fri, 02 Jun 2023 09:52:55 +0000
-Message-ID: <235556.patch.d6628cffd1d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] libvterm-neovim: 0.3.1 -> 0.3.2
+Date: Fri, 02 Jun 2023 09:52:56 +0000
+Message-ID: <235556.patch.43f61cf8d470@nixpkgs.nixlore.dev>
 In-Reply-To: <235556@nixpkgs.nixlore.dev>
 References: <235556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/d6628cffd1d192b506aa99eda080971bfb3a8f52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/43f61cf8d47009a1ff44c20fd202641b3f1de79c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, there’s no release announcement for this release. From
-the [NEWS][1].
-
-> Version 0.21.1 - October 2022
->
-> * Runtime behaviour:
->   - On AIX, locale names with a script or with an uppercase language are now
->     supported.
->     For example, sr_Cyrl_RS.UTF-8 is treated like sr_RS.UTF-8@cyrillic, and
->     EN_US.UTF-8 is treated like en_US.UTF-8.
->
-> * The base Unicode standard is now updated to 14.0.0.
->
-> * Portability:
->   - Building on macOS 11/arm64 is now supported.
->   - Building on Linux/powerpc64le with glibc ≥ 2.35 is now supported.
-
-The vendored gnulib was also updated, which indirectly fixes a build
-failure with clang 16. The version in 0.20 fails to build because it
-attempts to assign an incompatible function pointer that should have but
-does not have `__attribute__((noreturn))`. On clang 16, this is an error
-by default.
-
-[1]: https://git.savannah.gnu.org/gitweb/?p=gettext.git;a=blob_plain;f=NEWS;hb=8b38ee827251cadbb90cb6cb576ae98702566288
 ---
- pkgs/development/libraries/gettext/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/libvterm-neovim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
-index 5443f1eeac0d..a8e8fde96f63 100644
---- a/pkgs/development/libraries/gettext/default.nix
-+++ b/pkgs/development/libraries/gettext/default.nix
-@@ -9,11 +9,11 @@
- 
+diff --git a/pkgs/development/libraries/libvterm-neovim/default.nix b/pkgs/development/libraries/libvterm-neovim/default.nix
+index bbbceab3ab78..27ce41d20f62 100644
+--- a/pkgs/development/libraries/libvterm-neovim/default.nix
++++ b/pkgs/development/libraries/libvterm-neovim/default.nix
+@@ -8,11 +8,11 @@
  stdenv.mkDerivation rec {
-   pname = "gettext";
--  version = "0.21";
-+  version = "0.21.1";
+   pname = "libvterm-neovim";
+   # Releases are not tagged, look at commit history to find latest release
+-  version = "0.3.1";
++  version = "0.3.2";
  
    src = fetchurl {
-     url = "mirror://gnu/gettext/${pname}-${version}.tar.gz";
--    sha256 = "04kbg1sx0ncfrsbr85ggjslqkzzb243fcw9nyh3rrv1a22ihszf7";
-+    sha256 = "sha256-6MNlDh2M7odcTzVWQjgsHfgwWL1aEe6FVcDPJ21kbUU=";
+     url = "https://www.leonerd.org.uk/code/libvterm/libvterm-${version}.tar.gz";
+-    sha256 = "sha256-JaitnBVIU2jf0Kip3KGuyP6lwn2j+nTsUY1dN4fww5c=";
++    sha256 = "sha256-ketQiAafTm7atp4UxCEvbaAZLmVpWVbcBIAWoNq4vPY=";
    };
-   patches = [
-     ./absolute-paths.diff
-@@ -47,14 +47,6 @@ stdenv.mkDerivation rec {
-   '' + lib.optionalString stdenv.hostPlatform.isCygwin ''
-     sed -i -e "s/\(cldr_plurals_LDADD = \)/\\1..\/gnulib-lib\/libxml_rpl.la /" gettext-tools/src/Makefile.in
-     sed -i -e "s/\(libgettextsrc_la_LDFLAGS = \)/\\1..\/gnulib-lib\/libxml_rpl.la /" gettext-tools/src/Makefile.in
--  '' +
--  # This change to gettext's vendored copy of gnulib is already
--  # merged upstream; we can drop this patch on the next version
--  # bump.  It must be applied twice because gettext vendors gnulib
--  # not once, but twice!
--  ''
--    patch -p2 -d gettext-tools/gnulib-lib/ < ${gnulib.passthru.longdouble-redirect-patch}
--    patch -p2 -d gettext-tools/libgrep/    < ${gnulib.passthru.longdouble-redirect-patch}
-   '';
  
-   strictDeps = true;
+   nativeBuildInputs = [ perl libtool ];
