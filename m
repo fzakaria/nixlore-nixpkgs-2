@@ -1,44 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolt: 2.7.8 -> 2.8.3
-Date: Sat, 12 Dec 2026 23:53:52 +0000
-Message-ID: <601605.patch.5bc4c22703e7@nixpkgs.nixlore.dev>
-In-Reply-To: <601605@nixpkgs.nixlore.dev>
-References: <601605@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2023-06-02
+Date: Fri, 02 Jun 2023 09:51:34 +0000
+Message-ID: <235556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601605/commits/5bc4c22703e7cd47b4a010cd886bd056ee17dbe4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dolt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+##### Helpful links
 
-diff --git a/pkgs/by-name/do/dolt/package.nix b/pkgs/by-name/do/dolt/package.nix
-index a920c1910ef5..da81da95affe 100644
---- a/pkgs/by-name/do/dolt/package.nix
-+++ b/pkgs/by-name/do/dolt/package.nix
-@@ -7,18 +7,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dolt";
--  version = "2.7.8";
-+  version = "2.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "dolthub";
-     repo = "dolt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-K/qutUTbCidXS3JyZnBvMq63uQ/vTHcyBYag050BBI8=";
-+    hash = "sha256-H4zkLDHBYE//cbzH1m2fpbuNA8CLYv6lSxmSXgQaRcs=";
-   };
- 
-   modRoot = "./go";
-   subPackages = [ "cmd/dolt" ];
--  vendorHash = "sha256-GAdbOZ8MWr6sCrT1qQtE4/dR2tM1+Snes8Tag32hrMI=";
-+  vendorHash = "sha256-41XizsGWF9ljENjlweh/X2IcD0QylNxAyRKk68ctT+Q=";
-   proxyVendor = true;
-   doCheck = false;
- 
+- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/233944
+- - - 
+##### Mass breakages
+(will be edited based on progress)
+- [x] `python3Packages.apsw`  [below](#issuecomment-1575591828)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235556
+base-commit: a6c64b2c29b11b3a9206918a46a37a1c53cdf1a0
