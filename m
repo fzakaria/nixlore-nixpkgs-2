@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Octoprint: 1.8.7 -> 1.9.0
-Date: Fri, 02 Jun 2023 16:55:19 +0000
-Message-ID: <235039.merged.1685724919@nixpkgs.nixlore.dev>
-In-Reply-To: <235039@nixpkgs.nixlore.dev>
-References: <235039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: 0.6.23 -> 0.7.7
+Date: Fri, 02 Jun 2023 17:17:01 +0000
+Message-ID: <234965.c1574064770@nixpkgs.nixlore.dev>
+In-Reply-To: <234965@nixpkgs.nixlore.dev>
+References: <234965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235039
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234965#issuecomment-1574064770
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa98d7ee26b8c27ab343c782fd03b883ece65b45.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2298
