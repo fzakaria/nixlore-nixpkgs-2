@@ -1,40 +1,55 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tandoor-recipes: 1.4.9 -> 1.4.12
-Date: Fri, 02 Jun 2023 21:34:11 +0000
-Message-ID: <235656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tandoor-recipes: 1.4.9 -> 1.4.12
+Date: Fri, 02 Jun 2023 21:34:12 +0000
+Message-ID: <235656.patch.36613013753c@nixpkgs.nixlore.dev>
+In-Reply-To: <235656@nixpkgs.nixlore.dev>
+References: <235656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235656/commits/36613013753cd58cb1f934090db6dc49233a5587
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelog: [1.4.9...1.4.12](https://github.com/TandoorRecipes/recipes/compare/1.4.9...1.4.12)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235656
-base-commit: 9faeb48917dfc868f92700cb8399c993c24383c2
+ pkgs/applications/misc/tandoor-recipes/common.nix  | 4 ++--
+ pkgs/applications/misc/tandoor-recipes/default.nix | 6 ------
+ 2 files changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/misc/tandoor-recipes/common.nix b/pkgs/applications/misc/tandoor-recipes/common.nix
+index 1a3e4d261144..ffa3101ae11c 100644
+--- a/pkgs/applications/misc/tandoor-recipes/common.nix
++++ b/pkgs/applications/misc/tandoor-recipes/common.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "1.4.9";
++  version = "1.4.12";
+ 
+   src = fetchFromGitHub {
+     owner = "TandoorRecipes";
+     repo = "recipes";
+     rev = version;
+-    sha256 = "sha256-h424lUm/wmCHXkMW2XejogvH3wL/+J67cG4m8rIWM1U=";
++    sha256 = "sha256-ZGPXcpicDYCE+J9mC2Dk/Ds2NYfUETuKXqHxpAGH86w=";
+   };
+ 
+   yarnSha256 = "sha256-LJ0uL66tcK6zL8Mkd2UB8dHsslMTtf8wQmgbZdvOT6s=";
+diff --git a/pkgs/applications/misc/tandoor-recipes/default.nix b/pkgs/applications/misc/tandoor-recipes/default.nix
+index 1f5dee51c599..887cdb87608c 100644
+--- a/pkgs/applications/misc/tandoor-recipes/default.nix
++++ b/pkgs/applications/misc/tandoor-recipes/default.nix
+@@ -42,12 +42,6 @@ python.pkgs.pythonPackages.buildPythonPackage rec {
+   patches = [
+     # Allow setting MEDIA_ROOT through environment variable
+     ./media-root.patch
+-    # Address CVE-2023-31047 on Django 4.2.1+
+-    (fetchpatch {
+-      name = "fix-multiple-file-field";
+-      url = "https://github.com/TandoorRecipes/recipes/pull/2458/commits/6b04c922977317354a367487427b15a8ed619be9.patch";
+-      hash = "sha256-KmfjJSrB/4tOWtU7zrDJ/AOG4XlmWy/halw8IEEXdZ0=";
+-    })
+   ];
+ 
+   propagatedBuildInputs = with python.pkgs; [
