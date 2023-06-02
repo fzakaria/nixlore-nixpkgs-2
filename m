@@ -1,15 +1,17 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "kouyk" <kouyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-bad: remove opencv to improve build time
-Date: Fri, 02 Jun 2023 13:01:28 +0000
-Message-ID: <235481.c1573699218@nixpkgs.nixlore.dev>
-In-Reply-To: <235481@nixpkgs.nixlore.dev>
-References: <235481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains.gateway: 2023.1.1 -> 2023.1.2
+Date: Fri, 02 Jun 2023 13:08:37 +0000
+Message-ID: <235549.r1457394221@nixpkgs.nixlore.dev>
+In-Reply-To: <235549@nixpkgs.nixlore.dev>
+References: <235549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235481#issuecomment-1573699218
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235549#pullrequestreview-1457394221
+X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be worth starting the compile now
+Approved.
+
+Reviewed-by: kouyk <kouyk@users.noreply.github.com>
