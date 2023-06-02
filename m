@@ -1,23 +1,18 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coding-conventions: include the preceding upstream version
-Date: Fri, 02 Jun 2023 11:21:36 +0000
-Message-ID: <234201.rc1214249141@nixpkgs.nixlore.dev>
-In-Reply-To: <234201.rc1210888250@nixpkgs.nixlore.dev>
-References: <234201@nixpkgs.nixlore.dev> <234201.rc1210888250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abracadabra: init at 2.1.1
+Date: Fri, 02 Jun 2023 11:28:32 +0000
+Message-ID: <234312.c1573583620@nixpkgs.nixlore.dev>
+In-Reply-To: <234312@nixpkgs.nixlore.dev>
+References: <234312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234201#discussion_r1214249141
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234312#issuecomment-1573583620
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
-> @@ -220,7 +220,7 @@ There are a few naming guidelines:
->  
->  - The `version` attribute _must_ start with a digit e.g`"0.3.1rc2".
->  
-> -- If a package is not a release but a commit from a repository, then the `version` attribute _must_ be the date of that (fetched) commit. The date _must_ be in `"unstable-YYYY-MM-DD"` format.
-> +- If a package is a commit from a repository without a version assigned, then the `version` attribute _should_ be the latest _preceding_ version number assigned by upstream, followed by `-unstable-` and the date of the (fetched) commit. The date _must_ be in `"YYYY-MM-DD"` format. E.g. if upstream project `foo` is working on version `2.3` after releasing `2.2`, a commit authored on March 15, 2022 would get `version` of `2.2-unstable-2022-03-15`.
+> Is it working for you? I've tried with my rtl-sdr dongle and nothing scanned:(
 
-Updated (we do speak of releases and pre-releases and release candidates elsewhere, so I just wrote upstream version instead)
+Yes, I had no problem using. It works perfectly fine. The scan started automatically (takes a few minutes). You can also set the channel manually if you go to settings and switch the UI to "expert mode".
+Did it not scan for you or not find any station?
