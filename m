@@ -1,40 +1,64 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "leo60228" <leo@60228.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fusee-nano: init at unstable-2023-05-17
-Date: Fri, 02 Jun 2023 20:40:53 +0000
-Message-ID: <235650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fusee-nano: init at unstable-2023-05-17
+Date: Fri, 02 Jun 2023 20:40:54 +0000
+Message-ID: <235650.patch.08bbf66c31e4@nixpkgs.nixlore.dev>
+In-Reply-To: <235650@nixpkgs.nixlore.dev>
+References: <235650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235650/commits/08bbf66c31e4c138c881be2188d977dd6c543b06
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[fusee-nano](https://github.com/DavidBuchanan314/fusee-nano) is a minimalist re-implementation of the [Fusée Gelée exploit](https://github.com/Qyriad/fusee-launcher/blob/master/report/fusee_gelee.md), designed to run on embedded Linux devices. It is an alternative to the existing fusee-launcher package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235650
-base-commit: e5addb65b062a00de864446d083ecdb141999eb6
+ pkgs/development/tools/fusee-nano/default.nix | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/tools/fusee-nano/default.nix
+
+diff --git a/pkgs/development/tools/fusee-nano/default.nix b/pkgs/development/tools/fusee-nano/default.nix
+new file mode 100644
+index 000000000000..e1c552002619
+--- /dev/null
++++ b/pkgs/development/tools/fusee-nano/default.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchFromGitHub, unixtools }:
++
++stdenv.mkDerivation {
++  pname = "fusee-nano";
++  version = "unstable-2023-05-17";
++
++  src = fetchFromGitHub {
++    owner = "DavidBuchanan314";
++    repo = "fusee-nano";
++    rev = "2979d34f470d02f34594d8d59be1f5c7bf4bf73f";
++    hash = "sha256-RUG10wvhB0qEuiLwn8wk6Uxok+gv4bFLD6tbx0P0yDc=";
++  };
++
++  nativeBuildInputs = [ unixtools.xxd ];
++
++  makeFlags = [ "PREFIX=$(out)/bin" ];
++
++  meta = {
++    description = "A minimalist re-implementation of the Fusée Gelée exploit";
++    homepage = "https://github.com/DavidBuchanan314/fusee-nano";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.leo60228 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a119d3dad7d3..b96dc2bde720 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7810,6 +7810,8 @@ with pkgs;
+ 
+   fusee-launcher = callPackage ../development/tools/fusee-launcher { };
+ 
++  fusee-nano = callPackage ../development/tools/fusee-nano { };
++
+   fverb = callPackage ../applications/audio/fverb { };
+ 
+   fwknop = callPackage ../tools/security/fwknop {
