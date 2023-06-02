@@ -1,37 +1,32 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.flask: 2.2.3 -> 2.2.5
-Date: Fri, 02 Jun 2023 09:53:05 +0000
-Message-ID: <235556.patch.f2d0addab63d@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] SDL2_ttf: drop libGL on darwin
+Date: Fri, 02 Jun 2023 09:53:06 +0000
+Message-ID: <235556.patch.d121e1cd4961@nixpkgs.nixlore.dev>
 In-Reply-To: <235556@nixpkgs.nixlore.dev>
 References: <235556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/f2d0addab63d04e210ec82d25e3de11fa37d07db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/d121e1cd49613a48c3d0cc4a2fd8d2d40688c48c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flask/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/SDL2_ttf/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
-index 03b1873edc5f..4bcb02880671 100644
---- a/pkgs/development/python-modules/flask/default.nix
-+++ b/pkgs/development/python-modules/flask/default.nix
-@@ -19,12 +19,12 @@
+diff --git a/pkgs/development/libraries/SDL2_ttf/default.nix b/pkgs/development/libraries/SDL2_ttf/default.nix
+index 06793ee5e551..66f53949c245 100644
+--- a/pkgs/development/libraries/SDL2_ttf/default.nix
++++ b/pkgs/development/libraries/SDL2_ttf/default.nix
+@@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
  
- buildPythonPackage rec {
-   pname = "flask";
--  version = "2.2.3";
-+  version = "2.2.5";
+   nativeBuildInputs = [ pkg-config ];
  
-   src = fetchPypi {
-     pname = "Flask";
-     inherit version;
--    hash = "sha256-frNzmEvxx3ACP86dsWTtDDNTzQtT8TD0aT2gynVqLm0=";
-+    hash = "sha256-7e6bCn/yZiG9WowQ/0hK4oc3okENmbC7mmhQx/uXeqA=";
-   };
+-  buildInputs = [ SDL2 freetype libGL ]
++  buildInputs = [ SDL2 freetype ]
++    ++ lib.optional (!stdenv.isDarwin) libGL
+     ++ lib.optional stdenv.isDarwin darwin.libobjc;
  
-   propagatedBuildInputs = [
+   meta = with lib; {
