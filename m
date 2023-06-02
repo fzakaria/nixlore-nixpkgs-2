@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] cudaPackages: bump default cudaPackages_11_7 -> cudaPackages_11_8
-Date: Thu, 01 Jun 2023 06:46:59 +0000
-Message-ID: <224927.c1571455195@nixpkgs.nixlore.dev>
-In-Reply-To: <224927@nixpkgs.nixlore.dev>
-References: <224927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden-sqlite: 1.28.0 -> 1.28.1
+Date: Fri, 02 Jun 2023 12:54:10 +0000
+Message-ID: <224674.c1573689623@nixpkgs.nixlore.dev>
+In-Reply-To: <224674@nixpkgs.nixlore.dev>
+References: <224674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927#issuecomment-1571455195
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224674#issuecomment-1573689623
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have some cuda devices at hand. May I do any testing to help with this PR ?
+Addressed by https://github.com/NixOS/nixpkgs/pull/225506
