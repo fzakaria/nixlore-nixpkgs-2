@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pot: init at 0.5.0
-Date: Fri, 02 Jun 2023 08:41:06 +0000
-Message-ID: <232836.merged.1685695266@nixpkgs.nixlore.dev>
-In-Reply-To: <232836@nixpkgs.nixlore.dev>
-References: <232836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 7.0.6 -> 7.0.8; fix kernel 6.3 module
+Date: Fri, 02 Jun 2023 11:43:55 +0000
+Message-ID: <232770.c1573601911@nixpkgs.nixlore.dev>
+In-Reply-To: <232770@nixpkgs.nixlore.dev>
+References: <232770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232836
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232770#issuecomment-1573601911
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a12e248f4b1b673774d69588b8672ed300509be8.
+> @svanderburg @cdepillabout is there anything blocking it from being merged?
+
+I am working on it.
