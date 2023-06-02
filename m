@@ -1,40 +1,42 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "name_snrl" <Demogorgon-74@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] languagetool-rust: 2.1.1 -> 2.1.2
-Date: Fri, 02 Jun 2023 18:03:00 +0000
-Message-ID: <235629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] languagetool-rust: 2.1.1 -> 2.1.2
+Date: Fri, 02 Jun 2023 18:03:01 +0000
+Message-ID: <235629.patch.67cc1e1125aa@nixpkgs.nixlore.dev>
+In-Reply-To: <235629@nixpkgs.nixlore.dev>
+References: <235629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235629/commits/67cc1e1125aa8e04795281333f56460ab01d4610
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelog: https://github.com/jeertmans/languagetool-rust/releases/tag/v2.1.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235629
-base-commit: bf3b1183bf97952303b60862ec5a1a34ccd9a72e
+ pkgs/tools/text/languagetool-rust/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/languagetool-rust/default.nix b/pkgs/tools/text/languagetool-rust/default.nix
+index 159b696c657f..23e3d3805ae5 100644
+--- a/pkgs/tools/text/languagetool-rust/default.nix
++++ b/pkgs/tools/text/languagetool-rust/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "languagetool-rust";
+-  version = "2.1.1";
++  version = "2.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jeertmans";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-tgx1LcVAlBcgYAdtn4n5TiLzinmOImLoatGowUFHpUM=";
++    hash = "sha256-2RIfavAPxi8986f1hz7cnuIuKsPQ13PYy66FTnozIp0=";
+   };
+ 
+-  cargoHash = "sha256-8Q+Li4wLkS9/HlSdtfOFnojtUBojO3oUpNHkyOu5clA=";
++  cargoHash = "sha256-PE/q8laWos8K9b+sWg47iw/w0g4c3utkVd+KXXPJKhY=";
+ 
+   buildFeatures = [ "full" ];
+ 
