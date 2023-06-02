@@ -1,21 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamepad-tool: init at 1.2
-Date: Fri, 02 Jun 2023 13:11:58 +0000
-Message-ID: <235580.c1573713674@nixpkgs.nixlore.dev>
-In-Reply-To: <235580@nixpkgs.nixlore.dev>
-References: <235580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-connect-go: 1.7.0 -> 1.8.0
+Date: Fri, 02 Jun 2023 13:13:45 +0000
+Message-ID: <235569.merged.1685711625@nixpkgs.nixlore.dev>
+In-Reply-To: <235569@nixpkgs.nixlore.dev>
+References: <235569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235580#issuecomment-1573713674
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235569
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-
-Result of `nixpkgs-review pr 235580` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- gamepadtool
+Merged into master as 9e2ce9b8c786e96d04be885b382dbb5343228b34.
