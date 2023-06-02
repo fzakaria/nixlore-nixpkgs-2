@@ -1,40 +1,39 @@
-From: "marrobHD" <marrobHD@users.noreply.github.com>
+From: "May" <techhome@theghostsip.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyfetch: 1.4.7 -> 1.4.9
-Date: Fri, 02 Jun 2023 14:05:24 +0000
-Message-ID: <235595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyfetch: 1.4.7 -> 1.4.9
+Date: Fri, 02 Jun 2023 14:05:25 +0000
+Message-ID: <235595.patch.db0112822a47@nixpkgs.nixlore.dev>
+In-Reply-To: <235595@nixpkgs.nixlore.dev>
+References: <235595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235595/commits/db0112822a473a7612393aa4d708ee4fc7ef5165
 X-GitHub-Login: marrobHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Small updates. No breaking changes. See [changelog](https://github.com/hykilpikonna/hyfetch/releases)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235595
-base-commit: 2c7b43f679be2576ee851588d631ba0f99d4cbe9
+ pkgs/tools/misc/hyfetch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/hyfetch/default.nix b/pkgs/tools/misc/hyfetch/default.nix
+index 73df1d3a9796..037a6e123196 100644
+--- a/pkgs/tools/misc/hyfetch/default.nix
++++ b/pkgs/tools/misc/hyfetch/default.nix
+@@ -5,14 +5,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "hyfetch";
+-  version = "1.4.7";
++  version = "1.4.9";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "hykilpikonna";
+     repo = "hyfetch";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-DfPU42X9WCvOXf/BvFkfIM4yWQnunBgjjSfncaL6HPA=";
++    hash = "sha256-n+Aa6HrGB7aKrHLQijKNcUVGMYxuqYVrAAnHFPDYH40=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
