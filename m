@@ -1,27 +1,136 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tclPackages: init (draft)
-Date: Fri, 02 Jun 2023 15:59:56 +0000
-Message-ID: <235614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tcl: Refactor to use fixed-point mkDerivation
+Date: Fri, 02 Jun 2023 15:59:57 +0000
+Message-ID: <235614.patch.6ee089a02bd3@nixpkgs.nixlore.dev>
+In-Reply-To: <235614@nixpkgs.nixlore.dev>
+References: <235614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235614/commits/6ee089a02bd3c2bc82eef0d37701d45d1e7eca21
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivated by this being requested [on Discourse](https://discourse.nixos.org/t/a-tcl-package-set/28071) by @nat-418, this is a draft of how TCL packages could be handled.
-
-Supported is:
-- A `tclPackages` attribute containing the packages for the default tcl version, these attributes are built by Hydra and findable from `nix search` and co.
-- `tcl.pkgs`, `tcl-8_5.pkgs`, `tcl-8_6.pkgs` containing package sets for the respective tcl version
-- A tcl package scope, with a `callPackage` always passing the correct version of `tcl`, `tclPackages`, `mkTclDerivation` and all tcl packages attributes themselves.
-- Ability to extend these package sets using `.overrideScope' (self: super: { ... })`
-- Ability to extend every package set at once using `config.tclPackagesExtensions = [ (self: super: { ... }) ]`
-- A directory `pkgs/development/tcl-modules` to group together tcl packages
-
-@nat-418: I have no intention of pushing this PR over the finish line, but feel free to use the commits from this PR as a base for your own PR. At least some tests and documentation is still needed before this could be mergeable.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235614
-base-commit: 067dcbbb4bc8df5ab61a48be7a83d8ddcdd4ca90
+ pkgs/development/interpreters/tcl/generic.nix | 109 ++++++++----------
+ 1 file changed, 50 insertions(+), 59 deletions(-)
+
+diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
+index 6ce6e35189bf..4369b7f16752 100644
+--- a/pkgs/development/interpreters/tcl/generic.nix
++++ b/pkgs/development/interpreters/tcl/generic.nix
+@@ -5,63 +5,54 @@
+ , ...
+ }:
+ 
+-let
+-  baseInterp =
+-    stdenv.mkDerivation {
+-      pname = "tcl";
+-      inherit version src;
+-
+-      outputs = [ "out" "man" ];
+-
+-      setOutputFlags = false;
+-
+-      preConfigure = ''
+-        cd unix
+-      '';
+-
+-      configureFlags = [
+-        "--enable-threads"
+-        # Note: using $out instead of $man to prevent a runtime dependency on $man.
+-        "--mandir=${placeholder "out"}/share/man"
+-        "--enable-man-symlinks"
+-        # Don't install tzdata because NixOS already has a more up-to-date copy.
+-        "--with-tzdata=no"
+-        "tcl_cv_strtod_unbroken=ok"
+-      ] ++ lib.optional stdenv.is64bit "--enable-64bit";
+-
+-      enableParallelBuilding = true;
+-
+-      postInstall = let
+-        dllExtension = stdenv.hostPlatform.extensions.sharedLibrary;
+-      in ''
+-        make install-private-headers
+-        ln -s $out/bin/tclsh${release} $out/bin/tclsh
+-        ln -s $out/lib/libtcl${release}${dllExtension} $out/lib/libtcl${dllExtension}
+-      '';
+-
+-      meta = with lib; {
+-        description = "The Tcl scripting language";
+-        homepage = "https://www.tcl.tk/";
+-        license = licenses.tcltk;
+-        platforms = platforms.all;
+-        maintainers = with maintainers; [ agbrooks ];
+-      };
+-
+-      passthru = rec {
+-        inherit release version;
+-        libPrefix = "tcl${release}";
+-        libdir = "lib/${libPrefix}";
+-        tclPackageHook = callPackage ({ buildPackages }: makeSetupHook {
+-          name = "tcl-package-hook";
+-          propagatedBuildInputs = [ buildPackages.makeWrapper ];
+-        } ./tcl-package-hook.sh) {};
+-      };
+-    };
+-
+-  mkTclDerivation = callPackage ./mk-tcl-derivation.nix { tcl = baseInterp; };
+-
+-in baseInterp.overrideAttrs (self: {
+-     passthru = self.passthru // {
+-       inherit mkTclDerivation;
+-     };
++stdenv.mkDerivation (finalAttrs: {
++  pname = "tcl";
++  inherit version src;
++
++  outputs = [ "out" "man" ];
++
++  setOutputFlags = false;
++
++  preConfigure = ''
++    cd unix
++  '';
++
++  configureFlags = [
++    "--enable-threads"
++    # Note: using $out instead of $man to prevent a runtime dependency on $man.
++    "--mandir=${placeholder "out"}/share/man"
++    "--enable-man-symlinks"
++    # Don't install tzdata because NixOS already has a more up-to-date copy.
++    "--with-tzdata=no"
++    "tcl_cv_strtod_unbroken=ok"
++  ] ++ lib.optional stdenv.is64bit "--enable-64bit";
++
++  enableParallelBuilding = true;
++
++  postInstall = let
++    dllExtension = stdenv.hostPlatform.extensions.sharedLibrary;
++  in ''
++    make install-private-headers
++    ln -s $out/bin/tclsh${release} $out/bin/tclsh
++    ln -s $out/lib/libtcl${release}${dllExtension} $out/lib/libtcl${dllExtension}
++  '';
++
++  meta = with lib; {
++    description = "The Tcl scripting language";
++    homepage = "https://www.tcl.tk/";
++    license = licenses.tcltk;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ agbrooks ];
++  };
++
++  passthru = rec {
++    inherit release version;
++    libPrefix = "tcl${release}";
++    libdir = "lib/${libPrefix}";
++    tclPackageHook = callPackage ({ buildPackages }: makeSetupHook {
++      name = "tcl-package-hook";
++      propagatedBuildInputs = [ buildPackages.makeWrapper ];
++    } ./tcl-package-hook.sh) {};
++    mkTclDerivation = callPackage ./mk-tcl-derivation.nix { tcl = finalAttrs.finalPackage; };
++  };
+ })
