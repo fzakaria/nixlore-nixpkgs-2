@@ -1,41 +1,34 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.xapp: 2.4.0 -> 2.4.1
-Date: Fri, 02 Jun 2023 03:49:07 +0000
-Message-ID: <235511.patch.436bd2bf7aef@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/cinnamon: fix slick-greeter icon theme package default
+Date: Fri, 02 Jun 2023 03:49:08 +0000
+Message-ID: <235511.patch.7cf3428fd583@nixpkgs.nixlore.dev>
 In-Reply-To: <235511@nixpkgs.nixlore.dev>
 References: <235511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235511/commits/436bd2bf7aef489cc240047583481ac8ee4fbd8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235511/commits/7cf3428fd58304599f7fb139d8b20c5dde7dca3c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/python3-xapp/compare/2.4.0...2.4.1
 ---
- pkgs/development/python-modules/xapp/default.nix | 4 ++--
+ nixos/modules/services/x11/desktop-managers/cinnamon.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xapp/default.nix b/pkgs/development/python-modules/xapp/default.nix
-index 9613ccbeb06d..cc8e3b62c45b 100644
---- a/pkgs/development/python-modules/xapp/default.nix
-+++ b/pkgs/development/python-modules/xapp/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "xapp";
--  version = "2.4.0";
-+  version = "2.4.1";
- 
-   format = "other";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "linuxmint";
-     repo = "python-xapp";
-     rev = version;
--    hash = "sha256-qEK71cGNGmaThxlFVsfnLUTD83RTr8GP+501c4UbHCk=";
-+    hash = "sha256-Kvhp+biZ+KK9FYma/8cUEaQCHPKMLjOO909kbyMLQ3o=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index 9adbcec7f2f0..7ced5b63c839 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -70,9 +70,9 @@ in
+           name = mkDefault "Mint-Y-Aqua";
+           package = mkDefault pkgs.cinnamon.mint-themes;
+         };
+-        iconTheme = mkIf (notExcluded pkgs.cinnamon.mint-x-icons) {
++        iconTheme = mkIf (notExcluded pkgs.cinnamon.mint-y-icons) {
+           name = mkDefault "Mint-Y-Aqua";
+-          package = mkDefault pkgs.cinnamon.mint-x-icons;
++          package = mkDefault pkgs.cinnamon.mint-y-icons;
+         };
+         cursorTheme = mkIf (notExcluded pkgs.cinnamon.mint-cursor-themes) {
+           name = mkDefault "Bibata-Modern-Classic";
