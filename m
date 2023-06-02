@@ -1,34 +1,41 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-tarball.nix: support an absent revcount
-Date: Fri, 02 Jun 2023 13:53:45 +0000
-Message-ID: <235591.patch.b943345ce23c@nixpkgs.nixlore.dev>
-In-Reply-To: <235591@nixpkgs.nixlore.dev>
-References: <235591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgadmin4: 7.1 -> 7.2
+Date: Fri, 02 Jun 2023 13:55:20 +0000
+Message-ID: <235592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235591/commits/b943345ce23c0923d4067842fd1e40b185ee3ae7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235592
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When run out of a tarball, it is possible for revCount to be missing.
+###### Description of changes
 
-(cherry picked from commit e1de9a317d5e3ac1a501e25be58e0f617de4d085)
+Small update. See [Release notes](https://www.pgadmin.org/docs/pgadmin4/latest/release_notes_7_2.html).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Tested in a VM
+
 ---
- pkgs/top-level/make-tarball.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
-index abc121e29dc7..0f1c92be89bc 100644
---- a/pkgs/top-level/make-tarball.nix
-+++ b/pkgs/top-level/make-tarball.nix
-@@ -19,7 +19,7 @@ pkgs.releaseTools.sourceTarball {
-   versionSuffix = "pre${
-     if nixpkgs ? lastModified
-     then builtins.substring 0 8 (nixpkgs.lastModifiedDate or nixpkgs.lastModified)
--    else toString nixpkgs.revCount}.${nixpkgs.shortRev or "dirty"}";
-+    else toString (nixpkgs.revCount or 0)}.${nixpkgs.shortRev or "dirty"}";
- 
-   buildInputs = with pkgs; [ nix.out jq lib-tests brotli ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/235592
+base-commit: 2c7b43f679be2576ee851588d631ba0f99d4cbe9
