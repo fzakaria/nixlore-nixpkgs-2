@@ -1,20 +1,25 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "sbstratos79" <sbstratos79@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuifimanager: 2.3.4 -> 3.0.0
-Date: Fri, 02 Jun 2023 18:55:10 +0000
-Message-ID: <235635.c1574175726@nixpkgs.nixlore.dev>
-In-Reply-To: <235635@nixpkgs.nixlore.dev>
-References: <235635@nixpkgs.nixlore.dev>
+Subject: Package request: arcdps Log Manager
+Date: Fri, 02 Jun 2023 18:59:22 +0000
+Message-ID: <235637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235635#issuecomment-1574175726
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235637
+X-GitHub-Login: sbstratos79
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235635` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  2 packages built:
+A manager for arcdps EVTC logs for Guild Wars 2. Filter logs, upload them with one click, find fastest kills and interesting statistics.
 
-- tuifimanager
-- tuifimanager.dist
+**Metadata**
+
+* homepage URL: https://gw2scratch.com/tools/manager
+* source URL: https://github.com/gw2scratch/evtc/tree/master/ArcdpsLogManager
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/235637
