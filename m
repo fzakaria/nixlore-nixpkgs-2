@@ -1,19 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antidote: init at 1.8.6
-Date: Fri, 02 Jun 2023 06:07:03 +0000
-Message-ID: <234462.c1573203371@nixpkgs.nixlore.dev>
-In-Reply-To: <234462@nixpkgs.nixlore.dev>
-References: <234462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] please-cli: init at 0.3.0
+Date: Fri, 02 Jun 2023 06:26:45 +0000
+Message-ID: <234428.rc1213973991@nixpkgs.nixlore.dev>
+In-Reply-To: <234428.rc1213959242@nixpkgs.nixlore.dev>
+References: <234428@nixpkgs.nixlore.dev> <234428.rc1213959242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234462#issuecomment-1573203371
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234428#discussion_r1213973991
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message is not correctly formatted.
+> diff --git a/pkgs/applications/misc/please-cli/default.nix b/pkgs/applications/misc/please-cli/default.nix
+> @@ -0,0 +1,45 @@
+> +{ lib
+> +, curl
+> +, fetchFromGitHub
+> +, jq
+> +, makeBinaryWrapper
+> +, please-cli
 
-It must follow our guidelines and therefore be `antidote: init at 1.8.6`
-
-Same goes for the PR title, but I fixed it myself.
+It's necessary for `testers.testVersion`
