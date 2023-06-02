@@ -1,46 +1,17 @@
-From: "figsoda" <figsoda@pm.me>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] relic: add version test
-Date: Fri, 02 Jun 2023 13:27:19 +0000
-Message-ID: <235586.patch.05fe7dd890b3@nixpkgs.nixlore.dev>
-In-Reply-To: <235586@nixpkgs.nixlore.dev>
-References: <235586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] virtualbox: 7.0.6 -> 7.0.8; fix kernel 6.3 module
+Date: Fri, 02 Jun 2023 13:31:50 +0000
+Message-ID: <235574.r1457460060@nixpkgs.nixlore.dev>
+In-Reply-To: <235574@nixpkgs.nixlore.dev>
+References: <235574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235586/commits/05fe7dd890b3f4a6b2646a394923de1da89a6e4a
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235574#pullrequestreview-1457460060
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/relic/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/tools/relic/default.nix b/pkgs/development/tools/relic/default.nix
-index bd10b3717601..8d5d9fb3231e 100644
---- a/pkgs/development/tools/relic/default.nix
-+++ b/pkgs/development/tools/relic/default.nix
-@@ -1,4 +1,9 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, testers
-+, relic
-+}:
- 
- buildGoModule rec {
-   pname = "relic";
-@@ -20,6 +25,12 @@ buildGoModule rec {
-     "-X=main.commit=${src.rev}"
-   ];
- 
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = relic;
-+    };
-+  };
-+
-   meta = with lib; {
-     homepage = "https://github.com/sassoftware/relic";
-     description = "A service and a tool for adding digital signatures to operating system packages for Linux and Windows";
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
