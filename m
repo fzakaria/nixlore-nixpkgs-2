@@ -1,15 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager does not display device information from pci.ids file
-Date: Mon, 29 May 2023 18:40:12 +0000
-Message-ID: <221592.closed.1685385612@nixpkgs.nixlore.dev>
-In-Reply-To: <221592@nixpkgs.nixlore.dev>
-References: <221592@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: entangle
+Date: Fri, 02 Jun 2023 14:25:29 +0000
+Message-ID: <221918.c1573826396@nixpkgs.nixlore.dev>
+In-Reply-To: <221918@nixpkgs.nixlore.dev>
+References: <221918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221592
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221918#issuecomment-1573826396
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Entangle now builds on channel `nixos-23.05` and `nixos-unstable`, please take a look. We can close this issue after making sure it's resolved.
