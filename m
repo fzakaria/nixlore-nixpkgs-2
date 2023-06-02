@@ -1,46 +1,57 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] cairo: fix build with newer clang
-Date: Fri, 02 Jun 2023 09:53:13 +0000
-Message-ID: <235556.patch.50f1dbc5ede0@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] darwin.adv_cmds: fix implicit int, which is an error in clang 16
+Date: Fri, 02 Jun 2023 09:53:14 +0000
+Message-ID: <235556.patch.56480a72c917@nixpkgs.nixlore.dev>
 In-Reply-To: <235556@nixpkgs.nixlore.dev>
 References: <235556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/50f1dbc5ede04954274d58aa1c21dfc0b2b0ad8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/56480a72c917b020ee8d1ae64f30ef349a513675
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fixed upstream, but it’s not included in a release yet.
 ---
- pkgs/development/libraries/cairo/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../darwin/apple-source-releases/adv_cmds/boot.nix         | 7 +++++++
+ .../darwin/apple-source-releases/adv_cmds/default.nix      | 2 ++
+ 2 files changed, 9 insertions(+)
 
-diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-index 70a59bfa0db7..f36adbda8920 100644
---- a/pkgs/development/libraries/cairo/default.nix
-+++ b/pkgs/development/libraries/cairo/default.nix
-@@ -63,6 +63,14 @@ in {
-       sha256 = "sha256-8G98nsPz3MLEWPDX9F0jKgXC4hC4NNdFQLSpmW3ay2s=";
-     })
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/boot.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/boot.nix
+index 910b42b0c9d4..7d1066a25915 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/boot.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/boot.nix
+@@ -32,6 +32,9 @@ in appleDerivation {
  
-+    # Fix clang build failures on newer LLVM versions
-+    # Upstream PR: https://gitlab.freedesktop.org/cairo/cairo/-/merge_requests/119
-+    (fetchpatch {
-+      name = "fix-types.patch";
-+      url = "https://gitlab.freedesktop.org/cairo/cairo/-/commit/38e486b34d435130f2fb38c429e6016c3c82cd53.patch";
-+      sha256 = "sha256-vmluOJSuTRiQHmbBBVCxOIkZ0O0ZEo0J4mgrUPn0SIo=";
-+    })
-+
-     # Fix unexpected color addition on grayscale images (usually text).
-     # Upstream fix: https://gitlab.freedesktop.org/cairo/cairo/-/merge_requests/114
-     # Can be removed after 1.18 release
-@@ -71,6 +79,7 @@ in {
-       url = "https://gitlab.freedesktop.org/cairo/cairo/-/commit/4f4d89506f58a64b4829b1bb239bab9e46d63727.diff";
-       sha256 = "sha256-mbTg67e7APfdELsuMAgXdY3xokWbGtHF7VDD5UyYqKM=";
-     })
-+
-   ];
+     substituteInPlace Makefile --replace perl true
  
-   outputs = [ "out" "dev" "devdoc" ];
++    substituteInPlace colldef.tproj/scan.l \
++      --replace 'static orderpass = 0;' 'static int orderpass = 0;'
++
+     for subproject in colldef mklocale monetdef msgdef numericdef timedef; do
+       substituteInPlace usr-share-locale.tproj/$subproject/BSDmakefile \
+         --replace /usr/share/locale "" \
+@@ -42,6 +45,10 @@ in appleDerivation {
+ 
+   preBuild = ''
+     cp -r --no-preserve=all ${recentAdvCmds}/colldef .
++
++    substituteInPlace colldef/scan.l \
++      --replace 'static orderpass = 0;' 'static int orderpass = 0;'
++
+     pushd colldef
+     mv locale/collate.h .
+     flex -t -8 -i scan.l > scan.c
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix
+index 9c7d4f7702fb..e44241171c60 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix
+@@ -6,6 +6,8 @@ appleDerivation {
+   patchPhase = ''
+     substituteInPlace adv_cmds.xcodeproj/project.pbxproj \
+       --replace '/usr/lib/libtermcap.dylib' 'libncurses.dylib'
++    substituteInPlace colldef/scan.l \
++      --replace 'static orderpass = 0;' 'static int orderpass = 0;'
+   '';
+ 
+   # pkill requires special private headers that are unavailable in
