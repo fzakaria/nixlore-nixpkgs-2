@@ -1,31 +1,31 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] libcap_ng: extract dev, man outputs
-Date: Fri, 02 Jun 2023 09:51:39 +0000
-Message-ID: <235556.patch.8b0cc0984332@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] soxr: extract dev output
+Date: Fri, 02 Jun 2023 09:51:40 +0000
+Message-ID: <235556.patch.a7853ab93a06@nixpkgs.nixlore.dev>
 In-Reply-To: <235556@nixpkgs.nixlore.dev>
 References: <235556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/8b0cc098433231837c24e94149e8da24af9be7c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/a7853ab93a06d5fe96ca77a17c5cbd422ea30a86
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libcap-ng/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/misc/audio/soxr/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/libcap-ng/default.nix b/pkgs/os-specific/linux/libcap-ng/default.nix
-index 1ba14c5f4714..0f60a8655ced 100644
---- a/pkgs/os-specific/linux/libcap-ng/default.nix
-+++ b/pkgs/os-specific/linux/libcap-ng/default.nix
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-vtb2hI4iuy+Dtfdksq7w7TkwVOgDqOOocRyyo55rSS0=";
-   };
- 
-+  outputs = [ "out" "dev" "man" ];
-+
-   configureFlags = [
-     "--without-python"
+diff --git a/pkgs/applications/misc/audio/soxr/default.nix b/pkgs/applications/misc/audio/soxr/default.nix
+index 45a5227404ce..604057ba65cb 100644
+--- a/pkgs/applications/misc/audio/soxr/default.nix
++++ b/pkgs/applications/misc/audio/soxr/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+     ./arm64-check.patch
    ];
+ 
+-  outputs = [ "out" "doc" ]; # headers are just two and very small
++  outputs = [ "out" "dev" "doc" ];
+ 
+   nativeBuildInputs = [ cmake ];
+ 
