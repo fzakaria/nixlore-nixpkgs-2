@@ -1,34 +1,34 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] browserpass: unpin go
-Date: Fri, 02 Jun 2023 09:24:37 +0000
-Message-ID: <235550.patch.62285feea632@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] cloudflare: unpin go
+Date: Fri, 02 Jun 2023 09:24:38 +0000
+Message-ID: <235550.patch.606c8cd7f2bf@nixpkgs.nixlore.dev>
 In-Reply-To: <235550@nixpkgs.nixlore.dev>
 References: <235550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235550/commits/62285feea632797d25426189ee8b7c0b21f82564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235550/commits/606c8cd7f2bf57d2519857142fbdb41a71c490ac
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d0df979436efb4dd24fe0ffffe787fd99b6191c)
+(cherry picked from commit 24e664996e704c8e0c9bda5ae5b0706bceb0dbed)
 ---
  pkgs/top-level/all-packages.nix | 4 +---
  1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 99124f634d40..871015b4d0cf 100644
+index 871015b4d0cf..afe5ed5bf482 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3646,9 +3646,7 @@ with pkgs;
+@@ -4258,9 +4258,7 @@ with pkgs;
  
-   gospider = callPackage ../tools/security/gospider { };
+   cloudbrute = callPackage ../tools/security/cloudbrute { };
  
--  browserpass = callPackage ../tools/security/browserpass {
+-  cloudflared = callPackage ../applications/networking/cloudflared {
 -    buildGoModule = buildGo119Module; # go 1.20 build failure
 -  };
-+  browserpass = callPackage ../tools/security/browserpass { };
++  cloudflared = callPackage ../applications/networking/cloudflared { };
  
-   passff-host = callPackage ../tools/security/passff-host { };
+   cloudflare-dyndns = callPackage ../applications/networking/cloudflare-dyndns { };
  
