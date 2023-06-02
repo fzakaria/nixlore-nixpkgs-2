@@ -1,31 +1,31 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] sord: extract "dev", "doc", "man" outputs
-Date: Fri, 02 Jun 2023 09:51:38 +0000
-Message-ID: <235556.patch.0bc3481a19fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] libcap_ng: extract dev, man outputs
+Date: Fri, 02 Jun 2023 09:51:39 +0000
+Message-ID: <235556.patch.8b0cc0984332@nixpkgs.nixlore.dev>
 In-Reply-To: <235556@nixpkgs.nixlore.dev>
 References: <235556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/0bc3481a19fb21404ba14a4d0eab8afd81052ed5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/8b0cc098433231837c24e94149e8da24af9be7c8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/sord/default.nix | 2 ++
+ pkgs/os-specific/linux/libcap-ng/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/sord/default.nix b/pkgs/development/libraries/sord/default.nix
-index efb8bf0b8952..54ae9261f810 100644
---- a/pkgs/development/libraries/sord/default.nix
-+++ b/pkgs/development/libraries/sord/default.nix
-@@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
-     hash = "sha256-S22Szpg6iXeana5t6EpbOtRstthgrJ4Z2cBrf7a9ZBk=";
+diff --git a/pkgs/os-specific/linux/libcap-ng/default.nix b/pkgs/os-specific/linux/libcap-ng/default.nix
+index 1ba14c5f4714..0f60a8655ced 100644
+--- a/pkgs/os-specific/linux/libcap-ng/default.nix
++++ b/pkgs/os-specific/linux/libcap-ng/default.nix
+@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-vtb2hI4iuy+Dtfdksq7w7TkwVOgDqOOocRyyo55rSS0=";
    };
  
-+  outputs = [ "out" "dev" "doc" "man" ];
++  outputs = [ "out" "dev" "man" ];
 +
-   nativeBuildInputs = [
-     doxygen
-     meson
+   configureFlags = [
+     "--without-python"
+   ];
