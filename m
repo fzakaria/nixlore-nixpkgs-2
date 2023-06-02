@@ -1,40 +1,44 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] usql: 0.14.6 -> 0.14.7
-Date: Fri, 02 Jun 2023 22:44:09 +0000
-Message-ID: <235665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] usql: 0.14.6 -> 0.14.7
+Date: Fri, 02 Jun 2023 22:44:10 +0000
+Message-ID: <235665.patch.c12c624739f4@nixpkgs.nixlore.dev>
+In-Reply-To: <235665@nixpkgs.nixlore.dev>
+References: <235665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235665/commits/c12c624739f42a7c01b22473de3df45475454353
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/xo/usql/compare/v0.14.6...v0.14.7
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235665
-base-commit: 6f77dbac7924a85c978242b434e3396837b82123
+ pkgs/applications/misc/usql/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/usql/default.nix b/pkgs/applications/misc/usql/default.nix
+index 8f6bbf7fd003..d25442dcf9b2 100644
+--- a/pkgs/applications/misc/usql/default.nix
++++ b/pkgs/applications/misc/usql/default.nix
+@@ -10,18 +10,18 @@
+ 
+ buildGoModule rec {
+   pname = "usql";
+-  version = "0.14.6";
++  version = "0.14.7";
+ 
+   src = fetchFromGitHub {
+     owner = "xo";
+     repo = "usql";
+     rev = "v${version}";
+-    hash = "sha256-RxnxF+KzRNPQ5w5zsk9g1tr557vGe7bi32pSiGL2rK8=";
++    hash = "sha256-iR+gRWSSxAudDewGBVlEQunFfodYFAuShVq2Z1rZ2k4=";
+   };
+ 
+   buildInputs = [ unixODBC icu ];
+ 
+-  vendorHash = "sha256-66HQNh8GNPGYsA4PXIij2PMUnj/SxLSQ/+5junR22UE=";
++  vendorHash = "sha256-teVsEVCaSn0/t79LIig3gTw5J8j2YTRx7CoWVDGwQNI=";
+   proxyVendor = true;
+ 
+   # Exclude broken impala & hive driver
