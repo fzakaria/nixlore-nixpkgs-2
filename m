@@ -1,43 +1,30 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/4]_ocamlPackages.vlq:_disable_for_OCaml_=E2=89=A5_5.0?=
-Date: Fri, 02 Jun 2023 09:04:49 +0000
-Message-ID: <235547.patch.4dd1c4628979@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/4]_ocamlPackages.wasm:_disable_for_OCaml_=E2=89=A5_5.0?=
+Date: Fri, 02 Jun 2023 09:04:50 +0000
+Message-ID: <235547.patch.fd2301c971c6@nixpkgs.nixlore.dev>
 In-Reply-To: <235547@nixpkgs.nixlore.dev>
 References: <235547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235547/commits/4dd1c4628979623b73ba513760a86be1b4f2866c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235547/commits/fd2301c971c613c3910410f1ae5188a7410dde82
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/vlq/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/wasm/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/ocaml-modules/vlq/default.nix b/pkgs/development/ocaml-modules/vlq/default.nix
-index 41991cbf7486..a6ba09ebc679 100644
---- a/pkgs/development/ocaml-modules/vlq/default.nix
-+++ b/pkgs/development/ocaml-modules/vlq/default.nix
-@@ -1,7 +1,10 @@
--{ lib, buildDunePackage, fetchurl
-+{ lib, buildDunePackage, fetchurl, ocaml
- , dune-configurator
- }:
+diff --git a/pkgs/development/ocaml-modules/wasm/default.nix b/pkgs/development/ocaml-modules/wasm/default.nix
+index 3af1bd00a19b..18d3d7795ac9 100644
+--- a/pkgs/development/ocaml-modules/wasm/default.nix
++++ b/pkgs/development/ocaml-modules/wasm/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, lib, fetchFromGitHub, ocaml, findlib, ocamlbuild }:
  
-+lib.throwIf (lib.versionAtLeast ocaml.version "5.0")
-+  "vlq is not available for OCaml ${ocaml.version}"
-+
- buildDunePackage rec {
-   pname = "vlq";
-   version = "0.2.1";
-@@ -11,8 +14,6 @@ buildDunePackage rec {
-     sha256 = "02wr9ph4q0nxmqgbc67ydf165hmrdv9b655krm2glc3ahb6larxi";
-   };
+ if lib.versionOlder ocaml.version "4.08"
++|| lib.versionAtLeast ocaml.version "5.0"
+ then throw "wasm is not available for OCaml ${ocaml.version}"
+ else
  
--  useDune2 = true;
--
-   buildInputs = [ dune-configurator ];
- 
-   meta = {
