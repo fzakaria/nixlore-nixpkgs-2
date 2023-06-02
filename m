@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] please-cli: init at 0.3.0
-Date: Fri, 02 Jun 2023 08:38:04 +0000
-Message-ID: <234428.rc1214092285@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jun 2023 08:43:47 +0000
+Message-ID: <234428.rc1214097860@nixpkgs.nixlore.dev>
 In-Reply-To: <234428.rc1213289252@nixpkgs.nixlore.dev>
 References: <234428@nixpkgs.nixlore.dev> <234428.rc1213289252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234428#discussion_r1214092285
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234428#discussion_r1214097860
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  please-cli = callPackage ../applications/misc/please-cli { };
 
-> I guess we can consider this as resolved.
+![image](https://github.com/NixOS/nixpkgs/assets/252042/3e4c44e9-6a6e-401a-8275-e4a564f40473)
 
-No, this was not resolved.
-
-The directory is fine but new entries should not be appended because if everyone would do that we would have constant merge conflicts.
+This looks at the right place to me, what's wrong there?
