@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qemu-vm: improve comments and option descriptions
-Date: Fri, 02 Jun 2023 13:34:49 +0000
-Message-ID: <235295.merged.1685712889@nixpkgs.nixlore.dev>
-In-Reply-To: <235295@nixpkgs.nixlore.dev>
-References: <235295@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Linux (RISCV)
+Date: Fri, 02 Jun 2023 13:48:17 +0000
+Message-ID: <235526.c1573769848@nixpkgs.nixlore.dev>
+In-Reply-To: <235526@nixpkgs.nixlore.dev>
+References: <235526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235295
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235526#issuecomment-1573769848
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0902958046e3acadf9e82db2f70e423ff65fb1c5.
+Likely the same issue fixed in https://lore.kernel.org/all/20230326153412.63128-1-hi@alyssa.is/, you can try applying the linked patch.
