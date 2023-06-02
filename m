@@ -1,40 +1,15 @@
-From: "pcs3rd" <pcs3rd@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] [Backport release-23.05] Add packages
-Date: Fri, 02 Jun 2023 20:10:29 +0000
-Message-ID: <235645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel: 7.14.1 -> 7.14.2
+Date: Fri, 02 Jun 2023 20:14:19 +0000
+Message-ID: <235619.merged.1685736859@nixpkgs.nixlore.dev>
+In-Reply-To: <235619@nixpkgs.nixlore.dev>
+References: <235619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235645
-X-GitHub-Login: pcs3rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235619
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add animated Firewatch and Lakeside wallpapers from https://github.com/manishprivet/dynamic-gnome-wallpapers under added pkgs/desktops/gnome/artwork/firewatch.nix and pkgs/desktops/gnome/artwork/lakeside.nix
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/235645
-base-commit: dd1ec9047aaf2fb91fb78556eb689658ce1b3f25
+Merged into master as 63f9baa8be50187795c146ec9eeee325f4bd7feb.
