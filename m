@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vdot0x23" <vdot0x23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jpexs: 15.0.0 -> 18.4.1
-Date: Fri, 02 Jun 2023 17:00:12 +0000
-Message-ID: <233482.rc1214611883@nixpkgs.nixlore.dev>
-In-Reply-To: <233482.patch.916f9bcaee1e@nixpkgs.nixlore.dev>
-References: <233482@nixpkgs.nixlore.dev> <233482.patch.916f9bcaee1e@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jun 2023 17:51:56 +0000
+Message-ID: <233482.rc1214655611@nixpkgs.nixlore.dev>
+In-Reply-To: <233482.rc1214611883@nixpkgs.nixlore.dev>
+References: <233482@nixpkgs.nixlore.dev> <233482.rc1214611883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233482#discussion_r1214611883
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233482#discussion_r1214655611
+X-GitHub-Login: vdot0x23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,7 +23,4 @@ Content-Transfer-Encoding: 8bit
 >    src = fetchzip {
 >      url = "${meta.homepage}/releases/download/version${version}/ffdec_${version}.zip";
 
-```suggestion
-    url = "https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version${version}/ffdec_${version}.zip";
-```
-because we might change the homepage in the future
+Okay, done!
