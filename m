@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixStatic broken on aarch64-linux
-Date: Wed, 31 May 2023 23:44:28 +0000
-Message-ID: <209834.c1571101324@nixpkgs.nixlore.dev>
-In-Reply-To: <209834@nixpkgs.nixlore.dev>
-References: <209834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] donkey: init at 1.2.0
+Date: Fri, 02 Jun 2023 17:42:15 +0000
+Message-ID: <210036.merged.1685727735@nixpkgs.nixlore.dev>
+In-Reply-To: <210036@nixpkgs.nixlore.dev>
+References: <210036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209834#issuecomment-1571101324
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210036
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds with latest master
-
-`nix build github:nixos/nixpkgs?rev=4c042866938cfef3dfb2b58e21319874cdeb8f4d#nixStatic`
+Merged into master as bf3b1183bf97952303b60862ec5a1a34ccd9a72e.
