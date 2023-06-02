@@ -1,17 +1,31 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] docker_24: init at 24.0.5
-Date: Thu, 01 Jun 2023 15:57:19 +0000
-Message-ID: <225309.c1572318349@nixpkgs.nixlore.dev>
-In-Reply-To: <225309@nixpkgs.nixlore.dev>
-References: <225309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] basecamp: init at 2.3.8
+Date: Fri, 02 Jun 2023 19:50:32 +0000
+Message-ID: <225256.rc1214768675@nixpkgs.nixlore.dev>
+In-Reply-To: <225256.patch.af7cecd655f5@nixpkgs.nixlore.dev>
+References: <225256@nixpkgs.nixlore.dev> <225256.patch.af7cecd655f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225309#issuecomment-1572318349
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225256#discussion_r1214768675
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the state of this one and if there's anything that can help to kick this one forward?
+> diff --git a/pkgs/applications/misc/basecamp/default.nix b/pkgs/applications/misc/basecamp/default.nix
+> @@ -0,0 +1,42 @@
+> +{ lib
+> +, fetchurl
+> +, undmg
+> +, stdenv
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-It's been stuck behind my time schedule and https://gist.github.com/mikroskeem/14c8f08ac8ad14e3f4f889f9d5a2b427
+I think we should use the `finalAttrs` pattern here.
+
+Let me share a couple of useful links regarding this:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
