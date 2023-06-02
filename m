@@ -1,8 +1,8 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add Docker Desktop
-Date: Fri, 02 Jun 2023 17:05:24 +0000
-Message-ID: <165363.closed.1685725524@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jun 2023 17:05:27 +0000
+Message-ID: <165363.reopened.1685725527@nixpkgs.nixlore.dev>
 In-Reply-To: <165363@nixpkgs.nixlore.dev>
 References: <165363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
