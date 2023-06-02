@@ -1,34 +1,33 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] pkg-config: fix build with newer clang
-Date: Fri, 02 Jun 2023 09:53:11 +0000
-Message-ID: <235556.patch.b9d1dde37ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3Packages.poetry-core: fix build with newer clang
+Date: Fri, 02 Jun 2023 09:53:12 +0000
+Message-ID: <235556.patch.db33597286f6@nixpkgs.nixlore.dev>
 In-Reply-To: <235556@nixpkgs.nixlore.dev>
 References: <235556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/b9d1dde37ba8f039c28b3d38e85aa3c919740a2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/db33597286f6e47a6936e6888b78ea14252c511a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building pkg-config with newer versions of clang fails in the vendored
-glib due to an incompatible conversion.ZZ
+Silence an integer conversion warning that newer clangs issue, causing
+the build to fail.
 ---
- pkgs/development/tools/misc/pkg-config/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/poetry-core/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/pkg-config/default.nix b/pkgs/development/tools/misc/pkg-config/default.nix
-index d4feca6dfe6e..b883dab6cc14 100644
---- a/pkgs/development/tools/misc/pkg-config/default.nix
-+++ b/pkgs/development/tools/misc/pkg-config/default.nix
-@@ -35,6 +35,9 @@ stdenv.mkDerivation rec {
-          "ac_cv_func_posix_getgrgid_r=yes"
-        ];
+diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
+index 9e7e7bd978ff..daf45528202f 100644
+--- a/pkgs/development/python-modules/poetry-core/default.nix
++++ b/pkgs/development/python-modules/poetry-core/default.nix
+@@ -73,6 +73,8 @@ buildPythonPackage rec {
+     "poetry"
+   ];
  
-+  # Silence "incompatible integer to pointer conversion passing 'gsize'" when building with Clang.
 +  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-int-conversion";
 +
-   enableParallelBuilding = true;
-   doCheck = true;
- 
+   meta = with lib; {
+     changelog = "https://github.com/python-poetry/poetry-core/blob/${src.rev}/CHANGELOG.md";
+     description = "Core utilities for Poetry";
