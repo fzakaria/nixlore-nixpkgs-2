@@ -1,46 +1,22 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxc: 6.1.0 -> 6.2.0
-Date: Fri, 02 Jun 2023 14:43:28 +0000
-Message-ID: <235601.patch.cbc146cf9320@nixpkgs.nixlore.dev>
-In-Reply-To: <235601@nixpkgs.nixlore.dev>
-References: <235601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbovnc: 3.0.1 -> 3.0.3
+Date: Fri, 02 Jun 2023 14:46:32 +0000
+Message-ID: <235599.rc1214474781@nixpkgs.nixlore.dev>
+In-Reply-To: <235599.patch.e470bc2b4832@nixpkgs.nixlore.dev>
+References: <235599@nixpkgs.nixlore.dev> <235599.patch.e470bc2b4832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235601/commits/cbc146cf93208e6aede09f64b9b7f8c0931918d0
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235599#discussion_r1214474781
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libxc/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/admin/turbovnc/default.nix b/pkgs/tools/admin/turbovnc/default.nix
+> @@ -17,6 +17,7 @@
+>  , openssl
+>  , pam
+>  , perl
+> +, pkgconfig
 
-diff --git a/pkgs/development/libraries/libxc/default.nix b/pkgs/development/libraries/libxc/default.nix
-index c8cbf8aa6c10..71dedb8346a5 100644
---- a/pkgs/development/libraries/libxc/default.nix
-+++ b/pkgs/development/libraries/libxc/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libxc";
--  version = "6.1.0";
-+  version = "6.2.0";
- 
-   src = fetchFromGitLab {
-     owner = "libxc";
-     repo = "libxc";
-     rev = version;
--    hash = "sha256-PqKqZbL9Y7lKu7tKo+DfAhoEeFSsYWEcwiFX41VhRIs=";
-+    hash = "sha256-VILqlvACQyccaXXS+UE25+LzE74+52pI66RUrVS0esI=";
-   };
- 
-   nativeBuildInputs = [ perl cmake gfortran ];
-@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DENABLE_FORTRAN=ON"
-     "-DBUILD_SHARED_LIBS=ON"
-+    "-DENABLE_XHOST=OFF"
-     # Force compilation of higher derivatives
-     "-DDISABLE_VXC=0"
-     "-DDISABLE_FXC=0"
+Is this `pkg-config`?
