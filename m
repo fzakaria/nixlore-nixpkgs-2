@@ -1,41 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.home-assistant-chip-clusters: 2023.5.3 -> 2023.6.0
-Date: Fri, 02 Jun 2023 18:34:51 +0000
-Message-ID: <235634.patch.3438a1987247@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.python-matter-server: 3.4.2 -> 3.5.2
+Date: Fri, 02 Jun 2023 18:34:52 +0000
+Message-ID: <235634.patch.a97882097305@nixpkgs.nixlore.dev>
 In-Reply-To: <235634@nixpkgs.nixlore.dev>
 References: <235634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235634/commits/3438a1987247177859db6193d53731647a1bc69a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235634/commits/a978820973054bd083a96f833322321dc19a2e0b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/chip-wheels/releases/tag/2023.6.0
+https://github.com/home-assistant-libs/python-matter-server/releases/tag/3.5.0
+https://github.com/home-assistant-libs/python-matter-server/releases/tag/3.5.1
+https://github.com/home-assistant-libs/python-matter-server/releases/tag/3.5.2
 ---
- .../python-modules/home-assistant-chip-clusters/default.nix   | 4 ++--
+ .../python-modules/python-matter-server/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/home-assistant-chip-clusters/default.nix b/pkgs/development/python-modules/home-assistant-chip-clusters/default.nix
-index 663d4e4c0b3b..d91b01f52cc9 100644
---- a/pkgs/development/python-modules/home-assistant-chip-clusters/default.nix
-+++ b/pkgs/development/python-modules/home-assistant-chip-clusters/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
+index 1f7722ec4207..422c38aa517e 100644
+--- a/pkgs/development/python-modules/python-matter-server/default.nix
++++ b/pkgs/development/python-modules/python-matter-server/default.nix
+@@ -27,7 +27,7 @@
  
  buildPythonPackage rec {
-   pname = "home-assistant-chip-clusters";
--  version = "2023.5.3";
-+  version = "2023.6.0";
-   format = "wheel";
+   pname = "python-matter-server";
+-  version = "3.4.2";
++  version = "3.5.2";
+   format = "pyproject";
  
-   src = fetchPypi {
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     pname = "home_assistant_chip_clusters";
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-g3Hj21UPkHKKRXPewKLivWaUn1kXnVebayJYOmZfLBY=";
-+    hash = "sha256-8LYB3BEDHOj6ItfFRK7ewbhjN604xXKY0YlymNjEO+g=";
+   disabled = pythonOlder "3.10";
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "python-matter-server";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-C46GrCoilOYVZvuvYIOwyJM16tpJtm8cknqdAzhew7I=";
++    hash = "sha256-sLVKhQIqJanvupfkJSLObHTiyGE+PP8UdQR2my1azUA=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
