@@ -1,65 +1,40 @@
-From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gst_all_1.gst-plugins-bad: add opencvSupport option
-Date: Thu, 01 Jun 2023 23:58:25 +0000
-Message-ID: <235481.patch.42abe23c1354@nixpkgs.nixlore.dev>
-In-Reply-To: <235481@nixpkgs.nixlore.dev>
-References: <235481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging-23.05] cups: Apply patch for CVE-2023-32324
+Date: Fri, 02 Jun 2023 00:11:22 +0000
+Message-ID: <235482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235481/commits/42abe23c135498bef5134547d8ee8f5a8841a0e1
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235482
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gst-plugins-bad is used by a lot of packages, and opencv has `enableCuda` option. Forcing people to only use opencv when necessary reduces rebuild size when `config.cudaSupport = true`
----
- pkgs/development/libraries/gstreamer/bad/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Backport #235373 and [2.4.3](https://github.com/OpenPrinting/cups/releases/tag/v2.4.3) security fixes.
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index ccfbd892a97d..e05e446a9418 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -14,6 +14,8 @@
- , enableZbar ? false
- , faacSupport ? false
- , faac
-+, opencvSupport ? false
-+, opencv4
- , faad2
- , ldacbt
- , libass
-@@ -54,7 +56,6 @@
- , libusb1
- , neon
- , openal
--, opencv4
- , openexr_3
- , openh264
- , libopenmpt
-@@ -171,7 +172,6 @@ stdenv.mkDerivation rec {
-     libusb1
-     neon
-     openal
--    opencv4
-     openexr_3
-     openh264
-     rtmpdump
-@@ -192,6 +192,8 @@ stdenv.mkDerivation rec {
-     libfreeaptx
-     zxing-cpp
-     usrsctp
-+  ] ++ lib.optionals opencvSupport [
-+    opencv4
-   ] ++ lib.optionals enableZbar [
-     zbar
-   ] ++ lib.optionals faacSupport [
-@@ -292,6 +294,7 @@ stdenv.mkDerivation rec {
-     "-Dgs=disabled" # depends on `google-cloud-cpp`
-     "-Donnx=disabled" # depends on `libonnxruntime` not packaged in nixpkgs as of writing
-     "-Dopenaptx=enabled" # since gstreamer-1.20.1 `libfreeaptx` is supported for circumventing the dubious license conflict with `libopenaptx`
-+    "-Dopencv=${if opencvSupport then "enabled" else "disabled"}" # Reduces rebuild size when `config.cudaSupport = true`
-     "-Dmicrodns=${if microdnsSupport then "enabled" else "disabled"}"
-     "-Dbluez=${if bluezSupport then "enabled" else "disabled"}"
-     (lib.mesonEnable "doc" enableDocumentation)
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235482
+base-commit: a60b1e5c4807c6cca1952fefa0a895dc846fdb9b
