@@ -1,40 +1,32 @@
-From: "mart-w" <mart-w@users.noreply.github.com>
+From: "Martin Wurm" <git@mart-w.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/syncthing: Remove unnecessary patch note
-Date: Fri, 02 Jun 2023 23:42:25 +0000
-Message-ID: <235672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/syncthing: Remove unnecessary patch note
+Date: Fri, 02 Jun 2023 23:42:26 +0000
+Message-ID: <235672.patch.22513042e6c2@nixpkgs.nixlore.dev>
+In-Reply-To: <235672@nixpkgs.nixlore.dev>
+References: <235672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235672/commits/22513042e6c2905f3f749088a2c4aaeb650a1716
 X-GitHub-Login: mart-w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The breaking change mentioned in this patch note has been reverted for now, see #226088.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The breaking change in this patch note has been reverted for now, see #226088.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235672
-base-commit: 5704f71613f4d3b1e53605163ff63ca0a5bccedd
+ nixos/doc/manual/release-notes/rl-2305.section.md | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index ec524965d73d..91524cad743d 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -192,8 +192,6 @@ In addition to numerous new and updated packages, this release has the following
+   };
+   ```
+ 
+-- Many `services.syncthing` options have been moved to `services.syncthing.settings`, as part of [RFC 42](https://github.com/NixOS/rfcs/pull/42)'s implementation, see [#226088](https://github.com/NixOS/nixpkgs/pull/226088).
+-
+ - `podman` now uses the `netavark` network stack. Users will need to delete all of their local containers, images, volumes, etc, by running `podman system reset --force` once before upgrading their systems.
+ 
+ - `git-bug` has been updated to at least version 0.8.0, which includes backwards incompatible changes. The `git-bug-migration` package can be used to upgrade existing repositories.
