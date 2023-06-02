@@ -1,17 +1,15 @@
-From: "kouyk" <kouyk@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains.gateway: 2023.1.1 -> 2023.1.2
-Date: Fri, 02 Jun 2023 13:08:37 +0000
-Message-ID: <235549.r1457394221@nixpkgs.nixlore.dev>
-In-Reply-To: <235549@nixpkgs.nixlore.dev>
-References: <235549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmocka: 1.1.6 -> 1.1.7
+Date: Fri, 02 Jun 2023 13:09:12 +0000
+Message-ID: <235276.merged.1685711352@nixpkgs.nixlore.dev>
+In-Reply-To: <235276@nixpkgs.nixlore.dev>
+References: <235276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235549#pullrequestreview-1457394221
-X-GitHub-Login: kouyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235276
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kouyk <kouyk@users.noreply.github.com>
+Merged into staging as e220f18b46dba9efa1dfed7942c583bfa8cda946.
