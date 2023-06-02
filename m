@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-nextcloud-exporter: 0.6.0 -> 0.6.1
-Date: Fri, 02 Jun 2023 13:11:55 +0000
-Message-ID: <235525.merged.1685711515@nixpkgs.nixlore.dev>
-In-Reply-To: <235525@nixpkgs.nixlore.dev>
-References: <235525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.52.2 -> 1.53.1
+Date: Fri, 02 Jun 2023 13:12:30 +0000
+Message-ID: <235552.r1457404835@nixpkgs.nixlore.dev>
+In-Reply-To: <235552@nixpkgs.nixlore.dev>
+References: <235552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235525
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235552#pullrequestreview-1457404835
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14e0f1fa3ccaff903652f0d82ab0658bee2c491a.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
