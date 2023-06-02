@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeplane: 1.9.14 -> 1.10.5; refactor
-Date: Sun, 28 May 2023 22:49:22 +0000
-Message-ID: <202372.c1566291231@nixpkgs.nixlore.dev>
-In-Reply-To: <202372@nixpkgs.nixlore.dev>
-References: <202372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] has: init at 1.4.0
+Date: Fri, 02 Jun 2023 17:12:36 +0000
+Message-ID: <202338.rc1214623898@nixpkgs.nixlore.dev>
+In-Reply-To: <202338.patch.7b006dd9b84d@nixpkgs.nixlore.dev>
+References: <202338@nixpkgs.nixlore.dev> <202338.patch.7b006dd9b84d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202372#issuecomment-1566291231
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202338#discussion_r1214623898
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/misc/has/default.nix b/pkgs/applications/misc/has/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib, stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
 
-https://discourse.nixos.org/t/prs-in-distress/3604/60
+I think we should use the `finalAttrs` pattern here.
+
+Let me share a couple of useful links regarding this:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
+
+Cheers.
