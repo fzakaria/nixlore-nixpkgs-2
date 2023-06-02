@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pantheon.elementary-videos: 2.9.0 -> 2.9.1
-Date: Fri, 02 Jun 2023 04:16:20 +0000
-Message-ID: <235514.patch.a0abecc34a82@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pantheon.elementary-default-settings: 7.0.1 -> 7.0.2
+Date: Fri, 02 Jun 2023 04:16:21 +0000
+Message-ID: <235514.patch.45a4309e10b0@nixpkgs.nixlore.dev>
 In-Reply-To: <235514@nixpkgs.nixlore.dev>
 References: <235514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235514/commits/a0abecc34a829886a9992f5379422d3a121b1328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235514/commits/45a4309e10b0719c5165fbd7cdd403ee3a5cceb7
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/videos/releases/tag/2.9.1
+https://github.com/elementary/default-settings/releases/tag/7.0.2
 ---
- pkgs/desktops/pantheon/apps/elementary-videos/default.nix | 4 ++--
+ .../pantheon/desktop/elementary-default-settings/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-videos/default.nix b/pkgs/desktops/pantheon/apps/elementary-videos/default.nix
-index 8335bac3a9d6..7bdcd1dbac98 100644
---- a/pkgs/desktops/pantheon/apps/elementary-videos/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-videos/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
+index e02129cc8c08..6958547899fa 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-videos";
--  version = "2.9.0";
-+  version = "2.9.1";
+   pname = "elementary-default-settings";
+-  version = "7.0.1";
++  version = "7.0.2";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "videos";
+     repo = "default-settings";
      rev = version;
--    sha256 = "sha256-QQcuhYe3/ZMqQEFJS72+vr1AzJC9Y7mr5Fa5yFsNYIc=";
-+    sha256 = "sha256-G961ndONwHiqdeO26Ulxkg71ByfdFMAV35VFzu4TQ3M=";
+-    sha256 = "sha256-RPnERK93GCfWyw1sIW5BitCIo11/t1koV4r1+NF5NdI=";
++    sha256 = "sha256-YFI1UM7CxjYkoIhSg9Fn81Ze6DX7D7p89xibk7ik8bI=";
    };
  
    nativeBuildInputs = [
