@@ -1,15 +1,17 @@
-From: "Chickensoupwithrice" <Chickensoupwithrice@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/freshrss: Wait after network and database
-Date: Fri, 02 Jun 2023 04:39:21 +0000
-Message-ID: <231447.c1573134207@nixpkgs.nixlore.dev>
-In-Reply-To: <231447@nixpkgs.nixlore.dev>
-References: <231447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weave-gitops: init at 0.23.0
+Date: Fri, 02 Jun 2023 08:11:06 +0000
+Message-ID: <231426.c1573332984@nixpkgs.nixlore.dev>
+In-Reply-To: <231426@nixpkgs.nixlore.dev>
+References: <231426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231447#issuecomment-1573134207
-X-GitHub-Login: Chickensoupwithrice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231426#issuecomment-1573332984
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I accidentally added more reviewers while updating the branch, my apologies
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2295
