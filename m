@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-oauth: init at 0.7.0
-Date: Fri, 02 Jun 2023 13:16:45 +0000
-Message-ID: <235464.c1573720513@nixpkgs.nixlore.dev>
-In-Reply-To: <235464@nixpkgs.nixlore.dev>
-References: <235464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghorg: 1.9.4 -> 1.9.5
+Date: Fri, 02 Jun 2023 13:21:45 +0000
+Message-ID: <235541.r1457431331@nixpkgs.nixlore.dev>
+In-Reply-To: <235541@nixpkgs.nixlore.dev>
+References: <235541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235464#issuecomment-1573720513
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235541#pullrequestreview-1457431331
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2296
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
