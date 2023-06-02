@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: diffoscope: building suggests to adding "tools" to allowUnfreePredicate
-Date: Fri, 02 Jun 2023 17:51:19 +0000
-Message-ID: <233278.closed.1685728279@nixpkgs.nixlore.dev>
-In-Reply-To: <233278@nixpkgs.nixlore.dev>
-References: <233278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailctl: init at 0.8.8
+Date: Fri, 02 Jun 2023 17:57:37 +0000
+Message-ID: <233295.rc1214660318@nixpkgs.nixlore.dev>
+In-Reply-To: <233295.patch.49de589aea50@nixpkgs.nixlore.dev>
+References: <233295@nixpkgs.nixlore.dev> <233295.patch.49de589aea50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233278
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233295#discussion_r1214660318
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/networking/mailctl/default.nix b/pkgs/tools/networking/mailctl/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    time
+> +    twain
+> +    utf8-string
+> +    warp
+> +    yaml
+> +  ];
+> +
+> +  description = "OAuth2 tool for mail clients";
+
+Looks like all these attributes needs to be nested in a `meta` attribute.
