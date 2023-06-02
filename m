@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] [Backport release-23.05] treewide: unpin go
-Date: Fri, 02 Jun 2023 09:24:25 +0000
-Message-ID: <235550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] treewide: unpin go
+Date: Fri, 02 Jun 2023 09:24:26 +0000
+Message-ID: <235467.c1573428362@nixpkgs.nixlore.dev>
+In-Reply-To: <235467@nixpkgs.nixlore.dev>
+References: <235467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235467#issuecomment-1573428362
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #235467.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/235550
-base-commit: 31e0721cedfc237ea50a6f3952921306c6e77aaf
+Successfully created backport PR for `release-23.05`:
+- #235550
