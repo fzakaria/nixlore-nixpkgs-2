@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] patchance, raysession: provide libjack2 at runtime
-Date: Wed, 31 May 2023 23:03:19 +0000
-Message-ID: <224153.c1571076209@nixpkgs.nixlore.dev>
-In-Reply-To: <224153@nixpkgs.nixlore.dev>
-References: <224153@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
+Date: Fri, 02 Jun 2023 10:34:57 +0000
+Message-ID: <224457.c1573517430@nixpkgs.nixlore.dev>
+In-Reply-To: <224457@nixpkgs.nixlore.dev>
+References: <224457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224153#issuecomment-1571076209
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1573517430
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/help-fixing-raysession-package/28606/1
+NixOS 23.05 has been released: https://discourse.nixos.org/t/nixos-23-05-released/28649 ! Thank you to everyone who answered here and helped us to drive this process. See you at the next release!
