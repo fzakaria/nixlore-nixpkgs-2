@@ -1,20 +1,17 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild / can't activate new config, bootctl fails due to buggy EFI.
-Date: Fri, 02 Jun 2023 21:45:14 +0000
-Message-ID: <221246.c1574350308@nixpkgs.nixlore.dev>
-In-Reply-To: <221246@nixpkgs.nixlore.dev>
-References: <221246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/matrix-synapse: Allow passing extras, discover extras from config
+Date: Fri, 02 Jun 2023 23:54:47 +0000
+Message-ID: <221318.c1574445198@nixpkgs.nixlore.dev>
+In-Reply-To: <221318@nixpkgs.nixlore.dev>
+References: <221318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221246#issuecomment-1574350308
-X-GitHub-Login: MaxHearnden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318#issuecomment-1574445198
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is potentially https://github.com/systemd/systemd/issues/25359.
+Saving the release notes entry here.
 
-The user is using a nixpkgs repository which has systemd 251.12 which does not have https://github.com/systemd/systemd/pull/25368 (v253).
-
-The user could update to 23.05 (`sudo nix-channel --add https://nixos.org/channels/nixos-23.05 nixos`) then run `nixos-rebuild switch --upgrade` which would use systemd 253 to install the bootloader.
-The user could also run `nixos-rebuild switch --install-bootloader` which would avoid https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py#L262.
+> - The `matrix-synapse` package does not accept the `enableSystemd` and `enableRedis` arguments anymore. All extras can now instead be configured from [`services.matrix-synapse.extras`](#opt-services.matrix-synapse.extras). Most of them will automatically be discovered and installed, when the relevant configuration sections are present.
