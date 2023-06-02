@@ -1,61 +1,42 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cage: don't need wlroots-0_14.patch
-Date: Fri, 02 Jun 2023 05:17:06 +0000
-Message-ID: <235519.patch.cc7905750d9b@nixpkgs.nixlore.dev>
-In-Reply-To: <235519@nixpkgs.nixlore.dev>
-References: <235519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arti: 1.1.4 -> 1.1.5
+Date: Fri, 02 Jun 2023 05:19:39 +0000
+Message-ID: <235520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235519/commits/cc7905750d9b4788a15afe2a195fd763cb18ed4f
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235520
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/cage/wlroots-0_14.patch   | 36 -------------------
- 1 file changed, 36 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/cage/wlroots-0_14.patch
+Diff: https://gitlab.torproject.org/tpo/core/arti/-/compare/arti-v1.1.4...arti-v1.1.5
 
-diff --git a/pkgs/applications/window-managers/cage/wlroots-0_14.patch b/pkgs/applications/window-managers/cage/wlroots-0_14.patch
-deleted file mode 100644
-index 2e56835f4fcd..000000000000
---- a/pkgs/applications/window-managers/cage/wlroots-0_14.patch
-+++ /dev/null
-@@ -1,36 +0,0 @@
--From 9a4523d47efeafd674d419169fe161e5a3b31cb3 Mon Sep 17 00:00:00 2001
--From: Jan Beich <jbeich@FreeBSD.org>
--Date: Thu, 3 Jun 2021 17:53:11 +0000
--Subject: [PATCH 1/3] view: chase swaywm/wlroots@9e58301df7f0
--
--view.c:238:52: error: no member named 'subsurfaces' in 'struct wlr_surface'
--        wl_list_for_each (subsurface, &view->wlr_surface->subsurfaces, parent_link) {
--                                       ~~~~~~~~~~~~~~~~~  ^
--/usr/include/wayland-util.h:443:30: note: expanded from macro 'wl_list_for_each'
--        for (pos = wl_container_of((head)->next, pos, member);  \
--                                    ^~~~
--/usr/include/wayland-util.h:409:32: note: expanded from macro 'wl_container_of'
--        (__typeof__(sample))((char *)(ptr) -                            \
--                                      ^~~
--
--Based on https://github.com/swaywm/sway/commit/3162766eef14
-----
-- view.c | 5 ++++-
-- 1 file changed, 4 insertions(+), 1 deletion(-)
--
--diff --git a/view.c b/view.c
--index b9ba9c2..3f3b0ed 100644
----- a/view.c
--+++ b/view.c
--@@ -235,7 +235,10 @@ view_map(struct cg_view *view, struct wlr_surface *surface)
-- 	view->wlr_surface = surface;
-- 
-- 	struct wlr_subsurface *subsurface;
---	wl_list_for_each (subsurface, &view->wlr_surface->subsurfaces, parent_link) {
--+	wl_list_for_each (subsurface, &view->wlr_surface->subsurfaces_below, parent_link) {
--+		subsurface_create(view, subsurface);
--+	}
--+	wl_list_for_each (subsurface, &view->wlr_surface->subsurfaces_above, parent_link) {
-- 		subsurface_create(view, subsurface);
-- 	}
-- 
+Changelog: https://gitlab.torproject.org/tpo/core/arti/-/raw/arti-v1.1.5/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235520
+base-commit: 95be94370d09f97f6af6a1df1eb9649b5260724e
