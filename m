@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weave-gitops: init at 0.23.0
-Date: Fri, 02 Jun 2023 08:11:06 +0000
-Message-ID: <231426.c1573332984@nixpkgs.nixlore.dev>
-In-Reply-To: <231426@nixpkgs.nixlore.dev>
-References: <231426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdkmanager: init at 0.6.5
+Date: Fri, 02 Jun 2023 08:41:36 +0000
+Message-ID: <231324.merged.1685695296@nixpkgs.nixlore.dev>
+In-Reply-To: <231324@nixpkgs.nixlore.dev>
+References: <231324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231426#issuecomment-1573332984
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231324
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2295
+Merged into master as 6ed6584568b0a873976c6feeaccf298123926485.
