@@ -1,23 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/garage: allow unsafe replication modes, restart on config change
-Date: Fri, 02 Jun 2023 16:11:53 +0000
-Message-ID: <235440.rc1214568639@nixpkgs.nixlore.dev>
-In-Reply-To: <235440.rc1214297298@nixpkgs.nixlore.dev>
-References: <235440@nixpkgs.nixlore.dev> <235440.rc1214297298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_16: 16.0.1 -> 16.0.5
+Date: Fri, 02 Jun 2023 16:23:23 +0000
+Message-ID: <235219.c1574005931@nixpkgs.nixlore.dev>
+In-Reply-To: <235219@nixpkgs.nixlore.dev>
+References: <235219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235440#discussion_r1214568639
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235219#issuecomment-1574005931
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
-> @@ -49,7 +49,7 @@ in
->  
->            replication_mode = mkOption {
->              default = "none";
-> -            type = types.enum ([ "none" "1" "2" "3" 1 2 3 ]);
-> +            type = types.enum ([ "none" "1" "2" "3" "2-dangerous" "3-dangerous" 1 2 3 ]);
+Bumping to 16.0.5, which was just released and will be the final point release on the 16 branch. This will unblock #235216 once landed.
 
-Good shout!
+Also, retargeting to `staging-next` to try to catch the #235556 train. Could also retarget to master, but it'd be good to unbreak what's a little broken with emscripten 3.1.39 on staging-next.
