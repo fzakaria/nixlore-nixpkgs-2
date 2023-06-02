@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualbox: 7.0.6 -> 7.0.8; fix kernel 6.3 module
-Date: Fri, 02 Jun 2023 11:52:53 +0000
-Message-ID: <232770.c1573611618@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jun 2023 11:56:23 +0000
+Message-ID: <232770.c1573615611@nixpkgs.nixlore.dev>
 In-Reply-To: <232770@nixpkgs.nixlore.dev>
 References: <232770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232770#issuecomment-1573611618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232770#issuecomment-1573615611
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,12 +35,7 @@ Result of `nixpkgs-review pr 232770` run on x86_64-linux [1](https://github.com/
 - linuxPackages_hardkernel_latest.virtualbox
 - linuxPackages_hardkernel_latest.virtualboxGuestAdditions
 
-  2 packages failed to build:
-
-- virtualboxWithExtpack
-- virtualboxWithExtpack.modsrc
-
-  41 packages built:
+  43 packages built:
 
 - linuxKernel.packages.linux_4_14.virtualbox
 - linuxKernel.packages.linux_4_14.virtualboxGuestAdditions
@@ -83,3 +78,5 @@ Result of `nixpkgs-review pr 232770` run on x86_64-linux [1](https://github.com/
 - virtualboxHardened.modsrc
 - virtualboxHeadless
 - virtualboxHeadless.modsrc
+- virtualboxWithExtpack
+- virtualboxWithExtpack.modsrc
