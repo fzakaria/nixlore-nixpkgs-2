@@ -1,20 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_evolution:_3.48.2_=E2=86=92_3.48.3?=
-Date: Fri, 02 Jun 2023 17:25:07 +0000
-Message-ID: <235577.rc1214633787@nixpkgs.nixlore.dev>
-In-Reply-To: <235577.rc1214579194@nixpkgs.nixlore.dev>
-References: <235577@nixpkgs.nixlore.dev> <235577.rc1214579194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yad: 12.3 -> 13.0
+Date: Fri, 02 Jun 2023 17:27:19 +0000
+Message-ID: <235607.r1458107409@nixpkgs.nixlore.dev>
+In-Reply-To: <235607@nixpkgs.nixlore.dev>
+References: <235607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235577#discussion_r1214633787
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235607#pullrequestreview-1458107409
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-> @@ -44,11 +44,11 @@
->  
->  stdenv.mkDerivation rec {
+Approved.
 
-Ok ! Message understood. I will adapt my comments for the next time.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
