@@ -1,42 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netlify-cli/generate.sh: Update nodejs version
-Date: Fri, 02 Jun 2023 15:07:19 +0000
-Message-ID: <235606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netlify-cli/generate.sh: Update nodejs version
+Date: Fri, 02 Jun 2023 15:07:20 +0000
+Message-ID: <235606.patch.2da879472c85@nixpkgs.nixlore.dev>
+In-Reply-To: <235606@nixpkgs.nixlore.dev>
+References: <235606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235606/commits/2da879472c855e1883503c4989a5e9bd2cef1e79
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-Update nodejs version to match the version in composition.nix.
- - https://github.com/NixOS/nixpkgs/pull/232617#issuecomment-1573764127
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+... to match the version in composition.nix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235606
-base-commit: 8a8d80f144a3ecf64c9471fd71338b7fffca2ee5
+ pkgs/development/web/netlify-cli/generate.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/web/netlify-cli/generate.sh b/pkgs/development/web/netlify-cli/generate.sh
+index 20264f1b3e24..6377d204a3e3 100755
+--- a/pkgs/development/web/netlify-cli/generate.sh
++++ b/pkgs/development/web/netlify-cli/generate.sh
+@@ -10,5 +10,5 @@ node2nix \
+   --output node-packages.nix \
+   --composition composition.nix \
+   --node-env node-env.nix \
+-  --nodejs-16 \
++  --nodejs-18 \
+   ;
