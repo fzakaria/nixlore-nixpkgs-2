@@ -1,17 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comodoro: init at 0.0.8
-Date: Fri, 02 Jun 2023 19:14:43 +0000
-Message-ID: <235272.r1458353125@nixpkgs.nixlore.dev>
-In-Reply-To: <235272@nixpkgs.nixlore.dev>
-References: <235272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: requires database
+Date: Fri, 02 Jun 2023 19:15:42 +0000
+Message-ID: <235365.rc1214733407@nixpkgs.nixlore.dev>
+In-Reply-To: <235365.rc1214240329@nixpkgs.nixlore.dev>
+References: <235365@nixpkgs.nixlore.dev> <235365.rc1214240329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235272#pullrequestreview-1458353125
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235365#discussion_r1214733407
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -499,6 +499,7 @@ in
+>      systemd.services.gitea = {
+>        description = "gitea";
+>        after = [ "network.target" ] ++ lib.optional usePostgresql "postgresql.service" ++ lib.optional useMysql "mysql.service";
+> +      requires = lib.optional usePostgresql "postgresql.service" ++ lib.optional useMysql "mysql.service";
 
-One small nits and it's good to go.
+well spotted!
