@@ -1,17 +1,16 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] bambu-studio: init at 01.06.02.04
-Date: Mon, 22 May 2023 03:23:13 +0000
-Message-ID: <206495.c1556464997@nixpkgs.nixlore.dev>
-In-Reply-To: <206495@nixpkgs.nixlore.dev>
-References: <206495@nixpkgs.nixlore.dev>
+Subject: Re: Jetbrains IDEA crash on start
+Date: Fri, 02 Jun 2023 14:30:29 +0000
+Message-ID: <206110.c1573835592@nixpkgs.nixlore.dev>
+In-Reply-To: <206110@nixpkgs.nixlore.dev>
+References: <206110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206495#issuecomment-1556464997
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206110#issuecomment-1573835592
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm thinking about opening an issue, but I guess it'll take time on their end.
-
-Done :smile:
+It has been a while since I checked this, and it seems to be working fine now.
+I will close this issue.
