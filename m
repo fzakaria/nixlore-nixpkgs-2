@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.onvif-zeep-async: 3.1.8 -> 3.1.9
-Date: Fri, 02 Jun 2023 02:49:59 +0000
-Message-ID: <235492.merged.1685674199@nixpkgs.nixlore.dev>
-In-Reply-To: <235492@nixpkgs.nixlore.dev>
-References: <235492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiohomekit: 2.6.3 -> 2.6.4
+Date: Fri, 02 Jun 2023 02:50:34 +0000
+Message-ID: <235486.r1456572276@nixpkgs.nixlore.dev>
+In-Reply-To: <235486@nixpkgs.nixlore.dev>
+References: <235486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235486#pullrequestreview-1456572276
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc034a970be631ef025ac40a6c16143bf301cab2.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
