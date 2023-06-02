@@ -1,78 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] gst_all_1.gst-plugins-bad: add option to build without gui libraries
-Date: Fri, 02 Jun 2023 09:51:49 +0000
-Message-ID: <235556.patch.5dc3bb5e1426@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] nixos/no-x-libs: add gst-plugins-bad
+Date: Fri, 02 Jun 2023 09:51:50 +0000
+Message-ID: <235556.patch.94baf8bfd911@nixpkgs.nixlore.dev>
 In-Reply-To: <235556@nixpkgs.nixlore.dev>
 References: <235556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/5dc3bb5e1426885f7589ec765eac31f473c2456c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/94baf8bfd9110656f9fc022f12ec42ec8b1550fd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ nixos/modules/config/no-x-libs.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 63c5b92e07ca..7861a49b565b 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -38,7 +38,6 @@
- , bluez
- , chromaprint
- , curl
--, directfb
- , fdk_aac
- , flite
- , gsm
-@@ -104,6 +103,7 @@
- , microdnsSupport ? false
- # Checks meson.is_cross_build(), so even canExecute isn't enough.
- , enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform, hotdoc
-+, guiSupport ? true, directfb
- }:
- 
- stdenv.mkDerivation rec {
-@@ -185,7 +185,6 @@ stdenv.mkDerivation rec {
-     gnutls
-     libGL
-     libGLU
--    gtk3
-     game-music-emu
-     openssl
-     libxml2
-@@ -220,7 +219,6 @@ stdenv.mkDerivation rec {
-     mjpegtools
- 
-     chromaprint
--    directfb
-     flite
-     libdrm
-     libgudev
-@@ -237,6 +235,10 @@ stdenv.mkDerivation rec {
-     serd
-     sord
-     sratom
-+  ] ++ lib.optionals guiSupport [
-+    gtk3
-+  ] ++ lib.optionals (stdenv.isLinux && guiSupport) [
-+    directfb
-   ] ++ lib.optionals stdenv.isDarwin [
-     # For unknown reasons the order is important, e.g. if
-     # VideoToolbox is last, we get:
-@@ -297,10 +299,11 @@ stdenv.mkDerivation rec {
-     "-Ddoc=disabled" # needs gstcuda to be enabled which is Linux-only
-     "-Dnvcodec=disabled" # Linux-only
-     "-Dva=disabled" # see comment on `libva` in `buildInputs`
-+  ] ++ lib.optionals (!stdenv.isLinux || !guiSupport) [
-+    "-Ddirectfb=disabled"
-   ]
-   ++ lib.optionals stdenv.isDarwin [
-     "-Dchromaprint=disabled"
--    "-Ddirectfb=disabled"
-     "-Dflite=disabled"
-     "-Dkms=disabled" # renders to libdrm output
-     "-Dlv2=disabled"
+diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
+index dac09bdf468a..0dce3b918458 100644
+--- a/nixos/modules/config/no-x-libs.nix
++++ b/nixos/modules/config/no-x-libs.nix
+@@ -38,6 +38,7 @@ with lib;
+       gpsd = super.gpsd.override { guiSupport = false; };
+       graphviz = super.graphviz-nox;
+       gst_all_1 = super.gst_all_1 // {
++        gst-plugins-bad = super.gst_all_1.gst-plugins-bad.override { guiSupport = false; };
+         gst-plugins-base = super.gst_all_1.gst-plugins-base.override { enableX11 = false; };
+       };
+       imagemagick = super.imagemagick.override { libX11Support = false; libXtSupport = false; };
