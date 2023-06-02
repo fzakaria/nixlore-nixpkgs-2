@@ -1,39 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cups: fix nixos test references
-Date: Fri, 02 Jun 2023 00:11:23 +0000
-Message-ID: <235482.patch.3ac3fa8b5e16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cups: Apply patch for CVE-2023-32324
+Date: Fri, 02 Jun 2023 00:11:24 +0000
+Message-ID: <235482.patch.742a54efe2ad@nixpkgs.nixlore.dev>
 In-Reply-To: <235482@nixpkgs.nixlore.dev>
 References: <235482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235482/commits/3ac3fa8b5e16f815b277e000c21a2f9f20274289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235482/commits/742a54efe2ad6447384baded0d8cb5a29e5a84df
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests were split up in two, but the references were not updated.
+Resolves a heap buffer overflow in the log formatter, when the log level
+is set to DEBUG.
 
-(cherry picked from commit 84fb288f46faa746b0718060f396a875529eae14)
+https://www.openwall.com/lists/oss-security/2023/06/01/1
+
+Fixes: CVE-2023-32324
 ---
- pkgs/misc/cups/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/misc/cups/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index d9f136f81389..f1ffb1f8e149 100644
+index f1ffb1f8e149..75dab9a828d3 100644
 --- a/pkgs/misc/cups/default.nix
 +++ b/pkgs/misc/cups/default.nix
-@@ -134,7 +134,12 @@ stdenv.mkDerivation rec {
-         --replace "Exec=htmlview" "Exec=xdg-open"
-     '';
+@@ -33,6 +33,15 @@ stdenv.mkDerivation rec {
  
--  passthru.tests.nixos = nixosTests.printing;
-+  passthru.tests = {
-+    inherit (nixosTests)
-+      printing-service
-+      printing-socket
-+    ;
-+  };
+   outputs = [ "out" "lib" "dev" "man" ];
  
-   meta = with lib; {
-     homepage = "https://openprinting.github.io/cups/";
++  patches = [
++    (fetchpatch {
++      # https://www.openwall.com/lists/oss-security/2023/06/01/1
++      name = "CVE-2023-32324.patch";
++      url = "https://github.com/OpenPrinting/cups/commit/fd8bc2d32589d1fd91fe1c0521be2a7c0462109e.patch";
++      hash = "sha256-Q0Pw+MC7KE5VEiugY+GFtvPERG8x6ngNHUsWTEaDCHA=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace cups/testfile.c \
+       --replace 'cupsFileFind("cat", "/bin' 'cupsFileFind("cat", "${coreutils}/bin'
