@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmocka: 1.1.6 -> 1.1.7
-Date: Fri, 02 Jun 2023 13:09:12 +0000
-Message-ID: <235276.merged.1685711352@nixpkgs.nixlore.dev>
-In-Reply-To: <235276@nixpkgs.nixlore.dev>
-References: <235276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.vim-clap: 0.43 -> 0.44
+Date: Fri, 02 Jun 2023 13:10:11 +0000
+Message-ID: <235244.merged.1685711411@nixpkgs.nixlore.dev>
+In-Reply-To: <235244@nixpkgs.nixlore.dev>
+References: <235244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235276
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235244
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e220f18b46dba9efa1dfed7942c583bfa8cda946.
+Merged into master as ea3f0adc0a1ae77427907c441e55f90ed6ff4c2b.
