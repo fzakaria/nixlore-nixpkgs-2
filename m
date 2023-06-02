@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghorg: 1.9.4 -> 1.9.5
-Date: Fri, 02 Jun 2023 13:21:46 +0000
-Message-ID: <235541.merged.1685712106@nixpkgs.nixlore.dev>
-In-Reply-To: <235541@nixpkgs.nixlore.dev>
-References: <235541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] relic: 7.5.4 -> 7.5.5
+Date: Fri, 02 Jun 2023 13:23:34 +0000
+Message-ID: <235518.r1457436332@nixpkgs.nixlore.dev>
+In-Reply-To: <235518@nixpkgs.nixlore.dev>
+References: <235518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235518#pullrequestreview-1457436332
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6738595fb4169f4cfb1d4ce60005fb661720643.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
