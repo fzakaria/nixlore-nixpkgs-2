@@ -1,40 +1,32 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_16.compiler-rt: fix missing builtins
-Date: Fri, 02 Jun 2023 01:29:01 +0000
-Message-ID: <235506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_16.compiler-rt: fix missing builtins
+Date: Fri, 02 Jun 2023 01:29:02 +0000
+Message-ID: <235506.patch.4974f1455f0a@nixpkgs.nixlore.dev>
+In-Reply-To: <235506@nixpkgs.nixlore.dev>
+References: <235506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235506/commits/4974f1455f0ac9c93a246b53802736539696fe8b
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Based on c96a05a29339df5230385f0cfb9ee0c9a4a29017 but for LLVM 16.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235506
-base-commit: b63c643631665264060c9bf31849dd6566e17e8f
+ pkgs/development/compilers/llvm/16/compiler-rt/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
+index 3666f291c321..e2b8d470f890 100644
+--- a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
+@@ -97,8 +97,6 @@ stdenv.mkDerivation {
+     substituteInPlace cmake/builtin-config-ix.cmake \
+       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
+   '' + lib.optionalString stdenv.isDarwin ''
+-    substituteInPlace cmake/builtin-config-ix.cmake \
+-      --replace 'set(ARM64 arm64 arm64e)' 'set(ARM64)'
+     substituteInPlace cmake/config-ix.cmake \
+       --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
+   '' + lib.optionalString (useLLVM) ''
