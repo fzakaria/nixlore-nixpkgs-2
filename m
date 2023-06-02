@@ -1,32 +1,25 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_16.compiler-rt: fix missing builtins
-Date: Fri, 02 Jun 2023 01:29:02 +0000
-Message-ID: <235506.patch.4974f1455f0a@nixpkgs.nixlore.dev>
-In-Reply-To: <235506@nixpkgs.nixlore.dev>
-References: <235506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyunifiprotect: 4.9.0 -> 4.9.1
+Date: Fri, 02 Jun 2023 01:35:40 +0000
+Message-ID: <235491.c1573004665@nixpkgs.nixlore.dev>
+In-Reply-To: <235491@nixpkgs.nixlore.dev>
+References: <235491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235506/commits/4974f1455f0ac9c93a246b53802736539696fe8b
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235491#issuecomment-1573004665
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on c96a05a29339df5230385f0cfb9ee0c9a4a29017 but for LLVM 16.
----
- pkgs/development/compilers/llvm/16/compiler-rt/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Result of `nixpkgs-review pr 235491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
-index 3666f291c321..e2b8d470f890 100644
---- a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
-@@ -97,8 +97,6 @@ stdenv.mkDerivation {
-     substituteInPlace cmake/builtin-config-ix.cmake \
-       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
-   '' + lib.optionalString stdenv.isDarwin ''
--    substituteInPlace cmake/builtin-config-ix.cmake \
--      --replace 'set(ARM64 arm64 arm64e)' 'set(ARM64)'
-     substituteInPlace cmake/config-ix.cmake \
-       --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
-   '' + lib.optionalString (useLLVM) ''
+  7 packages built:
+
+- home-assistant-component-tests.unifiprotect
+- python310Packages.pyunifiprotect
+- python310Packages.pyunifiprotect.dist
+- python311Packages.pyunifiprotect
+- python311Packages.pyunifiprotect.dist
+- unifi-protect-backup
+- unifi-protect-backup.dist
