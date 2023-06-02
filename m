@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cage: don't need wlroots-0_14.patch
-Date: Fri, 02 Jun 2023 08:02:45 +0000
-Message-ID: <235519.merged.1685692965@nixpkgs.nixlore.dev>
-In-Reply-To: <235519@nixpkgs.nixlore.dev>
-References: <235519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-polaris: 7.4.2 -> 8.0.0
+Date: Fri, 02 Jun 2023 08:05:21 +0000
+Message-ID: <235524.r1456858507@nixpkgs.nixlore.dev>
+In-Reply-To: <235524@nixpkgs.nixlore.dev>
+References: <235524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235524#pullrequestreview-1456858507
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 771b86d7c94df5bae53aa48a088a4f29cf601f34.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
