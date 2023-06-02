@@ -1,36 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twitterBootstrap: 5.2.3 -> 5.3.0
-Date: Fri, 02 Jun 2023 11:12:01 +0000
-Message-ID: <235567.patch.ced74bc74602@nixpkgs.nixlore.dev>
-In-Reply-To: <235567@nixpkgs.nixlore.dev>
-References: <235567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbd: split vlock into its own output
+Date: Fri, 02 Jun 2023 11:16:09 +0000
+Message-ID: <235568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235567/commits/ced74bc7460202c832f0017704556c42791af2d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235568
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/twitter-bootstrap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+This avoids a dependency on pam when only the actual keyboard data is used.
 
-diff --git a/pkgs/development/web/twitter-bootstrap/default.nix b/pkgs/development/web/twitter-bootstrap/default.nix
-index 373806af02f3..7284bc95e54e 100644
---- a/pkgs/development/web/twitter-bootstrap/default.nix
-+++ b/pkgs/development/web/twitter-bootstrap/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bootstrap";
--  version = "5.2.3";
-+  version = "5.3.0";
- 
-   src = fetchurl {
-     url = "https://github.com/twbs/bootstrap/releases/download/v${version}/${pname}-${version}-dist.zip";
--    sha256 = "sha256-j6IBaj3uHiBL0WI+BQ3PR36dKME7uYofWPV+D9QM3Tg=";
-+    sha256 = "sha256-RUN0HbrDlUt7fMDjSHaIoTyOchSmfsMQZyATZmz2zY0=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested `nixos/tests/keymap.nix`
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235568
+base-commit: ad8015ea6caa78725fec1f89f0e7c1a94abf56d2
