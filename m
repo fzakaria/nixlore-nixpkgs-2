@@ -1,16 +1,15 @@
-From: "jevy" <jevy@users.noreply.github.com>
+From: "bakhtiyarneyman" <bakhtiyarneyman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovide couldn't be launched by a desktop launcher in sway-wm
-Date: Fri, 02 Jun 2023 10:42:10 +0000
-Message-ID: <232030.c1573525242@nixpkgs.nixlore.dev>
-In-Reply-To: <232030@nixpkgs.nixlore.dev>
-References: <232030@nixpkgs.nixlore.dev>
+Subject: Re: boot.zfs.requestEncryptionCredentials is not honored
+Date: Fri, 02 Jun 2023 18:53:42 +0000
+Message-ID: <231789.closed.1685732022@nixpkgs.nixlore.dev>
+In-Reply-To: <231789@nixpkgs.nixlore.dev>
+References: <231789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232030#issuecomment-1573525242
-X-GitHub-Login: jevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231789
+X-GitHub-Login: bakhtiyarneyman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hunting around for similar issues. from: https://github.com/neovide/neovide/issues/1356, `env -u WAYLAND_DISPLAY neovide` seems to at least launch.
-My env is sway with scaling
+Closed as not planned.
