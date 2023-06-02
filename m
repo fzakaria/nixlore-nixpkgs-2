@@ -1,22 +1,15 @@
-From: "jackschu" <jackschu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VBoxClient --vmsvga fails
-Date: Sat, 13 May 2023 18:35:46 +0000
-Message-ID: <147971.c1546727283@nixpkgs.nixlore.dev>
-In-Reply-To: <147971@nixpkgs.nixlore.dev>
-References: <147971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.dataspell: init at 2022.3.1
+Date: Fri, 02 Jun 2023 21:47:44 +0000
+Message-ID: <148037.c1574352869@nixpkgs.nixlore.dev>
+In-Reply-To: <148037@nixpkgs.nixlore.dev>
+References: <148037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147971#issuecomment-1546727283
-X-GitHub-Login: jackschu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148037#issuecomment-1574352869
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm hitting this on 22.11, same behavior re clipboard working but vmsvga is not
-
-
-Update:
-`VBoxClient --verbose --vmsvga -f` fails if services.xserver.displayManager.gdm.enable = true; 
-but passes without this setting (falling back to lightdm) so this is a decent workaround for those trying to get guest tools to cooperate inside if nixos
-
-ie setting services.xserver.displayManager.gdm.enable to false in my configuration.nix and restarting the vm did it for me
+Duplicate of https://github.com/NixOS/nixpkgs/pull/226340 (merged 2 hours ago)
