@@ -1,45 +1,38 @@
-From: "superwhiskers" <superwhiskers@users.noreply.github.com>
+From: "superwhiskers" <whiskerdev@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rakudo: 2023.04 -> 2023.05
-Date: Fri, 02 Jun 2023 06:03:01 +0000
-Message-ID: <235527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] moarvm: 2023.04 -> 2023.05
+Date: Fri, 02 Jun 2023 06:03:02 +0000
+Message-ID: <235527.patch.e9300c38b7e0@nixpkgs.nixlore.dev>
+In-Reply-To: <235527@nixpkgs.nixlore.dev>
+References: <235527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235527/commits/e9300c38b7e05eea708135a1ae3e15305a13c010
 X-GitHub-Login: superwhiskers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-updated rakudo, nqp, and moarvm to 2023.05
-
-the release pages can be found here:
-- [rakudo](https://github.com/rakudo/rakudo/releases/tag/2023.05)
-- [nqp](https://github.com/Raku/nqp/releases/tag/2023.05)
-- [moarvm](https://github.com/MoarVM/MoarVM/releases/tag/2023.05)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235527
-base-commit: 9d58ec304f98f72ad8c9a602e64d603e2eb80965
+ pkgs/development/interpreters/rakudo/moarvm.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
+index 9e21595a7f65..27bdf3416681 100644
+--- a/pkgs/development/interpreters/rakudo/moarvm.nix
++++ b/pkgs/development/interpreters/rakudo/moarvm.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "moarvm";
+-  version = "2023.04";
++  version = "2023.05";
+ 
+   src = fetchFromGitHub {
+     owner = "moarvm";
+     repo = "moarvm";
+     rev = version;
+-    hash = "sha256-QYA4nSsrouYFaw1eju/6gNWwMcE/VeL0sNJmsTvtU3I=";
++    hash = "sha256-blJfn9So97LeFQ7v2pDij8Gqbau4wpdZ5nZO/7Zq1Xs=";
+     fetchSubmodules = true;
+   };
+ 
