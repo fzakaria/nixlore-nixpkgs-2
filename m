@@ -1,17 +1,17 @@
-From: "nielsegberts" <nielsegberts@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Filebrowser (https://github.com/filebrowser/filebrowser)
-Date: Wed, 31 May 2023 12:10:41 +0000
-Message-ID: <122339.c1570097209@nixpkgs.nixlore.dev>
-In-Reply-To: <122339@nixpkgs.nixlore.dev>
-References: <122339@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 USB boot support
+Date: Fri, 02 Jun 2023 16:15:00 +0000
+Message-ID: <122130.c1573991581@nixpkgs.nixlore.dev>
+In-Reply-To: <122130@nixpkgs.nixlore.dev>
+References: <122130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122339#issuecomment-1570097209
-X-GitHub-Login: nielsegberts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122130#issuecomment-1573991581
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've not quite sure how stacked PR's work on github as the previous one is still pending, but it would be great if you could test and leave feedback on this commit:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/nielsegberts/nixpkgs/commit/6d39a0b8c1896e9fae3b40f0732f3585b1d79f71
+https://discourse.nixos.org/t/rpi4-cant-usb-boot-from-btrfs-with-rpi-kernel/28668/1
