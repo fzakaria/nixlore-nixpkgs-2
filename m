@@ -1,27 +1,26 @@
 From: "AliasQli" <AliasQli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] jetbrains: add plugin support
-Date: Fri, 02 Jun 2023 03:26:12 +0000
-Message-ID: <223593.c1573091269@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jun 2023 08:04:57 +0000
+Message-ID: <223593.c1573324752@nixpkgs.nixlore.dev>
 In-Reply-To: <223593@nixpkgs.nixlore.dev>
 References: <223593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223593#issuecomment-1573091269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223593#issuecomment-1573324752
 X-GitHub-Login: AliasQli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your PR supports idea-ultimate up to build 231.8770.66, but in current nixpkgs-unstable it's build 231.9011.34 (and it supports copilot 1.2.7, also), so home manager gave me an error:
+> However, I want a quick fix, so I currently uses a dirty hack
+
+And while I tried to copy and use your code directly I encountered a strange error which I think you may know something about:
 
 ```
-error: Jetbrains IDEs with build 231.9011.34 are not in nixpkgs. Try update_plugins.py with --with-build?
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/...
+do not know how to unpack source archive /nix/store/...
 ```
 
-However, I want a quick fix, so I currently uses a dirty hack
-
-```nix
-jetbrains.plugins.addPlugins (jetbrains.idea-ultimate // { buildNumber = "231.8770.66"; }) [ "17718" ]
-```
-
-and it works. However, I'd like to have a quick way specifying the plugin's URL (and `installPhase`, etc) directly regardless of compatible IDEs and build number. Are you willing to provide such a function?
+This happened when I was trying to install the copilot plugin, and it's a zip file. I also tried to unpack it manually, and my file explorer failed but `unzip` succeeded, so I figured there's some oddity with this zip file. In the end I used `fetchurl` instead and `unzip` to unpack it manually in `unpackPhase`.
