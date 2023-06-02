@@ -1,17 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages: fixes for OCaml 5.0
-Date: Fri, 02 Jun 2023 12:12:53 +0000
-Message-ID: <235547.r1457247652@nixpkgs.nixlore.dev>
-In-Reply-To: <235547@nixpkgs.nixlore.dev>
-References: <235547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] terraform-providers: update 2023-06-02
+Date: Fri, 02 Jun 2023 12:13:14 +0000
+Message-ID: <235513.merged.1685707994@nixpkgs.nixlore.dev>
+In-Reply-To: <235513@nixpkgs.nixlore.dev>
+References: <235513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235547#pullrequestreview-1457247652
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235513
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Merged into master as 2e79f7787e828fb7e4ebfb5d619d89ec2b715e7e.
