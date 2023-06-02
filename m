@@ -1,55 +1,15 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tandoor-recipes: 1.4.9 -> 1.4.12
-Date: Fri, 02 Jun 2023 21:34:12 +0000
-Message-ID: <235656.patch.36613013753c@nixpkgs.nixlore.dev>
-In-Reply-To: <235656@nixpkgs.nixlore.dev>
-References: <235656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade: 3.2.2 -> 3.2.3
+Date: Fri, 02 Jun 2023 21:40:24 +0000
+Message-ID: <235630.merged.1685742024@nixpkgs.nixlore.dev>
+In-Reply-To: <235630@nixpkgs.nixlore.dev>
+References: <235630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235656/commits/36613013753cd58cb1f934090db6dc49233a5587
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235630
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tandoor-recipes/common.nix  | 4 ++--
- pkgs/applications/misc/tandoor-recipes/default.nix | 6 ------
- 2 files changed, 2 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/applications/misc/tandoor-recipes/common.nix b/pkgs/applications/misc/tandoor-recipes/common.nix
-index 1a3e4d261144..ffa3101ae11c 100644
---- a/pkgs/applications/misc/tandoor-recipes/common.nix
-+++ b/pkgs/applications/misc/tandoor-recipes/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "1.4.9";
-+  version = "1.4.12";
- 
-   src = fetchFromGitHub {
-     owner = "TandoorRecipes";
-     repo = "recipes";
-     rev = version;
--    sha256 = "sha256-h424lUm/wmCHXkMW2XejogvH3wL/+J67cG4m8rIWM1U=";
-+    sha256 = "sha256-ZGPXcpicDYCE+J9mC2Dk/Ds2NYfUETuKXqHxpAGH86w=";
-   };
- 
-   yarnSha256 = "sha256-LJ0uL66tcK6zL8Mkd2UB8dHsslMTtf8wQmgbZdvOT6s=";
-diff --git a/pkgs/applications/misc/tandoor-recipes/default.nix b/pkgs/applications/misc/tandoor-recipes/default.nix
-index 1f5dee51c599..887cdb87608c 100644
---- a/pkgs/applications/misc/tandoor-recipes/default.nix
-+++ b/pkgs/applications/misc/tandoor-recipes/default.nix
-@@ -42,12 +42,6 @@ python.pkgs.pythonPackages.buildPythonPackage rec {
-   patches = [
-     # Allow setting MEDIA_ROOT through environment variable
-     ./media-root.patch
--    # Address CVE-2023-31047 on Django 4.2.1+
--    (fetchpatch {
--      name = "fix-multiple-file-field";
--      url = "https://github.com/TandoorRecipes/recipes/pull/2458/commits/6b04c922977317354a367487427b15a8ed619be9.patch";
--      hash = "sha256-KmfjJSrB/4tOWtU7zrDJ/AOG4XlmWy/halw8IEEXdZ0=";
--    })
-   ];
- 
-   propagatedBuildInputs = with python.pkgs; [
+Merged into master as 3d6814fef29b0767f5a14b1dbcb4d6e3499c8a51.
