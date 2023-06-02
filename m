@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rethinkdb: 2.4.1 -> 2.4.3
-Date: Fri, 02 Jun 2023 18:22:52 +0000
-Message-ID: <235484.merged.1685730172@nixpkgs.nixlore.dev>
-In-Reply-To: <235484@nixpkgs.nixlore.dev>
-References: <235484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] apache-airflow: 2.5.1 -> 2.6.0, remove from python3Packages
+Date: Fri, 02 Jun 2023 18:40:27 +0000
+Message-ID: <235081.c1574160181@nixpkgs.nixlore.dev>
+In-Reply-To: <235081@nixpkgs.nixlore.dev>
+References: <235081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235484
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235081#issuecomment-1574160181
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4538edaa9543d846095a957d35d8a59c0531c3f9.
+FWIW I tried to keep `python-module.nix` as verbatim identical as possible to the python-modules version so that transplanting it back should be trivial.
