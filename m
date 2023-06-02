@@ -1,53 +1,26 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ocamlPackages.pgocaml: fix for OCaml 5.0
-Date: Fri, 02 Jun 2023 09:04:51 +0000
-Message-ID: <235547.patch.004686b71d7b@nixpkgs.nixlore.dev>
-In-Reply-To: <235547@nixpkgs.nixlore.dev>
-References: <235547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] banana-vera: init at 1.3.0
+Date: Fri, 02 Jun 2023 09:04:59 +0000
+Message-ID: <235454.rc1214119851@nixpkgs.nixlore.dev>
+In-Reply-To: <235454.patch.bbe26112d429@nixpkgs.nixlore.dev>
+References: <235454@nixpkgs.nixlore.dev> <235454.patch.bbe26112d429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235547/commits/004686b71d7b8e07c3d469b6beb47e8a7d024a1a
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235454#discussion_r1214119851
+X-GitHub-Login: COLAMAroro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/pgocaml/default.nix            | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -433,6 +433,10 @@ with pkgs;
+>  
+>    checkpwn = callPackage ../tools/misc/checkpwn { };
+>  
+> +  vera = callPackage ../development/tools/analysis/vera { };
+> +
+> +  vera-epitech = callPackage ../development/tools/analysis/vera/epitech.nix { };
 
-diff --git a/pkgs/development/ocaml-modules/pgocaml/default.nix b/pkgs/development/ocaml-modules/pgocaml/default.nix
-index 22ef94af92e1..76b97103d667 100644
---- a/pkgs/development/ocaml-modules/pgocaml/default.nix
-+++ b/pkgs/development/ocaml-modules/pgocaml/default.nix
-@@ -1,7 +1,9 @@
--{ lib, fetchFromGitHub, buildDunePackage
--, calendar, csv, hex, ppx_deriving, ppx_sexp_conv, re, rresult, sexplib
-+{ lib, fetchFromGitHub, fetchpatch, buildDunePackage, ocaml
-+, calendar, camlp-streams, csv, hex, ppx_deriving, ppx_sexp_conv, re, rresult, sexplib
- }:
- 
-+let with-camlp-streams = lib.optional (lib.versionAtLeast ocaml.version "5.0"); in
-+
- buildDunePackage rec {
-   pname = "pgocaml";
-   version = "4.3.0";
-@@ -12,10 +14,16 @@ buildDunePackage rec {
-     hash = "sha256-W1fbRnU1l61qqxfVY2qiBnVpGD81xrBO8k0tWr+RXMY=";
-   };
- 
-+  # Compatibility with OCaml ≥ 5.0
-+  patches = with-camlp-streams (fetchpatch {
-+    url = "https://github.com/darioteixeira/pgocaml/commit/906a289dc57da4971e312c31eedd26d81e902ed5.patch";
-+    hash = "sha256-/v9Jheg98GhrcD2gcsQpPvq7YiIrvJj22SKvrBRlR9Y=";
-+  });
-+
-   minimalOCamlVersion = "4.08";
--  duneVersion = "3";
- 
--  propagatedBuildInputs = [ calendar csv hex ppx_deriving ppx_sexp_conv re rresult sexplib ];
-+  propagatedBuildInputs = [ calendar csv hex ppx_deriving ppx_sexp_conv re rresult sexplib ]
-+  ++ with-camlp-streams camlp-streams;
- 
-   meta = with lib; {
-     description = "An interface to PostgreSQL databases for OCaml applications";
+I think there should be another opinion on this, but maybe consider renaming this to `banana-vera` ?
+
+Epitech is the upstream maintainer, but the fork itself is called `banana-vera`
