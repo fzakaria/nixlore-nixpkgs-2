@@ -1,40 +1,51 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Cinnamon updates 2023-06-02
-Date: Fri, 02 Jun 2023 03:49:05 +0000
-Message-ID: <235511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cinnamon.warpinator: 1.6.1 -> 1.6.2
+Date: Fri, 02 Jun 2023 03:49:06 +0000
+Message-ID: <235511.patch.8cd5cc810478@nixpkgs.nixlore.dev>
+In-Reply-To: <235511@nixpkgs.nixlore.dev>
+References: <235511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235511/commits/8cd5cc810478827611919b506381135b821c288f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Picked from  [#235371](https://github.com/NixOS/nixpkgs/pull/235371/files), no need to hold these changes, I will rebase that one then.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/linuxmint/warpinator/compare/1.6.1...1.6.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235511
-base-commit: 564e538d49bcd495238707502b4b6dcafdca9da1
+ pkgs/desktops/cinnamon/warpinator/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/desktops/cinnamon/warpinator/default.nix b/pkgs/desktops/cinnamon/warpinator/default.nix
+index fbf5df1fc7ce..6f70d8f9bda7 100644
+--- a/pkgs/desktops/cinnamon/warpinator/default.nix
++++ b/pkgs/desktops/cinnamon/warpinator/default.nix
+@@ -33,13 +33,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "warpinator";
+-  version = "1.6.1";
++  version = "1.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-H8bFSgx3IysHCoKrMZ9gbwRl9forEjY90a/PIC68E6k=";
++    hash = "sha256-crGW1FBfTEiKqx981EzG414we4icyBv/keGtMlr8UFc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -77,11 +77,6 @@ stdenv.mkDerivation rec {
+       --replace '"/bin/python3"' '"${pythonEnv.interpreter}"' \
+       --replace "/bin/bwrap" "${bubblewrap}/bin/bwrap" \
+       --replace 'GLib.find_program_in_path("bwrap")' "True"
+-
+-    # Typo fix that can be removed on next update
+-    # https://github.com/linuxmint/warpinator/pull/174
+-    substituteInPlace src/remote.py \
+-      --replace "receiver.remaining_count" "op.remaining_count"
+   '';
+ 
+   passthru.updateScript = gitUpdater {
