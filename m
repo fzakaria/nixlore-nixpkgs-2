@@ -1,20 +1,26 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbrelay: 1.0.1 -> 1.2
-Date: Fri, 02 Jun 2023 06:25:44 +0000
-Message-ID: <235262.rc1213973324@nixpkgs.nixlore.dev>
-In-Reply-To: <235262.rc1212320501@nixpkgs.nixlore.dev>
-References: <235262@nixpkgs.nixlore.dev> <235262.rc1212320501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastddsgen: 2.3.0 -> 2.4.0
+Date: Fri, 02 Jun 2023 06:27:37 +0000
+Message-ID: <235249.rc1213974560@nixpkgs.nixlore.dev>
+In-Reply-To: <235249.rc1212321855@nixpkgs.nixlore.dev>
+References: <235249@nixpkgs.nixlore.dev> <235249.rc1212321855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235262#discussion_r1213973324
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235249#discussion_r1213974560
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/usbrelay/default.nix b/pkgs/os-specific/linux/usbrelay/default.nix
-> @@ -1,13 +1,13 @@
->  { stdenv, lib, fetchFromGitHub, hidapi, installShellFiles }:
->  stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/tools/fastddsgen/default.nix b/pkgs/development/tools/fastddsgen/default.nix
+> @@ -35,7 +35,7 @@ let
+>  
+>      outputHashAlgo = "sha256";
+>      outputHashMode = "recursive";
+> -    outputHash = "sha256-wnnoyaO1QndAYrqmYu1fO6OJrP1NQs8IX4uh37dVntY=";
+> +    outputHash = "sha256-ZGWTK665wIX/Biz4JDrbaU4EZNqT7Q8o6DSpziUd/SM=";
+>    };
+>  in
+>  stdenv.mkDerivation {
 
-Thanks for letting me know about finatAttrs. I've updated the package.
+Please use a separate commit for doing it.
