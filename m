@@ -1,30 +1,41 @@
-From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] lz4: fix cross compilation to linux
-Date: Fri, 02 Jun 2023 09:52:49 +0000
-Message-ID: <235556.patch.d6ef66212ba9@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] ffmpeg: remove withLTO option
+Date: Fri, 02 Jun 2023 09:52:50 +0000
+Message-ID: <235556.patch.c7b1d6b8d0fd@nixpkgs.nixlore.dev>
 In-Reply-To: <235556@nixpkgs.nixlore.dev>
 References: <235556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/d6ef66212ba90dcffb1207ba86d5a85ebf02ecd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/c7b1d6b8d0fd88dba90cc515956c3bba7a03c5cd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/lz4/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+It has been broken for a while, we shouldn't pretend that we support it.
 
-diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
-index 584b000a3e29..f745f4f091ab 100644
---- a/pkgs/tools/compression/lz4/default.nix
-+++ b/pkgs/tools/compression/lz4/default.nix
-@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
-   ]
-     # TODO make full dictionary
-     ++ lib.optional stdenv.hostPlatform.isMinGW "TARGET_OS=MINGW"
-+    ++ lib.optional stdenv.hostPlatform.isLinux "TARGET_OS=Linux"
-     ;
+Fixes https://github.com/NixOS/nixpkgs/issues/139168
+---
+ pkgs/development/libraries/ffmpeg/generic.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 92772c419c1e..12e59c939afe 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -126,7 +126,6 @@
+ , withMultithread ? true # Multithreading via pthreads/win32 threads
+ , withNetwork ? withHeadlessDeps # Network support
+ , withPixelutils ? withHeadlessDeps # Pixel utils in libavutil
+-, withLTO ? false # build with link-time optimization
+ /*
+  *  Program options
+  */
+@@ -384,7 +383,6 @@ stdenv.mkDerivation (finalAttrs: {
  
-   doCheck = false; # tests take a very long time
+     (enableFeature withSmallBuild "small")
+     (enableFeature withRuntimeCPUDetection "runtime-cpudetect")
+-    (enableFeature withLTO "lto")
+     (enableFeature withGrayscale "gray")
+     (enableFeature withSwscaleAlpha "swscale-alpha")
+     (enableFeature withHardcodedTables "hardcoded-tables")
