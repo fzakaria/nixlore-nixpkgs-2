@@ -1,45 +1,19 @@
-From: "figsoda" <figsoda@pm.me>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namaka: 0.1.1 -> 0.2.0
-Date: Fri, 02 Jun 2023 20:57:56 +0000
-Message-ID: <235653.patch.6a933d138b71@nixpkgs.nixlore.dev>
-In-Reply-To: <235653@nixpkgs.nixlore.dev>
-References: <235653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] languagetool-rust: 2.1.1 -> 2.1.2
+Date: Fri, 02 Jun 2023 20:58:51 +0000
+Message-ID: <235629.c1574308110@nixpkgs.nixlore.dev>
+In-Reply-To: <235629@nixpkgs.nixlore.dev>
+References: <235629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235653/commits/6a933d138b71f5b1681286938f52568c9ea6a781
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235629#issuecomment-1574308110
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nix-community/namaka/compare/v0.1.1...v0.2.0
+Result of `nixpkgs-review pr 235629` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/nix-community/namaka/blob/v0.2.0/CHANGELOG.md
----
- pkgs/development/tools/misc/namaka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/development/tools/misc/namaka/default.nix b/pkgs/development/tools/misc/namaka/default.nix
-index 885ebf9d497c..185f24b47211 100644
---- a/pkgs/development/tools/misc/namaka/default.nix
-+++ b/pkgs/development/tools/misc/namaka/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "namaka";
--  version = "0.1.1";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "namaka";
-     rev = "v${version}";
--    hash = "sha256-ZTMqleCWmuNWhZE375gtF1j1JRkaKEUFN1AM43e7h4Y=";
-+    hash = "sha256-CLGEW11Fo1v4vj0XSqiyW1EbhRZFO7dkgM43eKwItrk=";
-   };
- 
--  cargoHash = "sha256-QnEiCWC0awE7CUSpfGJGV7ItXRnP1omodPfKAtXSihY=";
-+  cargoHash = "sha256-exftXTO/NbTfd7gNPpZ886jXH1XveqX+Cl/gXpZlS4c=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+- languagetool-rust
