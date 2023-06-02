@@ -1,19 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adding a frp client and server module with a test
-Date: Fri, 02 Jun 2023 11:08:35 +0000
-Message-ID: <235419.r1457106963@nixpkgs.nixlore.dev>
-In-Reply-To: <235419@nixpkgs.nixlore.dev>
-References: <235419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mame: 0.252 -> 0.255
+Date: Fri, 02 Jun 2023 11:12:11 +0000
+Message-ID: <235479.rc1214239620@nixpkgs.nixlore.dev>
+In-Reply-To: <235479.rc1214234515@nixpkgs.nixlore.dev>
+References: <235479@nixpkgs.nixlore.dev> <235479.rc1214234515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235419#pullrequestreview-1457106963
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235479#discussion_r1214239620
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/emulators/mame/default.nix b/pkgs/applications/emulators/mame/default.nix
+> @@ -61,7 +60,8 @@ stdenv.mkDerivation rec {
+>      "USE_SYSTEM_LIB_FLAC=1"
+>      "USE_SYSTEM_LIB_GLM=1"
+>      "USE_SYSTEM_LIB_JPEG=1"
+> -    "USE_SYSTEM_LIB_LUA=1"
+> +    # https://www.mamedev.org/?p=523
+> +    # "USE_SYSTEM_LIB_LUA=1"
 
-Additional possible improvement is to support multiple frp systemd services.
-
-BTW, I hear that [rathole](https://github.com/rapiz1/rathole) is better than frp.  Maybe a rathole module is more worth your work :)
+Upstream recommend to remove the flag instead of setting it to 0.
