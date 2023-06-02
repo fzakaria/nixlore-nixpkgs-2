@@ -1,20 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: add aarch64-darwin support
-Date: Fri, 02 Jun 2023 18:40:01 +0000
-Message-ID: <234732.c1574159651@nixpkgs.nixlore.dev>
-In-Reply-To: <234732@nixpkgs.nixlore.dev>
-References: <234732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
+Date: Fri, 02 Jun 2023 18:50:16 +0000
+Message-ID: <234651.rc1214703065@nixpkgs.nixlore.dev>
+In-Reply-To: <234651.rc1210868016@nixpkgs.nixlore.dev>
+References: <234651@nixpkgs.nixlore.dev> <234651.rc1210868016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234732#issuecomment-1574159651
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1214703065
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, there is no aarch64-darwin support...
+> diff --git a/doc/builders/builders.chapter.md b/doc/builders/builders.chapter.md
+> @@ -0,0 +1,42 @@
+> [...]
+> +}@args:
+> +
+> +args // {
+> +  inherit
+> +    preferLocalBuild
+> +    allowSubstitute
+> +    ;
+> +})
 
-```
-$ file result/Applications/Joplin.app/Contents/MacOS/Joplin
-result/Applications/Joplin.app/Contents/MacOS/Joplin: Mach-O 64-bit executable x86_64
-```
+The "in Nixpkgs" part means to demonstrates its ability to keep the existing indentation.
+
+I'll simply remove it here to make it shorter, as it is already presented in the `Recursive attribute support in builders` section of the Nixpkgs manual.
