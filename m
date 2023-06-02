@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghorg: 1.9.4 -> 1.9.5
-Date: Fri, 02 Jun 2023 08:18:38 +0000
-Message-ID: <235541.patch.76ac3dcd4f3d@nixpkgs.nixlore.dev>
-In-Reply-To: <235541@nixpkgs.nixlore.dev>
-References: <235541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-redis: 2.12.1 -> 2.13.0
+Date: Fri, 02 Jun 2023 08:23:04 +0000
+Message-ID: <235453.merged.1685694184@nixpkgs.nixlore.dev>
+In-Reply-To: <235453@nixpkgs.nixlore.dev>
+References: <235453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235541/commits/76ac3dcd4f3db915f062d9ea93d2dfdbe6f6cdb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235453
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/ghorg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/ghorg/default.nix b/pkgs/applications/version-management/ghorg/default.nix
-index ebf123d41534..122564451d77 100644
---- a/pkgs/applications/version-management/ghorg/default.nix
-+++ b/pkgs/applications/version-management/ghorg/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "ghorg";
--  version = "1.9.4";
-+  version = "1.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "gabrie30";
-     repo = "ghorg";
-     rev = "v${version}";
--    sha256 = "sha256-J/oZrtm/Bs4SU/Wl9LEH0kMxkOEXR2g/Bod5QFoCudU=";
-+    sha256 = "sha256-beFZRH5FG6aEvMhjsheeBHxqHRH0jkRt5FDYkeyrc2E=";
-   };
- 
-   doCheck = false;
+Merged into master as 649707a0f67c2a71ac1a10d0552557f2323b3697.
