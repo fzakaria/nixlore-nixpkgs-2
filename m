@@ -1,66 +1,42 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] citrix_workspace: remove obsolete version checks
-Date: Fri, 02 Jun 2023 14:01:40 +0000
-Message-ID: <235593.patch.724040fe18c5@nixpkgs.nixlore.dev>
-In-Reply-To: <235593@nixpkgs.nixlore.dev>
-References: <235593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typical: 0.9.4 -> 0.9.5
+Date: Fri, 02 Jun 2023 14:02:16 +0000
+Message-ID: <235594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235593/commits/724040fe18c59d8ab93d805f8572e58f716d56d5
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235594
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The oldest supported version is >= 23, so there is no need to have
-version checks for < 23 versions.
----
- .../networking/remote/citrix-workspace/generic.nix    | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+Diff: https://github.com/stepchowfun/typical/compare/v0.9.4...v0.9.5
 
-diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
-index b52d9ff695ae..cd5f21a15ed8 100644
---- a/pkgs/applications/networking/remote/citrix-workspace/generic.nix
-+++ b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
-@@ -82,9 +82,11 @@ stdenv.mkDerivation rec {
-     libcxxabi
-     libjpeg
-     libpng12
-+    libpulseaudio
-     libsoup
-     libvorbis
-     libxml2
-+    llvmPackages_12.libunwind
-     mesa
-     nspr
-     nss
-@@ -99,9 +101,7 @@ stdenv.mkDerivation rec {
-     xorg.libXScrnSaver
-     xorg.libXtst
-     zlib
--  ] ++ lib.optional (lib.versionOlder version "20.04") e2fsprogs
--    ++ lib.optional (lib.versionAtLeast version "20.10") libpulseaudio
--    ++ lib.optional (lib.versionAtLeast version "21.12") llvmPackages_12.libunwind;
-+  ];
- 
-   runtimeDependencies = [
-     glib
-@@ -122,7 +122,7 @@ stdenv.mkDerivation rec {
-   installPhase = let
-     icaFlag = program:
-       if (builtins.match "selfservice(.*)" program) != null then "--icaroot"
--      else if (lib.versionAtLeast version "21.12" && builtins.match "wfica(.*)" program != null) then null
-+      else if (builtins.match "wfica(.*)" program != null) then null
-       else "-icaroot";
-     wrap = program: ''
-       wrapProgram $out/opt/citrix-icaclient/${program} \
-@@ -143,8 +143,7 @@ stdenv.mkDerivation rec {
- 
-     mkWrappers = lib.concatMapStringsSep "\n";
- 
--    toWrap = [ "wfica" "selfservice" "util/configmgr" "util/conncenter" "util/ctx_rehash" ]
--      ++ lib.optional (lib.versionOlder version "20.06") "selfservice_old";
-+    toWrap = [ "wfica" "selfservice" "util/configmgr" "util/conncenter" "util/ctx_rehash" ];
-   in ''
-     runHook preInstall
- 
+Changelog: https://github.com/stepchowfun/typical/blob/v0.9.5/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235594
+base-commit: 2c7b43f679be2576ee851588d631ba0f99d4cbe9
