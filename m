@@ -1,38 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediawriter: init at 5.0.6
-Date: Fri, 02 Jun 2023 20:45:05 +0000
-Message-ID: <235652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediawriter: init at 5.0.6
+Date: Fri, 02 Jun 2023 20:45:06 +0000
+Message-ID: <235652.patch.9c90277c0802@nixpkgs.nixlore.dev>
+In-Reply-To: <235652@nixpkgs.nixlore.dev>
+References: <235652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235652/commits/9c90277c080264f596494fa80f86c297150cf9ee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235652
-base-commit: e5addb65b062a00de864446d083ecdb141999eb6
+ pkgs/tools/system/mediawriter/default.nix | 45 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/tools/system/mediawriter/default.nix
+
+diff --git a/pkgs/tools/system/mediawriter/default.nix b/pkgs/tools/system/mediawriter/default.nix
+new file mode 100644
+index 000000000000..e4012ca6778c
+--- /dev/null
++++ b/pkgs/tools/system/mediawriter/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenv
++, adwaita-qt6
++, appstream-glib
++, cmake
++, fetchFromGitHub
++, qt6
++, udisks2
++, xz
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mediawriter";
++  version = "5.0.6";
++
++  src = fetchFromGitHub {
++    owner = "FedoraQt";
++    repo = "MediaWriter";
++    rev = "refs/tags/${version}";
++    hash = "sha256-M8tnFwpM94xrcgw87yRG2kUZ2y5C0M4ptPokK+2B+xk=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    qt6.wrapQtAppsHook
++  ];
++
++  propagatedBuildInputs = [
++    adwaita-qt6
++    appstream-glib
++    qt6.qtbase
++    qt6.qtdeclarative
++    qt6.qtsvg
++    udisks2
++    xz
++  ];
++
++  meta = with lib; {
++    description = "Tool to write images files to portable media";
++    homepage = "https://github.com/FedoraQt/MediaWriter";
++    changelog = "https://github.com/FedoraQt/MediaWriter/releases/tag/${version}";
++    license = licenses.lgpl2Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca28af429d93..0a3780141977 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10085,6 +10085,8 @@ with pkgs;
+ 
+   mediawiki = callPackage ../servers/web-apps/mediawiki { };
+ 
++  mediawriter = callPackage ../tools/system/mediawriter { };
++
+   memtier-benchmark = callPackage ../tools/networking/memtier-benchmark { };
+ 
+   memtest86-efi = callPackage ../tools/misc/memtest86-efi { };
