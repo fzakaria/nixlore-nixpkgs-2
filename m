@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: add patches for CVE-2023-2617 & CVE-2023-2618
-Date: Fri, 02 Jun 2023 09:42:12 +0000
-Message-ID: <235271.merged.1685698932@nixpkgs.nixlore.dev>
-In-Reply-To: <235271@nixpkgs.nixlore.dev>
-References: <235271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.05] opencv: add patches for CVE-2023-2617 & CVE-2023-2618
+Date: Fri, 02 Jun 2023 09:42:48 +0000
+Message-ID: <235554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235271
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235554
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 741a8ffd445e23f56d998864e5b8c000cb03abb9.
+Bot-based backport to `staging-23.05`, triggered by a label in #235271.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235554
+base-commit: a1d42d27b723810ef6396d7d1e4cfa187c77d6d0
