@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vdot0x23" <vdot0x23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.filelock: 3.9.0 -> 3.12.0
-Date: Fri, 02 Jun 2023 12:31:25 +0000
-Message-ID: <230497.merged.1685709085@nixpkgs.nixlore.dev>
-In-Reply-To: <230497@nixpkgs.nixlore.dev>
-References: <230497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/docker: add extraPackages option
+Date: Fri, 02 Jun 2023 13:54:24 +0000
+Message-ID: <230109.rc1214413691@nixpkgs.nixlore.dev>
+In-Reply-To: <230109.rc1205933164@nixpkgs.nixlore.dev>
+References: <230109@nixpkgs.nixlore.dev> <230109.rc1205933164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230497
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230109#discussion_r1214413691
+X-GitHub-Login: vdot0x23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f0dedc6e5e585f65c02da285ff0e0f869e5dd5a1.
+> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+> @@ -158,6 +158,15 @@ in
+> [...]
+>      };
+> +
+> +    extraPackages = mkOption {
+> +      type = types.listOf types.package;
+> +      default = [ ];
+> +      example = literalExpression "with pkgs; [ crio gnutar gzip ]";
+> +      description = lib.mdDoc ''
+> +        Extra packages to add to PATH for the docker daemon process.
+
+Ah yeah good point, that seems more sensible. I made a PR for that ( https://github.com/NixOS/nixpkgs/pull/235588 ) and changed the example in this PR accordingly.
