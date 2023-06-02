@@ -1,57 +1,38 @@
-From: "Arya-Elfren" <Arya-Elfren@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnat doesn't work with `nix run`
-Date: Fri, 02 Jun 2023 13:25:56 +0000
-Message-ID: <235585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] relic: fix version
+Date: Fri, 02 Jun 2023 13:27:17 +0000
+Message-ID: <235586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235585
-X-GitHub-Login: Arya-Elfren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235586
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-gnat doesn't work with `nix run`
+###### Things done
 
-### Steps To Reproduce
-
-```
-$ nix run nixpkgs/master#gnat
-error: unable to execute '/nix/store/9nkdq2l35fq1pwjvisw7c65majwpq9hl-gnat-wrapper-12.2.0/bin/gnat-wrapper': No such file or directory
-```
-
-### Expected behavior
-
-Same as when I make a shell and run it manually:
-```console
-$ nix-shell -p gnat
-$ gnat
-// works
-```
-or
-```console
-$ nix shell nixpkgs/master#gnat
-$ gnat
-// works
-```
-
-### Notify maintainers
-
-@Synthetica9 @vcunat @Ericson2314 
-
-### Metadata
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.13, NixOS, 23.05 (Stoat), 23.05.20230531.3a70dd9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/235585
+GitHub: https://github.com/NixOS/nixpkgs/pull/235586
+base-commit: fc6855d83a2c37dafa75298d3b968dfd0cd89597
