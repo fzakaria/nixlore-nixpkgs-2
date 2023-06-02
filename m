@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiowaveform: 1.7.1 -> 1.8.0
-Date: Fri, 02 Jun 2023 20:30:57 +0000
-Message-ID: <235515.merged.1685737857@nixpkgs.nixlore.dev>
-In-Reply-To: <235515@nixpkgs.nixlore.dev>
-References: <235515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod: 6.1.30 -> 6.1.31, 6.3.3 -> 6.3.5
+Date: Fri, 02 Jun 2023 20:33:39 +0000
+Message-ID: <235215.merged.1685738019@nixpkgs.nixlore.dev>
+In-Reply-To: <235215@nixpkgs.nixlore.dev>
+References: <235215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235515
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235215
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 285970b8a03c54102feaf000baea51b4d350f96f.
+Merged into master as e5addb65b062a00de864446d083ecdb141999eb6.
