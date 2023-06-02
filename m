@@ -1,58 +1,33 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Michael Raitza" <spacefrogg-devel@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_06/15]_ocamlPackages.benchmark:_1.4_=E2=86=92_1.6?=
-Date: Fri, 02 Jun 2023 09:29:35 +0000
-Message-ID: <235551.patch.db3bdea8aab0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] fabs: Mark broken
+Date: Fri, 02 Jun 2023 09:29:36 +0000
+Message-ID: <235551.patch.542ccc3f6680@nixpkgs.nixlore.dev>
 In-Reply-To: <235551@nixpkgs.nixlore.dev>
 References: <235551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235551/commits/db3bdea8aab01032fc71036d02a8f682e17639e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235551/commits/542ccc3f66806f6ceac2ba790e48369070814fde
 X-GitHub-Login: cottand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e5e2b16a89cfe526b2923a6deaed35505a8bced5)
----
- .../ocaml-modules/benchmark/default.nix       | 25 ++++++-------------
- 1 file changed, 8 insertions(+), 17 deletions(-)
+Not compatible with SQLAlchemy >= 2.0.
 
-diff --git a/pkgs/development/ocaml-modules/benchmark/default.nix b/pkgs/development/ocaml-modules/benchmark/default.nix
-index 6c579e127184..b0e17054eb53 100644
---- a/pkgs/development/ocaml-modules/benchmark/default.nix
-+++ b/pkgs/development/ocaml-modules/benchmark/default.nix
-@@ -1,26 +1,17 @@
--{ stdenv, lib, fetchzip, ocaml, findlib, ocamlbuild, ocaml_pcre }:
-+{ lib, fetchurl, buildDunePackage }:
- 
--stdenv.mkDerivation rec {
--  pname = "ocaml${ocaml.version}-benchmark";
--  version = "1.4";
-+buildDunePackage rec {
-+  pname = "benchmark";
-+  version = "1.6";
- 
--  src = fetchzip {
--    url = "https://github.com/Chris00/ocaml-benchmark/releases/download/${version}/benchmark-${version}.tar.gz";
--    sha256 = "16wi8ld7c3mq77ylpgbnj8qqqqimyzwxs47v06vyrwpma5pab5xa";
-+  src = fetchurl {
-+    url = "https://github.com/Chris00/ocaml-benchmark/releases/download/${version}/benchmark-${version}.tbz";
-+    hash = "sha256-Mw19cYya/MEy52PVRYE/B6TnqCWw5tEz9CUrUfKAnPA=";
-   };
- 
--  strictDeps = true;
--
--  nativeBuildInputs = [ ocaml findlib ocamlbuild ];
--  buildInputs = [ ocaml_pcre ];
--
--  createFindlibDestdir = true;
--
-   meta = {
--    homepage = "http://ocaml-benchmark.forge.ocamlcore.org/";
--    inherit (ocaml.meta) platforms;
-+    homepage = "https://github.com/Chris00/ocaml-benchmark";
-     description = "Benchmark running times of code";
-     license = lib.licenses.lgpl21;
--    maintainers = with lib.maintainers; [ ];
-   };
- }
+(cherry picked from commit 44494cc49f9c2e03b400b2622596fe66cbde0473)
+---
+ pkgs/tools/backup/fabs/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/backup/fabs/default.nix b/pkgs/tools/backup/fabs/default.nix
+index 47e36b2139fa..f6e9ec291585 100644
+--- a/pkgs/tools/backup/fabs/default.nix
++++ b/pkgs/tools/backup/fabs/default.nix
+@@ -58,6 +58,7 @@ python3.pkgs.buildPythonApplication rec {
+     homepage = "https://github.com/openafs-contrib/fabs";
+     license = with licenses; [ isc ];
+     maintainers = with maintainers; [ spacefrogg ];
++    broken = lib.versionAtLeast python3.pkgs.sqlalchemy.version "2.0";
+     badPlatforms = [
+       "x86_64-darwin"
+       "aarch64-darwin"
