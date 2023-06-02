@@ -1,34 +1,32 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Henri Rosten" <henri.rosten@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] libglvnd: fix build with newer clang
-Date: Fri, 02 Jun 2023 09:52:08 +0000
-Message-ID: <235556.patch.b1e19579348b@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] ffmpeg_4: 4.4.3 -> 4.4.4
+Date: Fri, 02 Jun 2023 09:52:09 +0000
+Message-ID: <235556.patch.ea5c5d44dbe2@nixpkgs.nixlore.dev>
 In-Reply-To: <235556@nixpkgs.nixlore.dev>
 References: <235556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/b1e19579348b80256192941b387f15d2da98353f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556/commits/ea5c5d44dbe2a399e8ab6df2d9b8fac3c7f49d6b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
 ---
- pkgs/development/libraries/libglvnd/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/ffmpeg/4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libglvnd/default.nix b/pkgs/development/libraries/libglvnd/default.nix
-index 4047c7bbefd0..fa9562947f81 100644
---- a/pkgs/development/libraries/libglvnd/default.nix
-+++ b/pkgs/development/libraries/libglvnd/default.nix
-@@ -33,7 +33,10 @@ stdenv.mkDerivation rec {
-     "-DDEFAULT_EGL_VENDOR_CONFIG_DIRS=\"${addOpenGLRunpath.driverLink}/share/glvnd/egl_vendor.d:/etc/glvnd/egl_vendor.d:/usr/share/glvnd/egl_vendor.d\""
- 
-     "-Wno-error=array-bounds"
--  ] ++ lib.optional stdenv.cc.isClang "-Wno-error");
-+  ] ++ lib.optionals stdenv.cc.isClang [
-+    "-Wno-error"
-+    "-Wno-int-conversion"
-+  ]);
- 
-   configureFlags  = []
-     # Indirectly: https://bugs.freedesktop.org/show_bug.cgi?id=35268
+diff --git a/pkgs/development/libraries/ffmpeg/4.nix b/pkgs/development/libraries/ffmpeg/4.nix
+index 24b7aedb3ec2..905e93de7a7f 100644
+--- a/pkgs/development/libraries/ffmpeg/4.nix
++++ b/pkgs/development/libraries/ffmpeg/4.nix
+@@ -1,6 +1,6 @@
+ import ./generic.nix rec {
+-  version = "4.4.3";
+-  sha256 = "sha256-zZDzG1hD+0AHqElzeGR6OVm+H5wqtdktloSPmEUzT/c=";
++  version = "4.4.4";
++  sha256 = "sha256-Q8bkuF/1uJfqttJJoObnnLX3BEduv+qxsvOrVhMvRjA=";
+   extraPatches = [
+     {
+       name = "libsvtav1-1.5.0-compat-compressed_ten_bit_format.patch";
